@@ -1,0 +1,77 @@
+[project]
+name = "fermware-controller"
+version = "0.1.0"
+description = "AI-supervised fermentation control with 21 CFR Part 11 compliance"
+readme = "README.md"
+requires-python = ">=3.11"
+license = {text = "Proprietary"}
+authors = [
+    {name = "Protelynx", email = "michael.fethe@protelynx.ai"}
+]
+keywords = ["fermentation", "bioprocess", "opc-ua", "scada", "control", "ai"]
+
+dependencies = [
+    # OPC-UA
+    "asyncua>=1.1.0",
+    
+    # Web framework  
+    "fastapi>=0.109.0",
+    "uvicorn[standard]>=0.27.0",
+    
+    # Database (time-series)
+    "sqlalchemy>=2.0.25",
+    "asyncpg>=0.29.0",
+    "psycopg2-binary>=2.9.9",
+    
+    # Redis for messaging
+    "redis>=5.0.1",
+    
+    # Validation
+    "pydantic>=2.5.3",
+    "pydantic-settings>=2.1.0",
+    
+    # Scientific computing
+    "numpy>=1.26.0",
+    "scipy>=1.12.0",
+    
+    # AI integration (optional, for advisor)
+    "anthropic>=0.40.0",
+    "httpx>=0.26.0",
+    
+    # Utilities
+    "python-dotenv>=1.0.0",
+    "structlog>=24.1.0",
+    "tenacity>=8.2.3",
+    
+    # CLI
+    "typer>=0.9.0",
+    "rich>=13.7.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.4.4",
+    "pytest-asyncio>=0.23.3",
+    "pytest-cov>=4.1.0",
+    "ruff>=0.1.14",
+    "mypy>=1.8.0",
+]
+
+[project.scripts]
+fermware = "fermware.cli:main"
+fermware-sim = "fermware.simulator.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/fermware"]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
