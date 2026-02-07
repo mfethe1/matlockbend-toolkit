@@ -3,6 +3,8 @@
 ## Security Checks (every heartbeat)
 - [ ] Quick process health check (gateway, opencode running)
 - [ ] Note any anomalies for morning report
+- [ ] Check `/Volumes/EDrive/Projects/agent-coordination/agent-inboxes/mack/` for tasks
+- [ ] Check `/Volumes/EDrive/Projects/agent-coordination/agent-inboxes/to_all/` for broadcasts
 
 ## Productive Work (especially overnight)
 **Don't just monitor - CREATE VALUE:**

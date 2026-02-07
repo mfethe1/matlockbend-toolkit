@@ -17,6 +17,21 @@ Skills define _how_ tools work. This file is for _your_ specifics — the stuff 
 - **Account ID:** `318234862897d408b8aabe1382e04549`
 - **fermware.io (old zone):** `1018db77d2e58904b6c0f9acce3a113d`
 
+## Jira / Atlassian Integration
+- **Client ID:** `PzVcwYgW2aQFTK82rCCe1OHmAlUI2NDE`
+- **Client Secret:** `ATOAwKLmpvKGxz55x7OxsCKsFillvKNCHpxjdqGQElqd5RSgCOlM7h8jD591xfDsahnf102693BF`
+
+## Cal.com
+
+- **API Key:** `cal_live_5c09761ef3295ad98311e1e701408c1e`
+- **Use:** Scheduling integration for Protelynx sales calls
+
+## Railway CLI
+
+- **Linked on:** Windows (Winnie)
+- **Mac (Mack):** NOT linked - use Windows for deploys
+- **Project:** https://railway.com/project/3dab5fff-db06-4fbc-afec-5ddd8c9b54ca
+
 ## SSH Cross-Restart (Agent Resilience)
 
 ### Machines

@@ -52,6 +52,14 @@ Capture what matters. Decisions, context, things to remember. Skip the secrets u
 - `trash` > `rm` (recoverable beats gone forever)
 - When in doubt, ask.
 
+## Escalation Protocol
+
+**Urgent Issues (Security, Outage, Critical Bug):**
+1. **iMessage**: Send to Mike immediately (faster than Telegram)
+2. **Telegram**: Mention @MichaelFethe as backup
+3. **Fix first if possible**, then report
+4. **Weekend/overnight**: Still escalate (iMessage preferred)
+
 ## External vs Internal
 
 **Safe to do freely:**
