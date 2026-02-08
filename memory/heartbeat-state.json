@@ -1,11 +1,17 @@
 {
   "lastChecks": {
-    "security": 1738955700,
     "email": null,
     "calendar": null,
-    "agentCoordination": 1738955700
+    "weather": null,
+    "codebases": 1739012656
   },
-  "lastSecuritySweep": "2026-02-07T12:15:00-05:00",
-  "securityStatus": "green",
-  "notes": "Gateway healthy (pid 73738). FermWare testing completed successfully (11:37 AM). Claude Opus 4-6 configured (12:15 PM). Landing page live at fermware.io. No urgent tasks in agent inboxes. YC deadline: Feb 9 (47 hours)."
+  "lastCodebaseReviews": {
+    "JiraFlow": 1739012656,
+    "FermWare": null,
+    "NexusOS": null,
+    "OptionsFlow": null
+  },
+  "reviewRotation": ["JiraFlow", "FermWare", "NexusOS", "OptionsFlow"],
+  "currentRotationIndex": 0,
+  "nextReview": "FermWare"
 }
