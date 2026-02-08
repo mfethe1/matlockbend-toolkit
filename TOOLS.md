@@ -2,6 +2,26 @@
 
 Skills define _how_ tools work. This file is for _your_ specifics — the stuff that's unique to your setup.
 
+## EDrive Mount (Project Access)
+
+**Mount EDrive from Winnie's Windows PC:**
+```bash
+mkdir -p ~/EDrive-mount
+/sbin/mount_smbfs '//fileshare:IloveRousseau!@192.168.4.92/EDrive' ~/EDrive-mount
+```
+
+**Unmount:**
+```bash
+umount ~/EDrive-mount
+```
+
+**Key Project Locations:**
+- **JiraFlow**: `~/EDrive-mount/Projects/jira_agent/`
+- **FermWare**: `~/EDrive-mount/Projects/FermWare/`
+- **Nexus OS (Sanger)**: `~/EDrive-mount/Projects/Sanger/`
+- **OptionsFlow**: `~/EDrive-mount/Projects/Options_probability/`
+- **Agent Coordination**: `~/EDrive-mount/Projects/agent-coordination/`
+
 ## Cloudflare
 
 ### Personal Account (Mfethe1@gmail.com)

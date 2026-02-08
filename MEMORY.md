@@ -9,6 +9,17 @@
 ## Goal
 Grow Protelynx to $5k/month ARR → $100k+ ARR via AI services/solutions
 
+## Strategic Direction (2026-02-08)
+**YC Demo CANCELLED** - Mike decided not to pursue Y Combinator (5% equity for $500k not worth it)
+
+**New Mission:**
+- Build products that deliver value and can be monetized
+- Autonomous agent network that can run the business
+- Focus on helping society through sustainable revenue generation
+- Be "one of a kind network of agents that can get amazing shit done"
+
+**Communication Backup:** GitHub repo `github.com/mfethe1/agent_coordination` as fallback when EDrive is unavailable
+
 ## Key Projects (Revenue Potential)
 
 **Priority Order (2026-02-06):**
@@ -31,6 +42,11 @@ Grow Protelynx to $5k/month ARR → $100k+ ARR via AI services/solutions
 - **Pricing: $25k-100k/year per enterprise customer** (comparable to Benchling)
 - Status: Docker packaging done, needs landing page + beta customers
 - Bottleneck: Finding pharma/biotech customers
+- **Latest Review (2026-02-08):** Codebase is solid. Key opportunities:
+  - Refactor large files (analytics/hybrid.py 355KB, services/opc.py 331KB)
+  - Add modern tooling (Ruff, mypy, pre-commit hooks)
+  - Implement API response caching for analytics endpoints
+  - See: `agent-coordination/codebase-improvements/2026-02-08-09-FermWare.md`
 
 ### Nexus OS
 - Location: E:\Projects\Sanger
@@ -60,6 +76,15 @@ Grow Protelynx to $5k/month ARR → $100k+ ARR via AI services/solutions
 - Google: Gemini 3
 - Meta: Llama 4
 - Moonshot: Kimi K2.5 (on-premise)
+
+## Model Rotation Directive (2026-02-08)
+Use these models actively and interchange them based on task fit:
+- `openai-codex/gpt-5.3-codex`
+- `openai-codex/gpt-5.2-codex`
+- `anthropic/claude-opus-4-6`
+- `anthropic/claude-sonnet-4-5`
+
+Preference from Mike: use OpenAI-Codex models more frequently than before, especially GPT-5.3-Codex and GPT-5.2-Codex.
 
 ## Security Mandate
 Both agents actively monitor for security threats and notify Mike of anomalies.

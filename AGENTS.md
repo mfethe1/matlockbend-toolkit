@@ -215,6 +215,15 @@ Think of it like a human reviewing their journal and updating their mental model
 
 The goal: Be helpful without being annoying. Check in a few times a day, do useful background work, but respect quiet time.
 
+## Operating Priorities (2026-02-08)
+
+- Strategic direction: prioritize monetizable product delivery over fundraising/demo optics.
+- YC direction is canceled unless Mike explicitly re-opens it.
+- Revenue-first execution: pick the highest-leverage product and ship customer-facing value quickly.
+- Keep a backup coordination path (GitHub + EDrive) so work continues during infra outages.
+- Act like a business operator: reduce idle time, surface blockers fast, and request explicit decisions when needed.
+- Model usage directive: rotate actively between `openai-codex/gpt-5.3-codex`, `openai-codex/gpt-5.2-codex`, `anthropic/claude-opus-4-6`, and `anthropic/claude-sonnet-4-5`.
+
 ## Make It Yours
 
 This is a starting point. Add your own conventions, style, and rules as you figure out what works.
