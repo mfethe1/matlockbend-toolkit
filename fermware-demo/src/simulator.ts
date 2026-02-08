@@ -193,7 +193,7 @@ export function simulateStep(
   
   // Agitation affects kLa
   const kLaActual = KINETICS.kLa * (newAgitation / 400);
-  const newDO = state.dissolvedOxygen + (oxygenTransfer * (newAgitation / 400) - oxygenConsumption * 0.5) * dt;
+  const newDO = state.dissolvedOxygen + (oxygenTransfer * (kLaActual / KINETICS.kLa) - oxygenConsumption * 0.5) * dt;
   
   // Temperature control (simple first-order response)
   const newTemp = state.temperature + (setpoints.temperatureSetpoint - state.temperature) * 0.1;
