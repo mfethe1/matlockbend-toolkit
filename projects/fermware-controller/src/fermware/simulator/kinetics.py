@@ -6,40 +6,62 @@ References:
 - Various papers on E. coli K-12 kinetics
 """
 
-from dataclasses import dataclass, field
-from typing import Protocol
 import math
+from dataclasses import dataclass
+from typing import Protocol
 
 
 @dataclass
 class KineticParameters:
-    """Parameters for microbial growth kinetics."""
-    
+    """Parameters for microbial growth kinetics.
+
+    We validate these at construction time to avoid silent nonsense (negative
+    yields/rates) propagating into simulations.
+    """
+
     # Monod parameters
     mu_max: float  # Maximum specific growth rate (1/h)
-    Ks: float      # Substrate saturation constant (g/L)
-    
+    Ks: float  # Substrate saturation constant (g/L)
+
     # Yield coefficients
-    Yxs: float     # Biomass yield on substrate (g cells / g substrate)
-    Yxo: float     # Biomass yield on oxygen (g cells / mol O2)
-    
+    Yxs: float  # Biomass yield on substrate (g cells / g substrate)
+    Yxo: float  # Biomass yield on oxygen (g cells / mol O2)
+
     # Maintenance
-    ms: float      # Maintenance coefficient (g substrate / g cells / h)
-    
+    ms: float  # Maintenance coefficient (g substrate / g cells / h)
+
     # Oxygen kinetics
-    Ko: float      # Oxygen saturation constant (% saturation)
-    
+    Ko: float  # Oxygen saturation constant (% saturation)
+
     # pH effects (optimal range)
     ph_opt: float  # Optimal pH
     ph_range: float  # Tolerance range (+/-)
-    
+
     # Temperature effects
     temp_opt: float  # Optimal temperature (°C)
     temp_range: float  # Tolerance range (+/-)
-    
+
     # Respiration
     qo2_max: float  # Max specific O2 uptake rate (mmol/g/h)
     qco2_max: float  # Max specific CO2 evolution rate (mmol/g/h)
+
+    def __post_init__(self) -> None:
+        _must_be_positive = {
+            "mu_max": self.mu_max,
+            "Ks": self.Ks,
+            "Yxs": self.Yxs,
+            "Yxo": self.Yxo,
+            "ms": self.ms,
+            "Ko": self.Ko,
+            "ph_range": self.ph_range,
+            "temp_range": self.temp_range,
+            "qo2_max": self.qo2_max,
+            "qco2_max": self.qco2_max,
+        }
+        bad = {k: v for k, v in _must_be_positive.items() if v <= 0}
+        if bad:
+            parts = ", ".join(f"{k}={v!r}" for k, v in sorted(bad.items()))
+            raise ValueError(f"KineticParameters must be > 0 ({parts})")
 
 
 class KineticsModel(Protocol):

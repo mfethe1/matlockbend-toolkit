@@ -1,6 +1,8 @@
 import math
 
-from fermware.simulator.kinetics import CHO, EColi
+import pytest
+
+from fermware.simulator.kinetics import CHO, EColi, KineticParameters
 
 
 def test_growth_rate_zero_when_no_substrate_or_o2():
@@ -53,3 +55,21 @@ def test_oxygen_and_co2_scale_with_activity():
 
     assert math.isclose(our_half, 0.5 * p.qo2_max * biomass, rel_tol=1e-9)
     assert math.isclose(cer_half, 0.5 * p.qco2_max * biomass, rel_tol=1e-9)
+
+
+def test_kinetic_parameters_validate_positive_fields():
+    with pytest.raises(ValueError):
+        KineticParameters(
+            mu_max=-0.1,
+            Ks=0.01,
+            Yxs=0.5,
+            Yxo=0.02,
+            ms=0.05,
+            Ko=10.0,
+            ph_opt=7.0,
+            ph_range=0.5,
+            temp_opt=37.0,
+            temp_range=2.0,
+            qo2_max=15.0,
+            qco2_max=18.0,
+        )
