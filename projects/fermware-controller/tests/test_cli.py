@@ -47,3 +47,25 @@ def test_sim_run_summary_json_is_valid() -> None:
     assert payload["actual_duration_hours"] >= payload["duration_hours"]
     assert payload["organism"] == "ecoli"
     assert "final" in payload
+
+
+def test_sim_run_jsonl_path_creates_parent_dirs(tmp_path) -> None:
+    out = tmp_path / "nested" / "sim" / "tags.jsonl"
+    result = runner.invoke(
+        fermware_app,
+        [
+            "sim",
+            "run",
+            "--duration-hours",
+            "0.001",
+            "--dt-seconds",
+            "1",
+            "--jsonl-path",
+            str(out),
+            "--seed",
+            "123",
+        ],
+    )
+    assert result.exit_code == 0
+    assert out.exists()
+    assert out.read_text(encoding="utf-8").strip() != ""

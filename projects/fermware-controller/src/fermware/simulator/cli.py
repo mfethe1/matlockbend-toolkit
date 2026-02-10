@@ -7,6 +7,7 @@ testing.
 from __future__ import annotations
 
 import json
+from pathlib import Path
 from typing import Optional
 
 import typer
@@ -65,7 +66,11 @@ def run(
     out_fh = None
     try:
         if jsonl_path:
-            out_fh = open(jsonl_path, "w", encoding="utf-8")
+            out_path = Path(jsonl_path)
+            # Convenience for demos/CI: create parent directories if missing.
+            if out_path.parent != Path("."):
+                out_path.parent.mkdir(parents=True, exist_ok=True)
+            out_fh = open(out_path, "w", encoding="utf-8")
 
         for _ in range(steps):
             sim.step()
