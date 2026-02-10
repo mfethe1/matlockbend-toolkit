@@ -79,7 +79,18 @@ RSYNC_FLAGS=(
   -a
   --delete
   --human-readable
-  --info=stats2,progress2
+)
+
+# macOS ships an older rsync (2.6.9) that does not support --info=stats2,progress2.
+# Prefer modern flags when available, but fall back gracefully.
+RSYNC_VERSION_STR="$(rsync --version 2>/dev/null | head -n 1 || true)"
+if echo "$RSYNC_VERSION_STR" | grep -Eq 'version 3\.'; then
+  RSYNC_FLAGS+=(--info=stats2,progress2)
+else
+  RSYNC_FLAGS+=(--progress --stats)
+fi
+
+RSYNC_FLAGS+=(
   --exclude 'node_modules/'
   --exclude '.venv/'
   --exclude 'venv/'
