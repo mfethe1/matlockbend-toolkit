@@ -73,5 +73,6 @@ target-version = "py311"
 line-length = 100
 
 [tool.pytest.ini_options]
-asyncio_mode = "auto"
+# Note: we avoid pytest-asyncio-specific settings here to prevent warnings
+# in environments where the plugin isn't installed.
 testpaths = ["tests"]
