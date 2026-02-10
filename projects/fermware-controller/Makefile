@@ -1,4 +1,4 @@
-.PHONY: help dev test lint format clean
+.PHONY: help dev test lint format typecheck clean
 
 help: ## Show targets
 	@grep -E '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "%-12s %s\n", $$1, $$2}'
@@ -16,6 +16,9 @@ lint: ## Run ruff (no auto-fix)
 format: ## Auto-fix + format with ruff
 	ruff check . --fix
 	ruff format .
+
+typecheck: ## Run mypy
+	mypy src
 
 clean: ## Remove caches/build artifacts
 	rm -rf .pytest_cache .ruff_cache .mypy_cache htmlcov .coverage build dist *.egg-info

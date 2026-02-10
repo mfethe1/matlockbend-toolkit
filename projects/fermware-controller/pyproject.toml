@@ -72,6 +72,13 @@ packages = ["src/fermware"]
 target-version = "py311"
 line-length = 100
 
+[tool.mypy]
+python_version = "3.11"
+warn_return_any = true
+warn_unused_configs = true
+# This is an early-stage codebase; keep mypy usable without chasing third-party stubs.
+ignore_missing_imports = true
+
 [tool.pytest.ini_options]
 # Note: we avoid pytest-asyncio-specific settings here to prevent warnings
 # in environments where the plugin isn't installed.
