@@ -51,6 +51,26 @@ function App() {
   const [speed, setSpeed] = useState(10); // Simulation speed multiplier
   const intervalRef = useRef<number | null>(null);
 
+  const demoRequestHref =
+    'mailto:michael.fethe@protelynx.ai' +
+    `?subject=${encodeURIComponent('FermWare Demo Request')}` +
+    `&body=${encodeURIComponent(
+      [
+        'Hi Mike,',
+        '',
+        'I would like a FermWare demo.',
+        '',
+        'Company / Lab:',
+        'Process (organism + product):',
+        'Scale (L):',
+        'What are you trying to optimize?',
+        '',
+        'Best contact info + times:',
+        '',
+        'Thanks!',
+      ].join('\n'),
+    )}`;
+
   // Avoid restarting the simulation interval on every setpoint change.
   // (Before: the useEffect depended on `setpoints`, which recreated the interval
   // on every UI tweak; this is noticeable/janky at higher sim speeds.)
@@ -126,7 +146,7 @@ function App() {
           
           <div className="flex items-center gap-4">
             <a
-              href="mailto:michael.fethe@protelynx.ai?subject=FermWare%20Demo%20Request"
+              href={demoRequestHref}
               className="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-emerald-500/40 text-emerald-300 hover:bg-emerald-500/10 transition"
             >
               Request a Demo
@@ -463,7 +483,7 @@ function App() {
           <p className="mt-3">
             <a
               className="text-emerald-300 hover:text-emerald-200 underline underline-offset-4"
-              href="mailto:michael.fethe@protelynx.ai?subject=FermWare%20Demo%20Request"
+              href={demoRequestHref}
             >
               Want this for your bioprocess? Request a demo.
             </a>

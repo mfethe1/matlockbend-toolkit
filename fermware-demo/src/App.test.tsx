@@ -10,6 +10,8 @@ describe('FermWare demo app', () => {
     const cta = screen.getByRole('link', { name: /^request a demo$/i });
     expect(cta).toBeInTheDocument();
     expect(cta).toHaveAttribute('href', expect.stringContaining('mailto:michael.fethe@protelynx.ai'));
+    expect(cta).toHaveAttribute('href', expect.stringContaining('subject=FermWare%20Demo%20Request'));
+    expect(cta).toHaveAttribute('href', expect.stringContaining('body='));
   });
 
   it('formats elapsed time without ever rendering H:60', () => {
