@@ -78,11 +78,13 @@ class BioreactorSimulator:
         initial_state: Optional[BioreactorState] = None,
         setpoints: Optional[ControllerSetpoints] = None,
         dt_seconds: float = 1.0,
+        rng: Optional[random.Random] = None,
     ):
         self.kinetics = kinetics or EColi()
         self.state = initial_state or BioreactorState(timestamp=datetime.now())
         self.setpoints = setpoints or ControllerSetpoints()
         self.dt = dt_seconds / 3600.0  # Convert to hours for kinetics
+        self.rng = rng or random.Random()
         
         # Controller states (for PID)
         self._do_integral = 0.0
@@ -92,10 +94,22 @@ class BioreactorSimulator:
         # Noise parameters
         self.noise_level = 0.02  # 2% noise on measurements
     
-    def _add_noise(self, value: float, level: Optional[float] = None) -> float:
-        """Add realistic measurement noise."""
+    def _add_noise(
+        self,
+        value: float,
+        level: Optional[float] = None,
+        *,
+        min_value: Optional[float] = None,
+        max_value: Optional[float] = None,
+    ) -> float:
+        """Add realistic measurement noise, with optional physical bounds."""
         noise = level if level is not None else self.noise_level
-        return value * (1.0 + random.gauss(0, noise))
+        noisy = value * (1.0 + self.rng.gauss(0, noise))
+        if min_value is not None:
+            noisy = max(min_value, noisy)
+        if max_value is not None:
+            noisy = min(max_value, noisy)
+        return noisy
     
     def _do_cascade_control(self) -> float:
         """
@@ -221,7 +235,7 @@ class BioreactorSimulator:
         s.agitation = self._do_cascade_control()
         
         # Temperature control (assume perfect)
-        s.temperature = sp.temp_setpoint + random.gauss(0, 0.1)
+        s.temperature = sp.temp_setpoint + self.rng.gauss(0, 0.1)
         
         # Update time
         s.batch_age_hours += self.dt
@@ -242,18 +256,18 @@ class BioreactorSimulator:
         
         return {
             # Process variables (with noise)
-            "PV.pH": self._add_noise(s.ph, 0.01),
-            "PV.DO": self._add_noise(s.dissolved_oxygen, 0.02),
-            "PV.Temperature": self._add_noise(s.temperature, 0.005),
-            "PV.Agitation": self._add_noise(s.agitation, 0.01),
-            "PV.Airflow": self._add_noise(s.airflow, 0.02),
+            "PV.pH": self._add_noise(s.ph, 0.01, min_value=0.0, max_value=14.0),
+            "PV.DO": self._add_noise(s.dissolved_oxygen, 0.02, min_value=0.0, max_value=100.0),
+            "PV.Temperature": self._add_noise(s.temperature, 0.005, min_value=0.0, max_value=100.0),
+            "PV.Agitation": self._add_noise(s.agitation, 0.01, min_value=0.0, max_value=2000.0),
+            "PV.Airflow": self._add_noise(s.airflow, 0.02, min_value=0.0, max_value=20.0),
             
             # Calculated values
-            "CALC.Biomass": self._add_noise(s.biomass, 0.05),
-            "CALC.Substrate": self._add_noise(s.substrate, 0.03),
-            "CALC.OUR": self._add_noise(s.our, 0.03),
-            "CALC.CER": self._add_noise(s.cer, 0.03),
-            "CALC.RQ": self._add_noise(s.cer / s.our if s.our > 0 else 0, 0.05),
+            "CALC.Biomass": self._add_noise(s.biomass, 0.05, min_value=0.0),
+            "CALC.Substrate": self._add_noise(s.substrate, 0.03, min_value=0.0),
+            "CALC.OUR": self._add_noise(s.our, 0.03, min_value=0.0),
+            "CALC.CER": self._add_noise(s.cer, 0.03, min_value=0.0),
+            "CALC.RQ": self._add_noise(s.cer / s.our if s.our > 0 else 0, 0.05, min_value=0.0, max_value=5.0),
             
             # Status
             "STATUS.Volume": s.volume,
