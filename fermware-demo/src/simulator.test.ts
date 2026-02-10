@@ -56,4 +56,18 @@ describe('fermentation simulator', () => {
     expect(next.carbonDioxideEvolution).toBeCloseTo(next.oxygenUptakeRate, 6);
     expect(next.respiratoryQuotient).toBeCloseTo(1.0, 6);
   });
+
+  it('applies induction growth penalty based on time even if setpoints.induced is false', () => {
+    const setpoints = createDefaultSetpoints();
+
+    // Put the system just after induction time, but do NOT mutate setpoints.induced.
+    const state = createInitialState();
+    state.time = setpoints.inductionTime + 0.01;
+
+    const nextTimeBased = simulateStep(state, setpoints, 0.1, rng);
+    const nextExplicitInduced = simulateStep(state, { ...setpoints, induced: true }, 0.1, rng);
+
+    // If induction is derived from time correctly, these should match closely.
+    expect(nextTimeBased.biomass).toBeCloseTo(nextExplicitInduced.biomass, 10);
+  });
 });

@@ -114,8 +114,9 @@ function calculateMu(state: FermentationState, setpoints: ControlSetpoints): num
   const acetateEff = acetateInhibition(acetate);
   const oxygenLimitation = dissolvedOxygen > 10 ? 1 : dissolvedOxygen / 10;
 
-  // Post-induction growth reduction
-  const inductionPenalty = setpoints.induced ? 0.3 : 1.0;
+  // Post-induction growth reduction (treat as induced once we cross inductionTime)
+  const induced = setpoints.induced || state.time >= setpoints.inductionTime;
+  const inductionPenalty = induced ? 0.3 : 1.0;
 
   return (
     KINETICS.muMax * substrateEffect * tempEff * pHEff * acetateEff * oxygenLimitation * inductionPenalty
@@ -178,11 +179,8 @@ export function simulateStep(
 
   // Product formation (only after induction)
   let newProduct = state.productTiter;
-  let newInduced = setpoints.induced;
-  if (state.time >= setpoints.inductionTime && !setpoints.induced) {
-    newInduced = true;
-  }
-  if (newInduced) {
+  const induced = setpoints.induced || state.time >= setpoints.inductionTime;
+  if (induced) {
     const qp = 0.05 * (1 - newProduct / 10); // Product formation with feedback inhibition
     newProduct += qp * state.biomass * dt;
   }
