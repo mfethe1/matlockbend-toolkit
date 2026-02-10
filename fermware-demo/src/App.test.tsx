@@ -1,0 +1,13 @@
+import { render, screen } from '@testing-library/react';
+import App from './App';
+
+describe('FermWare demo app', () => {
+  it('shows the primary demo request CTA in the header', () => {
+    render(<App />);
+
+    // There are multiple "request a demo" links on the page; assert the header CTA exists.
+    const cta = screen.getByRole('link', { name: /^request a demo$/i });
+    expect(cta).toBeInTheDocument();
+    expect(cta).toHaveAttribute('href', expect.stringContaining('mailto:michael.fethe@protelynx.ai'));
+  });
+});
