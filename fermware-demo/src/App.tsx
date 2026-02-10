@@ -43,20 +43,10 @@ export function formatElapsedTime(hours: number) {
   return `${h}:${m.toString().padStart(2, '0')}`;
 }
 
-function App() {
-  // Create ONE initial state instance so the displayed metrics and charts start in sync.
-  const [initialState] = useState<FermentationState>(() => createInitialState());
-
-  const [state, setState] = useState<FermentationState>(initialState);
-  const [setpoints, setSetpoints] = useState<ControlSetpoints>(createDefaultSetpoints());
-  // Seed charts with the initial state so the UI isn't blank before the first tick.
-  const [history, setHistory] = useState<FermentationState[]>(() => [initialState]);
-  const [running, setRunning] = useState(false);
-  const [speed, setSpeed] = useState(10); // Simulation speed multiplier
-  const intervalRef = useRef<number | null>(null);
-
-  const demoRequestHref =
-    'mailto:michael.fethe@protelynx.ai' +
+export function buildDemoRequestHref(email: string) {
+  const normalizedEmail = email.trim();
+  return (
+    `mailto:${normalizedEmail}` +
     `?subject=${encodeURIComponent('FermWare Demo Request')}` +
     `&body=${encodeURIComponent(
       [
@@ -73,7 +63,26 @@ function App() {
         '',
         'Thanks!',
       ].join('\n'),
-    )}`;
+    )}`
+  );
+}
+
+function App() {
+  // Create ONE initial state instance so the displayed metrics and charts start in sync.
+  const [initialState] = useState<FermentationState>(() => createInitialState());
+
+  const [state, setState] = useState<FermentationState>(initialState);
+  const [setpoints, setSetpoints] = useState<ControlSetpoints>(createDefaultSetpoints());
+  // Seed charts with the initial state so the UI isn't blank before the first tick.
+  const [history, setHistory] = useState<FermentationState[]>(() => [initialState]);
+  const [running, setRunning] = useState(false);
+  const [speed, setSpeed] = useState(10); // Simulation speed multiplier
+  const intervalRef = useRef<number | null>(null);
+
+  const contactEmail =
+    (import.meta.env.VITE_DEMO_CONTACT_EMAIL as string | undefined) ??
+    'michael.fethe@protelynx.ai';
+  const demoRequestHref = buildDemoRequestHref(contactEmail);
 
   // Avoid restarting the simulation interval on every setpoint change.
   // (Before: the useEffect depended on `setpoints`, which recreated the interval
