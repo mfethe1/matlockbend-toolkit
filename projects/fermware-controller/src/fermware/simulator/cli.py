@@ -56,7 +56,10 @@ def run(
 
     sim = BioreactorSimulator(kinetics=kinetics, dt_seconds=dt_seconds, rng=rng)
 
-    steps = int(duration_hours * 3600 / dt_seconds)
+    import math
+
+    # Use ceil so we simulate *at least* the requested duration.
+    steps = max(1, math.ceil(duration_hours * 3600 / dt_seconds))
     last = None
 
     out_fh = None
@@ -83,6 +86,7 @@ def run(
                 {
                     "steps": steps,
                     "duration_hours": duration_hours,
+                    "actual_duration_hours": steps * dt_seconds / 3600,
                     "dt_seconds": dt_seconds,
                     "organism": org,
                     "final": last,
@@ -93,7 +97,7 @@ def run(
 
     if not jsonl and not jsonl_path:
         typer.echo(
-            f"Simulated {steps} steps ({duration_hours:g}h @ {dt_seconds:g}s). "
+            f"Simulated {steps} steps (~{steps * dt_seconds / 3600:g}h; requested {duration_hours:g}h @ {dt_seconds:g}s). "
             f"Final phase={last['STATUS.Phase'] if last else 'n/a'}, "
             f"biomass={last['CALC.Biomass'] if last else 'n/a'}"
         )

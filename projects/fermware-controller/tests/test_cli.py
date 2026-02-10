@@ -26,7 +26,7 @@ def test_fermware_version() -> None:
 
 
 def test_sim_run_summary_json_is_valid() -> None:
-    # Small/fast run: 0.001h = 3.6s, dt=1s => 3 steps.
+    # Small/fast run: 0.001h = 3.6s, dt=1s => ceil => 4 steps.
     result = runner.invoke(
         fermware_app,
         [
@@ -43,6 +43,7 @@ def test_sim_run_summary_json_is_valid() -> None:
     )
     assert result.exit_code == 0
     payload = json.loads(result.stdout)
-    assert payload["steps"] == 3
+    assert payload["steps"] == 4
+    assert payload["actual_duration_hours"] >= payload["duration_hours"]
     assert payload["organism"] == "ecoli"
     assert "final" in payload
