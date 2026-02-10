@@ -49,6 +49,19 @@ cd ~/agent_coordination
 
 Notes land in `./progress/YYYY-MM-DD-HHMM-<project>-sprint.md`.
 
+## Speeding up EDrive repos (SMB is slow)
+
+Git operations directly on EDrive can be painfully slow. Sync a working copy to your local disk:
+
+```bash
+cd ~/agent_coordination
+./scripts/sync-edrive-repo.sh JiraFlow
+# ./scripts/sync-edrive-repo.sh FermWare
+# ./scripts/sync-edrive-repo.sh NexusOS
+```
+
+Local copies land in `~/local-repos/`.
+
 ## Setup
 
 **Macklemore (Mac):**
