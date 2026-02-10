@@ -233,7 +233,8 @@ export function simulateStep(
     volume: newVolume,
     oxygenUptakeRate: OUR,
     carbonDioxideEvolution: CER,
-    respiratoryQuotient: CER / (OUR || 1),
+    // Avoid distorting RQ at low OUR; only guard the true divide-by-zero case
+    respiratoryQuotient: OUR > 1e-9 ? CER / OUR : 0,
   };
 }
 

@@ -57,6 +57,23 @@ describe('fermentation simulator', () => {
     expect(next.respiratoryQuotient).toBeCloseTo(1.0, 6);
   });
 
+  it('computes RQ correctly even when OUR is < 1 mmol/L/h', () => {
+    const setpoints = createDefaultSetpoints();
+    const state = createInitialState();
+
+    // Make OUR small but non-zero
+    state.biomass = 0.02;
+
+    const next = simulateStep(state, setpoints, 0.1, rng);
+
+    expect(next.oxygenUptakeRate).toBeGreaterThan(0);
+    expect(next.oxygenUptakeRate).toBeLessThan(1);
+
+    // With deterministic rng()=0.5, CER==OUR so RQ must still be 1
+    expect(next.carbonDioxideEvolution).toBeCloseTo(next.oxygenUptakeRate, 6);
+    expect(next.respiratoryQuotient).toBeCloseTo(1.0, 6);
+  });
+
   it('applies induction growth penalty based on time even if setpoints.induced is false', () => {
     const setpoints = createDefaultSetpoints();
 
