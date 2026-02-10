@@ -46,7 +46,8 @@ export function formatElapsedTime(hours: number) {
 function App() {
   const [state, setState] = useState<FermentationState>(createInitialState());
   const [setpoints, setSetpoints] = useState<ControlSetpoints>(createDefaultSetpoints());
-  const [history, setHistory] = useState<FermentationState[]>([]);
+  // Seed charts with the initial state so the UI isn't blank before the first tick.
+  const [history, setHistory] = useState<FermentationState[]>(() => [createInitialState()]);
   const [running, setRunning] = useState(false);
   const [speed, setSpeed] = useState(10); // Simulation speed multiplier
   const intervalRef = useRef<number | null>(null);
@@ -108,9 +109,10 @@ function App() {
 
   const reset = useCallback(() => {
     setRunning(false);
-    setState(createInitialState());
+    const initial = createInitialState();
+    setState(initial);
     setSetpoints(createDefaultSetpoints());
-    setHistory([]);
+    setHistory([initial]);
   }, []);
 
 
