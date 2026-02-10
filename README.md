@@ -36,6 +36,19 @@ agent-coordination/
 - Push updates regularly
 - Sync back to EDrive when it reconnects
 
+## Sprint Notes (15-minute shipping)
+
+Create a standardized progress note:
+
+```bash
+cd ~/agent_coordination
+./scripts/new-sprint-note.sh JiraFlow "<objective>"
+# or open it immediately:
+./scripts/new-sprint-note.sh --open FermWare "<objective>"
+```
+
+Notes land in `./progress/YYYY-MM-DD-HHMM-<project>-sprint.md`.
+
 ## Setup
 
 **Macklemore (Mac):**

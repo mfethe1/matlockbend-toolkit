@@ -6,11 +6,31 @@ set -euo pipefail
 #   ./scripts/new-sprint-note.sh FermWare "Add ruff pre-commit" 
 #   ./scripts/new-sprint-note.sh JiraFlow
 
+open_after=false
+
+# Flags:
+#   --open / -o   Open the created note in $EDITOR (or vi fallback)
+while [[ $# -gt 0 ]]; do
+  case "$1" in
+    --open|-o)
+      open_after=true
+      shift
+      ;;
+    --help|-h)
+      echo "Usage: $0 [--open|-o] <ProjectName> [Objective]" >&2
+      exit 0
+      ;;
+    *)
+      break
+      ;;
+  esac
+done
+
 project="${1:-}"
 objective="${2:-}"
 
 if [[ -z "$project" ]]; then
-  echo "Usage: $0 <ProjectName> [Objective]" >&2
+  echo "Usage: $0 [--open|-o] <ProjectName> [Objective]" >&2
   exit 2
 fi
 
@@ -50,3 +70,8 @@ ${objective:-TBD}
 NOTE
 
 echo "$out"
+
+if [[ "$open_after" == "true" ]]; then
+  editor="${EDITOR:-vi}"
+  "$editor" "$out"
+fi
