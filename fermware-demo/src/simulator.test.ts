@@ -33,6 +33,9 @@ describe('fermentation simulator', () => {
     expect(next.time).toBeCloseTo(state.time + 0.1, 6);
 
     // Bounds enforced by clamp()
+    expect(next.temperature).toBeGreaterThanOrEqual(20);
+    expect(next.temperature).toBeLessThanOrEqual(45);
+
     expect(next.pH).toBeGreaterThanOrEqual(6);
     expect(next.pH).toBeLessThanOrEqual(8);
 

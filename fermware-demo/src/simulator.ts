@@ -220,7 +220,8 @@ export function simulateStep(
 
   return {
     time: state.time + dt,
-    temperature: newTemp + (rng() - 0.5) * 0.1, // Add noise
+    // Keep temperature in a physically plausible range even with measurement noise
+    temperature: clamp(newTemp + (rng() - 0.5) * 0.1, 20, 45), // Add noise
     pH: clamp(newPH + (rng() - 0.5) * 0.02, 6, 8),
     dissolvedOxygen: clamp(newDO + (rng() - 0.5) * 2, 0, 100),
     agitation: newAgitation,
