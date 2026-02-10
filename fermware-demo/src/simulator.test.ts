@@ -1,0 +1,51 @@
+import { describe, expect, it } from 'vitest';
+
+import {
+  createDefaultSetpoints,
+  createInitialState,
+  generateBatchProfile,
+  simulateStep,
+  type ControlSetpoints,
+} from './simulator';
+
+// Deterministic RNG for tests
+const rng = () => 0.5;
+
+describe('fermentation simulator', () => {
+  it("generateBatchProfile does not mutate caller's setpoints", () => {
+    const setpoints: ControlSetpoints = createDefaultSetpoints();
+    const before = { ...setpoints };
+
+    // Ensure it can run and returns a non-empty profile
+    const profile = generateBatchProfile(1, setpoints, rng);
+    expect(profile.length).toBeGreaterThan(0);
+
+    // Critical: caller object should be unchanged
+    expect(setpoints).toEqual(before);
+  });
+
+  it('simulateStep advances time and keeps key state variables within physical bounds', () => {
+    const setpoints = createDefaultSetpoints();
+    const state = createInitialState();
+
+    const next = simulateStep(state, setpoints, 0.1, rng);
+
+    expect(next.time).toBeCloseTo(state.time + 0.1, 6);
+
+    // Bounds enforced by clamp()
+    expect(next.pH).toBeGreaterThanOrEqual(6);
+    expect(next.pH).toBeLessThanOrEqual(8);
+
+    expect(next.dissolvedOxygen).toBeGreaterThanOrEqual(0);
+    expect(next.dissolvedOxygen).toBeLessThanOrEqual(100);
+
+    // Non-negative concentrations/titers
+    expect(next.glucose).toBeGreaterThanOrEqual(0);
+    expect(next.acetate).toBeGreaterThanOrEqual(0);
+    expect(next.productTiter).toBeGreaterThanOrEqual(0);
+
+    // Positive volume/biomass
+    expect(next.volume).toBeGreaterThan(0);
+    expect(next.biomass).toBeGreaterThan(0);
+  });
+});
