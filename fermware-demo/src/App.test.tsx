@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { render, screen } from '@testing-library/react';
-import App from './App';
+import App, { formatElapsedTime } from './App';
 
 describe('FermWare demo app', () => {
   it('shows the primary demo request CTA in the header', () => {
@@ -10,5 +10,13 @@ describe('FermWare demo app', () => {
     const cta = screen.getByRole('link', { name: /^request a demo$/i });
     expect(cta).toBeInTheDocument();
     expect(cta).toHaveAttribute('href', expect.stringContaining('mailto:michael.fethe@protelynx.ai'));
+  });
+
+  it('formats elapsed time without ever rendering H:60', () => {
+    expect(formatElapsedTime(1)).toBe('1:00');
+    expect(formatElapsedTime(1.5)).toBe('1:30');
+
+    // rounding edge case: 1.999h should round to 2:00, not 1:60
+    expect(formatElapsedTime(1.999)).toBe('2:00');
   });
 });

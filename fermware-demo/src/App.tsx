@@ -35,6 +35,14 @@ import {
 } from './simulator';
 import './index.css';
 
+export function formatElapsedTime(hours: number) {
+  // Convert via total minutes so we never display "H:60" when rounding.
+  const totalMinutes = Math.max(0, Math.round(hours * 60));
+  const h = Math.floor(totalMinutes / 60);
+  const m = totalMinutes % 60;
+  return `${h}:${m.toString().padStart(2, '0')}`;
+}
+
 function App() {
   const [state, setState] = useState<FermentationState>(createInitialState());
   const [setpoints, setSetpoints] = useState<ControlSetpoints>(createDefaultSetpoints());
@@ -85,11 +93,6 @@ function App() {
     setHistory([]);
   }, []);
 
-  const formatTime = (hours: number) => {
-    const h = Math.floor(hours);
-    const m = Math.round((hours - h) * 60);
-    return `${h}:${m.toString().padStart(2, '0')}`;
-  };
 
   // Alerts based on state
   const alerts: { type: 'warning' | 'danger' | 'info'; message: string }[] = [];
@@ -131,7 +134,7 @@ function App() {
             <div className="text-right">
               <p className="text-sm text-gray-400">Elapsed Time</p>
               <p className="text-2xl font-mono font-bold text-emerald-400">
-                {formatTime(state.time)} h
+                {formatElapsedTime(state.time)} h
               </p>
             </div>
             
