@@ -24,6 +24,15 @@ def test_simulator_cli_runs_and_prints_summary():
     assert "Simulated" in result.stdout
 
 
+def test_simulator_is_exposed_under_main_cli():
+    result = runner.invoke(
+        fermware_app,
+        ["sim", "run", "--duration-hours", "0.001", "--dt-seconds", "1", "--seed", "0"],
+    )
+    assert result.exit_code == 0
+    assert "Simulated" in result.stdout
+
+
 def test_simulator_cli_rejects_unknown_organism():
     result = runner.invoke(
         sim_app,

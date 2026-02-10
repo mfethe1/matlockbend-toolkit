@@ -12,8 +12,13 @@ from __future__ import annotations
 import typer
 
 from . import __version__
+from .simulator.cli import app as simulator_app
 
 app = typer.Typer(add_completion=False, help="FermWare Controller CLI")
+
+# Nest simulator commands under the main CLI so users can run:
+#   fermware sim run ...
+app.add_typer(simulator_app, name="sim", help="Fermentation simulator commands")
 
 
 @app.callback(invoke_without_command=True)
