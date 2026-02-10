@@ -7,10 +7,9 @@ Simulates a fed-batch fermentation with:
 - Realistic noise and disturbances
 """
 
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from datetime import datetime, timedelta
 from typing import Optional
-import math
 import random
 
 from .kinetics import MonodKinetics, EColi
@@ -89,7 +88,6 @@ class BioreactorSimulator:
         # Controller states (for PID)
         self._do_integral = 0.0
         self._do_last_error = 0.0
-        self._ph_integral = 0.0
         
         # Noise parameters
         self.noise_level = 0.02  # 2% noise on measurements
