@@ -22,3 +22,12 @@ def test_simulator_cli_runs_and_prints_summary():
     result = runner.invoke(sim_app, ["--duration-hours", "0.001", "--dt-seconds", "1", "--seed", "0"])
     assert result.exit_code == 0
     assert "Simulated" in result.stdout
+
+
+def test_simulator_cli_rejects_unknown_organism():
+    result = runner.invoke(
+        sim_app,
+        ["--duration-hours", "0.001", "--dt-seconds", "1", "--organism", "unknown"],
+    )
+    assert result.exit_code != 0
+    assert "organism must be one of" in result.stdout + result.stderr

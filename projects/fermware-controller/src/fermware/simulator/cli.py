@@ -26,7 +26,13 @@ def run(
     seed: Optional[int] = typer.Option(None, help="RNG seed for reproducible outputs"),
 ):
     """Run a fermentation simulation."""
-    kinetics = EColi() if organism.lower() == "ecoli" else CHO()
+    org = organism.lower().strip()
+    if org == "ecoli":
+        kinetics = EColi()
+    elif org == "cho":
+        kinetics = CHO()
+    else:
+        raise typer.BadParameter("organism must be one of: ecoli, cho")
     rng = None
     if seed is not None:
         import random
