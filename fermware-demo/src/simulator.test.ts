@@ -47,5 +47,13 @@ describe('fermentation simulator', () => {
     // Positive volume/biomass
     expect(next.volume).toBeGreaterThan(0);
     expect(next.biomass).toBeGreaterThan(0);
+
+    // OUR/CER units sanity check (mmol/L/h scale)
+    expect(next.oxygenUptakeRate).toBeGreaterThan(0.5);
+    expect(next.oxygenUptakeRate).toBeLessThan(50);
+
+    // With deterministic rng()=0.5, CER==OUR and RQ==1
+    expect(next.carbonDioxideEvolution).toBeCloseTo(next.oxygenUptakeRate, 6);
+    expect(next.respiratoryQuotient).toBeCloseTo(1.0, 6);
   });
 });

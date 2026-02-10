@@ -216,7 +216,8 @@ export function simulateStep(
   const newVolume = state.volume + (feedRate * dt) / 500; // 500 g/L feed concentration
 
   // OUR and CER calculations
-  const OUR = (oxygenConsumption * 32) / 1000; // Convert to mmol/L/h
+  // oxygenConsumption is already in mmol/L/h (qO2Max is mmol/g/h and biomass is g/L)
+  const OUR = oxygenConsumption;
   const CER = OUR * (0.9 + rng() * 0.2); // RQ around 1
 
   return {
