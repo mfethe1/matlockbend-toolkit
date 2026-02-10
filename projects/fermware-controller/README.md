@@ -18,7 +18,11 @@ make test
 
 ```bash
 source .venv/bin/activate
+# Either:
+make precommit
+# Or:
 pre-commit install
+
 pre-commit run --all-files
 ```
 

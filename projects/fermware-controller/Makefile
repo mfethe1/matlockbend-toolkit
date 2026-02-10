@@ -1,4 +1,4 @@
-.PHONY: help venv bootstrap dev test lint format typecheck clean
+.PHONY: help venv bootstrap dev test lint format typecheck precommit clean
 
 # Default to python3 because many macOS installs no longer ship a `python` shim.
 # Override like: make PYTHON=.venv/bin/python test
@@ -35,6 +35,9 @@ format: ## Auto-fix + format with ruff
 
 typecheck: ## Run mypy
 	$(PYTHON) -m mypy src
+
+precommit: ## Install pre-commit hooks into .git/hooks
+	$(PYTHON) -m pre_commit install
 
 clean: ## Remove caches/build artifacts
 	rm -rf .pytest_cache .ruff_cache .mypy_cache htmlcov .coverage build dist *.egg-info
