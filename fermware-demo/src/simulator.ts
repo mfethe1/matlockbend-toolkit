@@ -30,6 +30,8 @@ export interface ControlSetpoints {
   induced: boolean;
 }
 
+export type Rng = () => number;
+
 // Monod kinetics parameters for E. coli
 const KINETICS = {
   muMax: 0.7, // Maximum specific growth rate (1/h)
@@ -102,63 +104,69 @@ function acetateInhibition(acetate: number): number {
 // Calculate specific growth rate using Monod with inhibition
 function calculateMu(state: FermentationState, setpoints: ControlSetpoints): number {
   const { glucose, acetate, temperature, pH, dissolvedOxygen } = state;
-  
+
   // Monod with substrate inhibition
   const substrateEffect = glucose / (KINETICS.Ks + glucose + (glucose * glucose) / KINETICS.Ki);
-  
+
   // Environmental effects
   const tempEff = temperatureEffect(temperature);
   const pHEff = pHEffect(pH);
   const acetateEff = acetateInhibition(acetate);
   const oxygenLimitation = dissolvedOxygen > 10 ? 1 : dissolvedOxygen / 10;
-  
+
   // Post-induction growth reduction
   const inductionPenalty = setpoints.induced ? 0.3 : 1.0;
-  
-  return KINETICS.muMax * substrateEffect * tempEff * pHEff * acetateEff * oxygenLimitation * inductionPenalty;
+
+  return (
+    KINETICS.muMax * substrateEffect * tempEff * pHEff * acetateEff * oxygenLimitation * inductionPenalty
+  );
 }
 
 // Calculate feed rate based on strategy
 function calculateFeedRate(state: FermentationState, setpoints: ControlSetpoints): number {
   if (setpoints.feedingStrategy === 'batch') return 0;
-  
+
   // Start feeding when glucose drops below 5 g/L
   if (state.glucose > 5) return 0;
-  
+
   const { biomass, volume } = state;
-  
+
   if (setpoints.feedingStrategy === 'exponential') {
     // Exponential feeding to maintain constant mu
     const targetMu = 0.2; // Reduced growth rate for fed-batch
     return (targetMu / KINETICS.Yxs + KINETICS.ms) * biomass * volume;
   }
-  
+
   // Linear fed-batch
   const baseFeed = 5 + state.time * 0.5; // Ramp up over time
   return Math.min(baseFeed, 50); // Cap at 50 g/h
 }
 
+function clamp(value: number, min: number, max: number): number {
+  return Math.max(min, Math.min(max, value));
+}
+
 // Simulate one time step
 export function simulateStep(
-  state: FermentationState, 
+  state: FermentationState,
   setpoints: ControlSetpoints,
-  dt: number = 0.05 // hours
+  dt: number = 0.05, // hours
+  rng: Rng = Math.random
 ): FermentationState {
   const mu = calculateMu(state, setpoints);
   const feedRate = calculateFeedRate(state, setpoints);
-  
+
   // Biomass growth
   const dX = mu * state.biomass * dt;
   const newBiomass = state.biomass + dX;
-  
+
   // Glucose consumption (growth + maintenance + overflow)
   const glucoseForGrowth = dX / KINETICS.Yxs;
   const glucoseForMaintenance = KINETICS.ms * state.biomass * dt;
   const glucoseFromFeed = (feedRate * dt) / state.volume;
-  
-  let newGlucose = state.glucose - glucoseForGrowth - glucoseForMaintenance + glucoseFromFeed;
-  newGlucose = Math.max(0, newGlucose);
-  
+
+  const newGlucose = Math.max(0, state.glucose - glucoseForGrowth - glucoseForMaintenance + glucoseFromFeed);
+
   // Acetate production (overflow metabolism when glucose > 1 g/L and high growth)
   let newAcetate = state.acetate;
   if (state.glucose > 1 && mu > 0.4) {
@@ -167,7 +175,7 @@ export function simulateStep(
     // Acetate consumption when glucose limited
     newAcetate = Math.max(0, newAcetate - 0.05 * state.biomass * dt);
   }
-  
+
   // Product formation (only after induction)
   let newProduct = state.productTiter;
   let newInduced = setpoints.induced;
@@ -178,11 +186,11 @@ export function simulateStep(
     const qp = 0.05 * (1 - newProduct / 10); // Product formation with feedback inhibition
     newProduct += qp * state.biomass * dt;
   }
-  
+
   // Oxygen dynamics
   const oxygenConsumption = KINETICS.qO2Max * state.biomass * (mu / KINETICS.muMax);
   const oxygenTransfer = KINETICS.kLa * (100 - state.dissolvedOxygen) / 100;
-  
+
   // DO control via agitation cascade
   let newAgitation = state.agitation;
   if (state.dissolvedOxygen < setpoints.doSetpoint - 5) {
@@ -190,30 +198,32 @@ export function simulateStep(
   } else if (state.dissolvedOxygen > setpoints.doSetpoint + 10) {
     newAgitation = Math.max(setpoints.agitationMin, state.agitation - 10);
   }
-  
+
   // Agitation affects kLa
   const kLaActual = KINETICS.kLa * (newAgitation / 400);
-  const newDO = state.dissolvedOxygen + (oxygenTransfer * (kLaActual / KINETICS.kLa) - oxygenConsumption * 0.5) * dt;
-  
+  const newDO =
+    state.dissolvedOxygen +
+    (oxygenTransfer * (kLaActual / KINETICS.kLa) - oxygenConsumption * 0.5) * dt;
+
   // Temperature control (simple first-order response)
   const newTemp = state.temperature + (setpoints.temperatureSetpoint - state.temperature) * 0.1;
-  
+
   // pH drift (acidification from growth, base addition)
   let newPH = state.pH - 0.01 * dX; // Growth causes acidification
   newPH = newPH + (setpoints.pHSetpoint - newPH) * 0.2; // pH control
-  
+
   // Volume increase from feeding
   const newVolume = state.volume + (feedRate * dt) / 500; // 500 g/L feed concentration
-  
+
   // OUR and CER calculations
-  const OUR = oxygenConsumption * 32 / 1000; // Convert to mmol/L/h
-  const CER = OUR * (0.9 + Math.random() * 0.2); // RQ around 1
-  
+  const OUR = (oxygenConsumption * 32) / 1000; // Convert to mmol/L/h
+  const CER = OUR * (0.9 + rng() * 0.2); // RQ around 1
+
   return {
     time: state.time + dt,
-    temperature: newTemp + (Math.random() - 0.5) * 0.1, // Add noise
-    pH: Math.max(6, Math.min(8, newPH + (Math.random() - 0.5) * 0.02)),
-    dissolvedOxygen: Math.max(0, Math.min(100, newDO + (Math.random() - 0.5) * 2)),
+    temperature: newTemp + (rng() - 0.5) * 0.1, // Add noise
+    pH: clamp(newPH + (rng() - 0.5) * 0.02, 6, 8),
+    dissolvedOxygen: clamp(newDO + (rng() - 0.5) * 2, 0, 100),
     agitation: newAgitation,
     airflow: state.airflow,
     biomass: newBiomass,
@@ -231,22 +241,26 @@ export function simulateStep(
 // Generate a realistic batch profile
 export function generateBatchProfile(
   duration: number = 24, // hours
-  setpoints: ControlSetpoints = createDefaultSetpoints()
+  setpoints: ControlSetpoints = createDefaultSetpoints(),
+  rng: Rng = Math.random
 ): FermentationState[] {
+  // IMPORTANT: do not mutate the caller's setpoints (use a local copy)
+  const sp: ControlSetpoints = { ...setpoints };
+
   const history: FermentationState[] = [];
   let state = createInitialState();
-  
+
   const dt = 0.1; // 6-minute intervals
-  
+
   while (state.time < duration) {
     history.push({ ...state });
-    state = simulateStep(state, setpoints, dt);
-    
+    state = simulateStep(state, sp, dt, rng);
+
     // Check for induction
-    if (state.time >= setpoints.inductionTime) {
-      setpoints.induced = true;
+    if (state.time >= sp.inductionTime) {
+      sp.induced = true;
     }
   }
-  
+
   return history;
 }
