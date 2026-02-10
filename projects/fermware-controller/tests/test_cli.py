@@ -26,6 +26,27 @@ def test_simulator_cli_runs_and_prints_summary():
     assert "Simulated" in result.stdout
 
 
+def test_simulator_cli_can_emit_json_summary():
+    result = runner.invoke(
+        sim_app,
+        [
+            "--duration-hours",
+            "0.001",
+            "--dt-seconds",
+            "1",
+            "--seed",
+            "0",
+            "--summary-json",
+        ],
+    )
+    assert result.exit_code == 0
+
+    payload = __import__("json").loads(result.stdout)
+    assert payload["steps"] > 0
+    assert payload["organism"] == "ecoli"
+    assert "final" in payload and isinstance(payload["final"], dict)
+
+
 def test_simulator_is_exposed_under_main_cli():
     result = runner.invoke(
         fermware_app,
@@ -42,3 +63,19 @@ def test_simulator_cli_rejects_unknown_organism():
     )
     assert result.exit_code != 0
     assert "organism must be one of" in result.stdout + result.stderr
+
+
+def test_simulator_cli_rejects_conflicting_output_flags():
+    result = runner.invoke(
+        sim_app,
+        [
+            "--duration-hours",
+            "0.001",
+            "--dt-seconds",
+            "1",
+            "--jsonl",
+            "--summary-json",
+        ],
+    )
+    assert result.exit_code != 0
+    assert "mutually exclusive" in (result.stdout + result.stderr).lower()
