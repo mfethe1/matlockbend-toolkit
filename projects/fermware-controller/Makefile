@@ -1,8 +1,20 @@
-.PHONY: help dev test lint format typecheck clean
+.PHONY: help venv bootstrap dev test lint format typecheck clean
 
 # Default to python3 because many macOS installs no longer ship a `python` shim.
 # Override like: make PYTHON=.venv/bin/python test
 PYTHON ?= python3
+
+VENV_DIR ?= .venv
+VENV_PYTHON ?= $(VENV_DIR)/bin/python
+
+venv: ## Create a local virtualenv in .venv (no deps installed)
+	$(PYTHON) -m venv $(VENV_DIR)
+
+bootstrap: venv ## Create venv + install project (editable) + dev deps
+	# Some Python builds create venvs without pip; ensure it's present.
+	$(VENV_PYTHON) -m ensurepip --upgrade
+	$(VENV_PYTHON) -m pip install -U pip
+	$(VENV_PYTHON) -m pip install -e '.[dev]'
 
 help: ## Show targets
 	@grep -E '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "%-12s %s\n", $$1, $$2}'

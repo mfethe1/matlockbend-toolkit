@@ -9,9 +9,8 @@ This repository is the controller/runtime layer (FastAPI + OPC-UA integration + 
 Option A (recommended): use the Makefile.
 
 ```bash
-python3 -m venv .venv
+make bootstrap
 source .venv/bin/activate
-make dev
 make test
 ```
 
