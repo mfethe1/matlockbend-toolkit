@@ -110,6 +110,12 @@ function App() {
           </div>
           
           <div className="flex items-center gap-4">
+            <a
+              href="mailto:michael.fethe@protelynx.ai?subject=FermWare%20Demo%20Request"
+              className="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-emerald-500/40 text-emerald-300 hover:bg-emerald-500/10 transition"
+            >
+              Request a Demo
+            </a>
             <div className="text-right">
               <p className="text-sm text-gray-400">Elapsed Time</p>
               <p className="text-2xl font-mono font-bold text-emerald-400">
@@ -439,6 +445,14 @@ function App() {
         <footer className="text-center text-gray-500 text-sm py-8">
           <p>FermWare Demo — E. coli Fed-Batch Fermentation Simulator</p>
           <p className="mt-1">Realistic Monod kinetics with overflow metabolism, DO control, and IPTG induction</p>
+          <p className="mt-3">
+            <a
+              className="text-emerald-300 hover:text-emerald-200 underline underline-offset-4"
+              href="mailto:michael.fethe@protelynx.ai?subject=FermWare%20Demo%20Request"
+            >
+              Want this for your bioprocess? Request a demo.
+            </a>
+          </p>
         </footer>
       </main>
     </div>
