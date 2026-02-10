@@ -1,11 +1,10 @@
 .PHONY: help venv bootstrap dev test lint format typecheck precommit clean
 
-# Default to python3 because many macOS installs no longer ship a `python` shim.
+# Prefer the project virtualenv if it exists; otherwise fall back to system python3.
 # Override like: make PYTHON=.venv/bin/python test
-PYTHON ?= python3
-
 VENV_DIR ?= .venv
 VENV_PYTHON ?= $(VENV_DIR)/bin/python
+PYTHON ?= $(if $(wildcard $(VENV_PYTHON)),$(VENV_PYTHON),python3)
 
 venv: ## Create a local virtualenv in .venv (no deps installed)
 	$(PYTHON) -m venv $(VENV_DIR)
