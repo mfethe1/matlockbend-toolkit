@@ -4,7 +4,6 @@ from datetime import datetime
 from fermware.simulator.bioreactor import (
     BioreactorSimulator,
     BioreactorState,
-    ControllerSetpoints,
     run_simulation,
 )
 
