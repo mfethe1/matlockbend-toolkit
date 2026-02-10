@@ -69,3 +69,29 @@ def test_sim_run_jsonl_path_creates_parent_dirs(tmp_path) -> None:
     assert result.exit_code == 0
     assert out.exists()
     assert out.read_text(encoding="utf-8").strip() != ""
+
+
+def test_sim_run_csv_path_creates_parent_dirs_and_writes_header(tmp_path) -> None:
+    out = tmp_path / "nested" / "sim" / "tags.csv"
+    result = runner.invoke(
+        fermware_app,
+        [
+            "sim",
+            "run",
+            "--duration-hours",
+            "0.001",
+            "--dt-seconds",
+            "1",
+            "--csv-path",
+            str(out),
+            "--seed",
+            "123",
+        ],
+    )
+
+    assert result.exit_code == 0
+    assert out.exists()
+
+    text = out.read_text(encoding="utf-8").strip().splitlines()
+    assert len(text) >= 2  # header + at least 1 row
+    assert text[0].startswith("TS.UnixSeconds,PV.pH,PV.DO")
