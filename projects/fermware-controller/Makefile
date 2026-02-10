@@ -1,24 +1,28 @@
 .PHONY: help dev test lint format typecheck clean
 
+# Default to python3 because many macOS installs no longer ship a `python` shim.
+# Override like: make PYTHON=.venv/bin/python test
+PYTHON ?= python3
+
 help: ## Show targets
 	@grep -E '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "%-12s %s\n", $$1, $$2}'
 
 dev: ## Install project (editable) + dev deps into current environment
-	python -m pip install -U pip
-	python -m pip install -e '.[dev]'
+	$(PYTHON) -m pip install -U pip
+	$(PYTHON) -m pip install -e '.[dev]'
 
 test: ## Run tests
-	pytest -q
+	$(PYTHON) -m pytest -q
 
 lint: ## Run ruff (no auto-fix)
-	ruff check .
+	$(PYTHON) -m ruff check .
 
 format: ## Auto-fix + format with ruff
-	ruff check . --fix
-	ruff format .
+	$(PYTHON) -m ruff check . --fix
+	$(PYTHON) -m ruff format .
 
 typecheck: ## Run mypy
-	mypy src
+	$(PYTHON) -m mypy src
 
 clean: ## Remove caches/build artifacts
 	rm -rf .pytest_cache .ruff_cache .mypy_cache htmlcov .coverage build dist *.egg-info
