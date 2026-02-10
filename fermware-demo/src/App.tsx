@@ -67,6 +67,12 @@ export function buildDemoRequestHref(email: string) {
   );
 }
 
+export function buildScheduleCallHref(url: string) {
+  // Keep this a simple pass-through so we can configure with VITE_CALCOM_URL.
+  // (Useful for swapping between cal.com, calendly, or a dedicated landing page.)
+  return url.trim();
+}
+
 function App() {
   // Create ONE initial state instance so the displayed metrics and charts start in sync.
   const [initialState] = useState<FermentationState>(() => createInitialState());
@@ -83,6 +89,11 @@ function App() {
     (import.meta.env.VITE_DEMO_CONTACT_EMAIL as string | undefined) ??
     'michael.fethe@protelynx.ai';
   const demoRequestHref = buildDemoRequestHref(contactEmail);
+
+  const calcomUrl =
+    (import.meta.env.VITE_CALCOM_URL as string | undefined) ??
+    'https://cal.com/';
+  const scheduleCallHref = buildScheduleCallHref(calcomUrl);
 
   // Avoid restarting the simulation interval on every setpoint change.
   // (Before: the useEffect depended on `setpoints`, which recreated the interval
@@ -164,6 +175,14 @@ function App() {
               className="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-emerald-500/40 text-emerald-300 hover:bg-emerald-500/10 transition"
             >
               Request a Demo
+            </a>
+            <a
+              href={scheduleCallHref}
+              target="_blank"
+              rel="noreferrer"
+              className="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-emerald-500 text-white hover:bg-emerald-600 transition"
+            >
+              Schedule a Call
             </a>
             <div className="text-right">
               <p className="text-sm text-gray-400">Elapsed Time</p>
