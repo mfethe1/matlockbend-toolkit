@@ -79,3 +79,45 @@ def test_simulator_cli_rejects_conflicting_output_flags():
     )
     assert result.exit_code != 0
     assert "mutually exclusive" in (result.stdout + result.stderr).lower()
+
+
+def test_simulator_cli_can_write_jsonl_to_file(tmp_path):
+    out = tmp_path / "tags.jsonl"
+    result = runner.invoke(
+        sim_app,
+        [
+            "--duration-hours",
+            "0.001",
+            "--dt-seconds",
+            "1",
+            "--seed",
+            "0",
+            "--jsonl-path",
+            str(out),
+        ],
+    )
+    assert result.exit_code == 0
+    assert result.stdout.strip() == ""  # file output should be quiet by default
+
+    lines = out.read_text(encoding="utf-8").strip().splitlines()
+    assert len(lines) > 0
+    payload = __import__("json").loads(lines[-1])
+    assert payload["STATUS.Phase"]
+
+
+def test_simulator_cli_rejects_jsonl_and_jsonl_path_together(tmp_path):
+    out = tmp_path / "tags.jsonl"
+    result = runner.invoke(
+        sim_app,
+        [
+            "--duration-hours",
+            "0.001",
+            "--dt-seconds",
+            "1",
+            "--jsonl",
+            "--jsonl-path",
+            str(out),
+        ],
+    )
+    assert result.exit_code != 0
+    assert "mutually exclusive" in (result.stdout + result.stderr).lower()

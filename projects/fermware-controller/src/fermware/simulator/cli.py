@@ -23,6 +23,10 @@ def run(
     dt_seconds: float = typer.Option(10.0, min=0.1, help="Time step in seconds"),
     organism: str = typer.Option("ecoli", help="Kinetics model: ecoli|cho"),
     jsonl: bool = typer.Option(False, help="Emit JSONL of OPC-like tags to stdout"),
+    jsonl_path: Optional[str] = typer.Option(
+        None,
+        help="Write JSONL of OPC-like tags to this file (mutually exclusive with --jsonl)",
+    ),
     summary_json: bool = typer.Option(
         False,
         help="Emit one JSON summary object (steps/duration/final tags) to stdout",
@@ -37,8 +41,12 @@ def run(
         kinetics = CHO()
     else:
         raise typer.BadParameter("organism must be one of: ecoli, cho")
-    if jsonl and summary_json:
-        raise typer.BadParameter("--jsonl and --summary-json are mutually exclusive")
+    if jsonl and jsonl_path:
+        raise typer.BadParameter("--jsonl and --jsonl-path are mutually exclusive")
+    if (jsonl or jsonl_path) and summary_json:
+        raise typer.BadParameter(
+            "--summary-json is mutually exclusive with JSONL output (--jsonl/--jsonl-path)"
+        )
 
     rng = None
     if seed is not None:
@@ -50,11 +58,24 @@ def run(
 
     steps = int(duration_hours * 3600 / dt_seconds)
     last = None
-    for _ in range(steps):
-        sim.step()
-        last = sim.get_opc_tags()
-        if jsonl:
-            typer.echo(json.dumps(last))
+
+    out_fh = None
+    try:
+        if jsonl_path:
+            out_fh = open(jsonl_path, "w", encoding="utf-8")
+
+        for _ in range(steps):
+            sim.step()
+            last = sim.get_opc_tags()
+
+            if jsonl:
+                typer.echo(json.dumps(last))
+            elif out_fh is not None:
+                out_fh.write(json.dumps(last) + "\n")
+
+    finally:
+        if out_fh is not None:
+            out_fh.close()
 
     if summary_json:
         typer.echo(
@@ -70,7 +91,7 @@ def run(
         )
         return
 
-    if not jsonl:
+    if not jsonl and not jsonl_path:
         typer.echo(
             f"Simulated {steps} steps ({duration_hours:g}h @ {dt_seconds:g}s). "
             f"Final phase={last['STATUS.Phase'] if last else 'n/a'}, "
