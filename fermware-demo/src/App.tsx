@@ -43,28 +43,40 @@ function App() {
   const [speed, setSpeed] = useState(10); // Simulation speed multiplier
   const intervalRef = useRef<number | null>(null);
 
+  // Avoid restarting the simulation interval on every setpoint change.
+  // (Before: the useEffect depended on `setpoints`, which recreated the interval
+  // on every UI tweak; this is noticeable/janky at higher sim speeds.)
+  const setpointsRef = useRef<ControlSetpoints>(setpoints);
+  useEffect(() => {
+    setpointsRef.current = setpoints;
+  }, [setpoints]);
+
   // Simulation loop
   useEffect(() => {
     if (running) {
       intervalRef.current = window.setInterval(() => {
         setState(prev => {
-          const next = simulateStep(prev, setpoints, 0.05);
+          const sp = setpointsRef.current;
+          const next = simulateStep(prev, sp, 0.05);
           setHistory(h => [...h.slice(-500), next]); // Keep last 500 points
-          
+
           // Auto-induce
-          if (next.time >= setpoints.inductionTime && !setpoints.induced) {
+          if (next.time >= sp.inductionTime && !sp.induced) {
             setSetpoints(s => ({ ...s, induced: true }));
           }
-          
+
           return next;
         });
       }, 100 / speed);
     }
-    
+
     return () => {
-      if (intervalRef.current) clearInterval(intervalRef.current);
+      if (intervalRef.current) {
+        clearInterval(intervalRef.current);
+        intervalRef.current = null;
+      }
     };
-  }, [running, speed, setpoints]);
+  }, [running, speed]);
 
   const reset = useCallback(() => {
     setRunning(false);
