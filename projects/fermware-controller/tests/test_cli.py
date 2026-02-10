@@ -19,7 +19,9 @@ def test_fermware_cli_version_flag_prints_version():
 def test_simulator_cli_runs_and_prints_summary():
     # This Typer app only has one command, so Typer exposes it as the root command.
     # Invoke without the "run" subcommand name.
-    result = runner.invoke(sim_app, ["--duration-hours", "0.001", "--dt-seconds", "1", "--seed", "0"])
+    result = runner.invoke(
+        sim_app, ["--duration-hours", "0.001", "--dt-seconds", "1", "--seed", "0"]
+    )
     assert result.exit_code == 0
     assert "Simulated" in result.stdout
 

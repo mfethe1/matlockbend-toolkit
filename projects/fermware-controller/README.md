@@ -15,6 +15,14 @@ make dev
 make test
 ```
 
+### Pre-commit hooks (recommended)
+
+```bash
+source .venv/bin/activate
+pre-commit install
+pre-commit run --all-files
+```
+
 Option B: run the commands directly.
 
 ```bash

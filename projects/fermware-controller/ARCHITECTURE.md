@@ -109,23 +109,23 @@ Build a simulator that generates realistic fermentation data for testing.
 @dataclass
 class FermentationState:
     timestamp: datetime
-    
+
     # Process variables
     ph: float              # 6.0 - 8.0 typical
     dissolved_oxygen: float # 20-80% saturation
     temperature: float      # 30-37°C typical
     agitation: float        # 100-1200 RPM
-    
+
     # Calculated values
     biomass_od: float       # 0-200 OD600
     cer: float              # CO2 evolution rate (mmol/L/h)
     our: float              # O2 uptake rate (mmol/L/h)
     rq: float               # Respiratory quotient (CER/OUR)
-    
+
     # Feed tracking
     feed_volume: float      # Liters
     substrate_conc: float   # g/L
-    
+
     # Status
     phase: str              # lag, exponential, stationary, death
 ```

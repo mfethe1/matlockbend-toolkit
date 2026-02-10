@@ -66,7 +66,7 @@ class KineticParameters:
 
 class KineticsModel(Protocol):
     """Protocol for kinetics models."""
-    
+
     def growth_rate(
         self,
         substrate: float,
@@ -76,15 +76,15 @@ class KineticsModel(Protocol):
     ) -> float:
         """Calculate specific growth rate (1/h)."""
         ...
-    
+
     def substrate_uptake(self, growth_rate: float, biomass: float) -> float:
         """Calculate substrate uptake rate (g/L/h)."""
         ...
-    
+
     def oxygen_uptake(self, growth_rate: float, biomass: float) -> float:
         """Calculate oxygen uptake rate (mmol/L/h)."""
         ...
-    
+
     def co2_evolution(self, growth_rate: float, biomass: float) -> float:
         """Calculate CO2 evolution rate (mmol/L/h)."""
         ...
@@ -92,10 +92,10 @@ class KineticsModel(Protocol):
 
 class MonodKinetics:
     """Monod kinetics with environmental corrections."""
-    
+
     def __init__(self, params: KineticParameters):
         self.params = params
-    
+
     def _ph_factor(self, ph: float) -> float:
         """Calculate pH inhibition factor (0-1)."""
         p = self.params
@@ -106,7 +106,7 @@ class MonodKinetics:
             # Gaussian-like decline outside optimal range
             excess = deviation - p.ph_range
             return math.exp(-2.0 * excess**2)
-    
+
     def _temp_factor(self, temperature: float) -> float:
         """Calculate temperature effect factor (0-1)."""
         p = self.params
@@ -116,7 +116,7 @@ class MonodKinetics:
         else:
             excess = deviation - p.temp_range
             return math.exp(-0.5 * excess**2)
-    
+
     def growth_rate(
         self,
         substrate: float,
@@ -126,73 +126,73 @@ class MonodKinetics:
     ) -> float:
         """
         Calculate specific growth rate using Monod kinetics.
-        
+
         μ = μ_max * S/(Ks+S) * O2/(Ko+O2) * f(pH) * f(T)
-        
+
         Args:
             substrate: Substrate concentration (g/L)
             dissolved_oxygen: DO (% saturation)
             ph: Current pH
             temperature: Current temperature (°C)
-        
+
         Returns:
             Specific growth rate (1/h)
         """
         p = self.params
-        
+
         # Monod terms
         substrate_term = substrate / (p.Ks + substrate) if substrate > 0 else 0
         oxygen_term = dissolved_oxygen / (p.Ko + dissolved_oxygen) if dissolved_oxygen > 0 else 0
-        
+
         # Environmental factors
         ph_factor = self._ph_factor(ph)
         temp_factor = self._temp_factor(temperature)
-        
+
         return p.mu_max * substrate_term * oxygen_term * ph_factor * temp_factor
-    
+
     def substrate_uptake(self, growth_rate: float, biomass: float) -> float:
         """
         Calculate substrate uptake rate.
-        
+
         qs = μ/Yxs + ms
-        
+
         Returns:
             Substrate uptake rate (g/L/h)
         """
         p = self.params
         if biomass <= 0:
             return 0.0
-        
+
         qs = growth_rate / p.Yxs + p.ms
         return qs * biomass
-    
+
     def oxygen_uptake(self, growth_rate: float, biomass: float) -> float:
         """
         Calculate oxygen uptake rate (OUR).
-        
+
         Returns:
             OUR (mmol/L/h)
         """
         p = self.params
         if biomass <= 0:
             return 0.0
-        
+
         # Scaled by growth rate relative to max
         activity = growth_rate / p.mu_max if p.mu_max > 0 else 0
         qo2 = p.qo2_max * activity
         return qo2 * biomass
-    
+
     def co2_evolution(self, growth_rate: float, biomass: float) -> float:
         """
         Calculate CO2 evolution rate (CER).
-        
+
         Returns:
             CER (mmol/L/h)
         """
         p = self.params
         if biomass <= 0:
             return 0.0
-        
+
         activity = growth_rate / p.mu_max if p.mu_max > 0 else 0
         qco2 = p.qco2_max * activity
         return qco2 * biomass
@@ -200,21 +200,22 @@ class MonodKinetics:
 
 # Pre-configured organism models
 
+
 def EColi() -> MonodKinetics:
     """E. coli K-12 kinetics (glucose minimal medium)."""
     params = KineticParameters(
-        mu_max=0.7,      # 1/h (typical for E. coli on glucose)
-        Ks=0.01,         # g/L (glucose saturation constant)
-        Yxs=0.5,         # g cells / g glucose
-        Yxo=0.02,        # g cells / mol O2
-        ms=0.05,         # g glucose / g cells / h
-        Ko=10.0,         # % saturation
+        mu_max=0.7,  # 1/h (typical for E. coli on glucose)
+        Ks=0.01,  # g/L (glucose saturation constant)
+        Yxs=0.5,  # g cells / g glucose
+        Yxo=0.02,  # g cells / mol O2
+        ms=0.05,  # g glucose / g cells / h
+        Ko=10.0,  # % saturation
         ph_opt=7.0,
         ph_range=0.5,
         temp_opt=37.0,
         temp_range=2.0,
-        qo2_max=15.0,    # mmol/g/h
-        qco2_max=18.0,   # mmol/g/h (RQ ~1.2 for glucose)
+        qo2_max=15.0,  # mmol/g/h
+        qco2_max=18.0,  # mmol/g/h (RQ ~1.2 for glucose)
     )
     return MonodKinetics(params)
 
@@ -222,17 +223,17 @@ def EColi() -> MonodKinetics:
 def CHO() -> MonodKinetics:
     """CHO cell kinetics (mammalian, slower growth)."""
     params = KineticParameters(
-        mu_max=0.03,     # 1/h (much slower than bacteria)
-        Ks=0.1,          # g/L
-        Yxs=0.3,         # Lower yield
+        mu_max=0.03,  # 1/h (much slower than bacteria)
+        Ks=0.1,  # g/L
+        Yxs=0.3,  # Lower yield
         Yxo=0.01,
         ms=0.02,
-        Ko=5.0,          # More sensitive to low DO
+        Ko=5.0,  # More sensitive to low DO
         ph_opt=7.2,
-        ph_range=0.3,    # Narrower pH tolerance
+        ph_range=0.3,  # Narrower pH tolerance
         temp_opt=37.0,
         temp_range=1.0,  # Narrower temp tolerance
         qo2_max=5.0,
-        qco2_max=4.0,    # RQ ~0.8
+        qco2_max=4.0,  # RQ ~0.8
     )
     return MonodKinetics(params)

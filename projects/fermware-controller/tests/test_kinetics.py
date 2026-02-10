@@ -20,7 +20,9 @@ def test_growth_rate_within_bounds_and_environmental_inhibition():
     assert 0.0 < mu_opt <= model.params.mu_max
 
     mu_low_ph = model.growth_rate(substrate=10.0, dissolved_oxygen=100.0, ph=5.5, temperature=37.0)
-    mu_low_temp = model.growth_rate(substrate=10.0, dissolved_oxygen=100.0, ph=7.0, temperature=30.0)
+    mu_low_temp = model.growth_rate(
+        substrate=10.0, dissolved_oxygen=100.0, ph=7.0, temperature=30.0
+    )
 
     assert mu_low_ph < mu_opt
     assert mu_low_temp < mu_opt
