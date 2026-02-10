@@ -44,10 +44,13 @@ export function formatElapsedTime(hours: number) {
 }
 
 function App() {
-  const [state, setState] = useState<FermentationState>(createInitialState());
+  // Create ONE initial state instance so the displayed metrics and charts start in sync.
+  const [initialState] = useState<FermentationState>(() => createInitialState());
+
+  const [state, setState] = useState<FermentationState>(initialState);
   const [setpoints, setSetpoints] = useState<ControlSetpoints>(createDefaultSetpoints());
   // Seed charts with the initial state so the UI isn't blank before the first tick.
-  const [history, setHistory] = useState<FermentationState[]>(() => [createInitialState()]);
+  const [history, setHistory] = useState<FermentationState[]>(() => [initialState]);
   const [running, setRunning] = useState(false);
   const [speed, setSpeed] = useState(10); // Simulation speed multiplier
   const intervalRef = useRef<number | null>(null);
