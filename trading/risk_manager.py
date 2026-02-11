@@ -9,6 +9,7 @@ from typing import List, Dict, Optional
 from enum import Enum
 import json
 import math
+from pathlib import Path
 
 class PositionStatus(Enum):
     OPEN = "open"
@@ -145,7 +146,10 @@ class RiskManager:
             "daily_reset_time": self.daily_reset_time.isoformat() if self.daily_reset_time else None,
             "positions": [p.to_dict() for p in self.positions]
         }
-        with open(filepath, 'w') as f:
+
+        path = Path(filepath)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        with path.open('w') as f:
             json.dump(state, f, indent=2)
     
     def load_state(self, filepath: str = "trading/risk_state.json"):

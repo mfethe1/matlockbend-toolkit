@@ -104,6 +104,20 @@ class RiskManagerStateTests(unittest.TestCase):
             self.assertEqual(rm_reader.positions[0].symbol, "AAPL")
             self.assertEqual(rm_reader.positions[0].position_id, "pos-1")
 
+    def test_save_state_creates_missing_parent_directories(self):
+        cfg = TradingConfig()
+        rm = RiskManager(cfg)
+
+        import tempfile
+        from pathlib import Path
+
+        with tempfile.TemporaryDirectory() as tmpdir:
+            nested_state_path = Path(tmpdir) / "nested" / "risk" / "risk_state.json"
+
+            rm.save_state(str(nested_state_path))
+
+            self.assertTrue(nested_state_path.exists())
+
     def test_auto_resets_daily_pnl_on_new_day(self):
         cfg = TradingConfig()
         rm = RiskManager(cfg)
