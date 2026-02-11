@@ -106,10 +106,10 @@ class UnusualWhalesClient:
         net_premium = 0.0
         
         for trade in flow_data:
-            volume = trade.get('volume', 0)
-            premium = trade.get('premium', 0)
-            option_type = trade.get('option_type', '').upper()
-            sentiment = trade.get('sentiment', '').upper()
+            volume = _to_float(trade.get('volume', 0))
+            premium = _to_float(trade.get('premium', 0))
+            option_type = str(trade.get('option_type', '')).upper()
+            sentiment = str(trade.get('sentiment', '')).upper()
             
             # Determine bullish/bearish based on option type and sentiment
             is_bullish = (
@@ -163,7 +163,13 @@ class UnusualWhalesClient:
             # Count trades per ticker
             ticker_counts = {}
             for trade in whale_trades:
-                ticker = trade.get('ticker', '')
+                ticker = (
+                    trade.get('ticker')
+                    or trade.get('ticker_symbol')
+                    or trade.get('symbol')
+                    or ''
+                )
+                ticker = str(ticker).upper().strip()
                 if ticker:
                     ticker_counts[ticker] = ticker_counts.get(ticker, 0) + 1
             
