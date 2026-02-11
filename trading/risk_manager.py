@@ -124,6 +124,11 @@ class RiskManager:
                 self.daily_pnl = state.get("daily_pnl", 0.0)
                 if state.get("daily_reset_time"):
                     self.daily_reset_time = datetime.fromisoformat(state["daily_reset_time"])
+
+                # Reset in-memory positions before restore to avoid duplicate entries
+                # when load_state is called multiple times in a process.
+                self.positions = []
+
                 # Restore positions
                 for p_dict in state.get("positions", []):
                     position = Position(
