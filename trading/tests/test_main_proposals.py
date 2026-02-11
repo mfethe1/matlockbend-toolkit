@@ -73,6 +73,64 @@ class MainTradingProposalTests(unittest.TestCase):
         self.assertIsNone(proposal)
         self.assertEqual(stub_risk_manager.calls[0]["symbol"], "AAPL")
 
+    def test_rejects_trade_when_premium_to_risk_ratio_below_threshold(self):
+        main_module = importlib.import_module("trading.main")
+        stub_risk_manager = _StubRiskManager()
+
+        class _NoopClient:
+            def __init__(self, *_args, **_kwargs):
+                pass
+
+        with patch.object(main_module, "RiskManager", return_value=stub_risk_manager), patch.object(
+            main_module, "UnusualWhalesClient", _NoopClient
+        ), patch.object(main_module, "MassiveClient", _NoopClient):
+            bot = main_module.TradingBot()
+
+        with patch.object(bot, "select_strategy", return_value="iron_condor"), patch.object(
+            bot,
+            "calculate_position_sizing",
+            return_value={"contracts": 2, "risk_amount": 1000.0, "expected_premium": 200.0},
+        ):
+            proposal = bot.propose_trade(
+                {
+                    "ticker": "MSFT",
+                    "sentiment": {"sentiment": "NEUTRAL"},
+                    "confirmation_score": 81,
+                }
+            )
+
+        self.assertIsNone(proposal)
+        self.assertEqual(stub_risk_manager.calls, [])
+
+    def test_includes_premium_to_risk_ratio_in_trade_proposal(self):
+        main_module = importlib.import_module("trading.main")
+        stub_risk_manager = _StubRiskManager()
+
+        class _NoopClient:
+            def __init__(self, *_args, **_kwargs):
+                pass
+
+        with patch.object(main_module, "RiskManager", return_value=stub_risk_manager), patch.object(
+            main_module, "UnusualWhalesClient", _NoopClient
+        ), patch.object(main_module, "MassiveClient", _NoopClient):
+            bot = main_module.TradingBot()
+
+        with patch.object(bot, "select_strategy", return_value="iron_condor"), patch.object(
+            bot,
+            "calculate_position_sizing",
+            return_value={"contracts": 2, "risk_amount": 1000.0, "expected_premium": 350.0},
+        ):
+            proposal = bot.propose_trade(
+                {
+                    "ticker": "MSFT",
+                    "sentiment": {"sentiment": "NEUTRAL"},
+                    "confirmation_score": 81,
+                }
+            )
+
+        self.assertIsNotNone(proposal)
+        self.assertAlmostEqual(proposal["premium_to_risk_ratio"], 0.35)
+
     def test_staged_proposals_respect_aggregate_risk_limit(self):
         main_module = importlib.import_module("trading.main")
         stub_risk_manager = _StubRiskManager()

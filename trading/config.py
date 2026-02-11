@@ -35,6 +35,7 @@ class TradingConfig:
     min_iv_rank: float = 50.0  # Minimum IV rank for high IV scanner
     min_option_volume: int = 100  # Minimum daily volume
     max_spread_width: float = 0.10  # Max 10% bid-ask spread
+    min_credit_to_risk_ratio: float = 0.30  # Minimum premium/risk ratio for new proposals
     
     # Agent Oversight
     require_approval: bool = True  # Agents approve trades before execution
@@ -66,6 +67,8 @@ class TradingConfig:
             raise ValueError("Minimum IV rank must be between 0 and 100")
         if not 0 < self.max_spread_width <= 1:
             raise ValueError("Max spread width must be in (0, 1]")
+        if not 0 < self.min_credit_to_risk_ratio <= 1:
+            raise ValueError("Minimum credit/risk ratio must be in (0, 1]")
         if self.daily_kill_switch >= 0:
             raise ValueError("Daily kill-switch must be negative")
         return True

@@ -157,6 +157,18 @@ class TradingBot:
         
         if sizing['contracts'] == 0:
             return None
+
+        premium_to_risk_ratio = (
+            sizing['expected_premium'] / sizing['risk_amount']
+            if sizing['risk_amount'] > 0
+            else 0.0
+        )
+        if premium_to_risk_ratio < self.config.min_credit_to_risk_ratio:
+            print(
+                "  ❌ Trade rejected by premium/risk filter: "
+                f"{premium_to_risk_ratio:.2f} < {self.config.min_credit_to_risk_ratio:.2f}"
+            )
+            return None
         
         # Check if risk manager allows this position
         can_open, reason = self.risk_manager.can_open_position(
@@ -173,6 +185,7 @@ class TradingBot:
             'contracts': sizing['contracts'],
             'risk_amount': sizing['risk_amount'],
             'expected_premium': sizing['expected_premium'],
+            'premium_to_risk_ratio': premium_to_risk_ratio,
             'sentiment': opportunity['sentiment']['sentiment'],
             'confirmation_score': opportunity['confirmation_score'],
             'reason': f"{opportunity['sentiment']['sentiment']} flow confirmed by {opportunity['confirmation_score']:.0f}/100 whale activity",

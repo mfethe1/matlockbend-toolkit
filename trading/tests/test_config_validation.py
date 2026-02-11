@@ -31,6 +31,11 @@ class TradingConfigValidationTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "aggregate"):
             cfg.validate()
 
+    def test_rejects_invalid_min_credit_to_risk_ratio(self):
+        cfg = TradingConfig(min_credit_to_risk_ratio=0)
+        with self.assertRaisesRegex(ValueError, "credit/risk ratio"):
+            cfg.validate()
+
     def test_reads_api_keys_from_environment(self):
         with patch.dict(
             os.environ,
