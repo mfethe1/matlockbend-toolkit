@@ -449,6 +449,26 @@ class RiskManagerStateTests(unittest.TestCase):
         self.assertFalse(can_open)
         self.assertIn("open-position cap", reason)
 
+    def test_rejects_strategy_when_open_position_cap_reached(self):
+        cfg = TradingConfig(max_open_positions_per_strategy=1, max_risk_per_symbol=10000)
+        rm = RiskManager(cfg)
+        rm.positions = [
+            Position(
+                symbol="AAPL",
+                strategy="iron_condor",
+                entry_time=datetime(2026, 2, 11, 9, 0, 0),
+                risk_amount=1000.0,
+                premium_collected=250.0,
+                status=PositionStatus.OPEN,
+                position_id="strat-cap-1",
+            )
+        ]
+
+        can_open, reason = rm.can_open_position(700.0, symbol="MSFT", strategy="IRON_CONDOR")
+
+        self.assertFalse(can_open)
+        self.assertIn("strategy cap", reason)
+
     def test_status_reports_per_symbol_risk_breakdown(self):
         cfg = TradingConfig()
         rm = RiskManager(cfg)
@@ -494,6 +514,13 @@ class RiskManagerStateTests(unittest.TestCase):
         self.assertEqual(
             status["max_open_positions_per_symbol"], cfg.max_open_positions_per_symbol
         )
+        self.assertEqual(
+            status["max_open_positions_per_strategy"], cfg.max_open_positions_per_strategy
+        )
+        self.assertEqual(status["strategy_position_counts"]["iron_condor"], 2)
+        self.assertEqual(status["strategy_position_counts"]["credit_spread"], 1)
+        self.assertEqual(status["strategy_position_utilization_pct"]["iron_condor"], 66.67)
+        self.assertEqual(status["strategy_position_utilization_pct"]["credit_spread"], 33.33)
 
 
 if __name__ == "__main__":

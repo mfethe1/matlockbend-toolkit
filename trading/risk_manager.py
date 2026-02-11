@@ -63,6 +63,7 @@ class RiskManager:
         self,
         risk_amount: float,
         symbol: Optional[str] = None,
+        strategy: Optional[str] = None,
         as_of: Optional[datetime] = None,
     ) -> tuple[bool, str]:
         """Check if new position can be opened within risk limits."""
@@ -114,6 +115,19 @@ class RiskManager:
                     f"{normalized_symbol} open-position cap reached: "
                     f"{len(symbol_positions)}/{self.config.max_open_positions_per_symbol}",
                 )
+
+        # Optional concentration guardrail by strategy
+        if strategy:
+            normalized_strategy = strategy.lower()
+            strategy_positions = [
+                p for p in open_positions if p.strategy.lower() == normalized_strategy
+            ]
+            if len(strategy_positions) >= self.config.max_open_positions_per_strategy:
+                return (
+                    False,
+                    f"{normalized_strategy} strategy cap reached: "
+                    f"{len(strategy_positions)}/{self.config.max_open_positions_per_strategy}",
+                )
         
         return True, "Position approved within risk limits"
     
@@ -137,7 +151,11 @@ class RiskManager:
             )
             return False
 
-        can_open, reason = self.can_open_position(position.risk_amount, symbol=position.symbol)
+        can_open, reason = self.can_open_position(
+            position.risk_amount,
+            symbol=position.symbol,
+            strategy=position.strategy,
+        )
         if not can_open:
             print(f"❌ Position rejected: {reason}")
             return False
@@ -171,10 +189,13 @@ class RiskManager:
         kill_switch_active = self.daily_pnl <= self.config.daily_kill_switch
         symbol_risk: Dict[str, float] = {}
         symbol_position_counts: Dict[str, int] = {}
+        strategy_position_counts: Dict[str, int] = {}
         for pos in open_positions:
             symbol = pos.symbol.upper()
+            strategy = pos.strategy.lower()
             symbol_risk[symbol] = symbol_risk.get(symbol, 0.0) + pos.risk_amount
             symbol_position_counts[symbol] = symbol_position_counts.get(symbol, 0) + 1
+            strategy_position_counts[strategy] = strategy_position_counts.get(strategy, 0) + 1
 
         aggregate_risk_capacity = max(self.config.aggregate_open_risk, 0.0)
         drawdown_budget = abs(min(self.config.daily_kill_switch, 0.0))
@@ -184,6 +205,11 @@ class RiskManager:
             symbol: round((risk / self.config.max_risk_per_symbol) * 100, 2)
             for symbol, risk in symbol_risk.items()
             if self.config.max_risk_per_symbol > 0
+        }
+        strategy_position_utilization_pct = {
+            strategy: round((count / self.config.max_open_positions_per_strategy) * 100, 2)
+            for strategy, count in strategy_position_counts.items()
+            if self.config.max_open_positions_per_strategy > 0
         }
 
         return {
@@ -204,9 +230,12 @@ class RiskManager:
             else 0.0,
             "max_risk_per_symbol": self.config.max_risk_per_symbol,
             "max_open_positions_per_symbol": self.config.max_open_positions_per_symbol,
+            "max_open_positions_per_strategy": self.config.max_open_positions_per_strategy,
             "symbol_risk": symbol_risk,
             "symbol_position_counts": symbol_position_counts,
             "symbol_risk_utilization_pct": symbol_risk_utilization_pct,
+            "strategy_position_counts": strategy_position_counts,
+            "strategy_position_utilization_pct": strategy_position_utilization_pct,
             "positions": [p.to_dict() for p in open_positions],
         }
     

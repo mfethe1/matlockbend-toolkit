@@ -46,6 +46,16 @@ class TradingConfigValidationTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "confirmation score"):
             cfg.validate()
 
+    def test_rejects_non_positive_max_open_positions_per_strategy(self):
+        cfg = TradingConfig(max_open_positions_per_strategy=0)
+        with self.assertRaisesRegex(ValueError, "Max open positions per strategy"):
+            cfg.validate()
+
+    def test_rejects_strategy_cap_above_max_concurrent_positions(self):
+        cfg = TradingConfig(max_concurrent_positions=3, max_open_positions_per_strategy=4)
+        with self.assertRaisesRegex(ValueError, "cannot exceed max concurrent"):
+            cfg.validate()
+
     def test_reads_api_keys_from_environment(self):
         with patch.dict(
             os.environ,
