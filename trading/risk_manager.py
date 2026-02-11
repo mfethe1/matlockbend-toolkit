@@ -45,9 +45,23 @@ class RiskManager:
         self.positions: List[Position] = []
         self.daily_pnl: float = 0.0
         self.daily_reset_time: Optional[datetime] = None
+
+    def _roll_daily_window_if_needed(self, as_of: datetime):
+        """Reset daily P&L automatically when date rolls over."""
+        if self.daily_reset_time is None:
+            self.daily_reset_time = as_of
+            return
+
+        if as_of.date() > self.daily_reset_time.date():
+            self.daily_pnl = 0.0
+            self.daily_reset_time = as_of
+            print(f"🔄 Daily P&L auto-reset for new day at {self.daily_reset_time.isoformat()}")
         
-    def can_open_position(self, risk_amount: float) -> tuple[bool, str]:
+    def can_open_position(self, risk_amount: float, as_of: Optional[datetime] = None) -> tuple[bool, str]:
         """Check if new position can be opened within risk limits"""
+
+        evaluation_time = as_of or datetime.now()
+        self._roll_daily_window_if_needed(evaluation_time)
 
         # Validate input before evaluating risk guardrails
         if not math.isfinite(risk_amount) or risk_amount <= 0:

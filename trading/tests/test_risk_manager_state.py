@@ -104,6 +104,38 @@ class RiskManagerStateTests(unittest.TestCase):
             self.assertEqual(rm_reader.positions[0].symbol, "AAPL")
             self.assertEqual(rm_reader.positions[0].position_id, "pos-1")
 
+    def test_auto_resets_daily_pnl_on_new_day(self):
+        cfg = TradingConfig()
+        rm = RiskManager(cfg)
+
+        rm.daily_pnl = -2500.0
+        rm.daily_reset_time = datetime(2026, 2, 10, 16, 0, 0)
+
+        can_open, reason = rm.can_open_position(
+            float(cfg.min_risk_per_position),
+            as_of=datetime(2026, 2, 11, 9, 30, 0),
+        )
+
+        self.assertTrue(can_open)
+        self.assertIn("approved", reason)
+        self.assertEqual(rm.daily_pnl, 0.0)
+        self.assertEqual(rm.daily_reset_time.date(), datetime(2026, 2, 11).date())
+
+    def test_does_not_reset_daily_pnl_same_day(self):
+        cfg = TradingConfig()
+        rm = RiskManager(cfg)
+
+        rm.daily_pnl = -2500.0
+        rm.daily_reset_time = datetime(2026, 2, 11, 8, 0, 0)
+
+        can_open, reason = rm.can_open_position(
+            float(cfg.min_risk_per_position),
+            as_of=datetime(2026, 2, 11, 12, 0, 0),
+        )
+
+        self.assertFalse(can_open)
+        self.assertIn("kill-switch triggered", reason)
+
 
 if __name__ == "__main__":
     unittest.main()
