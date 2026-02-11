@@ -265,6 +265,37 @@ class MainTradingProposalTests(unittest.TestCase):
         self.assertEqual(len(opportunities), 1)
         self.assertEqual(opportunities[0]["ticker"], "MSFT")
 
+    def test_scan_for_opportunities_accepts_numeric_string_volume(self):
+        main_module = importlib.import_module("trading.main")
+        stub_risk_manager = _StubRiskManager()
+        stocks = [{"ticker": "MSFT", "iv_rank": 82, "last_price": 420.0, "volume": "2500"}]
+
+        with patch.object(main_module, "RiskManager", return_value=stub_risk_manager), patch.object(
+            main_module, "UnusualWhalesClient", return_value=_StubWhalesClient(score=75)
+        ), patch.object(main_module, "MassiveClient", return_value=_StubMassiveClient(stocks)):
+            bot = main_module.TradingBot()
+
+        bot.config.min_option_volume = 100
+        opportunities = bot.scan_for_opportunities()
+
+        self.assertEqual(len(opportunities), 1)
+        self.assertEqual(opportunities[0]["ticker"], "MSFT")
+
+    def test_scan_for_opportunities_rejects_invalid_volume_payload(self):
+        main_module = importlib.import_module("trading.main")
+        stub_risk_manager = _StubRiskManager()
+        stocks = [{"ticker": "MSFT", "iv_rank": 82, "last_price": 420.0, "volume": "N/A"}]
+
+        with patch.object(main_module, "RiskManager", return_value=stub_risk_manager), patch.object(
+            main_module, "UnusualWhalesClient", return_value=_StubWhalesClient(score=75)
+        ), patch.object(main_module, "MassiveClient", return_value=_StubMassiveClient(stocks)):
+            bot = main_module.TradingBot()
+
+        bot.config.min_option_volume = 100
+        opportunities = bot.scan_for_opportunities()
+
+        self.assertEqual(opportunities, [])
+
 
 if __name__ == "__main__":
     unittest.main()

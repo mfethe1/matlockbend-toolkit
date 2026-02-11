@@ -55,15 +55,20 @@ class TradingBot:
 
     def _passes_liquidity_checks(self, stock: Dict) -> tuple[bool, str]:
         """Apply lightweight liquidity checks to avoid thin underlyings."""
-        volume = stock.get("volume")
-        if volume is None:
+        raw_volume = stock.get("volume")
+        if raw_volume is None:
             # Allow legacy data rows that don't include volume metadata.
             return True, "No volume provided"
+
+        try:
+            volume = float(raw_volume)
+        except (TypeError, ValueError):
+            return False, f"Invalid underlying volume value: {raw_volume!r}"
 
         if volume < self.config.min_option_volume:
             return (
                 False,
-                f"Underlying volume {volume} below minimum {self.config.min_option_volume}",
+                f"Underlying volume {volume:.0f} below minimum {self.config.min_option_volume}",
             )
 
         return True, "Liquidity checks passed"
