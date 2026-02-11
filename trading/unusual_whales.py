@@ -4,9 +4,19 @@ Fetches options flow, whale trades, and unusual activity
 """
 
 import requests
-from typing import List, Dict, Optional
-from datetime import datetime
-import time
+from typing import List, Dict
+
+
+def _to_float(value, default: float = 0.0) -> float:
+    """Best-effort numeric coercion for API payloads."""
+    if value is None:
+        return default
+    if isinstance(value, (int, float)):
+        return float(value)
+    try:
+        return float(str(value).replace(",", "").strip())
+    except (TypeError, ValueError):
+        return default
 
 class UnusualWhalesClient:
     """Client for UnusualWhales API"""
@@ -24,7 +34,7 @@ class UnusualWhalesClient:
         try:
             url = f"{self.base_url}/option-trades/flow-alerts"
             params = {
-                "ticker": ticker,
+                "ticker_symbol": ticker,
                 "limit": limit
             }
             response = requests.get(url, headers=self.headers, params=params, timeout=10)
