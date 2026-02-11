@@ -16,7 +16,8 @@ class TradingConfig:
     massive_api_key: str = "uOtZLv0MxT_iRLpgAfZznnGipU5zdinO"
     
     # Risk Management Guardrails (confirmed by Michael 07:14 EST)
-    max_risk_per_position: int = 5000  # $500-$5,000 range
+    min_risk_per_position: int = 500   # $500-$5,000 range
+    max_risk_per_position: int = 5000
     aggregate_open_risk: int = 15000   # $15,000 max
     daily_kill_switch: int = -2000     # -$2,000 stop loss
     max_concurrent_positions: int = 5
@@ -40,6 +41,10 @@ class TradingConfig:
             raise ValueError("Invalid UnusualWhales API key")
         if not self.massive_api_key or len(self.massive_api_key) < 20:
             raise ValueError("Invalid Massive.com API key")
+        if self.min_risk_per_position <= 0:
+            raise ValueError("Minimum risk per position must be positive")
+        if self.min_risk_per_position > self.max_risk_per_position:
+            raise ValueError("Minimum risk per position cannot exceed maximum risk")
         if self.max_risk_per_position > self.aggregate_open_risk:
             raise ValueError("Per-position risk exceeds aggregate limit")
         return True

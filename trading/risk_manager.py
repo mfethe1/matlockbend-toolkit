@@ -57,7 +57,9 @@ class RiskManager:
         if len(open_positions) >= self.config.max_concurrent_positions:
             return False, f"Max concurrent positions reached: {len(open_positions)}/{self.config.max_concurrent_positions}"
         
-        # Check per-position risk limit
+        # Check per-position risk floor/ceiling
+        if risk_amount < self.config.min_risk_per_position:
+            return False, f"Position risk ${risk_amount:.2f} is below minimum ${self.config.min_risk_per_position}"
         if risk_amount > self.config.max_risk_per_position:
             return False, f"Position risk ${risk_amount:.2f} exceeds max ${self.config.max_risk_per_position}"
         

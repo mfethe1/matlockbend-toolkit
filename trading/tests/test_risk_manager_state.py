@@ -6,6 +6,24 @@ from trading.risk_manager import Position, PositionStatus, RiskManager
 
 
 class RiskManagerStateTests(unittest.TestCase):
+    def test_rejects_position_below_minimum_risk(self):
+        cfg = TradingConfig()
+        rm = RiskManager(cfg)
+
+        can_open, reason = rm.can_open_position(250.0)
+
+        self.assertFalse(can_open)
+        self.assertIn("below minimum", reason)
+
+    def test_allows_position_at_minimum_risk(self):
+        cfg = TradingConfig()
+        rm = RiskManager(cfg)
+
+        can_open, reason = rm.can_open_position(float(cfg.min_risk_per_position))
+
+        self.assertTrue(can_open)
+        self.assertIn("approved", reason)
+
     def test_load_state_resets_in_memory_positions(self):
         cfg = TradingConfig()
 
