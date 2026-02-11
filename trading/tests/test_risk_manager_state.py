@@ -264,6 +264,52 @@ class RiskManagerStateTests(unittest.TestCase):
         self.assertEqual(rm.daily_pnl, 100.0)
         self.assertEqual(rm.positions[0].status, PositionStatus.OPEN)
 
+    def test_status_reports_remaining_risk_and_slot_capacity(self):
+        cfg = TradingConfig()
+        rm = RiskManager(cfg)
+
+        rm.daily_pnl = -250.0
+        rm.positions = [
+            Position(
+                symbol="AAPL",
+                strategy="iron_condor",
+                entry_time=datetime(2026, 2, 11, 9, 0, 0),
+                risk_amount=1200.0,
+                premium_collected=320.0,
+                status=PositionStatus.OPEN,
+                position_id="status-1",
+            ),
+            Position(
+                symbol="MSFT",
+                strategy="credit_spread",
+                entry_time=datetime(2026, 2, 11, 9, 10, 0),
+                risk_amount=800.0,
+                premium_collected=210.0,
+                status=PositionStatus.OPEN,
+                position_id="status-2",
+            ),
+        ]
+
+        status = rm.get_status()
+
+        self.assertEqual(status["open_positions"], 2)
+        self.assertEqual(status["aggregate_risk"], 2000.0)
+        self.assertEqual(status["position_slots_remaining"], cfg.max_concurrent_positions - 2)
+        self.assertEqual(status["aggregate_risk_remaining"], cfg.aggregate_open_risk - 2000.0)
+        self.assertEqual(status["daily_drawdown_remaining"], 1750.0)
+        self.assertFalse(status["kill_switch_active"])
+
+    def test_status_drawdown_remaining_clamps_to_zero_when_kill_switch_breached(self):
+        cfg = TradingConfig()
+        rm = RiskManager(cfg)
+
+        rm.daily_pnl = cfg.daily_kill_switch - 100.0
+
+        status = rm.get_status()
+
+        self.assertTrue(status["kill_switch_active"])
+        self.assertEqual(status["daily_drawdown_remaining"], 0.0)
+
 
 if __name__ == "__main__":
     unittest.main()

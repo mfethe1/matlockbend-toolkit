@@ -124,14 +124,21 @@ class RiskManager:
         return False
     
     def get_status(self) -> Dict:
-        """Get current risk status"""
+        """Get current risk status with capacity telemetry for dashboards/alerts."""
         open_positions = [p for p in self.positions if p.status == PositionStatus.OPEN]
+        aggregate_risk = sum(p.risk_amount for p in open_positions)
+        open_count = len(open_positions)
+        kill_switch_active = self.daily_pnl <= self.config.daily_kill_switch
+
         return {
             "daily_pnl": self.daily_pnl,
-            "open_positions": len(open_positions),
-            "aggregate_risk": sum(p.risk_amount for p in open_positions),
-            "kill_switch_active": self.daily_pnl <= self.config.daily_kill_switch,
-            "positions": [p.to_dict() for p in open_positions]
+            "open_positions": open_count,
+            "aggregate_risk": aggregate_risk,
+            "kill_switch_active": kill_switch_active,
+            "position_slots_remaining": max(0, self.config.max_concurrent_positions - open_count),
+            "aggregate_risk_remaining": max(0.0, self.config.aggregate_open_risk - aggregate_risk),
+            "daily_drawdown_remaining": max(0.0, self.daily_pnl - self.config.daily_kill_switch),
+            "positions": [p.to_dict() for p in open_positions],
         }
     
     def reset_daily(self):
