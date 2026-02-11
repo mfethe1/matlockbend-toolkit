@@ -196,6 +196,47 @@ class TradingBot:
             print(f"  {key}: {value}")
         print()
     
+    def _proposal_fits_portfolio(
+        self,
+        proposal: Dict,
+        current_open_positions: int,
+        current_aggregate_risk: float,
+        staged_proposals: List[Dict],
+    ) -> tuple[bool, str]:
+        """Check whether this proposal still fits portfolio limits when combined with other staged proposals."""
+        projected_positions = current_open_positions + len(staged_proposals) + 1
+        if projected_positions > self.config.max_concurrent_positions:
+            return (
+                False,
+                f"Would exceed max concurrent positions when staged: {projected_positions}/{self.config.max_concurrent_positions}",
+            )
+
+        staged_risk = sum(p["risk_amount"] for p in staged_proposals)
+        projected_aggregate = current_aggregate_risk + staged_risk + proposal["risk_amount"]
+        if projected_aggregate > self.config.aggregate_open_risk:
+            return (
+                False,
+                f"Would exceed aggregate risk when staged: ${projected_aggregate:.2f}/${self.config.aggregate_open_risk}",
+            )
+
+        symbol = proposal["ticker"].upper()
+        open_symbol_risk = sum(
+            p.risk_amount
+            for p in self.risk_manager.positions
+            if p.status == PositionStatus.OPEN and p.symbol.upper() == symbol
+        )
+        staged_symbol_risk = sum(
+            p["risk_amount"] for p in staged_proposals if p["ticker"].upper() == symbol
+        )
+        projected_symbol_risk = open_symbol_risk + staged_symbol_risk + proposal["risk_amount"]
+        if projected_symbol_risk > self.config.max_risk_per_symbol:
+            return (
+                False,
+                f"Would exceed {symbol} symbol risk when staged: ${projected_symbol_risk:.2f}/${self.config.max_risk_per_symbol}",
+            )
+
+        return True, "Fits staged portfolio limits"
+
     def run_scan_cycle(self):
         """Run one complete scan and trading cycle"""
         print(f"\n{'='*60}")
@@ -208,13 +249,29 @@ class TradingBot:
         if not opportunities:
             print("ℹ️  No high-confidence opportunities found")
             return
+
+        open_positions = [p for p in self.risk_manager.positions if p.status == PositionStatus.OPEN]
+        current_open_positions = len(open_positions)
+        current_aggregate_risk = sum(p.risk_amount for p in open_positions)
         
-        # Step 2: Generate trade proposals
+        # Step 2: Generate trade proposals that are executable as a set
         proposals = []
         for opp in opportunities[:5]:  # Top 5 opportunities
             proposal = self.propose_trade(opp)
-            if proposal:
-                proposals.append(proposal)
+            if not proposal:
+                continue
+
+            fits, reason = self._proposal_fits_portfolio(
+                proposal,
+                current_open_positions=current_open_positions,
+                current_aggregate_risk=current_aggregate_risk,
+                staged_proposals=proposals,
+            )
+            if not fits:
+                print(f"  ⚠️ Proposal skipped: {proposal['ticker']} - {reason}")
+                continue
+
+            proposals.append(proposal)
         
         if not proposals:
             print("ℹ️  No suitable trade proposals generated")

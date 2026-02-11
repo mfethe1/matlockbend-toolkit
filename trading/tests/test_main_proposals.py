@@ -8,6 +8,7 @@ class _StubRiskManager:
         self.calls = []
         self.loaded_path = None
         self.saved_path = None
+        self.positions = []
 
     def load_state(self, filepath):
         self.loaded_path = filepath
@@ -71,6 +72,50 @@ class MainTradingProposalTests(unittest.TestCase):
 
         self.assertIsNone(proposal)
         self.assertEqual(stub_risk_manager.calls[0]["symbol"], "AAPL")
+
+    def test_staged_proposals_respect_aggregate_risk_limit(self):
+        main_module = importlib.import_module("trading.main")
+        stub_risk_manager = _StubRiskManager()
+
+        class _NoopClient:
+            def __init__(self, *_args, **_kwargs):
+                pass
+
+        with patch.object(main_module, "RiskManager", return_value=stub_risk_manager), patch.object(
+            main_module, "UnusualWhalesClient", _NoopClient
+        ), patch.object(main_module, "MassiveClient", _NoopClient):
+            bot = main_module.TradingBot()
+
+        ok, _ = bot._proposal_fits_portfolio(
+            {"ticker": "MSFT", "risk_amount": 8000.0},
+            current_open_positions=0,
+            current_aggregate_risk=0.0,
+            staged_proposals=[{"ticker": "NVDA", "risk_amount": 8000.0}],
+        )
+
+        self.assertFalse(ok)
+
+    def test_staged_proposals_respect_symbol_risk_limit(self):
+        main_module = importlib.import_module("trading.main")
+        stub_risk_manager = _StubRiskManager()
+
+        class _NoopClient:
+            def __init__(self, *_args, **_kwargs):
+                pass
+
+        with patch.object(main_module, "RiskManager", return_value=stub_risk_manager), patch.object(
+            main_module, "UnusualWhalesClient", _NoopClient
+        ), patch.object(main_module, "MassiveClient", _NoopClient):
+            bot = main_module.TradingBot()
+
+        ok, _ = bot._proposal_fits_portfolio(
+            {"ticker": "TSLA", "risk_amount": 4000.0},
+            current_open_positions=0,
+            current_aggregate_risk=0.0,
+            staged_proposals=[{"ticker": "TSLA", "risk_amount": 4000.0}],
+        )
+
+        self.assertFalse(ok)
 
 
 if __name__ == "__main__":
