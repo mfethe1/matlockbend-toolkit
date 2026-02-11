@@ -183,6 +183,68 @@ class RiskManagerStateTests(unittest.TestCase):
             self.assertIsNone(rm.daily_reset_time)
             self.assertEqual(rm.positions, [])
 
+    def test_load_state_skips_malformed_positions_and_restores_valid_entries(self):
+        cfg = TradingConfig()
+        rm = RiskManager(cfg)
+
+        import tempfile
+        from pathlib import Path
+        import json
+
+        with tempfile.TemporaryDirectory() as tmpdir:
+            state_path = Path(tmpdir) / "risk_state.json"
+            state_payload = {
+                "daily_pnl": -100.0,
+                "daily_reset_time": "2026-02-11T08:00:00",
+                "positions": [
+                    {
+                        "symbol": "AAPL",
+                        "strategy": "iron_condor",
+                        "entry_time": "2026-02-11T09:00:00",
+                        "risk_amount": 1000.0,
+                        "premium_collected": 300.0,
+                        "status": "open",
+                        "position_id": "valid-1",
+                    },
+                    {
+                        "symbol": "MSFT",
+                        "strategy": "credit_spread",
+                        "entry_time": "2026-02-11T09:10:00",
+                        "risk_amount": -500.0,
+                        "premium_collected": 200.0,
+                        "status": "open",
+                        "position_id": "bad-risk",
+                    },
+                ],
+            }
+            state_path.write_text(json.dumps(state_payload), encoding="utf-8")
+
+            rm.load_state(str(state_path))
+
+            self.assertEqual(rm.daily_pnl, -100.0)
+            self.assertEqual(len(rm.positions), 1)
+            self.assertEqual(rm.positions[0].position_id, "valid-1")
+
+    def test_load_state_non_finite_daily_pnl_starts_fresh(self):
+        cfg = TradingConfig()
+        rm = RiskManager(cfg)
+
+        import tempfile
+        from pathlib import Path
+
+        with tempfile.TemporaryDirectory() as tmpdir:
+            state_path = Path(tmpdir) / "risk_state.json"
+            state_path.write_text(
+                '{"daily_pnl": NaN, "daily_reset_time": "2026-02-11T08:00:00", "positions": []}',
+                encoding="utf-8",
+            )
+
+            rm.load_state(str(state_path))
+
+            self.assertEqual(rm.daily_pnl, 0.0)
+            self.assertIsNone(rm.daily_reset_time)
+            self.assertEqual(rm.positions, [])
+
     def test_auto_resets_daily_pnl_on_new_day(self):
         cfg = TradingConfig()
         rm = RiskManager(cfg)

@@ -5,7 +5,7 @@ Enforces guardrails and position limits
 
 from dataclasses import dataclass
 from datetime import datetime
-from typing import List, Dict, Optional
+from typing import List, Dict, Optional, Any
 from enum import Enum
 import json
 import math
@@ -199,13 +199,22 @@ class RiskManager:
         with path.open('w') as f:
             json.dump(state, f, indent=2)
     
+    def _as_finite_float(self, value: Any, field_name: str) -> float:
+        """Convert persisted values to finite floats with clear errors."""
+        number = float(value)
+        if not math.isfinite(number):
+            raise ValueError(f"{field_name} must be finite, got {value}")
+        return number
+
     def load_state(self, filepath: str = "trading/risk_state.json"):
         """Load risk manager state from file"""
         try:
             with open(filepath, 'r') as f:
                 state = json.load(f)
 
-            self.daily_pnl = state.get("daily_pnl", 0.0)
+            raw_daily_pnl = state.get("daily_pnl", 0.0)
+            self.daily_pnl = self._as_finite_float(raw_daily_pnl, "daily_pnl")
+
             if state.get("daily_reset_time"):
                 self.daily_reset_time = datetime.fromisoformat(state["daily_reset_time"])
             else:
@@ -215,18 +224,35 @@ class RiskManager:
             # when load_state is called multiple times in a process.
             self.positions = []
 
-            # Restore positions
-            for p_dict in state.get("positions", []):
-                position = Position(
-                    symbol=p_dict["symbol"],
-                    strategy=p_dict["strategy"],
-                    entry_time=datetime.fromisoformat(p_dict["entry_time"]),
-                    risk_amount=p_dict["risk_amount"],
-                    premium_collected=p_dict["premium_collected"],
-                    status=PositionStatus(p_dict["status"]),
-                    position_id=p_dict["position_id"]
-                )
-                self.positions.append(position)
+            # Restore positions; skip malformed entries instead of dropping full state.
+            for idx, p_dict in enumerate(state.get("positions", [])):
+                try:
+                    risk_amount = self._as_finite_float(p_dict["risk_amount"], "risk_amount")
+                    premium_collected = self._as_finite_float(
+                        p_dict["premium_collected"], "premium_collected"
+                    )
+                    if risk_amount <= 0:
+                        raise ValueError(f"risk_amount must be > 0, got {risk_amount}")
+                    if premium_collected < 0:
+                        raise ValueError(
+                            f"premium_collected must be >= 0, got {premium_collected}"
+                        )
+
+                    position = Position(
+                        symbol=p_dict["symbol"],
+                        strategy=p_dict["strategy"],
+                        entry_time=datetime.fromisoformat(p_dict["entry_time"]),
+                        risk_amount=risk_amount,
+                        premium_collected=premium_collected,
+                        status=PositionStatus(p_dict["status"]),
+                        position_id=p_dict["position_id"]
+                    )
+                    self.positions.append(position)
+                except (ValueError, KeyError, TypeError) as position_error:
+                    print(
+                        f"⚠️ Skipping malformed position at index {idx} from {filepath}: "
+                        f"{position_error}"
+                    )
         except FileNotFoundError:
             print("No saved state found, starting fresh")
         except (JSONDecodeError, ValueError, KeyError, TypeError) as e:
