@@ -118,6 +118,37 @@ class RiskManagerStateTests(unittest.TestCase):
 
             self.assertTrue(nested_state_path.exists())
 
+    def test_load_state_handles_corrupt_json_by_starting_fresh(self):
+        cfg = TradingConfig()
+        rm = RiskManager(cfg)
+
+        import tempfile
+        from pathlib import Path
+
+        with tempfile.TemporaryDirectory() as tmpdir:
+            state_path = Path(tmpdir) / "risk_state.json"
+            state_path.write_text("{ not-valid-json", encoding="utf-8")
+
+            rm.daily_pnl = -999.0
+            rm.daily_reset_time = datetime(2026, 2, 11, 8, 0, 0)
+            rm.positions = [
+                Position(
+                    symbol="TSLA",
+                    strategy="iron_condor",
+                    entry_time=datetime(2026, 2, 11, 9, 0, 0),
+                    risk_amount=1200.0,
+                    premium_collected=300.0,
+                    status=PositionStatus.OPEN,
+                    position_id="stale-1",
+                )
+            ]
+
+            rm.load_state(str(state_path))
+
+            self.assertEqual(rm.daily_pnl, 0.0)
+            self.assertIsNone(rm.daily_reset_time)
+            self.assertEqual(rm.positions, [])
+
     def test_auto_resets_daily_pnl_on_new_day(self):
         cfg = TradingConfig()
         rm = RiskManager(cfg)

@@ -9,6 +9,7 @@ from typing import List, Dict, Optional
 from enum import Enum
 import json
 import math
+from json import JSONDecodeError
 from pathlib import Path
 
 class PositionStatus(Enum):
@@ -157,25 +158,34 @@ class RiskManager:
         try:
             with open(filepath, 'r') as f:
                 state = json.load(f)
-                self.daily_pnl = state.get("daily_pnl", 0.0)
-                if state.get("daily_reset_time"):
-                    self.daily_reset_time = datetime.fromisoformat(state["daily_reset_time"])
 
-                # Reset in-memory positions before restore to avoid duplicate entries
-                # when load_state is called multiple times in a process.
-                self.positions = []
+            self.daily_pnl = state.get("daily_pnl", 0.0)
+            if state.get("daily_reset_time"):
+                self.daily_reset_time = datetime.fromisoformat(state["daily_reset_time"])
+            else:
+                self.daily_reset_time = None
 
-                # Restore positions
-                for p_dict in state.get("positions", []):
-                    position = Position(
-                        symbol=p_dict["symbol"],
-                        strategy=p_dict["strategy"],
-                        entry_time=datetime.fromisoformat(p_dict["entry_time"]),
-                        risk_amount=p_dict["risk_amount"],
-                        premium_collected=p_dict["premium_collected"],
-                        status=PositionStatus(p_dict["status"]),
-                        position_id=p_dict["position_id"]
-                    )
-                    self.positions.append(position)
+            # Reset in-memory positions before restore to avoid duplicate entries
+            # when load_state is called multiple times in a process.
+            self.positions = []
+
+            # Restore positions
+            for p_dict in state.get("positions", []):
+                position = Position(
+                    symbol=p_dict["symbol"],
+                    strategy=p_dict["strategy"],
+                    entry_time=datetime.fromisoformat(p_dict["entry_time"]),
+                    risk_amount=p_dict["risk_amount"],
+                    premium_collected=p_dict["premium_collected"],
+                    status=PositionStatus(p_dict["status"]),
+                    position_id=p_dict["position_id"]
+                )
+                self.positions.append(position)
         except FileNotFoundError:
             print("No saved state found, starting fresh")
+        except (JSONDecodeError, ValueError, KeyError, TypeError) as e:
+            # Corrupt/incompatible state should not crash the bot.
+            print(f"⚠️ Failed to load risk state from {filepath}: {e}. Starting fresh.")
+            self.daily_pnl = 0.0
+            self.daily_reset_time = None
+            self.positions = []
