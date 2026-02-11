@@ -246,6 +246,25 @@ class MainTradingProposalTests(unittest.TestCase):
         opportunities = bot.scan_for_opportunities()
         self.assertEqual(opportunities, [])
 
+    def test_scan_for_opportunities_skips_low_liquidity_underlyings(self):
+        main_module = importlib.import_module("trading.main")
+        stub_risk_manager = _StubRiskManager()
+        stocks = [
+            {"ticker": "AAPL", "iv_rank": 80, "last_price": 190.0, "volume": 50},
+            {"ticker": "MSFT", "iv_rank": 82, "last_price": 420.0, "volume": 5000},
+        ]
+
+        with patch.object(main_module, "RiskManager", return_value=stub_risk_manager), patch.object(
+            main_module, "UnusualWhalesClient", return_value=_StubWhalesClient(score=75)
+        ), patch.object(main_module, "MassiveClient", return_value=_StubMassiveClient(stocks)):
+            bot = main_module.TradingBot()
+
+        bot.config.min_option_volume = 100
+        opportunities = bot.scan_for_opportunities()
+
+        self.assertEqual(len(opportunities), 1)
+        self.assertEqual(opportunities[0]["ticker"], "MSFT")
+
 
 if __name__ == "__main__":
     unittest.main()

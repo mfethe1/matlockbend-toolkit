@@ -53,6 +53,21 @@ class TradingBot:
 
         return list(best_by_ticker.values())
 
+    def _passes_liquidity_checks(self, stock: Dict) -> tuple[bool, str]:
+        """Apply lightweight liquidity checks to avoid thin underlyings."""
+        volume = stock.get("volume")
+        if volume is None:
+            # Allow legacy data rows that don't include volume metadata.
+            return True, "No volume provided"
+
+        if volume < self.config.min_option_volume:
+            return (
+                False,
+                f"Underlying volume {volume} below minimum {self.config.min_option_volume}",
+            )
+
+        return True, "Liquidity checks passed"
+
     def scan_for_opportunities(self) -> List[Dict]:
         """
         Scan for trading opportunities using UnusualWhales flow + Massive.com data
@@ -69,6 +84,11 @@ class TradingBot:
         # Step 2: Analyze unusual options flow for each unique ticker
         for stock in deduped_stocks:
             ticker = stock['ticker']
+
+            liquid, reason = self._passes_liquidity_checks(stock)
+            if not liquid:
+                print(f"  ⚠️ Skipping {ticker}: {reason}")
+                continue
             
             # Get flow sentiment from UnusualWhales
             sentiment = self.whales_client.analyze_flow_sentiment(ticker)
