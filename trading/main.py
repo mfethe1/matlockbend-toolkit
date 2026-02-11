@@ -275,14 +275,25 @@ class TradingBot:
             )
 
         symbol = proposal["ticker"].upper()
-        open_symbol_risk = sum(
-            p.risk_amount
+        open_symbol_positions = [
+            p
             for p in self.risk_manager.positions
             if p.status == PositionStatus.OPEN and p.symbol.upper() == symbol
-        )
-        staged_symbol_risk = sum(
-            p["risk_amount"] for p in staged_proposals if p["ticker"].upper() == symbol
-        )
+        ]
+        staged_symbol_positions = [
+            p for p in staged_proposals if p["ticker"].upper() == symbol
+        ]
+
+        projected_symbol_count = len(open_symbol_positions) + len(staged_symbol_positions) + 1
+        if projected_symbol_count > self.config.max_open_positions_per_symbol:
+            return (
+                False,
+                f"Would exceed {symbol} open-position cap when staged: "
+                f"{projected_symbol_count}/{self.config.max_open_positions_per_symbol}",
+            )
+
+        open_symbol_risk = sum(p.risk_amount for p in open_symbol_positions)
+        staged_symbol_risk = sum(p["risk_amount"] for p in staged_symbol_positions)
         projected_symbol_risk = open_symbol_risk + staged_symbol_risk + proposal["risk_amount"]
         if projected_symbol_risk > self.config.max_risk_per_symbol:
             return (
