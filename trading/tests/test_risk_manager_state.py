@@ -136,6 +136,61 @@ class RiskManagerStateTests(unittest.TestCase):
         self.assertFalse(can_open)
         self.assertIn("kill-switch triggered", reason)
 
+    def test_close_position_rolls_daily_window_before_applying_pnl(self):
+        cfg = TradingConfig()
+        rm = RiskManager(cfg)
+
+        rm.daily_pnl = -1500.0
+        rm.daily_reset_time = datetime(2026, 2, 10, 16, 0, 0)
+        rm.positions = [
+            Position(
+                symbol="AAPL",
+                strategy="iron_condor",
+                entry_time=datetime(2026, 2, 10, 15, 45, 0),
+                risk_amount=1000.0,
+                premium_collected=250.0,
+                status=PositionStatus.OPEN,
+                position_id="pos-close-1",
+            )
+        ]
+
+        closed = rm.close_position(
+            "pos-close-1",
+            pnl=300.0,
+            as_of=datetime(2026, 2, 11, 9, 30, 0),
+        )
+
+        self.assertTrue(closed)
+        self.assertEqual(rm.daily_pnl, 300.0)
+        self.assertEqual(rm.daily_reset_time.date(), datetime(2026, 2, 11).date())
+
+    def test_close_position_same_day_keeps_existing_daily_pnl(self):
+        cfg = TradingConfig()
+        rm = RiskManager(cfg)
+
+        rm.daily_pnl = -500.0
+        rm.daily_reset_time = datetime(2026, 2, 11, 8, 0, 0)
+        rm.positions = [
+            Position(
+                symbol="MSFT",
+                strategy="credit_spread",
+                entry_time=datetime(2026, 2, 11, 9, 0, 0),
+                risk_amount=1000.0,
+                premium_collected=220.0,
+                status=PositionStatus.OPEN,
+                position_id="pos-close-2",
+            )
+        ]
+
+        closed = rm.close_position(
+            "pos-close-2",
+            pnl=200.0,
+            as_of=datetime(2026, 2, 11, 11, 0, 0),
+        )
+
+        self.assertTrue(closed)
+        self.assertEqual(rm.daily_pnl, -300.0)
+
 
 if __name__ == "__main__":
     unittest.main()

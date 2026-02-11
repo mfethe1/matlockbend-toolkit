@@ -104,8 +104,11 @@ class RiskManager:
         print(f"✅ Position opened: {position.symbol} ({position.strategy}) - Risk: ${position.risk_amount:.2f}")
         return True
     
-    def close_position(self, position_id: str, pnl: float) -> bool:
-        """Close position and update P&L"""
+    def close_position(self, position_id: str, pnl: float, as_of: Optional[datetime] = None) -> bool:
+        """Close position and update P&L."""
+        evaluation_time = as_of or datetime.now()
+        self._roll_daily_window_if_needed(evaluation_time)
+
         for position in self.positions:
             if position.position_id == position_id and position.status == PositionStatus.OPEN:
                 position.status = PositionStatus.CLOSED
