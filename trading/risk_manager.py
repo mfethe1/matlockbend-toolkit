@@ -109,6 +109,10 @@ class RiskManager:
         evaluation_time = as_of or datetime.now()
         self._roll_daily_window_if_needed(evaluation_time)
 
+        if not math.isfinite(pnl):
+            print(f"❌ Invalid close ignored for {position_id}: P&L must be finite, got {pnl}")
+            return False
+
         for position in self.positions:
             if position.position_id == position_id and position.status == PositionStatus.OPEN:
                 position.status = PositionStatus.CLOSED

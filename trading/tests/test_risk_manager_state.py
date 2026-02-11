@@ -191,6 +191,34 @@ class RiskManagerStateTests(unittest.TestCase):
         self.assertTrue(closed)
         self.assertEqual(rm.daily_pnl, -300.0)
 
+    def test_close_position_rejects_non_finite_pnl(self):
+        cfg = TradingConfig()
+        rm = RiskManager(cfg)
+
+        rm.daily_pnl = 100.0
+        rm.daily_reset_time = datetime(2026, 2, 11, 8, 0, 0)
+        rm.positions = [
+            Position(
+                symbol="NVDA",
+                strategy="iron_condor",
+                entry_time=datetime(2026, 2, 11, 9, 15, 0),
+                risk_amount=1000.0,
+                premium_collected=280.0,
+                status=PositionStatus.OPEN,
+                position_id="pos-close-3",
+            )
+        ]
+
+        closed = rm.close_position(
+            "pos-close-3",
+            pnl=float("nan"),
+            as_of=datetime(2026, 2, 11, 11, 15, 0),
+        )
+
+        self.assertFalse(closed)
+        self.assertEqual(rm.daily_pnl, 100.0)
+        self.assertEqual(rm.positions[0].status, PositionStatus.OPEN)
+
 
 if __name__ == "__main__":
     unittest.main()
