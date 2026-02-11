@@ -572,6 +572,43 @@ class RiskManagerStateTests(unittest.TestCase):
         self.assertEqual(status["strategy_position_utilization_pct"]["iron_condor"], 66.67)
         self.assertEqual(status["strategy_position_utilization_pct"]["credit_spread"], 33.33)
 
+    def test_status_includes_guardrail_alerts_when_limits_near_or_breached(self):
+        cfg = TradingConfig(
+            max_concurrent_positions=2,
+            aggregate_open_risk=2000,
+            max_risk_per_symbol=1000,
+        )
+        rm = RiskManager(cfg)
+        rm.daily_pnl = cfg.daily_kill_switch
+        rm.positions = [
+            Position(
+                symbol="AAPL",
+                strategy="iron_condor",
+                entry_time=datetime(2026, 2, 11, 9, 0, 0),
+                risk_amount=1800.0,
+                premium_collected=450.0,
+                status=PositionStatus.OPEN,
+                position_id="alert-1",
+            )
+        ]
+
+        status = rm.get_status()
+
+        self.assertTrue(status["guardrail_alerts"])
+        self.assertTrue(any("KILL_SWITCH_ACTIVE" in alert for alert in status["guardrail_alerts"]))
+        self.assertTrue(any("AGGREGATE_RISK_HIGH" in alert for alert in status["guardrail_alerts"]))
+        self.assertTrue(any("POSITION_CAP_NEAR" in alert for alert in status["guardrail_alerts"]))
+        self.assertTrue(any("SYMBOL_CONCENTRATION_HIGH" in alert for alert in status["guardrail_alerts"]))
+
+    def test_status_guardrail_alerts_empty_when_no_thresholds_hit(self):
+        cfg = TradingConfig()
+        rm = RiskManager(cfg)
+        rm.daily_pnl = 100.0
+
+        status = rm.get_status()
+
+        self.assertEqual(status["guardrail_alerts"], [])
+
 
 if __name__ == "__main__":
     unittest.main()

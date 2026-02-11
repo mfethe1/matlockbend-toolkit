@@ -224,22 +224,47 @@ class RiskManager:
             if self.config.max_open_positions_per_strategy > 0
         }
 
+        guardrail_alerts: List[str] = []
+        aggregate_risk_utilization_pct = (
+            round((aggregate_risk / aggregate_risk_capacity) * 100, 2)
+            if aggregate_risk_capacity > 0
+            else 0.0
+        )
+        daily_drawdown_utilization_pct = (
+            round((drawdown_used / drawdown_budget) * 100, 2) if drawdown_budget > 0 else 0.0
+        )
+
+        if kill_switch_active:
+            guardrail_alerts.append(
+                f"KILL_SWITCH_ACTIVE: daily_pnl={self.daily_pnl:.2f} <= {self.config.daily_kill_switch:.2f}"
+            )
+        if aggregate_risk_utilization_pct >= 90:
+            guardrail_alerts.append(
+                f"AGGREGATE_RISK_HIGH: {aggregate_risk_utilization_pct:.2f}% of ${self.config.aggregate_open_risk:.2f}"
+            )
+
+        position_slots_remaining = max(0, self.config.max_concurrent_positions - open_count)
+        if position_slots_remaining <= 1:
+            guardrail_alerts.append(
+                f"POSITION_CAP_NEAR: {open_count}/{self.config.max_concurrent_positions} slots used"
+            )
+
+        for symbol, utilization in symbol_risk_utilization_pct.items():
+            if utilization >= 90:
+                guardrail_alerts.append(
+                    f"SYMBOL_CONCENTRATION_HIGH: {symbol} at {utilization:.2f}% of symbol risk cap"
+                )
+
         return {
             "daily_pnl": self.daily_pnl,
             "open_positions": open_count,
             "aggregate_risk": aggregate_risk,
             "kill_switch_active": kill_switch_active,
-            "position_slots_remaining": max(0, self.config.max_concurrent_positions - open_count),
+            "position_slots_remaining": position_slots_remaining,
             "aggregate_risk_remaining": max(0.0, self.config.aggregate_open_risk - aggregate_risk),
-            "aggregate_risk_utilization_pct": round(
-                (aggregate_risk / aggregate_risk_capacity) * 100, 2
-            )
-            if aggregate_risk_capacity > 0
-            else 0.0,
+            "aggregate_risk_utilization_pct": aggregate_risk_utilization_pct,
             "daily_drawdown_remaining": max(0.0, self.daily_pnl - self.config.daily_kill_switch),
-            "daily_drawdown_utilization_pct": round((drawdown_used / drawdown_budget) * 100, 2)
-            if drawdown_budget > 0
-            else 0.0,
+            "daily_drawdown_utilization_pct": daily_drawdown_utilization_pct,
             "max_risk_per_symbol": self.config.max_risk_per_symbol,
             "max_open_positions_per_symbol": self.config.max_open_positions_per_symbol,
             "max_open_positions_per_strategy": self.config.max_open_positions_per_strategy,
@@ -248,6 +273,7 @@ class RiskManager:
             "symbol_risk_utilization_pct": symbol_risk_utilization_pct,
             "strategy_position_counts": strategy_position_counts,
             "strategy_position_utilization_pct": strategy_position_utilization_pct,
+            "guardrail_alerts": guardrail_alerts,
             "positions": [p.to_dict() for p in open_positions],
         }
     
