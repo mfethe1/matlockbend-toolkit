@@ -11,6 +11,8 @@ import json
 import math
 from json import JSONDecodeError
 from pathlib import Path
+import os
+import tempfile
 
 class PositionStatus(Enum):
     OPEN = "open"
@@ -256,17 +258,30 @@ class RiskManager:
         print(f"🔄 Daily P&L reset at {self.daily_reset_time.isoformat()}")
     
     def save_state(self, filepath: str = "trading/risk_state.json"):
-        """Save risk manager state to file"""
+        """Save risk manager state to file atomically using strict JSON."""
+        # Validate persisted numerics before writing.
+        daily_pnl = self._as_finite_float(self.daily_pnl, "daily_pnl")
+
         state = {
-            "daily_pnl": self.daily_pnl,
+            "daily_pnl": daily_pnl,
             "daily_reset_time": self.daily_reset_time.isoformat() if self.daily_reset_time else None,
             "positions": [p.to_dict() for p in self.positions]
         }
 
         path = Path(filepath)
         path.parent.mkdir(parents=True, exist_ok=True)
-        with path.open('w') as f:
-            json.dump(state, f, indent=2)
+
+        fd, tmp_path = tempfile.mkstemp(prefix=f".{path.name}.", suffix=".tmp", dir=str(path.parent))
+        try:
+            with os.fdopen(fd, "w", encoding="utf-8") as f:
+                json.dump(state, f, indent=2, allow_nan=False)
+                f.flush()
+                os.fsync(f.fileno())
+
+            os.replace(tmp_path, path)
+        finally:
+            if os.path.exists(tmp_path):
+                os.unlink(tmp_path)
     
     def _as_finite_float(self, value: Any, field_name: str) -> float:
         """Convert persisted values to finite floats with clear errors."""

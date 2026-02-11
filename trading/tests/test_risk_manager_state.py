@@ -279,6 +279,22 @@ class RiskManagerStateTests(unittest.TestCase):
             self.assertIsNone(rm.daily_reset_time)
             self.assertEqual(rm.positions, [])
 
+    def test_save_state_rejects_non_finite_daily_pnl(self):
+        cfg = TradingConfig()
+        rm = RiskManager(cfg)
+
+        import tempfile
+        from pathlib import Path
+
+        with tempfile.TemporaryDirectory() as tmpdir:
+            state_path = Path(tmpdir) / "risk_state.json"
+            rm.daily_pnl = float("nan")
+
+            with self.assertRaises(ValueError):
+                rm.save_state(str(state_path))
+
+            self.assertFalse(state_path.exists())
+
     def test_auto_resets_daily_pnl_on_new_day(self):
         cfg = TradingConfig()
         rm = RiskManager(cfg)
