@@ -9,22 +9,27 @@
 
 ## Access Needed For
 
-### Collaborator 1: Macklemore (Michael's Mac)
-- **GitHub Username:** `mfethe1` (most likely, based on other repos)
-- **Alternative:** `michaelfeth` or `mfeth` (if different account)
-- **Email:** `mfethe1@gmail.com` (GitHub account email)
+### Collaborator 1: Macklemore (Michael's Mac) [PRIORITY: TODAY]
+- **GitHub Username:** `mfethe1`
+- **GitHub Profile:** `https://github.com/mfethe1`
+- **Email:** `mfethe1@gmail.com`
 - **Permission Level:** Write (need push access)
-- **Purpose:** Push 8 commits (API fixes, documentation, risk controls)
+- **Purpose:** Push 9 commits (API fixes, documentation, risk controls)
+- **Urgency:** IMMEDIATE - 9 commits ready, tested, waiting only on access
 
-### Collaborator 2: Windows Agent
-- **GitHub Username:** Same as above (`mfethe1`)
+### Collaborator 2: Windows Agent [PRIORITY: TODAY]
+- **GitHub Username:** `mfethe1` (same account)
+- **GitHub Profile:** `https://github.com/mfethe1`
 - **Permission Level:** Write
 - **Purpose:** Push Phase 1+2 code from Windows PC
+- **Urgency:** IMMEDIATE - code sync blocked 4+ hours
 
-### Collaborator 3: Rosie (Harrison's Mac) [Optional]
-- **GitHub Username:** Same as above (if using same account)
-- **Permission Level:** Read (for code review) or Write (for contributions)
-- **Purpose:** Pull code for sync, potential contributions
+### Collaborator 3: Rosie (Harrison's Mac) [PRIORITY: CAN WAIT]
+- **GitHub Username:** `mfethe1` (if using same account)
+- **GitHub Profile:** `https://github.com/mfethe1`
+- **Permission Level:** Read (for code review)
+- **Purpose:** Pull code for sync and review
+- **Urgency:** LOW - can pull after Mack/Winnie push
 
 ## Steps to Grant Access
 
