@@ -101,10 +101,9 @@ class TradingBot:
             bid = quote.get("b")
         if ask is None:
             ask = quote.get("a")
-        if bid is None:
-            bid = quote.get("p")
-        if ask is None:
-            ask = quote.get("P")
+
+        # Do NOT treat generic price keys (e.g., p/P) as bid/ask.
+        # Those can be last-trade fields and would distort spread checks.
 
         try:
             bid_value = float(bid) if bid is not None else None
