@@ -429,6 +429,26 @@ class RiskManagerStateTests(unittest.TestCase):
         self.assertFalse(can_open)
         self.assertIn("concentration", reason)
 
+    def test_rejects_symbol_when_open_position_cap_reached(self):
+        cfg = TradingConfig(max_open_positions_per_symbol=1, max_risk_per_symbol=10000)
+        rm = RiskManager(cfg)
+        rm.positions = [
+            Position(
+                symbol="AAPL",
+                strategy="iron_condor",
+                entry_time=datetime(2026, 2, 11, 9, 0, 0),
+                risk_amount=1000.0,
+                premium_collected=250.0,
+                status=PositionStatus.OPEN,
+                position_id="cap-1",
+            )
+        ]
+
+        can_open, reason = rm.can_open_position(700.0, symbol="aapl")
+
+        self.assertFalse(can_open)
+        self.assertIn("open-position cap", reason)
+
     def test_status_reports_per_symbol_risk_breakdown(self):
         cfg = TradingConfig()
         rm = RiskManager(cfg)
@@ -468,7 +488,12 @@ class RiskManagerStateTests(unittest.TestCase):
         self.assertEqual(status["symbol_risk"]["MSFT"], 500.0)
         self.assertEqual(status["symbol_risk_utilization_pct"]["AAPL"], 28.57)
         self.assertEqual(status["symbol_risk_utilization_pct"]["MSFT"], 7.14)
+        self.assertEqual(status["symbol_position_counts"]["AAPL"], 2)
+        self.assertEqual(status["symbol_position_counts"]["MSFT"], 1)
         self.assertEqual(status["max_risk_per_symbol"], cfg.max_risk_per_symbol)
+        self.assertEqual(
+            status["max_open_positions_per_symbol"], cfg.max_open_positions_per_symbol
+        )
 
 
 if __name__ == "__main__":

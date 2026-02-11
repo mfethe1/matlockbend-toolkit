@@ -36,6 +36,11 @@ class TradingConfigValidationTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "credit/risk ratio"):
             cfg.validate()
 
+    def test_rejects_non_positive_max_open_positions_per_symbol(self):
+        cfg = TradingConfig(max_open_positions_per_symbol=0)
+        with self.assertRaisesRegex(ValueError, "Max open positions per symbol"):
+            cfg.validate()
+
     def test_rejects_invalid_min_confirmation_score(self):
         cfg = TradingConfig(min_confirmation_score=120)
         with self.assertRaisesRegex(ValueError, "confirmation score"):

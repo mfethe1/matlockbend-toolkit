@@ -96,16 +96,23 @@ class RiskManager:
 
         # Optional concentration guardrail by symbol
         if symbol:
-            symbol_risk = sum(
-                p.risk_amount
-                for p in open_positions
-                if p.symbol.upper() == symbol.upper()
-            )
+            normalized_symbol = symbol.upper()
+            symbol_positions = [
+                p for p in open_positions if p.symbol.upper() == normalized_symbol
+            ]
+            symbol_risk = sum(p.risk_amount for p in symbol_positions)
             if symbol_risk + risk_amount > self.config.max_risk_per_symbol:
                 return (
                     False,
-                    f"{symbol.upper()} risk concentration would exceed limit: "
+                    f"{normalized_symbol} risk concentration would exceed limit: "
                     f"${symbol_risk + risk_amount:.2f} > ${self.config.max_risk_per_symbol}",
+                )
+
+            if len(symbol_positions) >= self.config.max_open_positions_per_symbol:
+                return (
+                    False,
+                    f"{normalized_symbol} open-position cap reached: "
+                    f"{len(symbol_positions)}/{self.config.max_open_positions_per_symbol}",
                 )
         
         return True, "Position approved within risk limits"
@@ -163,9 +170,11 @@ class RiskManager:
         open_count = len(open_positions)
         kill_switch_active = self.daily_pnl <= self.config.daily_kill_switch
         symbol_risk: Dict[str, float] = {}
+        symbol_position_counts: Dict[str, int] = {}
         for pos in open_positions:
             symbol = pos.symbol.upper()
             symbol_risk[symbol] = symbol_risk.get(symbol, 0.0) + pos.risk_amount
+            symbol_position_counts[symbol] = symbol_position_counts.get(symbol, 0) + 1
 
         aggregate_risk_capacity = max(self.config.aggregate_open_risk, 0.0)
         drawdown_budget = abs(min(self.config.daily_kill_switch, 0.0))
@@ -194,7 +203,9 @@ class RiskManager:
             if drawdown_budget > 0
             else 0.0,
             "max_risk_per_symbol": self.config.max_risk_per_symbol,
+            "max_open_positions_per_symbol": self.config.max_open_positions_per_symbol,
             "symbol_risk": symbol_risk,
+            "symbol_position_counts": symbol_position_counts,
             "symbol_risk_utilization_pct": symbol_risk_utilization_pct,
             "positions": [p.to_dict() for p in open_positions],
         }

@@ -28,6 +28,7 @@ class TradingConfig:
     max_risk_per_position: int = 5000
     aggregate_open_risk: int = 15000   # $15,000 max
     max_risk_per_symbol: int = 7000    # Prevent concentration on a single ticker
+    max_open_positions_per_symbol: int = 2  # Limit duplicate exposure per ticker
     daily_kill_switch: int = -2000     # -$2,000 stop loss
     max_concurrent_positions: int = 5
     
@@ -62,6 +63,8 @@ class TradingConfig:
             raise ValueError("Per-symbol risk cap cannot be below per-position max risk")
         if self.max_risk_per_symbol > self.aggregate_open_risk:
             raise ValueError("Per-symbol risk cap cannot exceed aggregate open risk")
+        if self.max_open_positions_per_symbol <= 0:
+            raise ValueError("Max open positions per symbol must be positive")
         if self.max_concurrent_positions <= 0:
             raise ValueError("Max concurrent positions must be positive")
         if not 0 <= self.min_iv_rank <= 100:
