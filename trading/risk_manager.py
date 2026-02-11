@@ -116,6 +116,20 @@ class RiskManager:
             print(f"❌ Position rejected: duplicate position_id '{position.position_id}'")
             return False
 
+        if position.status != PositionStatus.OPEN:
+            print(
+                f"❌ Position rejected: position '{position.position_id}' must start as OPEN, "
+                f"got '{position.status.value}'"
+            )
+            return False
+
+        if not math.isfinite(position.premium_collected) or position.premium_collected < 0:
+            print(
+                f"❌ Position rejected: premium_collected must be a finite non-negative number, "
+                f"got {position.premium_collected}"
+            )
+            return False
+
         can_open, reason = self.can_open_position(position.risk_amount, symbol=position.symbol)
         if not can_open:
             print(f"❌ Position rejected: {reason}")

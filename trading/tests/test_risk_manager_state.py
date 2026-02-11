@@ -60,6 +60,40 @@ class RiskManagerStateTests(unittest.TestCase):
         self.assertFalse(rm.add_position(duplicate))
         self.assertEqual(len(rm.positions), 1)
 
+    def test_rejects_position_not_open_status(self):
+        cfg = TradingConfig()
+        rm = RiskManager(cfg)
+
+        pending_position = Position(
+            symbol="AAPL",
+            strategy="iron_condor",
+            entry_time=datetime(2026, 2, 11, 9, 0, 0),
+            risk_amount=1000.0,
+            premium_collected=300.0,
+            status=PositionStatus.PENDING,
+            position_id="pending-1",
+        )
+
+        self.assertFalse(rm.add_position(pending_position))
+        self.assertEqual(len(rm.positions), 0)
+
+    def test_rejects_negative_premium_collected(self):
+        cfg = TradingConfig()
+        rm = RiskManager(cfg)
+
+        bad_premium_position = Position(
+            symbol="MSFT",
+            strategy="credit_spread",
+            entry_time=datetime(2026, 2, 11, 9, 5, 0),
+            risk_amount=1000.0,
+            premium_collected=-1.0,
+            status=PositionStatus.OPEN,
+            position_id="premium-1",
+        )
+
+        self.assertFalse(rm.add_position(bad_premium_position))
+        self.assertEqual(len(rm.positions), 0)
+
     def test_load_state_resets_in_memory_positions(self):
         cfg = TradingConfig()
 
