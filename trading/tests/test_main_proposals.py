@@ -16,8 +16,15 @@ class _StubRiskManager:
     def save_state(self, filepath):
         self.saved_path = filepath
 
-    def can_open_position(self, risk_amount, symbol=None, as_of=None):
-        self.calls.append({"risk_amount": risk_amount, "symbol": symbol, "as_of": as_of})
+    def can_open_position(self, risk_amount, symbol=None, strategy=None, as_of=None):
+        self.calls.append(
+            {
+                "risk_amount": risk_amount,
+                "symbol": symbol,
+                "strategy": strategy,
+                "as_of": as_of,
+            }
+        )
         if symbol == "AAPL":
             return False, "AAPL risk concentration would exceed limit"
         return True, "Position approved within risk limits"
@@ -66,7 +73,7 @@ class MainTradingProposalTests(unittest.TestCase):
         self.assertTrue(stub_risk_manager.loaded_path.endswith("trading/risk_state.json"))
         self.assertEqual(bot.state_file, stub_risk_manager.loaded_path)
 
-    def test_propose_trade_passes_symbol_to_risk_manager(self):
+    def test_propose_trade_passes_symbol_and_strategy_to_risk_manager(self):
         main_module = importlib.import_module("trading.main")
         stub_risk_manager = _StubRiskManager()
 
@@ -97,6 +104,7 @@ class MainTradingProposalTests(unittest.TestCase):
 
         self.assertIsNone(proposal)
         self.assertEqual(stub_risk_manager.calls[0]["symbol"], "AAPL")
+        self.assertEqual(stub_risk_manager.calls[0]["strategy"], "iron_condor")
 
     def test_rejects_trade_when_premium_to_risk_ratio_below_threshold(self):
         main_module = importlib.import_module("trading.main")
@@ -179,10 +187,10 @@ class MainTradingProposalTests(unittest.TestCase):
             bot = main_module.TradingBot()
 
         ok, _ = bot._proposal_fits_portfolio(
-            {"ticker": "MSFT", "risk_amount": 8000.0},
+            {"ticker": "MSFT", "strategy": "iron_condor", "risk_amount": 8000.0},
             current_open_positions=0,
             current_aggregate_risk=0.0,
-            staged_proposals=[{"ticker": "NVDA", "risk_amount": 8000.0}],
+            staged_proposals=[{"ticker": "NVDA", "strategy": "iron_condor", "risk_amount": 8000.0}],
         )
 
         self.assertFalse(ok)
@@ -204,10 +212,10 @@ class MainTradingProposalTests(unittest.TestCase):
             bot = main_module.TradingBot()
 
         ok, _ = bot._proposal_fits_portfolio(
-            {"ticker": "TSLA", "risk_amount": 4000.0},
+            {"ticker": "TSLA", "strategy": "iron_condor", "risk_amount": 4000.0},
             current_open_positions=0,
             current_aggregate_risk=0.0,
-            staged_proposals=[{"ticker": "TSLA", "risk_amount": 4000.0}],
+            staged_proposals=[{"ticker": "TSLA", "strategy": "credit_spread", "risk_amount": 4000.0}],
         )
 
         self.assertFalse(ok)
@@ -230,17 +238,47 @@ class MainTradingProposalTests(unittest.TestCase):
 
         bot.config.max_open_positions_per_symbol = 2
         ok, reason = bot._proposal_fits_portfolio(
-            {"ticker": "TSLA", "risk_amount": 1000.0},
+            {"ticker": "TSLA", "strategy": "iron_condor", "risk_amount": 1000.0},
             current_open_positions=0,
             current_aggregate_risk=0.0,
             staged_proposals=[
-                {"ticker": "TSLA", "risk_amount": 1000.0},
-                {"ticker": "TSLA", "risk_amount": 1000.0},
+                {"ticker": "TSLA", "strategy": "credit_spread", "risk_amount": 1000.0},
+                {"ticker": "TSLA", "strategy": "iron_condor", "risk_amount": 1000.0},
             ],
         )
 
         self.assertFalse(ok)
         self.assertIn("open-position cap", reason)
+
+    def test_staged_proposals_respect_strategy_position_cap(self):
+        main_module = importlib.import_module("trading.main")
+        stub_risk_manager = _StubRiskManager()
+
+        class _NoopClient:
+            def __init__(self, *_args, **_kwargs):
+                pass
+
+            def get_delta_for_strike_selection(self, *_args, **_kwargs):
+                return {"greeks": {"last_quote": {"bid": 1.0, "ask": 1.05}}}
+
+        with patch.object(main_module, "RiskManager", return_value=stub_risk_manager), patch.object(
+            main_module, "UnusualWhalesClient", _NoopClient
+        ), patch.object(main_module, "MassiveClient", _NoopClient):
+            bot = main_module.TradingBot()
+
+        bot.config.max_open_positions_per_strategy = 2
+        ok, reason = bot._proposal_fits_portfolio(
+            {"ticker": "TSLA", "strategy": "iron_condor", "risk_amount": 1000.0},
+            current_open_positions=0,
+            current_aggregate_risk=0.0,
+            staged_proposals=[
+                {"ticker": "MSFT", "strategy": "iron_condor", "risk_amount": 1000.0},
+                {"ticker": "NVDA", "strategy": "iron_condor", "risk_amount": 1000.0},
+            ],
+        )
+
+        self.assertFalse(ok)
+        self.assertIn("strategy cap", reason)
 
     def test_scan_for_opportunities_dedupes_duplicate_tickers(self):
         main_module = importlib.import_module("trading.main")

@@ -331,6 +331,7 @@ class TradingBot:
         can_open, reason = self.risk_manager.can_open_position(
             sizing['risk_amount'],
             symbol=ticker,
+            strategy=strategy,
         )
         if not can_open:
             print(f"  ❌ Trade rejected by risk manager: {reason}")
@@ -414,6 +415,25 @@ class TradingBot:
             return (
                 False,
                 f"Would exceed {symbol} symbol risk when staged: ${projected_symbol_risk:.2f}/${self.config.max_risk_per_symbol}",
+            )
+
+        strategy = proposal["strategy"].lower()
+        open_strategy_positions = [
+            p
+            for p in self.risk_manager.positions
+            if p.status == PositionStatus.OPEN and p.strategy.lower() == strategy
+        ]
+        staged_strategy_positions = [
+            p for p in staged_proposals if p["strategy"].lower() == strategy
+        ]
+        projected_strategy_count = (
+            len(open_strategy_positions) + len(staged_strategy_positions) + 1
+        )
+        if projected_strategy_count > self.config.max_open_positions_per_strategy:
+            return (
+                False,
+                f"Would exceed {strategy} strategy cap when staged: "
+                f"{projected_strategy_count}/{self.config.max_open_positions_per_strategy}",
             )
 
         return True, "Fits staged portfolio limits"
