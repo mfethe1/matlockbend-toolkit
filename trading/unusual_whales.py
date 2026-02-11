@@ -1,0 +1,199 @@
+"""
+UnusualWhales API Integration
+Fetches options flow, whale trades, and unusual activity
+"""
+
+import requests
+from typing import List, Dict, Optional
+from datetime import datetime
+import time
+
+class UnusualWhalesClient:
+    """Client for UnusualWhales API"""
+    
+    def __init__(self, api_key: str, base_url: str = "https://api.unusualwhales.com/api"):
+        self.api_key = api_key
+        self.base_url = base_url
+        self.headers = {"Authorization": f"Bearer {api_key}"}
+    
+    def get_options_flow(self, ticker: str, limit: int = 50) -> List[Dict]:
+        """
+        Get recent options flow for a ticker
+        Returns list of options trades with size, premium, sentiment
+        """
+        try:
+            url = f"{self.base_url}/option-trades/flow-alerts"
+            params = {
+                "ticker": ticker,
+                "limit": limit
+            }
+            response = requests.get(url, headers=self.headers, params=params, timeout=10)
+            response.raise_for_status()
+            data = response.json()
+            
+            if isinstance(data, dict) and 'data' in data:
+                return data['data']
+            elif isinstance(data, list):
+                return data
+            else:
+                print(f"⚠️ Unexpected response format for {ticker}")
+                return []
+                
+        except requests.exceptions.RequestException as e:
+            print(f"❌ Error fetching flow for {ticker}: {e}")
+            return []
+    
+    def get_whale_trades(self, min_premium: float = 100000) -> List[Dict]:
+        """
+        Get whale trades (large premium trades)
+        """
+        try:
+            url = f"{self.base_url}/option-trades/flow-alerts"
+            params = {
+                "min_premium": min_premium,
+                "limit": 100
+            }
+            response = requests.get(url, headers=self.headers, params=params, timeout=10)
+            response.raise_for_status()
+            data = response.json()
+            
+            if isinstance(data, dict) and 'data' in data:
+                return data['data']
+            elif isinstance(data, list):
+                return data
+            else:
+                return []
+                
+        except requests.exceptions.RequestException as e:
+            print(f"❌ Error fetching whale trades: {e}")
+            return []
+    
+    def analyze_flow_sentiment(self, ticker: str) -> Dict:
+        """
+        Analyze bullish vs bearish flow sentiment
+        Returns: {
+            'ticker': str,
+            'bullish_volume': int,
+            'bearish_volume': int,
+            'net_premium': float,
+            'sentiment': 'BULLISH'|'BEARISH'|'NEUTRAL'
+        }
+        """
+        flow_data = self.get_options_flow(ticker, limit=100)
+        
+        if not flow_data:
+            return {
+                'ticker': ticker,
+                'bullish_volume': 0,
+                'bearish_volume': 0,
+                'net_premium': 0.0,
+                'sentiment': 'NEUTRAL',
+                'confidence': 0.0
+            }
+        
+        bullish_volume = 0
+        bearish_volume = 0
+        net_premium = 0.0
+        
+        for trade in flow_data:
+            volume = trade.get('volume', 0)
+            premium = trade.get('premium', 0)
+            option_type = trade.get('option_type', '').upper()
+            sentiment = trade.get('sentiment', '').upper()
+            
+            # Determine bullish/bearish based on option type and sentiment
+            is_bullish = (
+                (option_type == 'CALL' and sentiment in ['BULLISH', 'BUY']) or
+                (option_type == 'PUT' and sentiment in ['BEARISH', 'SELL', 'SHORT'])
+            )
+            
+            if is_bullish:
+                bullish_volume += volume
+                net_premium += premium
+            else:
+                bearish_volume += volume
+                net_premium -= premium
+        
+        total_volume = bullish_volume + bearish_volume
+        
+        if total_volume == 0:
+            sentiment = 'NEUTRAL'
+            confidence = 0.0
+        else:
+            bullish_ratio = bullish_volume / total_volume
+            if bullish_ratio > 0.6:
+                sentiment = 'BULLISH'
+                confidence = bullish_ratio
+            elif bullish_ratio < 0.4:
+                sentiment = 'BEARISH'
+                confidence = 1.0 - bullish_ratio
+            else:
+                sentiment = 'NEUTRAL'
+                confidence = 0.5
+        
+        return {
+            'ticker': ticker,
+            'bullish_volume': bullish_volume,
+            'bearish_volume': bearish_volume,
+            'net_premium': net_premium,
+            'sentiment': sentiment,
+            'confidence': confidence,
+            'total_trades': len(flow_data)
+        }
+    
+    def scan_high_activity(self, min_trades: int = 50) -> List[Dict]:
+        """
+        Scan for tickers with high options activity
+        Returns list of tickers with unusual volume
+        """
+        try:
+            # Get recent whale trades as a starting point
+            whale_trades = self.get_whale_trades(min_premium=50000)
+            
+            # Count trades per ticker
+            ticker_counts = {}
+            for trade in whale_trades:
+                ticker = trade.get('ticker', '')
+                if ticker:
+                    ticker_counts[ticker] = ticker_counts.get(ticker, 0) + 1
+            
+            # Filter tickers with high activity
+            high_activity = [
+                {'ticker': ticker, 'trade_count': count}
+                for ticker, count in ticker_counts.items()
+                if count >= min_trades
+            ]
+            
+            # Sort by activity
+            high_activity.sort(key=lambda x: x['trade_count'], reverse=True)
+            
+            return high_activity[:20]  # Top 20
+            
+        except Exception as e:
+            print(f"❌ Error scanning high activity: {e}")
+            return []
+    
+    def get_confirmation_score(self, ticker: str) -> float:
+        """
+        Get confirmation score (0-100) based on flow analysis
+        Higher score = more conviction in unusual activity
+        """
+        sentiment = self.analyze_flow_sentiment(ticker)
+        
+        # Factors:
+        # 1. Volume (bullish or bearish dominance)
+        # 2. Net premium flow
+        # 3. Number of trades
+        
+        volume_score = sentiment['confidence'] * 40  # Max 40 points
+        
+        # Premium score (normalize to 0-30 range)
+        abs_premium = abs(sentiment['net_premium'])
+        premium_score = min(30, abs_premium / 100000 * 30)
+        
+        # Trade count score (normalize to 0-30 range)
+        trade_score = min(30, sentiment['total_trades'] / 100 * 30)
+        
+        total_score = volume_score + premium_score + trade_score
+        
+        return total_score

@@ -1,0 +1,49 @@
+"""
+Trading Bot Configuration
+Manages API keys and risk parameters
+"""
+
+import os
+from dataclasses import dataclass
+from typing import Optional
+
+@dataclass
+class TradingConfig:
+    """Trading bot configuration and risk parameters"""
+    
+    # API Keys (from TOOLS.md)
+    unusual_whales_api_key: str = "86bbd090-a255-48dd-b70d-1dce74280e5a"
+    massive_api_key: str = "uOtZLv0MxT_iRLpgAfZznnGipU5zdinO"
+    
+    # Risk Management Guardrails (confirmed by Michael 07:14 EST)
+    max_risk_per_position: int = 5000  # $500-$5,000 range
+    aggregate_open_risk: int = 15000   # $15,000 max
+    daily_kill_switch: int = -2000     # -$2,000 stop loss
+    max_concurrent_positions: int = 5
+    
+    # Trading Parameters
+    min_iv_rank: float = 50.0  # Minimum IV rank for high IV scanner
+    min_option_volume: int = 100  # Minimum daily volume
+    max_spread_width: float = 0.10  # Max 10% bid-ask spread
+    
+    # Agent Oversight
+    require_approval: bool = True  # Agents approve trades before execution
+    log_all_decisions: bool = True
+    
+    # API Endpoints
+    unusual_whales_base_url: str = "https://api.unusualwhales.com/api"
+    massive_base_url: str = "https://api.massive.com"
+    
+    def validate(self) -> bool:
+        """Validate configuration"""
+        if not self.unusual_whales_api_key or len(self.unusual_whales_api_key) < 20:
+            raise ValueError("Invalid UnusualWhales API key")
+        if not self.massive_api_key or len(self.massive_api_key) < 20:
+            raise ValueError("Invalid Massive.com API key")
+        if self.max_risk_per_position > self.aggregate_open_risk:
+            raise ValueError("Per-position risk exceeds aggregate limit")
+        return True
+
+# Global config instance
+config = TradingConfig()
+config.validate()

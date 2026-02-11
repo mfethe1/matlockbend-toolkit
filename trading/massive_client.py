@@ -1,0 +1,201 @@
+"""
+Massive.com API Integration (formerly Polygon.io)
+Fetches market data, options chains, and Greeks
+"""
+
+import requests
+from typing import List, Dict, Optional
+from datetime import datetime, timedelta
+
+class MassiveClient:
+    """Client for Massive.com market data API"""
+    
+    def __init__(self, api_key: str, base_url: str = "https://api.massive.com"):
+        self.api_key = api_key
+        self.base_url = base_url
+    
+    def get_options_chain(self, ticker: str, expiration_gte: str = None, expiration_lte: str = None) -> List[Dict]:
+        """
+        Get options chain for a ticker
+        Args:
+            ticker: Stock symbol (e.g., 'SPY')
+            expiration_gte: Min expiration date (YYYY-MM-DD)
+            expiration_lte: Max expiration date (YYYY-MM-DD)
+        """
+        try:
+            url = f"{self.base_url}/v3/reference/options/contracts"
+            params = {
+                "underlying_ticker": ticker,
+                "apiKey": self.api_key,
+                "limit": 1000
+            }
+            
+            if expiration_gte:
+                params["expiration_date.gte"] = expiration_gte
+            if expiration_lte:
+                params["expiration_date.lte"] = expiration_lte
+            
+            response = requests.get(url, params=params, timeout=15)
+            response.raise_for_status()
+            data = response.json()
+            
+            return data.get('results', [])
+            
+        except requests.exceptions.RequestException as e:
+            print(f"❌ Error fetching options chain for {ticker}: {e}")
+            return []
+    
+    def get_options_snapshot(self, ticker: str, strike: float, expiration: str, option_type: str) -> Optional[Dict]:
+        """
+        Get real-time options snapshot with Greeks
+        Args:
+            ticker: Stock symbol
+            strike: Strike price
+            expiration: Expiration date (YYYY-MM-DD)
+            option_type: 'call' or 'put'
+        """
+        try:
+            # Build option ticker (OCC format)
+            exp_formatted = expiration.replace('-', '')  # YYYYMMDD
+            strike_formatted = f"{int(strike * 1000):08d}"  # 8-digit strike
+            opt_type = 'C' if option_type.lower() == 'call' else 'P'
+            option_ticker = f"O:{ticker}{exp_formatted}{opt_type}{strike_formatted}"
+            
+            url = f"{self.base_url}/v3/snapshot/options/{ticker}/{option_ticker}"
+            params = {"apiKey": self.api_key}
+            
+            response = requests.get(url, params=params, timeout=10)
+            response.raise_for_status()
+            data = response.json()
+            
+            return data.get('results', {})
+            
+        except requests.exceptions.RequestException as e:
+            print(f"❌ Error fetching options snapshot: {e}")
+            return None
+    
+    def get_stock_quote(self, ticker: str) -> Optional[Dict]:
+        """Get real-time stock quote"""
+        try:
+            url = f"{self.base_url}/v2/snapshot/locale/us/markets/stocks/tickers/{ticker}"
+            params = {"apiKey": self.api_key}
+            
+            response = requests.get(url, params=params, timeout=10)
+            response.raise_for_status()
+            data = response.json()
+            
+            return data.get('ticker', {})
+            
+        except requests.exceptions.RequestException as e:
+            print(f"❌ Error fetching stock quote for {ticker}: {e}")
+            return None
+    
+    def calculate_iv_rank(self, ticker: str, current_iv: float, days_lookback: int = 252) -> float:
+        """
+        Calculate IV Rank (where current IV sits in 52-week range)
+        Returns: 0-100 (100 = highest IV in past year)
+        """
+        try:
+            # Get historical IV data
+            end_date = datetime.now()
+            start_date = end_date - timedelta(days=days_lookback)
+            
+            # Note: This would require historical IV data from Massive/Polygon
+            # For MVP, we can estimate or use a separate data source
+            # Placeholder implementation:
+            
+            # In production, fetch actual historical IV data here
+            # For now, return a placeholder calculation
+            return 50.0  # Neutral IV rank
+            
+        except Exception as e:
+            print(f"❌ Error calculating IV rank for {ticker}: {e}")
+            return 50.0
+    
+    def get_greeks(self, ticker: str, strike: float, expiration: str, option_type: str) -> Optional[Dict]:
+        """
+        Get options Greeks (delta, gamma, theta, vega)
+        """
+        snapshot = self.get_options_snapshot(ticker, strike, expiration, option_type)
+        
+        if not snapshot:
+            return None
+        
+        greeks = snapshot.get('greeks', {})
+        
+        return {
+            'delta': greeks.get('delta', 0.0),
+            'gamma': greeks.get('gamma', 0.0),
+            'theta': greeks.get('theta', 0.0),
+            'vega': greeks.get('vega', 0.0),
+            'implied_volatility': snapshot.get('implied_volatility', 0.0),
+            'last_quote': snapshot.get('last_quote', {})
+        }
+    
+    def find_high_iv_stocks(self, min_iv_rank: float = 50.0) -> List[Dict]:
+        """
+        Scan for stocks with high IV rank
+        Returns list of high IV candidates
+        """
+        # Note: This would require a comprehensive scan
+        # For MVP, we can use a predefined watchlist or integrate with UnusualWhales
+        
+        # Placeholder implementation with common high-volatility tickers
+        watchlist = ['SPY', 'QQQ', 'IWM', 'TSLA', 'NVDA', 'AMD', 'AAPL', 'MSFT', 
+                    'AMZN', 'META', 'GOOGL', 'NFLX', 'COIN', 'MARA', 'RIOT']
+        
+        high_iv_stocks = []
+        
+        for ticker in watchlist:
+            quote = self.get_stock_quote(ticker)
+            if quote:
+                # In production, get actual IV rank
+                # For now, use placeholder
+                iv_rank = 60.0  # Placeholder
+                
+                if iv_rank >= min_iv_rank:
+                    high_iv_stocks.append({
+                        'ticker': ticker,
+                        'iv_rank': iv_rank,
+                        'last_price': quote.get('day', {}).get('c', 0.0),
+                        'volume': quote.get('day', {}).get('v', 0)
+                    })
+        
+        return high_iv_stocks
+    
+    def get_delta_for_strike_selection(self, ticker: str, target_delta: float, option_type: str,
+                                      expiration_gte: str = None) -> Optional[Dict]:
+        """
+        Find option contract closest to target delta
+        Used for selecting strikes (e.g., 0.30 delta for credit spreads)
+        """
+        chain = self.get_options_chain(ticker, expiration_gte=expiration_gte)
+        
+        if not chain:
+            return None
+        
+        best_match = None
+        min_delta_diff = float('inf')
+        
+        for contract in chain:
+            if contract.get('contract_type', '').lower() != option_type.lower():
+                continue
+            
+            strike = contract.get('strike_price', 0)
+            expiration = contract.get('expiration_date', '')
+            
+            greeks = self.get_greeks(ticker, strike, expiration, option_type)
+            
+            if greeks:
+                delta = abs(greeks['delta'])
+                delta_diff = abs(delta - target_delta)
+                
+                if delta_diff < min_delta_diff:
+                    min_delta_diff = delta_diff
+                    best_match = {
+                        'contract': contract,
+                        'greeks': greeks,
+                        'delta_diff': delta_diff
+                    }
+        
+        return best_match

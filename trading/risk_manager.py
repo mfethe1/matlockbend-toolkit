@@ -1,0 +1,140 @@
+"""
+Risk Management System
+Enforces guardrails and position limits
+"""
+
+from dataclasses import dataclass
+from datetime import datetime
+from typing import List, Dict, Optional
+from enum import Enum
+import json
+
+class PositionStatus(Enum):
+    OPEN = "open"
+    CLOSED = "closed"
+    PENDING = "pending"
+
+@dataclass
+class Position:
+    """Trading position"""
+    symbol: str
+    strategy: str  # "iron_condor", "credit_spread", etc.
+    entry_time: datetime
+    risk_amount: float
+    premium_collected: float
+    status: PositionStatus
+    position_id: str
+    
+    def to_dict(self) -> dict:
+        return {
+            "symbol": self.symbol,
+            "strategy": self.strategy,
+            "entry_time": self.entry_time.isoformat(),
+            "risk_amount": self.risk_amount,
+            "premium_collected": self.premium_collected,
+            "status": self.status.value,
+            "position_id": self.position_id
+        }
+
+class RiskManager:
+    """Manages risk limits and position tracking"""
+    
+    def __init__(self, config):
+        self.config = config
+        self.positions: List[Position] = []
+        self.daily_pnl: float = 0.0
+        self.daily_reset_time: Optional[datetime] = None
+        
+    def can_open_position(self, risk_amount: float) -> tuple[bool, str]:
+        """Check if new position can be opened within risk limits"""
+        
+        # Check daily kill-switch
+        if self.daily_pnl <= self.config.daily_kill_switch:
+            return False, f"Daily kill-switch triggered: P&L ${self.daily_pnl:.2f}"
+        
+        # Check max concurrent positions
+        open_positions = [p for p in self.positions if p.status == PositionStatus.OPEN]
+        if len(open_positions) >= self.config.max_concurrent_positions:
+            return False, f"Max concurrent positions reached: {len(open_positions)}/{self.config.max_concurrent_positions}"
+        
+        # Check per-position risk limit
+        if risk_amount > self.config.max_risk_per_position:
+            return False, f"Position risk ${risk_amount:.2f} exceeds max ${self.config.max_risk_per_position}"
+        
+        # Check aggregate risk limit
+        current_aggregate_risk = sum(p.risk_amount for p in open_positions)
+        if current_aggregate_risk + risk_amount > self.config.aggregate_open_risk:
+            return False, f"Aggregate risk would exceed limit: ${current_aggregate_risk + risk_amount:.2f} > ${self.config.aggregate_open_risk}"
+        
+        return True, "Position approved within risk limits"
+    
+    def add_position(self, position: Position) -> bool:
+        """Add new position to tracking"""
+        can_open, reason = self.can_open_position(position.risk_amount)
+        if not can_open:
+            print(f"❌ Position rejected: {reason}")
+            return False
+        
+        self.positions.append(position)
+        print(f"✅ Position opened: {position.symbol} ({position.strategy}) - Risk: ${position.risk_amount:.2f}")
+        return True
+    
+    def close_position(self, position_id: str, pnl: float) -> bool:
+        """Close position and update P&L"""
+        for position in self.positions:
+            if position.position_id == position_id and position.status == PositionStatus.OPEN:
+                position.status = PositionStatus.CLOSED
+                self.daily_pnl += pnl
+                print(f"📊 Position closed: {position.symbol} - P&L: ${pnl:.2f} | Daily P&L: ${self.daily_pnl:.2f}")
+                return True
+        return False
+    
+    def get_status(self) -> Dict:
+        """Get current risk status"""
+        open_positions = [p for p in self.positions if p.status == PositionStatus.OPEN]
+        return {
+            "daily_pnl": self.daily_pnl,
+            "open_positions": len(open_positions),
+            "aggregate_risk": sum(p.risk_amount for p in open_positions),
+            "kill_switch_active": self.daily_pnl <= self.config.daily_kill_switch,
+            "positions": [p.to_dict() for p in open_positions]
+        }
+    
+    def reset_daily(self):
+        """Reset daily P&L tracking"""
+        self.daily_pnl = 0.0
+        self.daily_reset_time = datetime.now()
+        print(f"🔄 Daily P&L reset at {self.daily_reset_time.isoformat()}")
+    
+    def save_state(self, filepath: str = "trading/risk_state.json"):
+        """Save risk manager state to file"""
+        state = {
+            "daily_pnl": self.daily_pnl,
+            "daily_reset_time": self.daily_reset_time.isoformat() if self.daily_reset_time else None,
+            "positions": [p.to_dict() for p in self.positions]
+        }
+        with open(filepath, 'w') as f:
+            json.dump(state, f, indent=2)
+    
+    def load_state(self, filepath: str = "trading/risk_state.json"):
+        """Load risk manager state from file"""
+        try:
+            with open(filepath, 'r') as f:
+                state = json.load(f)
+                self.daily_pnl = state.get("daily_pnl", 0.0)
+                if state.get("daily_reset_time"):
+                    self.daily_reset_time = datetime.fromisoformat(state["daily_reset_time"])
+                # Restore positions
+                for p_dict in state.get("positions", []):
+                    position = Position(
+                        symbol=p_dict["symbol"],
+                        strategy=p_dict["strategy"],
+                        entry_time=datetime.fromisoformat(p_dict["entry_time"]),
+                        risk_amount=p_dict["risk_amount"],
+                        premium_collected=p_dict["premium_collected"],
+                        status=PositionStatus(p_dict["status"]),
+                        position_id=p_dict["position_id"]
+                    )
+                    self.positions.append(position)
+        except FileNotFoundError:
+            print("No saved state found, starting fresh")

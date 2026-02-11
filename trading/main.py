@@ -1,0 +1,272 @@
+"""
+Trading Bot Main Orchestrator
+Coordinates UnusualWhales flow analysis, Massive.com data, and risk management
+"""
+
+import sys
+import time
+from datetime import datetime, timedelta
+from typing import List, Dict, Optional
+
+from config import config
+from risk_manager import RiskManager, Position, PositionStatus
+from unusual_whales import UnusualWhalesClient
+from massive_client import MassiveClient
+
+class TradingBot:
+    """Main trading bot orchestrator"""
+    
+    def __init__(self):
+        self.config = config
+        self.risk_manager = RiskManager(config)
+        self.whales_client = UnusualWhalesClient(config.unusual_whales_api_key)
+        self.massive_client = MassiveClient(config.massive_api_key)
+        
+        print("🤖 Trading Bot initialized")
+        print(f"📊 Risk limits: ${config.max_risk_per_position}/position, ${config.aggregate_open_risk} aggregate, ${config.daily_kill_switch} daily kill-switch")
+        print(f"🎯 Max {config.max_concurrent_positions} concurrent positions")
+        print()
+    
+    def scan_for_opportunities(self) -> List[Dict]:
+        """
+        Scan for trading opportunities using UnusualWhales flow + Massive.com data
+        Returns list of potential trades with confidence scores
+        """
+        print("🔍 Scanning for opportunities...")
+        opportunities = []
+        
+        # Step 1: Get high IV stocks from Massive.com
+        high_iv_stocks = self.massive_client.find_high_iv_stocks(min_iv_rank=self.config.min_iv_rank)
+        print(f"📈 Found {len(high_iv_stocks)} high IV stocks")
+        
+        # Step 2: Analyze unusual options flow for each
+        for stock in high_iv_stocks:
+            ticker = stock['ticker']
+            
+            # Get flow sentiment from UnusualWhales
+            sentiment = self.whales_client.analyze_flow_sentiment(ticker)
+            
+            # Get confirmation score
+            confirmation_score = self.whales_client.get_confirmation_score(ticker)
+            
+            # Only consider opportunities with decent confirmation
+            if confirmation_score >= 40:
+                opportunity = {
+                    'ticker': ticker,
+                    'iv_rank': stock['iv_rank'],
+                    'sentiment': sentiment,
+                    'confirmation_score': confirmation_score,
+                    'last_price': stock['last_price'],
+                    'timestamp': datetime.now().isoformat()
+                }
+                opportunities.append(opportunity)
+                
+                print(f"  ✅ {ticker}: {sentiment['sentiment']} (confidence: {confirmation_score:.1f}/100)")
+        
+        # Sort by confirmation score
+        opportunities.sort(key=lambda x: x['confirmation_score'], reverse=True)
+        
+        print(f"🎯 Found {len(opportunities)} high-confidence opportunities")
+        return opportunities
+    
+    def select_strategy(self, opportunity: Dict) -> Optional[str]:
+        """
+        Select appropriate strategy based on sentiment and market conditions
+        Returns: strategy name or None if no suitable strategy
+        """
+        sentiment = opportunity['sentiment']['sentiment']
+        
+        if sentiment == 'NEUTRAL':
+            # High IV + neutral sentiment = iron condor or short straddle
+            return 'iron_condor'
+        elif sentiment == 'BULLISH':
+            # Bullish flow = bull put spread or sell cash-secured puts
+            return 'bull_put_spread'
+        elif sentiment == 'BEARISH':
+            # Bearish flow = bear call spread
+            return 'bear_call_spread'
+        
+        return None
+    
+    def calculate_position_sizing(self, strategy: str, ticker: str) -> Dict:
+        """
+        Calculate position size based on risk tolerance and strategy
+        Returns: {
+            'contracts': int,
+            'risk_amount': float,
+            'expected_premium': float
+        }
+        """
+        # Get stock price
+        quote = self.massive_client.get_stock_quote(ticker)
+        if not quote:
+            return {'contracts': 0, 'risk_amount': 0, 'expected_premium': 0}
+        
+        stock_price = quote.get('day', {}).get('c', 100.0)
+        
+        # Position sizing based on strategy
+        if strategy == 'iron_condor':
+            # Risk = width of wings * contracts * 100
+            # Typically $5 wide wings
+            wing_width = 5.0
+            max_contracts = int(self.config.max_risk_per_position / (wing_width * 100))
+            contracts = min(max_contracts, 10)  # Cap at 10 contracts for liquidity
+            risk_amount = wing_width * contracts * 100
+            expected_premium = wing_width * 0.30 * contracts * 100  # ~30% of width as credit
+            
+        elif strategy in ['bull_put_spread', 'bear_call_spread']:
+            # Credit spread: $5 wide
+            spread_width = 5.0
+            max_contracts = int(self.config.max_risk_per_position / (spread_width * 100))
+            contracts = min(max_contracts, 10)
+            risk_amount = spread_width * contracts * 100
+            expected_premium = spread_width * 0.35 * contracts * 100  # ~35% of width as credit
+        
+        else:
+            contracts = 0
+            risk_amount = 0
+            expected_premium = 0
+        
+        return {
+            'contracts': contracts,
+            'risk_amount': risk_amount,
+            'expected_premium': expected_premium
+        }
+    
+    def propose_trade(self, opportunity: Dict) -> Optional[Dict]:
+        """
+        Propose a trade for agent approval
+        Returns: trade proposal or None if not suitable
+        """
+        strategy = self.select_strategy(opportunity)
+        if not strategy:
+            return None
+        
+        ticker = opportunity['ticker']
+        sizing = self.calculate_position_sizing(strategy, ticker)
+        
+        if sizing['contracts'] == 0:
+            return None
+        
+        # Check if risk manager allows this position
+        can_open, reason = self.risk_manager.can_open_position(sizing['risk_amount'])
+        if not can_open:
+            print(f"  ❌ Trade rejected by risk manager: {reason}")
+            return None
+        
+        proposal = {
+            'ticker': ticker,
+            'strategy': strategy,
+            'contracts': sizing['contracts'],
+            'risk_amount': sizing['risk_amount'],
+            'expected_premium': sizing['expected_premium'],
+            'sentiment': opportunity['sentiment']['sentiment'],
+            'confirmation_score': opportunity['confirmation_score'],
+            'reason': f"{opportunity['sentiment']['sentiment']} flow confirmed by {opportunity['confirmation_score']:.0f}/100 whale activity",
+            'timestamp': datetime.now().isoformat()
+        }
+        
+        return proposal
+    
+    def log_decision(self, decision_type: str, details: Dict):
+        """Log all trading decisions for agent oversight"""
+        log_entry = {
+            'timestamp': datetime.now().isoformat(),
+            'decision_type': decision_type,
+            'details': details
+        }
+        
+        # In production, this would write to a structured log file
+        # For now, print to console
+        print(f"\n📝 DECISION LOG [{decision_type}]:")
+        for key, value in details.items():
+            print(f"  {key}: {value}")
+        print()
+    
+    def run_scan_cycle(self):
+        """Run one complete scan and trading cycle"""
+        print(f"\n{'='*60}")
+        print(f"🕒 Trading Scan Cycle - {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}")
+        print(f"{'='*60}\n")
+        
+        # Step 1: Scan for opportunities
+        opportunities = self.scan_for_opportunities()
+        
+        if not opportunities:
+            print("ℹ️  No high-confidence opportunities found")
+            return
+        
+        # Step 2: Generate trade proposals
+        proposals = []
+        for opp in opportunities[:5]:  # Top 5 opportunities
+            proposal = self.propose_trade(opp)
+            if proposal:
+                proposals.append(proposal)
+        
+        if not proposals:
+            print("ℹ️  No suitable trade proposals generated")
+            return
+        
+        # Step 3: Present proposals for agent approval
+        print(f"\n📋 Generated {len(proposals)} trade proposals:\n")
+        for i, proposal in enumerate(proposals, 1):
+            print(f"  {i}. {proposal['ticker']} - {proposal['strategy']}")
+            print(f"     Contracts: {proposal['contracts']} | Risk: ${proposal['risk_amount']:.2f} | Premium: ${proposal['expected_premium']:.2f}")
+            print(f"     Sentiment: {proposal['sentiment']} | Confidence: {proposal['confirmation_score']:.0f}/100")
+            print(f"     Reason: {proposal['reason']}")
+            print()
+        
+        # Step 4: Log for agent oversight
+        self.log_decision("TRADE_PROPOSALS_GENERATED", {
+            'num_opportunities': len(opportunities),
+            'num_proposals': len(proposals),
+            'proposals': proposals
+        })
+        
+        # Step 5: Risk status
+        risk_status = self.risk_manager.get_status()
+        print(f"💰 Current Risk Status:")
+        print(f"  Daily P&L: ${risk_status['daily_pnl']:.2f}")
+        print(f"  Open Positions: {risk_status['open_positions']}/{self.config.max_concurrent_positions}")
+        print(f"  Aggregate Risk: ${risk_status['aggregate_risk']:.2f}/${self.config.aggregate_open_risk}")
+        print(f"  Kill Switch: {'🔴 ACTIVE' if risk_status['kill_switch_active'] else '🟢 OK'}")
+        print()
+    
+    def run(self, scan_interval_minutes: int = 15):
+        """Run continuous scanning loop"""
+        print(f"🚀 Trading Bot started - scanning every {scan_interval_minutes} minutes")
+        print(f"🛡️  Agent approval required: {self.config.require_approval}")
+        print()
+        
+        while True:
+            try:
+                self.run_scan_cycle()
+                
+                # Save risk state
+                self.risk_manager.save_state()
+                
+                # Wait for next scan
+                print(f"⏳ Next scan in {scan_interval_minutes} minutes...")
+                time.sleep(scan_interval_minutes * 60)
+                
+            except KeyboardInterrupt:
+                print("\n\n🛑 Trading Bot stopped by user")
+                self.risk_manager.save_state()
+                break
+            except Exception as e:
+                print(f"\n❌ Error in scan cycle: {e}")
+                print("⏳ Retrying in 5 minutes...")
+                time.sleep(300)
+
+def main():
+    """Main entry point"""
+    bot = TradingBot()
+    
+    # Run one scan cycle for testing
+    bot.run_scan_cycle()
+    
+    # Uncomment to run continuous scanning:
+    # bot.run(scan_interval_minutes=15)
+
+if __name__ == "__main__":
+    main()
