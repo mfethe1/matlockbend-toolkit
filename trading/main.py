@@ -78,7 +78,15 @@ class TradingBot:
         bid = quote.get("bid")
         ask = quote.get("ask")
 
-        # Massive snapshots can use shorthand keys in some payloads.
+        # Massive snapshots can use multiple naming conventions.
+        if bid is None:
+            bid = quote.get("bp")
+        if ask is None:
+            ask = quote.get("ap")
+        if bid is None:
+            bid = quote.get("b")
+        if ask is None:
+            ask = quote.get("a")
         if bid is None:
             bid = quote.get("p")
         if ask is None:

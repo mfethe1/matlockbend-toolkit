@@ -363,6 +363,25 @@ class MainTradingProposalTests(unittest.TestCase):
         spread_ratio = bot._option_spread_width_ratio({"bid": 1.0, "ask": 1.2})
         self.assertAlmostEqual(spread_ratio, 0.1818181818)
 
+    def test_option_spread_ratio_supports_alt_bid_ask_keys(self):
+        main_module = importlib.import_module("trading.main")
+        stub_risk_manager = _StubRiskManager()
+
+        class _NoopClient:
+            def __init__(self, *_args, **_kwargs):
+                pass
+
+            def get_delta_for_strike_selection(self, *_args, **_kwargs):
+                return {"greeks": {"last_quote": {"bp": 1.0, "ap": 1.2}}}
+
+        with patch.object(main_module, "RiskManager", return_value=stub_risk_manager), patch.object(
+            main_module, "UnusualWhalesClient", _NoopClient
+        ), patch.object(main_module, "MassiveClient", _NoopClient):
+            bot = main_module.TradingBot()
+
+        spread_ratio = bot._option_spread_width_ratio({"bp": 1.0, "ap": 1.2})
+        self.assertAlmostEqual(spread_ratio, 0.1818181818)
+
     def test_propose_trade_rejects_wide_option_spreads(self):
         main_module = importlib.import_module("trading.main")
         stub_risk_manager = _StubRiskManager()
