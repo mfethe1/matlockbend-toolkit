@@ -167,6 +167,16 @@ class RiskManager:
             symbol = pos.symbol.upper()
             symbol_risk[symbol] = symbol_risk.get(symbol, 0.0) + pos.risk_amount
 
+        aggregate_risk_capacity = max(self.config.aggregate_open_risk, 0.0)
+        drawdown_budget = abs(min(self.config.daily_kill_switch, 0.0))
+        drawdown_used = abs(min(self.daily_pnl, 0.0))
+
+        symbol_risk_utilization_pct = {
+            symbol: round((risk / self.config.max_risk_per_symbol) * 100, 2)
+            for symbol, risk in symbol_risk.items()
+            if self.config.max_risk_per_symbol > 0
+        }
+
         return {
             "daily_pnl": self.daily_pnl,
             "open_positions": open_count,
@@ -174,9 +184,18 @@ class RiskManager:
             "kill_switch_active": kill_switch_active,
             "position_slots_remaining": max(0, self.config.max_concurrent_positions - open_count),
             "aggregate_risk_remaining": max(0.0, self.config.aggregate_open_risk - aggregate_risk),
+            "aggregate_risk_utilization_pct": round(
+                (aggregate_risk / aggregate_risk_capacity) * 100, 2
+            )
+            if aggregate_risk_capacity > 0
+            else 0.0,
             "daily_drawdown_remaining": max(0.0, self.daily_pnl - self.config.daily_kill_switch),
+            "daily_drawdown_utilization_pct": round((drawdown_used / drawdown_budget) * 100, 2)
+            if drawdown_budget > 0
+            else 0.0,
             "max_risk_per_symbol": self.config.max_risk_per_symbol,
             "symbol_risk": symbol_risk,
+            "symbol_risk_utilization_pct": symbol_risk_utilization_pct,
             "positions": [p.to_dict() for p in open_positions],
         }
     

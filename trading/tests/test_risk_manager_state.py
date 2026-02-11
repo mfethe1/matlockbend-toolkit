@@ -393,6 +393,8 @@ class RiskManagerStateTests(unittest.TestCase):
         self.assertEqual(status["position_slots_remaining"], cfg.max_concurrent_positions - 2)
         self.assertEqual(status["aggregate_risk_remaining"], cfg.aggregate_open_risk - 2000.0)
         self.assertEqual(status["daily_drawdown_remaining"], 1750.0)
+        self.assertEqual(status["aggregate_risk_utilization_pct"], 13.33)
+        self.assertEqual(status["daily_drawdown_utilization_pct"], 12.5)
         self.assertFalse(status["kill_switch_active"])
 
     def test_status_drawdown_remaining_clamps_to_zero_when_kill_switch_breached(self):
@@ -405,6 +407,7 @@ class RiskManagerStateTests(unittest.TestCase):
 
         self.assertTrue(status["kill_switch_active"])
         self.assertEqual(status["daily_drawdown_remaining"], 0.0)
+        self.assertEqual(status["daily_drawdown_utilization_pct"], 105.0)
 
     def test_rejects_symbol_concentration_when_cap_exceeded(self):
         cfg = TradingConfig(max_risk_per_symbol=1500)
@@ -463,6 +466,8 @@ class RiskManagerStateTests(unittest.TestCase):
 
         self.assertEqual(status["symbol_risk"]["AAPL"], 2000.0)
         self.assertEqual(status["symbol_risk"]["MSFT"], 500.0)
+        self.assertEqual(status["symbol_risk_utilization_pct"]["AAPL"], 28.57)
+        self.assertEqual(status["symbol_risk_utilization_pct"]["MSFT"], 7.14)
         self.assertEqual(status["max_risk_per_symbol"], cfg.max_risk_per_symbol)
 
 
