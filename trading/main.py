@@ -77,7 +77,7 @@ class TradingBot:
             confirmation_score = self.whales_client.get_confirmation_score(ticker)
             
             # Only consider opportunities with decent confirmation
-            if confirmation_score >= 40:
+            if confirmation_score >= self.config.min_confirmation_score:
                 opportunity = {
                     'ticker': ticker,
                     'iv_rank': stock['iv_rank'],

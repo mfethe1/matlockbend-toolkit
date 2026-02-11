@@ -24,11 +24,14 @@ class _StubRiskManager:
 
 
 class _StubWhalesClient:
+    def __init__(self, score=70):
+        self.score = score
+
     def analyze_flow_sentiment(self, _ticker):
         return {"sentiment": "NEUTRAL"}
 
     def get_confirmation_score(self, _ticker):
-        return 70
+        return self.score
 
 
 class _StubMassiveClient:
@@ -228,6 +231,20 @@ class MainTradingProposalTests(unittest.TestCase):
 
         self.assertEqual(len(deduped), 1)
         self.assertEqual(deduped[0]["iv_rank"], 89)
+
+    def test_scan_for_opportunities_respects_configurable_confirmation_floor(self):
+        main_module = importlib.import_module("trading.main")
+        stub_risk_manager = _StubRiskManager()
+        stocks = [{"ticker": "AAPL", "iv_rank": 80, "last_price": 190.0}]
+
+        with patch.object(main_module, "RiskManager", return_value=stub_risk_manager), patch.object(
+            main_module, "UnusualWhalesClient", return_value=_StubWhalesClient(score=55)
+        ), patch.object(main_module, "MassiveClient", return_value=_StubMassiveClient(stocks)):
+            bot = main_module.TradingBot()
+
+        bot.config.min_confirmation_score = 60
+        opportunities = bot.scan_for_opportunities()
+        self.assertEqual(opportunities, [])
 
 
 if __name__ == "__main__":
