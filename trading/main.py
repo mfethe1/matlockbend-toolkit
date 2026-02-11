@@ -6,6 +6,7 @@ Coordinates UnusualWhales flow analysis, Massive.com data, and risk management
 import sys
 import time
 from datetime import datetime, timedelta
+from pathlib import Path
 from typing import List, Dict, Optional
 
 try:
@@ -25,7 +26,9 @@ class TradingBot:
     
     def __init__(self):
         self.config = config
+        self.state_file = str(Path(__file__).resolve().parent / "risk_state.json")
         self.risk_manager = RiskManager(config)
+        self.risk_manager.load_state(self.state_file)
         self.whales_client = UnusualWhalesClient(config.unusual_whales_api_key)
         self.massive_client = MassiveClient(config.massive_api_key)
         
@@ -253,7 +256,7 @@ class TradingBot:
                 self.run_scan_cycle()
                 
                 # Save risk state
-                self.risk_manager.save_state()
+                self.risk_manager.save_state(self.state_file)
                 
                 # Wait for next scan
                 print(f"⏳ Next scan in {scan_interval_minutes} minutes...")
@@ -261,7 +264,7 @@ class TradingBot:
                 
             except KeyboardInterrupt:
                 print("\n\n🛑 Trading Bot stopped by user")
-                self.risk_manager.save_state()
+                self.risk_manager.save_state(self.state_file)
                 break
             except Exception as e:
                 print(f"\n❌ Error in scan cycle: {e}")
