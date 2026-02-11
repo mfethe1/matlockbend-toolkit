@@ -45,6 +45,20 @@ class MassiveClient:
             print(f"❌ Error fetching options chain for {ticker}: {e}")
             return []
     
+    def _build_option_ticker(self, ticker: str, strike: float, expiration: str, option_type: str) -> str:
+        """Build OCC-formatted option ticker used by Massive snapshots."""
+        normalized_type = option_type.lower().strip()
+        if normalized_type not in {"call", "put"}:
+            raise ValueError(f"Invalid option_type '{option_type}'. Expected 'call' or 'put'.")
+
+        exp_formatted = expiration.replace('-', '')  # YYYYMMDD
+        # OCC strike format is 1/1000th with zero padding to 8 chars.
+        # round() avoids float precision truncation (e.g. 100.1 * 1000).
+        strike_formatted = f"{int(round(strike * 1000)):08d}"
+        opt_type = 'C' if normalized_type == 'call' else 'P'
+
+        return f"O:{ticker}{exp_formatted}{opt_type}{strike_formatted}"
+
     def get_options_snapshot(self, ticker: str, strike: float, expiration: str, option_type: str) -> Optional[Dict]:
         """
         Get real-time options snapshot with Greeks
@@ -55,21 +69,20 @@ class MassiveClient:
             option_type: 'call' or 'put'
         """
         try:
-            # Build option ticker (OCC format)
-            exp_formatted = expiration.replace('-', '')  # YYYYMMDD
-            strike_formatted = f"{int(strike * 1000):08d}"  # 8-digit strike
-            opt_type = 'C' if option_type.lower() == 'call' else 'P'
-            option_ticker = f"O:{ticker}{exp_formatted}{opt_type}{strike_formatted}"
-            
+            option_ticker = self._build_option_ticker(ticker, strike, expiration, option_type)
+
             url = f"{self.base_url}/v3/snapshot/options/{ticker}/{option_ticker}"
             params = {"apiKey": self.api_key}
-            
+
             response = requests.get(url, params=params, timeout=10)
             response.raise_for_status()
             data = response.json()
-            
+
             return data.get('results', {})
-            
+
+        except ValueError as e:
+            print(f"❌ {e}")
+            return None
         except requests.exceptions.RequestException as e:
             print(f"❌ Error fetching options snapshot: {e}")
             return None
