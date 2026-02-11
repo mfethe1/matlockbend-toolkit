@@ -37,6 +37,22 @@ class TradingBot:
         print(f"🎯 Max {config.max_concurrent_positions} concurrent positions")
         print()
     
+    def _dedupe_high_iv_stocks(self, high_iv_stocks: List[Dict]) -> List[Dict]:
+        """Deduplicate upstream ticker rows, keeping the highest IV-rank row per symbol."""
+        best_by_ticker: Dict[str, Dict] = {}
+        for stock in high_iv_stocks:
+            ticker = str(stock.get("ticker", "")).upper().strip()
+            if not ticker:
+                continue
+
+            current_best = best_by_ticker.get(ticker)
+            if current_best is None or stock.get("iv_rank", 0) > current_best.get("iv_rank", 0):
+                canonical_stock = dict(stock)
+                canonical_stock["ticker"] = ticker
+                best_by_ticker[ticker] = canonical_stock
+
+        return list(best_by_ticker.values())
+
     def scan_for_opportunities(self) -> List[Dict]:
         """
         Scan for trading opportunities using UnusualWhales flow + Massive.com data
@@ -47,10 +63,11 @@ class TradingBot:
         
         # Step 1: Get high IV stocks from Massive.com
         high_iv_stocks = self.massive_client.find_high_iv_stocks(min_iv_rank=self.config.min_iv_rank)
-        print(f"📈 Found {len(high_iv_stocks)} high IV stocks")
+        deduped_stocks = self._dedupe_high_iv_stocks(high_iv_stocks)
+        print(f"📈 Found {len(high_iv_stocks)} high IV stocks ({len(deduped_stocks)} unique tickers)")
         
-        # Step 2: Analyze unusual options flow for each
-        for stock in high_iv_stocks:
+        # Step 2: Analyze unusual options flow for each unique ticker
+        for stock in deduped_stocks:
             ticker = stock['ticker']
             
             # Get flow sentiment from UnusualWhales

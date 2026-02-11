@@ -23,6 +23,22 @@ class _StubRiskManager:
         return True, "Position approved within risk limits"
 
 
+class _StubWhalesClient:
+    def analyze_flow_sentiment(self, _ticker):
+        return {"sentiment": "NEUTRAL"}
+
+    def get_confirmation_score(self, _ticker):
+        return 70
+
+
+class _StubMassiveClient:
+    def __init__(self, stocks):
+        self._stocks = stocks
+
+    def find_high_iv_stocks(self, min_iv_rank):
+        return [stock for stock in self._stocks if stock["iv_rank"] >= min_iv_rank]
+
+
 class MainTradingProposalTests(unittest.TestCase):
     def test_main_module_imports_as_package(self):
         module = importlib.import_module("trading.main")
@@ -174,6 +190,44 @@ class MainTradingProposalTests(unittest.TestCase):
         )
 
         self.assertFalse(ok)
+
+    def test_scan_for_opportunities_dedupes_duplicate_tickers(self):
+        main_module = importlib.import_module("trading.main")
+        stub_risk_manager = _StubRiskManager()
+        stocks = [
+            {"ticker": "AAPL", "iv_rank": 80, "last_price": 190.0},
+            {"ticker": "aapl", "iv_rank": 85, "last_price": 191.0},
+            {"ticker": "MSFT", "iv_rank": 82, "last_price": 420.0},
+        ]
+
+        with patch.object(main_module, "RiskManager", return_value=stub_risk_manager), patch.object(
+            main_module, "UnusualWhalesClient", return_value=_StubWhalesClient()
+        ), patch.object(main_module, "MassiveClient", return_value=_StubMassiveClient(stocks)):
+            bot = main_module.TradingBot()
+
+        opportunities = bot.scan_for_opportunities()
+        self.assertEqual(len(opportunities), 2)
+        tickers = {opp["ticker"] for opp in opportunities}
+        self.assertEqual(tickers, {"AAPL", "MSFT"})
+
+    def test_dedupe_prefers_highest_iv_rank_per_ticker(self):
+        main_module = importlib.import_module("trading.main")
+        stub_risk_manager = _StubRiskManager()
+
+        with patch.object(main_module, "RiskManager", return_value=stub_risk_manager), patch.object(
+            main_module, "UnusualWhalesClient"
+        ), patch.object(main_module, "MassiveClient"):
+            bot = main_module.TradingBot()
+
+        deduped = bot._dedupe_high_iv_stocks(
+            [
+                {"ticker": "NVDA", "iv_rank": 71, "last_price": 900.0},
+                {"ticker": "nvda", "iv_rank": 89, "last_price": 905.0},
+            ]
+        )
+
+        self.assertEqual(len(deduped), 1)
+        self.assertEqual(deduped[0]["iv_rank"], 89)
 
 
 if __name__ == "__main__":
