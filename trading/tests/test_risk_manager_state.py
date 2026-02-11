@@ -6,6 +6,15 @@ from trading.risk_manager import Position, PositionStatus, RiskManager
 
 
 class RiskManagerStateTests(unittest.TestCase):
+    def test_rejects_non_positive_risk(self):
+        cfg = TradingConfig()
+        rm = RiskManager(cfg)
+
+        can_open, reason = rm.can_open_position(0.0)
+
+        self.assertFalse(can_open)
+        self.assertIn("positive finite", reason)
+
     def test_rejects_position_below_minimum_risk(self):
         cfg = TradingConfig()
         rm = RiskManager(cfg)
@@ -23,6 +32,33 @@ class RiskManagerStateTests(unittest.TestCase):
 
         self.assertTrue(can_open)
         self.assertIn("approved", reason)
+
+    def test_rejects_duplicate_position_id(self):
+        cfg = TradingConfig()
+        rm = RiskManager(cfg)
+
+        first = Position(
+            symbol="AAPL",
+            strategy="iron_condor",
+            entry_time=datetime(2026, 2, 11, 9, 0, 0),
+            risk_amount=1000.0,
+            premium_collected=300.0,
+            status=PositionStatus.OPEN,
+            position_id="dup-1",
+        )
+        duplicate = Position(
+            symbol="MSFT",
+            strategy="credit_spread",
+            entry_time=datetime(2026, 2, 11, 9, 5, 0),
+            risk_amount=1000.0,
+            premium_collected=280.0,
+            status=PositionStatus.OPEN,
+            position_id="dup-1",
+        )
+
+        self.assertTrue(rm.add_position(first))
+        self.assertFalse(rm.add_position(duplicate))
+        self.assertEqual(len(rm.positions), 1)
 
     def test_load_state_resets_in_memory_positions(self):
         cfg = TradingConfig()

@@ -8,6 +8,7 @@ from datetime import datetime
 from typing import List, Dict, Optional
 from enum import Enum
 import json
+import math
 
 class PositionStatus(Enum):
     OPEN = "open"
@@ -47,6 +48,10 @@ class RiskManager:
         
     def can_open_position(self, risk_amount: float) -> tuple[bool, str]:
         """Check if new position can be opened within risk limits"""
+
+        # Validate input before evaluating risk guardrails
+        if not math.isfinite(risk_amount) or risk_amount <= 0:
+            return False, f"Position risk must be a positive finite number, got: {risk_amount}"
         
         # Check daily kill-switch
         if self.daily_pnl <= self.config.daily_kill_switch:
@@ -72,6 +77,10 @@ class RiskManager:
     
     def add_position(self, position: Position) -> bool:
         """Add new position to tracking"""
+        if any(p.position_id == position.position_id for p in self.positions):
+            print(f"❌ Position rejected: duplicate position_id '{position.position_id}'")
+            return False
+
         can_open, reason = self.can_open_position(position.risk_amount)
         if not can_open:
             print(f"❌ Position rejected: {reason}")
