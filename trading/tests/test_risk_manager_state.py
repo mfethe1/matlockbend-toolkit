@@ -94,6 +94,40 @@ class RiskManagerStateTests(unittest.TestCase):
         self.assertFalse(rm.add_position(bad_premium_position))
         self.assertEqual(len(rm.positions), 0)
 
+    def test_rejects_position_below_min_credit_to_risk_ratio(self):
+        cfg = TradingConfig(min_credit_to_risk_ratio=0.30)
+        rm = RiskManager(cfg)
+
+        weak_credit_position = Position(
+            symbol="NVDA",
+            strategy="credit_spread",
+            entry_time=datetime(2026, 2, 11, 10, 0, 0),
+            risk_amount=1000.0,
+            premium_collected=250.0,
+            status=PositionStatus.OPEN,
+            position_id="credit-ratio-1",
+        )
+
+        self.assertFalse(rm.add_position(weak_credit_position))
+        self.assertEqual(len(rm.positions), 0)
+
+    def test_accepts_position_at_min_credit_to_risk_ratio(self):
+        cfg = TradingConfig(min_credit_to_risk_ratio=0.30)
+        rm = RiskManager(cfg)
+
+        threshold_credit_position = Position(
+            symbol="NVDA",
+            strategy="credit_spread",
+            entry_time=datetime(2026, 2, 11, 10, 5, 0),
+            risk_amount=1000.0,
+            premium_collected=300.0,
+            status=PositionStatus.OPEN,
+            position_id="credit-ratio-2",
+        )
+
+        self.assertTrue(rm.add_position(threshold_credit_position))
+        self.assertEqual(len(rm.positions), 1)
+
     def test_load_state_resets_in_memory_positions(self):
         cfg = TradingConfig()
 

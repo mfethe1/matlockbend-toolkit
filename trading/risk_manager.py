@@ -151,6 +151,16 @@ class RiskManager:
             )
             return False
 
+        if position.risk_amount > 0:
+            credit_to_risk_ratio = position.premium_collected / position.risk_amount
+            if credit_to_risk_ratio < self.config.min_credit_to_risk_ratio:
+                print(
+                    "❌ Position rejected: credit/risk ratio "
+                    f"{credit_to_risk_ratio:.3f} below minimum "
+                    f"{self.config.min_credit_to_risk_ratio:.3f}"
+                )
+                return False
+
         can_open, reason = self.can_open_position(
             position.risk_amount,
             symbol=position.symbol,
