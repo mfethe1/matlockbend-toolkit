@@ -70,6 +70,8 @@ class TradingConfig:
             raise ValueError("Max open positions per strategy must be positive")
         if self.max_concurrent_positions <= 0:
             raise ValueError("Max concurrent positions must be positive")
+        if self.max_open_positions_per_symbol > self.max_concurrent_positions:
+            raise ValueError("Max open positions per symbol cannot exceed max concurrent positions")
         if self.max_open_positions_per_strategy > self.max_concurrent_positions:
             raise ValueError("Max open positions per strategy cannot exceed max concurrent positions")
         if not 0 <= self.min_iv_rank <= 100:

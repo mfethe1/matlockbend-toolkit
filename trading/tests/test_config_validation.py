@@ -56,6 +56,11 @@ class TradingConfigValidationTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "cannot exceed max concurrent"):
             cfg.validate()
 
+    def test_rejects_symbol_cap_above_max_concurrent_positions(self):
+        cfg = TradingConfig(max_concurrent_positions=2, max_open_positions_per_symbol=3)
+        with self.assertRaisesRegex(ValueError, "cannot exceed max concurrent"):
+            cfg.validate()
+
     def test_reads_api_keys_from_environment(self):
         with patch.dict(
             os.environ,
