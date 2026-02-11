@@ -310,6 +310,65 @@ class RiskManagerStateTests(unittest.TestCase):
         self.assertTrue(status["kill_switch_active"])
         self.assertEqual(status["daily_drawdown_remaining"], 0.0)
 
+    def test_rejects_symbol_concentration_when_cap_exceeded(self):
+        cfg = TradingConfig(max_risk_per_symbol=1500)
+        rm = RiskManager(cfg)
+        rm.positions = [
+            Position(
+                symbol="AAPL",
+                strategy="iron_condor",
+                entry_time=datetime(2026, 2, 11, 9, 0, 0),
+                risk_amount=1000.0,
+                premium_collected=250.0,
+                status=PositionStatus.OPEN,
+                position_id="conc-1",
+            )
+        ]
+
+        can_open, reason = rm.can_open_position(600.0, symbol="aapl")
+
+        self.assertFalse(can_open)
+        self.assertIn("concentration", reason)
+
+    def test_status_reports_per_symbol_risk_breakdown(self):
+        cfg = TradingConfig()
+        rm = RiskManager(cfg)
+        rm.positions = [
+            Position(
+                symbol="AAPL",
+                strategy="iron_condor",
+                entry_time=datetime(2026, 2, 11, 9, 0, 0),
+                risk_amount=1200.0,
+                premium_collected=300.0,
+                status=PositionStatus.OPEN,
+                position_id="sym-1",
+            ),
+            Position(
+                symbol="aapl",
+                strategy="credit_spread",
+                entry_time=datetime(2026, 2, 11, 9, 15, 0),
+                risk_amount=800.0,
+                premium_collected=220.0,
+                status=PositionStatus.OPEN,
+                position_id="sym-2",
+            ),
+            Position(
+                symbol="MSFT",
+                strategy="iron_condor",
+                entry_time=datetime(2026, 2, 11, 9, 20, 0),
+                risk_amount=500.0,
+                premium_collected=150.0,
+                status=PositionStatus.OPEN,
+                position_id="sym-3",
+            ),
+        ]
+
+        status = rm.get_status()
+
+        self.assertEqual(status["symbol_risk"]["AAPL"], 2000.0)
+        self.assertEqual(status["symbol_risk"]["MSFT"], 500.0)
+        self.assertEqual(status["max_risk_per_symbol"], cfg.max_risk_per_symbol)
+
 
 if __name__ == "__main__":
     unittest.main()

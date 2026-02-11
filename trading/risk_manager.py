@@ -59,8 +59,13 @@ class RiskManager:
             self.daily_reset_time = as_of
             print(f"🔄 Daily P&L auto-reset for new day at {self.daily_reset_time.isoformat()}")
         
-    def can_open_position(self, risk_amount: float, as_of: Optional[datetime] = None) -> tuple[bool, str]:
-        """Check if new position can be opened within risk limits"""
+    def can_open_position(
+        self,
+        risk_amount: float,
+        symbol: Optional[str] = None,
+        as_of: Optional[datetime] = None,
+    ) -> tuple[bool, str]:
+        """Check if new position can be opened within risk limits."""
 
         evaluation_time = as_of or datetime.now()
         self._roll_daily_window_if_needed(evaluation_time)
@@ -88,6 +93,20 @@ class RiskManager:
         current_aggregate_risk = sum(p.risk_amount for p in open_positions)
         if current_aggregate_risk + risk_amount > self.config.aggregate_open_risk:
             return False, f"Aggregate risk would exceed limit: ${current_aggregate_risk + risk_amount:.2f} > ${self.config.aggregate_open_risk}"
+
+        # Optional concentration guardrail by symbol
+        if symbol:
+            symbol_risk = sum(
+                p.risk_amount
+                for p in open_positions
+                if p.symbol.upper() == symbol.upper()
+            )
+            if symbol_risk + risk_amount > self.config.max_risk_per_symbol:
+                return (
+                    False,
+                    f"{symbol.upper()} risk concentration would exceed limit: "
+                    f"${symbol_risk + risk_amount:.2f} > ${self.config.max_risk_per_symbol}",
+                )
         
         return True, "Position approved within risk limits"
     
@@ -97,7 +116,7 @@ class RiskManager:
             print(f"❌ Position rejected: duplicate position_id '{position.position_id}'")
             return False
 
-        can_open, reason = self.can_open_position(position.risk_amount)
+        can_open, reason = self.can_open_position(position.risk_amount, symbol=position.symbol)
         if not can_open:
             print(f"❌ Position rejected: {reason}")
             return False
@@ -129,6 +148,10 @@ class RiskManager:
         aggregate_risk = sum(p.risk_amount for p in open_positions)
         open_count = len(open_positions)
         kill_switch_active = self.daily_pnl <= self.config.daily_kill_switch
+        symbol_risk: Dict[str, float] = {}
+        for pos in open_positions:
+            symbol = pos.symbol.upper()
+            symbol_risk[symbol] = symbol_risk.get(symbol, 0.0) + pos.risk_amount
 
         return {
             "daily_pnl": self.daily_pnl,
@@ -138,6 +161,8 @@ class RiskManager:
             "position_slots_remaining": max(0, self.config.max_concurrent_positions - open_count),
             "aggregate_risk_remaining": max(0.0, self.config.aggregate_open_risk - aggregate_risk),
             "daily_drawdown_remaining": max(0.0, self.daily_pnl - self.config.daily_kill_switch),
+            "max_risk_per_symbol": self.config.max_risk_per_symbol,
+            "symbol_risk": symbol_risk,
             "positions": [p.to_dict() for p in open_positions],
         }
     

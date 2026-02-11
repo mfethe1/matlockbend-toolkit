@@ -21,6 +21,16 @@ class TradingConfigValidationTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "kill-switch"):
             cfg.validate()
 
+    def test_rejects_per_symbol_cap_below_per_position_max(self):
+        cfg = TradingConfig(max_risk_per_position=3000, max_risk_per_symbol=2500)
+        with self.assertRaisesRegex(ValueError, "Per-symbol"):
+            cfg.validate()
+
+    def test_rejects_per_symbol_cap_above_aggregate_risk(self):
+        cfg = TradingConfig(aggregate_open_risk=10000, max_risk_per_symbol=12000)
+        with self.assertRaisesRegex(ValueError, "aggregate"):
+            cfg.validate()
+
     def test_reads_api_keys_from_environment(self):
         with patch.dict(
             os.environ,

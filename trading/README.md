@@ -9,7 +9,7 @@ Automated options trading bot integrating UnusualWhales flow analysis and Massiv
 
 **1. config.py**
 - API keys and configuration
-- Risk guardrails ($5K/position, $15K aggregate, -$2K kill-switch)
+- Risk guardrails ($5K/position, $7K per symbol, $15K aggregate, -$2K kill-switch)
 - Trading parameters (min IV rank, volume, spread width)
 
 **2. risk_manager.py**
@@ -42,6 +42,7 @@ Automated options trading bot integrating UnusualWhales flow analysis and Massiv
 
 ✅ **Per-position risk:** $500 - $5,000  
 ✅ **Aggregate open risk:** $15,000 max  
+✅ **Per-symbol concentration cap:** $7,000 max  
 ✅ **Daily kill-switch:** -$2,000 loss  
 ✅ **Max concurrent positions:** 5  
 ✅ **Agent approval:** Required before execution  
