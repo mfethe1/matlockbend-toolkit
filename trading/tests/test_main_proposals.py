@@ -416,6 +416,50 @@ class MainTradingProposalTests(unittest.TestCase):
 
         self.assertEqual(opportunities, [])
 
+    def test_scan_for_opportunities_skips_near_term_earnings(self):
+        main_module = importlib.import_module("trading.main")
+        stub_risk_manager = _StubRiskManager()
+        near_term_earnings = (main_module.datetime.now() + main_module.timedelta(days=2)).strftime("%Y-%m-%d")
+        stocks = [{"ticker": "MSFT", "iv_rank": 82, "last_price": 420.0, "volume": 1000, "earnings_date": near_term_earnings}]
+
+        with patch.object(main_module, "RiskManager", return_value=stub_risk_manager), patch.object(
+            main_module, "UnusualWhalesClient", return_value=_StubWhalesClient(score=75)
+        ), patch.object(main_module, "MassiveClient", return_value=_StubMassiveClient(stocks)):
+            bot = main_module.TradingBot()
+            bot.config.min_days_before_earnings = 7
+            opportunities = bot.scan_for_opportunities()
+
+        self.assertEqual(opportunities, [])
+
+    def test_scan_for_opportunities_accepts_far_enough_earnings(self):
+        main_module = importlib.import_module("trading.main")
+        stub_risk_manager = _StubRiskManager()
+        far_earnings = (main_module.datetime.now() + main_module.timedelta(days=20)).strftime("%Y-%m-%d")
+        stocks = [{"ticker": "MSFT", "iv_rank": 82, "last_price": 420.0, "volume": 1000, "earnings_date": far_earnings}]
+
+        with patch.object(main_module, "RiskManager", return_value=stub_risk_manager), patch.object(
+            main_module, "UnusualWhalesClient", return_value=_StubWhalesClient(score=75)
+        ), patch.object(main_module, "MassiveClient", return_value=_StubMassiveClient(stocks)):
+            bot = main_module.TradingBot()
+            bot.config.min_days_before_earnings = 7
+            opportunities = bot.scan_for_opportunities()
+
+        self.assertEqual(len(opportunities), 1)
+        self.assertEqual(opportunities[0]["ticker"], "MSFT")
+
+    def test_scan_for_opportunities_rejects_invalid_earnings_payload(self):
+        main_module = importlib.import_module("trading.main")
+        stub_risk_manager = _StubRiskManager()
+        stocks = [{"ticker": "MSFT", "iv_rank": 82, "last_price": 420.0, "volume": 1000, "earnings_date": "soon"}]
+
+        with patch.object(main_module, "RiskManager", return_value=stub_risk_manager), patch.object(
+            main_module, "UnusualWhalesClient", return_value=_StubWhalesClient(score=75)
+        ), patch.object(main_module, "MassiveClient", return_value=_StubMassiveClient(stocks)):
+            bot = main_module.TradingBot()
+
+        opportunities = bot.scan_for_opportunities()
+        self.assertEqual(opportunities, [])
+
     def test_scan_for_opportunities_accepts_numeric_string_last_price(self):
         main_module = importlib.import_module("trading.main")
         stub_risk_manager = _StubRiskManager()

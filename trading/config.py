@@ -39,6 +39,7 @@ class TradingConfig:
     max_spread_width: float = 0.10  # Max 10% bid-ask spread
     min_credit_to_risk_ratio: float = 0.30  # Minimum premium/risk ratio for new proposals
     min_confirmation_score: float = 40.0  # Minimum whale-flow confirmation score
+    min_days_before_earnings: int = 7  # Skip new trades close to earnings announcements
     
     # Agent Oversight
     require_approval: bool = True  # Agents approve trades before execution
@@ -82,6 +83,8 @@ class TradingConfig:
             raise ValueError("Minimum credit/risk ratio must be in (0, 1]")
         if not 0 <= self.min_confirmation_score <= 100:
             raise ValueError("Minimum confirmation score must be between 0 and 100")
+        if self.min_days_before_earnings < 0:
+            raise ValueError("Minimum days before earnings must be non-negative")
         if self.daily_kill_switch >= 0:
             raise ValueError("Daily kill-switch must be negative")
         return True

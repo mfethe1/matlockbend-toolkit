@@ -103,6 +103,54 @@ class TradingBot:
 
         return True, "Liquidity checks passed"
 
+    def _parse_earnings_date(self, stock: Dict) -> Optional[datetime]:
+        """Best-effort parsing for earnings date fields from upstream payloads."""
+        raw_earnings_date = stock.get("earnings_date")
+        if raw_earnings_date in (None, ""):
+            return None
+
+        if isinstance(raw_earnings_date, datetime):
+            return raw_earnings_date
+
+        if not isinstance(raw_earnings_date, str):
+            return None
+
+        normalized = raw_earnings_date.strip()
+        if normalized.endswith("Z"):
+            normalized = normalized[:-1] + "+00:00"
+
+        # Try date-only then full ISO8601.
+        for parser in (
+            lambda value: datetime.strptime(value, "%Y-%m-%d"),
+            datetime.fromisoformat,
+        ):
+            try:
+                parsed = parser(normalized)
+                if parsed.tzinfo is not None:
+                    parsed = parsed.replace(tzinfo=None)
+                return parsed
+            except ValueError:
+                continue
+
+        return None
+
+    def _passes_earnings_window_check(self, stock: Dict) -> tuple[bool, str]:
+        """Avoid opening premium-selling trades too close to earnings events."""
+        earnings_dt = self._parse_earnings_date(stock)
+        if earnings_dt is None:
+            if stock.get("earnings_date") in (None, ""):
+                return True, "No earnings date provided"
+            return False, f"Invalid earnings_date payload: {stock.get('earnings_date')!r}"
+
+        days_until_earnings = (earnings_dt.date() - datetime.now().date()).days
+        if days_until_earnings < self.config.min_days_before_earnings:
+            return (
+                False,
+                f"Earnings in {days_until_earnings} days; minimum is {self.config.min_days_before_earnings}",
+            )
+
+        return True, "Earnings window checks passed"
+
     def _extract_bid_ask(self, quote: Dict) -> tuple[Optional[float], Optional[float]]:
         """Normalize bid/ask fields from snapshot quote payloads."""
         bid = quote.get("bid")
@@ -198,6 +246,11 @@ class TradingBot:
             liquid, reason = self._passes_liquidity_checks(stock)
             if not liquid:
                 print(f"  ⚠️ Skipping {ticker}: {reason}")
+                continue
+
+            earnings_ok, earnings_reason = self._passes_earnings_window_check(stock)
+            if not earnings_ok:
+                print(f"  ⚠️ Skipping {ticker}: {earnings_reason}")
                 continue
             
             last_price, price_reason = self._extract_last_price(stock)
