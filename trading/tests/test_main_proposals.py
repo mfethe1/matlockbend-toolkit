@@ -280,6 +280,26 @@ class MainTradingProposalTests(unittest.TestCase):
         self.assertEqual(len(deduped), 1)
         self.assertEqual(deduped[0]["iv_rank"], 89)
 
+    def test_dedupe_handles_string_iv_rank_without_type_errors(self):
+        main_module = importlib.import_module("trading.main")
+        stub_risk_manager = _StubRiskManager()
+
+        with patch.object(main_module, "RiskManager", return_value=stub_risk_manager), patch.object(
+            main_module, "UnusualWhalesClient"
+        ), patch.object(main_module, "MassiveClient"):
+            bot = main_module.TradingBot()
+
+        deduped = bot._dedupe_high_iv_stocks(
+            [
+                {"ticker": "TSLA", "iv_rank": "82.5", "last_price": 250.0},
+                {"ticker": "tsla", "iv_rank": 79, "last_price": 249.5},
+            ]
+        )
+
+        self.assertEqual(len(deduped), 1)
+        self.assertEqual(deduped[0]["ticker"], "TSLA")
+        self.assertAlmostEqual(deduped[0]["iv_rank"], 82.5)
+
     def test_scan_for_opportunities_respects_configurable_confirmation_floor(self):
         main_module = importlib.import_module("trading.main")
         stub_risk_manager = _StubRiskManager()

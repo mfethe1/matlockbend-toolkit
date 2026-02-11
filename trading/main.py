@@ -46,12 +46,26 @@ class TradingBot:
                 continue
 
             current_best = best_by_ticker.get(ticker)
-            if current_best is None or stock.get("iv_rank", 0) > current_best.get("iv_rank", 0):
+            candidate_iv_rank = self._to_float(stock.get("iv_rank"), default=float("-inf"))
+            current_iv_rank = self._to_float(
+                current_best.get("iv_rank") if current_best else None,
+                default=float("-inf"),
+            )
+
+            if current_best is None or candidate_iv_rank > current_iv_rank:
                 canonical_stock = dict(stock)
                 canonical_stock["ticker"] = ticker
+                canonical_stock["iv_rank"] = candidate_iv_rank
                 best_by_ticker[ticker] = canonical_stock
 
         return list(best_by_ticker.values())
+
+    def _to_float(self, value, default: float = 0.0) -> float:
+        """Best-effort float coercion for API payload normalization."""
+        try:
+            return float(value)
+        except (TypeError, ValueError):
+            return default
 
     def _passes_liquidity_checks(self, stock: Dict) -> tuple[bool, str]:
         """Apply lightweight liquidity checks to avoid thin underlyings."""
