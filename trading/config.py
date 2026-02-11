@@ -4,16 +4,24 @@ Manages API keys and risk parameters
 """
 
 import os
-from dataclasses import dataclass
-from typing import Optional
+from dataclasses import dataclass, field
+
 
 @dataclass
 class TradingConfig:
     """Trading bot configuration and risk parameters"""
-    
-    # API Keys (from TOOLS.md)
-    unusual_whales_api_key: str = "86bbd090-a255-48dd-b70d-1dce74280e5a"
-    massive_api_key: str = "uOtZLv0MxT_iRLpgAfZznnGipU5zdinO"
+
+    # API keys can be overridden with environment variables for safer deploys.
+    unusual_whales_api_key: str = field(
+        default_factory=lambda: os.getenv(
+            "UNUSUAL_WHALES_API_KEY", "86bbd090-a255-48dd-b70d-1dce74280e5a"
+        )
+    )
+    massive_api_key: str = field(
+        default_factory=lambda: os.getenv(
+            "MASSIVE_API_KEY", "uOtZLv0MxT_iRLpgAfZznnGipU5zdinO"
+        )
+    )
     
     # Risk Management Guardrails (confirmed by Michael 07:14 EST)
     min_risk_per_position: int = 500   # $500-$5,000 range
@@ -47,6 +55,14 @@ class TradingConfig:
             raise ValueError("Minimum risk per position cannot exceed maximum risk")
         if self.max_risk_per_position > self.aggregate_open_risk:
             raise ValueError("Per-position risk exceeds aggregate limit")
+        if self.max_concurrent_positions <= 0:
+            raise ValueError("Max concurrent positions must be positive")
+        if not 0 <= self.min_iv_rank <= 100:
+            raise ValueError("Minimum IV rank must be between 0 and 100")
+        if not 0 < self.max_spread_width <= 1:
+            raise ValueError("Max spread width must be in (0, 1]")
+        if self.daily_kill_switch >= 0:
+            raise ValueError("Daily kill-switch must be negative")
         return True
 
 # Global config instance
