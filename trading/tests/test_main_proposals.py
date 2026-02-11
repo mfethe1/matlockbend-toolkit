@@ -55,6 +55,9 @@ class MainTradingProposalTests(unittest.TestCase):
             def __init__(self, *_args, **_kwargs):
                 pass
 
+            def get_delta_for_strike_selection(self, *_args, **_kwargs):
+                return {"greeks": {"last_quote": {"bid": 1.0, "ask": 1.05}}}
+
         with patch.object(main_module, "RiskManager", return_value=stub_risk_manager), patch.object(
             main_module, "UnusualWhalesClient", _NoopClient
         ), patch.object(main_module, "MassiveClient", _NoopClient):
@@ -70,6 +73,9 @@ class MainTradingProposalTests(unittest.TestCase):
         class _NoopClient:
             def __init__(self, *_args, **_kwargs):
                 pass
+
+            def get_delta_for_strike_selection(self, *_args, **_kwargs):
+                return {"greeks": {"last_quote": {"bid": 1.0, "ask": 1.05}}}
 
         with patch.object(main_module, "RiskManager", return_value=stub_risk_manager), patch.object(
             main_module, "UnusualWhalesClient", _NoopClient
@@ -100,6 +106,9 @@ class MainTradingProposalTests(unittest.TestCase):
             def __init__(self, *_args, **_kwargs):
                 pass
 
+            def get_delta_for_strike_selection(self, *_args, **_kwargs):
+                return {"greeks": {"last_quote": {"bid": 1.0, "ask": 1.05}}}
+
         with patch.object(main_module, "RiskManager", return_value=stub_risk_manager), patch.object(
             main_module, "UnusualWhalesClient", _NoopClient
         ), patch.object(main_module, "MassiveClient", _NoopClient):
@@ -128,6 +137,9 @@ class MainTradingProposalTests(unittest.TestCase):
         class _NoopClient:
             def __init__(self, *_args, **_kwargs):
                 pass
+
+            def get_delta_for_strike_selection(self, *_args, **_kwargs):
+                return {"greeks": {"last_quote": {"bid": 1.0, "ask": 1.05}}}
 
         with patch.object(main_module, "RiskManager", return_value=stub_risk_manager), patch.object(
             main_module, "UnusualWhalesClient", _NoopClient
@@ -158,6 +170,9 @@ class MainTradingProposalTests(unittest.TestCase):
             def __init__(self, *_args, **_kwargs):
                 pass
 
+            def get_delta_for_strike_selection(self, *_args, **_kwargs):
+                return {"greeks": {"last_quote": {"bid": 1.0, "ask": 1.05}}}
+
         with patch.object(main_module, "RiskManager", return_value=stub_risk_manager), patch.object(
             main_module, "UnusualWhalesClient", _NoopClient
         ), patch.object(main_module, "MassiveClient", _NoopClient):
@@ -180,6 +195,9 @@ class MainTradingProposalTests(unittest.TestCase):
             def __init__(self, *_args, **_kwargs):
                 pass
 
+            def get_delta_for_strike_selection(self, *_args, **_kwargs):
+                return {"greeks": {"last_quote": {"bid": 1.0, "ask": 1.05}}}
+
         with patch.object(main_module, "RiskManager", return_value=stub_risk_manager), patch.object(
             main_module, "UnusualWhalesClient", _NoopClient
         ), patch.object(main_module, "MassiveClient", _NoopClient):
@@ -201,6 +219,9 @@ class MainTradingProposalTests(unittest.TestCase):
         class _NoopClient:
             def __init__(self, *_args, **_kwargs):
                 pass
+
+            def get_delta_for_strike_selection(self, *_args, **_kwargs):
+                return {"greeks": {"last_quote": {"bid": 1.0, "ask": 1.05}}}
 
         with patch.object(main_module, "RiskManager", return_value=stub_risk_manager), patch.object(
             main_module, "UnusualWhalesClient", _NoopClient
@@ -322,6 +343,59 @@ class MainTradingProposalTests(unittest.TestCase):
         opportunities = bot.scan_for_opportunities()
 
         self.assertEqual(opportunities, [])
+
+    def test_option_spread_ratio_uses_bid_ask_midpoint(self):
+        main_module = importlib.import_module("trading.main")
+        stub_risk_manager = _StubRiskManager()
+
+        class _NoopClient:
+            def __init__(self, *_args, **_kwargs):
+                pass
+
+            def get_delta_for_strike_selection(self, *_args, **_kwargs):
+                return {"greeks": {"last_quote": {"bid": 1.0, "ask": 1.2}}}
+
+        with patch.object(main_module, "RiskManager", return_value=stub_risk_manager), patch.object(
+            main_module, "UnusualWhalesClient", _NoopClient
+        ), patch.object(main_module, "MassiveClient", _NoopClient):
+            bot = main_module.TradingBot()
+
+        spread_ratio = bot._option_spread_width_ratio({"bid": 1.0, "ask": 1.2})
+        self.assertAlmostEqual(spread_ratio, 0.1818181818)
+
+    def test_propose_trade_rejects_wide_option_spreads(self):
+        main_module = importlib.import_module("trading.main")
+        stub_risk_manager = _StubRiskManager()
+
+        class _NoopClient:
+            def __init__(self, *_args, **_kwargs):
+                pass
+
+            def get_delta_for_strike_selection(self, *_args, **_kwargs):
+                return {"greeks": {"last_quote": {"bid": 1.0, "ask": 2.0}}}
+
+        with patch.object(main_module, "RiskManager", return_value=stub_risk_manager), patch.object(
+            main_module, "UnusualWhalesClient", _NoopClient
+        ), patch.object(main_module, "MassiveClient", _NoopClient):
+            bot = main_module.TradingBot()
+
+        bot.config.max_spread_width = 0.10
+
+        with patch.object(bot, "select_strategy", return_value="bull_put_spread"), patch.object(
+            bot,
+            "calculate_position_sizing",
+            return_value={"contracts": 2, "risk_amount": 1000.0, "expected_premium": 350.0},
+        ):
+            proposal = bot.propose_trade(
+                {
+                    "ticker": "MSFT",
+                    "sentiment": {"sentiment": "BULLISH"},
+                    "confirmation_score": 81,
+                }
+            )
+
+        self.assertIsNone(proposal)
+        self.assertEqual(stub_risk_manager.calls, [])
 
 
 if __name__ == "__main__":

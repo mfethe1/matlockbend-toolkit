@@ -73,6 +73,74 @@ class TradingBot:
 
         return True, "Liquidity checks passed"
 
+    def _extract_bid_ask(self, quote: Dict) -> tuple[Optional[float], Optional[float]]:
+        """Normalize bid/ask fields from snapshot quote payloads."""
+        bid = quote.get("bid")
+        ask = quote.get("ask")
+
+        # Massive snapshots can use shorthand keys in some payloads.
+        if bid is None:
+            bid = quote.get("p")
+        if ask is None:
+            ask = quote.get("P")
+
+        try:
+            bid_value = float(bid) if bid is not None else None
+            ask_value = float(ask) if ask is not None else None
+        except (TypeError, ValueError):
+            return None, None
+
+        return bid_value, ask_value
+
+    def _option_spread_width_ratio(self, quote: Dict) -> Optional[float]:
+        """Return normalized spread width ((ask-bid)/mid) for an option quote."""
+        bid, ask = self._extract_bid_ask(quote)
+        if bid is None or ask is None:
+            return None
+        if ask <= bid:
+            return None
+
+        mid = (bid + ask) / 2
+        if mid <= 0:
+            return None
+
+        return (ask - bid) / mid
+
+    def _passes_option_spread_check(self, ticker: str, strategy: str) -> tuple[bool, str]:
+        """Reject proposals when representative option contracts have wide bid/ask spreads."""
+        option_types_by_strategy = {
+            "bull_put_spread": ["put"],
+            "bear_call_spread": ["call"],
+            "iron_condor": ["call", "put"],
+        }
+        option_types = option_types_by_strategy.get(strategy, [])
+        if not option_types:
+            return True, "No spread check for strategy"
+
+        expiration_floor = (datetime.now() + timedelta(days=21)).strftime("%Y-%m-%d")
+
+        for option_type in option_types:
+            selection = self.massive_client.get_delta_for_strike_selection(
+                ticker=ticker,
+                target_delta=0.30,
+                option_type=option_type,
+                expiration_gte=expiration_floor,
+            )
+            if not selection:
+                return False, f"No liquid {option_type} contract found near 0.30 delta"
+
+            spread_ratio = self._option_spread_width_ratio(selection.get("greeks", {}).get("last_quote", {}))
+            if spread_ratio is None:
+                return False, f"Missing/invalid {option_type} bid-ask quote"
+
+            if spread_ratio > self.config.max_spread_width:
+                return (
+                    False,
+                    f"{option_type.title()} spread too wide ({spread_ratio:.2%} > {self.config.max_spread_width:.2%})",
+                )
+
+        return True, "Option spread checks passed"
+
     def scan_for_opportunities(self) -> List[Dict]:
         """
         Scan for trading opportunities using UnusualWhales flow + Massive.com data
@@ -210,6 +278,11 @@ class TradingBot:
                 "  ❌ Trade rejected by premium/risk filter: "
                 f"{premium_to_risk_ratio:.2f} < {self.config.min_credit_to_risk_ratio:.2f}"
             )
+            return None
+
+        spread_ok, spread_reason = self._passes_option_spread_check(ticker, strategy)
+        if not spread_ok:
+            print(f"  ❌ Trade rejected by options-spread filter: {spread_reason}")
             return None
         
         # Check if risk manager allows this position
