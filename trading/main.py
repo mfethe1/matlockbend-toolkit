@@ -8,10 +8,17 @@ import time
 from datetime import datetime, timedelta
 from typing import List, Dict, Optional
 
-from config import config
-from risk_manager import RiskManager, Position, PositionStatus
-from unusual_whales import UnusualWhalesClient
-from massive_client import MassiveClient
+try:
+    # Package-style imports (e.g., `python -m trading.main`, test runners)
+    from .config import config
+    from .risk_manager import RiskManager, Position, PositionStatus
+    from .unusual_whales import UnusualWhalesClient
+    from .massive_client import MassiveClient
+except ImportError:  # pragma: no cover - fallback for direct script execution
+    from config import config
+    from risk_manager import RiskManager, Position, PositionStatus
+    from unusual_whales import UnusualWhalesClient
+    from massive_client import MassiveClient
 
 class TradingBot:
     """Main trading bot orchestrator"""
@@ -149,7 +156,10 @@ class TradingBot:
             return None
         
         # Check if risk manager allows this position
-        can_open, reason = self.risk_manager.can_open_position(sizing['risk_amount'])
+        can_open, reason = self.risk_manager.can_open_position(
+            sizing['risk_amount'],
+            symbol=ticker,
+        )
         if not can_open:
             print(f"  ❌ Trade rejected by risk manager: {reason}")
             return None
