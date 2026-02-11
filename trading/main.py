@@ -67,6 +67,22 @@ class TradingBot:
         except (TypeError, ValueError):
             return default
 
+    def _extract_last_price(self, stock: Dict) -> tuple[Optional[float], str]:
+        """Normalize last price payload and reject malformed rows before proposal logic."""
+        raw_last_price = stock.get("last_price")
+        if raw_last_price is None:
+            return None, "Missing last_price"
+
+        try:
+            last_price = float(raw_last_price)
+        except (TypeError, ValueError):
+            return None, f"Invalid last_price value: {raw_last_price!r}"
+
+        if last_price <= 0:
+            return None, f"Non-positive last_price value: {last_price}"
+
+        return last_price, "Last price valid"
+
     def _passes_liquidity_checks(self, stock: Dict) -> tuple[bool, str]:
         """Apply lightweight liquidity checks to avoid thin underlyings."""
         raw_volume = stock.get("volume")
@@ -184,6 +200,11 @@ class TradingBot:
                 print(f"  ⚠️ Skipping {ticker}: {reason}")
                 continue
             
+            last_price, price_reason = self._extract_last_price(stock)
+            if last_price is None:
+                print(f"  ⚠️ Skipping {ticker}: {price_reason}")
+                continue
+
             # Get flow sentiment from UnusualWhales
             sentiment = self.whales_client.analyze_flow_sentiment(ticker)
             
@@ -197,7 +218,7 @@ class TradingBot:
                     'iv_rank': stock['iv_rank'],
                     'sentiment': sentiment,
                     'confirmation_score': confirmation_score,
-                    'last_price': stock['last_price'],
+                    'last_price': last_price,
                     'timestamp': datetime.now().isoformat()
                 }
                 opportunities.append(opportunity)

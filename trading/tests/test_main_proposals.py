@@ -364,6 +364,35 @@ class MainTradingProposalTests(unittest.TestCase):
 
         self.assertEqual(opportunities, [])
 
+    def test_scan_for_opportunities_skips_missing_last_price(self):
+        main_module = importlib.import_module("trading.main")
+        stub_risk_manager = _StubRiskManager()
+        stocks = [{"ticker": "MSFT", "iv_rank": 82, "volume": 1000}]
+
+        with patch.object(main_module, "RiskManager", return_value=stub_risk_manager), patch.object(
+            main_module, "UnusualWhalesClient", return_value=_StubWhalesClient(score=75)
+        ), patch.object(main_module, "MassiveClient", return_value=_StubMassiveClient(stocks)):
+            bot = main_module.TradingBot()
+
+        opportunities = bot.scan_for_opportunities()
+
+        self.assertEqual(opportunities, [])
+
+    def test_scan_for_opportunities_accepts_numeric_string_last_price(self):
+        main_module = importlib.import_module("trading.main")
+        stub_risk_manager = _StubRiskManager()
+        stocks = [{"ticker": "MSFT", "iv_rank": 82, "last_price": "420.5", "volume": 1000}]
+
+        with patch.object(main_module, "RiskManager", return_value=stub_risk_manager), patch.object(
+            main_module, "UnusualWhalesClient", return_value=_StubWhalesClient(score=75)
+        ), patch.object(main_module, "MassiveClient", return_value=_StubMassiveClient(stocks)):
+            bot = main_module.TradingBot()
+
+        opportunities = bot.scan_for_opportunities()
+
+        self.assertEqual(len(opportunities), 1)
+        self.assertAlmostEqual(opportunities[0]["last_price"], 420.5)
+
     def test_option_spread_ratio_uses_bid_ask_midpoint(self):
         main_module = importlib.import_module("trading.main")
         stub_risk_manager = _StubRiskManager()
