@@ -426,6 +426,43 @@ class TradingBot:
             'expected_premium': expected_premium
         }
     
+    def _projected_guardrail_snapshot(self, ticker: str, strategy: str, risk_amount: float) -> Dict:
+        """Estimate post-trade capacity so approvers can see portfolio impact instantly."""
+        status = self.risk_manager.get_status()
+
+        aggregate_risk = float(status.get("aggregate_risk", 0.0))
+        open_positions = int(status.get("open_positions", 0))
+
+        symbol = ticker.upper().strip()
+        symbol_risk = float(status.get("symbol_risk", {}).get(symbol, 0.0))
+
+        normalized_strategy = strategy.lower().strip()
+        strategy_risk = float(status.get("strategy_risk", {}).get(normalized_strategy, 0.0))
+
+        projected_aggregate = aggregate_risk + risk_amount
+        projected_symbol_risk = symbol_risk + risk_amount
+        projected_strategy_risk = strategy_risk + risk_amount
+
+        aggregate_limit = float(self.config.aggregate_open_risk)
+        symbol_limit = float(self.config.max_risk_per_symbol)
+        strategy_limit = float(self.config.max_risk_per_strategy)
+
+        return {
+            "projected_open_positions": open_positions + 1,
+            "projected_aggregate_risk": projected_aggregate,
+            "projected_aggregate_risk_utilization_pct": round((projected_aggregate / aggregate_limit) * 100, 2)
+            if aggregate_limit > 0
+            else 0.0,
+            "projected_symbol_risk": projected_symbol_risk,
+            "projected_symbol_risk_utilization_pct": round((projected_symbol_risk / symbol_limit) * 100, 2)
+            if symbol_limit > 0
+            else 0.0,
+            "projected_strategy_risk": projected_strategy_risk,
+            "projected_strategy_risk_utilization_pct": round((projected_strategy_risk / strategy_limit) * 100, 2)
+            if strategy_limit > 0
+            else 0.0,
+        }
+
     def propose_trade(self, opportunity: Dict) -> Optional[Dict]:
         """
         Propose a trade for agent approval
@@ -478,7 +515,12 @@ class TradingBot:
             'sentiment': opportunity['sentiment']['sentiment'],
             'confirmation_score': opportunity['confirmation_score'],
             'reason': f"{opportunity['sentiment']['sentiment']} flow confirmed by {opportunity['confirmation_score']:.0f}/100 whale activity",
-            'timestamp': datetime.now().isoformat()
+            'timestamp': datetime.now().isoformat(),
+            'projected_risk': self._projected_guardrail_snapshot(
+                ticker=ticker,
+                strategy=strategy,
+                risk_amount=sizing['risk_amount'],
+            ),
         }
         
         return proposal

@@ -186,6 +186,12 @@ class MainTradingProposalTests(unittest.TestCase):
 
         self.assertIsNotNone(proposal)
         self.assertAlmostEqual(proposal["premium_to_risk_ratio"], 0.35)
+        self.assertEqual(proposal["projected_risk"]["projected_open_positions"], 1)
+        self.assertEqual(proposal["projected_risk"]["projected_aggregate_risk"], 1000.0)
+        self.assertEqual(
+            proposal["projected_risk"]["projected_aggregate_risk_utilization_pct"],
+            6.67,
+        )
 
     def test_staged_proposals_respect_aggregate_risk_limit(self):
         main_module = importlib.import_module("trading.main")
@@ -717,6 +723,51 @@ class MainTradingProposalTests(unittest.TestCase):
         sizing = bot.calculate_position_sizing("iron_condor", "NVDA")
         self.assertEqual(sizing["contracts"], 5)
         self.assertEqual(sizing["risk_amount"], 2500.0)
+
+    def test_propose_trade_includes_projected_symbol_and_strategy_risk_utilization(self):
+        main_module = importlib.import_module("trading.main")
+        stub_risk_manager = _StubRiskManager()
+        stub_risk_manager.status.update(
+            {
+                "aggregate_risk": 2000.0,
+                "open_positions": 2,
+                "symbol_risk": {"MSFT": 1500.0},
+                "strategy_risk": {"iron_condor": 2500.0},
+            }
+        )
+
+        class _NoopClient:
+            def __init__(self, *_args, **_kwargs):
+                pass
+
+            def get_delta_for_strike_selection(self, *_args, **_kwargs):
+                return {"greeks": {"last_quote": {"bid": 1.0, "ask": 1.05}}}
+
+        with patch.object(main_module, "RiskManager", return_value=stub_risk_manager), patch.object(
+            main_module, "UnusualWhalesClient", _NoopClient
+        ), patch.object(main_module, "MassiveClient", _NoopClient):
+            bot = main_module.TradingBot()
+
+        with patch.object(bot, "select_strategy", return_value="iron_condor"), patch.object(
+            bot,
+            "calculate_position_sizing",
+            return_value={"contracts": 2, "risk_amount": 1000.0, "expected_premium": 350.0},
+        ):
+            proposal = bot.propose_trade(
+                {
+                    "ticker": "MSFT",
+                    "sentiment": {"sentiment": "NEUTRAL"},
+                    "confirmation_score": 81,
+                }
+            )
+
+        self.assertIsNotNone(proposal)
+        projected = proposal["projected_risk"]
+        self.assertEqual(projected["projected_open_positions"], 3)
+        self.assertEqual(projected["projected_symbol_risk"], 2500.0)
+        self.assertEqual(projected["projected_strategy_risk"], 3500.0)
+        self.assertEqual(projected["projected_symbol_risk_utilization_pct"], 35.71)
+        self.assertEqual(projected["projected_strategy_risk_utilization_pct"], 38.89)
 
     def test_calculate_position_sizing_respects_remaining_aggregate_risk_budget(self):
         main_module = importlib.import_module("trading.main")
