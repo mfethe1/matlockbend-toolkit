@@ -623,6 +623,7 @@ class RiskManagerStateTests(unittest.TestCase):
         self.assertTrue(status["guardrail_alerts"])
         self.assertTrue(any("KILL_SWITCH_ACTIVE" in alert for alert in status["guardrail_alerts"]))
         self.assertTrue(any("AGGREGATE_RISK_HIGH" in alert for alert in status["guardrail_alerts"]))
+        self.assertTrue(any("DAILY_DRAWDOWN_HIGH" in alert for alert in status["guardrail_alerts"]))
         self.assertTrue(any("POSITION_CAP_NEAR" in alert for alert in status["guardrail_alerts"]))
         self.assertTrue(any("SYMBOL_CONCENTRATION_HIGH" in alert for alert in status["guardrail_alerts"]))
         self.assertTrue(any("STRATEGY_CONCENTRATION_HIGH" in alert for alert in status["guardrail_alerts"]))

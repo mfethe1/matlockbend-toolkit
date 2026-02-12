@@ -256,6 +256,10 @@ class RiskManager:
             guardrail_alerts.append(
                 f"AGGREGATE_RISK_HIGH: {aggregate_risk_utilization_pct:.2f}% of ${self.config.aggregate_open_risk:.2f}"
             )
+        if daily_drawdown_utilization_pct >= 90:
+            guardrail_alerts.append(
+                f"DAILY_DRAWDOWN_HIGH: {daily_drawdown_utilization_pct:.2f}% of ${drawdown_budget:.2f} drawdown budget used"
+            )
 
         position_slots_remaining = max(0, self.config.max_concurrent_positions - open_count)
         if position_slots_remaining <= 1:
