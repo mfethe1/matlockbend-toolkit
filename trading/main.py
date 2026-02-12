@@ -143,10 +143,10 @@ class TradingBot:
             return False, f"Invalid earnings_date payload: {stock.get('earnings_date')!r}"
 
         days_until_earnings = (earnings_dt.date() - datetime.now().date()).days
-        if days_until_earnings < self.config.min_days_before_earnings:
+        if days_until_earnings <= self.config.min_days_before_earnings:
             return (
                 False,
-                f"Earnings in {days_until_earnings} days; minimum is {self.config.min_days_before_earnings}",
+                f"Earnings in {days_until_earnings} days; required buffer is > {self.config.min_days_before_earnings} days",
             )
 
         return True, "Earnings window checks passed"

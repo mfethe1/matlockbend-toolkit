@@ -431,6 +431,21 @@ class MainTradingProposalTests(unittest.TestCase):
 
         self.assertEqual(opportunities, [])
 
+    def test_scan_for_opportunities_rejects_earnings_on_minimum_buffer_day(self):
+        main_module = importlib.import_module("trading.main")
+        stub_risk_manager = _StubRiskManager()
+        threshold_earnings = (main_module.datetime.now() + main_module.timedelta(days=7)).strftime("%Y-%m-%d")
+        stocks = [{"ticker": "MSFT", "iv_rank": 82, "last_price": 420.0, "volume": 1000, "earnings_date": threshold_earnings}]
+
+        with patch.object(main_module, "RiskManager", return_value=stub_risk_manager), patch.object(
+            main_module, "UnusualWhalesClient", return_value=_StubWhalesClient(score=75)
+        ), patch.object(main_module, "MassiveClient", return_value=_StubMassiveClient(stocks)):
+            bot = main_module.TradingBot()
+            bot.config.min_days_before_earnings = 7
+            opportunities = bot.scan_for_opportunities()
+
+        self.assertEqual(opportunities, [])
+
     def test_scan_for_opportunities_accepts_far_enough_earnings(self):
         main_module = importlib.import_module("trading.main")
         stub_risk_manager = _StubRiskManager()
