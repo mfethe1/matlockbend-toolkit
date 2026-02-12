@@ -3,6 +3,7 @@ Trading Bot Main Orchestrator
 Coordinates UnusualWhales flow analysis, Massive.com data, and risk management
 """
 
+import math
 import sys
 import time
 from datetime import datetime, timedelta
@@ -77,6 +78,9 @@ class TradingBot:
             last_price = float(raw_last_price)
         except (TypeError, ValueError):
             return None, f"Invalid last_price value: {raw_last_price!r}"
+
+        if not math.isfinite(last_price):
+            return None, f"Non-finite last_price value: {last_price}"
 
         if last_price <= 0:
             return None, f"Non-positive last_price value: {last_price}"
@@ -173,6 +177,11 @@ class TradingBot:
             bid_value = float(bid) if bid is not None else None
             ask_value = float(ask) if ask is not None else None
         except (TypeError, ValueError):
+            return None, None
+
+        if bid_value is not None and not math.isfinite(bid_value):
+            return None, None
+        if ask_value is not None and not math.isfinite(ask_value):
             return None, None
 
         return bid_value, ask_value

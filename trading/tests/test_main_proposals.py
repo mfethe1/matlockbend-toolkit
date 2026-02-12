@@ -555,6 +555,38 @@ class MainTradingProposalTests(unittest.TestCase):
         spread_ratio = bot._option_spread_width_ratio({"p": 1.0, "P": 1.2})
         self.assertIsNone(spread_ratio)
 
+    def test_option_spread_ratio_rejects_non_finite_quotes(self):
+        main_module = importlib.import_module("trading.main")
+        stub_risk_manager = _StubRiskManager()
+
+        class _NoopClient:
+            def __init__(self, *_args, **_kwargs):
+                pass
+
+            def get_delta_for_strike_selection(self, *_args, **_kwargs):
+                return {"greeks": {"last_quote": {"bid": "nan", "ask": 1.2}}}
+
+        with patch.object(main_module, "RiskManager", return_value=stub_risk_manager), patch.object(
+            main_module, "UnusualWhalesClient", _NoopClient
+        ), patch.object(main_module, "MassiveClient", _NoopClient):
+            bot = main_module.TradingBot()
+
+        spread_ratio = bot._option_spread_width_ratio({"bid": "nan", "ask": 1.2})
+        self.assertIsNone(spread_ratio)
+
+    def test_scan_for_opportunities_rejects_non_finite_last_price(self):
+        main_module = importlib.import_module("trading.main")
+        stub_risk_manager = _StubRiskManager()
+        stocks = [{"ticker": "MSFT", "iv_rank": 82, "last_price": "inf", "volume": 1000}]
+
+        with patch.object(main_module, "RiskManager", return_value=stub_risk_manager), patch.object(
+            main_module, "UnusualWhalesClient", return_value=_StubWhalesClient(score=75)
+        ), patch.object(main_module, "MassiveClient", return_value=_StubMassiveClient(stocks)):
+            bot = main_module.TradingBot()
+
+        opportunities = bot.scan_for_opportunities()
+        self.assertEqual(opportunities, [])
+
     def test_propose_trade_rejects_wide_option_spreads(self):
         main_module = importlib.import_module("trading.main")
         stub_risk_manager = _StubRiskManager()
