@@ -49,6 +49,14 @@ class _StubMassiveClient:
         return [stock for stock in self._stocks if stock["iv_rank"] >= min_iv_rank]
 
 
+class _QuoteMassiveClient:
+    def __init__(self, quote):
+        self._quote = quote
+
+    def get_stock_quote(self, _ticker):
+        return self._quote
+
+
 class MainTradingProposalTests(unittest.TestCase):
     def test_main_module_imports_as_package(self):
         module = importlib.import_module("trading.main")
@@ -580,6 +588,43 @@ class MainTradingProposalTests(unittest.TestCase):
 
         self.assertIsNone(proposal)
         self.assertEqual(stub_risk_manager.calls, [])
+
+    def test_calculate_position_sizing_rejects_quote_without_price_fields(self):
+        main_module = importlib.import_module("trading.main")
+        stub_risk_manager = _StubRiskManager()
+
+        class _NoopWhales:
+            def __init__(self, *_args, **_kwargs):
+                pass
+
+        with patch.object(main_module, "RiskManager", return_value=stub_risk_manager), patch.object(
+            main_module, "UnusualWhalesClient", _NoopWhales
+        ), patch.object(main_module, "MassiveClient", return_value=_QuoteMassiveClient({"day": {"v": 1000000}})):
+            bot = main_module.TradingBot()
+
+        sizing = bot.calculate_position_sizing("iron_condor", "MSFT")
+        self.assertEqual(sizing, {"contracts": 0, "risk_amount": 0, "expected_premium": 0})
+
+    def test_calculate_position_sizing_uses_last_trade_price_fallback(self):
+        main_module = importlib.import_module("trading.main")
+        stub_risk_manager = _StubRiskManager()
+
+        class _NoopWhales:
+            def __init__(self, *_args, **_kwargs):
+                pass
+
+        with patch.object(main_module, "RiskManager", return_value=stub_risk_manager), patch.object(
+            main_module, "UnusualWhalesClient", _NoopWhales
+        ), patch.object(
+            main_module,
+            "MassiveClient",
+            return_value=_QuoteMassiveClient({"lastTrade": {"p": 510.0}}),
+        ):
+            bot = main_module.TradingBot()
+
+        sizing = bot.calculate_position_sizing("iron_condor", "NVDA")
+        self.assertEqual(sizing["contracts"], 5)
+        self.assertEqual(sizing["risk_amount"], 2500.0)
 
 
 if __name__ == "__main__":

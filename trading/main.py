@@ -303,6 +303,39 @@ class TradingBot:
         
         return None
     
+    def _extract_stock_price_from_quote(self, quote: Dict) -> Optional[float]:
+        """Best-effort stock price extraction across snapshot payload variants."""
+        candidate_paths = [
+            ("day", "c"),
+            ("min", "c"),
+            ("lastTrade", "p"),
+            ("prevDay", "c"),
+        ]
+
+        for section, key in candidate_paths:
+            section_data = quote.get(section)
+            if not isinstance(section_data, dict):
+                continue
+
+            raw_price = section_data.get(key)
+            try:
+                price = float(raw_price)
+            except (TypeError, ValueError):
+                continue
+
+            if price > 0:
+                return price
+
+        return None
+
+    def _contract_liquidity_cap(self, stock_price: float) -> int:
+        """Scale max contracts down for higher-priced underlyings to reduce fill risk."""
+        if stock_price >= 500:
+            return 5
+        if stock_price >= 250:
+            return 7
+        return 10
+
     def calculate_position_sizing(self, strategy: str, ticker: str) -> Dict:
         """
         Calculate position size based on risk tolerance and strategy
@@ -312,36 +345,39 @@ class TradingBot:
             'expected_premium': float
         }
         """
-        # Get stock price
         quote = self.massive_client.get_stock_quote(ticker)
         if not quote:
             return {'contracts': 0, 'risk_amount': 0, 'expected_premium': 0}
-        
-        stock_price = quote.get('day', {}).get('c', 100.0)
-        
+
+        stock_price = self._extract_stock_price_from_quote(quote)
+        if stock_price is None:
+            return {'contracts': 0, 'risk_amount': 0, 'expected_premium': 0}
+
+        liquidity_cap = self._contract_liquidity_cap(stock_price)
+
         # Position sizing based on strategy
         if strategy == 'iron_condor':
             # Risk = width of wings * contracts * 100
             # Typically $5 wide wings
             wing_width = 5.0
             max_contracts = int(self.config.max_risk_per_position / (wing_width * 100))
-            contracts = min(max_contracts, 10)  # Cap at 10 contracts for liquidity
+            contracts = min(max_contracts, liquidity_cap)
             risk_amount = wing_width * contracts * 100
             expected_premium = wing_width * 0.30 * contracts * 100  # ~30% of width as credit
-            
+
         elif strategy in ['bull_put_spread', 'bear_call_spread']:
             # Credit spread: $5 wide
             spread_width = 5.0
             max_contracts = int(self.config.max_risk_per_position / (spread_width * 100))
-            contracts = min(max_contracts, 10)
+            contracts = min(max_contracts, liquidity_cap)
             risk_amount = spread_width * contracts * 100
             expected_premium = spread_width * 0.35 * contracts * 100  # ~35% of width as credit
-        
+
         else:
             contracts = 0
             risk_amount = 0
             expected_premium = 0
-        
+
         return {
             'contracts': contracts,
             'risk_amount': risk_amount,
