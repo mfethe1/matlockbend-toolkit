@@ -126,7 +126,18 @@ class TradingBot:
 
         if isinstance(raw_earnings_date, (int, float)):
             try:
-                return datetime.fromtimestamp(raw_earnings_date)
+                numeric = float(raw_earnings_date)
+            except (TypeError, ValueError):
+                return None
+
+            if not math.isfinite(numeric):
+                return None
+
+            # Many market-data payloads emit Unix milliseconds.
+            # Treat very large values as ms and normalize to seconds.
+            timestamp_seconds = numeric / 1000 if abs(numeric) >= 1_000_000_000_000 else numeric
+            try:
+                return datetime.fromtimestamp(timestamp_seconds)
             except (OverflowError, OSError, ValueError):
                 return None
 

@@ -852,6 +852,27 @@ class MainTradingProposalTests(unittest.TestCase):
         self.assertFalse(ok)
         self.assertIn("Earnings in", reason)
 
+    def test_earnings_window_rejects_near_term_unix_milliseconds_timestamp(self):
+        main_module = importlib.import_module("trading.main")
+        stub_risk_manager = _StubRiskManager()
+
+        class _NoopClient:
+            def __init__(self, *_args, **_kwargs):
+                pass
+
+        with patch.object(main_module, "RiskManager", return_value=stub_risk_manager), patch.object(
+            main_module, "UnusualWhalesClient", _NoopClient
+        ), patch.object(main_module, "MassiveClient", _NoopClient):
+            bot = main_module.TradingBot()
+
+        bot.config.min_days_before_earnings = 7
+        near_earnings_dt = datetime.now() + timedelta(days=2)
+        earnings_ms = near_earnings_dt.timestamp() * 1000
+        ok, reason = bot._passes_earnings_window_check({"earnings_date": earnings_ms})
+
+        self.assertFalse(ok)
+        self.assertIn("Earnings in", reason)
+
 
 if __name__ == "__main__":
     unittest.main()
