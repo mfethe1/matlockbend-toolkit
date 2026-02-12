@@ -1,5 +1,6 @@
 import importlib
 import unittest
+from datetime import date, datetime, timedelta
 from unittest.mock import patch
 
 
@@ -657,6 +658,46 @@ class MainTradingProposalTests(unittest.TestCase):
         sizing = bot.calculate_position_sizing("iron_condor", "NVDA")
         self.assertEqual(sizing["contracts"], 5)
         self.assertEqual(sizing["risk_amount"], 2500.0)
+
+    def test_earnings_window_accepts_python_date_payload(self):
+        main_module = importlib.import_module("trading.main")
+        stub_risk_manager = _StubRiskManager()
+
+        class _NoopClient:
+            def __init__(self, *_args, **_kwargs):
+                pass
+
+        with patch.object(main_module, "RiskManager", return_value=stub_risk_manager), patch.object(
+            main_module, "UnusualWhalesClient", _NoopClient
+        ), patch.object(main_module, "MassiveClient", _NoopClient):
+            bot = main_module.TradingBot()
+
+        bot.config.min_days_before_earnings = 7
+        far_earnings = date.today() + timedelta(days=10)
+        ok, reason = bot._passes_earnings_window_check({"earnings_date": far_earnings})
+
+        self.assertTrue(ok)
+        self.assertIn("passed", reason.lower())
+
+    def test_earnings_window_rejects_near_term_unix_timestamp(self):
+        main_module = importlib.import_module("trading.main")
+        stub_risk_manager = _StubRiskManager()
+
+        class _NoopClient:
+            def __init__(self, *_args, **_kwargs):
+                pass
+
+        with patch.object(main_module, "RiskManager", return_value=stub_risk_manager), patch.object(
+            main_module, "UnusualWhalesClient", _NoopClient
+        ), patch.object(main_module, "MassiveClient", _NoopClient):
+            bot = main_module.TradingBot()
+
+        bot.config.min_days_before_earnings = 7
+        near_earnings_dt = datetime.now() + timedelta(days=2)
+        ok, reason = bot._passes_earnings_window_check({"earnings_date": near_earnings_dt.timestamp()})
+
+        self.assertFalse(ok)
+        self.assertIn("Earnings in", reason)
 
 
 if __name__ == "__main__":

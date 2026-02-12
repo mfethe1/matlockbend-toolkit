@@ -6,7 +6,7 @@ Coordinates UnusualWhales flow analysis, Massive.com data, and risk management
 import math
 import sys
 import time
-from datetime import datetime, timedelta
+from datetime import date, datetime, timedelta
 from pathlib import Path
 from typing import List, Dict, Optional
 
@@ -115,6 +115,15 @@ class TradingBot:
 
         if isinstance(raw_earnings_date, datetime):
             return raw_earnings_date
+
+        if isinstance(raw_earnings_date, date):
+            return datetime.combine(raw_earnings_date, datetime.min.time())
+
+        if isinstance(raw_earnings_date, (int, float)):
+            try:
+                return datetime.fromtimestamp(raw_earnings_date)
+            except (OverflowError, OSError, ValueError):
+                return None
 
         if not isinstance(raw_earnings_date, str):
             return None
