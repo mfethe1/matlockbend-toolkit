@@ -50,6 +50,12 @@ class RiskManager:
         self.daily_pnl: float = 0.0
         self.daily_reset_time: Optional[datetime] = None
 
+    def _normalize_symbol(self, symbol: str) -> str:
+        return symbol.strip().upper()
+
+    def _normalize_strategy(self, strategy: str) -> str:
+        return strategy.strip().lower()
+
     def _roll_daily_window_if_needed(self, as_of: datetime):
         """Reset daily P&L automatically when date rolls over."""
         if self.daily_reset_time is None:
@@ -98,10 +104,10 @@ class RiskManager:
             return False, f"Aggregate risk would exceed limit: ${current_aggregate_risk + risk_amount:.2f} > ${self.config.aggregate_open_risk}"
 
         # Optional concentration guardrail by symbol
-        if symbol:
-            normalized_symbol = symbol.upper()
+        if symbol and symbol.strip():
+            normalized_symbol = self._normalize_symbol(symbol)
             symbol_positions = [
-                p for p in open_positions if p.symbol.upper() == normalized_symbol
+                p for p in open_positions if self._normalize_symbol(p.symbol) == normalized_symbol
             ]
             symbol_risk = sum(p.risk_amount for p in symbol_positions)
             if symbol_risk + risk_amount > self.config.max_risk_per_symbol:
@@ -119,10 +125,10 @@ class RiskManager:
                 )
 
         # Optional concentration guardrail by strategy
-        if strategy:
-            normalized_strategy = strategy.lower()
+        if strategy and strategy.strip():
+            normalized_strategy = self._normalize_strategy(strategy)
             strategy_positions = [
-                p for p in open_positions if p.strategy.lower() == normalized_strategy
+                p for p in open_positions if self._normalize_strategy(p.strategy) == normalized_strategy
             ]
             strategy_risk = sum(p.risk_amount for p in strategy_positions)
             if strategy_risk + risk_amount > self.config.max_risk_per_strategy:
@@ -153,6 +159,14 @@ class RiskManager:
             )
             return False
 
+        if not position.symbol or not position.symbol.strip():
+            print("❌ Position rejected: symbol must be non-empty")
+            return False
+
+        if not position.strategy or not position.strategy.strip():
+            print("❌ Position rejected: strategy must be non-empty")
+            return False
+
         if not math.isfinite(position.premium_collected) or position.premium_collected < 0:
             print(
                 f"❌ Position rejected: premium_collected must be a finite non-negative number, "
@@ -170,15 +184,21 @@ class RiskManager:
                 )
                 return False
 
+        normalized_symbol = self._normalize_symbol(position.symbol)
+        normalized_strategy = self._normalize_strategy(position.strategy)
+
         can_open, reason = self.can_open_position(
             position.risk_amount,
-            symbol=position.symbol,
-            strategy=position.strategy,
+            symbol=normalized_symbol,
+            strategy=normalized_strategy,
         )
         if not can_open:
             print(f"❌ Position rejected: {reason}")
             return False
         
+        position.symbol = normalized_symbol
+        position.strategy = normalized_strategy
+
         self.positions.append(position)
         print(f"✅ Position opened: {position.symbol} ({position.strategy}) - Risk: ${position.risk_amount:.2f}")
         return True
@@ -211,8 +231,8 @@ class RiskManager:
         strategy_position_counts: Dict[str, int] = {}
         strategy_risk: Dict[str, float] = {}
         for pos in open_positions:
-            symbol = pos.symbol.upper()
-            strategy = pos.strategy.lower()
+            symbol = self._normalize_symbol(pos.symbol)
+            strategy = self._normalize_strategy(pos.strategy)
             symbol_risk[symbol] = symbol_risk.get(symbol, 0.0) + pos.risk_amount
             symbol_position_counts[symbol] = symbol_position_counts.get(symbol, 0) + 1
             strategy_position_counts[strategy] = strategy_position_counts.get(strategy, 0) + 1

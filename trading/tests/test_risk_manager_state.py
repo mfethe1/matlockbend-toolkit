@@ -128,6 +128,24 @@ class RiskManagerStateTests(unittest.TestCase):
         self.assertTrue(rm.add_position(threshold_credit_position))
         self.assertEqual(len(rm.positions), 1)
 
+    def test_add_position_normalizes_symbol_and_strategy(self):
+        cfg = TradingConfig()
+        rm = RiskManager(cfg)
+
+        position = Position(
+            symbol="  nvda ",
+            strategy="  CREDIT_SPREAD  ",
+            entry_time=datetime(2026, 2, 11, 10, 10, 0),
+            risk_amount=1000.0,
+            premium_collected=300.0,
+            status=PositionStatus.OPEN,
+            position_id="normalized-1",
+        )
+
+        self.assertTrue(rm.add_position(position))
+        self.assertEqual(rm.positions[0].symbol, "NVDA")
+        self.assertEqual(rm.positions[0].strategy, "credit_spread")
+
     def test_load_state_resets_in_memory_positions(self):
         cfg = TradingConfig()
 
@@ -499,6 +517,26 @@ class RiskManagerStateTests(unittest.TestCase):
         self.assertFalse(can_open)
         self.assertIn("open-position cap", reason)
 
+    def test_rejects_symbol_cap_with_whitespace_variants(self):
+        cfg = TradingConfig(max_open_positions_per_symbol=1, max_risk_per_symbol=10000)
+        rm = RiskManager(cfg)
+        rm.positions = [
+            Position(
+                symbol="AAPL",
+                strategy="iron_condor",
+                entry_time=datetime(2026, 2, 11, 9, 0, 0),
+                risk_amount=1000.0,
+                premium_collected=250.0,
+                status=PositionStatus.OPEN,
+                position_id="cap-ws-1",
+            )
+        ]
+
+        can_open, reason = rm.can_open_position(700.0, symbol="  aapl  ")
+
+        self.assertFalse(can_open)
+        self.assertIn("open-position cap", reason)
+
     def test_rejects_strategy_when_open_position_cap_reached(self):
         cfg = TradingConfig(max_open_positions_per_strategy=1, max_risk_per_symbol=10000)
         rm = RiskManager(cfg)
@@ -515,6 +553,30 @@ class RiskManagerStateTests(unittest.TestCase):
         ]
 
         can_open, reason = rm.can_open_position(700.0, symbol="MSFT", strategy="IRON_CONDOR")
+
+        self.assertFalse(can_open)
+        self.assertIn("strategy cap", reason)
+
+    def test_rejects_strategy_cap_with_whitespace_variants(self):
+        cfg = TradingConfig(max_open_positions_per_strategy=1, max_risk_per_symbol=10000)
+        rm = RiskManager(cfg)
+        rm.positions = [
+            Position(
+                symbol="AAPL",
+                strategy="iron_condor",
+                entry_time=datetime(2026, 2, 11, 9, 0, 0),
+                risk_amount=1000.0,
+                premium_collected=250.0,
+                status=PositionStatus.OPEN,
+                position_id="strat-cap-ws-1",
+            )
+        ]
+
+        can_open, reason = rm.can_open_position(
+            700.0,
+            symbol="MSFT",
+            strategy="  IRON_CONDOR  ",
+        )
 
         self.assertFalse(can_open)
         self.assertIn("strategy cap", reason)
