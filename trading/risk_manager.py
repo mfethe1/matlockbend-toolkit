@@ -389,6 +389,7 @@ class RiskManager:
             self.positions = []
 
             # Restore positions; skip malformed entries instead of dropping full state.
+            seen_position_ids: set[str] = set()
             for idx, p_dict in enumerate(state.get("positions", [])):
                 try:
                     risk_amount = self._as_finite_float(p_dict["risk_amount"], "risk_amount")
@@ -402,16 +403,23 @@ class RiskManager:
                             f"premium_collected must be >= 0, got {premium_collected}"
                         )
 
+                    position_id = str(p_dict["position_id"]).strip()
+                    if not position_id:
+                        raise ValueError("position_id must be non-empty")
+                    if position_id in seen_position_ids:
+                        raise ValueError(f"duplicate position_id in state: {position_id}")
+
                     position = Position(
-                        symbol=p_dict["symbol"],
-                        strategy=p_dict["strategy"],
+                        symbol=self._normalize_symbol(str(p_dict["symbol"])),
+                        strategy=self._normalize_strategy(str(p_dict["strategy"])),
                         entry_time=datetime.fromisoformat(p_dict["entry_time"]),
                         risk_amount=risk_amount,
                         premium_collected=premium_collected,
                         status=PositionStatus(p_dict["status"]),
-                        position_id=p_dict["position_id"]
+                        position_id=position_id,
                     )
                     self.positions.append(position)
+                    seen_position_ids.add(position_id)
                 except (ValueError, KeyError, TypeError) as position_error:
                     print(
                         f"⚠️ Skipping malformed position at index {idx} from {filepath}: "

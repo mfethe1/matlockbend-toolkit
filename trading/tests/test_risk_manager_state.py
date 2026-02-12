@@ -297,6 +297,81 @@ class RiskManagerStateTests(unittest.TestCase):
             self.assertIsNone(rm.daily_reset_time)
             self.assertEqual(rm.positions, [])
 
+    def test_load_state_skips_duplicate_position_ids(self):
+        cfg = TradingConfig()
+        rm = RiskManager(cfg)
+
+        import tempfile
+        from pathlib import Path
+        import json
+
+        with tempfile.TemporaryDirectory() as tmpdir:
+            state_path = Path(tmpdir) / "risk_state.json"
+            state_payload = {
+                "daily_pnl": 0.0,
+                "daily_reset_time": "2026-02-11T08:00:00",
+                "positions": [
+                    {
+                        "symbol": "AAPL",
+                        "strategy": "iron_condor",
+                        "entry_time": "2026-02-11T09:00:00",
+                        "risk_amount": 1000.0,
+                        "premium_collected": 300.0,
+                        "status": "open",
+                        "position_id": "dup-1",
+                    },
+                    {
+                        "symbol": "MSFT",
+                        "strategy": "credit_spread",
+                        "entry_time": "2026-02-11T09:10:00",
+                        "risk_amount": 900.0,
+                        "premium_collected": 250.0,
+                        "status": "open",
+                        "position_id": "dup-1",
+                    },
+                ],
+            }
+            state_path.write_text(json.dumps(state_payload), encoding="utf-8")
+
+            rm.load_state(str(state_path))
+
+            self.assertEqual(len(rm.positions), 1)
+            self.assertEqual(rm.positions[0].position_id, "dup-1")
+            self.assertEqual(rm.positions[0].symbol, "AAPL")
+
+    def test_load_state_normalizes_symbol_and_strategy_values(self):
+        cfg = TradingConfig()
+        rm = RiskManager(cfg)
+
+        import tempfile
+        from pathlib import Path
+        import json
+
+        with tempfile.TemporaryDirectory() as tmpdir:
+            state_path = Path(tmpdir) / "risk_state.json"
+            state_payload = {
+                "daily_pnl": 0.0,
+                "daily_reset_time": "2026-02-11T08:00:00",
+                "positions": [
+                    {
+                        "symbol": "  nvda  ",
+                        "strategy": "  CREDIT_SPREAD  ",
+                        "entry_time": "2026-02-11T09:00:00",
+                        "risk_amount": 1000.0,
+                        "premium_collected": 300.0,
+                        "status": "open",
+                        "position_id": "normalize-1",
+                    }
+                ],
+            }
+            state_path.write_text(json.dumps(state_payload), encoding="utf-8")
+
+            rm.load_state(str(state_path))
+
+            self.assertEqual(len(rm.positions), 1)
+            self.assertEqual(rm.positions[0].symbol, "NVDA")
+            self.assertEqual(rm.positions[0].strategy, "credit_spread")
+
     def test_save_state_rejects_non_finite_daily_pnl(self):
         cfg = TradingConfig()
         rm = RiskManager(cfg)
