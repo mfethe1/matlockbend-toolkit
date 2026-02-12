@@ -64,9 +64,14 @@ class TradingBot:
     def _to_float(self, value, default: float = 0.0) -> float:
         """Best-effort float coercion for API payload normalization."""
         try:
-            return float(value)
+            parsed = float(value)
         except (TypeError, ValueError):
             return default
+
+        if not math.isfinite(parsed):
+            return default
+
+        return parsed
 
     def _extract_last_price(self, stock: Dict) -> tuple[Optional[float], str]:
         """Normalize last price payload and reject malformed rows before proposal logic."""

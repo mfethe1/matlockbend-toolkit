@@ -347,6 +347,26 @@ class MainTradingProposalTests(unittest.TestCase):
         self.assertEqual(deduped[0]["ticker"], "TSLA")
         self.assertAlmostEqual(deduped[0]["iv_rank"], 82.5)
 
+    def test_dedupe_ignores_non_finite_iv_rank_values(self):
+        main_module = importlib.import_module("trading.main")
+        stub_risk_manager = _StubRiskManager()
+
+        with patch.object(main_module, "RiskManager", return_value=stub_risk_manager), patch.object(
+            main_module, "UnusualWhalesClient"
+        ), patch.object(main_module, "MassiveClient"):
+            bot = main_module.TradingBot()
+
+        deduped = bot._dedupe_high_iv_stocks(
+            [
+                {"ticker": "NVDA", "iv_rank": "inf", "last_price": 900.0},
+                {"ticker": "nvda", "iv_rank": 77.0, "last_price": 902.0},
+            ]
+        )
+
+        self.assertEqual(len(deduped), 1)
+        self.assertEqual(deduped[0]["ticker"], "NVDA")
+        self.assertEqual(deduped[0]["iv_rank"], 77.0)
+
     def test_scan_for_opportunities_respects_configurable_confirmation_floor(self):
         main_module = importlib.import_module("trading.main")
         stub_risk_manager = _StubRiskManager()
