@@ -10,6 +10,11 @@ class _StubRiskManager:
         self.loaded_path = None
         self.saved_path = None
         self.positions = []
+        self.status = {
+            "aggregate_risk_remaining": 15000.0,
+            "symbol_risk": {},
+            "strategy_risk": {},
+        }
 
     def load_state(self, filepath):
         self.loaded_path = filepath
@@ -29,6 +34,9 @@ class _StubRiskManager:
         if symbol == "AAPL":
             return False, "AAPL risk concentration would exceed limit"
         return True, "Position approved within risk limits"
+
+    def get_status(self):
+        return self.status
 
 
 class _StubWhalesClient:
@@ -709,6 +717,49 @@ class MainTradingProposalTests(unittest.TestCase):
         sizing = bot.calculate_position_sizing("iron_condor", "NVDA")
         self.assertEqual(sizing["contracts"], 5)
         self.assertEqual(sizing["risk_amount"], 2500.0)
+
+    def test_calculate_position_sizing_respects_remaining_aggregate_risk_budget(self):
+        main_module = importlib.import_module("trading.main")
+        stub_risk_manager = _StubRiskManager()
+        stub_risk_manager.status["aggregate_risk_remaining"] = 1000.0
+
+        class _NoopWhales:
+            def __init__(self, *_args, **_kwargs):
+                pass
+
+        with patch.object(main_module, "RiskManager", return_value=stub_risk_manager), patch.object(
+            main_module, "UnusualWhalesClient", _NoopWhales
+        ), patch.object(
+            main_module,
+            "MassiveClient",
+            return_value=_QuoteMassiveClient({"lastTrade": {"p": 150.0}}),
+        ):
+            bot = main_module.TradingBot()
+
+        sizing = bot.calculate_position_sizing("iron_condor", "NVDA")
+        self.assertEqual(sizing["contracts"], 2)
+        self.assertEqual(sizing["risk_amount"], 1000.0)
+
+    def test_calculate_position_sizing_returns_zero_when_budget_below_min_risk(self):
+        main_module = importlib.import_module("trading.main")
+        stub_risk_manager = _StubRiskManager()
+        stub_risk_manager.status["aggregate_risk_remaining"] = 400.0
+
+        class _NoopWhales:
+            def __init__(self, *_args, **_kwargs):
+                pass
+
+        with patch.object(main_module, "RiskManager", return_value=stub_risk_manager), patch.object(
+            main_module, "UnusualWhalesClient", _NoopWhales
+        ), patch.object(
+            main_module,
+            "MassiveClient",
+            return_value=_QuoteMassiveClient({"lastTrade": {"p": 150.0}}),
+        ):
+            bot = main_module.TradingBot()
+
+        sizing = bot.calculate_position_sizing("iron_condor", "NVDA")
+        self.assertEqual(sizing, {"contracts": 0, "risk_amount": 0, "expected_premium": 0})
 
     def test_earnings_window_accepts_python_date_payload(self):
         main_module = importlib.import_module("trading.main")

@@ -359,6 +359,21 @@ class TradingBot:
             return 7
         return 10
 
+    def _available_risk_budget(self, ticker: str, strategy: str) -> float:
+        """Estimate remaining risk budget for one new position after concentration caps."""
+        status = self.risk_manager.get_status()
+        aggregate_remaining = float(status.get("aggregate_risk_remaining", 0.0))
+
+        symbol = ticker.upper().strip()
+        symbol_used = float(status.get("symbol_risk", {}).get(symbol, 0.0))
+        symbol_remaining = self.config.max_risk_per_symbol - symbol_used
+
+        normalized_strategy = strategy.lower().strip()
+        strategy_used = float(status.get("strategy_risk", {}).get(normalized_strategy, 0.0))
+        strategy_remaining = self.config.max_risk_per_strategy - strategy_used
+
+        return max(0.0, min(self.config.max_risk_per_position, aggregate_remaining, symbol_remaining, strategy_remaining))
+
     def calculate_position_sizing(self, strategy: str, ticker: str) -> Dict:
         """
         Calculate position size based on risk tolerance and strategy
@@ -377,13 +392,17 @@ class TradingBot:
             return {'contracts': 0, 'risk_amount': 0, 'expected_premium': 0}
 
         liquidity_cap = self._contract_liquidity_cap(stock_price)
+        available_risk_budget = self._available_risk_budget(ticker=ticker, strategy=strategy)
+
+        if available_risk_budget < self.config.min_risk_per_position:
+            return {'contracts': 0, 'risk_amount': 0, 'expected_premium': 0}
 
         # Position sizing based on strategy
         if strategy == 'iron_condor':
             # Risk = width of wings * contracts * 100
             # Typically $5 wide wings
             wing_width = 5.0
-            max_contracts = int(self.config.max_risk_per_position / (wing_width * 100))
+            max_contracts = int(available_risk_budget / (wing_width * 100))
             contracts = min(max_contracts, liquidity_cap)
             risk_amount = wing_width * contracts * 100
             expected_premium = wing_width * 0.30 * contracts * 100  # ~30% of width as credit
@@ -391,7 +410,7 @@ class TradingBot:
         elif strategy in ['bull_put_spread', 'bear_call_spread']:
             # Credit spread: $5 wide
             spread_width = 5.0
-            max_contracts = int(self.config.max_risk_per_position / (spread_width * 100))
+            max_contracts = int(available_risk_budget / (spread_width * 100))
             contracts = min(max_contracts, liquidity_cap)
             risk_amount = spread_width * contracts * 100
             expected_premium = spread_width * 0.35 * contracts * 100  # ~35% of width as credit
