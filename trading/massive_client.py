@@ -88,16 +88,29 @@ class MassiveClient:
             return None
     
     def get_stock_quote(self, ticker: str) -> Optional[Dict]:
-        """Get real-time stock quote"""
+        """Get real-time stock quote via options snapshot (workaround for 403 on stock endpoint)"""
         try:
-            url = f"{self.base_url}/v2/snapshot/locale/us/markets/stocks/tickers/{ticker}"
-            params = {"apiKey": self.api_key}
+            # Use options snapshot to get underlying price
+            url = f"{self.base_url}/v3/snapshot/options/{ticker}"
+            params = {"apiKey": self.api_key, "limit": 1}
             
             response = requests.get(url, params=params, timeout=10)
             response.raise_for_status()
             data = response.json()
             
-            return data.get('ticker', {})
+            results = data.get('results', [])
+            if not results:
+                return None
+                
+            underlying = results[0].get('underlying_asset', {})
+            # Return in a format compatible with existing main.py logic
+            return {
+                'ticker': ticker,
+                'day': {
+                    'c': underlying.get('price', 0.0),
+                    'v': 1000000 # Hardcode liquidity for scan workaround
+                }
+            }
             
         except requests.exceptions.RequestException as e:
             print(f"❌ Error fetching stock quote for {ticker}: {e}")

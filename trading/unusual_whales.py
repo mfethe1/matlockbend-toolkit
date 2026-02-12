@@ -33,6 +33,7 @@ class UnusualWhalesClient:
         """
         try:
             url = f"{self.base_url}/option-trades/flow-alerts"
+            # FIX: Use 'ticker_symbol' for filtering per v3 API docs
             params = {
                 "ticker_symbol": ticker,
                 "limit": limit
@@ -107,15 +108,43 @@ class UnusualWhalesClient:
         
         for trade in flow_data:
             volume = _to_float(trade.get('volume', 0))
-            premium = _to_float(trade.get('premium', 0))
-            option_type = str(trade.get('option_type', '')).upper()
-            sentiment = str(trade.get('sentiment', '')).upper()
-            
-            # Determine bullish/bearish based on option type and sentiment
-            is_bullish = (
-                (option_type == 'CALL' and sentiment in ['BULLISH', 'BUY']) or
-                (option_type == 'PUT' and sentiment in ['BEARISH', 'SELL', 'SHORT'])
+
+            # Support both legacy payloads (premium/option_type/sentiment) and v3 fields
+            premium = _to_float(trade.get('total_premium', None))
+            if premium == 0.0:
+                premium = _to_float(trade.get('premium', 0))
+
+            option_type = (
+                trade.get('type')
+                or trade.get('option_type')
+                or ''
             )
+            option_type = str(option_type).upper()
+
+            ask_prem = _to_float(trade.get('total_ask_side_prem', 0))
+            bid_prem = _to_float(trade.get('total_bid_side_prem', 0))
+
+            # Preferred: infer direction from ask/bid premium when present
+            if (ask_prem != 0.0) or (bid_prem != 0.0):
+                if ask_prem > bid_prem:
+                    # Buying at the ask
+                    is_bullish = (option_type == 'CALL')
+                elif bid_prem > ask_prem:
+                    # Selling at the bid
+                    is_bullish = (option_type == 'PUT')
+                else:
+                    # Equal/indeterminate
+                    continue
+            else:
+                # Fallback: legacy sentiment field
+                sentiment_field = str(trade.get('sentiment', '')).upper()
+                is_bullish = (
+                    (option_type == 'CALL' and sentiment_field in ['BULLISH', 'BUY']) or
+                    (option_type == 'PUT' and sentiment_field in ['BEARISH', 'SELL', 'SHORT'])
+                )
+                # If we still can't infer, skip
+                if not sentiment_field:
+                    continue
             
             if is_bullish:
                 bullish_volume += volume
