@@ -577,6 +577,7 @@ class RiskManagerStateTests(unittest.TestCase):
             max_concurrent_positions=2,
             aggregate_open_risk=2000,
             max_risk_per_symbol=1000,
+            max_open_positions_per_strategy=1,
         )
         rm = RiskManager(cfg)
         rm.daily_pnl = cfg.daily_kill_switch
@@ -599,6 +600,7 @@ class RiskManagerStateTests(unittest.TestCase):
         self.assertTrue(any("AGGREGATE_RISK_HIGH" in alert for alert in status["guardrail_alerts"]))
         self.assertTrue(any("POSITION_CAP_NEAR" in alert for alert in status["guardrail_alerts"]))
         self.assertTrue(any("SYMBOL_CONCENTRATION_HIGH" in alert for alert in status["guardrail_alerts"]))
+        self.assertTrue(any("STRATEGY_CONCENTRATION_HIGH" in alert for alert in status["guardrail_alerts"]))
 
     def test_status_guardrail_alerts_empty_when_no_thresholds_hit(self):
         cfg = TradingConfig()

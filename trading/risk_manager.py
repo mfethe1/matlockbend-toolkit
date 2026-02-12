@@ -255,6 +255,13 @@ class RiskManager:
                     f"SYMBOL_CONCENTRATION_HIGH: {symbol} at {utilization:.2f}% of symbol risk cap"
                 )
 
+        for strategy, utilization in strategy_position_utilization_pct.items():
+            if utilization >= 90:
+                guardrail_alerts.append(
+                    f"STRATEGY_CONCENTRATION_HIGH: {strategy} at {utilization:.2f}% "
+                    f"of strategy position cap"
+                )
+
         return {
             "daily_pnl": self.daily_pnl,
             "open_positions": open_count,
