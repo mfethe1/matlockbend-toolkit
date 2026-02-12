@@ -124,6 +124,13 @@ class RiskManager:
             strategy_positions = [
                 p for p in open_positions if p.strategy.lower() == normalized_strategy
             ]
+            strategy_risk = sum(p.risk_amount for p in strategy_positions)
+            if strategy_risk + risk_amount > self.config.max_risk_per_strategy:
+                return (
+                    False,
+                    f"{normalized_strategy} strategy risk concentration would exceed limit: "
+                    f"${strategy_risk + risk_amount:.2f} > ${self.config.max_risk_per_strategy}",
+                )
             if len(strategy_positions) >= self.config.max_open_positions_per_strategy:
                 return (
                     False,
@@ -202,12 +209,14 @@ class RiskManager:
         symbol_risk: Dict[str, float] = {}
         symbol_position_counts: Dict[str, int] = {}
         strategy_position_counts: Dict[str, int] = {}
+        strategy_risk: Dict[str, float] = {}
         for pos in open_positions:
             symbol = pos.symbol.upper()
             strategy = pos.strategy.lower()
             symbol_risk[symbol] = symbol_risk.get(symbol, 0.0) + pos.risk_amount
             symbol_position_counts[symbol] = symbol_position_counts.get(symbol, 0) + 1
             strategy_position_counts[strategy] = strategy_position_counts.get(strategy, 0) + 1
+            strategy_risk[strategy] = strategy_risk.get(strategy, 0.0) + pos.risk_amount
 
         aggregate_risk_capacity = max(self.config.aggregate_open_risk, 0.0)
         drawdown_budget = abs(min(self.config.daily_kill_switch, 0.0))
@@ -222,6 +231,11 @@ class RiskManager:
             strategy: round((count / self.config.max_open_positions_per_strategy) * 100, 2)
             for strategy, count in strategy_position_counts.items()
             if self.config.max_open_positions_per_strategy > 0
+        }
+        strategy_risk_utilization_pct = {
+            strategy: round((risk / self.config.max_risk_per_strategy) * 100, 2)
+            for strategy, risk in strategy_risk.items()
+            if self.config.max_risk_per_strategy > 0
         }
 
         guardrail_alerts: List[str] = []
@@ -262,6 +276,12 @@ class RiskManager:
                     f"of strategy position cap"
                 )
 
+        for strategy, utilization in strategy_risk_utilization_pct.items():
+            if utilization >= 90:
+                guardrail_alerts.append(
+                    f"STRATEGY_RISK_HIGH: {strategy} at {utilization:.2f}% of strategy risk cap"
+                )
+
         return {
             "daily_pnl": self.daily_pnl,
             "open_positions": open_count,
@@ -275,11 +295,14 @@ class RiskManager:
             "max_risk_per_symbol": self.config.max_risk_per_symbol,
             "max_open_positions_per_symbol": self.config.max_open_positions_per_symbol,
             "max_open_positions_per_strategy": self.config.max_open_positions_per_strategy,
+            "max_risk_per_strategy": self.config.max_risk_per_strategy,
             "symbol_risk": symbol_risk,
             "symbol_position_counts": symbol_position_counts,
             "symbol_risk_utilization_pct": symbol_risk_utilization_pct,
             "strategy_position_counts": strategy_position_counts,
             "strategy_position_utilization_pct": strategy_position_utilization_pct,
+            "strategy_risk": strategy_risk,
+            "strategy_risk_utilization_pct": strategy_risk_utilization_pct,
             "guardrail_alerts": guardrail_alerts,
             "positions": [p.to_dict() for p in open_positions],
         }
