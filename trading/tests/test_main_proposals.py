@@ -289,6 +289,37 @@ class MainTradingProposalTests(unittest.TestCase):
         self.assertFalse(ok)
         self.assertIn("strategy cap", reason)
 
+    def test_staged_proposals_respect_strategy_risk_cap(self):
+        main_module = importlib.import_module("trading.main")
+        stub_risk_manager = _StubRiskManager()
+
+        class _NoopClient:
+            def __init__(self, *_args, **_kwargs):
+                pass
+
+            def get_delta_for_strike_selection(self, *_args, **_kwargs):
+                return {"greeks": {"last_quote": {"bid": 1.0, "ask": 1.05}}}
+
+        with patch.object(main_module, "RiskManager", return_value=stub_risk_manager), patch.object(
+            main_module, "UnusualWhalesClient", _NoopClient
+        ), patch.object(main_module, "MassiveClient", _NoopClient):
+            bot = main_module.TradingBot()
+
+        bot.config.max_open_positions_per_strategy = 10
+        bot.config.max_risk_per_strategy = 5000
+        ok, reason = bot._proposal_fits_portfolio(
+            {"ticker": "TSLA", "strategy": "iron_condor", "risk_amount": 2000.0},
+            current_open_positions=0,
+            current_aggregate_risk=0.0,
+            staged_proposals=[
+                {"ticker": "MSFT", "strategy": "iron_condor", "risk_amount": 2000.0},
+                {"ticker": "NVDA", "strategy": "iron_condor", "risk_amount": 2000.0},
+            ],
+        )
+
+        self.assertFalse(ok)
+        self.assertIn("strategy risk", reason)
+
     def test_scan_for_opportunities_dedupes_duplicate_tickers(self):
         main_module = importlib.import_module("trading.main")
         stub_risk_manager = _StubRiskManager()

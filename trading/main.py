@@ -548,6 +548,22 @@ class TradingBot:
                 f"{projected_strategy_count}/{self.config.max_open_positions_per_strategy}",
             )
 
+        open_strategy_risk = sum(p.risk_amount for p in open_strategy_positions)
+        staged_strategy_risk = sum(
+            p["risk_amount"]
+            for p in staged_proposals
+            if p["strategy"].lower() == strategy
+        )
+        projected_strategy_risk = (
+            open_strategy_risk + staged_strategy_risk + proposal["risk_amount"]
+        )
+        if projected_strategy_risk > self.config.max_risk_per_strategy:
+            return (
+                False,
+                f"Would exceed {strategy} strategy risk when staged: "
+                f"${projected_strategy_risk:.2f}/${self.config.max_risk_per_strategy}",
+            )
+
         return True, "Fits staged portfolio limits"
 
     def run_scan_cycle(self):
