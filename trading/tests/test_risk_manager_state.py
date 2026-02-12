@@ -717,6 +717,8 @@ class RiskManagerStateTests(unittest.TestCase):
         self.assertEqual(status["symbol_risk_utilization_pct"]["MSFT"], 7.14)
         self.assertEqual(status["symbol_position_counts"]["AAPL"], 2)
         self.assertEqual(status["symbol_position_counts"]["MSFT"], 1)
+        self.assertEqual(status["symbol_position_utilization_pct"]["AAPL"], 100.0)
+        self.assertEqual(status["symbol_position_utilization_pct"]["MSFT"], 50.0)
         self.assertEqual(status["max_risk_per_symbol"], cfg.max_risk_per_symbol)
         self.assertEqual(
             status["max_open_positions_per_symbol"], cfg.max_open_positions_per_symbol
@@ -739,6 +741,7 @@ class RiskManagerStateTests(unittest.TestCase):
             max_concurrent_positions=2,
             aggregate_open_risk=2000,
             max_risk_per_symbol=1000,
+            max_open_positions_per_symbol=1,
             max_open_positions_per_strategy=1,
         )
         rm = RiskManager(cfg)
@@ -763,6 +766,7 @@ class RiskManagerStateTests(unittest.TestCase):
         self.assertTrue(any("DAILY_DRAWDOWN_HIGH" in alert for alert in status["guardrail_alerts"]))
         self.assertTrue(any("POSITION_CAP_NEAR" in alert for alert in status["guardrail_alerts"]))
         self.assertTrue(any("SYMBOL_CONCENTRATION_HIGH" in alert for alert in status["guardrail_alerts"]))
+        self.assertTrue(any("SYMBOL_POSITION_CAP_HIGH" in alert for alert in status["guardrail_alerts"]))
         self.assertTrue(any("STRATEGY_CONCENTRATION_HIGH" in alert for alert in status["guardrail_alerts"]))
 
     def test_status_guardrail_alerts_empty_when_no_thresholds_hit(self):

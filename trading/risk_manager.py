@@ -247,6 +247,11 @@ class RiskManager:
             for symbol, risk in symbol_risk.items()
             if self.config.max_risk_per_symbol > 0
         }
+        symbol_position_utilization_pct = {
+            symbol: round((count / self.config.max_open_positions_per_symbol) * 100, 2)
+            for symbol, count in symbol_position_counts.items()
+            if self.config.max_open_positions_per_symbol > 0
+        }
         strategy_position_utilization_pct = {
             strategy: round((count / self.config.max_open_positions_per_strategy) * 100, 2)
             for strategy, count in strategy_position_counts.items()
@@ -293,6 +298,12 @@ class RiskManager:
                     f"SYMBOL_CONCENTRATION_HIGH: {symbol} at {utilization:.2f}% of symbol risk cap"
                 )
 
+        for symbol, utilization in symbol_position_utilization_pct.items():
+            if utilization >= 90:
+                guardrail_alerts.append(
+                    f"SYMBOL_POSITION_CAP_HIGH: {symbol} at {utilization:.2f}% of symbol position cap"
+                )
+
         for strategy, utilization in strategy_position_utilization_pct.items():
             if utilization >= 90:
                 guardrail_alerts.append(
@@ -323,6 +334,7 @@ class RiskManager:
             "symbol_risk": symbol_risk,
             "symbol_position_counts": symbol_position_counts,
             "symbol_risk_utilization_pct": symbol_risk_utilization_pct,
+            "symbol_position_utilization_pct": symbol_position_utilization_pct,
             "strategy_position_counts": strategy_position_counts,
             "strategy_position_utilization_pct": strategy_position_utilization_pct,
             "strategy_risk": strategy_risk,
