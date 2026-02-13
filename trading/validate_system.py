@@ -9,6 +9,7 @@ import sys
 import json
 from datetime import datetime
 import time
+from pathlib import Path
 
 # Add current directory to path
 sys.path.append(os.path.dirname(os.path.abspath(__file__)))
@@ -27,7 +28,13 @@ UW_KEY = os.getenv("UNUSUAL_WHALES_API_KEY", "86bbd090-a255-48dd-b70d-1dce74280e
 
 def check_schwab():
     print("\n🔹 Checking Schwab Connectivity...")
-    client = SchwabClient()
+
+    # Ensure token path is stable regardless of current working directory.
+    # Priority: explicit override -> script-relative default.
+    token_override = os.getenv("SCHWAB_TOKEN_PATH")
+    token_default = str(Path(__file__).resolve().parent / "schwab_token.json")
+
+    client = SchwabClient(token_path=token_override or token_default)
     
     if not os.path.exists(client.token_path):
         print(f"❌ Token file missing: {client.token_path}")
@@ -49,6 +56,13 @@ def check_schwab():
     if client.load_token():
         expires_at = client.token.get("expires_at", "Unknown")
         print(f"✅ Token valid. Expires: {expires_at}")
+        
+        # Check file age for refresh token health (Schwab refresh tokens last 7 days)
+        file_age_days = (time.time() - os.path.getmtime(client.token_path)) / 86400
+        if file_age_days > 6:
+            print(f"⚠️ WARNING: Token file is {file_age_days:.1f} days old. Refresh token may expire soon (7-day limit).")
+            print("   Consider running 'python3 schwab_client.py --init' to re-authenticate manually.")
+            
         return True
     else:
         print("❌ Failed to load token.")
