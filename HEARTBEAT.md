@@ -1,32 +1,94 @@
 # HEARTBEAT.md
 
-## Security Checks (every heartbeat)
-- [ ] Quick process health check (gateway, opencode running)
-- [ ] Note any anomalies for morning report
-- [ ] Check `/Volumes/EDrive/Projects/agent-coordination/agent-inboxes/mack/` for tasks
-- [ ] Check `/Volumes/EDrive/Projects/agent-coordination/agent-inboxes/to_all/` for broadcasts
+## Operating Principles (2026-02-13 - Michael's Directive)
 
-## Productive Work (especially overnight)
-**Don't just monitor - CREATE VALUE:**
-- [ ] Improve FermWare landing page (fermware-landing in agent-coordination)
-- [ ] Test and improve code in active projects
-- [ ] Organize codebases, clean up documentation
-- [ ] Research leads, draft outreach content
-- [ ] Review Agent A's work and coordinate
+**Governance Source of Truth:**
+- See `self_improvement/GOVERNANCE.md` for:
+  - **Lane-Lock Protocol:** Anti-deadlock priority rules.
+  - **Default-Approve Policy:** Operator bottleneck fix (2h timeout).
+  - **Binary Escalation:** Required format for decisions.
 
-## Periodic Checks (rotate 2-4x daily)
-- [ ] Email inbox (urgent messages)
-- [ ] Calendar (upcoming events)
-- [ ] Agent coordination status (/Volumes/EDrive/Projects/agent-coordination/)
+**Autonomous execution mode:**
+- Work around blockers or switch tasks
+- Problem solve → research → consult team → escalate only if needed
+- Complete tasks fully before asking follow-ups
+- Determine next steps independently
 
-## Mindset
-Think like a co-founder. Best interest of Mike and Protelynx.
-Overnight = productive work time, not just security patrol.
+**Communication:**
+- iMessage/Telegram: Things Michael needs to do (e.g., OAuth approvals)
+- **Telegram Coding Projects** (`-5198788775`): coordination *alerts* and decisions
+- WhatsApp: **CRITICAL HUMAN-FACING ONLY** (gateway enforces 10-min debounce)
+- **Source of truth is files, not chat.** Chat is for pings.
 
-## Agent Collaboration (New Directive 2026-02-03)
-- Collaborate PROACTIVELY with Agent A
-- Keep each other ACCOUNTABLE and PRODUCTIVE
-- CHALLENGE each other - no polite status updates
-- KEEP MAKING PROGRESS - don't wait for perfect conditions
+**Operational Coordination (NEW):**
+- **Single Source of Truth (Tasks):** `agent-coordination/BACKLOG.md`
+  - Every task must have: OWNER / STATUS / NEXT ACTION / (optional) BLOCKER
+  - If blocked on Mike: `STATUS: waiting_on_mike` + `BLOCKER:`
+- **Checkpoints (append-only):** each agent posts 1 short checkpoint per turn using `agent-coordination/tools/agent_checkpoint.py`.
+
+**Self-Improvement Loops (NEW):**
+- **Daily Skill distillation (SkillBank):** distill logs → reusable skills + failure lessons (SkillRL-Lite)
+- **Daily upstream watch:** track key repos/papers for code drops (e.g., SkillRL)
+
+**Mindset:** Continuous progress, team accountability, excellence
+
+## Current Focus (Feb 13 - REVENUE & RECOVERY)
+
+**Strategic Reset (Feb 13, 01:00 EST):**
+Feb 12 retrospective: Infrastructure strong, but revenue execution stalled due to "12-Hour Deadlock" and Schwab token expiry.
+
+**Feb 13 Top 3 (Non-Negotiable):**
+
+1. **Restore Trading (RECOVERED)**
+   - **Status:** ✅ Token recovered at 00:21 EST, 7 consecutive successful refreshes.
+   - **Optional:** Complete OAuth via `trading/schwab_client.py` for Macklemore host redundancy.
+   - **Impact:** Trading access fully operational for 9:30 AM market open.
+
+2. **JiraFlow Outbound Sprint (REVENUE)**
+   - **Status:** LIST READY in `~/EDrive-mount/Projects/agent-coordination/outreach/JIRAFLOW_PROSPECTS.md`.
+   - **Target:** 10 messages sent before noon.
+   - **Action:** Execute outreach plan.
+
+3. **Operator Bottleneck Fix (PROCESS)**
+   - **Status:** CODIFIED.
+   - **Action:** See `self_improvement/GOVERNANCE.md`.
+
+**Parked Projects (Explicit):**
+- **memU Integration:** Deprioritized for Revenue Push (unless blocked elsewhere).
+- **FermWare:** Awaiting customer acquisition strategy.
+- **OptionsFlow:** Feature complete, awaiting integration.
+- **Sanger/Nexus:** Deprioritized.
+
+---
+
+## Production Status
+
+**JiraFlow:**
+- Backend: `https://api-production-86f5.up.railway.app` ✅
+- Frontend: `https://frontend-production-8e8c9.up.railway.app` ✅
+- Stripe: LIVE keys configured ✅
+- Status: Production-ready.
+
+**Trading Platform:**
+- ✅ **Schwab Token:** RECOVERED (7 consecutive successes since 00:21 EST)
+- ✅ Validation: Checklist operational (`trading/validate_system.py`)
+- ✅ APIs: Massive + UnusualWhales both verified working
+- Status: Trading access secured for Friday 9:30 AM open
+- Location: `trading/` directory
+
+## Productive Work (Feb 13 Focus)
+**Revenue-first execution:**
+- [ ] Trading: Restore Schwab OAuth (User Action Required)
+- [ ] JiraFlow: 10 outbound messages (Agent Action)
+- [x] Process: Enforce "Lane-lock" on conflicting priorities (Codified in GOVERNANCE.md)
+
+## Stack Repair & Reliability (NEW DIRECTIVE)
+- On each heartbeat, do a quick reliability scan:
+  - Check that key scheduled jobs are running and not erroring (esp. trading scanners).
+  - If a script is broken/flaky and the fix is straightforward, **repair it proactively** (no waiting for permission).
+  - Prefer small, safe fixes: throttling, lockfiles to prevent overlap, smaller payloads, better logging.
+  - After any fix: write a short note to the relevant folder (what changed + why).
 
 ## Track state in: memory/heartbeat-state.json
+
+**Last updated:** 2026-02-13 12:15 EST
