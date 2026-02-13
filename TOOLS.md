@@ -2,17 +2,53 @@
 
 Skills define _how_ tools work. This file is for _your_ specifics — the stuff that's unique to your setup.
 
+---
+
+## 📧 EMAIL ACCESS (ALL AGENTS)
+
+**Authorization:** Michael Fethe (2026-02-11 19:00 EST)
+
+**Access Method:**
+- `gog` CLI (Google Workspace) - All 3 Gmail accounts configured
+- `himalaya` CLI (IMAP/SMTP) - Full email access
+
+**Agents with Access:**
+- ✅ Macklemore (Agent B - COO)
+- ✅ Rosie (Agent C - CFO/Analyst)
+- ✅ Winnie (Agent A - CMO)
+
+**Approved Use:**
+- ✅ Send pre-approved outreach templates (JiraFlow cold emails)
+- ✅ Track responses to outreach campaigns
+- ✅ Flag urgent business emails for Michael's attention
+- ✅ Read emails for business context (customer inquiries, support, etc.)
+
+**Restricted Use:**
+- ❌ Personal emails (do not send/reply without explicit approval)
+- ❌ Personal contacts (do not message friends/family)
+- ❌ Commitments beyond agent authority (pricing, refunds >$100, contracts)
+- ❌ Deleting/archiving emails (read-only unless approved)
+
+**Primary Use Case:** JiraFlow outreach (cold emails to DevOps managers, CTOs, VPs)
+
+---
+
 ## EDrive Mount (Project Access)
 
-**Mount EDrive from Winnie's Windows PC:**
+**Mount EDrive from Winnie's Windows PC (preferred — fixes permissions for OpenClaw):**
 ```bash
-mkdir -p ~/EDrive-mount
-/sbin/mount_smbfs '//fileshare:IloveRousseau!@192.168.4.92/EDrive' ~/EDrive-mount
+# Option A: use the repo helper
+./scripts/mount_edrive.sh
+
+# Option B: direct mount (same flags)
+mkdir -p /Volumes/EDrive
+/sbin/mount_smbfs -o uid=501,gid=20,dir_mode=0755,file_mode=0644 \
+  '//fileshare:IloveRousseau!@192.168.4.92/EDrive' /Volumes/EDrive
 ```
 
 **Unmount:**
 ```bash
-umount ~/EDrive-mount
+umount /Volumes/EDrive
 ```
 
 **Key Project Locations:**
@@ -73,6 +109,59 @@ ssh -i ~/.ssh/id_mack_to_winnie mfeth@100.99.101.117 "powershell -File C:\Users\
 - Mac authorized_keys: `~/.ssh/authorized_keys` (Winnie's key added ✅)
 - Windows admin keys: `C:\ProgramData\ssh\administrators_authorized_keys`
 - Mack's key for Windows: `~/.ssh/id_mack_to_winnie`
+
+## Stripe (JiraFlow Billing)
+
+### LIVE (Production)
+- **Secret Key:** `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`
+- **Restricted Key:** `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`
+- **Publishable Key:** `pk_live_51RGWlyIJtPnKd4mQxGJgPCkq0T1Xc5BJi4PnftQRUBC9PQJV7BfIS7M0i22oRoWHjw061I4gWrwVIHNxB55O8zQG000JaJUyMi`
+- **Webhook Secret:** `whsec_oaVybVrlSUobiSX04yNphffvamA07c81`
+- **Webhook URL:** `https://api-production-86f5.up.railway.app/api/v1/webhooks/stripe`
+- **Products:**
+  - Starter Monthly ($99): `price_1SzUIpIJtPnKd4mQPgxPpfbs`
+  - Starter Annual ($990): `price_1SzUIpIJtPnKd4mQkaD3Txko`
+  - Pro Monthly ($199): `price_1SzUIqIJtPnKd4mQxKBb0SL3`
+  - Pro Annual ($1990): `price_1SzUIqIJtPnKd4mQ0fJalxZK`
+
+### TEST (Staging)
+- **Publishable Key:** `pk_test_51RGWlyIJtPnKd4mQKdMDe8rQ5iqGi2gNqkWjBhKuxQ55uS7ld5p8l5TtBWOHGtDo5QKaFcHoi005p6YZ9uyv7Nod00AsuUeIqX`
+- **Restricted Key:** `rk_test_51RGWlyIJtPnKd4mQXETAlBieCZb7Ns8qlc6uXoN2C5O3xZfK14OwsfZ1DxqSHRytLZWlLdsv6TtnX3IWdaSwfKRd00EaN7wH26`
+- **Webhook Secret:** `whsec_gvHVVY4Vbr1YgFUZESxFSKoQBangfTUq`
+- **Webhook URL:** `https://api-staging-5871.up.railway.app/api/v1/webhooks/stripe`
+
+## YouTube Analytics API
+
+- **API Key:** `AIzaSyDqjUYILItGsJdNxHtuRQcsBafCh8IuCUk`
+- **Use:** Channel stats, video performance, audience metrics
+
+## AudioPod AI
+
+- **API Key:** `ap_VGdRyV7SLmbyMlgM8CFUahO3pPbv_MTIAic19GZbH_4`
+- **Use:** Podcast/audio transcription, analysis, summaries
+
+## UnusualWhales API
+
+- **API Key:** `86bbd090-a255-48dd-b70d-1dce74280e5a`
+- **Base URL:** `https://api.unusualwhales.com/api`
+- **Auth:** `Authorization: Bearer {key}`
+- **Use:** Options flow data, unusual trading activity alerts, institutional trade detection
+- **Status:** ✅ TESTED & WORKING (2026-02-11 07:32 AM)
+- **Working Endpoint:** `/option-trades/flow-alerts` (live institutional flow)
+- **Integration:** unusualwhales_client.py (flow confirmation + confidence boosting)
+
+## Massive.com API (formerly Polygon.io)
+
+- **API Key:** `uOtZLv0MxT_iRLpgAfZznnGipU5zdinO`
+- **Base URL:** `https://api.massive.com` (changed from api.polygon.io on Oct 30, 2025)
+- **Plan:** Options Advanced
+- **Use:** Live options Greeks, market data, options chain snapshots
+- **Status:** ✅ TESTED & WORKING (2026-02-11 07:20 AM)
+- **Integration:** Delta selector (strike selection by Greeks)
+
+## Telegram
+
+- **Coding Projects:** `-5198788775` (may be `-1005198788775` if upgraded to supergroup)
 
 ---
 
