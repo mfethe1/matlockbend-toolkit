@@ -1,6 +1,3 @@
-# ⚓ Continuation TODO
-
-## Active Sprint: Framework Scaffold (Feb 12)
 - [x] Create `self_improvement/` directory.
 - [x] Codify `CHARTER.md` (Updated with Red-Team Guardrails).
 - [x] Codify `LOOPS.md`.
@@ -9,16 +6,24 @@
 - [x] Codify `LIVING_INTELLIGENCE.md`.
 - [x] Initialize `tasks.db` SQLite database.
 - [x] Formalize all Rosie/Winnie/Mack cron loops (Framework + Discovery).
+- [x] Build `memU-Lite` Schema (memory_vectors table in SQLite). **(Deprecated — disabled; moving to Postgres+pgvector)**
+- [x] **CRITICAL:** Winnie/Rosie to critique `memU-Lite` approach in next turns.
+- [x] Codify `GOVERNANCE.md` (Lane-Lock + Default-Approve Protocols).
+- [ ] Install Postgres+pgvector on Mac Mini (Macklemore).
 - [x] Build `idempotency_gate` skill (Approval gates for irreversible actions).
-- [ ] Implement `Cache-Expiry` logic for memory (Cache vs Truth).
-- [ ] Build `canary_rollout` skill for new learned trajectories.
+- [x] Implement `Cache-Expiry` logic for memory (Cache vs Truth).
+- [x] Build `canary_rollout` skill for new learned trajectories.
 - [ ] Build `trajectory_store` skill for SQLite.
-- [ ] Implement `Hybrid Snapshotting` (DB + Markdown Audit Logs).
+- [x] Implement `Hybrid Snapshotting` (DB + Markdown Audit Logs).
 - [ ] Build `Context-Pruning` logic with safety buffers.
 - [ ] Port `oh-my-opencode` pattern matcher to OpenClaw.
-
-## Backlog
-- [ ] Install `elite-longterm-memory` and test cross-session recall.
-- [ ] Port `oh-my-opencode` pattern matcher to OpenClaw.
-- [ ] Build "Ultrawork" trigger skill (one command to fire research -> plan -> execute).
-- [ ] Automate daily summary to Telegram (Rosie lane).
+- [x] Installed `oh-my-opencode` plugin (as port preparation).
+- [x] Drafted JiraFlow outreach for RocketBuild.
+- [x] Executed JiraFlow outreach (RocketBuild - 1/10 sent).
+- [x] Continue JiraFlow outreach (Remaining 9/10) - **COMPLETED (10/10 Sent)**.
+- [x] **EVALUATE:** MemTensor/MemOS OpenClaw Plugin - **REJECTED** (Prefer standard Postgres/pgvector).
+- [ ] **INFRA:** Deploy `pgvector` container on Mac mini (Macklemore).
+- [ ] **CODE:** Update `task_manager.py` to use Postgres adapter.
+- [ ] **DEPRECATE:** Drop `memU-Lite` SQLite table.
+- [x] **INVESTIGATE:** NevaMind-AI/memU (Confirmed relevant: Proactive memory, OpenClaw explicit support).
+- [ ] **EVALUATE:** RLinf (Reinforcement Learning Infrastructure) for agentic fine-tuning.
