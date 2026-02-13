@@ -1,0 +1,122 @@
+#!/usr/bin/env python3
+"""
+Trading System Validation Checklist
+Run this before market open to verify all systems are go.
+"""
+
+import os
+import sys
+import json
+from datetime import datetime
+import time
+
+# Add current directory to path
+sys.path.append(os.path.dirname(os.path.abspath(__file__)))
+
+try:
+    from schwab_client import SchwabClient
+    from massive_client import MassiveClient
+    from unusual_whales import UnusualWhalesClient
+except ImportError as e:
+    print(f"❌ ImportError: {e}")
+    sys.exit(1)
+
+# API Keys (Fallback to TOOLS.md values if env not set)
+MASSIVE_KEY = os.getenv("MASSIVE_API_KEY", "uOtZLv0MxT_iRLpgAfZznnGipU5zdinO")
+UW_KEY = os.getenv("UNUSUAL_WHALES_API_KEY", "86bbd090-a255-48dd-b70d-1dce74280e5a")
+
+def check_schwab():
+    print("\n🔹 Checking Schwab Connectivity...")
+    client = SchwabClient()
+    
+    if not os.path.exists(client.token_path):
+        print(f"❌ Token file missing: {client.token_path}")
+        print("   -> Run 'python3 schwab_client.py --init' to authenticate.")
+        return False
+    
+    if client.token_is_expired():
+        print("⚠️ Token is expired or expiring soon.")
+        try:
+            print("   Attempting refresh...")
+            client.refresh_access_token()
+            print("✅ Refresh successful.")
+            return True
+        except Exception as e:
+            print(f"❌ Refresh failed: {e}")
+            return False
+    
+    # Try to load token
+    if client.load_token():
+        expires_at = client.token.get("expires_at", "Unknown")
+        print(f"✅ Token valid. Expires: {expires_at}")
+        return True
+    else:
+        print("❌ Failed to load token.")
+        return False
+
+def check_massive():
+    print("\n🔹 Checking Massive (Polygon) API...")
+    client = MassiveClient(api_key=MASSIVE_KEY)
+    
+    try:
+        # Simple quote check
+        quote = client.get_stock_quote("SPY")
+        if quote and 'day' in quote:
+            price = quote['day'].get('c')
+            print(f"✅ Connection successful. SPY Price: ${price}")
+            return True
+        else:
+            print("⚠️ Connection returned no data for SPY.")
+            return False
+    except Exception as e:
+        print(f"❌ Massive API check failed: {e}")
+        return False
+
+def check_uw():
+    print("\n🔹 Checking Unusual Whales API...")
+    client = UnusualWhalesClient(api_key=UW_KEY)
+    
+    try:
+        # Simple flow check
+        flow = client.get_options_flow("SPY", limit=1)
+        if isinstance(flow, list):
+            print(f"✅ Connection successful. Retrieved {len(flow)} flow items.")
+            return True
+        else:
+            print("⚠️ Connection returned unexpected format.")
+            return False
+    except Exception as e:
+        print(f"❌ UW API check failed: {e}")
+        return False
+
+def main():
+    print(f"🚀 Trading System Validation - {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}")
+    print("=" * 60)
+    
+    results = {
+        "Schwab": check_schwab(),
+        "Massive": check_massive(),
+        "UnusualWhales": check_uw()
+    }
+    
+    print("\n" + "=" * 60)
+    print("📊 VALIDATION SUMMARY")
+    print("-" * 60)
+    
+    all_pass = True
+    for system, status in results.items():
+        icon = "✅" if status else "❌"
+        print(f"{icon} {system:<15} : {'READY' if status else 'FAIL'}")
+        if not status:
+            all_pass = False
+            
+    print("-" * 60)
+    if all_pass:
+        print("🟢 ALL SYSTEMS GO. Ready for trading.")
+        sys.exit(0)
+    else:
+        print("🔴 SYSTEM FAILURE. Do not trade until resolved.")
+        sys.exit(1)
+
+if __name__ == "__main__":
+    main()
