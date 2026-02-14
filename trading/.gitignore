@@ -1,5 +1,8 @@
 # Sensitive data
 .env
+schwab_token.json
+!schwab_token.example.json
+monitor_heartbeat.json
 risk_state.json
 *.log
 

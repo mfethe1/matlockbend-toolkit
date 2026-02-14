@@ -24,3 +24,9 @@ jira_agent_local/
 EDrive-mount/
 .venv/
 secrets/
+
+# Trading runtime state / secrets
+trading/schwab_token.json
+trading/monitor_heartbeat.json
+trading/*token*.json
+!trading/schwab_token.example.json

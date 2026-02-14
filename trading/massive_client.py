@@ -97,7 +97,7 @@ class MassiveClient:
         if normalized_type not in {"call", "put"}:
             raise ValueError(f"Invalid option_type '{option_type}'. Expected 'call' or 'put'.")
 
-        exp_formatted = expiration.replace('-', '')[2:]  # YYMMDD
+        exp_formatted = expiration.replace('-', '')  # YYYYMMDD
         # OCC strike format is 1/1000th with zero padding to 8 chars.
         strike_formatted = f"{int(round(strike * 1000)):08d}"
         opt_type = 'C' if normalized_type == 'call' else 'P'

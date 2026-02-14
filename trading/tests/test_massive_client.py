@@ -22,7 +22,7 @@ class MassiveClientSnapshotTests(unittest.TestCase):
     def setUp(self):
         self.client = MassiveClient(api_key="test_key")
 
-    @patch("trading.massive_client.requests.get")
+    @patch("trading.massive_client.MassiveClient._get")
     def test_get_options_snapshot_calls_expected_url(self, mock_get):
         mock_response = Mock()
         mock_response.json.return_value = {"results": {"greeks": {"delta": 0.31}}}
@@ -38,7 +38,7 @@ class MassiveClientSnapshotTests(unittest.TestCase):
             timeout=10,
         )
 
-    @patch("trading.massive_client.requests.get")
+    @patch("trading.massive_client.MassiveClient._get")
     def test_get_options_snapshot_returns_none_for_invalid_option_type(self, mock_get):
         result = self.client.get_options_snapshot("SPY", 100.0, "2026-03-20", "bad")
 
