@@ -1,14 +1,19 @@
 {
-  "updated_at": "2026-02-14T12:16:19.680845",
+  "updated_at": "2026-02-14T15:31:10.692434",
   "status": {
     "overall": "ok",
     "schwab": {
       "ok": true,
-      "detail": "2026-02-14T12:46:01.125920"
+      "detail": "2026-02-14T16:01:10.284122"
     },
     "massive": {
       "ok": true,
       "detail": "connected"
-    }
+    },
+    "unusual_whales": {
+      "ok": true,
+      "detail": "connected"
+    },
+    "host": "macklemore-mac-mini"
   }
 }
