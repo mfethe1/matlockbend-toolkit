@@ -12,4 +12,5 @@
 - [ ] **CodeTree (2025)**: Agent-guided tree search for code generation. High potential for self-improvement loops.
 - [ ] **Lifelong Agents (ICLR 2026)**: Frameworks for continuous learning and alignment. Academic reference for persistent agent evolution.
 - [ ] **SimpleMem (aiming-lab/SimpleMem)**: Persistent cross-session memory (64% better than Claude-Mem).
-- [ ] **MAGMA**: Multi-Graph based Agentic Memory Architecture (2026/01 Paper).
+- [ ] **MemRL (anvanster/tempera)**: Self-evolving agents via runtime Reinforcement Learning on episodic memory (Jan 2026). High potential for value-based memory prioritization.
+- [ ] **MemEvolve (bingreeky/MemEvolve)**: Meta-evolution of agent memory systems; evolves both content and architecture (Dec 2025).

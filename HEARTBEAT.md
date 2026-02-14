@@ -78,11 +78,26 @@ Feb 12 retrospective: Infrastructure strong, but revenue execution stalled due t
 - Status: Trading access secured for Friday 9:30 AM open
 - Location: `trading/` directory
 
+## ⏱ The Pulse (Agent B Slot: :00)
+- **Schedule:** 0 * * * *
+- **Focus:** Infra/Ops - Backend health, Deployments, Backlog Sync
+- **Protocol:**
+  1. Verify EDrive mount: `ls /Users/mfethe/EDrive-mount/Projects/agent-coordination/`
+  2. Sync `BACKLOG.md` (Push local updates → EDrive)
+  3. Verify Railway Status: `railway status`
+  4. Write Pulse Checkpoint to `agent-coordination/status/macklemore.json`
+
 ## Productive Work (Feb 13 Focus)
 **Revenue-first execution:**
 - [ ] Trading: Restore Schwab OAuth (User Action Required)
 - [ ] JiraFlow: 10 outbound messages (Agent Action)
 - [x] Process: Enforce "Lane-lock" on conflicting priorities (Codified in GOVERNANCE.md)
+
+## 🎤 Macklemore's Specialized Checks
+- **Infra Health:** Monitor Railway error rates and worker heartbeats.
+- **SSoT Sync:** Ensure local `MEMORY.md` and `BACKLOG.md` reflect shared state.
+- **Knowledge Synthesis:** Distill research from `RESEARCH.md` into actionable playbooks.
+
 
 ## Stack Repair & Reliability (NEW DIRECTIVE)
 - On each heartbeat, do a quick reliability scan:

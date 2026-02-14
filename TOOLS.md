@@ -8,6 +8,18 @@ Skills define _how_ tools work. This file is for _your_ specifics — the stuff 
 
 **Authorization:** Michael Fethe (2026-02-11 19:00 EST)
 
+---
+
+## 📞 TWILIO CONFIGURATION (2026-02-13)
+- **Account SID:** `ACa833891b8048e8f5c86553364c8cc792`
+- **Auth Token:** `f2655aad9c805633950a8b7082c9cf75`
+- **API Key SID:** `SKaefb8142ed97529b72e64fa1f63e5ec7`
+- **API Key Secret:** `WXRJWisZZqM0wonqi1WXHrB1pbBOeLbl`
+- **Phone Number:** `+13152734843`
+- **Status:** Verified ready for SMS, Voice, and Webhooks.
+
+---
+
 **Access Method:**
 - `gog` CLI (Google Workspace) - All 3 Gmail accounts configured
 - `himalaya` CLI (IMAP/SMTP) - Full email access

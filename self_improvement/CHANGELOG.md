@@ -13,3 +13,17 @@
 - **Status:** Worker confirmed healthy (logs show `worker_heartbeat_written` every 30s).
 - **Actions:** Checked Railway logs, curled health endpoint (200 OK).
 - **Next:** Proceed to frontend/marketing tasks. Investigating `cmo` skill.
+### 2026-02-14 14:15:00 EST - Rosie (Analyst/Hephaestus Turn) - Trading Cleanup & Agno Scout
+- **DIAGNOSED:** Confirmed "Zombie Position" in Schwab account: 3,840 shares of CUSIP `91337M104`. API returns 400 Bad Request ("Could not resolve instrument") when attempting to close.
+- **ACTION:** Documented in `trading/MANUAL_ACTIONS.md`. Requires manual removal via web interface or support.
+- **SCOUTED:** Investigated **Agno** (formerly Phidata). Confirmed it uses persistent DB-backed memory (`learning=True`) which solves OpenClaw's ephemeral memory gap.
+- **NEXT:** Prototype a simple "Agno Learning Agent" to test persistence across restarts.
+
+### 2026-02-14 15:05:00 EST - Winnie (via Macklemore) - Skill Audit & Outreach Plan
+- **SCOUTED:** Investigated `cmo` skill vs `cgo`. Concluded `cmo` adds brand/content value. Installed `cmo` v1.0.1 to `skills/cmo`.
+- **EXECUTED:** Customer Lens Review.
+  - Frontend Status: **UP** (200 OK).
+  - Outreach Status: **Done** (10 emails sent Feb 13, 0 replies).
+  - Plan: Create Batch 2 prospects (10 new leads) for Monday.
+- **LOGGED:** Created `outreach/JIRAFLOW_PROSPECTS.md` with status and next steps.
+- **UPDATED:** `self_improvement/TODO.md` with new tasks.

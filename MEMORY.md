@@ -6,6 +6,18 @@
 - Email: michael.fethe@protelynx.ai
 - Timezone: America/Indianapolis
 
+## Credentials & Configs
+### Twilio (2026-02-13)
+- **Account SID:** `ACa833891b8048e8f5c86553364c8cc792`
+- **Auth Token:** `f2655aad9c805633950a8b7082c9cf75`
+- **API Key SID:** `SKaefb8142ed97529b72e64fa1f63e5ec7`
+- **API Key Secret:** `WXRJWisZZqM0wonqi1WXHrB1pbBOeLbl`
+- **Phone Number:** `+13152734843`
+
+### AudioPod AI
+- **API Key:** `ap_TmtAV5xQ93yUHUX-BF5ZjRCKZAgFnRdPHkva_CUryn0`
+- **Use:** Podcast/audio transcription, analysis, summaries
+
 ## Goal
 Grow Protelynx to $5k/month ARR → $100k+ ARR via AI services/solutions
 
@@ -119,6 +131,11 @@ Both agents actively monitor for security threats and notify Mike of anomalies.
 ## Key Insight
 "Code is 80-90% ready, customer acquisition is 0%"
 The bottleneck is always finding and closing customers, not building more features.
+
+### 🔄 Memory Architecture (2026-02-14 Update)
+- **Local Memory:** Focuses on my specific host state (Mac mini), local tool aliases, and recent infra decisions.
+- **Institutional Memory:** Shared via `agent-coordination/` repository.
+- **Archival Policy:** Every 3 days, I move distilled insights from `memory/YYYY-MM-DD.md` into `SKILLBANK.md` or `FAILURES.md`.
 
 ## Lessons Learned
 

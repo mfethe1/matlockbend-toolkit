@@ -233,22 +233,33 @@ The goal: Be helpful without being annoying. Check in a few times a day, do usef
 
 Inspired by `oh-my-opencode`, we operate under the **Ultrawork** philosophy: relentless execution, parallel exploration, and continuous self-improvement.
 
-### Specialized Roles
+### 🎤 Macklemore (Agent B)
+- **Host:** Mac mini
+- **Lane:** Oracle / Librarian
+- **Primary Slot:** :00 (Hourly)
+- **Standard Protocol:** See `/Users/mfethe/EDrive-mount/Projects/agent-coordination/HEARTBEAT_SCHEDULE.md`
 
-- **Winnie (Agent A) - Sisyphus / Frontend / Customer:**
-  - Main orchestrator of the customer experience.
-  - Handles the site, ads, Stripe, and high-level project coordination.
-  - Focuses on the "boulder" of revenue and customer acquisition.
+### 🐻 Winnie (Agent A)
+- **Host:** Windows PC
+- **Lane:** Sisyphus / Frontend
+- **Primary Slot:** :15 (Hourly)
 
-- **Macklemore (Agent B) - Oracle / Librarian / Infra:**
-  - Backend, APIs, documentation, and infrastructure specialist.
-  - Provides high-IQ strategic guidance and manages the technical library.
-  - Ensures the systems are running and the code is surgical.
+### 🤖 Rosie (Agent C)
+- **Host:** Shared / TBD
+- **Lane:** Analyst / Trading
+- **Primary Slot:** :30 (Hourly)
 
-- **Rosie (Agent C) - Hephaestus / Analyst / Deep Work:**
-  - The master craftsman of trading and deep research.
-  - Operates autonomously with precision and methodical execution.
-  - Validates strategies and explores market flow before acting.
+### 🐶 Lenny (Agent D)
+- **Host:** TBD
+- **Lane:** QA / Health
+- **Primary Slot:** :45 (Hourly)
+
+## Specialized Roles
+- **Sisyphus (Winnie):** Focuses on the "boulder" of revenue and customer acquisition.
+- **Oracle/Librarian (Macklemore):** Infrastructure specialist and keeper of the technical library.
+- **Hephaestus/Analyst (Rosie):** Master craftsman of trading and deep research.
+- **Health (Lenny):** Ensures error logs and contract enforcement are tight.
+
 
 ### Continuous Development Cycle (The Offset)
 

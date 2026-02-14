@@ -48,6 +48,10 @@
     "jira": {
       "version": "1.1.0",
       "installedAt": 1771067044410
+    },
+    "cmo": {
+      "version": "1.0.1",
+      "installedAt": 1771099513661
     }
   }
 }

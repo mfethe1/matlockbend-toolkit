@@ -1,0 +1,33 @@
+{
+  "flow_pick": {
+    "ticker": "SPY",
+    "trade_count": 20,
+    "confirmation_score": 86.77489919799328,
+    "sentiment": "BULLISH",
+    "confidence": 0.6693724799498317,
+    "net_premium": 720301.0
+  },
+  "proposal": {
+    "ticker": "SPY",
+    "underlying_price": 681.75,
+    "direction": "BULLISH",
+    "structure": "put_credit_spread",
+    "short_leg": {
+      "option_type": "put",
+      "expiration": "2026-03-13",
+      "strike": 670.0,
+      "delta": -0.3478761467772694,
+      "iv": 0.1918540571006633
+    },
+    "long_leg": {
+      "option_type": "put",
+      "expiration": "2026-03-13",
+      "strike": 645.0,
+      "delta": -0.17507098242650213,
+      "iv": 0.2321373421274885
+    },
+    "notes": [
+      "Prototype only: no pricing/edge checks; add credit, width, and liquidity gates next."
+    ]
+  }
+}

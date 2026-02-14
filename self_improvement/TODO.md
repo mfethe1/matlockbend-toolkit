@@ -1,7 +1,6 @@
-- [x] DEBUG: JiraFlow worker DEGRADED on production (confirmed via `/ready` endpoint, heartbeat missing). **Action:** Updated `api` service to run both API and worker processes via supervisord. Deployed fix.
-- [x] VERIFY: Confirm `api` and `worker` processes are running and healthy. (Confirmed: `worker_heartbeat_written` every 30s; API 200 OK).
-- [ ] SCOUT: Investigate `cmo` skill (v1.0.1) for marketing strategy vs installed `cgo`.
-- [ ] EXECUTE: Customer Lens - Review frontend status and plan next outreach.
-- [ ] SCOUT: Deep dive into **Agno** (persistent learning agent framework) for "Living Intelligence" architecture.
+- [ ] GENERATE: 10 new prospects for JiraFlow Batch 2 (Monday 2026-02-16).
+- [ ] PROTOTYPE: Agno "Learning Agent" (persistent memory test).
 - [ ] SCOUT: Evaluate **Mastra** (TypeScript agent framework by Gatsby team) for clean agent orchestration.
 - [ ] RESEARCH: Check legitimacy and potential integration of MemU/MemOS (claim OpenClaw-specific memory).
+- [ ] EXECUTE: Customer Lens - Review frontend status and plan next outreach. (Done: Frontend 200, Batch 1 Sent, Batch 2 Planned).
+- [ ] SCOUT: Investigate `cmo` skill (v1.0.1) for marketing strategy vs installed `cgo`. (Done: Installed `cmo` to `skills/cmo`).
