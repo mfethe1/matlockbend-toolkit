@@ -89,6 +89,10 @@ class MassiveClient:
     
     def _build_option_ticker(self, ticker: str, strike: float, expiration: str, option_type: str) -> str:
         """Build OCC-formatted option ticker used by Massive snapshots."""
+        # Standardize SPXW (S&P 500 Weekly) which is often reported as SPX by flow providers
+        if ticker == "SPX":
+            ticker = "SPXW"
+
         normalized_type = option_type.lower().strip()
         if normalized_type not in {"call", "put"}:
             raise ValueError(f"Invalid option_type '{option_type}'. Expected 'call' or 'put'.")
