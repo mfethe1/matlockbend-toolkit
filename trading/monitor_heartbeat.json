@@ -1,0 +1,14 @@
+{
+  "updated_at": "2026-02-14T12:16:19.680845",
+  "status": {
+    "overall": "ok",
+    "schwab": {
+      "ok": true,
+      "detail": "2026-02-14T12:46:01.125920"
+    },
+    "massive": {
+      "ok": true,
+      "detail": "connected"
+    }
+  }
+}

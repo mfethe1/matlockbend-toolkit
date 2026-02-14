@@ -1,0 +1,10 @@
+{
+  "expires_in": 1800,
+  "token_type": "Bearer",
+  "scope": "api",
+  "refresh_token": "V8UewZr_gMOk4uChKwTxcR5JrGy5Bqa1F1Bd_cLtU_pyJsDVqZ7i-z0N22HiePQk3TWvla5nwTyH5NPEKKeOjbFLGezPFGLMVharMnrfsppa9OMlONlwLkMQd6X0eLOh-TDpnNqb9Mo@",
+  "access_token": "I0.b2F1dGgyLmJkYy5zY2h3YWIuY29t.NCm10bajTuzNyrdY5MECGH1qwj2q48d89WO9WyoTvw0@",
+  "id_token": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxZGZkYWIwMmMxYWU1NmFkOTQ1NzYwOTM4YzkzNjg2YmU3YjM0Njk4MzJkMDNkYWYwM2RiZDUyNWU5ZTA1MTBlIiwiYXVkIjoiY05HRWtmMVhMUlVuanhUTnI3cW1DSkVuR0pPVWxMdVBXdHprdWtxWmRwb2hLcXFsIiwiaXNzIjoidXJuOi8vYXBpLnNjaHdhYmFwaS5jb20iLCJleHAiOjE3NzEwOTI5NjAsImlhdCI6MTc3MTA4OTM2MCwianRpIjoiYTRiOTU5MjAtMTUwOC00OWQ5LWExMjUtMDJhMmQwYjVjNjkwIn0.CBSX6F28Et3QnYW1k2Fiyvmy6rfFXkk9GgoQR8xSvWw",
+  "issued_at": "2026-02-14T12:16:01.125920",
+  "expires_at": "2026-02-14T12:46:01.125920"
+}
