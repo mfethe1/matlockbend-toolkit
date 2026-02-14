@@ -11,6 +11,30 @@ from massive_client import MassiveClient
 from utils.lock import file_lock, LockBusy
 from utils.logger import setup_logger
 
+def _load_simple_env(path: str) -> None:
+    """Minimal .env loader (KEY=VALUE per line). Does not override existing env vars."""
+    try:
+        if not os.path.exists(path):
+            return
+        with open(path, "r") as f:
+            for raw in f:
+                line = raw.strip()
+                if not line or line.startswith("#") or "=" not in line:
+                    continue
+                k, v = line.split("=", 1)
+                k = k.strip()
+                v = v.strip().strip('"').strip("'")
+                if k and k not in os.environ:
+                    os.environ[k] = v
+    except Exception:
+        return
+
+
+# Load local envs if present (without overriding existing env).
+_base_dir = os.path.dirname(os.path.abspath(__file__))
+_load_simple_env(os.path.join(_base_dir, ".env"))
+_load_simple_env(os.path.expanduser("~/.openclaw/trading.env"))
+
 # Config: prefer env vars; fall back to trading.config defaults.
 try:
     from config import config as trading_config
