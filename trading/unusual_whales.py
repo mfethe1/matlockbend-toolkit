@@ -6,6 +6,25 @@ Fetches options flow, whale trades, and unusual activity
 import requests
 from typing import List, Dict
 
+try:
+    # When imported as a package (e.g., import trading.unusual_whales)
+    from .utils.http import (
+        SimpleRateLimiter,
+        RateLimitConfig,
+        build_retrying_session,
+        HttpMetrics,
+        HttpMetricsConfig,
+    )
+except ImportError:  # pragma: no cover
+    # When run from within the trading/ directory (e.g., python unusual_whales.py)
+    from utils.http import (
+        SimpleRateLimiter,
+        RateLimitConfig,
+        build_retrying_session,
+        HttpMetrics,
+        HttpMetricsConfig,
+    )
+
 
 def _to_float(value, default: float = 0.0) -> float:
     """Best-effort numeric coercion for API payloads."""
@@ -20,11 +39,27 @@ def _to_float(value, default: float = 0.0) -> float:
 
 class UnusualWhalesClient:
     """Client for UnusualWhales API"""
-    
-    def __init__(self, api_key: str, base_url: str = "https://api.unusualwhales.com/api"):
+
+    def __init__(
+        self,
+        api_key: str,
+        base_url: str = "https://api.unusualwhales.com/api",
+        *,
+        min_interval_s: float = 0.25,
+        retries: int = 3,
+    ):
         self.api_key = api_key
         self.base_url = base_url
         self.headers = {"Authorization": f"Bearer {api_key}"}
+
+        self._rl = SimpleRateLimiter(RateLimitConfig(min_interval_s=min_interval_s))
+
+        metrics = HttpMetrics(HttpMetricsConfig(client_name="unusual_whales"))
+        self._session = build_retrying_session(total=retries, backoff_factor=0.6, metrics=metrics)
+
+    def _get(self, url: str, *, params: dict, timeout: float):
+        self._rl.wait()
+        return self._session.get(url, headers=self.headers, params=params, timeout=timeout)
     
     def get_options_flow(self, ticker: str, limit: int = 50) -> List[Dict]:
         """
@@ -38,7 +73,7 @@ class UnusualWhalesClient:
                 "ticker_symbol": ticker,
                 "limit": limit
             }
-            response = requests.get(url, headers=self.headers, params=params, timeout=10)
+            response = self._get(url, params=params, timeout=10)
             response.raise_for_status()
             data = response.json()
             
@@ -64,7 +99,7 @@ class UnusualWhalesClient:
                 "min_premium": min_premium,
                 "limit": 100
             }
-            response = requests.get(url, headers=self.headers, params=params, timeout=10)
+            response = self._get(url, params=params, timeout=10)
             response.raise_for_status()
             data = response.json()
             

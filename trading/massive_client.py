@@ -7,12 +7,48 @@ import requests
 from typing import List, Dict, Optional
 from datetime import datetime, timedelta
 
+try:
+    # When imported as a package (e.g., import trading.massive_client)
+    from .utils.http import (
+        SimpleRateLimiter,
+        RateLimitConfig,
+        build_retrying_session,
+        HttpMetrics,
+        HttpMetricsConfig,
+    )
+except ImportError:  # pragma: no cover
+    # When run from within the trading/ directory
+    from utils.http import (
+        SimpleRateLimiter,
+        RateLimitConfig,
+        build_retrying_session,
+        HttpMetrics,
+        HttpMetricsConfig,
+    )
+
 class MassiveClient:
     """Client for Massive.com market data API"""
-    
-    def __init__(self, api_key: str, base_url: str = "https://api.massive.com"):
+
+    def __init__(
+        self,
+        api_key: str,
+        base_url: str = "https://api.massive.com",
+        *,
+        min_interval_s: float = 0.15,
+        retries: int = 3,
+    ):
         self.api_key = api_key
         self.base_url = base_url
+
+        # Gentle throttling: multiple cron jobs may share the same API key.
+        self._rl = SimpleRateLimiter(RateLimitConfig(min_interval_s=min_interval_s))
+
+        metrics = HttpMetrics(HttpMetricsConfig(client_name="massive"))
+        self._session = build_retrying_session(total=retries, backoff_factor=0.5, metrics=metrics)
+
+    def _get(self, url: str, *, params: dict, timeout: float):
+        self._rl.wait()
+        return self._session.get(url, params=params, timeout=timeout)
     
     def get_options_chain(self, ticker: str, expiration_gte: str = None, expiration_lte: str = None) -> List[Dict]:
         """
@@ -35,7 +71,7 @@ class MassiveClient:
             if expiration_lte:
                 params["expiration_date.lte"] = expiration_lte
             
-            response = requests.get(url, params=params, timeout=15)
+            response = self._get(url, params=params, timeout=15)
             response.raise_for_status()
             data = response.json()
             
@@ -51,9 +87,8 @@ class MassiveClient:
         if normalized_type not in {"call", "put"}:
             raise ValueError(f"Invalid option_type '{option_type}'. Expected 'call' or 'put'.")
 
-        exp_formatted = expiration.replace('-', '')  # YYYYMMDD
+        exp_formatted = expiration.replace('-', '')[2:]  # YYMMDD
         # OCC strike format is 1/1000th with zero padding to 8 chars.
-        # round() avoids float precision truncation (e.g. 100.1 * 1000).
         strike_formatted = f"{int(round(strike * 1000)):08d}"
         opt_type = 'C' if normalized_type == 'call' else 'P'
 
@@ -74,7 +109,7 @@ class MassiveClient:
             url = f"{self.base_url}/v3/snapshot/options/{ticker}/{option_ticker}"
             params = {"apiKey": self.api_key}
 
-            response = requests.get(url, params=params, timeout=10)
+            response = self._get(url, params=params, timeout=10)
             response.raise_for_status()
             data = response.json()
 
@@ -94,7 +129,7 @@ class MassiveClient:
             url = f"{self.base_url}/v3/snapshot/options/{ticker}"
             params = {"apiKey": self.api_key, "limit": 1}
             
-            response = requests.get(url, params=params, timeout=10)
+            response = self._get(url, params=params, timeout=10)
             response.raise_for_status()
             data = response.json()
             
@@ -104,10 +139,14 @@ class MassiveClient:
                 
             underlying = results[0].get('underlying_asset', {})
             # Return in a format compatible with existing main.py logic
+            price = underlying.get('price', 0.0)
             return {
                 'ticker': ticker,
                 'day': {
-                    'c': underlying.get('price', 0.0),
+                    'c': price,
+                    'o': price, # Fallback to prevent crash (missing stock data on this tier)
+                    'h': price,
+                    'l': price,
                     'v': 1000000 # Hardcode liquidity for scan workaround
                 }
             }
