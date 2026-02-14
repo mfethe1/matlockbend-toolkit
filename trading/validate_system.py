@@ -7,6 +7,7 @@ Run this before market open to verify all systems are go.
 import os
 import sys
 import json
+import subprocess
 from datetime import datetime
 import time
 from pathlib import Path
@@ -22,9 +23,15 @@ except ImportError as e:
     print(f"❌ ImportError: {e}")
     sys.exit(1)
 
-# API Keys (Fallback to TOOLS.md values if env not set)
-MASSIVE_KEY = os.getenv("MASSIVE_API_KEY", "uOtZLv0MxT_iRLpgAfZznnGipU5zdinO")
-UW_KEY = os.getenv("UNUSUAL_WHALES_API_KEY", "86bbd090-a255-48dd-b70d-1dce74280e5a")
+# API Keys
+# Prefer env vars; fall back to trading.config defaults (single source of truth).
+try:
+    from config import config as trading_config
+except Exception:
+    trading_config = None
+
+MASSIVE_KEY = os.getenv("MASSIVE_API_KEY") or (getattr(trading_config, "massive_api_key", None) if trading_config else None)
+UW_KEY = os.getenv("UNUSUAL_WHALES_API_KEY") or (getattr(trading_config, "unusual_whales_api_key", None) if trading_config else None)
 
 def check_schwab():
     print("\n🔹 Checking Schwab Connectivity...")
@@ -70,6 +77,10 @@ def check_schwab():
 
 def check_massive():
     print("\n🔹 Checking Massive (Polygon) API...")
+    if not MASSIVE_KEY:
+        print("❌ MASSIVE_API_KEY not set (and no fallback found in trading.config).")
+        return False
+
     client = MassiveClient(api_key=MASSIVE_KEY)
     
     try:
@@ -88,14 +99,22 @@ def check_massive():
 
 def check_uw():
     print("\n🔹 Checking Unusual Whales API...")
+    if not UW_KEY:
+        print("❌ UNUSUAL_WHALES_API_KEY not set (and no fallback found in trading.config).")
+        return False
+
     client = UnusualWhalesClient(api_key=UW_KEY)
     
     try:
         # Simple flow check
         flow = client.get_options_flow("SPY", limit=1)
         if isinstance(flow, list):
-            print(f"✅ Connection successful. Retrieved {len(flow)} flow items.")
-            return True
+            if len(flow) > 0:
+                print(f"✅ Connection successful. Retrieved {len(flow)} flow items.")
+                return True
+            else:
+                print("⚠️ Connection returned empty list for SPY (Unexpected).")
+                return False
         else:
             print("⚠️ Connection returned unexpected format.")
             return False
@@ -103,11 +122,48 @@ def check_uw():
         print(f"❌ UW API check failed: {e}")
         return False
 
+def check_cron_health():
+    print("\n🔹 Checking Cron Job Health...")
+    try:
+        # Run openclaw cron list via subprocess
+        try:
+            result = subprocess.run(["openclaw", "cron", "list"], capture_output=True, text=True, check=False)
+        except FileNotFoundError:
+            print("⚠️ 'openclaw' command not found in PATH. Skipping cron check.")
+            return True
+
+        if result.returncode != 0:
+            print(f"⚠️ Could not query cron list: {result.stderr}")
+            return True 
+        
+        output = result.stdout
+        lines = output.splitlines()
+        
+        error_jobs = []
+        for line in lines:
+            if " error " in line.lower() or line.strip().endswith("error"):
+                clean_line = " ".join(line.split())
+                error_jobs.append(clean_line)
+        
+        if error_jobs:
+            print(f"❌ Found {len(error_jobs)} failed cron jobs:")
+            for job in error_jobs:
+                print(f"   -> {job}")
+            return False
+            
+        print("✅ No cron jobs in 'error' state.")
+        return True
+        
+    except Exception as e:
+        print(f"⚠️ Cron check failed: {e}")
+        return False
+
 def main():
     print(f"🚀 Trading System Validation - {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}")
     print("=" * 60)
     
     results = {
+        "Cron Health": check_cron_health(),
         "Schwab": check_schwab(),
         "Massive": check_massive(),
         "UnusualWhales": check_uw()
