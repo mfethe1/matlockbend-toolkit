@@ -11,13 +11,48 @@ from unusual_whales import UnusualWhalesClient
 from utils.lock import file_lock, LockBusy
 from utils.logger import setup_logger
 
-# API Keys (from TOOLS.md)
-MASSIVE_API_KEY = "uOtZLv0MxT_iRLpgAfZznnGipU5zdinO"
-UW_API_KEY = "86bbd090-a255-48dd-b70d-1dce74280e5a"
+def _load_simple_env(path: str) -> None:
+    """Minimal .env loader (KEY=VALUE per line). Does not override existing env vars."""
+    try:
+        if not os.path.exists(path):
+            return
+        with open(path, "r") as f:
+            for raw in f:
+                line = raw.strip()
+                if not line or line.startswith("#") or "=" not in line:
+                    continue
+                k, v = line.split("=", 1)
+                k = k.strip()
+                v = v.strip().strip('"').strip("'")
+                if k and k not in os.environ:
+                    os.environ[k] = v
+    except Exception:
+        return
+
+
+# Load local envs if present (without overriding existing env).
+_base_dir = os.path.dirname(os.path.abspath(__file__))
+_load_simple_env(os.path.join(_base_dir, ".env"))
+_load_simple_env(os.path.expanduser("~/.openclaw/trading.env"))
+
+# API Keys (prefer env vars; never hardcode secrets in source)
+MASSIVE_API_KEY = os.getenv("MASSIVE_API_KEY")
+UW_API_KEY = (
+    os.getenv("UNUSUAL_WHALES_API_KEY")
+    or os.getenv("UNUSUALWHALES_API_KEY")
+    or os.getenv("UNUSUAL_WHALES_KEY")
+)
 
 
 def scan_market():
     logger = setup_logger(name="hourly_market_scan")
+
+    if not MASSIVE_API_KEY or not UW_API_KEY:
+        logger.error(
+            "Missing API key(s). Set MASSIVE_API_KEY and UNUSUAL_WHALES_API_KEY env vars "
+            "(or in trading/.env or ~/.openclaw/trading.env)."
+        )
+        return {"error": "missing_api_keys"}
 
     # Prevent overlapping cron runs (common if a run stalls / API slows down)
     base_dir = os.path.dirname(os.path.abspath(__file__))
