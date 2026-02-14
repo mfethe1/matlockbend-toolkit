@@ -24,7 +24,6 @@ from __future__ import annotations
 import argparse
 import json
 import os
-import fcntl
 from dataclasses import dataclass, asdict
 from datetime import datetime, timedelta
 from typing import Any, Dict, List, Optional, Tuple
@@ -32,6 +31,7 @@ from typing import Any, Dict, List, Optional, Tuple
 from trading.config import config
 from trading.massive_client import MassiveClient
 from trading.unusual_whales import UnusualWhalesClient
+from trading.utils.lock import LockBusy, file_lock
 
 
 def _safe_float(v: Any, default: float = 0.0) -> float:
@@ -341,23 +341,16 @@ def propose_and_score(
 
 
 def _acquire_lock(lock_path: str):
-    """Best-effort single-instance lock to prevent overlapping cron runs."""
-    os.makedirs(os.path.dirname(lock_path) or ".", exist_ok=True)
-    f = open(lock_path, "w")
+    """Best-effort single-instance lock to prevent overlapping runs.
+
+    Uses shared helper in trading/utils/lock.py so lock behavior is consistent
+    across scanners.
+    """
     try:
-        fcntl.flock(f.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
-    except BlockingIOError:
+        return file_lock(lock_path, timeout_s=0.0)
+    except LockBusy:
         print(f"Lock busy; another run is active. lock={lock_path}")
         raise SystemExit(0)
-
-    try:
-        f.write(f"pid={os.getpid()}\n")
-        f.write(f"run_at={datetime.now().isoformat()}\n")
-        f.flush()
-    except Exception:
-        pass
-
-    return f
 
 
 def main() -> int:
@@ -370,30 +363,29 @@ def main() -> int:
     ap.add_argument("--lock-file", type=str, default="/tmp/uw_flow_scored_spreads.lock")
     args = ap.parse_args()
 
-    _lock_fh = _acquire_lock(args.lock_file)
+    with _acquire_lock(args.lock_file):
+        uw = UnusualWhalesClient(api_key=config.unusual_whales_api_key, base_url=config.unusual_whales_base_url)
+        massive = MassiveClient(api_key=config.massive_api_key, base_url=config.massive_base_url)
 
-    uw = UnusualWhalesClient(api_key=config.unusual_whales_api_key, base_url=config.unusual_whales_base_url)
-    massive = MassiveClient(api_key=config.massive_api_key, base_url=config.massive_base_url)
+        cands = pick_top_candidates(uw, min_premium=args.min_premium, top_n=args.top_n)
+        if not cands:
+            print("No UW whale flow returned (or could not parse tickers).")
+            return 2
 
-    cands = pick_top_candidates(uw, min_premium=args.min_premium, top_n=args.top_n)
-    if not cands:
-        print("No UW whale flow returned (or could not parse tickers).")
-        return 2
+        spreads: List[Spread] = []
+        for c in cands:
+            s = propose_and_score(massive, c, min_dte=args.min_dte, max_dte=args.max_dte)
+            if s:
+                spreads.append(s)
 
-    spreads: List[Spread] = []
-    for c in cands:
-        s = propose_and_score(massive, c, min_dte=args.min_dte, max_dte=args.max_dte)
-        if s:
-            spreads.append(s)
+        spreads.sort(key=lambda s: (s.gates_passed, s.score), reverse=True)
 
-    spreads.sort(key=lambda s: (s.gates_passed, s.score), reverse=True)
-
-    payload = {
-        "run_at": datetime.now().isoformat(),
-        "params": vars(args),
-        "candidates": [asdict(c) for c in cands],
-        "spreads": [asdict(s) for s in spreads],
-    }
+        payload = {
+            "run_at": datetime.now().isoformat(),
+            "params": vars(args),
+            "candidates": [asdict(c) for c in cands],
+            "spreads": [asdict(s) for s in spreads],
+        }
 
     print("=== UW -> Massive Scored Spreads ===")
     for s in spreads[: min(5, len(spreads))]:
