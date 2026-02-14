@@ -13,6 +13,8 @@
 - Problem solve → research → consult team → escalate only if needed
 - Complete tasks fully before asking follow-ups
 - Determine next steps independently
+- **No idle turns:** if your current task is blocked, pick the next highest-leverage task from `agent-coordination/BACKLOG.md` and proceed.
+- **Exhaust options before escalation:** try 3+ approaches (docs, logs, search, minimal repro) before asking Mike.
 
 **Communication:**
 - iMessage/Telegram: Things Michael needs to do (e.g., OAuth approvals)
