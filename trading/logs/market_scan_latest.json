@@ -1,0 +1,117 @@
+{
+  "ts": "2026-02-14T08:05:53.758066",
+  "prices": {
+    "SPY": {
+      "price": 681.75,
+      "change_pct": 0.0,
+      "volume": 1000000
+    },
+    "QQQ": {
+      "price": 600.5,
+      "change_pct": 0.0,
+      "volume": 1000000
+    },
+    "RSP": {
+      "price": 202.87,
+      "change_pct": 0.0,
+      "volume": 1000000
+    },
+    "XLE": {
+      "price": 54.35,
+      "change_pct": 0.0,
+      "volume": 1000000
+    },
+    "XLK": {
+      "price": 139.56,
+      "change_pct": 0.0,
+      "volume": 1000000
+    },
+    "XLI": {
+      "price": 174.17,
+      "change_pct": 0.0,
+      "volume": 1000000
+    },
+    "XOM": {
+      "price": 148.9,
+      "change_pct": 0.0,
+      "volume": 1000000
+    },
+    "ORCL": {
+      "price": 160.3992,
+      "change_pct": 0.0,
+      "volume": 1000000
+    },
+    "COIN": {
+      "price": 166.0,
+      "change_pct": 0.0,
+      "volume": 1000000
+    },
+    "VIX": {
+      "price": 0.0,
+      "change_pct": 0.0,
+      "volume": 1000000
+    }
+  },
+  "ratios": {
+    "rsp_spy": 0.2975724239090576,
+    "xle_xlk": 0.3894382344511321
+  },
+  "flow": {
+    "SPY": {
+      "ticker": "SPY",
+      "bullish_volume": 1093021.0,
+      "bearish_volume": 539883.0,
+      "net_premium": 720301.0,
+      "sentiment": "BULLISH",
+      "confidence": 0.6693724799498317,
+      "total_trades": 100
+    },
+    "QQQ": {
+      "ticker": "QQQ",
+      "bullish_volume": 608236.0,
+      "bearish_volume": 619560.0,
+      "net_premium": -8119657.0,
+      "sentiment": "NEUTRAL",
+      "confidence": 0.5,
+      "total_trades": 100
+    },
+    "ORCL": {
+      "ticker": "ORCL",
+      "bullish_volume": 154238.0,
+      "bearish_volume": 97036.0,
+      "net_premium": -469802.0,
+      "sentiment": "BULLISH",
+      "confidence": 0.613823953134825,
+      "total_trades": 100
+    },
+    "XOM": {
+      "ticker": "XOM",
+      "bullish_volume": 46270.0,
+      "bearish_volume": 41196.0,
+      "net_premium": 3049205.0,
+      "sentiment": "NEUTRAL",
+      "confidence": 0.5,
+      "total_trades": 57
+    },
+    "XLI": {
+      "ticker": "XLI",
+      "bullish_volume": 71964.0,
+      "bearish_volume": 80641.0,
+      "net_premium": -327720.0,
+      "sentiment": "NEUTRAL",
+      "confidence": 0.5,
+      "total_trades": 100
+    },
+    "COIN": {
+      "ticker": "COIN",
+      "bullish_volume": 189961.0,
+      "bearish_volume": 245365.0,
+      "net_premium": 1038536.0,
+      "sentiment": "NEUTRAL",
+      "confidence": 0.5,
+      "total_trades": 100
+    }
+  },
+  "breakouts": [],
+  "alerts": []
+}

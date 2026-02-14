@@ -7,6 +7,26 @@ from typing import Dict, Optional
 import requests
 
 
+def _load_simple_env(path: str) -> None:
+    """Minimal .env loader (KEY=VALUE per line). Does not override existing env vars."""
+    try:
+        if not os.path.exists(path):
+            return
+        with open(path, "r") as f:
+            for raw in f:
+                line = raw.strip()
+                if not line or line.startswith("#") or "=" not in line:
+                    continue
+                k, v = line.split("=", 1)
+                k = k.strip()
+                v = v.strip().strip('"').strip("'")
+                if k and k not in os.environ:
+                    os.environ[k] = v
+    except Exception:
+        # Never fail client init due to dotenv issues.
+        return
+
+
 class SchwabClient:
     """Minimal Schwab OAuth client.
 
@@ -40,13 +60,21 @@ class SchwabClient:
         api_key: Optional[str] = None,
         app_secret: Optional[str] = None,
         redirect_uri: Optional[str] = None,
-        token_path: str = "schwab_token.json",
+        token_path: Optional[str] = None,
         timeout_s: int = 20,
     ):
+        # Load local .env (common on this stack) without overriding existing env.
+        _load_simple_env(os.path.join(os.path.dirname(__file__), ".env"))
+        _load_simple_env(os.path.expanduser("~/.openclaw/trading.env"))
+
         self.api_key = api_key or os.getenv("SCHWAB_API_KEY")
         self.app_secret = app_secret or os.getenv("SCHWAB_APP_SECRET")
         self.redirect_uri = redirect_uri or os.getenv("SCHWAB_REDIRECT_URI") or "https://127.0.0.1"
+        
+        if token_path is None:
+            token_path = os.path.join(os.path.dirname(__file__), "schwab_token.json")
         self.token_path = os.path.expanduser(token_path)
+        
         self.timeout_s = timeout_s
         self.token: Optional[Dict] = None
 
@@ -119,8 +147,16 @@ class SchwabClient:
             "grant_type": "refresh_token",
             "refresh_token": refresh_token,
         }
-        resp = requests.post(self.TOKEN_URL, headers=headers, data=payload, timeout=self.timeout_s)
-        resp.raise_for_status()
+        try:
+            resp = requests.post(self.TOKEN_URL, headers=headers, data=payload, timeout=self.timeout_s)
+            resp.raise_for_status()
+        except requests.exceptions.HTTPError as e:
+            # Critical failure logging
+            print(f"CRITICAL: Schwab token refresh failed: {e}")
+            if resp.content:
+                print(f"Server response: {resp.text}")
+            raise
+
         token = resp.json()
 
         # Some providers rotate refresh tokens; preserve old if absent.
@@ -164,7 +200,7 @@ if __name__ == "__main__":
     import argparse
 
     parser = argparse.ArgumentParser(description="Schwab OAuth helper")
-    parser.add_argument("--token-path", default="schwab_token.json")
+    parser.add_argument("--token-path", default=None)
     parser.add_argument("--init", action="store_true", help="Print Schwab authorize URL")
     parser.add_argument(
         "--exchange-redirect-url",

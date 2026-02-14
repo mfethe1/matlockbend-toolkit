@@ -65,6 +65,9 @@ class HttpMetrics:
     """Tiny in-process HTTP metrics logger.
 
     Writes append-only JSONL snapshots so it's easy to trend later.
+
+    Note: many trading cron runs are short and may make <flush_every_n calls.
+    Call `flush()` at the end of a job if you want a guaranteed snapshot.
     """
 
     def __init__(self, cfg: HttpMetricsConfig):
@@ -116,6 +119,11 @@ class HttpMetrics:
                 or (now - self._last_flush_ts) >= self.cfg.flush_interval_s
             ):
                 self._flush_locked(now)
+
+    def flush(self):
+        """Force a metrics snapshot write (if there were any requests)."""
+        with self._lock:
+            self._flush_locked(time.time())
 
     def _flush_locked(self, now_ts: float):
         if self._req <= 0:

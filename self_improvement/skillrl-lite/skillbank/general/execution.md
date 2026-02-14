@@ -10,3 +10,6 @@
 - - Accomplishments: Infrastructure shipped + Schwab token recovered
 - - **Lane-Lock Protocol implemented:** "If priorities conflict, default to REVENUE-FIRST unless overridden. Escalating? Ask binary question + proposed default."
 - - Completed: 2 (33% completion rate; 100% success on attempted)
+
+## New signals
+- - **Sent:** Telegram update to Coding Projects channel (`-5198788775`).

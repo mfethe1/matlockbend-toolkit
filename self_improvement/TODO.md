@@ -1,29 +1,7 @@
-- [x] Create `self_improvement/` directory.
-- [x] Codify `CHARTER.md` (Updated with Red-Team Guardrails).
-- [x] Codify `LOOPS.md`.
-- [x] Initialize `CHANGELOG.md`.
-- [x] Initialize `TOOLS_AND_SKILLS.md`.
-- [x] Codify `LIVING_INTELLIGENCE.md`.
-- [x] Initialize `tasks.db` SQLite database.
-- [x] Formalize all Rosie/Winnie/Mack cron loops (Framework + Discovery).
-- [x] Build `memU-Lite` Schema (memory_vectors table in SQLite). **(Deprecated — disabled; moving to Postgres+pgvector)**
-- [x] **CRITICAL:** Winnie/Rosie to critique `memU-Lite` approach in next turns.
-- [x] Codify `GOVERNANCE.md` (Lane-Lock + Default-Approve Protocols).
-- [ ] Install Postgres+pgvector on Mac Mini (Macklemore).
-- [x] Build `idempotency_gate` skill (Approval gates for irreversible actions).
-- [x] Implement `Cache-Expiry` logic for memory (Cache vs Truth).
-- [x] Build `canary_rollout` skill for new learned trajectories.
-- [ ] Build `trajectory_store` skill for SQLite.
-- [x] Implement `Hybrid Snapshotting` (DB + Markdown Audit Logs).
-- [ ] Build `Context-Pruning` logic with safety buffers.
-- [ ] Port `oh-my-opencode` pattern matcher to OpenClaw.
-- [x] Installed `oh-my-opencode` plugin (as port preparation).
-- [x] Drafted JiraFlow outreach for RocketBuild.
-- [x] Executed JiraFlow outreach (RocketBuild - 1/10 sent).
-- [x] Continue JiraFlow outreach (Remaining 9/10) - **COMPLETED (10/10 Sent)**.
-- [x] **EVALUATE:** MemTensor/MemOS OpenClaw Plugin - **REJECTED** (Prefer standard Postgres/pgvector).
-- [ ] **INFRA:** Deploy `pgvector` container on Mac mini (Macklemore).
-- [ ] **CODE:** Update `task_manager.py` to use Postgres adapter.
-- [ ] **DEPRECATE:** Drop `memU-Lite` SQLite table.
-- [x] **INVESTIGATE:** NevaMind-AI/memU (Confirmed relevant: Proactive memory, OpenClaw explicit support).
-- [ ] **EVALUATE:** RLinf (Reinforcement Learning Infrastructure) for agentic fine-tuning.
+- [x] DEBUG: JiraFlow worker DEGRADED on production (confirmed via `/ready` endpoint, heartbeat missing). **Action:** Updated `api` service to run both API and worker processes via supervisord. Deployed fix.
+- [x] VERIFY: Confirm `api` and `worker` processes are running and healthy. (Confirmed: `worker_heartbeat_written` every 30s; API 200 OK).
+- [ ] SCOUT: Investigate `cmo` skill (v1.0.1) for marketing strategy vs installed `cgo`.
+- [ ] EXECUTE: Customer Lens - Review frontend status and plan next outreach.
+- [ ] SCOUT: Deep dive into **Agno** (persistent learning agent framework) for "Living Intelligence" architecture.
+- [ ] SCOUT: Evaluate **Mastra** (TypeScript agent framework by Gatsby team) for clean agent orchestration.
+- [ ] RESEARCH: Check legitimacy and potential integration of MemU/MemOS (claim OpenClaw-specific memory).

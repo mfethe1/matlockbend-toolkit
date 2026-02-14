@@ -54,12 +54,18 @@ class UnusualWhalesClient:
 
         self._rl = SimpleRateLimiter(RateLimitConfig(min_interval_s=min_interval_s))
 
-        metrics = HttpMetrics(HttpMetricsConfig(client_name="unusual_whales"))
-        self._session = build_retrying_session(total=retries, backoff_factor=0.6, metrics=metrics)
+        self._metrics = HttpMetrics(HttpMetricsConfig(client_name="unusual_whales"))
+        self._session = build_retrying_session(total=retries, backoff_factor=0.6, metrics=self._metrics)
 
     def _get(self, url: str, *, params: dict, timeout: float):
         self._rl.wait()
         return self._session.get(url, headers=self.headers, params=params, timeout=timeout)
+
+    def flush_metrics(self):
+        try:
+            self._metrics.flush()
+        except Exception:
+            pass
     
     def get_options_flow(self, ticker: str, limit: int = 50) -> List[Dict]:
         """

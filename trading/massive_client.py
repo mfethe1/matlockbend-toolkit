@@ -43,12 +43,18 @@ class MassiveClient:
         # Gentle throttling: multiple cron jobs may share the same API key.
         self._rl = SimpleRateLimiter(RateLimitConfig(min_interval_s=min_interval_s))
 
-        metrics = HttpMetrics(HttpMetricsConfig(client_name="massive"))
-        self._session = build_retrying_session(total=retries, backoff_factor=0.5, metrics=metrics)
+        self._metrics = HttpMetrics(HttpMetricsConfig(client_name="massive"))
+        self._session = build_retrying_session(total=retries, backoff_factor=0.5, metrics=self._metrics)
 
     def _get(self, url: str, *, params: dict, timeout: float):
         self._rl.wait()
         return self._session.get(url, params=params, timeout=timeout)
+
+    def flush_metrics(self):
+        try:
+            self._metrics.flush()
+        except Exception:
+            pass
     
     def get_options_chain(self, ticker: str, expiration_gte: str = None, expiration_lte: str = None) -> List[Dict]:
         """

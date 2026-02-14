@@ -13,3 +13,6 @@
 - - Blockers: **0/10 JiraFlow sends** (blocked on recipient selection for 16+ hours)
 - 1. Restore Trading (Schwab OAuth - Critical/Blocked)
 - - **memU explicitly parked:** Deprioritized for Revenue Push (unless blocked elsewhere)
+
+## New signals
+- - Backend health endpoints were reachable (200) when checked; `/status` reported **degraded** due to **worker heartbeat missing** (API up, worker likely down/crashed/stuck). Need Railway worker service logs + service names to diagnose; no restarts/rollbacks without explicit GO.

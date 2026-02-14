@@ -1,0 +1,15 @@
+# Shared Agent Backlog
+
+## Skill Candidates (Scouted by Winnie)
+- [ ] **Sophia (Ehsan-Yaghoubi/Sophia)**: Scalable, persistent agent framework separating logic from environment dynamics (Jan 2026). Strong candidate for long-running autonomous simulations.
+- [ ] **MemVerse (nu-dialogue/MemVerse)**: Multimodal memory system for lifelong learning agents with dual-process architecture (Dec 2025). Potential upgrade for our memory layer.
+- [ ] **NevaMind-AI/memU**: Highly specialized persistent memory layer for OpenClaw (moltbot, clawdbot). Confirmed fit (proactive intent, hierarchical memory).
+- [ ] **RLinf (RLinf/RLinf)**: Reinforcement Learning Infrastructure for Embodied and Agentic AI (v0.2-pre, Dec 2025). Powerful for fine-tuning agent policies and online learning.
+- [ ] **mem0ai/mem0**: Universal memory layer, claims 26% accuracy improvement over OpenAI Memory. High-performance candidate for general context.
+- [ ] **Agentic Memory (2026 Paper)**: Unified long-term/short-term memory management architecture (academic reference).
+- [ ] **GitHub Agentic Workflows (Technical Preview)**: Automate repo tasks using AI agents within GitHub Actions (Feb 13, 2026). Direct integration candidate for JiraFlow.
+- [ ] **DeepAgent (RUC-NLPIR/DeepAgent)**: End-to-end deep reasoning agent with tool discovery (WWW 2026). Potential replacement for ReAct loops.
+- [ ] **CodeTree (2025)**: Agent-guided tree search for code generation. High potential for self-improvement loops.
+- [ ] **Lifelong Agents (ICLR 2026)**: Frameworks for continuous learning and alignment. Academic reference for persistent agent evolution.
+- [ ] **SimpleMem (aiming-lab/SimpleMem)**: Persistent cross-session memory (64% better than Claude-Mem).
+- [ ] **MAGMA**: Multi-Graph based Agentic Memory Architecture (2026/01 Paper).

@@ -1,0 +1,12 @@
+{
+  "agent": "Macklemore",
+  "cooldown_minutes": 30,
+  "last_whatsapp_message": null,
+  "shared_coordination": "/Volumes/EDrive/Projects/agent-coordination/whatsapp-cooldown.json",
+  "enforcement_level": "CRITICAL",
+  "escalation_timeline": [
+    "2026-02-12 06:54 EST - First warning (15 min cooldown)",
+    "2026-02-12 07:10 EST - Second escalation (30 min cooldown, emergency only)"
+  ],
+  "note": "Mike escalated TWICE - spam still occurring. Check shared file before ANY WhatsApp message."
+}

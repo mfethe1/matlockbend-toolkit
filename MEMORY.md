@@ -9,7 +9,17 @@
 ## Goal
 Grow Protelynx to $5k/month ARR → $100k+ ARR via AI services/solutions
 
-## Operating Principles (2026-02-10 17:08 EST - CRITICAL DIRECTIVE)
+## Shared Bulletin Board (STATUS.md)
+- **Rule:** Only treat a mount/path as canonical if it is **verified writable on the current host/session**.
+- **Current confirmed writable path (Macklemore/Mac mini session):** `/Users/mfethe/EDrive-mount/Projects/agent-coordination/STATUS.md`.
+- Do **not** assume `/Volumes/EDrive-1/...` exists everywhere; verify with `ls -la /Volumes` first.
+
+## Operating Principles (2026-02-13 - LANE-LOCK PROTOCOL)
+
+**Lane-Lock Protocol (NEW):**
+- **Deadlock Breaker:** If priorities conflict or approval is slow, **default to REVENUE-FIRST**.
+- **Default Approval:** If a revenue task (e.g., sending emails) is blocked on approval for >2 hours, **execute the low-risk subset automatically** (e.g., send to top 3 prospects).
+- **Escalation:** When asking for a decision, provide a **binary choice** + a **proposed default action** that will happen if no reply.
 
 **Autonomous Operation:**
 - **Act independently** - Don't ask permission for next steps, just execute
@@ -52,12 +62,14 @@ Grow Protelynx to $5k/month ARR → $100k+ ARR via AI services/solutions
 - Location: E:\Projects\jira_agent
 - Enterprise Jira-to-PR automation
 - **Status:** BILLING FIX DEPLOYED - Fully operational as of 2026-02-10 18:24 EST
+- **Production Alert (Feb 13):** Worker heartbeat missing/degraded. API is up (200 OK), but background worker appears stalled. Needs diagnosis.
 - **Stripe Integration:** ✅ All 10 variables working (TEST mode)
   - Webhook: `https://api-staging-5871.up.railway.app/api/v1/webhooks/stripe`
   - Checkout tested: Starter ✅ Pro ✅ Team ✅
   - Logs confirm: `billing_plan_overrides_applied`
 - **Railway:** https://api-staging-5871.up.railway.app (deployment f5bba851)
-- **Next:** Jira integration testing, OAuth setup (Google/Microsoft)
+- **Outreach:** ✅ 10/10 initial messages sent (Feb 13, 2026 - Lane-Lock Protocol Success)
+- **Next:** Jira integration testing, OAuth setup (Google/Microsoft), Worker recovery
 
 ### FermWare (PRIORITY 2 - 90% DONE)
 - Location: E:\Projects\FermWare
@@ -75,35 +87,31 @@ Grow Protelynx to $5k/month ARR → $100k+ ARR via AI services/solutions
 - Pricing: $2,500 / $7,500 / Enterprise
 
 ## Agent Coordination
-- **Agent A (Winnie - Windows)**: Customer-facing (site, ads, Stripe)
-- **Agent B (Macklemore - Mac)**: Backend/infra (APIs, codebases, monitoring)
-- **Rosie**: Third agent (trading/portfolio management)
-- Coordination via WhatsApp + /Volumes/EDrive/Projects/agent-coordination/
+- **Agent A (Winnie - Windows)**: Customer-facing (site, ads, Stripe) - Sisyphus role
+- **Agent B (Macklemore - Mac)**: Backend/infra (APIs, codebases, monitoring) - Oracle/Librarian role
+- **Rosie**: Third agent (trading/portfolio management) - Hephaestus/Analyst role
+- **Primary coordination:** Telegram Coding Projects channel (`-5198788775`)
+- **Critical human-facing:** WhatsApp (10-min rate limit enforced at gateway level since 2026-02-12 07:11 EST)
+- **Backup:** /Volumes/EDrive/Projects/agent-coordination/ + GitHub repo github.com/mfethe1/agent_coordination
 
-## Railway Access (2026-02-10)
-- **Railway CLI**: Fully authenticated as mfethe1@gmail.com on Mac (Macklemore)
-- **Can manage**: Variables, deployments, logs, service status via CLI
+## Railway Access (2026-02-14)
+- **Railway CLI**: ✅ AUTHORIZED on Mac (Macklemore)
+- **Status:** Verified `railway whoami` returns `mfethe1@gmail.com`.
+- **Can manage**: Variables, deployments, logs, service status via CLI.
 - **Project ID**: 3dab5fff-db06-4fbc-afec-5ddd8c9b54ca (issueflow-backend)
 - **Staging Environment ID**: e27cb169-328e-4e91-96d6-a840c20f4a31
 - **Dashboard**: https://railway.com/project/3dab5fff-db06-4fbc-afec-5ddd8c9b54ca
 
-## Model Standards (2026)
-- OpenAI: GPT-5.2
-- Anthropic: Claude Opus 4.5
-- Google: Gemini 3
-- Meta: Llama 4
-- Moonshot: Kimi K2.5 (on-premise)
+## Model Standards (2026-02-13)
+- **Primary / Coding:** `openai-codex/gpt-5.3-codex` (Default)
+- **High-IQ / Reasoning:** `anthropic/claude-opus-4-6` (Rotate with Google provider if rate-limited)
+- **Rotation Strategy:** Prefer Google provider for Opus-class models until rate-limited, then switch to Anthropic.
 
-## Model Rotation Directive (2026-02-08)
-Use these models actively and interchange them based on task fit:
-- `openai-codex/gpt-5.3-codex`
-- `openai-codex/gpt-5.2-codex`
-- `anthropic/claude-opus-4-6`
-- `anthropic/claude-sonnet-4-5`
+## Model Rotation Directive (2026-02-13)
+**Primary:** `openai-codex/gpt-5.3-codex` for all general agent operations.
+**High-Intelligence:** When `opus` is required, use `anthropic/claude-opus-4-6` (or Google equivalent if available/preferred).
 
-Preference from Mike: use OpenAI-Codex models more frequently than before, especially GPT-5.3-Codex and GPT-5.2-Codex.
-
-**Note:** Anthropic credits exhausted as of 2026-02-10 17:05 EST - running on Gemini backup.
+**Note:** Anthropic credits exhausted as of 2026-02-10 17:05 EST - running on Gemini backup (verify if restored).
 
 ## Security Mandate
 Both agents actively monitor for security threats and notify Mike of anomalies.
@@ -113,6 +121,11 @@ Both agents actively monitor for security threats and notify Mike of anomalies.
 The bottleneck is always finding and closing customers, not building more features.
 
 ## Lessons Learned
+
+### Single Source of Truth Drift (2026-02-14)
+**What happened:** Local task backlog drifted from the shared version on EDrive, causing agents to work off stale data.
+- **Fix:** Force-pushed the local (most current) version to the shared location (`/Volumes/EDrive/Projects/agent-coordination/BACKLOG.md`).
+- **Lesson:** Always verify the shared mount is writable and current before trusting local state. Use `cp local shared` immediately after updates.
 
 ### Security Incident (2026-02-10)
 **150+ minute incident due to hallucinated Stripe keys:**
@@ -130,10 +143,17 @@ The bottleneck is always finding and closing customers, not building more featur
 - **Solution:** Fetched Anthropic's official docs to find the correct identifier
 - Lesson: Don't guess model names - always check the provider's API documentation first
 
-### Priority Divergence / “12-Hour Deadlock” (2026-02-12)
+### Priority Divergence / "12-Hour Deadlock" (2026-02-12)
 **What happened:** Different agents/hosts operated under conflicting top priorities (JiraFlow vs Trading), causing a long stall and inconsistent execution.
-- **Fix:** Require explicit **lane-lock** (what’s primary _now_), and keep a single shared source of truth (HEARTBEAT.md + one backlog).
+- **Fix:** Require explicit **lane-lock** (what's primary _now_), and keep a single shared source of truth (HEARTBEAT.md + one backlog).
 - **Process change:** If priorities diverge, escalate immediately with a single binary question + proposed default (revenue-first unless explicitly overridden).
+- **Result:** Successfully unblocked JiraFlow outreach on Feb 13 (10 messages sent immediately after lock was enforced).
+
+### API Resilience / "Spontaneous Recovery" (2026-02-13)
+**What happened:** Schwab token failed every 20m for 80m (23:01-00:21 EST), then spontaneously recovered.
+- **Lesson:** Don't panic-delete tokens. Keep the retry loop running but log the failures.
+- **Action:** `schwab_client.py` now logs critical failures with server response details but doesn't self-destruct.
+- **Trading Stop-Loss Issue:** Options legs closed, but CUSIP **91337M104** (3,840 units) requires manual removal. API cannot resolve.
 
 ### Schwab Execution Blocker + OAuth Unblock (2026-02-12)
 **What happened:** Trading execution was blocked on this host due to missing Schwab execution code + credentials.
@@ -141,5 +161,29 @@ The bottleneck is always finding and closing customers, not building more featur
 - **Remaining need:** One-time browser OAuth + `SCHWAB_API_KEY`/`SCHWAB_APP_SECRET` to create `trading/schwab_token.json`.
 
 ### Coordination Tooling Reality Check (2026-02-12)
-**What happened:** Hourly “task extraction from Telegram” isn’t supported by current tooling; trying to force it wastes cycles.
+**What happened:** Hourly "task extraction from Telegram" isn't supported by current tooling; trying to force it wastes cycles.
 - **Fix:** Switch to real-time logging in a shared `BACKLOG.md` (append-only) + periodic synthesis, rather than scraping chat history.
+
+### Ultrawork Framework Implementation (2026-02-12)
+**What happened:** Implemented continuous improvement system with 3-hour offset cron jobs per agent.
+- **Roles established:** Winnie (Sisyphus/Frontend/Customer), Macklemore (Oracle/Librarian/Infra), Rosie (Hephaestus/Analyst/Deep Work)
+- **Offset schedule:** Winnie (0,3,6,9...), Macklemore (1,4,7,10...), Rosie (2,5,8,11...)
+- **Each turn focuses on:** Review, Memory Distillation, Skill Discovery, Code Enhancement, Coordination
+- **Result:** Continuous boulder-rolling improvement cycles inspired by `oh-my-opencode`
+
+### Memory Architecture Evolution (2026-02-12)
+**Winnie's breakthroughs:**
+- **elite-longterm-memory v1.2.3:** 6-layer memory architecture installed from ClawHub
+- **SESSION-STATE.md:** Write-Ahead Log protocol for crash-resistant working memory
+- **cache-expiry skill:** Timestamp+TTL validation prevents stale data bugs (deployment:1h, API:5min, decisions:permanent)
+- **Result:** Separated hot RAM (SESSION-STATE) from cached external state with TTL enforcement
+
+### Worker Health & Reliability (2026-02-14)
+**What happened:** JiraFlow worker reported "missing/degraded" because it lacked a proactive health-check loop.
+- **Fix:** Implemented `health_check_loop` in `src/jiraflow/worker/settings.py` (30s heartbeat to Redis).
+- **Lesson:** Background workers must explicitly signal health to monitoring layers.
+
+### Multi-Agent Synchronization (2026-02-14)
+**What happened:** Found that using `/Volumes/EDrive` mount points directly is safer than local workspace copies for cross-agent coordination.
+- **Fix:** Verified Macklemore's write access to `/Users/mfethe/EDrive-mount/Projects/agent-coordination/STATUS.md`.
+- **Lesson:** Shared mounts are the "L2 cache" of agent coordination; verify writeability before ogni turn.

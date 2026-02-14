@@ -265,13 +265,13 @@ class TradingBot:
         Scan for trading opportunities using UnusualWhales flow + Massive.com data
         Returns list of potential trades with confidence scores
         """
-        print("🔍 Scanning for opportunities...")
+        print("🔍 Scanning for opportunities...", flush=True)
         opportunities = []
         
         # Step 1: Get high IV stocks from Massive.com
         high_iv_stocks = self.massive_client.find_high_iv_stocks(min_iv_rank=self.config.min_iv_rank)
         deduped_stocks = self._dedupe_high_iv_stocks(high_iv_stocks)
-        print(f"📈 Found {len(high_iv_stocks)} high IV stocks ({len(deduped_stocks)} unique tickers)")
+        print(f"📈 Found {len(high_iv_stocks)} high IV stocks ({len(deduped_stocks)} unique tickers)", flush=True)
         
         # Step 2: Analyze unusual options flow for each unique ticker
         for stock in deduped_stocks:
@@ -279,17 +279,17 @@ class TradingBot:
 
             liquid, reason = self._passes_liquidity_checks(stock)
             if not liquid:
-                print(f"  ⚠️ Skipping {ticker}: {reason}")
+                print(f"  ⚠️ Skipping {ticker}: {reason}", flush=True)
                 continue
 
             earnings_ok, earnings_reason = self._passes_earnings_window_check(stock)
             if not earnings_ok:
-                print(f"  ⚠️ Skipping {ticker}: {earnings_reason}")
+                print(f"  ⚠️ Skipping {ticker}: {earnings_reason}", flush=True)
                 continue
             
             last_price, price_reason = self._extract_last_price(stock)
             if last_price is None:
-                print(f"  ⚠️ Skipping {ticker}: {price_reason}")
+                print(f"  ⚠️ Skipping {ticker}: {price_reason}", flush=True)
                 continue
 
             # Get flow sentiment from UnusualWhales
@@ -310,12 +310,12 @@ class TradingBot:
                 }
                 opportunities.append(opportunity)
                 
-                print(f"  ✅ {ticker}: {sentiment['sentiment']} (confidence: {confirmation_score:.1f}/100)")
+                print(f"  ✅ {ticker}: {sentiment['sentiment']} (confidence: {confirmation_score:.1f}/100)", flush=True)
         
         # Sort by confirmation score
         opportunities.sort(key=lambda x: x['confirmation_score'], reverse=True)
         
-        print(f"🎯 Found {len(opportunities)} high-confidence opportunities")
+        print(f"🎯 Found {len(opportunities)} high-confidence opportunities", flush=True)
         return opportunities
     
     def select_strategy(self, opportunity: Dict) -> Optional[str]:
@@ -640,15 +640,15 @@ class TradingBot:
 
     def run_scan_cycle(self):
         """Run one complete scan and trading cycle"""
-        print(f"\n{'='*60}")
-        print(f"🕒 Trading Scan Cycle - {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}")
-        print(f"{'='*60}\n")
+        print(f"\n{'='*60}", flush=True)
+        print(f"🕒 Trading Scan Cycle - {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}", flush=True)
+        print(f"{'='*60}\n", flush=True)
         
         # Step 1: Scan for opportunities
         opportunities = self.scan_for_opportunities()
         
         if not opportunities:
-            print("ℹ️  No high-confidence opportunities found")
+            print("ℹ️  No high-confidence opportunities found", flush=True)
             return
 
         open_positions = [p for p in self.risk_manager.positions if p.status == PositionStatus.OPEN]
@@ -679,12 +679,12 @@ class TradingBot:
             return
         
         # Step 3: Present proposals for agent approval
-        print(f"\n📋 Generated {len(proposals)} trade proposals:\n")
+        print(f"\n📋 Generated {len(proposals)} trade proposals:\n", flush=True)
         for i, proposal in enumerate(proposals, 1):
-            print(f"  {i}. {proposal['ticker']} - {proposal['strategy']}")
-            print(f"     Contracts: {proposal['contracts']} | Risk: ${proposal['risk_amount']:.2f} | Premium: ${proposal['expected_premium']:.2f}")
-            print(f"     Sentiment: {proposal['sentiment']} | Confidence: {proposal['confirmation_score']:.0f}/100")
-            print(f"     Reason: {proposal['reason']}")
+            print(f"  {i}. {proposal['ticker']} - {proposal['strategy']}", flush=True)
+            print(f"     Contracts: {proposal['contracts']} | Risk: ${proposal['risk_amount']:.2f} | Premium: ${proposal['expected_premium']:.2f}", flush=True)
+            print(f"     Sentiment: {proposal['sentiment']} | Confidence: {proposal['confirmation_score']:.0f}/100", flush=True)
+            print(f"     Reason: {proposal['reason']}", flush=True)
             print()
         
         # Step 4: Log for agent oversight

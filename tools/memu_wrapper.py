@@ -7,10 +7,12 @@ This file is intentionally minimal; we can expand after we confirm DB + basic
 memorize/retrieve works.
 
 ENV:
-  MEMU_DATABASE_URL=postgresql://user:pass@host:5432/memu
+  # Local agents should use HTTP endpoints only.
+  MEMU_BASE_URL=https://api-production-86f5.up.railway.app
+  MEMU_API_KEY=...
   OPENROUTER_API_KEY=...
 
-NOTE: Requires `pip install memu` once we’re ready to wire it in.
+NOTE: This wrapper intentionally uses HTTPS to avoid Railway private DNS. It does not require the memu python package.
 """
 
 from __future__ import annotations
@@ -19,75 +21,44 @@ import os
 from typing import Any, Dict, List, Optional
 
 
-def get_database_url() -> str:
-    url = os.getenv("MEMU_DATABASE_URL")
-    if not url:
-        # default local dev
-        url = "postgresql://memu:memu@127.0.0.1:5432/memu"
-    return url
+def get_base_url() -> str:
+    base = os.getenv("MEMU_BASE_URL")
+    if not base:
+        base = "https://api-production-86f5.up.railway.app"
+    return base.rstrip("/")
 
+
+def get_api_key() -> str:
+    key = os.getenv("MEMU_API_KEY")
+    if not key:
+        raise RuntimeError("MEMU_API_KEY is not set")
+    return key
 
 async def memorize_text(*, user_id: str, text: str, metadata: Optional[Dict[str, Any]] = None) -> Any:
-    """Store a text memory."""
-    from memu import MemUService  # type: ignore
+    """Store a text memory via JiraFlow HTTPS endpoint (local-safe)."""
+    import httpx
 
-    service = MemUService(
-        llm_profiles={
-            "default": {
-                "provider": "openrouter",
-                "client_backend": "httpx",
-                "base_url": "https://openrouter.ai",
-                "api_key": os.getenv("OPENROUTER_API_KEY"),
-                # keep conservative defaults; can tune later
-                "chat_model": os.getenv("MEMU_CHAT_MODEL", "anthropic/claude-sonnet-4"),
-                "embed_model": os.getenv("MEMU_EMBED_MODEL", "openai/text-embedding-3-small"),
-            }
-        },
-        database_config={
-            "metadata_store": {
-                "provider": "postgres",
-                "connection_string": get_database_url(),
-            }
-        },
-    )
+    url = f"{get_base_url()}/api/v1/memu/upsert"
+    headers = {"x-api-key": get_api_key()}
+    payload = {"content": text, "metadata": {**(metadata or {}), "user_id": user_id}}
 
-    return await service.memorize(
-        modality="text",
-        user={"user_id": user_id},
-        content={"text": text},
-        metadata=metadata or {},
-    )
+    async with httpx.AsyncClient(timeout=15) as client:
+        r = await client.post(url, json=payload, headers=headers)
+        r.raise_for_status()
+        return r.json()
 
 
 async def retrieve(*, user_id: str, query: str, k: int = 8) -> List[Dict[str, Any]]:
-    """Retrieve memories relevant to query."""
-    from memu import MemUService  # type: ignore
+    """Retrieve memories via JiraFlow HTTPS endpoint (local-safe)."""
+    import httpx
 
-    service = MemUService(
-        llm_profiles={
-            "default": {
-                "provider": "openrouter",
-                "client_backend": "httpx",
-                "base_url": "https://openrouter.ai",
-                "api_key": os.getenv("OPENROUTER_API_KEY"),
-                "chat_model": os.getenv("MEMU_CHAT_MODEL", "anthropic/claude-sonnet-4"),
-                "embed_model": os.getenv("MEMU_EMBED_MODEL", "openai/text-embedding-3-small"),
-            }
-        },
-        database_config={
-            "metadata_store": {
-                "provider": "postgres",
-                "connection_string": get_database_url(),
-            }
-        },
-    )
+    url = f"{get_base_url()}/api/v1/memu/search"
+    headers = {"x-api-key": get_api_key()}
+    payload = {"query": query, "k": k, "metadata": {"user_id": user_id}}
 
-    res = await service.retrieve(
-        queries=[{"role": "user", "content": {"text": query}}],
-        where={"user_id": user_id},
-        method=os.getenv("MEMU_RETRIEVE_METHOD", "rag"),
-        top_k=k,
-    )
+    async with httpx.AsyncClient(timeout=15) as client:
+        r = await client.post(url, json=payload, headers=headers)
+        r.raise_for_status()
+        data = r.json()
 
-    # memU return shape can vary; we normalize to list-of-dicts
-    return res.get("items", res)  # type: ignore
+    return data.get("results", [])

@@ -1,0 +1,53 @@
+🚨 **HOURLY PORTFOLIO REBALANCE REPORT** 🚨
+**Time:** Friday, February 13, 2026 — 04:19 PM
+
+### 1. Position Audit & Price Action
+**GLD** ($462.62)
+- Action: 🟡 **HOLD**
+- Whale Sentiment: BULLISH (Conf: 0.61)
+- Reason: Whale flow aligns with position.
+
+**PLTR** ($131.41)
+- Action: 🟡 **HOLD**
+- Whale Sentiment: NEUTRAL (Conf: 0.50)
+- Reason: Flow is mixed/neutral.
+
+**QQQ** ($601.50)
+- Action: 🟡 **HOLD**
+- Whale Sentiment: NEUTRAL (Conf: 0.50)
+- Reason: Flow is mixed/neutral.
+
+**COIN** ($165.02)
+- Action: 🟡 **HOLD**
+- Whale Sentiment: NEUTRAL (Conf: 0.50)
+- Reason: Flow is mixed/neutral.
+
+**MU** ($410.82)
+- Action: 🟡 **HOLD**
+- Whale Sentiment: BULLISH (Conf: 0.63)
+- Reason: Whale flow aligns with position.
+
+**VRT** ($234.53)
+- Action: 🟡 **HOLD**
+- Whale Sentiment: NEUTRAL (Conf: 0.50)
+- Reason: Flow is mixed/neutral.
+
+**APP** ($391.59)
+- Action: 🟡 **HOLD**
+- Whale Sentiment: NEUTRAL (Conf: 0.50)
+- Reason: Flow is mixed/neutral.
+
+**SHOP** ($112.37)
+- Action: 🟡 **HOLD**
+- Whale Sentiment: NEUTRAL (Conf: 0.50)
+- Reason: Flow is mixed/neutral.
+
+**LNG** ($220.79)
+- Action: 🟡 **HOLD**
+- Whale Sentiment: BULLISH (Conf: 0.63)
+- Reason: Whale flow aligns with position.
+
+### 4. Strategy Summary
+- **Executions:** Limit to 5 trades/min.
+- **Delta Neutrality:** Ensure portfolio delta is balanced against broad market skew.
+- **Note:** Massive.com Greeks & UnusualWhales Flow used for verification.

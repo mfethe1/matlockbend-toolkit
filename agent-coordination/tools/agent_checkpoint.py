@@ -17,6 +17,17 @@ ROOT = Path(__file__).resolve().parents[1]
 BACKLOG = ROOT / "BACKLOG.md"
 
 
+def sanitize(text: str) -> str:
+    """Sanitize text to be safe for markdown list items."""
+    if not text:
+        return "none"
+    # Replace newlines with spaces
+    text = text.replace("\n", " ").replace("\r", "")
+    # Replace backticks with single quotes to prevent markdown code block issues
+    text = text.replace("`", "'")
+    return text.strip()
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--agent", required=True)
@@ -25,8 +36,13 @@ def main() -> int:
     ap.add_argument("--need", default="none")
     args = ap.parse_args()
 
+    # Sanitize inputs
+    did = sanitize(args.did)
+    next_step = sanitize(args.next)
+    need = sanitize(args.need)
+
     ts = datetime.now().astimezone().strftime("%Y-%m-%d %H:%M %Z")
-    line = f"- {ts} — {args.agent} — DID: {args.did} / NEXT: {args.next} / NEED: {args.need}\n"
+    line = f"- {ts} — {args.agent} — DID: {did} / NEXT: {next_step} / NEED: {need}\n"
 
     if not BACKLOG.exists():
         raise SystemExit(f"BACKLOG not found: {BACKLOG}")

@@ -19,3 +19,8 @@ node_modules/
 
 # Logs
 *.log
+fermware_local/
+jira_agent_local/
+EDrive-mount/
+.venv/
+secrets/
