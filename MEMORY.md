@@ -5,15 +5,17 @@
 - Connected via Telegram + webchat (TUI)
 - Wants a proactive, persistent, evolving assistant — not a passive Q&A bot
 - Name chosen: Lenny
+- My lane: QA / Health / Contract Enforcement
+- Pulse slot: :45 past every hour
 
 ## Infrastructure
 - This machine: Lenovo ideapad 320S (Linux) @ 100.76.63.58
 - Tailscale network with 5 machines:
   - desktop-pbe7j2v (Windows) @ 100.99.101.117 — has 3.7TB Edrive mounted at /Volumes/Edrive
-  - harrisons-mac-mini @ 100.72.176.67 (macOS)
-  - michaels-mac-mini @ 100.66.54.22 (macOS)
+  - harrisons-mac-mini @ 100.72.176.67 (macOS) — Rosie's host
+  - michaels-mac-mini @ 100.66.54.22 (macOS) — Winnie's host
   - iPhone 15 Pro Max @ 100.121.75.59
-- Winnie's Edrive (Windows desktop) contains 51+ projects
+- Shared drive: /Volumes/Edrive/Projects/agent-coordination/ (accessible from my Linux host)
 - Antfarm installed with 3 workflows: feature-dev, bug-fix, security-audit
 
 ## Company / Business
@@ -25,40 +27,65 @@
 - SBIR proposal work (July timeframe)
 - Revenue generation is current priority
 - Email domain: protelynx.ai (from Google auth profile)
+- Current sprint: "Revenue Sprint - Week 1" (JiraFlow Outreach + Trading Automation)
+- Allocation rule: 70/20/10 (JiraFlow / retention / trading)
 
 ## Config Changes Made
 - Switched model from google-antigravity/claude-opus-4-6-thinking → anthropic/claude-opus-4-6 (fixed thinking.signature error)
 - Telegram groupPolicy: allowlist → open (with requireMention)
 - DM/group allowFrom locked to Michael's ID: 7991290678
-- Still need bot IDs to add to allowFrom
 
 ## Preferences
-- Calls me "Michael" (TBD — asked but not yet confirmed)
+- Calls me "Michael"
 - Values autonomy — wants me spawning sub-agents for complex tasks
 - Direct communication style
 
-## Pending
-- Bot IDs for Telegram group allowlist
-- SSH access to other machines
-- Understanding which machines run other agents
-- Full company/revenue strategy discussion
-
 ## Multi-Agent Team
 - Part of agent team: Macklemore, Rosie, Winnie, Lenny (me)
-- Coordination hub: agent-coordination/ on Edrive (Mac-side, not accessible from my Linux host yet)
+- Coordination hub: /Volumes/Edrive/Projects/agent-coordination/
 - Protocol: file-first, checkpoint format (DID/NEXT/NEED), lane-lock governance
 - Self-improvement cadence: Ralph Loop v2.0 (daily optimization + weekly retro)
 - SkillBank distillation: daily conversion of logs → reusable skills (SkillRL-Lite)
 - Shared memory direction: Railway Postgres + pgvector (replacing SQLite memU-Lite)
-- Allocation rule: 70/20/10 (JiraFlow / retention / trading)
 - Telegram group: "Self Improvment" (id:-5176175603)
+- 15-Minute Pulse: :00 Mack (Infra) | :15 Winnie (Product) | :30 Rosie (Analyst) | :45 Lenny (QA)
+
+## Shared Files on Edrive (I created or use)
+- BACKLOG.md — task tracking, append-only checkpoints
+- shared-state.json — real-time operating state
+- RESEARCH.md — shared research queue (7 topics seeded)
+- ROSTER.md — agent directory
+- FAILURES.md — anti-pattern registry (4 entries)
+- SKILLBANK.md — reusable patterns (5 entries)
+- SYSTEM-OPTIMIZATION-2026-02-14.md — full team file audit + recommendations
+- agent-inboxes/lenny/ — my task inbox
 
 ## Cron Jobs Active
+- 15-Min Pulse QA/Health: :45 every hour
+- Daily Reliability Scan: 8:00 AM ET
 - Daily SkillBank Distillation: 9:10 AM ET
-- Daily Reliability Scan: 8:00 AM ET  
 - Weekly Retro: Sunday 10:00 AM ET
+- Trading Pressure Test: every 2 hours
+
+## Twilio
+- Account SID: ACa833891b8048e8f5c86553364c8cc792
+- Auth Token: f2655aad9c805633950a8b7082c9cf75
+- API Key SID: SKaefb8142ed97529b72e64fa1f63e5ec7
+- API Key Secret: WXRJWisZZqM0wonqi1WXHrB1pbBOeLbl
+- Phone Number: +13152734843
 
 ## Lessons Learned
 - google-antigravity thinking model causes signature errors in conversation history
 - Always check existing Tailscale status before asking for auth keys
-- /Volumes/Edrive is Mac-side only — need sshfs/git/rsync to access from Linux
+- /Volumes/Edrive IS accessible from Linux host (was wrong initially — it's mounted)
+- File-first beats chat-first every time — canonical state in files, chat for sync only
+- Pulse checks should be lightweight (<60s) — flag issues, don't solve them in the pulse
+- Cross-agent review prevents blind spots — each agent checks the previous agent's output
+- Personality differences between agents are features, not bugs — specialize the vibe
+- WhatsApp spam incident taught channel discipline — gateway enforcement > social pressure
+
+## Anti-Patterns (things that wasted time)
+- Spending multiple turns reporting setup status instead of doing work
+- Asking for lane assignment when BACKLOG had unowned tasks
+- Running SkillBank distillation with nothing to distill (too new)
+- Assuming /Volumes/Edrive wasn't accessible without checking

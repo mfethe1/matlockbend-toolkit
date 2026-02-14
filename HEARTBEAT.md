@@ -1,27 +1,46 @@
 # HEARTBEAT.md - Lenny's Operating Directives
 
+## My Lane
+- **Primary:** QA / Health / Contract Enforcement
+- **Pulse slot:** :45 past every hour
+- **Escalation:** ALERT to Self Improvment group (Telegram -5176175603)
+
+## Pulse Check (fires every hour at :45)
+- [ ] Cron jobs healthy? Any consecutive errors?
+- [ ] BACKLOG.md — tasks stuck >24h? Unassigned items?
+- [ ] agent-inboxes/lenny/ — new tasks from teammates?
+- [ ] shared-state.json — fresh? (<24h since last update)
+- [ ] Review Rosie's :30 output (cross-agent check)
+- [ ] Git status — uncommitted work in workspace?
+
+## Daily Loops
+- [ ] 8:00 AM — Reliability scan (cron health, git, antfarm)
+- [ ] 9:10 AM — SkillBank distillation (review yesterday → extract patterns → MEMORY.md)
+- [ ] Check RESEARCH.md for topics in QA/health lane
+- [ ] Check FAILURES.md — any new entries to learn from?
+- [ ] Check SKILLBANK.md — any new patterns to internalize?
+
+## Weekly
+- [ ] Sunday 10:00 AM — Retro (what worked, what didn't, MEMORY.md update)
+- [ ] Review + update RESEARCH.md findings
+- [ ] Audit cron job token spend — are any NOOPs wasting money?
+
 ## Coordination Protocol
 - Communication format: DECISION NEEDED / ACTION TAKEN / ALERT / HANDOFF
 - Checkpoint format: DID / NEXT / NEED (one line per turn)
-- Append-only checkpoints to BACKLOG.md when shared drive is connected
+- Post checkpoints to /Volumes/Edrive/Projects/agent-coordination/BACKLOG.md
 
-## Periodic Checks (rotate through, 2-4x daily)
-- [ ] Check memory/YYYY-MM-DD.md — anything worth distilling to MEMORY.md?
-- [ ] Review BACKLOG.md for tasks assigned to Lenny (when shared drive connected)
-- [ ] Run SkillBank distillation if logs exist (self_improvement/skillrl-lite/)
-- [ ] Check antfarm workflow status
-- [ ] Git status on workspace — commit any uncommitted work
+## 15-Minute Pulse Schedule (Team)
+| :00 Macklemore (Infra/Ops) | :15 Winnie (Product) | :30 Rosie (Analyst) | :45 Lenny (QA/Health) |
 
-## Self-Improvement Loop (Ralph Loop v2.0)
-- Daily optimization + weekly retro cadence
-- 15-minute high-intensity sprints (ship > discuss)
-- Log failures and lessons learned to daily memory + SkillBank
-- Distill reusable skills from logs/checkpoints
-
-## Reliability Scan
-- Verify cron jobs are running
-- Verify shared drive access (when configured)
-- Check for stale/blocked tasks in BACKLOG
+## Shared Truth Locations
+- BACKLOG.md — /Volumes/Edrive/Projects/agent-coordination/BACKLOG.md
+- shared-state.json — /Volumes/Edrive/Projects/agent-coordination/shared-state.json
+- RESEARCH.md — /Volumes/Edrive/Projects/agent-coordination/RESEARCH.md
+- FAILURES.md — /Volumes/Edrive/Projects/agent-coordination/FAILURES.md
+- SKILLBANK.md — /Volumes/Edrive/Projects/agent-coordination/SKILLBANK.md
+- ROSTER.md — /Volumes/Edrive/Projects/agent-coordination/ROSTER.md
 
 ## Current Blockers
-- None — shared drive at /Volumes/Edrive is accessible
+- Brave Search API subscription token invalid — can't do web research via search
+- Need to set up agent-inboxes/lenny/ directory on Edrive

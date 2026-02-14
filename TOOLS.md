@@ -35,6 +35,16 @@ Things like:
 
 Skills are shared. Your setup is yours. Keeping them apart means you can update skills without losing your notes, and share skills without leaking your infrastructure.
 
+### AudioPod
+- API Key: ap_TmtAV5xQ93yUHUX-BF5ZjRCKZAgFnRdPHkva_CUryn0
+
+### Twilio
+- Account SID: ACa833891b8048e8f5c86553364c8cc792
+- Auth Token: f2655aad9c805633950a8b7082c9cf75
+- API Key SID: SKaefb8142ed97529b72e64fa1f63e5ec7
+- API Key Secret: WXRJWisZZqM0wonqi1WXHrB1pbBOeLbl
+- Phone Number: +13152734843
+
 ---
 
 Add whatever helps you do your job. This is your cheat sheet.
