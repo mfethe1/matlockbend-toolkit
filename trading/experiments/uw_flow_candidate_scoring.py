@@ -1,20 +1,23 @@
-"""UnusualWhales flow -> feature extraction -> candidate scoring.
+"""UW Flow → Candidate Scoring (prototype)
 
 Goal
-- Pull recent flow alerts ("whale" threshold via min_premium)
-- Aggregate by ticker
-- Extract simple, inspectable features
-- Produce a ranked list of tickers to investigate (NOT auto-trading)
+----
+Take raw UnusualWhales flow alerts for a small ticker set and compute a few
+simple, *explainable* features that help prioritize names for deeper options
+structure selection (Massive) + eventual execution logic.
+
+This script is intentionally lightweight (no DB). It outputs a JSON report you
+can diff/run hourly.
 
 Usage
-  python -m trading.experiments.uw_flow_candidate_scoring \
-    --min-premium 100000 --limit 200 --top 20
+-----
+  python trading/experiments/uw_flow_candidate_scoring.py --tickers SPY,QQQ,AAPL,TSLA,NVDA --limit 200
 
-Env
-  UNUSUAL_WHALES_API_KEY recommended.
-
-Output
-  Prints JSON to stdout (for piping) and a short human summary.
+Notes
+-----
+- Designed to run safely in <1 minute for ~5-20 tickers (rate-limited).
+- Handles mixed payload shapes (v3 fields + some legacy fields) by best-effort
+  coercion.
 """
 
 from __future__ import annotations
@@ -22,221 +25,171 @@ from __future__ import annotations
 import argparse
 import json
 import math
-import os
-from collections import defaultdict
+import time
 from dataclasses import dataclass, asdict
-from datetime import datetime, timezone
-from typing import Any, Dict, List, Optional, Tuple
+from pathlib import Path
+from typing import Any, Dict, List, Tuple
 
+from trading.config import config
 from trading.unusual_whales import UnusualWhalesClient, _to_float
 
 
-def _now_iso() -> str:
-    return datetime.now(timezone.utc).isoformat()
-
-
-def _norm_ticker(raw: Any) -> str:
-    if raw is None:
-        return ""
-    return str(raw).upper().strip()
-
-
-def _safe_div(a: float, b: float) -> float:
-    return a / b if b else 0.0
-
-
-def _log10p(x: float) -> float:
-    # log10(1+x) for scale stability
-    return math.log10(1.0 + max(0.0, x))
-
-
 @dataclass
-class TickerFeatures:
+class FlowFeatures:
     ticker: str
     trades: int
-    total_premium: float
-    call_premium: float
-    put_premium: float
-    call_share: float
+
+    # premium (usd)
     ask_premium: float
     bid_premium: float
-    ask_share: float
-    avg_premium: float
-    max_premium: float
+    mid_premium: float
+    net_ask_minus_bid: float
+
+    # directional-ish
+    call_premium: float
+    put_premium: float
+    call_put_premium_ratio: float
+
+    # concentration
+    top_trade_premium: float
+    top_trade_share: float
+
+    # score outputs
+    uw_confirmation_score: float
+    candidate_score: float
 
 
-@dataclass
-class ScoredCandidate:
-    ticker: str
-    score: float
-    features: TickerFeatures
+def _extract_premiums(trade: Dict[str, Any]) -> Tuple[float, float, float]:
+    """Return (ask_prem, bid_prem, total_prem) for a trade."""
+
+    ask_prem = _to_float(trade.get("total_ask_side_prem", 0))
+    bid_prem = _to_float(trade.get("total_bid_side_prem", 0))
+
+    total_prem = _to_float(trade.get("total_premium", 0))
+    if total_prem == 0.0:
+        total_prem = _to_float(trade.get("premium", 0))
+
+    # Some payloads include ask/bid but not total; approximate.
+    if total_prem == 0.0 and (ask_prem or bid_prem):
+        total_prem = ask_prem + bid_prem
+
+    return ask_prem, bid_prem, total_prem
 
 
-def extract_features(trades: List[Dict[str, Any]]) -> Optional[TickerFeatures]:
-    if not trades:
-        return None
+def _is_call(trade: Dict[str, Any]) -> bool:
+    t = str(trade.get("type") or trade.get("option_type") or "").upper().strip()
+    return t == "CALL"
 
-    ticker = _norm_ticker(
-        trades[0].get("ticker")
-        or trades[0].get("ticker_symbol")
-        or trades[0].get("symbol")
-    )
-    if not ticker:
-        return None
 
-    total_premium = 0.0
-    call_premium = 0.0
-    put_premium = 0.0
-    ask_premium = 0.0
-    bid_premium = 0.0
-    premiums: List[float] = []
+def _safe_ratio(num: float, den: float, default: float = 0.0) -> float:
+    if den == 0:
+        return default
+    return num / den
 
-    for t in trades:
-        prem = _to_float(t.get("total_premium", None))
-        if prem == 0.0:
-            prem = _to_float(t.get("premium", 0.0))
 
-        typ = str(t.get("type") or t.get("option_type") or "").upper()
-        a = _to_float(t.get("total_ask_side_prem", 0.0))
-        b = _to_float(t.get("total_bid_side_prem", 0.0))
+def compute_features(uw: UnusualWhalesClient, ticker: str, limit: int) -> FlowFeatures:
+    flow = uw.get_options_flow(ticker, limit=limit)
 
-        total_premium += prem
-        premiums.append(prem)
-        ask_premium += a
-        bid_premium += b
+    ask_prem = 0.0
+    bid_prem = 0.0
+    mid_prem = 0.0
+    call_prem = 0.0
+    put_prem = 0.0
+    prem_list: List[float] = []
 
-        if typ == "CALL":
-            call_premium += prem
-        elif typ == "PUT":
-            put_premium += prem
+    for tr in flow:
+        a, b, total = _extract_premiums(tr)
+        ask_prem += a
+        bid_prem += b
 
-    trades_n = len(trades)
-    max_premium = max(premiums) if premiums else 0.0
-    avg_premium = _safe_div(total_premium, trades_n)
+        # if neither side given, treat as mid/unknown
+        if (a == 0.0) and (b == 0.0):
+            mid_prem += total
 
-    call_share = _safe_div(call_premium, (call_premium + put_premium))
-    ask_share = _safe_div(ask_premium, (ask_premium + bid_premium))
+        if _is_call(tr):
+            call_prem += total
+        else:
+            put_prem += total
 
-    return TickerFeatures(
+        prem_list.append(total)
+
+    prem_list.sort(reverse=True)
+    top_trade_premium = prem_list[0] if prem_list else 0.0
+    total_premium = ask_prem + bid_prem + mid_prem
+    top_trade_share = _safe_ratio(top_trade_premium, total_premium, default=0.0)
+
+    net_ask_minus_bid = ask_prem - bid_prem
+
+    # Use existing UW confirmation score as a component.
+    uw_score = uw.get_confirmation_score(ticker)
+
+    # Candidate score: simple weighted blend
+    # - prefer strong net ask-side premium (buying pressure proxy)
+    # - prefer higher UW confirmation
+    # - penalize if flow is extremely concentrated in 1 trade (could be noise/hedge)
+    # Values are intentionally heuristic; tune later.
+
+    net_component = 0.0
+    if total_premium > 0:
+        net_component = 50.0 * (net_ask_minus_bid / total_premium)  # [-50, +50]
+
+    concentration_penalty = 20.0 * max(0.0, top_trade_share - 0.35) / 0.65  # up to ~20
+
+    candidate_score = 0.55 * uw_score + 0.45 * (50.0 + net_component) - concentration_penalty
+    candidate_score = max(0.0, min(100.0, candidate_score))
+
+    call_put_ratio = _safe_ratio(call_prem, put_prem, default=math.inf if call_prem > 0 else 0.0)
+
+    return FlowFeatures(
         ticker=ticker,
-        trades=trades_n,
-        total_premium=total_premium,
-        call_premium=call_premium,
-        put_premium=put_premium,
-        call_share=call_share,
-        ask_premium=ask_premium,
-        bid_premium=bid_premium,
-        ask_share=ask_share,
-        avg_premium=avg_premium,
-        max_premium=max_premium,
+        trades=len(flow),
+        ask_premium=ask_prem,
+        bid_premium=bid_prem,
+        mid_premium=mid_prem,
+        net_ask_minus_bid=net_ask_minus_bid,
+        call_premium=call_prem,
+        put_premium=put_prem,
+        call_put_premium_ratio=call_put_ratio,
+        top_trade_premium=top_trade_premium,
+        top_trade_share=top_trade_share,
+        uw_confirmation_score=uw_score,
+        candidate_score=candidate_score,
     )
-
-
-def score_candidate(f: TickerFeatures) -> float:
-    """Heuristic score [0..100+] for investigation priority.
-
-    Components (each roughly 0..1 scaled then weighted):
-    - Size: log10(total_premium) scaled
-    - Concentration: max_premium / total_premium
-    - Direction proxy: call_share distance from 0.5 (ignores puts/calls context)
-    - Aggression proxy: ask_share distance from 0.5
-    - Breadth: trades count (log scaled)
-
-    NOTE: This is a *ranking* heuristic for human review.
-    """
-
-    size = min(1.0, _log10p(f.total_premium) / 6.0)  # ~ up to 1 around $1M
-    breadth = min(1.0, math.log1p(f.trades) / math.log(1 + 200))
-
-    concentration = _safe_div(f.max_premium, f.total_premium)
-    concentration = max(0.0, min(1.0, concentration))
-
-    direction = abs(f.call_share - 0.5) * 2.0  # 0..1
-    aggression = abs(f.ask_share - 0.5) * 2.0  # 0..1
-
-    score = (
-        35.0 * size
-        + 15.0 * breadth
-        + 15.0 * concentration
-        + 20.0 * direction
-        + 15.0 * aggression
-    )
-
-    return round(score, 3)
-
-
-def group_by_ticker(flow: List[Dict[str, Any]]) -> Dict[str, List[Dict[str, Any]]]:
-    grouped: Dict[str, List[Dict[str, Any]]] = defaultdict(list)
-    for t in flow:
-        ticker = _norm_ticker(t.get("ticker") or t.get("ticker_symbol") or t.get("symbol"))
-        if ticker:
-            grouped[ticker].append(t)
-    return grouped
 
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--min-premium", type=float, default=100000)
+    ap.add_argument("--tickers", required=True, help="Comma-separated tickers")
     ap.add_argument("--limit", type=int, default=200)
-    ap.add_argument("--top", type=int, default=20)
-    ap.add_argument("--json-only", action="store_true")
+    ap.add_argument("--out", default="trading/experiments/uw_flow_candidate_scoring.json")
     args = ap.parse_args()
 
-    api_key = os.getenv("UNUSUAL_WHALES_API_KEY")
-    if not api_key:
-        raise SystemExit(
-            "UNUSUAL_WHALES_API_KEY not set. Refusing to fall back to hardcoded keys."
-        )
+    tickers = [t.strip().upper() for t in args.tickers.split(",") if t.strip()]
 
-    client = UnusualWhalesClient(api_key=api_key)
+    uw = UnusualWhalesClient(api_key=config.unusual_whales_api_key, base_url=config.unusual_whales_base_url)
 
-    # NOTE: get_whale_trades is backed by /option-trades/flow-alerts
-    flow = client.get_whale_trades(min_premium=args.min_premium)
-    if args.limit and len(flow) > args.limit:
-        flow = flow[: args.limit]
+    t0 = time.time()
+    rows: List[FlowFeatures] = []
+    for t in tickers:
+        rows.append(compute_features(uw, t, limit=args.limit))
 
-    grouped = group_by_ticker(flow)
+    uw.flush_metrics()
 
-    scored: List[ScoredCandidate] = []
-    for ticker, trades in grouped.items():
-        feats = extract_features(trades)
-        if not feats:
-            continue
-        scored.append(ScoredCandidate(ticker=ticker, score=score_candidate(feats), features=feats))
+    rows.sort(key=lambda r: r.candidate_score, reverse=True)
 
-    scored.sort(key=lambda x: x.score, reverse=True)
-    top = scored[: args.top]
-
-    payload = {
-        "generated_at": _now_iso(),
-        "min_premium": args.min_premium,
+    out = {
+        "generated_at": time.strftime("%Y-%m-%dT%H:%M:%S%z"),
+        "tickers": tickers,
         "limit": args.limit,
-        "tickers": [
-            {
-                "ticker": c.ticker,
-                "score": c.score,
-                "features": asdict(c.features),
-            }
-            for c in top
-        ],
-        "universe": {
-            "unique_tickers": len(grouped),
-            "trades_considered": len(flow),
-        },
+        "elapsed_s": round(time.time() - t0, 3),
+        "rows": [asdict(r) for r in rows],
     }
 
-    print(json.dumps(payload, indent=2, sort_keys=True))
+    out_path = Path(args.out)
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    out_path.write_text(json.dumps(out, indent=2, sort_keys=True))
 
-    if not args.json_only:
-        print("\nTop candidates:")
-        for i, c in enumerate(top, 1):
-            f = c.features
-            print(
-                f"{i:>2}. {c.ticker:<6} score={c.score:<6} "
-                f"prem=${f.total_premium:,.0f} trades={f.trades} "
-                f"call_share={f.call_share:.2f} ask_share={f.ask_share:.2f}"
-            )
-
+    print(json.dumps(out, indent=2, sort_keys=True))
     return 0
 
 
