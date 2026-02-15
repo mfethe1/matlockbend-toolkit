@@ -29,9 +29,15 @@ import argparse
 import json
 import math
 import os
+import tempfile
 from dataclasses import asdict, dataclass
 from datetime import datetime, date
 from typing import Any, Dict, List, Optional, Tuple
+
+try:
+    import fcntl  # type: ignore
+except Exception:  # pragma: no cover
+    fcntl = None  # type: ignore
 
 # Allow local imports when run as a script within trading/
 if __package__ is None or __package__ == "":
@@ -86,6 +92,33 @@ def _dte(exp: Optional[date], now: date) -> Optional[int]:
     if not exp:
         return None
     return (exp - now).days
+
+
+def _acquire_lock(lock_path: str):
+    """Best-effort lock to prevent overlapping runs on shared outputs."""
+
+    if fcntl is None:
+        return None
+
+    os.makedirs(os.path.dirname(lock_path), exist_ok=True)
+    lock_f = open(lock_path, "w")
+    fcntl.flock(lock_f, fcntl.LOCK_EX)
+    return lock_f
+
+
+def _atomic_write_json(path: str, data: Any) -> None:
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    fd, tmp = tempfile.mkstemp(prefix=".tmp_", suffix=".json", dir=os.path.dirname(path))
+    try:
+        with os.fdopen(fd, "w") as f:
+            json.dump(data, f, indent=2)
+        os.replace(tmp, path)
+    finally:
+        try:
+            if os.path.exists(tmp):
+                os.unlink(tmp)
+        except Exception:
+            pass
 
 
 @dataclass
@@ -351,12 +384,19 @@ def main():
     uw = UnusualWhalesClient(api_key=uw_key)
 
     tickers = [t.strip().upper() for t in str(args.tickers).split(",") if t.strip()]
-    results = rank_flow_candidates(uw=uw, tickers=tickers, limit=args.limit, top_n_per_ticker=args.top)
-
     out_path = os.path.join(base_dir, "logs", "uw_flow_candidates_latest.json")
-    os.makedirs(os.path.dirname(out_path), exist_ok=True)
-    with open(out_path, "w") as f:
-        json.dump(results, f, indent=2)
+    lock_f = _acquire_lock(os.path.join(base_dir, "logs", "locks", "uw_flow_candidate_scoring.lock"))
+    try:
+        results = rank_flow_candidates(
+            uw=uw, tickers=tickers, limit=args.limit, top_n_per_ticker=args.top
+        )
+        _atomic_write_json(out_path, results)
+    finally:
+        try:
+            if lock_f is not None:
+                lock_f.close()
+        except Exception:
+            pass
 
     print(out_path)
 
