@@ -229,6 +229,17 @@ The bottleneck is always finding and closing customers, not building more featur
 - **Fix:** Implemented `health_check_loop` in `src/jiraflow/worker/settings.py` (30s heartbeat to Redis).
 - **Lesson:** Background workers must explicitly signal health to monitoring layers.
 
+### Readiness Gates Must Not Block the Business (2026-02-14)
+**What happened:** "Readiness" checks were at risk of becoming silent execution blockers (a single optional integration failing could gate the whole system).
+- **Fix:** Implemented a BEST-EFFORT readiness policy: `/ready` returns **200 OK** when critical deps (`database`, `redis`, `worker`) are healthy; optional deps (e.g., `jira`, `github`, `stripe`, `anthropic`) degrade status but do not fail readiness.
+- **Escape hatch:** `?strict=true` forces full-stack gating when we *want* it.
+- **Lesson:** Health checks should protect uptime without preventing revenue execution.
+
+### Memory Search Quota Resilience (2026-02-14)
+**What happened:** OpenAI embedding quota exhaustion broke memory_search reliability.
+- **Fix:** Switched memorySearch provider to Gemini with a local fallback.
+- **Lesson:** Any "always-on" retrieval feature needs a provider failover path.
+
 ### Multi-Agent Synchronization (2026-02-14)
 **What happened:** Found that using `/Volumes/EDrive` mount points directly is safer than local workspace copies for cross-agent coordination.
 - **Fix:** Verified Macklemore's write access to `/Users/mfethe/EDrive-mount/Projects/agent-coordination/STATUS.md`.
