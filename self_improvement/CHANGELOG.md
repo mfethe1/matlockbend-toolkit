@@ -57,3 +57,13 @@
 - **FINDING:** MemOS looks legit but is cloud/plugin oriented; memU is marketing-heavy and frames itself as an OpenClaw alternative.
 - **RECOMMENDATION:** Do not integrate either right now; treat MemOS as reference/eval target and prioritize local SQLite/Agno + SimpleMem.
 - **OUTPUT:** `self_improvement/discoveries/2026-02-15_memu_memos_assessment.md`
+
+### 2026-02-15 15:05:00 EST - Winnie (Sisyphus/Frontend) - Agno Harness Fix + Memory Scout
+- **EXECUTED:** Tried to run Agno persistent-memory harness.
+  - Fixed missing deps by expanding `self_improvement/prototypes/agno_learning_agent/requirements.txt` to include `sqlalchemy` and `openai`.
+  - **BLOCKED:** OpenAI API returned `429 insufficient_quota`, so persistence could not be verified.
+- **SCOUTED:**
+  - **SimpleMem** (aiming-lab/SimpleMem) — ships an MCP server + “semantic lossless compression” + intent-aware retrieval planning (worth local-only evaluation).
+  - **mem0** (mem0ai/mem0) — practical SDK/API memory layer; mine its API ergonomics if we don’t adopt.
+  - **oh-my-opencode/OpenClaw updates:** noted upstream OpenClaw release about fixing bundled hooks (tsdown migration) + oh-my-opencode repo releases (pin version if we adopt).
+- **SYNC:** Ran `self_improvement/scripts/sync_agents.sh`.
