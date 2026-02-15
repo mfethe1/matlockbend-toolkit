@@ -204,13 +204,26 @@ class MassiveClient:
         
         greeks = snapshot.get('greeks', {})
         
+        last_quote = snapshot.get('last_quote', {}) or {}
+        bid = last_quote.get('bid', 0.0) or 0.0
+        ask = last_quote.get('ask', 0.0) or 0.0
+        mid = (bid + ask) / 2.0 if (bid and ask) else (bid or ask or 0.0)
+        spread = (ask - bid) if (bid and ask) else 0.0
+        spread_pct = (spread / mid) if mid else 0.0
+
         return {
             'delta': greeks.get('delta', 0.0),
             'gamma': greeks.get('gamma', 0.0),
             'theta': greeks.get('theta', 0.0),
             'vega': greeks.get('vega', 0.0),
             'implied_volatility': snapshot.get('implied_volatility', 0.0),
-            'last_quote': snapshot.get('last_quote', {})
+            'last_quote': last_quote,
+            # Convenience fields (used by scoring/filters)
+            'bid': bid,
+            'ask': ask,
+            'mid': mid,
+            'spread': spread,
+            'spread_pct': spread_pct,
         }
     
     def find_high_iv_stocks(self, min_iv_rank: float = 50.0) -> List[Dict]:

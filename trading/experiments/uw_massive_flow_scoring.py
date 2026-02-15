@@ -141,6 +141,19 @@ def iv_score(iv: float) -> float:
     return max(0.0, min(1.0, v))
 
 
+def spread_score(spread_pct: float) -> float:
+    """0..1 where 1 is tight spread. ~2% => good, 10% => bad."""
+    s = _to_float(spread_pct)
+    if s <= 0:
+        return 0.5  # unknown; neutral
+    if s <= 0.02:
+        return 1.0
+    if s >= 0.10:
+        return 0.0
+    # linear falloff between 2% and 10%
+    return max(0.0, 1.0 - (s - 0.02) / 0.08)
+
+
 def compute_score(*, c: FlowContract, greeks: Optional[Dict[str, Any]]) -> Tuple[float, Dict[str, float]]:
     parts: Dict[str, float] = {
         "premium": premium_score(c.total_premium),
@@ -152,18 +165,21 @@ def compute_score(*, c: FlowContract, greeks: Optional[Dict[str, Any]]) -> Tuple
     if greeks:
         parts["delta"] = delta_score(greeks.get("delta", 0.0))
         parts["iv"] = iv_score(greeks.get("implied_volatility", 0.0))
+        parts["spread"] = spread_score(greeks.get("spread_pct", 0.0))
     else:
         parts["delta"] = 0.0
         parts["iv"] = 0.0
+        parts["spread"] = 0.5
 
-    # Weights tuned for "interesting flow" rather than execution readiness.
+    # Weights tuned for "interesting flow" but with a small execution-quality penalty.
     weights = {
-        "premium": 0.35,
+        "premium": 0.33,
         "voi": 0.20,
         "sweep": 0.15,
         "opening": 0.10,
         "delta": 0.15,
-        "iv": 0.05,
+        "iv": 0.04,
+        "spread": 0.03,
     }
 
     score = sum(parts[k] * weights[k] for k in weights)
@@ -175,6 +191,12 @@ def main():
     parser.add_argument("--tickers", default="SPY,QQQ,COIN", help="comma-separated")
     parser.add_argument("--limit", type=int, default=25, help="UW flow alerts per ticker")
     parser.add_argument("--min_premium", type=float, default=25000.0, help="filter out tiny alerts")
+    parser.add_argument(
+        "--max_spread_pct",
+        type=float,
+        default=0.15,
+        help="drop contracts with (ask-bid)/mid above this (requires Massive quote)",
+    )
     parser.add_argument(
         "--lock-file",
         default=os.path.join(TRADING_DIR, "logs", "locks", "uw_massive_flow_scoring.lock"),
@@ -216,6 +238,9 @@ def main():
                         continue
 
                     greeks = massive.get_greeks(c.ticker, c.strike, c.expiry, c.option_type)
+                    if greeks and greeks.get("spread_pct", 0.0) and greeks["spread_pct"] > args.max_spread_pct:
+                        continue
+
                     score, parts = compute_score(c=c, greeks=greeks)
 
                     ranked.append(
