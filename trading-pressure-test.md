@@ -2866,3 +2866,180 @@ The composite oscillates between +0.08 (Iter 6 margin scare) and +0.38 (Iter 15 
 4. **Focus: API TESTING** (rotation — check for new data post-weekend-drop)
 
 #### Next Focus: **API TESTING** (post-drop market dynamics may reveal new patterns)
+
+---
+
+### Iteration 18 — NEW TOOL DISCOVERY + FUNDING REVERSAL ALERT (2026-02-15 10:49 ET)
+**Focus:** New tool discovery, live market snapshot, Hyperliquid funding reversal detection
+
+#### LIVE DATA SNAPSHOT (10:49 AM ET, Sunday Feb 15)
+
+| Signal | Value | Δ from Iter 17 (2hrs ago) |
+|--------|-------|--------------------------|
+| Crypto F&G | **8** (Extreme Fear) | Unchanged — 11th+ consecutive extreme |
+| BTC (Deribit) | **$69,004** | ↑ $145 from $68,859 (stabilizing after drop) |
+| DVOL | **50.9%** | ↓ from 51.0% (stable, vol spike absorbed) |
+| OKX Funding | **+0.0011%** (1.2% ann.) | ↓ from +0.0017% (retail longs unwinding) |
+| Hyperliquid Funding | **-0.0004%** (-0.4% ann.) | ⚠️ **FLIPPED NEGATIVE — FIRST TIME IN 18 ITERATIONS** |
+| Gate.io Funding | **+0.0069%** (7.5% ann.) | ↑ from +0.0056% (retail longs still building) |
+| Bitget Funding | **+0.0045%** (4.9% ann.) | ↑ from +0.0032% (retail longs building) |
+| Hyperliquid OI | **18,471 BTC** | ↓ 240 from 18,711 (deleveraging continues) |
+| Deribit P/C OI | **0.767** | Unchanged (call-heavy, bullish) |
+| Deribit Call OI | **237,795 BTC** | Stable |
+| Deribit Put OI | **182,404 BTC** | Stable |
+| CoinMetrics (Feb 14) | MVRV 1.271, +4,797 BTC inflow | No Feb 15 data yet |
+| BTC Hashrate | **1,183 EH/s** | ↑ from 1,041 — **NEW ALL-TIME HIGH** |
+
+#### 🔴 CRITICAL: HYPERLIQUID FUNDING FLIPPED NEGATIVE
+
+For the first time across all 18 iterations, Hyperliquid DeFi funding has gone negative (-0.0004%). This is significant because Hyperliquid has been the most stable anchor in our 5-venue gradient — consistently near-zero or mildly positive. The flip means:
+
+1. **DeFi-native traders (sophisticated) are now net SHORT** for the first time
+2. **CeFi retail (Gate.io +0.0069%, Bitget +0.0045%) remains net LONG**
+3. **This creates the EXACT inverse of what we want to see** — smart money short, dumb money long
+
+```
+FUNDING GRADIENT (Iter 18):
+  Deribit (Inst):     ~0.00%     →  Neutral
+  Hyperliquid (DeFi): -0.0004%   →  ⚠️ SHORT for first time
+  OKX (Retail):       +0.0011%   →  Mild long (declining)
+  Gate.io (Retail):   +0.0069%   →  Strong long (rising!)
+  Bitget (Retail):    +0.0045%   →  Moderate long (rising)
+
+  CeFi retail avg: +0.0042% (longs building)
+  DeFi/Inst avg:   -0.0002% (shorts building)
+  Gradient: +0.44 bps (CeFi long, DeFi short — DIVERGENCE)
+```
+
+**This is a SHORT-TERM BEARISH signal.** When DeFi natives flip short while CeFi retail builds longs, it historically resolves by flushing the retail longs. The $1,400 drop in Iter 17 may have been the first wave, not the full flush.
+
+#### NEW APIS DISCOVERED & CONFIRMED LIVE
+
+| API | Status | Key Finding | Alpha Signal |
+|-----|--------|-------------|-------------|
+| **Mobula** | ✅ FREE, NO KEY | BTC $68,857, 1m change: **-27.7%**, 1y: **-29.5%** | Broader time horizon data — BTC down nearly 30% from 1-month ago! |
+| **CoinRanking** | ✅ FREE, NO KEY | BTC data confirmed | Backup pricing source |
+| **Tardis.dev** | 🟡 59 exchanges tracked, needs key | Historical order book data across 59 venues | Premium backtesting data |
+| **Coinalyze** | ❌ Needs API key | Aggregate OI across exchanges | Would be valuable for cross-exchange OI |
+| **CryptoQuant** | ❌ Needs API key | On-chain analytics | Alternative to CoinMetrics |
+| **Arkham Intelligence** | ❌ 401 Unauthorized | Entity-labeled on-chain data | Whale tracking |
+
+#### 🔑 MOBULA INSIGHT: BTC -27.7% IN 30 DAYS
+
+This context was MISSING from our analysis. We've been tracking BTC at $69-70K and noting it's "holding" — but Mobula reveals the broader picture:
+
+- **1 hour:** -0.08% (flat)
+- **24 hours:** -1.19% (mild red)
+- **7 days:** -2.70% (drifting down)
+- **30 days:** -27.69% (**CRASH — BTC was ~$95K a month ago**)
+- **1 year:** -29.46% (**Lower than a year ago**)
+
+**This completely reframes the analysis.** BTC didn't just "dip to $69K" — it CRASHED 28% from ~$95K in a month. The extreme F&G reading of 8 now makes perfect sense. This isn't irrational fear — the market has been in a severe drawdown.
+
+**Impact on composite:** The "contrarian bullish" thesis from F&G=8 is weakened. Extreme fear during a -28% crash isn't contrarian — it's rational. The contrarian signal only works when fear is disproportionate to price action. Here, fear is proportionate.
+
+However: MVRV at 1.27, insider buying elevated, and exchange outflows still suggest medium-term value. The 30-day crash may be overdone even if the fear is justified.
+
+#### REVISED COMPOSITE (Adjusting for crash context)
+
+```
+LAYER  | SIGNAL      | READING                         | SCORE  | WEIGHT
+-------|-------------|--------------------------------|--------|-------
+  1    | F&G         | 8 (justified by -28% crash)    | +0.40  | 0.10  ← HALVED (fear is rational)
+  2    | Insiders    | 137 purchases/wk               | +0.50  | 0.12
+  3    | Yield Curve | -59bps inverted                | -1.00  | 0.08
+  4    | UW Premium  | +$32M net bullish (Fri)        | +0.60  | 0.15
+  5    | UW Delta    | +2.57M cumulative              | +0.70  | 0.05
+  6    | Funding     | DeFi SHORT, CeFi LONG (bad)    | -0.30  | 0.10  ← FLIPPED BEARISH
+  7    | Deribit PC  | 0.767 (call-heavy)             | +0.50  | 0.05
+  8    | DVOL        | 50.9% (elevated post-spike)    | -0.10  | 0.05
+  9    | Ex Flow     | +4,797 BTC (Feb 14 inflow)     | -0.30  | 0.07
+ 10    | MVRV        | 1.271 (cheap)                  | +0.50  | 0.10
+ 11    | Mobula 30d  | -27.7% (severe drawdown)       | -0.40  | 0.08  ← NEW
+ 12    | Hashrate    | 1,183 EH/s (ATH)               | +0.40  | 0.05
+
+COMPOSITE = 0.40×0.10 + 0.50×0.12 + (-1.0)×0.08 + 0.60×0.15 + 0.70×0.05
+          + (-0.30)×0.10 + 0.50×0.05 + (-0.10)×0.05 + (-0.30)×0.07
+          + 0.50×0.10 + (-0.40)×0.08 + 0.40×0.05
+          = 0.040 + 0.060 - 0.080 + 0.090 + 0.035
+          - 0.030 + 0.025 - 0.005 - 0.021
+          + 0.050 - 0.032 + 0.020
+          = +0.152
+
+VERDICT: NEUTRAL-TO-ACCUMULATE @ 0.75x sizing (DOWN from +0.253 @ 1.0x)
+  5/12 bullish, 5/12 bearish, 2/12 near-neutral
+  KEY DOWNGRADE: F&G contrarian signal halved (fear justified by -28% crash)
+  KEY DOWNGRADE: Funding gradient flipped (DeFi short, CeFi retail long)
+  STRONGEST BULL: UW equity options flow (institutional put-selling)
+  STRONGEST BEAR: Yield curve inversion + 30-day crash momentum
+```
+
+**+0.152 is the second-lowest composite reading across all 18 iterations** (only Iter 6 at +0.080 was lower, during the margin spike). The crash context from Mobula and the HL funding flip are material downgrades.
+
+#### REVISED MONDAY PLAYBOOK v3
+
+```
+═══════════════════════════════════════════════════════
+        MONDAY TRADING PLAYBOOK v3 (Feb 17, 2026)
+        Updated: Feb 15 10:49 ET (crash context added)
+═══════════════════════════════════════════════════════
+
+REGIME: NEUTRAL-CAUTIOUS | Composite +0.152 | SIZING: 0.75x
+
+⚠️ MAJOR REVISION: BTC crashed -28% in 30 days ($95K→$69K).
+Fear at F&G=8 is RATIONAL, not contrarian. DeFi natives now net
+short while CeFi retail builds longs — wrong-way positioning.
+
+SCENARIO A — BTC HOLDS $68K, HL FUNDING NORMALIZES:
+  → Cautious accumulation at 0.75x
+  → Entry: Only after HL funding returns to ≥0
+  → Stop: -5% ($65.5K)
+  → Target: $73K (short-term bounce, not full recovery)
+
+SCENARIO B — BTC BREAKS $68K, CeFi RETAIL FLUSH:
+  → STAND ASIDE until Gate.io/Bitget funding goes negative
+  → This confirms retail longs have been liquidated
+  → Re-enter after flush completes (repeat Iter 15 pattern)
+
+SCENARIO C — BTC RECLAIMS $71K+ WITH VOLUME:
+  → Short squeeze on HL shorts possible
+  → Accumulate at 1.0x if funding normalizes
+  → Watch for DeFi-CeFi convergence to zero
+
+EQUITY (SPY):
+  → UW put-selling thesis still strongest signal (+$32M net bullish)
+  → SPY below max pain ($686) → gravitational pull up
+  → Size equity positions at 1.0x (stronger signal than crypto)
+═══════════════════════════════════════════════════════
+```
+
+#### 18-ITERATION COMPOSITE EVOLUTION
+
+```
+Iter | Time  | Composite | BTC Price | Key Event
+-----|-------|-----------|-----------|----------------------------------
+  2  | 02:49 | +0.215    | $69,371   | First live data
+  6  | 10:49 | +0.080    | $69,822   | Margin spike (LOWEST)
+ 10  | 18:49 | +0.317    | $69,803   | UW premium divergence
+ 15  | 04:49 | +0.382    | $70,435   | Funding capitulation (HIGHEST)
+ 17  | 08:49 | +0.253    | $68,859   | BTC -2%, vol spike
+ 18  | 10:49 | +0.152    | $69,004   | Crash context + HL flip (2nd LOWEST)
+```
+
+#### TOTAL ENDPOINT COUNT
+
+| Category | Count | New This Iter |
+|----------|-------|---------------|
+| Free live endpoints | **32** | +2 (Mobula, CoinRanking) |
+| Keyed live endpoints | **7** | 0 |
+| Total usable | **39** (corrected — some prior counts included stale) | |
+| Signal layers | **12** | +1 (Mobula 30d momentum) |
+| Named strategies | **7** | 0 |
+
+#### PRIORITY FOR NEXT ITERATION
+1. **Track HL funding** — does it stay negative or normalize? This is THE signal to watch
+2. **Check if Feb 15 CoinMetrics data appears** — exchange flow direction critical
+3. **Pull Mobula ETH + alts** for broader market crash context
+4. **Focus: CROSS-TOOL CORRELATION** (validate the DeFi-vs-CeFi funding divergence as predictive signal)
+
+#### Next Focus: **CROSS-TOOL CORRELATION** (DeFi funding flip as leading indicator)
