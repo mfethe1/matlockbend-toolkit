@@ -21,6 +21,7 @@ import argparse
 import json
 import math
 import os
+import tempfile
 from dataclasses import dataclass
 from datetime import datetime
 from typing import Any, Dict, List, Optional, Tuple
@@ -35,6 +36,7 @@ sys.path.append(TRADING_DIR)
 from massive_client import MassiveClient
 from unusual_whales import UnusualWhalesClient
 from utils.env import load_simple_env_files
+from utils.lock import LockBusy, file_lock
 from config import config
 
 
@@ -173,6 +175,11 @@ def main():
     parser.add_argument("--tickers", default="SPY,QQQ,COIN", help="comma-separated")
     parser.add_argument("--limit", type=int, default=25, help="UW flow alerts per ticker")
     parser.add_argument("--min_premium", type=float, default=25000.0, help="filter out tiny alerts")
+    parser.add_argument(
+        "--lock-file",
+        default=os.path.join(TRADING_DIR, "logs", "locks", "uw_massive_flow_scoring.lock"),
+        help="prevent overlapping runs",
+    )
     args = parser.parse_args()
 
     # Load local envs if present (without overriding existing env).
@@ -197,51 +204,72 @@ def main():
 
     ranked: List[Dict[str, Any]] = []
 
-    for t in tickers:
-        flow = uw.get_options_flow(t, limit=args.limit)
-        for tr in flow:
-            c = parse_flow_trade(tr)
-            if not c:
-                continue
-            if c.total_premium < args.min_premium:
-                continue
+    try:
+        with file_lock(args.lock_file):
+            for t in tickers:
+                flow = uw.get_options_flow(t, limit=args.limit)
+                for tr in flow:
+                    c = parse_flow_trade(tr)
+                    if not c:
+                        continue
+                    if c.total_premium < args.min_premium:
+                        continue
 
-            greeks = massive.get_greeks(c.ticker, c.strike, c.expiry, c.option_type)
-            score, parts = compute_score(c=c, greeks=greeks)
+                    greeks = massive.get_greeks(c.ticker, c.strike, c.expiry, c.option_type)
+                    score, parts = compute_score(c=c, greeks=greeks)
 
-            ranked.append(
-                {
-                    "ticker": c.ticker,
-                    "expiry": c.expiry,
-                    "strike": c.strike,
-                    "option_type": c.option_type,
-                    "total_premium": c.total_premium,
-                    "volume_oi_ratio": c.volume_oi_ratio,
-                    "trade_count": c.trade_count,
-                    "has_sweep": c.has_sweep,
-                    "all_opening_trades": c.all_opening_trades,
-                    "greeks": greeks,
-                    "score": score,
-                    "score_parts": parts,
-                    "raw": c.raw,
-                }
+                    ranked.append(
+                        {
+                            "ticker": c.ticker,
+                            "expiry": c.expiry,
+                            "strike": c.strike,
+                            "option_type": c.option_type,
+                            "total_premium": c.total_premium,
+                            "volume_oi_ratio": c.volume_oi_ratio,
+                            "trade_count": c.trade_count,
+                            "has_sweep": c.has_sweep,
+                            "all_opening_trades": c.all_opening_trades,
+                            "greeks": greeks,
+                            "score": score,
+                            "score_parts": parts,
+                            "raw": c.raw,
+                        }
+                    )
+
+            ranked.sort(key=lambda x: x["score"], reverse=True)
+
+            out = {
+                "ts": datetime.now().isoformat(),
+                "tickers": tickers,
+                "limit": args.limit,
+                "min_premium": args.min_premium,
+                "top": ranked[:25],
+                "count_considered": len(ranked),
+            }
+
+            out_path = os.path.join(TRADING_DIR, "logs", "flow_scoring_latest.json")
+            os.makedirs(os.path.dirname(out_path), exist_ok=True)
+
+            # Atomic write to avoid partial/corrupt JSON on interruption.
+            fd, tmp_path = tempfile.mkstemp(
+                prefix="flow_scoring_",
+                suffix=".json",
+                dir=os.path.dirname(out_path),
             )
+            try:
+                with os.fdopen(fd, "w") as f:
+                    json.dump(out, f, indent=2, default=str)
+                os.replace(tmp_path, out_path)
+            finally:
+                try:
+                    if os.path.exists(tmp_path):
+                        os.unlink(tmp_path)
+                except Exception:
+                    pass
 
-    ranked.sort(key=lambda x: x["score"], reverse=True)
-
-    out = {
-        "ts": datetime.now().isoformat(),
-        "tickers": tickers,
-        "limit": args.limit,
-        "min_premium": args.min_premium,
-        "top": ranked[:25],
-        "count_considered": len(ranked),
-    }
-
-    out_path = os.path.join(TRADING_DIR, "logs", "flow_scoring_latest.json")
-    os.makedirs(os.path.dirname(out_path), exist_ok=True)
-    with open(out_path, "w") as f:
-        json.dump(out, f, indent=2, default=str)
+    except LockBusy:
+        print(f"Lock busy; another run is active: {args.lock_file}")
+        return
 
     # flush metrics
     try:
