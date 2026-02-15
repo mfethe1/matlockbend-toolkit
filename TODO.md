@@ -20,3 +20,8 @@
 - [ ] **PyLoom (TengHu/pyloom)**: Event-sourcing approach to LLM apps/agents; could map cleanly to our trajectories + replay/time-travel debugging.
 - [ ] **mcp-agent (lastmile-ai/mcp-agent)**: Lightweight patterns for agents over MCP servers with persistent state; candidate reference for “tool mesh” + external-signal handling.
 - [ ] **Microsoft Agent Framework (checkpoint/resume tutorials + samples)**: Strong, practical checkpoint/resume semantics we can mirror (super-step boundaries, storage adapters).
+- [ ] **context-llemur (jerpint/context-llemur)**: Git-based, portable context repo + MCP server; branch/explore/integrate workflow for "memory with rollback".
+- [ ] **Letta Context Repositories**: Git-versioned agent context + shared memory across parallel conversations; patterns we can steal even if we don’t adopt Letta.
+- [ ] **Zep / Graphiti**: Temporal knowledge-graph memory (relationship + time-aware retrieval) for long-running agents; can complement pgvector.
+- [ ] **Cognee (topoteretes/cognee)**: ECL pipelines that build graph+vector memory via add/cognify/memify; good ingestion and modular memory blocks.
+- [ ] **Single-file BM25 Transcript Search MCP** (Eric Tramel blog): Minimal-deps MCP server indexing JSONL transcripts with debounced reindex; strong pattern for our local session-log search.
