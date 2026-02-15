@@ -1,252 +1,195 @@
-"""UnusualWhales flow -> feature extraction -> ticker scoring.
+"""UW Flow Scoring Experiment
 
-Goal
-- Turn raw UW flow alerts into a small set of interpretable features.
-- Produce a simple, debuggable score per ticker (not a black box).
+Goal: turn UnusualWhales flow alerts into a lightweight, repeatable scoring artifact
+suitable for feeding into later strike/structure selection.
+
+Outputs:
+- JSON: ranked tickers + features
+- Markdown: short human-readable summary
+
+This is intentionally small and dependency-free (no pandas).
 
 Run:
-  python trading/experiments/uw_flow_scoring.py --tickers SPY,QQQ,COIN --limit 200
+  python -m trading.experiments.uw_flow_scoring --min-premium 50000 --top 12 --out /path
 
-Env:
-  UNUSUAL_WHALES_API_KEY (or UNUSUALWHALES_API_KEY / UNUSUAL_WHALES_KEY)
-
-Notes
-- This is intentionally conservative: we only use fields we've observed in v3 payloads.
-- Any missing/unknown field is treated as 0 / skipped.
 """
 
 from __future__ import annotations
 
 import argparse
 import json
+import math
 import os
-import sys
 from dataclasses import dataclass, asdict
 from datetime import datetime
-from typing import Any
+from pathlib import Path
+from typing import Any, Dict, List, Tuple
 
-# Allow local imports when running from repo root
-_repo_root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-if _repo_root not in sys.path:
-    sys.path.append(_repo_root)
-
-from unusual_whales import UnusualWhalesClient  # noqa: E402
-from massive_client import MassiveClient  # noqa: E402
-from utils.env import load_simple_env_files  # noqa: E402
-
-
-def _to_float(v: Any, default: float = 0.0) -> float:
-    if v is None:
-        return default
-    if isinstance(v, (int, float)):
-        return float(v)
-    try:
-        return float(str(v).replace(",", "").strip())
-    except (TypeError, ValueError):
-        return default
-
-
-def _to_int(v: Any, default: int = 0) -> int:
-    return int(round(_to_float(v, default=float(default))))
+from trading.config import TradingConfig
+from trading.unusual_whales import UnusualWhalesClient
 
 
 @dataclass
-class FlowFeatures:
+class FlowCandidate:
     ticker: str
-    n: int
-
-    call_count: int
-    put_count: int
-
-    call_premium: float
-    put_premium: float
+    whale_trade_count: int
+    confirmation_score: float
+    sentiment: str
+    confidence: float
     net_premium: float
-
-    ask_premium: float
-    bid_premium: float
-    ask_ratio: float
-
-    avg_dte: float
+    bullish_volume: float
+    bearish_volume: float
+    total_trades_analyzed: int
+    composite_score: float
 
 
-def extract_features(ticker: str, trades: list[dict]) -> FlowFeatures:
-    call_count = put_count = 0
-    call_premium = put_premium = 0.0
-    ask_prem = bid_prem = 0.0
-    dtes: list[float] = []
-
-    for tr in trades:
-        opt_type = str(tr.get("type") or tr.get("option_type") or "").upper()
-
-        prem = _to_float(tr.get("total_premium"), 0.0)
-        if prem == 0.0:
-            prem = _to_float(tr.get("premium"), 0.0)
-
-        ask_prem += _to_float(tr.get("total_ask_side_prem"), 0.0)
-        bid_prem += _to_float(tr.get("total_bid_side_prem"), 0.0)
-
-        # dte appears as: dte / days_to_expiration / expiration_date, depending on endpoint version
-        dte = tr.get("dte")
-        if dte is None:
-            dte = tr.get("days_to_expiration")
-        if dte is not None:
-            dtes.append(_to_float(dte, 0.0))
-
-        if opt_type == "CALL":
-            call_count += 1
-            call_premium += prem
-        elif opt_type == "PUT":
-            put_count += 1
-            put_premium += prem
-
-    n = len(trades)
-    net_premium = call_premium - put_premium
-    total_side = ask_prem + bid_prem
-    ask_ratio = (ask_prem / total_side) if total_side else 0.0
-    avg_dte = (sum(dtes) / len(dtes)) if dtes else 0.0
-
-    return FlowFeatures(
-        ticker=ticker,
-        n=n,
-        call_count=call_count,
-        put_count=put_count,
-        call_premium=call_premium,
-        put_premium=put_premium,
-        net_premium=net_premium,
-        ask_premium=ask_prem,
-        bid_premium=bid_prem,
-        ask_ratio=ask_ratio,
-        avg_dte=avg_dte,
-    )
+def _now_iso() -> str:
+    return datetime.now().astimezone().isoformat(timespec="seconds")
 
 
-def score(features: FlowFeatures, *, price_change_pct: float | None) -> dict:
-    """Simple scoring function.
+def _safe_ticker(raw: Any) -> str:
+    if raw is None:
+        return ""
+    return str(raw).upper().strip()
 
-    Interpretation
-    - Positive score => flow skew bullish
-    - Negative score => flow skew bearish
 
-    Components (kept small and readable):
-    - premium_component: signed by net_premium, log-scaled
-    - ask_component: how aggressively it prints at ask vs bid
-    - put_call_component: puts dominating counts slightly penalizes
-    - contrarian_component: if price up but net_premium bearish, boost magnitude (possible fade setup)
-    """
+def _composite_score(confirmation_score: float, whale_trade_count: int) -> float:
+    # Keep it dead-simple and monotonic.
+    # confirmation_score is already roughly 0-100.
+    # Add a small bump for repeated whale prints.
+    return float(confirmation_score + (math.log1p(max(0, whale_trade_count)) * 4.0))
 
-    import math
 
-    net = features.net_premium
-    premium_component = 0.0
-    if net != 0:
-        premium_component = math.copysign(math.log10(1 + abs(net)), net)
+def rank_from_whale_trades(
+    client: UnusualWhalesClient,
+    *,
+    min_premium: float,
+    top: int,
+) -> Tuple[List[FlowCandidate], Dict[str, Any]]:
+    whale_trades = client.get_whale_trades(min_premium=min_premium)
 
-    ask_component = (features.ask_ratio - 0.5) * 2.0  # [-1, 1]
+    counts: Dict[str, int] = {}
+    for t in whale_trades:
+        ticker = _safe_ticker(t.get("ticker") or t.get("ticker_symbol") or t.get("symbol"))
+        if not ticker:
+            continue
+        counts[ticker] = counts.get(ticker, 0) + 1
 
-    pc = features.put_count
-    cc = features.call_count
-    put_call_component = 0.0
-    if (pc + cc) > 0:
-        put_call_component = (cc - pc) / (pc + cc)  # [-1, 1]
+    ranked = sorted(counts.items(), key=lambda kv: kv[1], reverse=True)[: max(1, top)]
 
-    contrarian_component = 0.0
-    if price_change_pct is not None and abs(price_change_pct) >= 0.5:
-        # If price is up but flow is bearish, we consider it a stronger signal (and vice versa)
-        if price_change_pct > 0 and net < 0:
-            contrarian_component = -0.75
-        elif price_change_pct < 0 and net > 0:
-            contrarian_component = 0.75
+    out: List[FlowCandidate] = []
+    for ticker, trade_count in ranked:
+        sentiment = client.analyze_flow_sentiment(ticker)
+        score = float(client.get_confirmation_score(ticker))
+        composite = _composite_score(score, trade_count)
+        out.append(
+            FlowCandidate(
+                ticker=ticker,
+                whale_trade_count=int(trade_count),
+                confirmation_score=round(score, 2),
+                sentiment=str(sentiment.get("sentiment", "NEUTRAL")),
+                confidence=round(float(sentiment.get("confidence", 0.0)), 4),
+                net_premium=round(float(sentiment.get("net_premium", 0.0)), 2),
+                bullish_volume=round(float(sentiment.get("bullish_volume", 0.0)), 2),
+                bearish_volume=round(float(sentiment.get("bearish_volume", 0.0)), 2),
+                total_trades_analyzed=int(sentiment.get("total_trades", 0) or 0),
+                composite_score=round(float(composite), 2),
+            )
+        )
 
-    total = (
-        1.25 * premium_component
-        + 0.75 * ask_component
-        + 0.5 * put_call_component
-        + contrarian_component
-    )
+    out.sort(key=lambda c: c.composite_score, reverse=True)
 
-    return {
-        "ticker": features.ticker,
-        "score": float(total),
-        "components": {
-            "premium": float(premium_component),
-            "ask": float(ask_component),
-            "put_call": float(put_call_component),
-            "contrarian": float(contrarian_component),
-        },
-        "price_change_pct": price_change_pct,
+    meta = {
+        "generated_at": _now_iso(),
+        "min_premium": min_premium,
+        "top": top,
+        "whale_trades_returned": len(whale_trades),
+        "unique_tickers": len(counts),
     }
+
+    return out, meta
+
+
+def write_artifacts(
+    candidates: List[FlowCandidate],
+    meta: Dict[str, Any],
+    *,
+    out_dir: Path,
+    tag: str,
+):
+    out_dir.mkdir(parents=True, exist_ok=True)
+
+    json_path = out_dir / f"{tag}_uw_flow_scoring.json"
+    md_path = out_dir / f"{tag}_uw_flow_scoring.md"
+
+    payload = {
+        "meta": meta,
+        "candidates": [asdict(c) for c in candidates],
+    }
+
+    json_path.write_text(json.dumps(payload, indent=2, sort_keys=True) + "\n")
+
+    lines = []
+    lines.append(f"# UW Flow Scoring (Experiment) — {tag}")
+    lines.append("")
+    lines.append(f"Generated: `{meta['generated_at']}`")
+    lines.append(f"Params: min_premium=${meta['min_premium']:,} | top={meta['top']}")
+    lines.append(f"Whale trades fetched: {meta['whale_trades_returned']} | Unique tickers: {meta['unique_tickers']}")
+    lines.append("")
+
+    if not candidates:
+        lines.append("No candidates returned (API empty or error).")
+    else:
+        lines.append("## Ranked candidates")
+        lines.append("")
+        for i, c in enumerate(candidates, 1):
+            lines.append(
+                f"{i}. **{c.ticker}** | composite={c.composite_score} | confirm={c.confirmation_score} | whale_ct={c.whale_trade_count} | sentiment={c.sentiment} (conf={c.confidence}) | net_prem={c.net_premium}"
+            )
+
+        lines.append("")
+        lines.append("## Notes")
+        lines.append("- `confirmation_score` comes from `UnusualWhalesClient.get_confirmation_score()`.")
+        lines.append("- `composite_score = confirmation_score + 4*log1p(whale_trade_count)` (simple bump for repeated prints).")
+        lines.append("- This does *not* choose strikes/structures yet; it is meant to be an input to Massive chain selection next.")
+
+    md_path.write_text("\n".join(lines) + "\n")
+
+    return str(md_path), str(json_path)
 
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--tickers", default="SPY,QQQ,COIN", help="Comma-separated")
-    ap.add_argument("--limit", type=int, default=200)
-    ap.add_argument("--out", default=None, help="Optional JSON path")
+    ap.add_argument("--min-premium", type=float, default=50000)
+    ap.add_argument("--top", type=int, default=12)
+    ap.add_argument("--out", type=str, required=True)
+    ap.add_argument(
+        "--tag",
+        type=str,
+        default=None,
+        help="Prefix for artifact filenames (e.g., 2100). Defaults to HH00.",
+    )
+
     args = ap.parse_args()
 
-    # Load local envs if present (without overriding existing env)
-    trading_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-    load_simple_env_files([
-        os.path.join(trading_dir, ".env"),
-        os.path.expanduser("~/.openclaw/trading.env"),
-    ])
+    tag = args.tag or datetime.now().strftime("%H00")
+    out_dir = Path(args.out).expanduser().resolve()
 
-    uw_key = (
-        os.getenv("UNUSUAL_WHALES_API_KEY")
-        or os.getenv("UNUSUALWHALES_API_KEY")
-        or os.getenv("UNUSUAL_WHALES_KEY")
-    )
-    massive_key = os.getenv("MASSIVE_API_KEY")
+    cfg = TradingConfig()
+    client = UnusualWhalesClient(api_key=cfg.unusual_whales_api_key)
 
-    if not uw_key:
-        raise SystemExit("Missing UNUSUAL_WHALES_API_KEY")
+    candidates, meta = rank_from_whale_trades(client, min_premium=args.min_premium, top=args.top)
 
-    uw = UnusualWhalesClient(api_key=uw_key)
-    massive = MassiveClient(api_key=massive_key) if massive_key else None
+    md_path, json_path = write_artifacts(candidates, meta, out_dir=out_dir, tag=tag)
 
-    tickers = [t.strip().upper() for t in args.tickers.split(",") if t.strip()]
-
-    rows: list[dict] = []
-    for t in tickers:
-        trades = uw.get_options_flow(t, limit=args.limit)
-
-        price_change_pct = None
-        if massive is not None:
-            q = massive.get_stock_quote(t)
-            if q and q.get("day"):
-                c = _to_float(q["day"].get("c"), 0.0)
-                o = _to_float(q["day"].get("o"), 0.0)
-                price_change_pct = ((c - o) / o) * 100 if o else 0.0
-
-        feats = extract_features(t, trades)
-        sc = score(feats, price_change_pct=price_change_pct)
-
-        rows.append({
-            "features": asdict(feats),
-            "score": sc,
-        })
-
-    out = {
-        "ts": datetime.now().isoformat(),
-        "tickers": tickers,
-        "limit": args.limit,
-        "rows": rows,
-    }
-
-    if args.out:
-        os.makedirs(os.path.dirname(args.out), exist_ok=True)
-        with open(args.out, "w") as f:
-            json.dump(out, f, indent=2)
-        print(f"Wrote: {args.out}")
-    else:
-        print(json.dumps(out, indent=2))
-
+    # Best-effort: flush http metrics if enabled.
     try:
-        uw.flush_metrics()
-        if massive is not None:
-            massive.flush_metrics()
+        client.flush_metrics()
     except Exception:
         pass
+
+    print(f"Wrote: {md_path}")
+    print(f"Wrote: {json_path}")
 
 
 if __name__ == "__main__":
