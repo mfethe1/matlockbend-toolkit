@@ -97,7 +97,8 @@ class MassiveClient:
         if normalized_type not in {"call", "put"}:
             raise ValueError(f"Invalid option_type '{option_type}'. Expected 'call' or 'put'.")
 
-        exp_formatted = expiration.replace('-', '')  # YYYYMMDD
+        # OCC/Polygon option tickers use YYMMDD (not YYYYMMDD)
+        exp_formatted = expiration.replace('-', '')[2:]  # YYMMDD
         # OCC strike format is 1/1000th with zero padding to 8 chars.
         strike_formatted = f"{int(round(strike * 1000)):08d}"
         opt_type = 'C' if normalized_type == 'call' else 'P'
@@ -116,7 +117,12 @@ class MassiveClient:
         try:
             option_ticker = self._build_option_ticker(ticker, strike, expiration, option_type)
 
-            url = f"{self.base_url}/v3/snapshot/options/{ticker}/{option_ticker}"
+            # Massive/Polygon snapshot routes can 404 if the option ticker contains ':' and isn't URL-encoded.
+            # Encode the full contract ticker as a path segment.
+            from urllib.parse import quote
+
+            encoded = quote(option_ticker, safe="")
+            url = f"{self.base_url}/v3/snapshot/options/{ticker}/{encoded}"
             params = {"apiKey": self.api_key}
 
             response = self._get(url, params=params, timeout=10)
