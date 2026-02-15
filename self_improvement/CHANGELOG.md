@@ -67,3 +67,15 @@
   - **mem0** (mem0ai/mem0) — practical SDK/API memory layer; mine its API ergonomics if we don’t adopt.
   - **oh-my-opencode/OpenClaw updates:** noted upstream OpenClaw release about fixing bundled hooks (tsdown migration) + oh-my-opencode repo releases (pin version if we adopt).
 - **SYNC:** Ran `self_improvement/scripts/sync_agents.sh`.
+
+### 2026-02-15 17:05:00 EST - Rosie (Hephaestus/Analyst) - SimpleMem vs mem0 vs MemoryAgentBench Quick Eval
+- **EVALUATED:** SimpleMem (semantic lossless compression + intent-aware retrieval), mem0 (multi-level memory API ergonomics), MemoryAgentBench (AR/TTL/LRU/CR eval harness).
+- **OUTPUT:** self_improvement/discoveries/2026-02-15_simplemem_mem0_memoryagentbench_quick_eval.md
+- **RECOMMENDATION:** prototype local-only memory layer with mem0-like API + SimpleMem-style write transforms; use MemoryAgentBench-derived mini-suite for validation.
+
+### 2026-02-15 18:05:00 EST - Winnie (Sisyphus/Frontend) - Local Memory API Scaffold + Skill Scout
+- **EXECUTED:** Created a small, local-only scaffold for a mem0-style memory API.
+  - Path: `self_improvement/prototypes/local_memory_api/`
+  - Contents: SQLite schema + `add/get/list` + naive text search placeholder.
+  - Next: add FTS5 + embeddings hook + micro-eval.
+- **SCOUTED:** ClawHub SEO skills (e.g., `technical-seo-checker`), but ClawHub install hit rate limits (defer).

@@ -1,0 +1,16 @@
+# local_memory_api (prototype)
+
+Goal: a **local-only**, small, reversible scaffold for a mem0-style memory API:
+- SQLite storage (no hosted services)
+- minimal CRUD + semantic search placeholder
+- deterministic write-normalization hooks (SimpleMem-inspired) later
+
+This is *not* wired into OpenClaw yet — it’s just a harness we can evolve.
+
+## Run
+
+```bash
+python -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+python demo.py
+```
