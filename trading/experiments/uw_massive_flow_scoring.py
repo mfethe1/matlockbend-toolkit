@@ -1,0 +1,257 @@
+"""UW flow → feature extraction → Massive greeks → simple trade-candidate scoring.
+
+Goal: produce a small, *explainable* ranked list of contracts from UnusualWhales
+flow alerts, enriched with Massive snapshot greeks/IV.
+
+Design notes:
+- We intentionally avoid any "magic" ML; scores are linear and debuggable.
+- This is a prototype: it should run in <1 minute for a handful of tickers.
+- Secrets must come from env (trading/.env or ~/.openclaw/trading.env).
+
+Run:
+  python3 trading/experiments/uw_massive_flow_scoring.py --tickers SPY,QQQ --limit 20
+
+Outputs:
+- trading/logs/flow_scoring_latest.json
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import math
+import os
+from dataclasses import dataclass
+from datetime import datetime
+from typing import Any, Dict, List, Optional, Tuple
+
+# Local imports (allow running from repo root or trading/)
+import sys
+
+THIS_DIR = os.path.dirname(os.path.abspath(__file__))
+TRADING_DIR = os.path.dirname(THIS_DIR)
+sys.path.append(TRADING_DIR)
+
+from massive_client import MassiveClient
+from unusual_whales import UnusualWhalesClient
+from utils.env import load_simple_env_files
+from config import config
+
+
+def _to_float(v: Any, default: float = 0.0) -> float:
+    if v is None:
+        return default
+    if isinstance(v, (int, float)):
+        return float(v)
+    try:
+        return float(str(v).replace(",", "").strip())
+    except (TypeError, ValueError):
+        return default
+
+
+@dataclass
+class FlowContract:
+    ticker: str
+    expiry: str
+    strike: float
+    option_type: str  # 'call'|'put'
+    total_premium: float
+    total_bid_side_prem: float
+    total_ask_side_prem: float
+    volume_oi_ratio: float
+    trade_count: float
+    has_sweep: bool
+    all_opening_trades: bool
+    raw: Dict[str, Any]
+
+
+def parse_flow_trade(trade: Dict[str, Any]) -> Optional[FlowContract]:
+    ticker = (trade.get("ticker") or trade.get("ticker_symbol") or "").upper().strip()
+    expiry = str(trade.get("expiry") or trade.get("expiration") or "").strip()
+    strike = _to_float(trade.get("strike"), default=0.0)
+
+    opt_type = str(trade.get("type") or trade.get("option_type") or "").lower().strip()
+    if opt_type not in {"call", "put"}:
+        # Some payloads might include 'C'/'P'
+        if opt_type in {"c", "call"}:
+            opt_type = "call"
+        elif opt_type in {"p", "put"}:
+            opt_type = "put"
+
+    if not ticker or not expiry or strike <= 0 or opt_type not in {"call", "put"}:
+        return None
+
+    return FlowContract(
+        ticker=ticker,
+        expiry=expiry,
+        strike=strike,
+        option_type=opt_type,
+        total_premium=_to_float(trade.get("total_premium") or trade.get("premium"), default=0.0),
+        total_bid_side_prem=_to_float(trade.get("total_bid_side_prem"), default=0.0),
+        total_ask_side_prem=_to_float(trade.get("total_ask_side_prem"), default=0.0),
+        volume_oi_ratio=_to_float(trade.get("volume_oi_ratio"), default=0.0),
+        trade_count=_to_float(trade.get("trade_count"), default=0.0),
+        has_sweep=bool(trade.get("has_sweep", False)),
+        all_opening_trades=bool(trade.get("all_opening_trades", False)),
+        raw=trade,
+    )
+
+
+def premium_score(total_premium: float) -> float:
+    """0..1-ish. Uses log scaling; $10k -> ~0.5, $100k -> ~0.75, $1M -> ~1."""
+    if total_premium <= 0:
+        return 0.0
+    return min(1.0, math.log10(total_premium) / 6.0)  # 10^6 => 1.0
+
+
+def voi_score(volume_oi_ratio: float) -> float:
+    """0..1-ish, soft cap."""
+    if volume_oi_ratio <= 0:
+        return 0.0
+    return min(1.0, volume_oi_ratio / 10.0)
+
+
+def sweep_score(has_sweep: bool) -> float:
+    return 1.0 if has_sweep else 0.0
+
+
+def opening_score(all_opening_trades: bool) -> float:
+    return 1.0 if all_opening_trades else 0.0
+
+
+def delta_score(delta: float) -> float:
+    """Prefer mid-delta directional contracts: abs(delta) near 0.35-0.65."""
+    d = abs(_to_float(delta))
+    if d <= 0:
+        return 0.0
+    # triangular peak at 0.5, 0 at 0.1 and 0.9
+    if d < 0.1 or d > 0.9:
+        return 0.0
+    return max(0.0, 1.0 - abs(d - 0.5) / 0.4)
+
+
+def iv_score(iv: float) -> float:
+    """Higher IV can matter (liquidity/interest). Normalize roughly."""
+    v = _to_float(iv)
+    if v <= 0:
+        return 0.0
+    # 20% -> 0.2, 80% -> 0.8; clamp
+    return max(0.0, min(1.0, v))
+
+
+def compute_score(*, c: FlowContract, greeks: Optional[Dict[str, Any]]) -> Tuple[float, Dict[str, float]]:
+    parts: Dict[str, float] = {
+        "premium": premium_score(c.total_premium),
+        "voi": voi_score(c.volume_oi_ratio),
+        "sweep": sweep_score(c.has_sweep),
+        "opening": opening_score(c.all_opening_trades),
+    }
+
+    if greeks:
+        parts["delta"] = delta_score(greeks.get("delta", 0.0))
+        parts["iv"] = iv_score(greeks.get("implied_volatility", 0.0))
+    else:
+        parts["delta"] = 0.0
+        parts["iv"] = 0.0
+
+    # Weights tuned for "interesting flow" rather than execution readiness.
+    weights = {
+        "premium": 0.35,
+        "voi": 0.20,
+        "sweep": 0.15,
+        "opening": 0.10,
+        "delta": 0.15,
+        "iv": 0.05,
+    }
+
+    score = sum(parts[k] * weights[k] for k in weights)
+    return score, parts
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--tickers", default="SPY,QQQ,COIN", help="comma-separated")
+    parser.add_argument("--limit", type=int, default=25, help="UW flow alerts per ticker")
+    parser.add_argument("--min_premium", type=float, default=25000.0, help="filter out tiny alerts")
+    args = parser.parse_args()
+
+    # Load local envs if present (without overriding existing env).
+    load_simple_env_files([
+        os.path.join(TRADING_DIR, ".env"),
+        os.path.expanduser("~/.openclaw/trading.env"),
+    ])
+
+    # Prefer env vars; fall back to validated config defaults (kept in trading/config.py).
+    massive_key = os.getenv("MASSIVE_API_KEY") or config.massive_api_key
+    uw_key = (
+        os.getenv("UNUSUAL_WHALES_API_KEY")
+        or os.getenv("UNUSUALWHALES_API_KEY")
+        or os.getenv("UNUSUAL_WHALES_KEY")
+        or config.unusual_whales_api_key
+    )
+
+    massive = MassiveClient(api_key=massive_key)
+    uw = UnusualWhalesClient(api_key=uw_key)
+
+    tickers = [t.strip().upper() for t in args.tickers.split(",") if t.strip()]
+
+    ranked: List[Dict[str, Any]] = []
+
+    for t in tickers:
+        flow = uw.get_options_flow(t, limit=args.limit)
+        for tr in flow:
+            c = parse_flow_trade(tr)
+            if not c:
+                continue
+            if c.total_premium < args.min_premium:
+                continue
+
+            greeks = massive.get_greeks(c.ticker, c.strike, c.expiry, c.option_type)
+            score, parts = compute_score(c=c, greeks=greeks)
+
+            ranked.append(
+                {
+                    "ticker": c.ticker,
+                    "expiry": c.expiry,
+                    "strike": c.strike,
+                    "option_type": c.option_type,
+                    "total_premium": c.total_premium,
+                    "volume_oi_ratio": c.volume_oi_ratio,
+                    "trade_count": c.trade_count,
+                    "has_sweep": c.has_sweep,
+                    "all_opening_trades": c.all_opening_trades,
+                    "greeks": greeks,
+                    "score": score,
+                    "score_parts": parts,
+                    "raw": c.raw,
+                }
+            )
+
+    ranked.sort(key=lambda x: x["score"], reverse=True)
+
+    out = {
+        "ts": datetime.now().isoformat(),
+        "tickers": tickers,
+        "limit": args.limit,
+        "min_premium": args.min_premium,
+        "top": ranked[:25],
+        "count_considered": len(ranked),
+    }
+
+    out_path = os.path.join(TRADING_DIR, "logs", "flow_scoring_latest.json")
+    os.makedirs(os.path.dirname(out_path), exist_ok=True)
+    with open(out_path, "w") as f:
+        json.dump(out, f, indent=2, default=str)
+
+    # flush metrics
+    try:
+        massive.flush_metrics()
+        uw.flush_metrics()
+    except Exception:
+        pass
+
+    print(out_path)
+
+
+if __name__ == "__main__":
+    main()
