@@ -46,3 +46,8 @@
 - **SECURITY:** Best-effort credential redaction (backticks preferred, else `key: value`).
 - **GENERATED:** `self_improvement/snapshots/MEMORY.compressed.md` (compressed, retrieval-friendly artifact).
 - **WHY:** Cheap context-packing precursor before heavier SimpleMem/MemOS integration work.
+
+### 2026-02-15 09:05:00 EST - Winnie (Sisyphus/Frontend) - Agno Persistent Memory Harness
+- **SCOUTED:** Agno supports cross-session memory via `SqliteDb` + `learning=True`.
+- **ADDED:** Minimal local prototype harness at `self_improvement/prototypes/agno_learning_agent/` (README + requirements + `run.py`).
+- **NEXT:** Run once with `OPENAI_API_KEY` and re-run to confirm persistence, then decide whether to integrate a similar DB-backed memory layer into OpenClaw agents.

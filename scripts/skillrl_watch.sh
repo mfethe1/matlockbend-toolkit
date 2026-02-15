@@ -10,7 +10,7 @@ blogwatcher scan >/dev/null
 
 UNREAD=$(blogwatcher articles || true)
 
-if echo "$UNREAD" | grep -q "Unread articles (0)"; then
+if echo "$UNREAD" | grep -qi "no unread\|Unread articles (0)"; then
   echo "SkillRL watch: no updates."
   exit 0
 fi
