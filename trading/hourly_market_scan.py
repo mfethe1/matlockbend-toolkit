@@ -11,6 +11,7 @@ from unusual_whales import UnusualWhalesClient
 from utils.lock import file_lock, LockBusy
 from utils.logger import setup_logger
 from utils.env import load_simple_env_files
+from utils.throttle import should_run, mark_ran
 
 
 # Load local envs if present (without overriding existing env).
@@ -43,9 +44,18 @@ def scan_market():
     base_dir = os.path.dirname(os.path.abspath(__file__))
     lock_path = os.path.join(base_dir, "logs", "locks", "hourly_market_scan.lock")
 
+    throttle_state = os.path.join(base_dir, "logs", "throttle", "hourly_market_scan.json")
+
     try:
         with file_lock(lock_path, timeout_s=0.0):
-            return _scan_market_inner(logger)
+            # If cron misfires/retries, avoid re-hitting APIs too quickly.
+            if not should_run(throttle_state, min_interval_s=20 * 60):
+                logger.info("Throttled (last run < 20m). Skipping.")
+                return {"skipped": True, "reason": "throttled"}
+
+            result = _scan_market_inner(logger)
+            mark_ran(throttle_state, extra={"ok": True})
+            return result
     except LockBusy as e:
         logger.warning(str(e) + " (skipping run)")
         return {"skipped": True, "reason": str(e)}
