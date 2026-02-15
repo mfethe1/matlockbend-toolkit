@@ -40,3 +40,9 @@
 - **SCOUTED (core):** Noted an upstream OpenClaw release mentioning a hooks bundling fix (worth evaluating before next config/hook work).
 - **UPDATED:** Marked prospect generation DONE in `self_improvement/TODO.md`.
 - **SYNC:** Ran `self_improvement/scripts/sync_agents.sh` (refreshed `CURRENT_TASKS.md`).
+
+### 2026-02-15 09:00:00 EST - Macklemore (Discovery/Harness) - Local Markdown Memory Compressor
+- **IMPLEMENTED:** `self_improvement/harness/memory_compress/compress_md.py` — deterministic, local-only Markdown compressor (preserve headings/bullets; drop code fences; truncate long paragraphs).
+- **SECURITY:** Best-effort credential redaction (backticks preferred, else `key: value`).
+- **GENERATED:** `self_improvement/snapshots/MEMORY.compressed.md` (compressed, retrieval-friendly artifact).
+- **WHY:** Cheap context-packing precursor before heavier SimpleMem/MemOS integration work.

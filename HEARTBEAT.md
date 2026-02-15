@@ -97,6 +97,28 @@ Feb 12 retrospective: Infrastructure strong, but revenue execution stalled due t
 - **Knowledge Synthesis:** Distill research from `RESEARCH.md` into actionable playbooks.
 
 
+## Self-Improvement Loop Assessment (Every 3 Hours - 2026-02-16)
+On each 3-hour improvement turn, assess the health of the entire self-improvement system:
+
+**1. Loop Health Check:**
+- Are all agent cron jobs firing? Check consecutive errors.
+- Are loops producing *value* or just burning tokens? (Look at last 3 outputs)
+- Any agent stuck in a pattern (same output, no progress)?
+
+**2. Redundancy Detection (Lane-Lock):**
+- Are multiple agents doing the same work? Cross-check recent outputs.
+- Lane assignments: Lenny=QA/SkillBank, Mack=Infra/Upstream, Winnie=Frontend/Revenue, Rosie=Research/Analysis
+- If overlap detected → reassign via Telegram Coding Projects channel
+
+**3. Task Dispensing:**
+- Check BACKLOG.md for unassigned tasks
+- Match tasks to agent lanes and dispatch via coordination channel
+- Ensure no agent is idle while work exists
+
+**4. Meta-Improvement:**
+- Is the assessment itself useful? Trim what doesn't help.
+- Update this section if patterns change.
+
 ## Stack Repair & Reliability (NEW DIRECTIVE)
 - On each heartbeat, do a quick reliability scan:
   - Check that key scheduled jobs are running and not erroring (esp. trading scanners).
