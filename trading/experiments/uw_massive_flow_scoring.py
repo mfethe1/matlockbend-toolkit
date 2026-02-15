@@ -319,6 +319,87 @@ def main():
     except Exception:
         pass
 
+    if args.out_md:
+        os.makedirs(os.path.dirname(args.out_md), exist_ok=True)
+        top = ranked[: max(0, args.top_n)]
+        lines: List[str] = []
+        lines.append(f"# UW → Massive Flow Scoring")
+        lines.append("")
+        lines.append(f"- Generated: {out['ts']}")
+        lines.append(f"- Tickers: {', '.join(tickers)}")
+        lines.append(f"- UW limit/ticker: {args.limit}")
+        lines.append(f"- Min premium: ${args.min_premium:,.0f}")
+        lines.append(f"- Considered (post-filters): {len(ranked)}")
+        lines.append(f"- JSON: `{out_path}`")
+        lines.append("")
+
+        if not top:
+            lines.append("No contracts survived filters.")
+        else:
+            lines.append("## Top candidates")
+            lines.append("")
+            lines.append(
+                "| Rank | Ticker | Expiry | Type | Strike | Premium | VOI | Δ | IV | Spread% | Score | Notes |"
+            )
+            lines.append(
+                "|---:|---|---|---|---:|---:|---:|---:|---:|---:|---:|---|"
+            )
+
+            def fmt_pct(v: Any) -> str:
+                x = _to_float(v, default=0.0)
+                if x <= 0:
+                    return ""
+                # handle either 0.23 or 23
+                if x > 1.5:
+                    x = x / 100.0
+                return f"{x * 100:.1f}%"
+
+            def fmt_num(v: Any, nd: int = 2) -> str:
+                x = _to_float(v, default=0.0)
+                return f"{x:.{nd}f}" if x else ""
+
+            for i, row in enumerate(top, start=1):
+                g = row.get("greeks") or {}
+                notes: List[str] = []
+                if row.get("has_sweep"):
+                    notes.append("sweep")
+                if row.get("all_opening_trades"):
+                    notes.append("opening")
+                lines.append(
+                    "| "
+                    + " | ".join(
+                        [
+                            str(i),
+                            str(row.get("ticker", "")),
+                            str(row.get("expiry", "")),
+                            str(row.get("option_type", ""))[:1].upper(),
+                            fmt_num(row.get("strike"), 2),
+                            f"${_to_float(row.get('total_premium'), 0.0):,.0f}",
+                            fmt_num(row.get("volume_oi_ratio"), 2),
+                            fmt_num(g.get("delta"), 2),
+                            fmt_pct(g.get("implied_volatility")),
+                            fmt_pct(g.get("spread_pct")),
+                            fmt_num(row.get("score"), 3),
+                            ",".join(notes),
+                        ]
+                    )
+                    + " |"
+                )
+
+            lines.append("")
+            lines.append("## How to reproduce")
+            lines.append("")
+            lines.append("```bash")
+            lines.append(
+                "python3 trading/experiments/uw_massive_flow_scoring.py "
+                + f"--tickers {','.join(tickers)} --limit {args.limit} --min_premium {args.min_premium:g} "
+                + f"--out-md {args.out_md!s}"
+            )
+            lines.append("```")
+
+        with open(args.out_md, "w") as f:
+            f.write("\n".join(lines).rstrip() + "\n")
+
     print(out_path)
 
 
