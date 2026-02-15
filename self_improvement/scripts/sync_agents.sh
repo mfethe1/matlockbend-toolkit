@@ -22,7 +22,8 @@ else
     PYTHON_CMD="python3"
 fi
 
-$PYTHON_CMD "$FRAMEWORK_DIR/scripts/task_manager.py" list --format markdown > "$FRAMEWORK_DIR/CURRENT_TASKS.md"
+# Force sqlite so the snapshot always reflects the shared tasks.db file (avoid env-dependent Postgres).
+MEMU_DB_TYPE=sqlite $PYTHON_CMD "$FRAMEWORK_DIR/scripts/task_manager.py" list --format markdown --status pending > "$FRAMEWORK_DIR/CURRENT_TASKS.md"
 
 # 3. Notify team via Telegram
 # Using OpenClaw internal message tool (handled by the agent running this script)

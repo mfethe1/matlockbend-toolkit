@@ -3,16 +3,20 @@ import argparse
 import json
 import sys
 import os
-from datetime import datetime
 
 # Configuration
 DB_HOST = os.getenv("PGHOST", "localhost")
 DB_NAME = os.getenv("PGDATABASE", "memu")
 DB_USER = os.getenv("PGUSER", "mfethe")
 DB_PASS = os.getenv("PGPASSWORD", "")
-SQLITE_DB_PATH = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "tasks.db")
+SQLITE_DB_PATH = os.path.join(
+    os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "tasks.db"
+)
 # Allow forcing DB type via env var, default to auto-detect based on availability
 FORCE_DB_TYPE = os.getenv("MEMU_DB_TYPE")
+
+PRIORITY_ORDER = ["critical", "high", "medium", "low"]
+DONE_STATUSES = {"done", "completed"}
 
 # Attempt to import psycopg2, fallback to sqlite3 if missing or forced
 try:
@@ -20,10 +24,13 @@ try:
         raise ImportError("Forced sqlite")
     import psycopg2
     import psycopg2.extras
+
     DB_TYPE = "postgres"
 except ImportError:
     import sqlite3
+
     DB_TYPE = "sqlite"
+
 
 def get_db():
     if DB_TYPE == "postgres":
@@ -33,7 +40,7 @@ def get_db():
                 database=DB_NAME,
                 user=DB_USER,
                 password=DB_PASS,
-                cursor_factory=psycopg2.extras.RealDictCursor
+                cursor_factory=psycopg2.extras.RealDictCursor,
             )
             return conn
         except Exception as e:
@@ -48,11 +55,13 @@ def get_db():
             print(f"SQLite connection failed: {e}")
             sys.exit(1)
 
+
 def init_db():
     if DB_TYPE == "sqlite":
         conn = get_db()
         cursor = conn.cursor()
-        cursor.execute("""
+        cursor.execute(
+            """
             CREATE TABLE IF NOT EXISTS tasks (
                 id INTEGER PRIMARY KEY AUTOINCREMENT,
                 title TEXT NOT NULL,
@@ -62,8 +71,10 @@ def init_db():
                 created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
                 updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
             )
-        """)
-        cursor.execute("""
+        """
+        )
+        cursor.execute(
+            """
             CREATE TABLE IF NOT EXISTS trajectories (
                 id INTEGER PRIMARY KEY AUTOINCREMENT,
                 task_id INTEGER,
@@ -73,81 +84,135 @@ def init_db():
                 created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
                 FOREIGN KEY(task_id) REFERENCES tasks(id)
             )
-        """)
+        """
+        )
         conn.commit()
         conn.close()
+
 
 def add_task(title, priority, owner):
     init_db()
     conn = get_db()
     cursor = conn.cursor()
+
     if DB_TYPE == "postgres":
         cursor.execute(
             "INSERT INTO tasks (title, status, priority, queen_owner) VALUES (%s, 'pending', %s, %s) RETURNING id",
-            (title, priority, owner)
+            (title, priority, owner),
         )
         task_id = cursor.fetchone()[0]
     else:
         cursor.execute(
             "INSERT INTO tasks (title, status, priority, queen_owner) VALUES (?, 'pending', ?, ?)",
-            (title, priority, owner)
+            (title, priority, owner),
         )
         task_id = cursor.lastrowid
-    
+
     conn.commit()
     print(f"Task added with ID: {task_id}")
     conn.close()
+
 
 def log_trajectory(task_id, steps, success_score, model):
     init_db()
     conn = get_db()
     cursor = conn.cursor()
+
     if DB_TYPE == "postgres":
         cursor.execute(
             "INSERT INTO trajectories (task_id, steps_json, success_score, model_used) VALUES (%s, %s, %s, %s)",
-            (task_id, json.dumps(steps), success_score, model)
+            (task_id, json.dumps(steps), success_score, model),
         )
     else:
         cursor.execute(
             "INSERT INTO trajectories (task_id, steps_json, success_score, model_used) VALUES (?, ?, ?, ?)",
-            (task_id, json.dumps(steps), success_score, model)
+            (task_id, json.dumps(steps), success_score, model),
         )
+
     conn.commit()
     print("Trajectory logged.")
     conn.close()
 
-def list_tasks(status='pending', format='text'):
+
+def _priority_order_sql():
+    """Return SQL CASE expression that sorts priorities as critical>high>medium>low."""
+    cases = " ".join(
+        [f"WHEN '{p}' THEN {i}" for i, p in enumerate(PRIORITY_ORDER, start=1)]
+    )
+    return f"CASE priority {cases} ELSE 999 END"
+
+
+def list_tasks(status="pending", format="text"):
+    """List tasks.
+
+    status:
+      - pending (default)
+      - done (includes done + completed)
+      - all
+      - or any exact status value stored in DB
+    """
     init_db()
     conn = get_db()
     cursor = conn.cursor()
-    # Use appropriate placeholder
-    ph = "%s" if DB_TYPE == "postgres" else "?"
-    
-    cursor.execute(f"SELECT * FROM tasks WHERE status = {ph} ORDER BY priority DESC, created_at ASC", (status,))
+
+    order_expr = _priority_order_sql()
+
+    if status == "all":
+        query = f"SELECT * FROM tasks ORDER BY {order_expr} ASC, created_at ASC"
+        cursor.execute(query)
+    elif status == "done":
+        if DB_TYPE == "postgres":
+            query = (
+                f"SELECT * FROM tasks WHERE status = ANY(%s) ORDER BY {order_expr} ASC, created_at ASC"
+            )
+            cursor.execute(query, (list(DONE_STATUSES),))
+        else:
+            placeholders = ",".join(["?"] * len(DONE_STATUSES))
+            query = (
+                f"SELECT * FROM tasks WHERE status IN ({placeholders}) ORDER BY {order_expr} ASC, created_at ASC"
+            )
+            cursor.execute(query, tuple(DONE_STATUSES))
+    else:
+        ph = "%s" if DB_TYPE == "postgres" else "?"
+        query = (
+            f"SELECT * FROM tasks WHERE status = {ph} ORDER BY {order_expr} ASC, created_at ASC"
+        )
+        cursor.execute(query, (status,))
+
     rows = cursor.fetchall()
-    
-    if format == 'markdown':
+
+    if format == "markdown":
         print("| ID | Title | Priority | Owner | Status |")
         print("|---|---|---|---|---|")
         for row in rows:
-            print(f"| {row['id']} | {row['title']} | {row['priority']} | {row['queen_owner']} | {row['status']} |")
+            print(
+                f"| {row['id']} | {row['title']} | {row['priority']} | {row['queen_owner']} | {row['status']} |"
+            )
     else:
         if not rows:
             print("No tasks found.")
         for row in rows:
-            # Access by name works for both dict cursor (pg) and Row (sqlite)
-            print(f"[{row['id']}] {row['title']} (Pri: {row['priority']} | Owner: {row['queen_owner']})")
+            print(
+                f"[{row['id']}] {row['title']} (Pri: {row['priority']} | Owner: {row['queen_owner']} | Status: {row['status']})"
+            )
+
     conn.close()
 
-def complete_task(task_id):
+
+def complete_task(task_id, to_status="done"):
     init_db()
     conn = get_db()
     cursor = conn.cursor()
     ph = "%s" if DB_TYPE == "postgres" else "?"
-    cursor.execute(f"UPDATE tasks SET status = 'completed', updated_at = CURRENT_TIMESTAMP WHERE id = {ph}", (task_id,))
+
+    cursor.execute(
+        f"UPDATE tasks SET status = {ph}, updated_at = CURRENT_TIMESTAMP WHERE id = {ph}",
+        (to_status, task_id),
+    )
     conn.commit()
-    print(f"Task {task_id} marked as completed.")
+    print(f"Task {task_id} marked as {to_status}.")
     conn.close()
+
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Living Intelligence Task Manager")
@@ -155,7 +220,7 @@ if __name__ == "__main__":
 
     add_p = subparsers.add_parser("add")
     add_p.add_argument("title")
-    add_p.add_argument("--priority", default="medium")
+    add_p.add_argument("--priority", default="medium", choices=PRIORITY_ORDER)
     add_p.add_argument("--owner", default="all")
 
     traj_p = subparsers.add_parser("trajectory")
@@ -166,9 +231,19 @@ if __name__ == "__main__":
 
     list_p = subparsers.add_parser("list")
     list_p.add_argument("--format", choices=["text", "markdown"], default="text")
-    
+    list_p.add_argument(
+        "--status",
+        default="pending",
+        help="pending (default), done, all, or an exact status string",
+    )
+
     comp_p = subparsers.add_parser("complete")
     comp_p.add_argument("task_id", type=int)
+    comp_p.add_argument(
+        "--to-status",
+        default="done",
+        help="Status to set (default: done). Useful for legacy 'completed'.",
+    )
 
     args = parser.parse_args()
 
@@ -177,8 +252,8 @@ if __name__ == "__main__":
     elif args.command == "trajectory":
         log_trajectory(args.task_id, json.loads(args.steps_json), args.score, args.model)
     elif args.command == "list":
-        list_tasks(format=args.format)
+        list_tasks(status=args.status, format=args.format)
     elif args.command == "complete":
-        complete_task(args.task_id)
+        complete_task(args.task_id, to_status=args.to_status)
     else:
         parser.print_help()
