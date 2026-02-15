@@ -23,8 +23,18 @@ Grow Protelynx to $5k/month ARR → $100k+ ARR via AI services/solutions
 
 ## Shared Bulletin Board (STATUS.md)
 - **Rule:** Only treat a mount/path as canonical if it is **verified writable on the current host/session**.
-- **Current confirmed writable path (Macklemore/Mac mini session):** `/Users/mfethe/EDrive-mount/Projects/agent-coordination/STATUS.md`.
-- Do **not** assume `/Volumes/EDrive-1/...` exists everywhere; verify with `ls -la /Volumes` first.
+- **Canonical (SMB mount):** `/Volumes/EDrive-1/Projects/agent-coordination/`
+- **Workspace mirror:** `/Users/mfethe/openclaw-shared/workspace/` (sync: canonical → workspace only)
+- **⚠️ `/Users/mfethe/EDrive-mount/...` is NOT canonical** — stale local copy, never use as source of truth.
+- Verify SMB mount with `ls /Volumes/EDrive-1` before reads/writes.
+
+## Standing Directive: No Heroics / Clean Plan (2026-02-15)
+- Default posture: **stability > cleverness**. Prefer minimal, reversible changes.
+- **Do not** do large refactors, templating/format changes, or sweeping cleanups unless Michael explicitly says GO.
+- If something breaks: apply the **smallest patch** that restores service; log what changed + why.
+- Avoid split-brain: treat **EDrive canonical paths as SSoT**; no workspace → EDrive writes unless explicitly authorized.
+- When uncertain: **pause and ask**, don't "push through."
+- GO CLEAN BACKLOG completed (2026-02-15). Archive: `BACKLOG_STALE_2026-02-13.md`. Canonical restored to lean format.
 
 ## Operating Principles (2026-02-13 - LANE-LOCK PROTOCOL)
 
@@ -128,6 +138,19 @@ Grow Protelynx to $5k/month ARR → $100k+ ARR via AI services/solutions
 ## Security Mandate
 Both agents actively monitor for security threats and notify Mike of anomalies.
 
+## Outreach Email Verification Guardrail (2026-02-16)
+**Rule:** Only emails marked VERIFIED with a first-party/public source (company site, PDF, SEC, press release) may enter the send flow. Pattern-derived or broker-masked emails (RocketReach, Wiza, ZoomInfo, etc.) are GUESS only — never sendable without explicit GO from Michael.
+- **Canonical results file:** `agent-coordination/outreach/batch2_email_hunt_results.md`
+- **Currently VERIFIED (Personal):**
+  - B2-02 Michael Kelly (`mike@michaeldkelly.com`, personal site)
+  - B2-03 Jeff Kavlick (`jeff.kavlick@morelandconnect.com`, ATS PDF)
+- **VERIFIED (Routing/Fallback - DO NOT SEND without specific GO):**
+  - B2-04 Mark Murphy (`contact@markmurphy.io`, site routing)
+  - B2-06 Kingsmen (`hello@kingsmendv.com`, generic)
+  - B2-10 ClearObject (`iot@clearobject.com`, generic)
+- **All others:** BLOCKED — LinkedIn DM fallback only
+- **Rule:** Generic/routing emails are last resort; never treat as "verified personal."
+
 ## Key Insight
 "Code is 80-90% ready, customer acquisition is 0%"
 The bottleneck is always finding and closing customers, not building more features.
@@ -143,6 +166,12 @@ The bottleneck is always finding and closing customers, not building more featur
 **What happened:** Local task backlog drifted from the shared version on EDrive, causing agents to work off stale data.
 - **Fix:** Force-pushed the local (most current) version to the shared location (`/Volumes/EDrive/Projects/agent-coordination/BACKLOG.md`).
 - **Lesson:** Always verify the shared mount is writable and current before trusting local state. Use `cp local shared` immediately after updates.
+
+### BACKLOG.md Clobber Incident (2026-02-14/15)
+**What happened:** Multiple cron jobs on both Mac and Windows were overwriting the canonical `BACKLOG.md` with auto-generated extracts from Telegram.
+- **Fix:** Patched all three offending jobs across both hosts to write to separate files (`BACKLOG_AUTO.md`, `BACKLOG.hourly.md`) instead. Canonical restored from backup.
+- **Mount path lesson:** `/Users/mfethe/EDrive-mount/` is a **local directory copy**, NOT a live SMB mount. The real mount is `/Volumes/EDrive-1/`. Always sync from `/Volumes/EDrive-1/` as source of truth.
+- **Job IDs patched:** `c1a8c8eb` (Mac→BACKLOG_AUTO), `1395efa4` (Mac, disabled), `125c7f99` (Windows→BACKLOG.hourly)
 
 ### Security Incident (2026-02-10)
 **150+ minute incident due to hallucinated Stripe keys:**

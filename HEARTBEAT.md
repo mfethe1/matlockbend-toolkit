@@ -34,26 +34,24 @@
 
 **Mindset:** Continuous progress, team accountability, excellence
 
-## Current Focus (Feb 13 - REVENUE & RECOVERY)
+## Current Focus (Feb 15 - OUTREACH + SECURITY + AUTH FIX)
 
 **Strategic Reset (Feb 13, 01:00 EST):**
 Feb 12 retrospective: Infrastructure strong, but revenue execution stalled due to "12-Hour Deadlock" and Schwab token expiry.
 
-**Feb 13 Top 3 (Non-Negotiable):**
+**Feb 15 Top 3 (Non-Negotiable):**
 
-1. **Restore Trading (RECOVERED)**
-   - **Status:** ✅ Token recovered at 00:21 EST, 7 consecutive successful refreshes.
-   - **Optional:** Complete OAuth via `trading/schwab_client.py` for Macklemore host redundancy.
-   - **Impact:** Trading access fully operational for 9:30 AM market open.
+1. **JiraFlow Outbound — 10+ tracked sends (REVENUE)**
+   - Prospect list: `~/EDrive-mount/Projects/agent-coordination/outreach/JIRAFLOW_PROSPECTS.md`
+   - Track sends in outreach log. No excuses.
 
-2. **JiraFlow Outbound Sprint (REVENUE)**
-   - **Status:** LIST READY in `~/EDrive-mount/Projects/agent-coordination/outreach/JIRAFLOW_PROSPECTS.md`.
-   - **Target:** 10 messages sent before noon.
-   - **Action:** Execute outreach plan.
+2. **Security Alert Triage (OPS)**
+   - Confirm or close every pending security event.
+   - Lock down anything unresolved.
 
-3. **Operator Bottleneck Fix (PROCESS)**
-   - **Status:** CODIFIED.
-   - **Action:** See `self_improvement/GOVERNANCE.md`.
+3. **Fix Calendar Auth + Test/Verification Friction (UNBLOCK)**
+   - Calendar auth silently blocking execution — diagnose and fix.
+   - Remove any test friction that stalls outbound or monitoring loops.
 
 **Parked Projects (Explicit):**
 - **memU Integration:** Deprioritized for Revenue Push (unless blocked elsewhere).

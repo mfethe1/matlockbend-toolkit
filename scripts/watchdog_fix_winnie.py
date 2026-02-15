@@ -7,7 +7,14 @@ import time
 # Purpose: Clean up the messy fallbacks and lock to stable Anthropic/Codex ONLY.
 
 WINNIE_IP = "100.99.101.117"
-WINNIE_SSH_BASE = ["ssh", "-i", os.path.expanduser("~/.ssh/id_mack_to_winnie"), f"mfeth@{WINNIE_IP}"]
+WINNIE_SSH_BASE = [
+    "ssh",
+    "-o", "ConnectTimeout=10",
+    "-o", "ServerAliveInterval=10",
+    "-o", "ServerAliveCountMax=2",
+    "-i", os.path.expanduser("~/.ssh/id_mack_to_winnie"),
+    f"mfeth@{WINNIE_IP}"
+]
 
 def run_remote(cmd):
     full_cmd = WINNIE_SSH_BASE + [cmd]

@@ -52,6 +52,10 @@
     "cmo": {
       "version": "1.0.1",
       "installedAt": 1771099513661
+    },
+    "landing-page-generator-openclaw": {
+      "version": "1.0.0",
+      "installedAt": 1771121019075
     }
   }
 }

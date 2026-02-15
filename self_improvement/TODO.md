@@ -4,3 +4,6 @@
 - [ ] RESEARCH: Check legitimacy and potential integration of MemU/MemOS (claim OpenClaw-specific memory).
 - [ ] EXECUTE: Customer Lens - Review frontend status and plan next outreach. (Done: Frontend 200, Batch 1 Sent, Batch 2 Planned).
 - [ ] SCOUT: Investigate `cmo` skill (v1.0.1) for marketing strategy vs installed `cgo`. (Done: Installed `cmo` to `skills/cmo`).
+- [ ] SCOUT: Evaluate **MemEvolve** (GitHub: bingreeky/MemEvolve) for meta-evolution of memory systems.
+- [ ] SCOUT: Investigate **MemAgent** (GitHub: BytedTsinghua-SIA/MemAgent) for RL-based memory workflows.
+- [ ] RESEARCH: Deep dive into **Pathways** (opendatascience.com/pathway) for unified live data + AI frameworks.

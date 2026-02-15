@@ -1,0 +1,74 @@
+{
+  "ts": "2026-02-15T01:35:53.488619",
+  "source": {
+    "mode": "offline_sample",
+    "note": "No UNUSUAL_WHALES_API_KEY found; using embedded sample trades"
+  },
+  "top": [
+    {
+      "ticker": "COIN",
+      "trade_count": 2,
+      "total_abs_premium": 770000.0,
+      "call_count": 0,
+      "put_count": 2,
+      "call_share": 0.0,
+      "put_share": 1.0,
+      "flow_sentiment": {
+        "ticker": "COIN",
+        "sentiment": "BEARISH",
+        "confidence": 1.0,
+        "offline": true
+      },
+      "confirmation_score": 100.0
+    },
+    {
+      "ticker": "NVDA",
+      "trade_count": 2,
+      "total_abs_premium": 600000.0,
+      "call_count": 2,
+      "put_count": 0,
+      "call_share": 1.0,
+      "put_share": 0.0,
+      "flow_sentiment": {
+        "ticker": "NVDA",
+        "sentiment": "BULLISH",
+        "confidence": 1.0,
+        "offline": true
+      },
+      "confirmation_score": 100.0
+    },
+    {
+      "ticker": "SPY",
+      "trade_count": 2,
+      "total_abs_premium": 347000.0,
+      "call_count": 1,
+      "put_count": 1,
+      "call_share": 0.5,
+      "put_share": 0.5,
+      "flow_sentiment": {
+        "ticker": "SPY",
+        "sentiment": "NEUTRAL",
+        "confidence": 0.5,
+        "offline": true
+      },
+      "confirmation_score": 50.0
+    },
+    {
+      "ticker": "TSLA",
+      "trade_count": 1,
+      "total_abs_premium": 155000.0,
+      "call_count": 0,
+      "put_count": 1,
+      "call_share": 0.0,
+      "put_share": 1.0,
+      "flow_sentiment": {
+        "ticker": "TSLA",
+        "sentiment": "BEARISH",
+        "confidence": 1.0,
+        "offline": true
+      },
+      "confirmation_score": 100.0
+    }
+  ],
+  "massive_delta_picks": {}
+}

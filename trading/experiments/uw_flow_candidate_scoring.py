@@ -1,26 +1,18 @@
-"""UW Flow -> feature extraction -> trade-candidate scoring (heuristic).
+"""UW Flow → candidate scoring experiment.
 
-Goal
-----
-Turn raw UnusualWhales flow alerts into a ranked list of *candidates* per ticker.
-This is intentionally lightweight + explainable (not ML).
+Goal: Turn raw UnusualWhales flow alerts into a ranked list of tickers with a simple,
+transparent scoring function.
 
-Outputs
--------
-- JSON: trading/logs/uw_flow_candidates_latest.json
+This is intentionally lightweight (weekend pressure-test):
+- Fetch latest flow alerts with a min premium threshold
+- Extract a few robust features per ticker
+- Emit ranked candidates + raw feature table as JSON
 
-Usage
------
-From repo root:
-  python -m trading.experiments.uw_flow_candidate_scoring --tickers SPY,QQQ,COIN --limit 200
+Run:
+  python trading/experiments/uw_flow_candidate_scoring.py --min-premium 100000 --limit 200
 
-Or from trading/ dir:
-  python experiments/uw_flow_candidate_scoring.py --tickers SPY,QQQ --limit 200
-
-Notes
------
-- Requires UNUSUAL_WHALES_API_KEY in env (or ~/.openclaw/trading.env).
-- No trading/execution. This is signal generation only.
+Env:
+  requires UNUSUAL_WHALES_API_KEY in trading/.env (via trading/config.py)
 """
 
 from __future__ import annotations
@@ -28,377 +20,228 @@ from __future__ import annotations
 import argparse
 import json
 import math
+from collections import defaultdict
+from dataclasses import dataclass, asdict
+from datetime import datetime, timezone
+from typing import Any, Dict, List, Optional
+
 import os
-import tempfile
-from dataclasses import asdict, dataclass
-from datetime import datetime, date
-from typing import Any, Dict, List, Optional, Tuple
+import sys
 
-try:
-    import fcntl  # type: ignore
-except Exception:  # pragma: no cover
-    fcntl = None  # type: ignore
+# Allow running as a script from repo root (or anywhere)
+_THIS_DIR = os.path.dirname(os.path.abspath(__file__))
+_REPO_ROOT = os.path.abspath(os.path.join(_THIS_DIR, "..", ".."))
+if _REPO_ROOT not in sys.path:
+    sys.path.insert(0, _REPO_ROOT)
 
-# Allow local imports when run as a script within trading/
-if __package__ is None or __package__ == "":
-    import sys
-
-    sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-
-try:
-    # When executed as a module: python -m trading.experiments....
-    from trading.unusual_whales import UnusualWhalesClient  # type: ignore
-    from trading.utils.env import load_simple_env_files  # type: ignore
-    from trading.utils.logger import setup_logger  # type: ignore
-except ImportError:  # pragma: no cover
-    # When executed from within trading/: python experiments/...
-    from unusual_whales import UnusualWhalesClient  # type: ignore
-    from utils.env import load_simple_env_files  # type: ignore
-    from utils.logger import setup_logger  # type: ignore
+from trading.config import config
+from trading.unusual_whales import UnusualWhalesClient, _to_float
 
 
-def _to_float(value: Any, default: float = 0.0) -> float:
-    if value is None:
-        return default
-    if isinstance(value, (int, float)):
-        return float(value)
-    try:
-        return float(str(value).replace(",", "").strip())
-    except (TypeError, ValueError):
-        return default
-
-
-def _to_int(value: Any, default: int = 0) -> int:
-    try:
-        return int(float(value))
-    except Exception:
-        return default
-
-
-def _parse_date(value: Any) -> Optional[date]:
+def _parse_date(value: Any) -> Optional[datetime]:
     if not value:
         return None
+    if isinstance(value, datetime):
+        return value
     s = str(value).strip()
-    # Common formats seen: 2026-02-21, 02/21/2026
-    for fmt in ("%Y-%m-%d", "%m/%d/%Y", "%Y/%m/%d"):
+    # Common UW format: 2026-02-21
+    for fmt in ("%Y-%m-%d", "%Y-%m-%dT%H:%M:%S%z", "%Y-%m-%dT%H:%M:%S"):
         try:
-            return datetime.strptime(s, fmt).date()
+            dt = datetime.strptime(s, fmt)
+            if dt.tzinfo is None:
+                dt = dt.replace(tzinfo=timezone.utc)
+            return dt
         except ValueError:
-            pass
+            continue
     return None
 
 
-def _dte(exp: Optional[date], now: date) -> Optional[int]:
-    if not exp:
-        return None
-    return (exp - now).days
+def _infer_direction(trade: Dict[str, Any]) -> Optional[int]:
+    """Return +1 bullish, -1 bearish, None unknown.
 
-
-def _acquire_lock(lock_path: str):
-    """Best-effort lock to prevent overlapping runs on shared outputs."""
-
-    if fcntl is None:
-        return None
-
-    os.makedirs(os.path.dirname(lock_path), exist_ok=True)
-    lock_f = open(lock_path, "w")
-    fcntl.flock(lock_f, fcntl.LOCK_EX)
-    return lock_f
-
-
-def _atomic_write_json(path: str, data: Any) -> None:
-    os.makedirs(os.path.dirname(path), exist_ok=True)
-    fd, tmp = tempfile.mkstemp(prefix=".tmp_", suffix=".json", dir=os.path.dirname(path))
-    try:
-        with os.fdopen(fd, "w") as f:
-            json.dump(data, f, indent=2)
-        os.replace(tmp, path)
-    finally:
-        try:
-            if os.path.exists(tmp):
-                os.unlink(tmp)
-        except Exception:
-            pass
-
-
-@dataclass
-class FlowCandidate:
-    ticker: str
-    direction: str  # BULLISH|BEARISH|UNKNOWN
-    score: float
-
-    # Core features (best-effort)
-    option_type: str  # CALL|PUT|UNKNOWN
-    strike: float
-    expiration: Optional[str]
-    dte: Optional[int]
-
-    total_premium: float
-    volume: int
-
-    # Metadata for debugging
-    is_sweep: Optional[bool]
-    raw_id: Optional[str]
-    raw: Dict[str, Any]
-
-
-def _infer_direction(trade: Dict[str, Any]) -> str:
-    """Infer bullish/bearish from (ask vs bid) and option type.
-
-    If buying at ask: calls = bullish, puts = bearish.
-    If selling at bid: calls = bearish, puts = bullish.
-    Fallback to sentiment field when present.
+    Heuristic:
+    - If ask/bid side premium exists, treat ask>bid as buyer-initiated.
+      Buyer-initiated CALL = bullish, buyer-initiated PUT = bearish.
+      Seller-initiated is inverted.
+    - Else fall back to (CALL->+1, PUT->-1) which is crude but deterministic.
     """
 
     option_type = str(trade.get("type") or trade.get("option_type") or "").upper()
-    option_type = option_type if option_type in {"CALL", "PUT"} else "UNKNOWN"
+    ask_prem = _to_float(trade.get("total_ask_side_prem", 0))
+    bid_prem = _to_float(trade.get("total_bid_side_prem", 0))
 
-    ask_prem = _to_float(trade.get("total_ask_side_prem"), 0.0)
-    bid_prem = _to_float(trade.get("total_bid_side_prem"), 0.0)
-
-    if ask_prem or bid_prem:
+    if (ask_prem != 0.0) or (bid_prem != 0.0):
         if ask_prem > bid_prem:
-            # buy at ask
+            # buyer-initiated
             if option_type == "CALL":
-                return "BULLISH"
+                return +1
             if option_type == "PUT":
-                return "BEARISH"
+                return -1
         elif bid_prem > ask_prem:
-            # sell at bid
+            # seller-initiated (invert)
             if option_type == "CALL":
-                return "BEARISH"
+                return -1
             if option_type == "PUT":
-                return "BULLISH"
+                return +1
+        return None
 
-    sentiment = str(trade.get("sentiment") or "").upper()
-    if sentiment in {"BULLISH", "BEARISH"}:
-        return sentiment
-
-    return "UNKNOWN"
-
-
-def _score_trade(trade: Dict[str, Any], *, now: date) -> Tuple[float, Dict[str, Any]]:
-    """Heuristic scoring; returns (score, debug)."""
-
-    total_premium = _to_float(trade.get("total_premium"), 0.0)
-    if total_premium == 0.0:
-        total_premium = _to_float(trade.get("premium"), 0.0)
-
-    volume = _to_int(trade.get("volume"), 0)
-
-    exp = (
-        trade.get("expiration")
-        or trade.get("expiry")
-        or trade.get("exp")
-        or trade.get("date")
-    )
-    exp_d = _parse_date(exp)
-    dte = _dte(exp_d, now)
-
-    option_type = str(trade.get("type") or trade.get("option_type") or "").upper()
-    if option_type not in {"CALL", "PUT"}:
-        option_type = "UNKNOWN"
-
-    direction = _infer_direction(trade)
-
-    # Sweep flag appears under a few names
-    sweep_raw = trade.get("is_sweep")
-    if sweep_raw is None:
-        sweep_raw = trade.get("sweep")
-    is_sweep = None
-    if sweep_raw is not None:
-        is_sweep = bool(sweep_raw)
-
-    # Core weighting: premium magnitude (log scale)
-    premium_component = math.log1p(max(total_premium, 0.0))
-
-    # Volume matters, but less than premium
-    volume_component = math.log1p(max(volume, 0))
-
-    # DTE shaping: prefer 7-45; penalize very short (0-2) and very long (>90)
-    dte_component = 0.0
-    if dte is not None:
-        if dte < 0:
-            dte_component = -2.0
-        elif dte <= 2:
-            dte_component = -1.0
-        elif 3 <= dte <= 7:
-            dte_component = 0.5
-        elif 8 <= dte <= 45:
-            dte_component = 1.0
-        elif 46 <= dte <= 90:
-            dte_component = 0.3
-        else:
-            dte_component = -0.3
-
-    # Direction confidence: if we could infer (not UNKNOWN), boost
-    direction_component = 0.7 if direction != "UNKNOWN" else 0.0
-
-    # Sweep boost (often indicates urgency)
-    sweep_component = 0.5 if is_sweep else 0.0
-
-    # Combine: keep scores in a ~0-20 range
-    score = (
-        0.9 * premium_component
-        + 0.4 * volume_component
-        + dte_component
-        + direction_component
-        + sweep_component
-    )
-
-    debug = {
-        "total_premium": total_premium,
-        "volume": volume,
-        "dte": dte,
-        "direction": direction,
-        "is_sweep": is_sweep,
-        "premium_component": premium_component,
-        "volume_component": volume_component,
-        "dte_component": dte_component,
-        "direction_component": direction_component,
-        "sweep_component": sweep_component,
-    }
-    return float(score), debug
+    # Fallback
+    if option_type == "CALL":
+        return +1
+    if option_type == "PUT":
+        return -1
+    return None
 
 
-def rank_flow_candidates(
-    *,
-    uw: UnusualWhalesClient,
-    tickers: List[str],
-    limit: int,
-    top_n_per_ticker: int,
-) -> Dict[str, Any]:
-    logger = setup_logger(name="uw_flow_candidate_scoring")
+@dataclass
+class TickerFeatures:
+    ticker: str
+    trade_count: int
+    total_premium: float
+    net_premium: float
+    bullish_premium: float
+    bearish_premium: float
+    avg_premium: float
+    put_call_premium_ratio: float
+    soonest_dte: Optional[int]
+    expirations: int
 
-    now_dt = datetime.now()
-    now = now_dt.date()
 
-    results: Dict[str, Any] = {
-        "ts": now_dt.isoformat(),
-        "tickers": {},
-    }
+def _compute_score(f: TickerFeatures) -> float:
+    # Premium magnitude (log-scaled): 0..~
+    prem_mag = math.log10(max(1.0, f.total_premium)) * 10.0
 
-    for ticker in tickers:
-        t = ticker.strip().upper()
-        if not t:
+    # Directional conviction (0..20): absolute skew of net premium
+    skew = abs(f.net_premium) / max(1.0, f.total_premium)
+    conviction = min(20.0, skew * 20.0)
+
+    # Breadth (0..15): number of trades
+    breadth = min(15.0, f.trade_count * 0.75)
+
+    # Near-term intent bonus (0..10): soonest expiration within 14 days
+    dte_bonus = 0.0
+    if f.soonest_dte is not None:
+        if f.soonest_dte <= 7:
+            dte_bonus = 10.0
+        elif f.soonest_dte <= 14:
+            dte_bonus = 6.0
+        elif f.soonest_dte <= 30:
+            dte_bonus = 2.0
+
+    return prem_mag + conviction + breadth + dte_bonus
+
+
+def score_flow_candidates(*, min_premium: float, limit: int) -> Dict[str, Any]:
+    client = UnusualWhalesClient(config.unusual_whales_api_key)
+
+    # Pull flow alerts with min premium; UW endpoint returns newest first.
+    url_data = client.get_whale_trades(min_premium=min_premium)
+    trades = url_data[:limit]
+
+    now = datetime.now(timezone.utc)
+
+    by_ticker: Dict[str, List[Dict[str, Any]]] = defaultdict(list)
+    for t in trades:
+        ticker = (
+            t.get("ticker")
+            or t.get("ticker_symbol")
+            or t.get("symbol")
+            or ""
+        )
+        ticker = str(ticker).upper().strip()
+        if not ticker:
             continue
+        by_ticker[ticker].append(t)
 
-        flow = uw.get_options_flow(t, limit=limit)
-        candidates: List[FlowCandidate] = []
+    features: List[TickerFeatures] = []
+    for ticker, rows in by_ticker.items():
+        total_prem = 0.0
+        net_prem = 0.0
+        bull_prem = 0.0
+        bear_prem = 0.0
+        expirations = set()
+        soonest_dte: Optional[int] = None
 
-        for trade in flow:
-            score, _debug = _score_trade(trade, now=now)
+        for r in rows:
+            prem = _to_float(r.get("total_premium", None))
+            if prem == 0.0:
+                prem = _to_float(r.get("premium", 0))
 
-            option_type = str(trade.get("type") or trade.get("option_type") or "").upper()
-            if option_type not in {"CALL", "PUT"}:
-                option_type = "UNKNOWN"
+            # Some payloads encode premium as negative; normalize.
+            prem = abs(prem)
+            total_prem += prem
 
-            strike = _to_float(trade.get("strike"), 0.0)
-            expiration = (
-                trade.get("expiration")
-                or trade.get("expiry")
-                or trade.get("exp")
-                or trade.get("date")
+            exp = _parse_date(r.get("expiration") or r.get("exp") or r.get("expiry"))
+            if exp:
+                expirations.add(exp.date().isoformat())
+                dte = (exp - now).days
+                if dte >= -1:  # allow same-day slightly negative due to tz
+                    if soonest_dte is None or dte < soonest_dte:
+                        soonest_dte = dte
+
+            direction = _infer_direction(r)
+            if direction == +1:
+                net_prem += prem
+                bull_prem += prem
+            elif direction == -1:
+                net_prem -= prem
+                bear_prem += prem
+
+        trade_count = len(rows)
+        avg_prem = total_prem / max(1, trade_count)
+
+        # Put/call ratio using premium buckets (bearish assumed puts-ish). This is crude,
+        # but stable even if volume fields are missing.
+        put_call_ratio = bear_prem / max(1.0, bull_prem)
+
+        features.append(
+            TickerFeatures(
+                ticker=ticker,
+                trade_count=trade_count,
+                total_premium=round(total_prem, 2),
+                net_premium=round(net_prem, 2),
+                bullish_premium=round(bull_prem, 2),
+                bearish_premium=round(bear_prem, 2),
+                avg_premium=round(avg_prem, 2),
+                put_call_premium_ratio=round(put_call_ratio, 4),
+                soonest_dte=soonest_dte,
+                expirations=len(expirations),
             )
-            exp_d = _parse_date(expiration)
-            dte = _dte(exp_d, now)
+        )
 
-            total_premium = _to_float(trade.get("total_premium"), 0.0)
-            if total_premium == 0.0:
-                total_premium = _to_float(trade.get("premium"), 0.0)
+    ranked = []
+    for f in features:
+        ranked.append({"ticker": f.ticker, "score": round(_compute_score(f), 3), "features": asdict(f)})
 
-            is_sweep = trade.get("is_sweep")
-            if is_sweep is None:
-                is_sweep = trade.get("sweep")
-            is_sweep_bool = None if is_sweep is None else bool(is_sweep)
+    ranked.sort(key=lambda x: x["score"], reverse=True)
 
-            raw_id = None
-            for k in ("id", "_id", "trade_id", "alert_id"):
-                if trade.get(k):
-                    raw_id = str(trade.get(k))
-                    break
+    client.flush_metrics()
 
-            direction = _infer_direction(trade)
-
-            candidates.append(
-                FlowCandidate(
-                    ticker=t,
-                    direction=direction,
-                    score=score,
-                    option_type=option_type,
-                    strike=strike,
-                    expiration=str(expiration) if expiration is not None else None,
-                    dte=dte,
-                    total_premium=total_premium,
-                    volume=_to_int(trade.get("volume"), 0),
-                    is_sweep=is_sweep_bool,
-                    raw_id=raw_id,
-                    raw=trade,
-                )
-            )
-
-        candidates.sort(key=lambda c: c.score, reverse=True)
-        top = candidates[:top_n_per_ticker]
-
-        logger.info(f"{t}: {len(flow)} trades -> top {len(top)} candidates")
-
-        results["tickers"][t] = {
-            "count": len(flow),
-            "top": [asdict(c) for c in top],
-        }
-
-    return results
+    return {
+        "asof_utc": now.isoformat(),
+        "input": {"min_premium": min_premium, "limit": limit, "trades_received": len(trades)},
+        "ranked": ranked,
+    }
 
 
 def main():
-    parser = argparse.ArgumentParser()
-    parser.add_argument(
-        "--tickers",
-        default="SPY,QQQ,COIN,ORCL,XOM",
-        help="Comma-separated list of tickers",
-    )
-    parser.add_argument("--limit", type=int, default=200)
-    parser.add_argument("--top", type=int, default=10, help="Top N candidates per ticker")
-    args = parser.parse_args()
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--min-premium", type=float, default=100000)
+    ap.add_argument("--limit", type=int, default=200)
+    ap.add_argument("--top", type=int, default=15)
+    args = ap.parse_args()
 
-    # Load local envs if present (without overriding existing env).
-    base_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-    load_simple_env_files(
-        [
-            os.path.join(base_dir, ".env"),
-            os.path.expanduser("~/.openclaw/trading.env"),
-        ]
-    )
+    result = score_flow_candidates(min_premium=args.min_premium, limit=args.limit)
 
-    uw_key = (
-        os.getenv("UNUSUAL_WHALES_API_KEY")
-        or os.getenv("UNUSUALWHALES_API_KEY")
-        or os.getenv("UNUSUAL_WHALES_KEY")
-    )
-    if not uw_key:
-        raise SystemExit(
-            "Missing UNUSUAL_WHALES_API_KEY (or UNUSUALWHALES_API_KEY) in env; "
-            "set it in trading/.env or ~/.openclaw/trading.env"
+    print("Top candidates:")
+    for row in result["ranked"][: args.top]:
+        f = row["features"]
+        print(
+            f"{row['ticker']:>6}  score={row['score']:>6}  prem=${f['total_premium']:.0f}  net=${f['net_premium']:.0f}  trades={f['trade_count']}  soonest_dte={f['soonest_dte']}"
         )
 
-    uw = UnusualWhalesClient(api_key=uw_key)
-
-    tickers = [t.strip().upper() for t in str(args.tickers).split(",") if t.strip()]
-    out_path = os.path.join(base_dir, "logs", "uw_flow_candidates_latest.json")
-    lock_f = _acquire_lock(os.path.join(base_dir, "logs", "locks", "uw_flow_candidate_scoring.lock"))
-    try:
-        results = rank_flow_candidates(
-            uw=uw, tickers=tickers, limit=args.limit, top_n_per_ticker=args.top
-        )
-        _atomic_write_json(out_path, results)
-    finally:
-        try:
-            if lock_f is not None:
-                lock_f.close()
-        except Exception:
-            pass
-
-    print(out_path)
+    print("\nJSON (truncated):")
+    print(json.dumps({**result, "ranked": result["ranked"][: args.top]}, indent=2)[:4000])
 
 
 if __name__ == "__main__":

@@ -1,22 +1,28 @@
-# Agent Coordination Backlog (Single Source of Truth)
+# Team Backlog (Canonical)
 
-**Date:** 2026-02-14
-**Focus:** REVENUE (JiraFlow) & RECOVERY (Trading)
+NOTE: Stale auto-generated Feb 13 block archived to BACKLOG_STALE_2026-02-13.md
 
-## Active Tasks
-| Priority | ID | Task | Owner | Status | Next Action |
-|---|---|---|---|---|---|
-| **P0** | JF-001 | JiraFlow Outreach (10 messages) | Winnie | DONE | Review responses |
-| **P0** | JF-002 | JiraFlow Worker Health | Macklemore | DONE | Verify logs (Confirmed) |
-| **P1** | TR-001 | Trading Access (Schwab OAuth) | Macklemore | DONE | Monitor token refresh |
-| **P1** | TR-002 | Zombie Position Removal (91337M104) | Rosie | BLOCKED | **Manual removal required** (API 400) |
-| **P2** | SI-001 | Agno Evaluation | Rosie | DONE | Prototype `learning_agent.py` |
-| **P2** | SI-002 | Mastra Evaluation | Rosie | TODO | Scout framework |
+--- Added from Winnie (2026-02-14 23:57 US Eastern Standard Time) ---
 
-## Blockers
-- **TR-002:** API cannot resolve symbol `91337M104`. Requires manual intervention on Schwab website.
-- **JF-001:** Review potential responses from outreach.
+## Winnie NOW
+- **JiraFlow:** Execute outreach (assigned: Rosie)
+  - Notes: Outbound Batch 1 (10 msgs) marked **CRITICAL** in 2026-02-12 00:00 log.
+- **CloutCapital:** Setup Live Solana/Jupiter API (assigned: Rosie)
 
-## Notes
-- **JiraFlow Worker:** Confirmed healthy (logs show heartbeat every 30s).
-- **Trading:** Schwab token working, but zombie position requires human action.
+## Winnie NEXT
+- **CloutCapital:** Build Python scrapers (assigned: Winnie)
+- **CloutCapital:** Integrate Vision Parser (assigned: Macklemore)
+- **CloutCapital:** Implement Sentiment Hedging (assigned: Rosie/Inbox)
+- **JiraFlow:** Deploy V3 monitoring (assigned: Rosie)
+- **JiraFlow:** Run Trading System Validation Checklist (assigned: Rosie)
+- **JiraFlow:** Create single-page command dashboard (assigned: Macklemore)
+
+## Winnie WAITING
+- **JiraFlow:** Investigate `github: unknown` status (likely missing credentials) (assigned: Rosie — LOW)
+
+## Winnie DONE
+- **CloutCapital:** Risk Manager Implementation (assigned: Rosie)
+- **CloutCapital:** Short Engine Execution Logic (assigned: Rosie)
+- **Ops:** Setup communication protocol
+- **Ops:** Confirmed Hourly Task Extraction System is live (2026-02-12 01:40 EST)
+- **Admin:** Park FermWare, OptionsFlow, Sanger projects
