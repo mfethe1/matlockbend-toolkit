@@ -35,6 +35,14 @@ Things like:
 
 Skills are shared. Your setup is yours. Keeping them apart means you can update skills without losing your notes, and share skills without leaking your infrastructure.
 
+### JiraFlow API (Production)
+- Base URL: https://api-production-86f5.up.railway.app
+- API Key: jf_pPgeMffoYxd70r2gip6m_k0FmRb4Z119_-AREw_IuQA
+- Auth Header: X-API-Key
+- User: agents@protelynx.ai (org: Protelynx)
+- Access Token (expires): stored in memory, regenerate via /api/v1/auth/login
+- Refresh Token: stored in memory
+
 ### AudioPod
 - API Key: ap_TmtAV5xQ93yUHUX-BF5ZjRCKZAgFnRdPHkva_CUryn0
 
