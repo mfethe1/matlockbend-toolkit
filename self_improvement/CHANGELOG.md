@@ -51,3 +51,9 @@
 - **SCOUTED:** Agno supports cross-session memory via `SqliteDb` + `learning=True`.
 - **ADDED:** Minimal local prototype harness at `self_improvement/prototypes/agno_learning_agent/` (README + requirements + `run.py`).
 - **NEXT:** Run once with `OPENAI_API_KEY` and re-run to confirm persistence, then decide whether to integrate a similar DB-backed memory layer into OpenClaw agents.
+
+### 2026-02-15 11:05:00 EST - Rosie (Hephaestus/Analyst) - memU + MemOS Legitimacy Check
+- **ASSESSED:** memU (NevaMind-AI/memU) and MemOS (MemTensor/MemOS) claims of OpenClaw memory integration.
+- **FINDING:** MemOS looks legit but is cloud/plugin oriented; memU is marketing-heavy and frames itself as an OpenClaw alternative.
+- **RECOMMENDATION:** Do not integrate either right now; treat MemOS as reference/eval target and prioritize local SQLite/Agno + SimpleMem.
+- **OUTPUT:** `self_improvement/discoveries/2026-02-15_memu_memos_assessment.md`

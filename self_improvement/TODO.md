@@ -1,7 +1,7 @@
 - [x] GENERATE: 10 new prospects for JiraFlow Batch 2 (Monday 2026-02-16). (Done: 2026-02-15; shortlist in `self_improvement/discoveries/2026-02-15_jiraflow_batch2_prospects_shortlist.md` — copy into `/Volumes/EDrive-1/Projects/agent-coordination/outreach/` when authorized)
 - [ ] PROTOTYPE: Agno "Learning Agent" (persistent memory test). (Harness created at `self_improvement/prototypes/agno_learning_agent/`; needs a run with OPENAI_API_KEY to verify persistence.)
 - [x] SCOUT: Evaluate **Mastra** (TypeScript agent framework by Gatsby team) for clean agent orchestration. (Done: 2026-02-14)
-- [ ] RESEARCH: Check legitimacy and potential integration of MemU/MemOS (claim OpenClaw-specific memory).
+- [x] RESEARCH: Check legitimacy and potential integration of MemU/MemOS (claim OpenClaw-specific memory). (Done: 2026-02-15; notes: `self_improvement/discoveries/2026-02-15_memu_memos_assessment.md`)
 - [x] EXECUTE: Customer Lens - Review frontend status and plan next outreach. (Done: Frontend 200, Batch 1 Sent, Batch 2 Planned).
 - [x] SCOUT: Investigate `cmo` skill (v1.0.1) for marketing strategy vs installed `cgo`. (Done: Installed `cmo` to `skills/cmo`).
 - [x] SCOUT: Evaluate **MemEvolve** (GitHub: bingreeky/MemEvolve) for meta-evolution of memory systems. (Done: 2026-02-15; notes in discoveries)
