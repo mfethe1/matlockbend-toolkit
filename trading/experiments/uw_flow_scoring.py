@@ -1,273 +1,207 @@
-"""UW flow → feature extraction → trade-candidate scoring.
+"""Prototype: UnusualWhales flow → feature extraction → ticker scoring.
 
-Weekend toolstack lab experiment (hourly pressure test).
+Goal
+- Convert raw flow alerts into a small, stable set of numeric features.
+- Produce a per-ticker directional/attention score for downstream scanners.
 
-What it does:
-- Pulls recent UnusualWhales flow alerts (whale trades) across the market.
-- Aggregates by ticker and computes:
-  - trade_count
-  - total_abs_premium
-  - call_vs_put_share (best-effort)
-  - flow_sentiment + confirmation_score (existing client methods)
-- (Optional) For top tickers, uses Massive to pick a representative ~0.30 delta contract
-  to demonstrate UW→Massive handoff.
-
-Outputs JSON to trading/logs/uw_flow_scoring_latest.json
+This is intentionally standalone (does not modify production scanners).
 
 Usage:
-  python trading/experiments/uw_flow_scoring.py
+  python trading/experiments/uw_flow_scoring.py --tickers SPY QQQ COIN --limit 200
 
-Env vars (or trading/.env or ~/.openclaw/trading.env):
-  UNUSUAL_WHALES_API_KEY
-  MASSIVE_API_KEY (optional for delta selection)
+Env:
+  UNUSUAL_WHALES_API_KEY (preferred)
+  UNUSUALWHALES_API_KEY / UNUSUAL_WHALES_KEY (fallback)
 
-Notes:
-- This script intentionally supports offline sample mode so the pipeline can be
-  validated even when API keys are missing.
+Output:
+  Prints JSON to stdout.
 """
 
 from __future__ import annotations
 
-import fcntl
+import argparse
 import json
 import os
-import sys
-import tempfile
-from dataclasses import dataclass
-from datetime import datetime, timedelta
+from dataclasses import dataclass, asdict
+from typing import Any
 
-# Allow imports when running from repo root
-sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))  # trading/
-
-from unusual_whales import UnusualWhalesClient
-from utils.env import load_simple_env_files
-
-try:
-    from massive_client import MassiveClient
-except Exception:  # pragma: no cover
-    MassiveClient = None  # type: ignore
-
-# Load local envs if present (without overriding existing env).
-_base_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))  # trading/
-load_simple_env_files([
-    os.path.join(_base_dir, ".env"),
-    os.path.expanduser("~/.openclaw/trading.env"),
-])
-
-
-def _to_float(v, default: float = 0.0) -> float:
-    if v is None:
-        return default
-    if isinstance(v, (int, float)):
-        return float(v)
-    try:
-        return float(str(v).replace(",", "").strip())
-    except Exception:
-        return default
-
-
-def _ticker_from_trade(trade: dict) -> str:
-    t = trade.get("ticker") or trade.get("ticker_symbol") or trade.get("symbol") or ""
-    return str(t).upper().strip()
-
-
-def _option_type_from_trade(trade: dict) -> str:
-    # v3 tends to use `type` (CALL/PUT). Legacy: option_type.
-    ot = trade.get("type") or trade.get("option_type") or ""
-    return str(ot).upper().strip()
-
-
-def _premium_from_trade(trade: dict) -> float:
-    prem = _to_float(trade.get("total_premium", None))
-    if prem == 0.0:
-        prem = _to_float(trade.get("premium", 0.0))
-    return prem
+from trading.unusual_whales import UnusualWhalesClient, _to_float
 
 
 @dataclass
-class TickerAgg:
+class FlowFeatures:
     ticker: str
-    trade_count: int = 0
-    total_abs_premium: float = 0.0
-    call_count: int = 0
-    put_count: int = 0
+    n_trades: int
+
+    # Premium / volume
+    total_premium: float
+    net_premium_signed: float
+    bullish_volume: float
+    bearish_volume: float
+
+    # Side inference (ask vs bid premium when available)
+    ask_premium: float
+    bid_premium: float
+
+    # Option type mix
+    call_premium: float
+    put_premium: float
+
+    # Derived
+    bullish_ratio: float
+    call_ratio: float
+
+    # Heuristic score in [-1, +1]
+    direction_score: float
+    attention_score: float
 
 
-def _atomic_write_json(path: str, payload: dict) -> None:
-    os.makedirs(os.path.dirname(path), exist_ok=True)
-    tmp_fd, tmp_path = tempfile.mkstemp(prefix="uw_flow_scoring_", suffix=".json", dir=os.path.dirname(path))
-    try:
-        with os.fdopen(tmp_fd, "w") as f:
-            json.dump(payload, f, indent=2)
-        os.replace(tmp_path, path)
-    finally:
-        try:
-            if os.path.exists(tmp_path):
-                os.unlink(tmp_path)
-        except Exception:
-            pass
+def _infer_bullish_signed(trade: dict[str, Any]) -> float:
+    """Return +1 bullish, -1 bearish, 0 unknown.
 
-
-def run(limit: int = 250, top_n: int = 12, delta_pick_n: int = 3, *, offline_ok: bool = True) -> dict:
-    """Run the scoring pipeline.
-
-    Includes a lockfile so this experiment can't overlap with itself (e.g., when
-    kicked off by multiple cron jobs).
+    Uses the same inference logic as analyze_flow_sentiment():
+    - Prefer ask/bid premium (buying at ask vs selling at bid)
+    - Fall back to legacy sentiment fields
     """
 
-    trading_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-    lock_dir = os.path.join(trading_dir, "logs", "locks")
-    os.makedirs(lock_dir, exist_ok=True)
-    lock_path = os.path.join(lock_dir, "uw_flow_scoring.lock")
+    option_type = (trade.get("type") or trade.get("option_type") or "")
+    option_type = str(option_type).upper()
 
-    uw_key = (
+    ask_prem = _to_float(trade.get("total_ask_side_prem", 0))
+    bid_prem = _to_float(trade.get("total_bid_side_prem", 0))
+
+    if (ask_prem != 0.0) or (bid_prem != 0.0):
+        if ask_prem > bid_prem:
+            # buying at the ask
+            if option_type == "CALL":
+                return 1.0
+            if option_type == "PUT":
+                return -1.0
+        elif bid_prem > ask_prem:
+            # selling at the bid
+            if option_type == "CALL":
+                return -1.0
+            if option_type == "PUT":
+                return 1.0
+        return 0.0
+
+    sentiment_field = str(trade.get("sentiment", "")).upper()
+    if not sentiment_field:
+        return 0.0
+
+    if option_type == "CALL" and sentiment_field in ["BULLISH", "BUY"]:
+        return 1.0
+    if option_type == "PUT" and sentiment_field in ["BEARISH", "SELL", "SHORT"]:
+        return -1.0
+
+    return 0.0
+
+
+def extract_flow_features(ticker: str, trades: list[dict[str, Any]]) -> FlowFeatures:
+    total_premium = 0.0
+    net_premium_signed = 0.0
+    bullish_volume = 0.0
+    bearish_volume = 0.0
+    ask_premium = 0.0
+    bid_premium = 0.0
+    call_premium = 0.0
+    put_premium = 0.0
+
+    for tr in trades:
+        premium = _to_float(tr.get("total_premium", None))
+        if premium == 0.0:
+            premium = _to_float(tr.get("premium", 0))
+
+        volume = _to_float(tr.get("volume", 0))
+
+        option_type = (tr.get("type") or tr.get("option_type") or "")
+        option_type = str(option_type).upper()
+
+        ask_premium += _to_float(tr.get("total_ask_side_prem", 0))
+        bid_premium += _to_float(tr.get("total_bid_side_prem", 0))
+
+        if option_type == "CALL":
+            call_premium += premium
+        elif option_type == "PUT":
+            put_premium += premium
+
+        total_premium += premium
+
+        signed = _infer_bullish_signed(tr)
+        if signed > 0:
+            bullish_volume += volume
+            net_premium_signed += premium
+        elif signed < 0:
+            bearish_volume += volume
+            net_premium_signed -= premium
+
+    tot_vol = bullish_volume + bearish_volume
+    bullish_ratio = (bullish_volume / tot_vol) if tot_vol else 0.5
+
+    tot_type = call_premium + put_premium
+    call_ratio = (call_premium / tot_type) if tot_type else 0.5
+
+    # Direction score: blend net premium sign + bullish ratio
+    # Clamp to [-1, 1].
+    direction_from_ratio = (bullish_ratio - 0.5) * 2.0
+    direction_from_premium = 0.0
+    if total_premium > 0:
+        direction_from_premium = max(-1.0, min(1.0, net_premium_signed / total_premium))
+
+    direction_score = 0.6 * direction_from_premium + 0.4 * direction_from_ratio
+    direction_score = max(-1.0, min(1.0, direction_score))
+
+    # Attention score: log-like compression via sqrt scaling (stable across tickers)
+    attention_score = (total_premium ** 0.5) if total_premium > 0 else 0.0
+
+    return FlowFeatures(
+        ticker=ticker,
+        n_trades=len(trades),
+        total_premium=total_premium,
+        net_premium_signed=net_premium_signed,
+        bullish_volume=bullish_volume,
+        bearish_volume=bearish_volume,
+        ask_premium=ask_premium,
+        bid_premium=bid_premium,
+        call_premium=call_premium,
+        put_premium=put_premium,
+        bullish_ratio=bullish_ratio,
+        call_ratio=call_ratio,
+        direction_score=direction_score,
+        attention_score=attention_score,
+    )
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--tickers", nargs="+", required=True)
+    ap.add_argument("--limit", type=int, default=200)
+    args = ap.parse_args()
+
+    api_key = (
         os.getenv("UNUSUAL_WHALES_API_KEY")
         or os.getenv("UNUSUALWHALES_API_KEY")
         or os.getenv("UNUSUAL_WHALES_KEY")
     )
+    if not api_key:
+        raise SystemExit("Missing UNUSUAL_WHALES_API_KEY (or UNUSUALWHALES_API_KEY)")
 
-    lock_f = open(lock_path, "w")
-    try:
-        fcntl.flock(lock_f.fileno(), fcntl.LOCK_EX)
+    uw = UnusualWhalesClient(api_key=api_key)
 
-        # 1) Pull market-wide whale-ish trades.
-        # Note: UnusualWhalesClient.get_whale_trades uses /flow-alerts with min_premium filter.
-        # We keep it modest to stay under rate limits and finish <55m.
-        uw = None
-        if uw_key:
-            uw = UnusualWhalesClient(api_key=uw_key)
-            trades = uw.get_whale_trades(min_premium=100_000)
-            trades = (trades or [])[:limit]
-            source = {"mode": "live", "min_premium": 100_000, "limit": limit}
-        else:
-            if not offline_ok:
-                return {"error": "missing UNUSUAL_WHALES_API_KEY"}
-            # Offline prototyping mode: lets us validate scoring + artifacts even when keys aren't present.
-            trades = [
-                {"ticker_symbol": "SPY", "type": "CALL", "total_premium": 215000, "volume": 1200},
-                {"ticker_symbol": "SPY", "type": "PUT", "total_premium": 132000, "volume": 900},
-                {"ticker_symbol": "COIN", "type": "PUT", "total_premium": 510000, "volume": 400},
-                {"ticker_symbol": "COIN", "type": "PUT", "total_premium": 260000, "volume": 210},
-                {"ticker_symbol": "NVDA", "type": "CALL", "total_premium": 420000, "volume": 320},
-                {"ticker_symbol": "NVDA", "type": "CALL", "total_premium": 180000, "volume": 140},
-                {"ticker_symbol": "TSLA", "type": "PUT", "total_premium": 155000, "volume": 150},
-            ]
-            source = {"mode": "offline_sample", "note": "No UNUSUAL_WHALES_API_KEY found; using embedded sample trades"}
+    out: dict[str, Any] = {"tickers": {}, "ranked": []}
 
-        aggs: dict[str, TickerAgg] = {}
-        for tr in trades:
-            ticker = _ticker_from_trade(tr)
-            if not ticker:
-                continue
-            a = aggs.get(ticker)
-            if not a:
-                a = TickerAgg(ticker=ticker)
-                aggs[ticker] = a
+    for t in args.tickers:
+        trades = uw.get_options_flow(t, limit=args.limit)
+        feats = extract_flow_features(t, trades)
+        out["tickers"][t] = asdict(feats)
 
-            a.trade_count += 1
-            a.total_abs_premium += abs(_premium_from_trade(tr))
+    # Rank: high attention first, then direction magnitude
+    ranked = list(out["tickers"].values())
+    ranked.sort(key=lambda r: (r["attention_score"], abs(r["direction_score"])), reverse=True)
+    out["ranked"] = ranked
 
-            ot = _option_type_from_trade(tr)
-            if ot == "CALL":
-                a.call_count += 1
-            elif ot == "PUT":
-                a.put_count += 1
-
-        ranked = sorted(
-            aggs.values(),
-            key=lambda x: (x.trade_count, x.total_abs_premium),
-            reverse=True,
-        )[:top_n]
-
-        # 2) Enrich: per-ticker sentiment + confirmation score (existing methods).
-        enriched = []
-        for a in ranked:
-            if uw is not None:
-                sent = uw.analyze_flow_sentiment(a.ticker)
-                conf = uw.get_confirmation_score(a.ticker)
-            else:
-                # Basic fallback sentiment based on call/put counts in the sample.
-                total = a.call_count + a.put_count
-                if total == 0:
-                    s = "NEUTRAL"
-                    c = 0.0
-                else:
-                    call_ratio = a.call_count / total
-                    if call_ratio > 0.6:
-                        s = "BULLISH"
-                        c = call_ratio
-                    elif call_ratio < 0.4:
-                        s = "BEARISH"
-                        c = 1.0 - call_ratio
-                    else:
-                        s = "NEUTRAL"
-                        c = 0.5
-                sent = {"ticker": a.ticker, "sentiment": s, "confidence": c, "offline": True}
-                conf = round(c * 100.0, 2)
-
-            total_type = a.call_count + a.put_count
-            call_share = (a.call_count / total_type) if total_type else None
-            put_share = (a.put_count / total_type) if total_type else None
-
-            enriched.append(
-                {
-                    "ticker": a.ticker,
-                    "trade_count": a.trade_count,
-                    "total_abs_premium": round(a.total_abs_premium, 2),
-                    "call_count": a.call_count,
-                    "put_count": a.put_count,
-                    "call_share": call_share,
-                    "put_share": put_share,
-                    "flow_sentiment": sent,
-                    "confirmation_score": conf,
-                }
-            )
-
-        # 3) Optional: Massive handoff (delta-based strike pick) for top few tickers.
-        massive_key = os.getenv("MASSIVE_API_KEY")
-        massive_picks = {}
-        if massive_key and MassiveClient is not None:
-            massive = MassiveClient(api_key=massive_key)
-            exp_gte = (datetime.now() + timedelta(days=20)).date().isoformat()
-            for row in enriched[:delta_pick_n]:
-                t = row["ticker"]
-                try:
-                    # Choose put by default (useful for credit spreads / hedges); 0.30 delta
-                    pick = massive.get_delta_for_strike_selection(
-                        t, target_delta=0.30, option_type="put", expiration_gte=exp_gte
-                    )
-                    massive_picks[t] = pick
-                except Exception as e:
-                    massive_picks[t] = {"error": str(e)}
-            try:
-                massive.flush_metrics()
-            except Exception:
-                pass
-
-        if uw is not None:
-            try:
-                uw.flush_metrics()
-            except Exception:
-                pass
-
-        result = {
-            "ts": datetime.now().isoformat(),
-            "source": source,
-            "top": enriched,
-            "massive_delta_picks": massive_picks,
-        }
-
-        out_path = os.path.join(trading_dir, "logs", "uw_flow_scoring_latest.json")
-        _atomic_write_json(out_path, result)
-        return result
-
-    finally:
-        try:
-            lock_f.close()
-        except Exception:
-            pass
+    print(json.dumps(out, indent=2, sort_keys=True))
 
 
 if __name__ == "__main__":
-    res = run()
-    print(json.dumps(res, indent=2))
+    main()

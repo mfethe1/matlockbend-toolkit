@@ -56,6 +56,30 @@
     "landing-page-generator-openclaw": {
       "version": "1.0.0",
       "installedAt": 1771121019075
+    },
+    "qmd": {
+      "version": "1.0.0",
+      "installedAt": 1771177687008
+    },
+    "supermemory": {
+      "version": "1.0.0",
+      "installedAt": 1771177693210
+    },
+    "agent-browser": {
+      "version": "0.2.0",
+      "installedAt": 1771177765301
+    },
+    "prompt-engineering-expert": {
+      "version": "1.0.0",
+      "installedAt": 1771177839703
+    },
+    "agent-browser-core": {
+      "version": "1.0.1",
+      "installedAt": 1771178001932
+    },
+    "mckinsey-research": {
+      "version": "1.0.2",
+      "installedAt": 1771178033388
     }
   }
 }

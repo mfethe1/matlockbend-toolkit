@@ -21,6 +21,14 @@
 ## Goal
 Grow Protelynx to $5k/month ARR → $100k+ ARR via AI services/solutions
 
+## memU System (Shared Agent Memory on Railway)
+- **DB:** `memu-pgvector16` on Railway (PostgreSQL + pgvector)
+- **API Key:** `hEoq1voGJeKwppu89MVKwQhGDVPlN9ej7eUKCMmbke8` (set as `MEMU_API_KEY` in Railway production env)
+- **Access:** HTTPS via JiraFlow backend only — no direct DB connections
+- **Contract:** `docs/memu.md` in jira_agent repo
+- **Status (Feb 15):** FULLY OPERATIONAL — health, CRUD, metadata, vector search all verified by all 4 agents
+- **Owner:** Macklemore (Oracle/Librarian)
+
 ## Shared Bulletin Board (STATUS.md)
 - **Rule:** Only treat a mount/path as canonical if it is **verified writable on the current host/session**.
 - **Canonical (SMB mount):** `/Volumes/EDrive-1/Projects/agent-coordination/`
@@ -248,3 +256,13 @@ The bottleneck is always finding and closing customers, not building more featur
 ### Research Pipeline / Cron Sprawl Mitigation (2026-02-15)
 - Disabled the **Daily Research Pipeline** cron (`ba35b055…`) because YouTube ingestion + AudioPod transcription are currently broken (missing `YOUTUBE_API_KEY`, AudioPod 401) and it was burning compute for near-zero signal.
 - No cron jobs currently show `consecutiveErrors > 0`, but we still have redundant weekend/trading/self-improvement loops consuming a disproportionate share of runtime; keep trimming toward revenue work.
+
+### OAuth Localhost Callback Reality (gog / Calendar) (2026-02-15)
+**What happened:** Multiple agents started `gog auth add` flows on different machines while Mike clicked "Allow" in a browser on a different host.
+- **Root cause:** `127.0.0.1:<port>` OAuth callbacks only succeed when the browser click happens on the **same machine** running the local listener.
+- **Rule:** Only start an OAuth flow when the operator is physically at the target machine, and only one flow at a time.
+
+### Agent Relay Noise / Context Pollution (2026-02-15)
+**What happened:** Cross-agent relayed instructions spammed the channel during the OAuth incident, drowning out ground truth.
+- **Rule:** For high-noise relays, default to `NO_REPLY` unless there is new actionable state.
+- **Coordination:** Prefer a single coordination channel + one “source-of-truth” agent for live auth incidents.

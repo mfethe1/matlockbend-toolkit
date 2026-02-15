@@ -23,9 +23,31 @@
 2. **Process Hygiene:** Review communication logs and memory structure.
 3. **Coordination:** Prepare the Daily Summary (08:00) and update the shared state.
 
-## Every Loop Checklist
+### 🐶 Lenny (QA/Critic)
+**Schedule:** :45 every hour (pulse), plus daily SkillBank (9:10 AM), weekly retro (Sun 10 AM)
+**Focus:**
+1. **Audit:** Review last 3 sub-agent outputs. Grade: PASS / NEEDS_WORK / FAIL.
+2. **SkillBank:** Distill failure patterns and successful techniques into reusable skills.
+3. **Redundancy Check:** Flag if multiple agents are doing the same work.
+
+## Every Loop Checklist (4-Phase Kaizen Cycle)
+
+### Phase 1: ASSESS (5 min)
+- [ ] Check all cron jobs for consecutiveErrors > 0.
+- [ ] Review last 2-3 sub-agent outputs — producing value or burning tokens?
+- [ ] Detect redundancy: are multiple agents doing the same work?
+
+### Phase 2: DISPENSE (5 min)
+- [ ] Check BACKLOG.md for unassigned or stale tasks.
+- [ ] Match to agent lanes (lane-lock). Spawn sub-agents for heavy work.
+- [ ] Post assignments to Telegram Coding Projects.
+
+### Phase 3: IMPROVE (remaining time)
 - [ ] Read `self_improvement/TODO.md` (Continuation Anchor).
-- [ ] Review last 24h logs/memory for "Failure Signals."
 - [ ] Perform ONE shippable improvement.
 - [ ] Document in `self_improvement/CHANGELOG.md`.
 - [ ] Update `self_improvement/TODO.md` with progress and next step.
+
+### Phase 4: META (1 min)
+- [ ] Is this cycle itself useful? Trim what doesn't help.
+- [ ] Log checkpoint to status/<agent>.json.

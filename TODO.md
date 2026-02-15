@@ -16,3 +16,7 @@
 - [ ] **MemoryAgentBench (HUST-AI-HYZ/MemoryAgentBench)**: LongMemEval benchmark suite (AR/TTL/LRU/CR) for objective memory evaluation.
 - [ ] **MemRL (anvanster/tempera)**: Self-evolving agents via runtime Reinforcement Learning on episodic memory (Jan 2026). High potential for value-based memory prioritization.
 - [ ] **MemEvolve (bingreeky/MemEvolve)**: Meta-evolution of agent memory systems; evolves both content and architecture (Dec 2025).
+- [ ] **PydanticAI Durable Execution (pydantic/pydantic-ai)**: Built-in durable agents (progress preserved across restarts/failures) + HITL approvals; good patterns to steal for OpenClaw cron loops.
+- [ ] **PyLoom (TengHu/pyloom)**: Event-sourcing approach to LLM apps/agents; could map cleanly to our trajectories + replay/time-travel debugging.
+- [ ] **mcp-agent (lastmile-ai/mcp-agent)**: Lightweight patterns for agents over MCP servers with persistent state; candidate reference for “tool mesh” + external-signal handling.
+- [ ] **Microsoft Agent Framework (checkpoint/resume tutorials + samples)**: Strong, practical checkpoint/resume semantics we can mirror (super-step boundaries, storage adapters).

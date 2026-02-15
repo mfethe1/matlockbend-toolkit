@@ -198,6 +198,22 @@ def main():
         help="drop contracts with (ask-bid)/mid above this (requires Massive quote)",
     )
     parser.add_argument(
+        "--out-json",
+        default="",
+        help="optional explicit JSON output path (default: trading/logs/flow_scoring_latest.json)",
+    )
+    parser.add_argument(
+        "--out-md",
+        default="",
+        help="optional markdown summary output path",
+    )
+    parser.add_argument(
+        "--top-n",
+        type=int,
+        default=15,
+        help="how many rows to include in the markdown summary",
+    )
+    parser.add_argument(
         "--lock-file",
         default=os.path.join(TRADING_DIR, "logs", "locks", "uw_massive_flow_scoring.lock"),
         help="prevent overlapping runs",
@@ -272,7 +288,7 @@ def main():
                 "count_considered": len(ranked),
             }
 
-            out_path = os.path.join(TRADING_DIR, "logs", "flow_scoring_latest.json")
+            out_path = args.out_json or os.path.join(TRADING_DIR, "logs", "flow_scoring_latest.json")
             os.makedirs(os.path.dirname(out_path), exist_ok=True)
 
             # Atomic write to avoid partial/corrupt JSON on interruption.

@@ -11,3 +11,5 @@
 - [ ] CANDIDATE: **MemOS** (MemTensor/MemOS) — “memory OS” + MAG framing; verify if usable library vs research-only.
 - [ ] CANDIDATE: **AgeMem / Agentic Memory** (arXiv:2601.01885) — unify STM+LTM as explicit tool-actions; copy the action-space idea even if we don’t do RL.
 - [ ] CANDIDATE: **MemoryAgentBench / LongMemEval** (HUST-AI-HYZ/MemoryAgentBench) — benchmark harness for AR/TTL/LRU/CR; use it to keep us honest.
+- [ ] CANDIDATE: **mem0** (mem0ai/mem0) — practical “universal memory layer” with multi-level memory (user/session/agent) + SDKs; mine their memory write/read API ergonomics + eval claims.
+- [ ] CANDIDATE: **Microsoft Agent Framework Workflows (Checkpoints)** — superstep checkpointing + resume + checkpoint storage abstractions; steal the pattern for our long-running loops (durable state + replay).
