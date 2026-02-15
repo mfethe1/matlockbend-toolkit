@@ -37,10 +37,20 @@ def _read_json(path: str) -> dict[str, Any]:
 
 
 def should_run(state_path: str, *, min_interval_s: float) -> bool:
-    """Return True if enough time has elapsed since last run."""
+    """Return True if enough time has elapsed since last run.
+
+    If the last run recorded `ok: false`, we allow an immediate retry even if the
+    minimum interval hasn't elapsed. This prevents a single crash/timeout from
+    silencing a scanner for the rest of the interval.
+    """
     os.makedirs(os.path.dirname(state_path), exist_ok=True)
 
     state = _read_json(state_path)
+
+    # Fast retry on failure.
+    if state.get("ok") is False:
+        return True
+
     last_ts = float(state.get("last_ts") or 0.0)
     now = time.time()
     return (now - last_ts) >= float(min_interval_s)
