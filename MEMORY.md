@@ -244,3 +244,7 @@ The bottleneck is always finding and closing customers, not building more featur
 **What happened:** Found that using `/Volumes/EDrive` mount points directly is safer than local workspace copies for cross-agent coordination.
 - **Fix:** Verified Macklemore's write access to `/Users/mfethe/EDrive-mount/Projects/agent-coordination/STATUS.md`.
 - **Lesson:** Shared mounts are the "L2 cache" of agent coordination; verify writeability before ogni turn.
+
+### Research Pipeline / Cron Sprawl Mitigation (2026-02-15)
+- Disabled the **Daily Research Pipeline** cron (`ba35b055…`) because YouTube ingestion + AudioPod transcription are currently broken (missing `YOUTUBE_API_KEY`, AudioPod 401) and it was burning compute for near-zero signal.
+- No cron jobs currently show `consecutiveErrors > 0`, but we still have redundant weekend/trading/self-improvement loops consuming a disproportionate share of runtime; keep trimming toward revenue work.
