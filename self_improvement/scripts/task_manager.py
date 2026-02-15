@@ -86,6 +86,24 @@ def init_db():
             )
         """
         )
+
+        # Step-level durable execution checkpoints for cron/agent loops (sqlite-only).
+        cursor.execute(
+            """
+            CREATE TABLE IF NOT EXISTS loop_checkpoints (
+              loop_name TEXT NOT NULL,
+              run_id TEXT NOT NULL,
+              step_name TEXT NOT NULL,
+              status TEXT NOT NULL DEFAULT 'done',
+              idempotency_key TEXT,
+              meta_json TEXT,
+              created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+              updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+              PRIMARY KEY (loop_name, run_id, step_name)
+            )
+        """
+        )
+
         conn.commit()
         conn.close()
 
