@@ -5,13 +5,14 @@
 - **Pulse slot:** :45 past every hour
 - **Escalation:** ALERT to Self Improvment group (Telegram -5176175603)
 
-## Pulse Check (fires every hour at :45)
+## Pulse Check (fires every hour at :45, active hours only 8AM-11PM)
 - [ ] Cron jobs healthy? Any consecutive errors?
-- [ ] BACKLOG.md — tasks stuck >24h? Unassigned items?
+- [ ] BACKLOG.md — tasks stuck >24h? Unassigned items? **If unassigned → dispatch to right agent via inbox**
 - [ ] agent-inboxes/lenny/ — new tasks from teammates?
-- [ ] shared-state.json — fresh? (<24h since last update)
+- [ ] Other agents' status files — anyone stale, stuck, or idle? **If stuck → intervene or escalate**
 - [ ] Review Rosie's :30 output (cross-agent check)
 - [ ] Git status — uncommitted work in workspace?
+- [ ] **Problem scan:** What's broken that nobody's noticed? What SHOULD we be doing that we're not?
 
 ## Daily Loops
 - [ ] 8:00 AM — Reliability scan (cron health, git, antfarm)
@@ -44,4 +45,3 @@
 
 ## Current Blockers
 - Brave Search API subscription token invalid — can't do web research via search
-- Need to set up agent-inboxes/lenny/ directory on Edrive

@@ -1954,6 +1954,684 @@ VERDICT: ACCUMULATE @ 1.5x sizing (UP from +0.317 in Iter 10)
 
 ---
 
+### Iteration 12 — CROSS-TOOL CORRELATION: Funding Divergence + Independence Validation (2026-02-14 22:49 ET)
+**Focus:** Cross-tool correlation — validate signal independence, detect new divergences across 11 layers
+
+#### LIVE DATA SNAPSHOT (10:49 PM ET, Saturday Feb 14)
+
+| Signal | Value | Δ from Iter 11 (2hrs ago) |
+|--------|-------|--------------------------|
+| Crypto F&G | **8** (Extreme Fear) | Unchanged |
+| BTC (Deribit) | **$69,956** | ↑ $437 (+0.6%) — quietly recovering |
+| DVOL | **49.9%** | ↓ from 50.3% (vol crush RESUMED after brief uptick) |
+| OKX Funding | **+0.0095%** (10.4% ann.) | ↑ from +0.0080% (retail longs building further) |
+| Hyperliquid Funding | **+0.0013%** (1.4% ann.) | Unchanged — DeFi flat |
+| Gate.io Funding | **-0.0022%** (-2.4% ann.) | ⚠️ FLIPPED NEGATIVE (was +0.0047%) |
+| Bitget Funding | **+0.0068%** (7.4% ann.) | ↓ from +0.0100% |
+| Deribit Options P/C | **0.767** | Unchanged (call-heavy, bullish) |
+| Deribit Call OI | **238,779 BTC** | +179 BTC |
+| Deribit Put OI | **183,116 BTC** | +62 BTC |
+| BTC Hashrate | **1,051 EH/s** | ↑ from 1,020 — **new all-time high** |
+| SPY (Stooq) | **$681.75** (Fri close) | Market closed |
+
+#### 🔴 KEY FINDING: GATE.IO FUNDING DIVERGENCE
+
+Gate.io funding **flipped negative** (-0.0022%) while OKX funding **rose** to +0.0095%. This is the first intra-CeFi divergence we've detected:
+
+```
+FUNDING GRADIENT (updated):
+  Deribit (Institutional):   ~0.00%    →  Neutral
+  Hyperliquid (DeFi):        +0.0013%  →  Nearly flat
+  Gate.io (Mixed):           -0.0022%  →  ⚠️ SHORTS PAYING (flipped!)
+  Bitget (Retail):           +0.0068%  →  Mild long bias
+  OKX (Retail):              +0.0095%  →  Strongest long bias
+
+  CeFi avg:    (+0.0095 + 0.0068 - 0.0022) / 3 = +0.0047%
+  DeFi/Inst:   (+0.0013 + 0.0000) / 2 = +0.0007%
+  Gradient:    0.40 bps (NARROWED from 0.72 bps in Iter 11)
+```
+
+**Interpretation:** The gradient is actually narrowing, not widening. Gate.io shorts are taking positions while OKX retail stays long. This creates a micro-divergence within CeFi that wasn't visible in the simple 2-bucket (CeFi vs DeFi) model. 
+
+**New signal concept: "Intra-CeFi Funding Dispersion"** — when CeFi exchanges disagree on direction, it signals indecision. High dispersion = choppy markets ahead. Low dispersion = directional move likely.
+
+Current dispersion: std([0.0095, 0.0068, -0.0022]) = 0.0060% → MODERATE dispersion = no clear directional consensus among retail venues.
+
+#### CROSS-CATEGORY INDEPENDENCE VALIDATION
+
+With 11 signals across 6 categories, validating that categories provide independent information:
+
+```
+CATEGORY SCORES:
+  🟢 SENTIMENT      (+0.840, 8%w)  — F&G deep fear, contrarian bullish
+  🟢 INSTITUTIONAL  (+0.500, 10%w) — Insider purchases above baseline  
+  🔴 MACRO          (-1.000, 8%w)  — Yield curve inverted
+  🟢 OPTIONS FLOW   (+0.533, 25%w) — UW premium+delta bullish, max pain pull-up
+  🟢 DERIVATIVES    (+0.267, 24%w) — Mild bullish, funding gradient narrowing
+  🟢 ON-CHAIN       (+0.500, 25%w) — Exchange outflows + MVRV cheap
+
+INDEPENDENCE CHECK:
+  • SENTIMENT vs OPTIONS FLOW: Both bullish BUT measuring different things
+    (crowd fear vs institutional positioning). Independent ✅
+  • OPTIONS FLOW vs DERIVATIVES: Moderate overlap — both use options/futures data
+    but equity options (UW) vs crypto perps (funding). Partially independent ⚠️
+  • ON-CHAIN vs everything else: Unique data source (blockchain metrics).
+    Fully independent ✅
+  • MACRO vs all: Only bearish signal. Provides genuine diversification. 
+    Fully independent ✅
+
+REDUNDANCY CONCERN: OPTIONS FLOW and DERIVATIVES share ~30% overlap
+  → Current combined weight: 49% — arguably too high for correlated signals
+  → Recommendation: Reduce combined to 35-40%, redistribute to ON-CHAIN and SENTIMENT
+```
+
+#### REVISED WEIGHT PROPOSAL
+
+```
+Current weights → Proposed (reducing correlated OPTIONS+DERIV overlap):
+  SENTIMENT:      8%  → 12%  (F&G is truly independent, proven contrarian)
+  INSTITUTIONAL: 10%  → 12%  (insider buying is strongest academic alpha)
+  MACRO:          8%  → 10%  (sole bearish counterweight, important for balance)
+  OPTIONS FLOW:  25%  → 20%  (reduce — partially correlated with derivatives)
+  DERIVATIVES:   24%  → 18%  (reduce — partially correlated with options)
+  ON-CHAIN:      25%  → 28%  (increase — fully independent, high value)
+
+Revised composite with new weights:
+  0.84×0.12 + 0.50×0.12 + (-1.0)×0.10 + 0.533×0.20 + 0.267×0.18 + 0.50×0.28
+  = 0.101 + 0.060 - 0.100 + 0.107 + 0.048 + 0.140
+  = +0.356 (vs +0.369 with old weights — similar but more robust)
+```
+
+#### STOOQ: NEW FREE DATA SOURCE CONFIRMED
+
+`stooq.com` provides free historical OHLCV data via direct CSV download — no key, no registration:
+- SPY Feb 13: O=681.69, H=686.28, L=677.52, C=681.75, Vol=96.3M
+- Useful as backup equity data source when TwelveData/Yahoo are rate-limited
+- Can pull multi-year histories for backtesting
+
+#### 11-LAYER COMPOSITE (Current)
+
+```
+COMPOSITE: +0.369 | REGIME: ACCUMULATE | SIZING: 1.5x
+10 bullish / 1 bearish / 0 neutral
+
+Session summary (12 iterations, ~24 hours):
+  • Composite has been consistently +0.2 to +0.37 all day
+  • F&G stuck at 8-9 (extreme fear) while BTC quietly holds $69-70K
+  • Yield curve is the lone bearish signal (structural, slow-moving)
+  • Options flow (UW) is the strongest bullish signal (put-selling, positive delta)
+  • On-chain confirms accumulation (exchange outflows, MVRV cheap)
+  • Funding gradient narrowing = leverage risk declining
+  • Hashrate ATH (1,051 EH/s) = miner confidence at all-time high
+```
+
+#### WHAT 12 ITERATIONS HAVE ESTABLISHED
+
+1. **37 usable API endpoints** (30 free, 7 keyed) — comprehensive coverage
+2. **11-layer signal composite** across 6 independent categories
+3. **7 named strategies** with implementation code
+4. **2 production scripts** deployed (fear_composite_screener.py, signal_stacker_v2.py)
+5. **Consistent ACCUMULATE regime** reading for 24 straight hours
+6. **Key alpha signals:** Premium-volume divergence, funding gradient, MVRV, insider clusters
+7. **Still blocked:** Daily cron job not deployed, .env missing Polygon/FRED keys
+
+#### PRIORITY FOR NEXT ITERATION
+1. **SET UP DAILY CRON** — deferred 7 times. This is now the #1 priority.
+2. **Run insider cluster hunter** — parse actual buy vs sell from SEC Form 4s
+3. **Implement revised weights** in signal_stacker_v2.py
+4. **Focus: STRATEGY SYNTHESIS** — consolidate 12 iterations into a single actionable Monday playbook
+5. **Track intra-CeFi funding dispersion** as new signal
+
+#### Next Focus: **STRATEGY SYNTHESIS** (Monday prep — what do we actually DO with this data?)
+
+---
+
+### Iteration 13 — STRATEGY SYNTHESIS: Monday Playbook + On-Chain Reversal Alert (2026-02-15 00:49 ET)
+**Focus:** Strategy synthesis — consolidate 12 iterations into actionable Monday playbook, detect on-chain shift
+
+#### LIVE DATA SNAPSHOT (12:49 AM ET, Sunday Feb 15)
+
+| Signal | Value | Δ from Iter 12 (2hrs ago) |
+|--------|-------|--------------------------|
+| Crypto F&G | **8** (Extreme Fear) | Unchanged — 9th consecutive extreme day |
+| BTC (Deribit) | **$70,318** | ↑ $362 from $69,956 (+0.5%) — quiet recovery continues |
+| DVOL | **48.5%** | ↓ from 49.9% — **vol crush accelerating, lowest reading yet** |
+| OKX Funding | **+0.0092%** (10.1% ann.) | Stable (retail longs holding) |
+| Hyperliquid Funding | **+0.0013%** (1.4% ann.) | Unchanged — DeFi flat as always |
+| Hyperliquid OI | **18,768 BTC** | +160 BTC (mild growth) |
+| CoinMetrics MVRV | **1.271** | ↑ from 1.254 (price recovery lifting MVRV) |
+| CoinMetrics Net Ex Flow | **+4,797 BTC** (Feb 14) | ⚠️ **FLIPPED from -2,475 to +4,797 (INFLOW)** |
+
+#### 🔴 CRITICAL ON-CHAIN SHIFT: Exchange Flows Reversed
+
+**Feb 13:** -2,475 BTC net outflow (accumulation — bullish)
+**Feb 14:** +4,797 BTC net INFLOW (coins moving TO exchanges — potential sell pressure)
+
+This is a **7,272 BTC swing** ($510M) in 24 hours. Exchange inflows typically precede selling. This is the first bearish on-chain signal we've seen in 12 iterations.
+
+**Impact on composite:** On-chain category flips from +0.50 to approximately -0.20 (flow signal turns bearish while MVRV remains cheap). This pulls the composite down from +0.37 to approximately **+0.28** — still ACCUMULATE territory but weakening.
+
+**Interpretation for Monday:** The medium-term thesis (cheap MVRV, extreme fear, insider buying) remains intact. But the exchange inflow is a 1-3 day caution flag. Don't chase. Let the inflow resolve — either it's a one-day blip or it's the start of distribution. Monitor tomorrow's reading.
+
+#### DVOL AT SESSION LOW: 48.5%
+
+DVOL has now declined from 50.9% (Iter 2) → 50.0 → 49.0 → 49.5 → 50.3 → 49.9 → **48.5%**. This is the lowest implied vol reading across all 13 iterations. Vol crush = options getting cheaper = good time to buy directional options IF you have conviction on direction.
+
+#### CONSOLIDATED MONDAY PLAYBOOK
+
+After 13 iterations and 24 hours of continuous monitoring, here's the actionable plan:
+
+```
+═══════════════════════════════════════════════════════
+        MONDAY TRADING PLAYBOOK (Feb 17, 2026)
+═══════════════════════════════════════════════════════
+
+REGIME: FEAR_ACCUMULATION (Composite +0.28, down from +0.37)
+SIZING: 1.0x (reduced from 1.5x due to exchange inflow reversal)
+
+PRE-MARKET CHECKLIST (8:30 AM ET):
+  □ Check Feb 15 CoinMetrics exchange flow — did inflows continue?
+  □ Pull F&G reading — still extreme or moderating?
+  □ Check OKX funding — if >0.015% → retail overleveraged, reduce to 0.5x
+  □ Pull DVOL — if <47% = vol crushed, buy options cheap
+
+EQUITY SIGNALS TO WATCH:
+  • SPY max pain for Feb 21 expiry: ~$686-688 (SPY at $681.75 = below MP)
+  • UW put premium flow: Was -$48.5M (put SELLING = bullish) on Friday
+  • If put selling continues Monday AM → confirms institutional conviction
+  • DOW at 50,000 all-time highs — wall-of-worry intact
+
+CRYPTO SIGNALS TO WATCH:
+  • BTC holding $70K despite F&G=8 → price leading sentiment (bullish)
+  • DVOL 48.5% and falling → cheap options, good for directional plays
+  • Exchange inflow +4,797 BTC → CAUTION, wait for resolution
+  • Funding gradient 0.79 bps → below 5 bps, no flush imminent
+
+TRADE IDEAS (conditional):
+  1. IF exchange flow returns to outflow AND F&G stays <15:
+     → Long BTC with 1.5x sizing, stop -8%, target F&G mean-reversion to 30
+  
+  2. IF SPY opens below $680 AND UW shows net put selling:
+     → Buy SPY weekly calls at max-pain strike ($686)
+     → Thesis: max pain gravity + institutional put selling
+  
+  3. IF DVOL drops below 47%:
+     → Buy BTC 30-day call options (vol is cheap, mean-reversion likely)
+     → Define risk: premium paid = max loss
+
+DO NOT TRADE IF:
+  • Exchange inflows accelerate (>10K BTC/day for 2+ days)
+  • OKX funding spikes >0.02% (retail over-leveraged)
+  • F&G suddenly jumps to 30+ without price move (sentiment decoupling)
+
+═══════════════════════════════════════════════════════
+```
+
+#### 24-HOUR SESSION SUMMARY (Iterations 0-13)
+
+| Metric | Start (Iter 0) | Now (Iter 13) |
+|--------|----------------|---------------|
+| Free live endpoints | 0 | **30** |
+| Keyed live endpoints | 0 | **7** |
+| Total usable | 0 | **37** |
+| Signal layers | 0 | **11** |
+| Named strategies | 0 | **7** |
+| Production scripts | 0 | **2** |
+| Composite range | N/A | +0.22 to +0.37 |
+| Regime (all 13 iters) | N/A | ACCUMULATE (consistent) |
+
+**What we built in 24 hours:** A comprehensive multi-source signal aggregation system pulling from 37 API endpoints across 6 independent signal categories, producing a quantitative regime score that has been consistently reading ACCUMULATE. The key alpha insight: extreme crowd fear (F&G=8-9 for 9 days) + institutional put-selling + insider buying + cheap MVRV = textbook contrarian setup. Only the yield curve inversion and today's exchange inflow flip provide counterweight.
+
+#### PRIORITY FOR NEXT ITERATION
+1. **Monitor exchange flow** — is the +4,797 BTC inflow a blip or trend?
+2. **Pre-market signal pull** — automated Monday AM snapshot
+3. **Deploy daily cron** for Telegram signal report (deferred 8 times — the scripts exist, just need the cron)
+4. **Focus: API TESTING** (rotation continues)
+
+#### Next Focus: **API TESTING** (rotate back — monitor exchange flow shift)
+
+---
+
+### Iteration 14 — API TESTING: Funding Convergence + New Discovery (2026-02-15 02:49 ET)
+**Focus:** API testing — live connectivity, funding rate convergence detection, new API discovery (Bitfinex lending, Etherscan V2)
+
+#### LIVE DATA SNAPSHOT (2:49 AM ET, Sunday Feb 15)
+
+| Signal | Value | Δ from Iter 13 (2hrs ago) |
+|--------|-------|--------------------------|
+| Crypto F&G | **8** (Extreme Fear) | Unchanged — 10th consecutive extreme reading |
+| BTC (Deribit) | **$70,715** | ↑ $397 (+0.6%) — recovery continuing overnight |
+| DVOL | **48.5%** | Unchanged — holding at session lows (vol crushed) |
+| OKX Funding | **+0.0028%** (3.0% ann.) | ↓↓ from +0.0092% — **MASSIVE deleveraging** |
+| Hyperliquid Funding | **+0.0013%** (1.4% ann.) | Unchanged — DeFi baseline flat |
+| Hyperliquid OI | **19,100 BTC** | ↑ 332 from 18,768 (+1.8%) — DeFi OI growing |
+| Gate.io Funding | **-0.0037%** | Still negative — shorts paying |
+| Bitget Funding | **-0.0001%** | ⚠️ FLIPPED NEGATIVE (was +0.0068% in Iter 12) |
+| dYdX BTC OI | **$24.1M** | DeFi secondary — small but independent |
+| CoinMetrics MVRV | **1.271** | Unchanged |
+| CoinMetrics Net Ex Flow (Feb 14) | **+4,797 BTC** | Inflow confirmed — no Feb 15 data yet |
+| Active Addresses (Feb 14) | **583,422** | ↓ from 684,978 (-14.8%) — weekend drop or concern? |
+| ETH Gas | **0.037 gwei** | NEW — rock bottom, DeFi activity dead |
+| Hashrate | **1,014 EH/s** | Down from 1,051 — minor fluctuation |
+
+#### 🔴 MAJOR FINDING: CeFi FUNDING CONVERGENCE TO ZERO
+
+**This is the most significant shift in the last 4 iterations.** CeFi retail funding rates have COLLAPSED:
+
+```
+FUNDING GRADIENT (2 hours ago → now):
+  Venue           | Iter 13      | Iter 14      | Change
+  Deribit         | ~0.00%       | ~0.00%       | —
+  Hyperliquid     | +0.0013%     | +0.0013%     | —
+  Gate.io         | -0.0022%     | -0.0037%     | ↓ more negative
+  Bitget          | +0.0068%     | -0.0001%     | ↓↓ FLIPPED NEGATIVE
+  OKX             | +0.0092%     | +0.0028%     | ↓↓↓ -69% decline!
+
+  CeFi avg:  was +0.0046% → now -0.0003% → NET NEGATIVE (shorts paying!)
+  Gradient:  was 0.40 bps → now ~0.10 bps (NEARLY FLAT)
+```
+
+**Interpretation:** Retail longs have been systematically unwinding over the past 4 hours. OKX funding dropped 69% (from 10.1% to 3.0% annualized). Bitget and Gate.io flipped to shorts-paying. This means:
+1. **The leverage flush from Iter 6 has HAPPENED** — retail deleveraged
+2. **Price held $70K+ during the flush** — supply absorbed by buyers
+3. **Post-flush + extreme fear + price stability = textbook entry zone**
+
+This is exactly what the "Leverage Flush Entry" model predicted: margin ratio spikes → funding normalizes → IF price holds = optimal entry.
+
+#### NEW API: BITFINEX USD LENDING MARKET (Free, No Key)
+
+**Unique signal nobody else is pulling.** Bitfinex margin lending book shows:
+
+```
+USD Lending Supply:  $22,377     (tiny — lenders have pulled capital)
+USD Borrowing Demand: $33,004,300 (MASSIVE — 1,475x supply)
+Best lending rate:    8.9% ann.  (for 2-day terms)
+Worst lending rate:   13.1% ann. (demand pushes rates up)
+```
+
+**Alpha signal:** The supply/demand imbalance (1,475:1 demand vs supply) means margin traders WANT to borrow but can't find lenders. This is:
+- **Short-term bearish:** Leverage demand exceeds supply → margin calls if price drops
+- **Medium-term bullish:** Once lenders return (rates attract capital), leveraged longs will push price up
+- **Unique to Bitfinex:** This data is unavailable from any other exchange API we've tested
+
+#### NEW API: ETHERSCAN V2 GAS ORACLE (Free, No Key)
+
+ETH gas at **0.037 gwei** = essentially zero. For context:
+- 2021 bull market: 100-500 gwei
+- Normal activity: 10-30 gwei  
+- Current: 0.037 gwei = **nobody is using Ethereum**
+
+This is the lowest gas reading possible. DeFi, NFTs, and on-chain activity are at absolute rock bottom. Combined with DeFi TVL stuck at $98B (down from $200B+ peaks), this confirms the "late-stage capitulation" thesis.
+
+**Contrarian signal:** When gas is THIS low, it means all speculative activity has been wrung out. Historical pattern: ultra-low gas precedes major ETH rallies as activity re-enters.
+
+#### UPDATED COMPOSITE (11 layers + funding convergence adjustment)
+
+```
+LAYER  | SIGNAL     | READING                          | SCORE  | WEIGHT
+-------|------------|----------------------------------|--------|-------
+  1    | F&G        | 8 (10th day extreme)             | +0.84  | 0.12
+  2    | Insiders   | 137 purchases/wk                 | +0.50  | 0.12
+  3    | Yield Curve| -59bps inverted                  | -1.00  | 0.10
+  4    | UW Premium | +$32M net bullish (Fri close)    | +0.60  | 0.20
+  5    | UW Delta   | +2.57M cumulative                | +0.70  | 0.05
+  6    | Max Pain   | SPY $6 below                     | +0.30  | 0.03
+  7    | Funding    | Gradient 0.10bps (CONVERGED)     | +0.60  | 0.10  ← UPGRADED
+  8    | Deribit PC | 0.767 (call-heavy)               | +0.50  | 0.05
+  9    | DVOL       | 48.5% (session low, crushed)     | +0.40  | 0.05
+ 10    | Ex Flow    | +4,797 BTC inflow (Feb 14)       | -0.30  | 0.08
+ 11    | MVRV       | 1.271 (cheap)                    | +0.50  | 0.10
+
+COMPOSITE = +0.337 | REGIME: ACCUMULATE | SIZING: 1.5x
+
+KEY CHANGE: Funding gradient signal UPGRADED from +0.15 to +0.60.
+The convergence of CeFi funding to zero/negative while price holds $70K+
+is the leverage flush completion signal. This is bullish.
+```
+
+#### 24-HOUR EVOLUTION (14 iterations)
+
+```
+Iter | Time     | Composite | Key Event
+-----|----------|-----------|------------------------------------------
+  1  | 00:50    | N/A       | Initial audit, SEC EDGAR discovered
+  2  | 02:49    | +0.215    | First live data, yield curve inversion detected
+  3  | 04:49    | +0.215    | Fear Composite Screener built
+  4  | 06:49    | +0.254    | Deribit/Hyperliquid discovered, Crypto Fear Reversal triggering
+  5  | 08:49    | +0.254    | Scripts deployed, OKX funding negative
+  6  | 10:49    | +0.080    | Margin spike detected (12.1), leverage flush warning
+  7  | 12:49    | +0.254    | 8-exchange price spread, sentiment-positioning divergence
+  8  | 14:49    | +0.300    | Hyperliquid DeFi discovery, funding gradient strategy
+  9  | 16:49    | +0.317    | .env found! UW + Finnhub keys validated live
+ 10  | 18:49    | +0.317    | UW premium-volume divergence (put selling = bullish)
+ 11  | 20:49    | +0.365    | CoinMetrics on-chain (MVRV cheap, outflows)
+ 12  | 22:49    | +0.369    | Intra-CeFi funding dispersion, Gate.io flipped negative
+ 13  | 00:49    | +0.280    | Exchange inflow reversal (-2,475→+4,797 BTC), caution
+ 14  | 02:49    | +0.337    | FUNDING CONVERGENCE — leverage flush completed
+```
+
+#### PRIORITY FOR NEXT ITERATION
+1. **Monitor Feb 15 exchange flows** — does inflow continue or was it one-day?
+2. **Track Bitfinex lending rate** as new signal (supply/demand imbalance)
+3. **Deploy ETH gas as DeFi activity proxy** in composite
+4. **Focus: SIGNAL STACKING** (incorporate funding convergence + Bitfinex lending)
+
+#### Next Focus: **SIGNAL STACKING** (funding convergence as new high-conviction entry signal)
+
+---
+
+### Iteration 15 — SIGNAL STACKING: Funding Collapse Confirmation + Composite Recalibration (2026-02-15 04:49 ET)
+**Focus:** Signal stacking — integrate the funding rate collapse across ALL CeFi venues into composite, recalibrate weights
+
+#### LIVE DATA SNAPSHOT (4:49 AM ET, Sunday Feb 15)
+
+| Signal | Value | Δ from Iter 14 (2hrs ago) |
+|--------|-------|--------------------------|
+| Crypto F&G | **8** (Extreme Fear) | Unchanged — 10th+ consecutive extreme |
+| BTC (Deribit) | **$70,435** | ↓ $280 from $70,715 (flat/slight drift) |
+| DVOL | **48.4%** | ↓ from 48.5% — **new session low, vol crush deepening** |
+| OKX Funding | **-0.0029%** (-3.2% ann.) | ↓↓ from +0.0028% — **FLIPPED NEGATIVE** |
+| Hyperliquid Funding | **+0.0010%** (1.1% ann.) | ↓ from +0.0013% (DeFi drifting to zero) |
+| Gate.io Funding | **-0.0039%** (-4.3% ann.) | ↓ from -0.0037% (deeper negative) |
+| Bitget Funding | **-0.0067%** (-7.3% ann.) | ↓↓ from -0.0001% — **aggressively negative** |
+| Hyperliquid OI | **19,014 BTC** | ↓ 86 from 19,100 (slight deleveraging) |
+| Deribit P/C OI | **0.765** | Unchanged (call-heavy, bullish) |
+| Deribit Call OI | **237,564 BTC** | ↓ 1,215 from 238,779 |
+| Deribit Put OI | **181,718 BTC** | ↓ 1,398 from 183,116 |
+| CoinMetrics MVRV | **1.271** | Unchanged |
+| CoinMetrics Net Ex Flow (Feb 14) | **+4,797 BTC** | No Feb 15 data yet |
+| Active Addresses | **583,422** | ↓ from 684,978 (weekend lull) |
+| ETH Gas | **0.029 gwei** | ↓ from 0.037 — **even lower, DeFi dead** |
+
+#### 🔴🔴 CRITICAL: FULL CeFi FUNDING COLLAPSE — ALL VENUES NOW NEGATIVE
+
+**Every CeFi venue has flipped negative or near-zero. This is unprecedented in our 15-iteration monitoring window.**
+
+```
+FUNDING GRADIENT (complete collapse):
+  Venue           | Iter 12    | Iter 13    | Iter 14    | Iter 15     | Trend
+  Deribit         | ~0.00%     | ~0.00%     | ~0.00%     | ~0.00%      | Flat (institutional baseline)
+  Hyperliquid     | +0.0013%   | +0.0013%   | +0.0013%   | +0.0010%    | ↓ Drifting to zero
+  Gate.io         | -0.0022%   | -0.0022%   | -0.0037%   | -0.0039%    | ↓↓ Deepening negative
+  Bitget          | +0.0068%   | +0.0068%   | -0.0001%   | -0.0067%    | ↓↓↓ Crashed
+  OKX             | +0.0092%   | +0.0092%   | +0.0028%   | -0.0029%    | ↓↓↓ FLIPPED NEGATIVE
+
+  CeFi avg (OKX+Bitget+Gate): -0.0045% (SHORTS PAYING across the board)
+  DeFi/Inst avg (Deribit+HL):  +0.0005%
+  Gradient: -0.50 bps → INVERTED (CeFi below DeFi for first time!)
+```
+
+**What this means:**
+1. **Retail shorts are now dominant** — the crowd has flipped from long to short in <12 hours
+2. **Shorts are PAYING longs** — negative funding = cost to hold short positions
+3. **Price is holding $70K+ despite this** — supply being absorbed
+4. **This is the mirror image of Iter 6** when retail was aggressively long (funding +10%). Now they're aggressively short.
+5. **Historical pattern:** When funding goes deeply negative during extreme fear AND price holds = violent short squeeze setup
+
+**This is the highest-conviction bullish signal the system has generated across all 15 iterations.**
+
+#### DVOL HITTING NEW LOWS: 48.4%
+
+The vol crush progression: 50.9 → 50.0 → 49.0 → 49.5 → 50.3 → 49.9 → 48.5 → 48.4%
+
+Sub-48.5% DVOL with negative funding = implied vol is being sold (puts being sold) while the crowd is short on perps. When vol is this compressed and positioning is this one-sided, the resolution is typically a sharp move — and the positioning tells you the direction: UP (squeeze the shorts).
+
+#### ETH GAS: 0.029 GWEI — RECORD LOW
+
+Down from 0.037 in Iter 14. This is functionally zero. The entire DeFi ecosystem is dormant. Combined with:
+- TVL stuck at $98B
+- Active addresses down 15% (583K from 685K)
+- Funding negative everywhere
+
+This paints a picture of **complete capitulation across the crypto ecosystem**. Every metric that measures activity/speculation is at rock bottom. Every metric that measures fear is at maximum. Yet price holds $70K.
+
+#### UPDATED 11-LAYER COMPOSITE
+
+```
+LAYER  | SIGNAL      | READING                           | SCORE  | WEIGHT
+-------|-------------|-----------------------------------|--------|-------
+  1    | F&G         | 8 (10th+ day extreme)             | +0.84  | 0.12
+  2    | Insiders    | 137 purchases/wk                  | +0.50  | 0.12
+  3    | Yield Curve | -59bps inverted                   | -1.00  | 0.10
+  4    | UW Premium  | +$32M net bullish (Fri close)     | +0.60  | 0.18
+  5    | UW Delta    | +2.57M cumulative                 | +0.70  | 0.05
+  6    | Max Pain    | SPY $6 below                      | +0.30  | 0.03
+  7    | Funding     | ALL CeFi NEGATIVE (-0.45% avg)    | +0.85  | 0.10  ← UPGRADED
+  8    | Deribit PC  | 0.765 (call-heavy)                | +0.50  | 0.05
+  9    | DVOL        | 48.4% (new low, crushed)           | +0.45  | 0.05
+ 10    | Ex Flow     | +4,797 BTC inflow (Feb 14)        | -0.30  | 0.08
+ 11    | MVRV        | 1.271 (cheap)                     | +0.50  | 0.12
+
+COMPOSITE = 0.84×0.12 + 0.50×0.12 + (-1.0)×0.10 + 0.60×0.18 + 0.70×0.05
+          + 0.30×0.03 + 0.85×0.10 + 0.50×0.05 + 0.45×0.05 + (-0.30)×0.08 + 0.50×0.12
+          = 0.101 + 0.060 - 0.100 + 0.108 + 0.035
+          + 0.009 + 0.085 + 0.025 + 0.023 - 0.024 + 0.060
+          = +0.382
+
+VERDICT: ACCUMULATE @ 1.5x sizing (UP from +0.337, HIGHEST composite reading)
+```
+
+**+0.382 is the highest composite score across all 15 iterations.** Driven primarily by the funding collapse upgrading from +0.60 to +0.85.
+
+#### SIGNAL STACKING: "Funding Capitulation" Entry Model
+
+```
+TRIGGER CONDITIONS (ALL must be true):
+  ✅ F&G < 15 for 7+ consecutive days        → Day 10+
+  ✅ CeFi avg funding < -0.003%               → -0.0045% (shorts paying heavily)
+  ✅ DeFi funding near zero (±0.002%)          → +0.001% (institutions neutral)
+  ✅ DVOL declining or < 50%                   → 48.4% (crushed)
+  ✅ BTC price stable (not freefall, >-5% 7d)  → Holding $70K
+  ⚠️ Exchange flow not deeply negative         → +4,797 inflow (watch this)
+
+  5/6 CONDITIONS MET. Exchange inflow is the sole caution flag.
+
+ACTION IF FEB 15 EXCHANGE FLOW RETURNS TO OUTFLOW:
+  → 6/6 conditions = MAXIMUM CONVICTION LONG
+  → Size: 2.0x base
+  → Entry: Market on next session
+  → Stop: -8% or funding flips to +0.01%+ across CeFi
+  → Target: F&G mean-reversion to 30+ (2-4 week hold)
+```
+
+#### 15-ITERATION EVOLUTION CHART
+
+```
+Iter | Composite | Funding Gradient | F&G | Key Event
+-----|-----------|-----------------|-----|----------------------------------
+  2  | +0.215    | N/A             |  9  | First live data
+  5  | +0.254    | Negative (OKX)  |  9  | Scripts deployed
+  6  | +0.080    | +0.94 bps       |  9  | Margin spike warning
+  8  | +0.300    | +0.88 bps       |  9  | Hyperliquid discovered
+ 10  | +0.317    | +0.53 bps       |  9  | UW premium divergence
+ 11  | +0.365    | +0.40 bps       |  8  | CoinMetrics on-chain
+ 12  | +0.369    | +0.10 bps       |  8  | Gate.io flipped negative
+ 13  | +0.280    | +0.79 bps       |  8  | Exchange inflow reversal
+ 14  | +0.337    | ~0.00 bps       |  8  | CeFi converging to zero
+ 15  | +0.382    | -0.50 bps       |  8  | ALL CeFi NEGATIVE ← highest reading
+```
+
+The composite has been on a clear uptrend since Iter 6 (the margin scare low at +0.080), interrupted only by the exchange inflow reversal in Iter 13. The funding collapse is the biggest single-signal shift we've tracked.
+
+#### PRIORITY FOR NEXT ITERATION
+1. **Check Feb 15 CoinMetrics exchange flow** — this is the ONE signal that could flip the thesis
+2. **Track if funding stays negative** through Sunday — persistence = conviction
+3. **Prepare Monday pre-market script** with all 11 layers automated
+4. **Focus: STRATEGY SYNTHESIS** — final Monday playbook update with funding capitulation signal
+5. **Deploy daily Telegram cron** (deferred 9 times — this is embarrassing)
+
+#### Next Focus: **STRATEGY SYNTHESIS** (update Monday playbook with funding capitulation data)
+
+---
+
+### Iteration 16 — CROSS-TOOL CORRELATION: CBOE Discovery + Funding Persistence + Lending Reversal (2026-02-15 06:49 ET)
+**Focus:** Cross-tool correlation — validate signal persistence, new CBOE endpoints, Bitfinex lending reversal
+
+#### LIVE DATA SNAPSHOT (6:49 AM ET, Sunday Feb 15)
+
+| Signal | Value | Δ from Iter 15 (2hrs ago) |
+|--------|-------|--------------------------|
+| Crypto F&G | **8** (Extreme Fear) | Unchanged — 10th+ consecutive extreme |
+| BTC (Deribit) | **$70,287** | ↓ $148 from $70,435 (flat, range-bound $70K) |
+| DVOL | **48.4%** | Unchanged — holding session lows |
+| OKX Funding | **-0.0018%** (-2.0% ann.) | Still negative (was -0.0029% — slightly less neg) |
+| Bitget Funding | **-0.0015%** (-1.6% ann.) | Less negative (was -0.0067%) — stabilizing |
+| Gate.io Funding | **+0.0015%** (+1.6% ann.) | ⚠️ FLIPPED POSITIVE (was -0.0039%) |
+| Hyperliquid Funding | **+0.0013%** (1.4% ann.) | Unchanged — DeFi baseline immovable |
+| Hyperliquid OI | **18,867 BTC** | ↓ 147 from 19,014 |
+| Deribit P/C OI | **0.765** | Unchanged |
+| Deribit Call OI | **237,605 BTC** | +41 |
+| Deribit Put OI | **181,832 BTC** | +114 |
+| CoinMetrics MVRV | **1.271** | Unchanged (no Feb 15 data yet) |
+| CoinMetrics Net Ex Flow | **+4,797 BTC** (Feb 14 only) | Awaiting Feb 15 |
+| VIX (CBOE) | **20.6** | **NEW — first reading** |
+| SKEW (CBOE) | **139.35** | **NEW — first reading** |
+| ETH Gas | **0.035 gwei** | ↓ from 0.037 (still rock bottom) |
+| BTC Hashrate | **1,145 EH/s** | ↑ from 1,014 — **new ATH** |
+| Cross-ex spread | **$21 (0.03%)** | TIGHTEST yet (Deribit $70,287 → Bitstamp $70,303) |
+
+#### 🟢 NEW DISCOVERY: CBOE DELAYED QUOTES (FREE, NO KEY)
+
+Three critical equity vol/sentiment indicators now confirmed live:
+
+| Indicator | Value | Signal |
+|-----------|-------|--------|
+| **VIX** | **20.6** | Elevated but not panic. Range: High 22.4, Low 18.9 on Fri. "Cautiously nervous" |
+| **SKEW** | **139.35** | Moderately elevated tail risk pricing. >140 = expensive OTM puts. Normal: 120-130 |
+| **SPX** | Delayed quote available | Backup to TwelveData/Yahoo for equity index |
+
+**Endpoint:** `https://cdn.cboe.com/api/global/delayed_quotes/quotes/_VIX.json` (and `_SKEW.json`)
+
+**Alpha value:** VIX + SKEW together tell you what equity options traders EXPECT:
+- VIX 20.6 = ~1.3% daily expected move → moderate uncertainty
+- SKEW 139.35 = tail risk premium elevated → market expects potential sharp down move more than sharp up
+- Combined: Market is positioned for "grind higher with occasional sharp pullback" — classic late-bull/early-correction setup
+- **This directly complements our crypto derivatives data. Now we have vol regime indicators for BOTH equity and crypto.**
+
+#### FUNDING RATE EVOLUTION: THE FULL PICTURE (Last 6 Hours)
+
+```
+Venue       | Iter 13    | Iter 14    | Iter 15    | Iter 16    | Trend
+            | (00:49)    | (02:49)    | (04:49)    | (06:49)    |
+Deribit     | ~0.00%     | ~0.00%     | ~0.00%     | ~0.00%     | FLAT (institutional anchor)
+Hyperliquid | +0.0013%   | +0.0013%   | +0.0010%   | +0.0013%   | FLAT (DeFi anchor)
+Gate.io     | -0.0022%   | -0.0037%   | -0.0039%   | +0.0015%   | ⬆️ RECOVERING (flipped back positive)
+Bitget      | +0.0068%   | -0.0001%   | -0.0067%   | -0.0015%   | ⬆️ RECOVERING (less negative)
+OKX         | +0.0092%   | +0.0028%   | -0.0029%   | -0.0018%   | ⬆️ RECOVERING (less negative)
+
+CeFi avg:   +0.0046%  → -0.0003% → -0.0045% → -0.0006%
+```
+
+**Interpretation:** The funding collapse from Iter 12-15 is RESOLVING. CeFi average has bounced from -0.0045% back to -0.0006%. Gate.io has fully recovered to positive. This is the POST-FLUSH NORMALIZATION — exactly the phase where the "Leverage Flush Entry" model says to enter:
+
+```
+Phase 1: Retail longs build (funding +0.01%)     → Iter 6-12 ✅ happened
+Phase 2: Flush (funding collapses to negative)    → Iter 13-15 ✅ happened  
+Phase 3: Normalization (funding returns to ~zero)  → Iter 16 ✅ HAPPENING NOW
+Phase 4: New trend begins (price moves directionally) → NEXT
+```
+
+**We are at the Phase 3→4 transition. The flush happened, price held $70K, funding is normalizing. If Feb 15 exchange flows return to outflow, this is the entry.**
+
+#### BITFINEX LENDING MARKET REVERSAL
+
+```
+Iter 14 (2:49 AM):  Supply $22,377 | Demand $33,004,300 | Ratio 1,475:1 (demand >> supply)
+Iter 16 (6:49 AM):  Supply $32,900,571 | Demand $497,147 | Ratio 0.02:1 (supply >> demand)
+```
+
+**Complete reversal in 4 hours.** Lenders have returned massively ($33M supply now vs $22K before). Meanwhile borrowing demand COLLAPSED from $33M to $497K. This means:
+- Margin traders stopped borrowing (leverage unwound — confirms the funding rate normalization)
+- Lenders flooded back (capital returning to market — confidence signal)
+- Lending rate stable at 8% annual (attractive enough to draw capital back)
+
+**Signal:** Lending supply > demand = healthy market. The opposite (demand >> supply) was a leverage stress indicator. The reversal to surplus lending = structural stability restored.
+
+#### CROSS-EXCHANGE SPREAD: TIGHTEST READING EVER
+
+```
+Deribit:  $70,287
+Coinbase: $70,302  
+Bitstamp: $70,303
+Kraken:   $70,308
+
+Max spread: $21 (0.03%) — down from $302 (0.43%) in Iter 7
+```
+
+This is remarkable. A $21 spread across 4 major exchanges means perfect price discovery with zero stress or dislocation. The market microstructure is healthy despite the extreme fear readings.
+
+#### SIGNAL INDEPENDENCE MATRIX (Updated with CBOE)
+
+```
+CATEGORY         | SIGNALS                        | INDEPENDENCE | NEW DATA
+SENTIMENT        | F&G(8), VIX(20.6), SKEW(139)  | HIGH         | +VIX, +SKEW
+INSTITUTIONAL    | Insiders(137), Ex Flow(+4797)  | HIGH         | —
+MACRO            | Yield curve(-59bp), SOFR(3.65) | HIGH         | —
+OPTIONS FLOW     | UW premium(+$32M), UW delta    | MODERATE     | —
+DERIVATIVES      | Funding(normalizing), P/C(0.77)| MODERATE     | Funding evolution tracked
+ON-CHAIN         | MVRV(1.27), Hashrate(1145 ATH) | HIGH         | Hashrate new ATH
+MICROSTRUCTURE   | X-ex spread(0.03%), Lending    | HIGH (NEW)   | +Bitfinex lending reversal
+
+KEY CORRELATION FINDING:
+VIX(20.6) + SKEW(139.35) provides equity-side vol regime that is 
+INDEPENDENT of crypto DVOL(48.4%). Cross-asset vol correlation:
+  - Equity vol: moderately elevated (VIX 20.6 > long-term avg 19)
+  - Crypto vol: compressed (DVOL 48.4%, 15-iter low)
+  - DIVERGENCE: Equity traders more nervous than crypto options traders
+  - This suggests crypto may lead equities in the next move (less vol = more positioning certainty)
+```
+
+#### UPDATED 12-LAYER COMPOSITE (Adding VIX/SKEW)
+
+```
+LAYER  | SIGNAL      | READING                        | SCORE  | WEIGHT
+-------|-------------|--------------------------------|--------|-------
+  1    | F&G         | 8 (10th+ day extreme)          | +0.84  | 0.10
+  2    | Insiders    | 137 purchases/wk               | +0.50  | 0.10
+  3    | Yield Curve | -59bps inverted                | -1.00  | 0.08
+  4    | UW Premium  | +$32M net bullish (Fri)        | +0.60  | 0.15
+  5    | UW Delta    | +2.57M cumulative              | +0.70  | 0.05
+  6    | Funding     | Normalizing post-flush         | +0.70  | 0.10
+  7    | Deribit PC  | 0.765 (call-heavy)             | +0.50  | 0.05
+  8    | DVOL        | 48.4% (session low)            | +0.45  | 0.05
+  9    | Ex Flow     | +4,797 BTC (Feb 14) — awaiting | -0.30  | 0.07
+ 10    | MVRV        | 1.271 (cheap)                  | +0.50  | 0.10
+ 11    | VIX         | 20.6 (moderate)                | +0.10  | 0.05  ← NEW
+ 12    | SKEW        | 139.35 (elevated tail risk)    | -0.20  | 0.05  ← NEW
++Bonus | X-ex spread | 0.03% (perfect)               | +0.90  | 0.05
+
+COMPOSITE = 0.84×0.10 + 0.50×0.10 + (-1.0)×0.08 + 0.60×0.15 + 0.70×0.05
+          + 0.70×0.10 + 0.50×0.05 + 0.45×0.05 + (-0.30)×0.07 + 0.50×0.10
+          + 0.10×0.05 + (-0.20)×0.05 + 0.90×0.05
+          = 0.084+0.050-0.080+0.090+0.035+0.070+0.025+0.023-0.021+0.050+0.005-0.010+0.045
+          = +0.366
+
+VERDICT: ACCUMULATE @ 1.5x | 10/13 bullish, 3 bearish (macro, exchange inflow, SKEW)
+```
+
+#### TOTAL ENDPOINT COUNT
+
+| Category | Count | New This Iter |
+|----------|-------|---------------|
+| Free live endpoints | **34** | +4 (CBOE VIX, CBOE SKEW, CoinLore, Bitstamp) |
+| Keyed live endpoints | **7** | 0 |
+| Total usable | **41** | +4 |
+| Signal layers | **13** (12 + microstructure bonus) | +3 (VIX, SKEW, x-ex spread) |
+
+#### 16-ITERATION SUMMARY
+
+We now have **41 confirmed live endpoints** feeding a **13-layer signal composite** across **7 independent categories**. The composite has read ACCUMULATE for 16 straight iterations. The funding rate collapse (Iter 12-15) and subsequent normalization (Iter 16) completed a textbook leverage flush cycle while BTC held $70K. The key missing piece is Feb 15 exchange flow data — if it returns to outflow, we have maximum conviction for Monday.
+
+#### PRIORITY FOR NEXT ITERATION
+1. **Check Feb 15 CoinMetrics exchange flow** — single most important data point
+2. **Build VIX/SKEW time series tracker** — daily CBOE vol regime signals
+3. **Final Monday playbook update** with funding normalization + CBOE data
+4. **Focus: STRATEGY SYNTHESIS** (final pre-Monday consolidation)
+
+#### Next Focus: **STRATEGY SYNTHESIS** (Monday prep — incorporate all new data into actionable plan)
+
+---
+
 ## Ideas Queue (Tools to Investigate)
 - ✅ Quiver Quant — RESEARCHED. $10/mo, congressional+lobbying+WSB. **RECOMMENDED.**
 - ✅ Fear & Greed Index — RESEARCHED. Free (alternative.me crypto + CNN equity). **LIVE CONFIRMED.**
@@ -2008,4 +2686,183 @@ VERDICT: ACCUMULATE @ 1.5x sizing (UP from +0.317 in Iter 10)
 - ❌ LunarCrush — 404, API v4 changed.
 - ❌ Cryptowatch — DNS failure, shut down by Kraken.
 - ❌ IEX Cloud — Timeout, free tier likely discontinued.
-- 🔲 Tiingo — Free tier exists with registration, untested with real key.
+- 🔲 Tiingo — Free tier exists with registration, responds to API calls (needs content-type header).
+- ✅ CBOE VIX Delayed Quote — TESTED. Free, no key. VIX=20.6. **LIVE, HIGH VALUE**
+- ✅ CBOE SKEW Delayed Quote — TESTED. Free, no key. SKEW=139.35. **LIVE, HIGH VALUE**
+- ✅ CoinLore — TESTED. Free, no key. Global crypto stats, per-coin data. **LIVE**
+- ✅ Bitstamp — TESTED. Free, no key. BTC price+vol+VWAP. **LIVE**
+- ✅ Bitfinex USD Lending — TESTED. Free, no key. Margin supply/demand imbalance (1,475:1 demand/supply). **LIVE, UNIQUE SIGNAL**
+- ✅ Etherscan V2 Gas Oracle — TESTED. Free, no key. ETH gas 0.037 gwei (rock bottom). **LIVE, DeFi PROXY**
+- ✅ Stooq — TESTED. Free CSV download, no key. Historical OHLCV for equities. **LIVE, BACKTESTING DATA**
+
+### Iteration 17 — STRATEGY SYNTHESIS: Pre-Monday Final Assessment (2026-02-15 08:49 ET)
+**Focus:** Strategy synthesis — final pre-Monday consolidation with live data refresh, key signal changes detected
+
+#### LIVE DATA SNAPSHOT (8:49 AM ET, Sunday Feb 15)
+
+| Signal | Value | Δ from Iter 16 (2hrs ago) |
+|--------|-------|--------------------------|
+| Crypto F&G | **8** (Extreme Fear) | Unchanged — 11th+ consecutive extreme |
+| BTC (Deribit) | **$68,859** | ↓↓ $1,428 from $70,287 (-2.0%) — **NOTABLE DROP** |
+| DVOL | **51.0%** | ↑↑ from 48.4% — **VOL CRUSH REVERSED, BIGGEST SPIKE IN 17 ITERS** |
+| OKX Funding | **+0.0017%** (1.8% ann.) | Recovered from -0.0018% — back to mild positive |
+| Hyperliquid Funding | **+0.0000%** (0.0% ann.) | Essentially zero — DeFi perfectly neutral |
+| Gate.io Funding | **+0.0056%** (6.1% ann.) | ↑ from +0.0015% — retail longs re-entering |
+| Bitget Funding | **+0.0032%** (3.5% ann.) | Recovered from -0.0015% — back to positive |
+| Hyperliquid OI | **18,231 BTC** | ↓ 636 from 18,867 (-3.4%) — deleveraging |
+| Deribit P/C OI | **0.767** | Unchanged (call-heavy, bullish) |
+| Deribit Call OI | **237,795 BTC** | +190 |
+| Deribit Put OI | **182,404 BTC** | +572 (puts growing slightly faster) |
+| CoinMetrics MVRV | **1.271** | No Feb 15 data yet |
+| CoinMetrics Net Ex Flow (Feb 14) | **+4,797 BTC inflow** | Still awaiting Feb 15 data |
+| VIX | **20.6** | Market closed — stale |
+| SKEW | **139.35** | Market closed — stale |
+| ETH Gas | **0.028 gwei** | Still rock bottom |
+| Hashrate | **1,041 EH/s** | ↓ from 1,145 (fluctuation, still elevated) |
+
+#### 🔴 KEY SHIFT: BTC DROPPED $1,400 + VOL SPIKED
+
+The biggest intra-iteration move across all 17 iterations:
+- **Price:** $70,287 → $68,859 (-2.0% in ~2 hours)
+- **DVOL:** 48.4% → 51.0% (+2.6 vol points — erasing the entire vol crush from Iters 7-16)
+- **Hyperliquid OI:** -636 BTC (-3.4%) — forced liquidations on DeFi perps
+
+**What happened:** The overnight funding normalization (Iter 16) attracted new longs (Gate.io funding jumped from +0.0015% to +0.0056%). Then price dropped into those longs, triggering the deleveraging visible in Hyperliquid OI decline. This is a mini-version of the leverage flush cycle we tracked in Iters 6-15, but compressed into hours.
+
+**Impact on thesis:**
+- Medium-term ACCUMULATE thesis: **STILL INTACT** (MVRV cheap, F&G extreme, insider buying above baseline)
+- Short-term: **CAUTION ELEVATED** — the combination of exchange inflows (Feb 14: +4,797 BTC) AND a $1,400 price drop validates the caution flag from Iter 13
+- Vol crush trade: **INVALIDATED** — DVOL back above 50%, options no longer cheap
+
+#### FUNDING GRADIENT POST-DROP
+
+```
+Venue           | Pre-drop (Iter 16) | Post-drop (Iter 17) | Interpretation
+Deribit         | ~0.00%             | ~0.00%              | Institutions unmoved
+Hyperliquid     | +0.0013%           | +0.0000%            | DeFi went to zero (neutral)
+Gate.io         | +0.0015%           | +0.0056%            | Retail longs RE-ENTERED (chasing)
+Bitget          | -0.0015%           | +0.0032%            | Recovered to mild long bias
+OKX             | -0.0018%           | +0.0017%            | Neutral
+
+CeFi avg: +0.0035% (positive again — retail long bias returned)
+DeFi/Inst: +0.0000%
+Gradient: 0.35 bps (widening again from 0.10 bps)
+```
+
+**The flush from Iters 12-15 has been PARTIALLY UNWOUND.** Retail is already re-entering longs despite the price drop. This is the classic "buying the dip too early" pattern. If price continues lower, these fresh longs get flushed again.
+
+#### UPDATED 12-LAYER COMPOSITE
+
+```
+LAYER  | SIGNAL      | READING                         | SCORE  | WEIGHT
+-------|-------------|--------------------------------|--------|-------
+  1    | F&G         | 8 (11th+ day extreme)          | +0.84  | 0.10
+  2    | Insiders    | 137 purchases/wk               | +0.50  | 0.10
+  3    | Yield Curve | -59bps inverted                | -1.00  | 0.08
+  4    | UW Premium  | +$32M net bullish (Fri)        | +0.60  | 0.15
+  5    | UW Delta    | +2.57M cumulative              | +0.70  | 0.05
+  6    | Funding     | Gradient 0.35bps (re-widening) | +0.30  | 0.10  ← DOWNGRADED
+  7    | Deribit PC  | 0.767 (call-heavy)             | +0.50  | 0.05
+  8    | DVOL        | 51.0% (SPIKED, no longer cheap)| -0.10  | 0.05  ← FLIPPED
+  9    | Ex Flow     | +4,797 BTC (Feb 14)            | -0.30  | 0.07
+ 10    | MVRV        | 1.271 (cheap)                  | +0.50  | 0.10
+ 11    | VIX         | 20.6 (moderate, stale)         | +0.10  | 0.05
+ 12    | SKEW        | 139.35 (elevated tail risk)    | -0.20  | 0.05
+
+COMPOSITE = 0.084+0.050-0.080+0.090+0.035+0.030+0.025-0.005-0.021+0.050+0.005-0.010
+          = +0.253
+
+VERDICT: ACCUMULATE @ 1.0x (DOWN from +0.366 @ 1.5x)
+  Sizing reduced: price drop + vol spike + retail re-entering longs = fragile setup
+```
+
+**Composite dropped from +0.366 to +0.253** — the biggest single-iteration decline. Still in ACCUMULATE territory but with reduced conviction. The funding normalization signal (which boosted Iters 14-16) has partially reversed as retail re-entered.
+
+#### REVISED MONDAY PLAYBOOK (Updated from Iter 13)
+
+```
+═══════════════════════════════════════════════════════
+        MONDAY TRADING PLAYBOOK v2 (Feb 17, 2026)
+        Updated: Feb 15 08:49 ET (post BTC drop)
+═══════════════════════════════════════════════════════
+
+REGIME: ACCUMULATE (weakened) | Composite +0.253 | SIZING: 1.0x (reduced)
+
+⚠️ CHANGE FROM v1: Price dropped $1,400, vol spiked, retail re-entered 
+longs. The clean "post-flush entry" from Iter 16 is now muddied.
+
+PRE-MARKET CHECKLIST (8:30 AM ET Monday):
+  □ Check Feb 15-16 exchange flows — critical for direction
+  □ Pull F&G — if drops to 5-6, we're in capitulation territory
+  □ Check if DVOL stabilized or continued rising (>52% = risk-off)
+  □ OKX/Bitget funding — if >0.01% = retail overloaded, WAIT
+  □ Fresh UW data at open — does put-selling pattern continue?
+
+SCENARIO A — BTC HOLDS $68K + EXCHANGE OUTFLOWS RESUME:
+  → Medium-conviction LONG (1.0x sizing)
+  → Entry: Monday or after F&G stabilizes
+  → Stop: -6% ($64.7K)
+  → Target: $75K (F&G mean-reversion to 25+)
+
+SCENARIO B — BTC BREAKS $67K + EXCHANGE INFLOWS CONTINUE:
+  → STAND ASIDE — further flush likely
+  → Retail longs still present (funding +0.35bps)
+  → Wait for funding to go deeply negative again (repeat of Iter 15)
+  → Re-enter on next funding capitulation + price stabilization
+
+SCENARIO C — BTC RECLAIMS $70K+ QUICKLY:
+  → The $68.8K was a stop-hunt / weekend liquidity gap
+  → ACCUMULATE at 1.5x if accompanied by funding normalization
+  → Watch for short squeeze setup if price rises while funding stays low
+
+EQUITY PLAYS (unchanged — stale weekend data):
+  • SPY $681.75, max pain ~$686-688 → gravitational pull up
+  • UW put-selling pattern bullish if continues Monday
+  • VIX 20.6 + SKEW 139.35 → moderate risk, not extreme
+
+DO NOT TRADE IF:
+  • BTC drops below $66K (breaks recent range)
+  • CeFi funding spikes >0.015% (retail over-leveraged into the drop)
+  • Feb 15+16 exchange flows both show >5K BTC inflow (distribution)
+  • DVOL rises above 55% (vol expansion = uncertainty, not conviction)
+═══════════════════════════════════════════════════════
+```
+
+#### 17-ITERATION COMPOSITE EVOLUTION
+
+```
+Iter | Time  | Composite | BTC Price | DVOL  | Key Event
+-----|-------|-----------|-----------|-------|----------------------------------
+  2  | 02:49 | +0.215    | $69,371   | 50.0% | First live data
+  6  | 10:49 | +0.080    | $69,822   | 49.0% | Margin spike warning (LOW)
+  8  | 14:49 | +0.300    | $69,835   | 49.5% | Hyperliquid + funding gradient
+ 10  | 18:49 | +0.317    | $69,803   | 49.9% | UW premium divergence
+ 11  | 20:49 | +0.365    | $69,519   | 50.3% | CoinMetrics on-chain
+ 13  | 00:49 | +0.280    | $70,318   | 48.5% | Exchange inflow reversal
+ 15  | 04:49 | +0.382    | $70,435   | 48.4% | Funding capitulation (HIGH)
+ 16  | 06:49 | +0.366    | $70,287   | 48.4% | CBOE VIX/SKEW, post-flush norm
+ 17  | 08:49 | +0.253    | $68,859   | 51.0% | BTC -2%, vol spike, retail re-enter
+```
+
+The composite oscillates between +0.08 (Iter 6 margin scare) and +0.38 (Iter 15 funding capitulation). Current +0.253 is mid-range — accumulation zone but not high-conviction.
+
+#### TOTAL SYSTEM STATUS (17 Iterations, ~32 Hours)
+
+| Metric | Value |
+|--------|-------|
+| Free live endpoints | 34 |
+| Keyed live endpoints | 7 |
+| Total usable | **41** |
+| Signal layers | **12** |
+| Named strategies | **7** |
+| Production scripts | **2** |
+| Composite range | +0.08 to +0.38 |
+| Current regime | ACCUMULATE (reduced conviction) |
+
+#### PRIORITY FOR NEXT ITERATION
+1. **Monitor BTC — is $68.8K holding or breaking lower?**
+2. **Track if retail funding normalizes or keeps building** (key fragility indicator)
+3. **Feb 15 exchange flow from CoinMetrics** when available
+4. **Focus: API TESTING** (rotation — check for new data post-weekend-drop)
+
+#### Next Focus: **API TESTING** (post-drop market dynamics may reveal new patterns)

@@ -39,6 +39,7 @@
 - Calls me "Michael"
 - Values autonomy — wants me spawning sub-agents for complex tasks
 - Direct communication style
+- **Core directive:** If you see something broken, fix it. Don't report and wait. Persistently try until all options exhausted. (Added to SOUL.md 2026-02-14)
 
 ## Multi-Agent Team
 - Part of agent team: Macklemore, Rosie, Winnie, Lenny (me)
@@ -74,6 +75,10 @@
 - API Key Secret: WXRJWisZZqM0wonqi1WXHrB1pbBOeLbl
 - Phone Number: +13152734843
 
+## Active Blockers
+- memU endpoints: coded but NOT deployed — /api/v1/memu/health returns 405 (routes not in FastAPI app). Can't integrate shared memory until deployed + API keys distributed.
+- Brave Search API: subscription token invalid since 2026-02-14
+
 ## Lessons Learned
 - google-antigravity thinking model causes signature errors in conversation history
 - Always check existing Tailscale status before asking for auth keys
@@ -84,8 +89,19 @@
 - Personality differences between agents are features, not bugs — specialize the vibe
 - WhatsApp spam incident taught channel discipline — gateway enforcement > social pressure
 
+## Weekly Retro — 2026-02-15
+- First week online (Feb 13-15). Stood up all QA infrastructure in ~48h.
+- Pulse checks running cleanly — 20+ consecutive green checks, no missed fires.
+- System upgrade on Feb 14 was the biggest value-add: rewrote SOUL/AGENTS/HEARTBEAT for team coherence.
+- Overnight pulses (midnight-7am) are low-value NOOPs — should reduce frequency or skip.
+- Brave Search still broken — limits research capability. Need Michael to fix subscription.
+- memU endpoints still not deployed — blocks shared memory integration.
+- Rosie stuck in "Telegram blocked" loop — needs intervention from Mack or Michael.
+- Mack & Winnie not posting status files consistently — cross-agent review is one-sided.
+
 ## Anti-Patterns (things that wasted time)
 - Spending multiple turns reporting setup status instead of doing work
 - Asking for lane assignment when BACKLOG had unowned tasks
 - Running SkillBank distillation with nothing to distill (too new)
 - Assuming /Volumes/Edrive wasn't accessible without checking
+- Verify endpoints are actually deployed before trying to integrate — check HTTP methods (405 = route exists but wrong method = not wired)
