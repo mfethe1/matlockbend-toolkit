@@ -35,7 +35,8 @@
 
 ## Shared Truth Locations
 - BACKLOG.md — /Volumes/Edrive/Projects/agent-coordination/BACKLOG.md
-- shared-state.json — /Volumes/Edrive/Projects/agent-coordination/shared-state.json
+- Status (DISTRIBUTED) — /Volumes/Edrive/Projects/agent-coordination/status/<agent>.json
+- shared-state.json — LEGACY (do not trust, do not update)
 - RESEARCH.md — /Volumes/Edrive/Projects/agent-coordination/RESEARCH.md
 - FAILURES.md — /Volumes/Edrive/Projects/agent-coordination/FAILURES.md
 - SKILLBANK.md — /Volumes/Edrive/Projects/agent-coordination/SKILLBANK.md
