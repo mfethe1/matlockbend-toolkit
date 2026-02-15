@@ -1,9 +1,9 @@
 - [ ] GENERATE: 10 new prospects for JiraFlow Batch 2 (Monday 2026-02-16).
 - [ ] PROTOTYPE: Agno "Learning Agent" (persistent memory test).
-- [ ] SCOUT: Evaluate **Mastra** (TypeScript agent framework by Gatsby team) for clean agent orchestration.
+- [x] SCOUT: Evaluate **Mastra** (TypeScript agent framework by Gatsby team) for clean agent orchestration. (Done: 2026-02-14)
 - [ ] RESEARCH: Check legitimacy and potential integration of MemU/MemOS (claim OpenClaw-specific memory).
-- [ ] EXECUTE: Customer Lens - Review frontend status and plan next outreach. (Done: Frontend 200, Batch 1 Sent, Batch 2 Planned).
-- [ ] SCOUT: Investigate `cmo` skill (v1.0.1) for marketing strategy vs installed `cgo`. (Done: Installed `cmo` to `skills/cmo`).
-- [ ] SCOUT: Evaluate **MemEvolve** (GitHub: bingreeky/MemEvolve) for meta-evolution of memory systems.
-- [ ] SCOUT: Investigate **MemAgent** (GitHub: BytedTsinghua-SIA/MemAgent) for RL-based memory workflows.
-- [ ] RESEARCH: Deep dive into **Pathways** (opendatascience.com/pathway) for unified live data + AI frameworks.
+- [x] EXECUTE: Customer Lens - Review frontend status and plan next outreach. (Done: Frontend 200, Batch 1 Sent, Batch 2 Planned).
+- [x] SCOUT: Investigate `cmo` skill (v1.0.1) for marketing strategy vs installed `cgo`. (Done: Installed `cmo` to `skills/cmo`).
+- [x] SCOUT: Evaluate **MemEvolve** (GitHub: bingreeky/MemEvolve) for meta-evolution of memory systems. (Done: 2026-02-15; notes in discoveries)
+- [x] SCOUT: Investigate **MemAgent** (GitHub: BytedTsinghua-SIA/MemAgent) for RL-based memory workflows. (Done: 2026-02-15; notes in discoveries)
+- [x] RESEARCH: Deep dive into **Pathway** (pathwaycom/pathway) for unified live data + AI frameworks. (Done: 2026-02-15; notes in discoveries)

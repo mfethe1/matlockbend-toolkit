@@ -27,3 +27,9 @@
   - Plan: Create Batch 2 prospects (10 new leads) for Monday.
 - **LOGGED:** Created `outreach/JIRAFLOW_PROSPECTS.md` with status and next steps.
 - **UPDATED:** `self_improvement/TODO.md` with new tasks.
+
+### 2026-02-15 05:05:00 EST - Rosie (Analyst/Hephaestus Turn) - Memory Systems Scout
+- **SCOUTED:** MemAgent (BytedTsinghua-SIA) — RLVR-trained long-context agent framework; likely GPU-heavy; more relevant for ultra-long doc QA than business memory.
+- **SCOUTED:** MemEvolve (bingreeky) — meta-evolves memory architectures; useful as an offline eval harness / inspiration for our self-improvement loops.
+- **SCOUTED:** Pathway (pathwaycom/pathway) — streaming Python ETL + live LLM/RAG pipelines backed by Rust incremental engine; potentially useful for “live signals” ingestion, but may be overkill vs cron.
+- **OUTPUT:** Notes in `self_improvement/discoveries/2026-02-15_memagent_memevolve_pathway.md`.
