@@ -7,3 +7,7 @@
 - [x] SCOUT: Evaluate **MemEvolve** (GitHub: bingreeky/MemEvolve) for meta-evolution of memory systems. (Done: 2026-02-15; notes in discoveries)
 - [x] SCOUT: Investigate **MemAgent** (GitHub: BytedTsinghua-SIA/MemAgent) for RL-based memory workflows. (Done: 2026-02-15; notes in discoveries)
 - [x] RESEARCH: Deep dive into **Pathway** (pathwaycom/pathway) for unified live data + AI frameworks. (Done: 2026-02-15; notes in discoveries)
+- [ ] CANDIDATE: **SimpleMem** (aiming-lab/SimpleMem) — semantic “lossless” compression + intent-aware retrieval planning; also ships an MCP server. (Decide: local-only prototype vs adopting their service)
+- [ ] CANDIDATE: **MemOS** (MemTensor/MemOS) — “memory OS” + MAG framing; verify if usable library vs research-only.
+- [ ] CANDIDATE: **AgeMem / Agentic Memory** (arXiv:2601.01885) — unify STM+LTM as explicit tool-actions; copy the action-space idea even if we don’t do RL.
+- [ ] CANDIDATE: **MemoryAgentBench / LongMemEval** (HUST-AI-HYZ/MemoryAgentBench) — benchmark harness for AR/TTL/LRU/CR; use it to keep us honest.
