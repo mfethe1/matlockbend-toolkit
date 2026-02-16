@@ -35,46 +35,34 @@ struct OpenClawNodeApp: App {
                     }
                 }
                 .onAppear {
+                    DebugLog.log("App appeared, auto-connecting all gateways (\(gatewayManager.gateways.count) saved)")
+                    DebugLog.log("Node URL: '\(manager.gatewayURL)' token: '\(manager.gatewayToken.prefix(8))...'")
                     gatewayManager.autoConnectAll()
                 }
                 .onOpenURL { url in
                     // Handle openclaw:// deep links (from Telegram, QR codes, etc.)
+                    DebugLog.log("onOpenURL fired: \(url.absoluteString)")
                     manager.addLog("🔗 Deep link: \(url.absoluteString)")
                     if let payload = DeepLinkHandler.parse(url) {
-                        pendingPairing = payload
-                        showPairingSheet = true
+                        DebugLog.log("Parsed payload: url=\(payload.url) token=\(payload.token?.prefix(8) ?? "nil")... name=\(payload.name)")
+                        // Auto-connect immediately (user already initiated via Telegram/Safari)
+                        let token = payload.token ?? ""
+                        gatewayManager.addGateway(
+                            name: payload.name,
+                            url: payload.url,
+                            token: token
+                        )
+                        manager.gatewayURL = payload.url
+                        manager.gatewayToken = token
+                        manager.disconnect()
+                        DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) {
+                            manager.connect()
+                        }
+                        manager.addLog("✅ Auto-paired via deep link: \(payload.name)")
+                        DebugLog.log("Auto-paired: \(payload.name) at \(payload.url)")
                     } else {
                         manager.addLog("⚠️ Unrecognized deep link", isError: true)
-                    }
-                }
-                .sheet(isPresented: $showPairingSheet) {
-                    if let payload = pendingPairing {
-                        PairingConfirmationSheet(
-                            payload: payload,
-                            onConfirm: {
-                                let token = payload.token ?? ""
-                                // Add as a monitored gateway
-                                gatewayManager.addGateway(
-                                    name: payload.name,
-                                    url: payload.url,
-                                    token: token
-                                )
-                                // Always update the primary node connection too
-                                manager.gatewayURL = payload.url
-                                manager.gatewayToken = token
-                                manager.disconnect()
-                                DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) {
-                                    manager.connect()
-                                }
-                                showPairingSheet = false
-                                pendingPairing = nil
-                                manager.addLog("✅ Paired via \(payload.source == .telegram ? "Telegram" : "deep link")")
-                            },
-                            onCancel: {
-                                showPairingSheet = false
-                                pendingPairing = nil
-                            }
-                        )
+                        DebugLog.log("Failed to parse deep link: \(url.absoluteString)")
                     }
                 }
         }

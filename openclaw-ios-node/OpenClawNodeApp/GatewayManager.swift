@@ -45,6 +45,7 @@ class GatewayManager: ObservableObject {
     // MARK: - Gateway CRUD
     
     func addGateway(name: String, url: String, token: String) {
+        DebugLog.log("addGateway: name=\(name) url=\(url) token=\(token.prefix(8))...")
         let gw = GatewayConnection(
             name: name,
             url: url,

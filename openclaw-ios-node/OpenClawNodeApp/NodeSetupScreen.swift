@@ -12,6 +12,8 @@ struct NodeSetupScreen: View {
                     configSection
                     capabilitiesSection
                     connectButton
+                    ConnectionDoctorView(url: manager.gatewayURL, token: manager.gatewayToken)
+                    debugLogSection
                     if !manager.logs.isEmpty { logsSection }
                 }
                 .padding()
@@ -36,9 +38,49 @@ struct NodeSetupScreen: View {
         .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: 12))
     }
     
+    @State private var setupCode = ""
+    @State private var setupStatus = ""
+    
     private var configSection: some View {
         VStack(alignment: .leading, spacing: 12) {
-            Text("Gateway Configuration")
+            // Quick setup (paste pairing URL or setup code)
+            Text("Quick Setup")
+                .font(.caption.weight(.semibold))
+                .foregroundColor(.secondary)
+            
+            VStack(alignment: .leading, spacing: 4) {
+                TextField("Paste pairing link or setup code", text: $setupCode)
+                    .textFieldStyle(.roundedBorder)
+                    .autocorrectionDisabled()
+                    .textInputAutocapitalization(.never)
+                    .onSubmit { applySetupCode() }
+                
+                HStack {
+                    Button("Apply") { applySetupCode() }
+                        .buttonStyle(.bordered)
+                        .disabled(setupCode.isEmpty)
+                    
+                    Button("Paste from Clipboard") {
+                        if let clip = UIPasteboard.general.string {
+                            setupCode = clip
+                            applySetupCode()
+                        }
+                    }
+                    .buttonStyle(.bordered)
+                    .font(.caption)
+                }
+                
+                if !setupStatus.isEmpty {
+                    Text(setupStatus)
+                        .font(.caption)
+                        .foregroundColor(setupStatus.contains("✅") ? .green : .red)
+                }
+            }
+            
+            Divider()
+            
+            // Manual configuration
+            Text("Manual Configuration")
                 .font(.caption.weight(.semibold))
                 .foregroundColor(.secondary)
             
@@ -76,6 +118,61 @@ struct NodeSetupScreen: View {
         }
     }
     
+    private func applySetupCode() {
+        let raw = setupCode.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !raw.isEmpty else { return }
+        
+        DebugLog.log("Applying setup code: \(raw.prefix(60))...")
+        
+        // Try as openclaw:// URL
+        if let url = URL(string: raw), let payload = DeepLinkHandler.parse(url) {
+            manager.gatewayURL = payload.url
+            manager.gatewayToken = payload.token ?? ""
+            manager.disconnect()
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) {
+                manager.connect()
+            }
+            setupStatus = "✅ Applied from pairing link"
+            setupCode = ""
+            DebugLog.log("Setup code applied as pairing URL: \(payload.url)")
+            return
+        }
+        
+        // Try as JSON setup code (upstream compatible)
+        if let payload = GatewaySetupCode.decode(raw: raw) {
+            if let urlStr = payload.url {
+                manager.gatewayURL = urlStr
+            } else if let host = payload.host {
+                let tls = payload.tls ?? true
+                let port = payload.port ?? (tls ? 443 : 18789)
+                manager.gatewayURL = "\(tls ? "wss" : "ws")://\(host):\(port)"
+            }
+            if let token = payload.token {
+                manager.gatewayToken = token
+            }
+            manager.disconnect()
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) {
+                manager.connect()
+            }
+            setupStatus = "✅ Applied from setup code"
+            setupCode = ""
+            DebugLog.log("Setup code applied as JSON: url=\(manager.gatewayURL)")
+            return
+        }
+        
+        // Try as plain URL
+        if raw.contains("://") || raw.contains(".ts.net") || raw.contains(":") {
+            manager.gatewayURL = raw
+            setupStatus = "⚠️ Applied as URL — enter token manually"
+            setupCode = ""
+            DebugLog.log("Setup code applied as plain URL: \(raw)")
+            return
+        }
+        
+        setupStatus = "❌ Couldn't parse — try a pairing link or JSON code"
+        DebugLog.log("Setup code parse failed: \(raw)")
+    }
+    
     private var capabilitiesSection: some View {
         VStack(alignment: .leading, spacing: 8) {
             Text("Capabilities")
@@ -111,6 +208,34 @@ struct NodeSetupScreen: View {
                 .padding()
                 .background(manager.status == .disconnected || manager.status == .error ? Color.blue : Color.red, in: RoundedRectangle(cornerRadius: 12))
                 .foregroundColor(.white)
+        }
+    }
+    
+    private var debugLogSection: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            HStack {
+                Text("Connection Debug Log")
+                    .font(.caption.weight(.semibold))
+                    .foregroundColor(.secondary)
+                Spacer()
+                Button("Clear") { DebugLog.clear() }
+                    .font(.caption)
+                Button("Copy") {
+                    UIPasteboard.general.string = DebugLog.read()
+                }
+                .font(.caption)
+            }
+            
+            ScrollView {
+                Text(DebugLog.read())
+                    .font(.system(.caption2, design: .monospaced))
+                    .foregroundColor(.primary)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+            }
+            .frame(maxHeight: 300)
+            .padding(8)
+            .background(Color(.systemGray6))
+            .cornerRadius(8)
         }
     }
     

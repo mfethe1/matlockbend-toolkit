@@ -1,6 +1,44 @@
 import Foundation
 import CryptoKit
 import Security
+import os.log
+
+private let gwLog = Logger(subsystem: "ai.openclaw.node", category: "Gateway")
+
+/// Debug log that writes to a file for troubleshooting connection issues
+enum DebugLog {
+    private static let fileURL: URL? = {
+        FileManager.default.urls(for: .documentDirectory, in: .userDomainMask).first?
+            .appendingPathComponent("openclaw-debug.log")
+    }()
+    
+    static func log(_ message: String) {
+        let ts = ISO8601DateFormatter().string(from: Date())
+        let line = "[\(ts)] \(message)\n"
+        gwLog.info("\(line, privacy: .public)")
+        
+        guard let url = fileURL else { return }
+        if let handle = try? FileHandle(forWritingTo: url) {
+            defer { try? handle.close() }
+            _ = try? handle.seekToEnd()
+            if let data = line.data(using: .utf8) {
+                try? handle.write(contentsOf: data)
+            }
+        } else {
+            try? line.data(using: .utf8)?.write(to: url, options: .atomic)
+        }
+    }
+    
+    static func read() -> String {
+        guard let url = fileURL, let data = try? Data(contentsOf: url) else { return "(no log)" }
+        return String(data: data, encoding: .utf8) ?? "(unreadable)"
+    }
+    
+    static func clear() {
+        guard let url = fileURL else { return }
+        try? FileManager.default.removeItem(at: url)
+    }
+}
 
 // MARK: - Gateway RPC Client
 
@@ -163,6 +201,8 @@ class GatewayConnection: ObservableObject, Identifiable, @unchecked Sendable {
             urlSession = URLSession(configuration: config)
         }
         
+        DebugLog.log("[GW:\(self.name)] Connecting to \(wsURL.absoluteString) (TLS: \(useTLS), pinned: \(storedFingerprint != nil))")
+        
         webSocket = urlSession?.webSocketTask(with: wsURL)
         webSocket?.maximumMessageSize = 16 * 1024 * 1024 // 16MB like upstream
         webSocket?.resume()
@@ -319,14 +359,19 @@ class GatewayConnection: ObservableObject, Identifiable, @unchecked Sendable {
             guard let self else { return }
             switch result {
             case .success(let message):
+                DebugLog.log("[GW:\(self.name)] Received message")
                 switch message {
-                case .string(let text): self.handleMessage(text)
+                case .string(let text):
+                    DebugLog.log("[GW:\(self.name)] Text: \(text.prefix(200))")
+                    self.handleMessage(text)
                 case .data(let data):
+                    DebugLog.log("[GW:\(self.name)] Data: \(data.count) bytes")
                     if let text = String(data: data, encoding: .utf8) { self.handleMessage(text) }
                 @unknown default: break
                 }
                 self.listenForMessages()
             case .failure(let error):
+                DebugLog.log("[GW:\(self.name)] WebSocket ERROR: \(error.localizedDescription) (\(error))")
                 DispatchQueue.main.async {
                     self.status = .error
                     self.lastError = error.localizedDescription
@@ -557,9 +602,11 @@ final class GatewayTLSDelegate: NSObject, URLSessionDelegate, @unchecked Sendabl
         didReceive challenge: URLAuthenticationChallenge,
         completionHandler: @escaping (URLSession.AuthChallengeDisposition, URLCredential?) -> Void
     ) {
+        DebugLog.log("[TLS:\(self.stableID.prefix(8))] Auth challenge: \(challenge.protectionSpace.authenticationMethod) host=\(challenge.protectionSpace.host)")
         guard challenge.protectionSpace.authenticationMethod == NSURLAuthenticationMethodServerTrust,
               let trust = challenge.protectionSpace.serverTrust
         else {
+            DebugLog.log("[TLS:\(self.stableID.prefix(8))] Not server trust challenge, using default handling")
             completionHandler(.performDefaultHandling, nil)
             return
         }
@@ -567,6 +614,7 @@ final class GatewayTLSDelegate: NSObject, URLSessionDelegate, @unchecked Sendabl
         // Extract the certificate fingerprint
         let fingerprint = Self.certificateFingerprint(trust)
         self.lastSeenFingerprint = fingerprint
+        DebugLog.log("[TLS:\(self.stableID.prefix(8))] Cert fingerprint: \(fingerprint?.prefix(32) ?? "nil") expected: \(self.expectedFingerprint?.prefix(32) ?? "none") TOFU: \(self.allowTOFU)")
         
         // Case 1: We have an expected (pinned) fingerprint — verify it matches
         if let expected = expectedFingerprint, let fingerprint {
@@ -581,7 +629,9 @@ final class GatewayTLSDelegate: NSObject, URLSessionDelegate, @unchecked Sendabl
         }
         
         // Case 2: Try standard CA validation first
-        let caValid = SecTrustEvaluateWithError(trust, nil)
+        var caError: CFError?
+        let caValid = SecTrustEvaluateWithError(trust, &caError)
+        DebugLog.log("[TLS:\(self.stableID.prefix(8))] CA validation: \(caValid) error: \(caError?.localizedDescription ?? "none")")
         if caValid {
             // Valid CA-signed cert (e.g., Let's Encrypt) — trust and optionally pin
             if let fingerprint {
