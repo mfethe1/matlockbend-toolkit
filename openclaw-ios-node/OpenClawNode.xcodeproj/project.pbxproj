@@ -11,6 +11,7 @@
 		0C289996EFF75EF06D68FAAB /* OpenClawNodeAppMain.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A9C8D975B0389EFA8AD0DCE /* OpenClawNodeAppMain.swift */; };
 		2DD39CBC657D013BDD9BC0D7 /* HealthHandler.swift in Sources */ = {isa = PBXBuildFile; fileRef = C61DF625D81D597BE0A406B6 /* HealthHandler.swift */; };
 		3D4366AEF0713CA7B16E3F84 /* ChatView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9071E09DF26B8F7F2D0F9DCF /* ChatView.swift */; };
+		4E80B9AC124FCEF5FEE854B2 /* ConnectionDoctor.swift in Sources */ = {isa = PBXBuildFile; fileRef = B9AAC7C3DBBA172D8ABB64E0 /* ConnectionDoctor.swift */; };
 		5048CBA3A9CE9F98A54E109E /* DashboardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5119247EA7C4F1CAD101F583 /* DashboardView.swift */; };
 		5231B4FF29C76A0C0147758D /* GatewayConnection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2569D5C17AAA7D08D8492285 /* GatewayConnection.swift */; };
 		52A1D3D0E729C067ACD2D47B /* GatewayManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 083554D69DF46284A0F844F1 /* GatewayManager.swift */; };
@@ -37,6 +38,7 @@
 		9FF37C2E4232809B538A977D /* OpenClawNode.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = OpenClawNode.entitlements; sourceTree = "<group>"; };
 		A04333830B5204D6BE280B67 /* NodeSetupScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NodeSetupScreen.swift; sourceTree = "<group>"; };
 		A48815BBEAA1D7E255BB9B87 /* SessionsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionsView.swift; sourceTree = "<group>"; };
+		B9AAC7C3DBBA172D8ABB64E0 /* ConnectionDoctor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConnectionDoctor.swift; sourceTree = "<group>"; };
 		BFCE5054D6902FCDA03FA309 /* KeychainHelper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeychainHelper.swift; sourceTree = "<group>"; };
 		C61DF625D81D597BE0A406B6 /* HealthHandler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HealthHandler.swift; sourceTree = "<group>"; };
 		CCC5DF5CE86A3453B1ABC3E4 /* Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models.swift; sourceTree = "<group>"; };
@@ -66,6 +68,7 @@
 				9FC378FDB22476C2127FBD0E /* ActivityView.swift */,
 				39B8AD5A4D0358023E6FCB84 /* CapabilityHandlers.swift */,
 				9071E09DF26B8F7F2D0F9DCF /* ChatView.swift */,
+				B9AAC7C3DBBA172D8ABB64E0 /* ConnectionDoctor.swift */,
 				E9851CBB709F0033065E4907 /* CronView.swift */,
 				5119247EA7C4F1CAD101F583 /* DashboardView.swift */,
 				2569D5C17AAA7D08D8492285 /* GatewayConnection.swift */,
@@ -145,6 +148,7 @@
 				F03C517034AD9DC039C53716 /* ActivityView.swift in Sources */,
 				FFECA4A7C57B55DC87CD08E9 /* CapabilityHandlers.swift in Sources */,
 				3D4366AEF0713CA7B16E3F84 /* ChatView.swift in Sources */,
+				4E80B9AC124FCEF5FEE854B2 /* ConnectionDoctor.swift in Sources */,
 				E6E87736FF74DBFEA52FF672 /* CronView.swift in Sources */,
 				5048CBA3A9CE9F98A54E109E /* DashboardView.swift in Sources */,
 				5231B4FF29C76A0C0147758D /* GatewayConnection.swift in Sources */,

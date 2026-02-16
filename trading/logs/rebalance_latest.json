@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-02-16T14:15:30.140320",
+  "timestamp": "2026-02-16T14:45:30.899888",
   "rebalance_recommendations": [
     {
       "ticker": "GLD",
@@ -87,9 +87,9 @@
       "action": "HOLD",
       "reason": "Whale flow aligns with position.",
       "whale_sentiment": "BULLISH",
-      "whale_confidence": 0.6344459279038718,
-      "net_premium": -1038200.0,
-      "total_trades": 33
+      "whale_confidence": 0.6329758713136729,
+      "net_premium": -1107500.0,
+      "total_trades": 32
     }
   ]
 }
