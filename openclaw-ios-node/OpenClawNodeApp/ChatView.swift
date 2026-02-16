@@ -2,15 +2,46 @@ import SwiftUI
 
 struct ChatView: View {
     @EnvironmentObject var manager: NodeConnectionManager
+    @EnvironmentObject var gatewayManager: GatewayManager
     @State private var messageText = ""
     @FocusState private var isInputFocused: Bool
     
     var body: some View {
         VStack(spacing: 0) {
+            // Connection status banner
+            if manager.status != .paired {
+                HStack {
+                    Image(systemName: "wifi.slash")
+                    Text(manager.status.rawValue)
+                    Spacer()
+                    if manager.status == .error {
+                        Button("Retry") { manager.connect() }
+                            .font(.caption)
+                            .buttonStyle(.bordered)
+                    }
+                }
+                .font(.caption)
+                .padding(.horizontal)
+                .padding(.vertical, 6)
+                .background(Color.orange.opacity(0.15))
+            }
+            
             // Messages
             ScrollViewReader { proxy in
                 ScrollView {
                     LazyVStack(alignment: .leading, spacing: 12) {
+                        if manager.chatMessages.isEmpty {
+                            VStack(spacing: 8) {
+                                Text("🦞")
+                                    .font(.system(size: 48))
+                                Text("Send a message to your agent")
+                                    .font(.subheadline)
+                                    .foregroundColor(.secondary)
+                            }
+                            .frame(maxWidth: .infinity)
+                            .padding(.top, 80)
+                        }
+                        
                         ForEach(manager.chatMessages) { msg in
                             ChatBubble(message: msg)
                                 .id(msg.id)
@@ -18,11 +49,17 @@ struct ChatView: View {
                     }
                     .padding()
                 }
-                .onChange(of: manager.chatMessages.count) { _ in
+                .onChange(of: manager.chatMessages.count) { _, _ in
                     if let last = manager.chatMessages.last {
                         withAnimation(.easeOut(duration: 0.2)) {
                             proxy.scrollTo(last.id, anchor: .bottom)
                         }
+                    }
+                }
+                .onAppear {
+                    // Scroll to bottom on appear
+                    if let last = manager.chatMessages.last {
+                        proxy.scrollTo(last.id, anchor: .bottom)
                     }
                 }
             }

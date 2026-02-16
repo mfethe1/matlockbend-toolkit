@@ -25,5 +25,17 @@
     <string>OpenClaw reads your health data (blood glucose, heart rate, activity) to provide proactive health insights from your AI agent.</string>
     <key>NSHealthUpdateUsageDescription</key>
     <string>OpenClaw can log health data on your behalf when you confirm actions suggested by your AI agent.</string>
+    <key>NSLocalNetworkUsageDescription</key>
+    <string>OpenClaw discovers gateways on your local network and Tailscale VPN to connect your iPhone to your AI agents.</string>
+    <key>NSBonjourServices</key>
+    <array>
+        <string>_openclaw._tcp</string>
+    </array>
+    <key>NSMicrophoneUsageDescription</key>
+    <string>OpenClaw uses the microphone for voice commands and Siri-like agent interaction.</string>
+    <key>NSSpeechRecognitionUsageDescription</key>
+    <string>OpenClaw uses speech recognition for voice-to-text commands to your AI agent.</string>
+    <key>ITSAppUsesNonExemptEncryption</key>
+    <false/>
 </dict>
 </plist>

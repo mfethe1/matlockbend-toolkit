@@ -1,6 +1,7 @@
 import SwiftUI
 import CryptoKit
 import Foundation
+import UIKit
 
 @main
 struct OpenClawNodeApp: App {
@@ -13,7 +14,7 @@ struct OpenClawNodeApp: App {
             MainTabView()
                 .environmentObject(manager)
                 .environmentObject(gatewayManager)
-                .onChange(of: scenePhase) { phase in
+                .onChange(of: scenePhase) { _, phase in
                     switch phase {
                     case .active:
                         // Reconnect node connection
@@ -91,18 +92,34 @@ struct DeviceIdentity {
     let deviceId: String // sha256 hex of raw public key
     
     init() {
-        // Load or create persisted keypair
+        // Load or create persisted keypair (Keychain for security, UserDefaults fallback for migration)
         let tag = "ai.openclaw.node.devicekey"
-        if let savedKeyData = UserDefaults.standard.data(forKey: tag) {
+        let keychainKey = "deviceSigningKey"
+        
+        // Try Keychain first
+        if let keychainData = KeychainHelper.load(key: keychainKey)?.data(using: .utf8),
+           let rawData = Data(base64Encoded: keychainData) {
             do {
-                self.privateKey = try Curve25519.Signing.PrivateKey(rawRepresentation: savedKeyData)
+                self.privateKey = try Curve25519.Signing.PrivateKey(rawRepresentation: rawData)
             } catch {
                 self.privateKey = Curve25519.Signing.PrivateKey()
-                UserDefaults.standard.set(self.privateKey.rawRepresentation, forKey: tag)
+                KeychainHelper.save(key: keychainKey, value: self.privateKey.rawRepresentation.base64EncodedString())
+            }
+        }
+        // Migrate from UserDefaults if exists
+        else if let savedKeyData = UserDefaults.standard.data(forKey: tag) {
+            do {
+                self.privateKey = try Curve25519.Signing.PrivateKey(rawRepresentation: savedKeyData)
+                // Migrate to Keychain
+                KeychainHelper.save(key: keychainKey, value: savedKeyData.base64EncodedString())
+                UserDefaults.standard.removeObject(forKey: tag) // Clean up
+            } catch {
+                self.privateKey = Curve25519.Signing.PrivateKey()
+                KeychainHelper.save(key: keychainKey, value: self.privateKey.rawRepresentation.base64EncodedString())
             }
         } else {
             self.privateKey = Curve25519.Signing.PrivateKey()
-            UserDefaults.standard.set(self.privateKey.rawRepresentation, forKey: tag)
+            KeychainHelper.save(key: keychainKey, value: self.privateKey.rawRepresentation.base64EncodedString())
         }
         
         self.publicKey = self.privateKey.publicKey
@@ -195,6 +212,14 @@ class NodeConnectionManager: ObservableObject {
             addLog("Gateway URL is empty", isError: true)
             return
         }
+        
+        // Cancel any existing connection first
+        webSocket?.cancel(with: .goingAway, reason: nil)
+        session?.invalidateAndCancel()
+        webSocket = nil
+        session = nil
+        tlsDelegate = nil
+        pingTimer?.invalidate()
         
         var urlString = gatewayURL.trimmingCharacters(in: .whitespacesAndNewlines)
         if urlString.hasSuffix("/") { urlString = String(urlString.dropLast()) }

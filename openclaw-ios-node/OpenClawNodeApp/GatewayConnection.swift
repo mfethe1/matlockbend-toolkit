@@ -120,6 +120,13 @@ class GatewayConnection: ObservableObject, Identifiable {
     func connect() {
         guard !url.isEmpty else { return }
         
+        // Cancel any existing connection first to prevent leaks
+        webSocket?.cancel(with: .goingAway, reason: nil)
+        urlSession?.invalidateAndCancel()
+        webSocket = nil
+        urlSession = nil
+        tlsDelegate = nil
+        
         guard let wsURL = GatewayConnection.normalizeURL(url) else {
             DispatchQueue.main.async {
                 self.status = .error
