@@ -5,27 +5,34 @@ import Foundation
 @main
 struct OpenClawNodeApp: App {
     @StateObject private var manager = NodeConnectionManager()
+    @StateObject private var gatewayManager = GatewayManager()
     @Environment(\.scenePhase) private var scenePhase
     
     var body: some Scene {
         WindowGroup {
             MainTabView()
                 .environmentObject(manager)
+                .environmentObject(gatewayManager)
                 .onChange(of: scenePhase) { phase in
                     switch phase {
                     case .active:
-                        // Reconnect when app comes to foreground
+                        // Reconnect node connection
                         if manager.status == .error || manager.status == .disconnected {
                             if !manager.gatewayURL.isEmpty {
                                 manager.addLog("🔄 App foregrounded — reconnecting...")
                                 manager.connect()
                             }
                         }
+                        // Reconnect all gateway monitoring connections
+                        gatewayManager.connectAll()
                     case .background:
-                        manager.addLog("📱 App backgrounded — connection maintained")
+                        manager.addLog("📱 App backgrounded — connections maintained")
                     default:
                         break
                     }
+                }
+                .onAppear {
+                    gatewayManager.autoConnectAll()
                 }
         }
     }
@@ -33,21 +40,36 @@ struct OpenClawNodeApp: App {
 
 struct MainTabView: View {
     @EnvironmentObject var manager: NodeConnectionManager
+    @EnvironmentObject var gatewayManager: GatewayManager
     
     var body: some View {
         TabView {
             NavigationStack {
-                ChatView()
+                DashboardView()
             }
             .tabItem {
-                Label("Chat", systemImage: "bubble.left.and.bubble.right.fill")
+                Label("Dashboard", systemImage: "square.grid.2x2.fill")
             }
             
             NavigationStack {
-                ActivityView()
+                SessionsView()
             }
             .tabItem {
-                Label("Activity", systemImage: "list.bullet.rectangle")
+                Label("Sessions", systemImage: "bubble.left.and.bubble.right.fill")
+            }
+            
+            NavigationStack {
+                ChatView()
+            }
+            .tabItem {
+                Label("Chat", systemImage: "message.fill")
+            }
+            
+            NavigationStack {
+                CronView()
+            }
+            .tabItem {
+                Label("Cron", systemImage: "clock.arrow.circlepath")
             }
             
             NavigationStack {
@@ -156,7 +178,7 @@ class NodeConnectionManager: ObservableObject {
     init() {
         self.gatewayURL = UserDefaults.standard.string(forKey: "gatewayURL") ?? ""
         self.gatewayToken = KeychainHelper.load(key: "gatewayToken") ?? UserDefaults.standard.string(forKey: "gatewayToken") ?? ""
-        self.displayName = UserDefaults.standard.string(forKey: "displayName") ?? "Michael's iPhone"
+        self.displayName = UserDefaults.standard.string(forKey: "displayName") ?? "\(UIDevice.current.name)"
         
         // Auto-connect on launch if configured
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) { [weak self] in
@@ -165,6 +187,8 @@ class NodeConnectionManager: ObservableObject {
             self.connect()
         }
     }
+    
+    private var tlsDelegate: GatewayTLSDelegate?
     
     func connect() {
         guard !gatewayURL.isEmpty else {
@@ -175,18 +199,37 @@ class NodeConnectionManager: ObservableObject {
         var urlString = gatewayURL.trimmingCharacters(in: .whitespacesAndNewlines)
         if urlString.hasSuffix("/") { urlString = String(urlString.dropLast()) }
         
-        guard let url = URL(string: urlString) else {
+        // Use the same URL normalization as GatewayConnection (Tailscale .ts.net support)
+        guard let url = GatewayConnection.normalizeURL(urlString) else {
             addLog("Invalid URL: \(urlString)", isError: true)
             return
         }
         
         status = .connecting
-        addLog("Connecting to \(urlString)...")
+        addLog("Connecting to \(url.absoluteString)...")
         addLog("Device ID: \(deviceIdentity.deviceId.prefix(16))...")
         
         let config = URLSessionConfiguration.default
-        session = URLSession(configuration: config)
+        config.waitsForConnectivity = true
+        
+        let useTLS = url.scheme == "wss"
+        if useTLS {
+            let stableID = "node-\(deviceIdentity.deviceId.prefix(16))"
+            let storedFP = GatewayConnection.loadTLSFingerprint(stableID: stableID)
+            let delegate = GatewayTLSDelegate(
+                expectedFingerprint: storedFP,
+                allowTOFU: storedFP == nil,
+                stableID: stableID
+            )
+            self.tlsDelegate = delegate
+            session = URLSession(configuration: config, delegate: delegate, delegateQueue: nil)
+            addLog("🔒 TLS enabled\(storedFP != nil ? " (pinned)" : " (TOFU)")")
+        } else {
+            session = URLSession(configuration: config)
+        }
+        
         webSocket = session?.webSocketTask(with: url)
+        webSocket?.maximumMessageSize = 16 * 1024 * 1024
         webSocket?.resume()
         
         listenForMessages()
@@ -198,6 +241,9 @@ class NodeConnectionManager: ObservableObject {
         pingTimer = nil
         webSocket?.cancel(with: .goingAway, reason: nil)
         webSocket = nil
+        session?.invalidateAndCancel()
+        session = nil
+        tlsDelegate = nil
         DispatchQueue.main.async { self.status = .disconnected }
         addLog("Disconnected")
     }
@@ -228,7 +274,7 @@ class NodeConnectionManager: ObservableObject {
                 "minProtocol": 3,
                 "maxProtocol": 3,
                 "client": [
-                    "id": "cli",
+                    "id": "openclaw-ios",
                     "version": "1.0.0",
                     "platform": "ios",
                     "mode": "node"
@@ -500,14 +546,16 @@ class NodeConnectionManager: ObservableObject {
             self.chatMessages.append(msg)
         }
         
-        // Send as a chat.inject to the gateway
+        // Send as chat.send with required idempotencyKey
         let chatReq: [String: Any] = [
             "type": "req",
             "id": UUID().uuidString,
             "method": "chat.send",
             "params": [
                 "message": text,
-                "sessionKey": "agent:main"
+                "sessionKey": "agent:main",
+                "idempotencyKey": UUID().uuidString,
+                "deliver": true
             ] as [String: Any]
         ]
         sendJSON(chatReq)

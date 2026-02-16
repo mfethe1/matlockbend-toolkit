@@ -46,11 +46,14 @@ struct NodeSetupScreen: View {
                 Text("Gateway URL")
                     .font(.caption)
                     .foregroundColor(.secondary)
-                TextField("wss://your-gateway.example.com", text: $manager.gatewayURL)
+                TextField("hostname.tail1234.ts.net or wss://...", text: $manager.gatewayURL)
                     .textFieldStyle(.roundedBorder)
                     .autocorrectionDisabled()
                     .textInputAutocapitalization(.never)
                     .keyboardType(.URL)
+                Text("Tailscale: just enter your .ts.net hostname. Port 443 + TLS auto-detected.")
+                    .font(.caption2)
+                    .foregroundColor(.secondary)
             }
             
             VStack(alignment: .leading, spacing: 4) {
@@ -67,7 +70,7 @@ struct NodeSetupScreen: View {
                 Text("Display Name")
                     .font(.caption)
                     .foregroundColor(.secondary)
-                TextField("Michael's iPhone", text: $manager.displayName)
+                TextField("My iPhone", text: $manager.displayName)
                     .textFieldStyle(.roundedBorder)
             }
         }
