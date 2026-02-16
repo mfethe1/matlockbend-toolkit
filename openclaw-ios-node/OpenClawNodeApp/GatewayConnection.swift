@@ -498,7 +498,7 @@ class GatewayConnection: ObservableObject, Identifiable, @unchecked Sendable {
     
     private func sendConnectRequest(nonce: String) {
         let ts = Int(Date().timeIntervalSince1970 * 1000)
-        let scopes = ["sessions", "chat", "cron", "snapshot", "nodes"]
+        let scopes = ["operator.admin", "operator.approvals", "operator.pairing"]
         let payload = [
             "v2", deviceIdentity.deviceId, "openclaw-ios", "ui", "operator",
             scopes.joined(separator: ","),
@@ -523,7 +523,7 @@ class GatewayConnection: ObservableObject, Identifiable, @unchecked Sendable {
                     "mode": "ui"
                 ],
                 "role": "operator",
-                "scopes": ["sessions", "chat", "cron", "snapshot", "nodes"],
+                "scopes": ["operator.admin", "operator.approvals", "operator.pairing"],
                 "auth": ["token": token],
                 "locale": Locale.current.identifier,
                 "userAgent": "talon-ios/1.0.0",
