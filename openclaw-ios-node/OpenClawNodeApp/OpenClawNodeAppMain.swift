@@ -169,7 +169,11 @@ struct DeviceIdentity {
     func sign(_ message: String) -> String {
         let data = Data(message.utf8)
         guard let signature = try? privateKey.signature(for: data) else { return "" }
+        // Gateway expects base64url encoding (no padding)
         return Data(signature).base64EncodedString()
+            .replacingOccurrences(of: "+", with: "-")
+            .replacingOccurrences(of: "/", with: "_")
+            .replacingOccurrences(of: "=", with: "")
     }
 }
 
@@ -181,7 +185,10 @@ class NodeConnectionManager: ObservableObject, @unchecked Sendable {
         didSet { UserDefaults.standard.set(gatewayURL, forKey: "gatewayURL") }
     }
     @Published var gatewayToken: String {
-        didSet { KeychainHelper.save(key: "gatewayToken", value: gatewayToken) }
+        didSet {
+            DebugLog.log("[NODE] gatewayToken updated (len=\(gatewayToken.count)). Saving to Keychain...")
+            KeychainHelper.save(key: "gatewayToken", value: gatewayToken)
+        }
     }
     @Published var displayName: String {
         didSet { UserDefaults.standard.set(displayName, forKey: "displayName") }
@@ -228,9 +235,16 @@ class NodeConnectionManager: ObservableObject, @unchecked Sendable {
         self.displayName = UserDefaults.standard.string(forKey: "displayName") ?? "\(UIDevice.current.name)"
         
         // Auto-connect on launch if configured
+        DebugLog.log("[NODE] Init: URL='\(self.gatewayURL)' token.count=\(self.gatewayToken.count)")
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) { [weak self] in
-            guard let self, !self.gatewayURL.isEmpty, !self.gatewayToken.isEmpty else { return }
+            guard let self else { return }
+            DebugLog.log("[NODE] Auto-connect check: URL='\(self.gatewayURL)' token.count=\(self.gatewayToken.count)")
+            guard !self.gatewayURL.isEmpty, !self.gatewayToken.isEmpty else {
+                DebugLog.log("[NODE] Auto-connect skipped: URL or token empty")
+                return
+            }
             self.addLog("🔄 Auto-connecting on launch...")
+            DebugLog.log("[NODE] Auto-connecting...")
             self.connect()
         }
     }
@@ -240,8 +254,11 @@ class NodeConnectionManager: ObservableObject, @unchecked Sendable {
     func connect() {
         guard !gatewayURL.isEmpty else {
             addLog("Gateway URL is empty", isError: true)
+            DebugLog.log("[NODE] connect() — URL is empty, aborting")
             return
         }
+        
+        DebugLog.log("[NODE] connect() called with URL=\(gatewayURL.prefix(60)) token=\(gatewayToken.prefix(8))...")
         
         // Cancel any existing connection first
         webSocket?.cancel(with: .goingAway, reason: nil)
@@ -257,12 +274,14 @@ class NodeConnectionManager: ObservableObject, @unchecked Sendable {
         // Use the same URL normalization as GatewayConnection (Tailscale .ts.net support)
         guard let url = GatewayConnection.normalizeURL(urlString) else {
             addLog("Invalid URL: \(urlString)", isError: true)
+            DebugLog.log("[NODE] Invalid URL after normalization: \(urlString)")
             return
         }
         
         status = .connecting
         addLog("Connecting to \(url.absoluteString)...")
         addLog("Device ID: \(deviceIdentity.deviceId.prefix(16))...")
+        DebugLog.log("[NODE] Normalized URL: \(url.absoluteString)")
         
         let config = URLSessionConfiguration.default
         config.waitsForConnectivity = true
@@ -285,7 +304,9 @@ class NodeConnectionManager: ObservableObject, @unchecked Sendable {
         
         webSocket = session?.webSocketTask(with: url)
         webSocket?.maximumMessageSize = 16 * 1024 * 1024
+        DebugLog.log("[NODE] WebSocket task created, resuming...")
         webSocket?.resume()
+        DebugLog.log("[NODE] WebSocket resumed, listening for messages...")
         
         listenForMessages()
         startPingTimer()
@@ -307,19 +328,26 @@ class NodeConnectionManager: ObservableObject, @unchecked Sendable {
         let ts = Int(Date().timeIntervalSince1970 * 1000)
         
         // Build v2 signing payload: v2|deviceId|clientId|clientMode|role|scopes|signedAtMs|token|nonce
+        // CRITICAL: clientId and clientMode MUST match what's sent in connect params
         let payload = [
             "v2",
             deviceIdentity.deviceId,
-            "cli",      // clientId - gateway accepts "cli"
-            "node",     // clientMode
-            "node",     // role
-            "",         // scopes (empty for node)
+            "openclaw-ios",  // clientId — must match client.id in params
+            "node",          // clientMode — must match client.mode in params
+            "node",          // role — must match role in params
+            "",              // scopes (empty for node)
             String(ts),
             gatewayToken,
             nonce
         ].joined(separator: "|")
         
         let signature = deviceIdentity.sign(payload)
+        
+        DebugLog.log("[NODE] Signing payload: \(payload)")
+        DebugLog.log("[NODE] Device ID: \(deviceIdentity.deviceId.prefix(16))...")
+        DebugLog.log("[NODE] Public key: \(deviceIdentity.publicKeyBase64Url.prefix(20))...")
+        DebugLog.log("[NODE] Signature: \(signature.prefix(20))...")
+        addLog("🔏 Signing: clientId=openclaw-ios mode=node role=node")
         
         let connectReq: [String: Any] = [
             "type": "req",
@@ -379,8 +407,10 @@ class NodeConnectionManager: ObservableObject, @unchecked Sendable {
             case .success(let message):
                 switch message {
                 case .string(let text):
+                    DebugLog.log("[NODE] WS recv: \(text.prefix(200))")
                     self.handleMessage(text)
                 case .data(let data):
+                    DebugLog.log("[NODE] WS recv data: \(data.count) bytes")
                     if let text = String(data: data, encoding: .utf8) {
                         self.handleMessage(text)
                     }
@@ -389,6 +419,7 @@ class NodeConnectionManager: ObservableObject, @unchecked Sendable {
                 }
                 self.listenForMessages()
             case .failure(let error):
+                DebugLog.log("[NODE] WS ERROR: \(error.localizedDescription) (\(error))")
                 DispatchQueue.main.async {
                     self.addLog("WebSocket error: \(error.localizedDescription)", isError: true)
                     self.status = .error
@@ -415,6 +446,7 @@ class NodeConnectionManager: ObservableObject, @unchecked Sendable {
                 
             case "res":
                 let ok = json["ok"] as? Bool ?? false
+                DebugLog.log("[NODE] Response ok=\(ok) payload=\(String(describing: json["payload"]).prefix(200)) error=\(String(describing: json["error"]).prefix(200))")
                 if ok {
                     if let payload = json["payload"] as? [String: Any],
                        let payloadType = payload["type"] as? String,
