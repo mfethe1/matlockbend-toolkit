@@ -9,7 +9,10 @@
 /* Begin PBXBuildFile section */
 		0C289996EFF75EF06D68FAAB /* OpenClawNodeAppMain.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A9C8D975B0389EFA8AD0DCE /* OpenClawNodeAppMain.swift */; };
 		2DD39CBC657D013BDD9BC0D7 /* HealthHandler.swift in Sources */ = {isa = PBXBuildFile; fileRef = C61DF625D81D597BE0A406B6 /* HealthHandler.swift */; };
+		3D4366AEF0713CA7B16E3F84 /* ChatView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9071E09DF26B8F7F2D0F9DCF /* ChatView.swift */; };
+		BD43712AADB45D1C229EE466 /* KeychainHelper.swift in Sources */ = {isa = PBXBuildFile; fileRef = BFCE5054D6902FCDA03FA309 /* KeychainHelper.swift */; };
 		DDFE5C76ABCB18618BF2F729 /* NodeSetupScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = A04333830B5204D6BE280B67 /* NodeSetupScreen.swift */; };
+		F03C517034AD9DC039C53716 /* ActivityView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FC378FDB22476C2127FBD0E /* ActivityView.swift */; };
 		FFECA4A7C57B55DC87CD08E9 /* CapabilityHandlers.swift in Sources */ = {isa = PBXBuildFile; fileRef = 39B8AD5A4D0358023E6FCB84 /* CapabilityHandlers.swift */; };
 /* End PBXBuildFile section */
 
@@ -18,8 +21,11 @@
 		39B8AD5A4D0358023E6FCB84 /* CapabilityHandlers.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CapabilityHandlers.swift; sourceTree = "<group>"; };
 		5A9C8D975B0389EFA8AD0DCE /* OpenClawNodeAppMain.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OpenClawNodeAppMain.swift; sourceTree = "<group>"; };
 		789A74CDC0F4D21F63BC4B81 /* OpenClawNode.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = OpenClawNode.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		9071E09DF26B8F7F2D0F9DCF /* ChatView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatView.swift; sourceTree = "<group>"; };
+		9FC378FDB22476C2127FBD0E /* ActivityView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ActivityView.swift; sourceTree = "<group>"; };
 		9FF37C2E4232809B538A977D /* OpenClawNode.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = OpenClawNode.entitlements; sourceTree = "<group>"; };
 		A04333830B5204D6BE280B67 /* NodeSetupScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NodeSetupScreen.swift; sourceTree = "<group>"; };
+		BFCE5054D6902FCDA03FA309 /* KeychainHelper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeychainHelper.swift; sourceTree = "<group>"; };
 		C61DF625D81D597BE0A406B6 /* HealthHandler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HealthHandler.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -43,9 +49,12 @@
 		E954CF3383977494E66C00D3 /* OpenClawNodeApp */ = {
 			isa = PBXGroup;
 			children = (
+				9FC378FDB22476C2127FBD0E /* ActivityView.swift */,
 				39B8AD5A4D0358023E6FCB84 /* CapabilityHandlers.swift */,
+				9071E09DF26B8F7F2D0F9DCF /* ChatView.swift */,
 				C61DF625D81D597BE0A406B6 /* HealthHandler.swift */,
 				06FF82F6E865C5642118915B /* Info.plist */,
+				BFCE5054D6902FCDA03FA309 /* KeychainHelper.swift */,
 				A04333830B5204D6BE280B67 /* NodeSetupScreen.swift */,
 				9FF37C2E4232809B538A977D /* OpenClawNode.entitlements */,
 				5A9C8D975B0389EFA8AD0DCE /* OpenClawNodeAppMain.swift */,
@@ -112,8 +121,11 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				F03C517034AD9DC039C53716 /* ActivityView.swift in Sources */,
 				FFECA4A7C57B55DC87CD08E9 /* CapabilityHandlers.swift in Sources */,
+				3D4366AEF0713CA7B16E3F84 /* ChatView.swift in Sources */,
 				2DD39CBC657D013BDD9BC0D7 /* HealthHandler.swift in Sources */,
+				BD43712AADB45D1C229EE466 /* KeychainHelper.swift in Sources */,
 				DDFE5C76ABCB18618BF2F729 /* NodeSetupScreen.swift in Sources */,
 				0C289996EFF75EF06D68FAAB /* OpenClawNodeAppMain.swift in Sources */,
 			);

@@ -5,11 +5,57 @@ import Foundation
 @main
 struct OpenClawNodeApp: App {
     @StateObject private var manager = NodeConnectionManager()
+    @Environment(\.scenePhase) private var scenePhase
     
     var body: some Scene {
         WindowGroup {
-            NodeSetupScreen()
+            MainTabView()
                 .environmentObject(manager)
+                .onChange(of: scenePhase) { phase in
+                    switch phase {
+                    case .active:
+                        // Reconnect when app comes to foreground
+                        if manager.status == .error || manager.status == .disconnected {
+                            if !manager.gatewayURL.isEmpty {
+                                manager.addLog("🔄 App foregrounded — reconnecting...")
+                                manager.connect()
+                            }
+                        }
+                    case .background:
+                        manager.addLog("📱 App backgrounded — connection maintained")
+                    default:
+                        break
+                    }
+                }
+        }
+    }
+}
+
+struct MainTabView: View {
+    @EnvironmentObject var manager: NodeConnectionManager
+    
+    var body: some View {
+        TabView {
+            NavigationStack {
+                ChatView()
+            }
+            .tabItem {
+                Label("Chat", systemImage: "bubble.left.and.bubble.right.fill")
+            }
+            
+            NavigationStack {
+                ActivityView()
+            }
+            .tabItem {
+                Label("Activity", systemImage: "list.bullet.rectangle")
+            }
+            
+            NavigationStack {
+                NodeSetupScreen()
+            }
+            .tabItem {
+                Label("Settings", systemImage: "gear")
+            }
         }
     }
 }
@@ -66,13 +112,14 @@ class NodeConnectionManager: ObservableObject {
         didSet { UserDefaults.standard.set(gatewayURL, forKey: "gatewayURL") }
     }
     @Published var gatewayToken: String {
-        didSet { UserDefaults.standard.set(gatewayToken, forKey: "gatewayToken") }
+        didSet { KeychainHelper.save(key: "gatewayToken", value: gatewayToken) }
     }
     @Published var displayName: String {
         didSet { UserDefaults.standard.set(displayName, forKey: "displayName") }
     }
     @Published var capabilities: [String] = ["camera", "location", "contacts", "shortcuts", "device", "health"]
     @Published var logs: [LogEntry] = []
+    @Published var chatMessages: [ChatMessage] = []
     
     private var webSocket: URLSessionWebSocketTask?
     private var session: URLSession?
@@ -102,10 +149,21 @@ class NodeConnectionManager: ObservableObject {
         let isError: Bool
     }
     
+    private var reconnectTimer: Timer?
+    private var reconnectAttempts = 0
+    private let maxReconnectAttempts = 10
+    
     init() {
         self.gatewayURL = UserDefaults.standard.string(forKey: "gatewayURL") ?? ""
-        self.gatewayToken = UserDefaults.standard.string(forKey: "gatewayToken") ?? ""
+        self.gatewayToken = KeychainHelper.load(key: "gatewayToken") ?? UserDefaults.standard.string(forKey: "gatewayToken") ?? ""
         self.displayName = UserDefaults.standard.string(forKey: "displayName") ?? "Michael's iPhone"
+        
+        // Auto-connect on launch if configured
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) { [weak self] in
+            guard let self, !self.gatewayURL.isEmpty, !self.gatewayToken.isEmpty else { return }
+            self.addLog("🔄 Auto-connecting on launch...")
+            self.connect()
+        }
     }
     
     func connect() {
@@ -233,6 +291,7 @@ class NodeConnectionManager: ObservableObject {
                 DispatchQueue.main.async {
                     self.addLog("WebSocket error: \(error.localizedDescription)", isError: true)
                     self.status = .error
+                    self.scheduleReconnect()
                 }
             }
         }
@@ -261,6 +320,8 @@ class NodeConnectionManager: ObservableObject {
                        payloadType == "hello-ok" {
                         self.addLog("✅ Connected to gateway (protocol 3)")
                         self.status = .paired
+                        self.reconnectAttempts = 0
+                        self.reconnectTimer?.invalidate()
                         
                         // Check if pairing is needed
                         if let auth = payload["auth"] as? [String: Any],
@@ -314,6 +375,15 @@ class NodeConnectionManager: ObservableObject {
             
         case "health":
             break // silent
+            
+        case "chat":
+            if let payload = json["payload"] as? [String: Any] {
+                handleChatEvent(payload: payload)
+            }
+            
+        case "agent":
+            // Stream events — could show typing indicator
+            break
             
         case "voicewake.changed":
             addLog("← voice wake triggers updated")
@@ -401,6 +471,82 @@ class NodeConnectionManager: ObservableObject {
             response["id"] = rid
         }
         sendJSON(response)
+    }
+    
+    // MARK: - Reconnect
+    
+    private func scheduleReconnect() {
+        guard reconnectAttempts < maxReconnectAttempts else {
+            addLog("❌ Max reconnect attempts reached (\(maxReconnectAttempts))", isError: true)
+            return
+        }
+        
+        reconnectAttempts += 1
+        let delay = min(Double(reconnectAttempts) * 2.0, 30.0) // exponential backoff, max 30s
+        addLog("🔄 Reconnecting in \(Int(delay))s (attempt \(reconnectAttempts)/\(maxReconnectAttempts))...")
+        
+        reconnectTimer?.invalidate()
+        reconnectTimer = Timer.scheduledTimer(withTimeInterval: delay, repeats: false) { [weak self] _ in
+            guard let self, !self.gatewayURL.isEmpty else { return }
+            self.connect()
+        }
+    }
+    
+    // MARK: - Chat
+    
+    func sendChatMessage(_ text: String) {
+        let msg = ChatMessage(text: text, isFromUser: true)
+        DispatchQueue.main.async {
+            self.chatMessages.append(msg)
+        }
+        
+        // Send as a chat.inject to the gateway
+        let chatReq: [String: Any] = [
+            "type": "req",
+            "id": UUID().uuidString,
+            "method": "chat.send",
+            "params": [
+                "message": text,
+                "sessionKey": "agent:main"
+            ] as [String: Any]
+        ]
+        sendJSON(chatReq)
+        addLog("💬 Sent chat: \(text.prefix(50))")
+    }
+    
+    private func handleChatEvent(payload: [String: Any]) {
+        // Extract assistant message from chat event
+        guard let message = payload["message"] as? [String: Any],
+              let role = message["role"] as? String,
+              role == "assistant" else { return }
+        
+        // Get text content
+        var text = ""
+        if let content = message["content"] as? [[String: Any]] {
+            for part in content {
+                if let t = part["text"] as? String {
+                    text += t
+                }
+            }
+        } else if let content = message["content"] as? String {
+            text = content
+        }
+        
+        guard !text.isEmpty else { return }
+        
+        let state = payload["state"] as? String ?? ""
+        
+        // Only add on "final" or "complete" to avoid duplicates from streaming
+        if state == "final" || state == "complete" || state == "" {
+            let sessionKey = payload["sessionKey"] as? String ?? ""
+            let agentName = sessionKey.contains("main") ? "Macklemore" : "Agent"
+            
+            DispatchQueue.main.async {
+                let chatMsg = ChatMessage(text: text, isFromUser: false, agentName: agentName)
+                self.chatMessages.append(chatMsg)
+            }
+            addLog("💬 Received: \(text.prefix(50))...")
+        }
     }
     
     private func startPingTimer() {
