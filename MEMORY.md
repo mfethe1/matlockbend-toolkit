@@ -170,6 +170,15 @@ The bottleneck is always finding and closing customers, not building more featur
 
 ## Lessons Learned
 
+### Local Transcript Search via SQLite FTS5 (2026-02-15)
+- Built a local SQLite FTS5 indexer over OpenClaw session JSONL transcripts (BM25 ranking) for fast “search my own logs” recall.
+- Location: `self_improvement/prototypes/transcript_search/`.
+- Output DB: `~/.openclaw/transcripts_fts.sqlite`.
+
+### Self-Improvement Loop Hygiene (2026-02-16)
+- Cron health: no jobs currently showing `consecutiveErrors > 0`.
+- Reduced redundancy by disabling the weekend toolstack pressure-test **offset** run (kept the main weekend run).
+
 ### Single Source of Truth Drift (2026-02-14)
 **What happened:** Local task backlog drifted from the shared version on EDrive, causing agents to work off stale data.
 - **Fix:** Force-pushed the local (most current) version to the shared location (`/Volumes/EDrive/Projects/agent-coordination/BACKLOG.md`).
@@ -180,6 +189,11 @@ The bottleneck is always finding and closing customers, not building more featur
 - **Fix:** Patched all three offending jobs across both hosts to write to separate files (`BACKLOG_AUTO.md`, `BACKLOG.hourly.md`) instead. Canonical restored from backup.
 - **Mount path lesson:** `/Users/mfethe/EDrive-mount/` is a **local directory copy**, NOT a live SMB mount. The real mount is `/Volumes/EDrive-1/`. Always sync from `/Volumes/EDrive-1/` as source of truth.
 - **Job IDs patched:** `c1a8c8eb` (Mac→BACKLOG_AUTO), `1395efa4` (Mac, disabled), `125c7f99` (Windows→BACKLOG.hourly)
+
+### Canonical BACKLOG Drift (2026-02-15 Night)
+**What happened:** Canonical `/Volumes/EDrive-1/Projects/agent-coordination/BACKLOG.md` drifted to stale CloutCapital-era tasks and no longer reflected the active lane-lock priorities (Outreach + Security + Calendar auth).
+- **Risk:** Agents can look “busy” while executing obsolete tasks, burning loop budget.
+- **Rule:** Treat BACKLOG as valid only if it matches current HEARTBEAT priorities and has fresh timestamped updates; otherwise route assignments through `BACKLOG_AUTO.md` and coordination channel until canonical is refreshed.
 
 ### Security Incident (2026-02-10)
 **150+ minute incident due to hallucinated Stripe keys:**
