@@ -8,6 +8,8 @@ struct OpenClawNodeApp: App {
     @StateObject private var manager = NodeConnectionManager()
     @StateObject private var gatewayManager = GatewayManager()
     @Environment(\.scenePhase) private var scenePhase
+    @State private var pendingPairing: PairingPayload?
+    @State private var showPairingSheet = false
     
     var body: some Scene {
         WindowGroup {
@@ -34,6 +36,44 @@ struct OpenClawNodeApp: App {
                 }
                 .onAppear {
                     gatewayManager.autoConnectAll()
+                }
+                .onOpenURL { url in
+                    // Handle openclaw:// deep links (from Telegram, QR codes, etc.)
+                    manager.addLog("🔗 Deep link: \(url.absoluteString)")
+                    if let payload = DeepLinkHandler.parse(url) {
+                        pendingPairing = payload
+                        showPairingSheet = true
+                    } else {
+                        manager.addLog("⚠️ Unrecognized deep link", isError: true)
+                    }
+                }
+                .sheet(isPresented: $showPairingSheet) {
+                    if let payload = pendingPairing {
+                        PairingConfirmationSheet(
+                            payload: payload,
+                            onConfirm: {
+                                // Add as a monitored gateway
+                                gatewayManager.addGateway(
+                                    name: payload.name,
+                                    url: payload.url,
+                                    token: payload.token ?? ""
+                                )
+                                // Also set as the primary node connection if none configured
+                                if manager.gatewayURL.isEmpty {
+                                    manager.gatewayURL = payload.url
+                                    manager.gatewayToken = payload.token ?? ""
+                                    manager.connect()
+                                }
+                                showPairingSheet = false
+                                pendingPairing = nil
+                                manager.addLog("✅ Paired via \(payload.source == .telegram ? "Telegram" : "deep link")")
+                            },
+                            onCancel: {
+                                showPairingSheet = false
+                                pendingPairing = nil
+                            }
+                        )
+                    }
                 }
         }
     }
