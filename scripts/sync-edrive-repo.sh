@@ -12,15 +12,25 @@ set -euo pipefail
 #   ./scripts/sync-edrive-repo.sh <ProjectName> [--dry-run]
 #
 # Projects:
-#   JiraFlow   -> /Users/mfethe/EDrive-mount/Projects/jira_agent
-#   FermWare   -> /Users/mfethe/EDrive-mount/Projects/FermWare
-#   NexusOS    -> /Users/mfethe/EDrive-mount/Projects/Sanger
+#   JiraFlow   -> /Volumes/EDrive-1/Projects/jira_agent (fallback: /Volumes/EDrive, ~/EDrive-mount)
+#   FermWare   -> /Volumes/EDrive-1/Projects/FermWare (fallback: /Volumes/EDrive, ~/EDrive-mount)
+#   NexusOS    -> /Volumes/EDrive-1/Projects/Sanger  (fallback: /Volumes/EDrive, ~/EDrive-mount)
 #
 # Output:
 #   ~/local-repos/<repo-folder>
 
 PROJECT=${1:-}
 DRY_RUN=${2:-}
+
+resolve_edrive_root() {
+  for p in /Volumes/EDrive-1 /Volumes/EDrive "$HOME/EDrive-mount"; do
+    if [ -d "$p" ]; then
+      echo "$p"
+      return 0
+    fi
+  done
+  echo "$HOME/EDrive-mount"
+}
 
 if [[ -z "$PROJECT" || "$PROJECT" == "-h" || "$PROJECT" == "--help" ]]; then
   cat <<'EOF'
@@ -50,15 +60,15 @@ DST=""
 
 case "$PROJECT" in
   JiraFlow)
-    SRC="$HOME/EDrive-mount/Projects/jira_agent"
+    SRC="$(resolve_edrive_root)/Projects/jira_agent"
     DST="$DST_BASE/jira_agent"
     ;;
   FermWare)
-    SRC="$HOME/EDrive-mount/Projects/FermWare"
+    SRC="$(resolve_edrive_root)/Projects/FermWare"
     DST="$DST_BASE/FermWare"
     ;;
   NexusOS)
-    SRC="$HOME/EDrive-mount/Projects/Sanger"
+    SRC="$(resolve_edrive_root)/Projects/Sanger"
     DST="$DST_BASE/Sanger"
     ;;
   *)
@@ -69,7 +79,7 @@ esac
 
 if [[ ! -d "$SRC" ]]; then
   echo "Source not found: $SRC" >&2
-  echo "Is EDrive mounted? Try: $HOME/mount-edrive.sh" >&2
+  echo "Is EDrive mounted? Try: $HOME/scripts/mount_edrive.sh" >&2
   exit 1
 fi
 

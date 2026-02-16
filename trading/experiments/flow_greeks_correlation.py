@@ -122,7 +122,14 @@ def main():
             continue
 
     # 4. Save Artifacts
-    output_dir = os.path.expanduser("~/EDrive-mount/Projects/agent-coordination/toolstack-lab/2026-02-14")
+    base_root = next(
+        (p for p in ("/Volumes/EDrive-1/Projects", "/Volumes/EDrive/Projects", os.path.expanduser("~/EDrive-mount/Projects"))
+        if os.path.isdir(p)),
+        None,
+    )
+    if not base_root:
+        base_root = "/Volumes/EDrive-1/Projects"
+    output_dir = os.path.join(base_root, "agent-coordination", "toolstack-lab", "2026-02-14")
     os.makedirs(output_dir, exist_ok=True)
     
     filename = f"flow_greeks_correlation_{datetime.now().strftime('%H%M')}.json"

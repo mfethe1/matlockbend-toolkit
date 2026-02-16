@@ -2,6 +2,7 @@ import sys
 import os
 import json
 import datetime
+from pathlib import Path
 from typing import List, Dict
 
 # Workspace paths
@@ -105,7 +106,13 @@ def run_sprint():
 
     # Save to EDrive Progress
     timestamp = datetime.datetime.now().strftime("%Y-%m-%d-%H%M")
-    base_path = "/Users/mfethe/EDrive-mount/Projects/agent-coordination/progress"
+    base_root = next(
+        (p for p in ("/Volumes/EDrive-1/Projects", "/Volumes/EDrive/Projects", str(Path.home() / "EDrive-mount/Projects"))
+        if Path(p).exists())
+    , None)
+    if not base_root:
+        base_root = "/Volumes/EDrive-1/Projects"
+    base_path = f"{base_root}/agent-coordination/progress"
     filename = f"{timestamp}-optionsflow-sprint.json"
     full_path = os.path.join(base_path, filename)
     

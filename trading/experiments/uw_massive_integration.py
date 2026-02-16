@@ -137,7 +137,19 @@ def run_integration_test():
         report_lines.append(f"- **Greeks:** Delta {c['delta']:.2f}, Gamma {c['gamma']:.4f}")
         report_lines.append(f"")
         
-    output_dir = os.path.expanduser("~/EDrive-mount/Projects/agent-coordination/toolstack-lab/2026-02-14")
+    projects_root = next(
+        (p for p in ("/Volumes/EDrive-1/Projects", "/Volumes/EDrive/Projects", os.path.expanduser("~/EDrive-mount/Projects"))
+        if os.path.isdir(p)),
+        None,
+    )
+    if not projects_root:
+        projects_root = "/Volumes/EDrive-1/Projects"
+    output_dir = os.path.join(
+        projects_root,
+        "agent-coordination",
+        "toolstack-lab",
+        "2026-02-14"
+    )
     os.makedirs(output_dir, exist_ok=True)
     
     filename = "1300_uw_massive_integration.md"

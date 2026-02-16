@@ -116,6 +116,7 @@ def check_tasks_db():
 def check_agent_status():
     # Check multiple locations
     paths = [
+        "/Volumes/EDrive-1/Projects/agent-coordination/STATUS.md",
         "/Volumes/EDrive/Projects/agent-coordination/STATUS.md",
         os.path.expanduser("~/EDrive-mount/Projects/agent-coordination/STATUS.md"),
         os.path.expanduser("~/openclaw-shared/workspace/agent-coordination/STATUS.md")

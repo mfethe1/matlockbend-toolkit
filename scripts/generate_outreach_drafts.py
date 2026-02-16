@@ -1,8 +1,13 @@
 import os
 import re
 
-PROSPECTS_FILE = os.path.expanduser("~/EDrive-mount/Projects/agent-coordination/outreach/JIRAFLOW_PROSPECTS.md")
-DRAFTS_DIR = os.path.expanduser("~/EDrive-mount/Projects/agent-coordination/outreach/drafts")
+EDRIVE_ROOT = next(
+    (p for p in ("/Volumes/EDrive-1", "/Volumes/EDrive", os.path.expanduser("~/EDrive-mount"))
+    if os.path.isdir(p)),
+    "/Volumes/EDrive-1"
+)
+PROSPECTS_FILE = f"{EDRIVE_ROOT}/Projects/agent-coordination/outreach/JIRAFLOW_PROSPECTS.md"
+DRAFTS_DIR = f"{EDRIVE_ROOT}/Projects/agent-coordination/outreach/drafts"
 
 TEMPLATE = """Subject: Automating {COMPANY}'s Jira updates (from an Indy dev)
 

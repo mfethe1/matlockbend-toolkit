@@ -18,9 +18,20 @@ import sys
 from datetime import datetime
 from pathlib import Path
 
-# Resolve paths (hardcoded Windows as primary, macOS local as fallback)
-E_DRIVE = Path("/Users/mfethe/EDrive-mount") if Path("/Users/mfethe/EDrive-mount").exists() else Path("E:")
-PROJECT_ROOT = E_DRIVE / "Projects" / "agent-coordination"
+# Prefer canonical SMB mount, then fallback to mounted aliases if available.
+EDRIVE_PROJECT_ROOT = next(
+    (
+        Path(c) / "Projects" / "agent-coordination"
+        for c in (
+            "/Volumes/EDrive-1",  # Canonical SMB mount
+            "/Volumes/EDrive",
+            str(Path.home() / "EDrive-mount"),
+        )
+        if Path(c).exists()
+    ),
+    Path.home() / "EDrive-mount" / "Projects" / "agent-coordination",
+)
+PROJECT_ROOT = EDRIVE_PROJECT_ROOT
 METRICS_DIR = PROJECT_ROOT / "research" / "metrics"
 LAB_DIR = PROJECT_ROOT / "toolstack-lab" / datetime.now().strftime("%Y-%m-%d")
 

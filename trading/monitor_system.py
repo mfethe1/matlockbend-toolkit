@@ -171,7 +171,12 @@ def update_heartbeat(status_dict):
         json.dump(data, f, indent=2)
 
     # Shared heartbeat (if mount exists)
-    shared_path = Path(os.path.expanduser("~/EDrive-mount/Projects/agent-coordination/status/trading_status.json"))
+    shared_root = next((
+        Path(p) / "Projects" / "agent-coordination" / "status"
+        for p in ("/Volumes/EDrive-1", "/Volumes/EDrive", str(Path.home() / "EDrive-mount") )
+        if Path(p).exists()
+    ), Path.home() / "EDrive-mount" / "Projects" / "agent-coordination" / "status")
+    shared_path = shared_root / "trading_status.json"
     if shared_path.parent.exists():
         try:
             shared_path.parent.mkdir(parents=True, exist_ok=True)

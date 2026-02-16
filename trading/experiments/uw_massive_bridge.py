@@ -97,7 +97,18 @@ def run_experiment():
     hour = datetime.datetime.now().strftime("%H00")
     
     # Define artifact path
-    base_dir = os.path.expanduser("~/EDrive-mount/Projects/agent-coordination/toolstack-lab")
+    base_root = next(
+        (p for p in ("/Volumes/EDrive-1/Projects", "/Volumes/EDrive/Projects", os.path.expanduser("~/EDrive-mount/Projects"))
+        if os.path.isdir(p)),
+        None,
+    )
+    if not base_root:
+        base_root = "/Volumes/EDrive-1/Projects"
+    base_dir = os.path.join(
+        base_root,
+        "agent-coordination",
+        "toolstack-lab"
+    )
     date_dir = os.path.join(base_dir, timestamp)
     os.makedirs(date_dir, exist_ok=True)
     

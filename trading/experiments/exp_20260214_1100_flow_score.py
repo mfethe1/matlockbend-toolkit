@@ -57,7 +57,19 @@ def run_experiment():
             print(f"  Error analyzing {ticker}: {str(e)}")
 
     # 2. Output Artifacts
-    output_dir = os.path.expanduser("~/EDrive-mount/Projects/agent-coordination/toolstack-lab/2026-02-14/")
+    projects_root = next(
+        (p for p in ("/Volumes/EDrive-1/Projects", "/Volumes/EDrive/Projects", os.path.expanduser("~/EDrive-mount/Projects"))
+        if os.path.isdir(p)),
+        None,
+    )
+    if not projects_root:
+        projects_root = "/Volumes/EDrive-1/Projects"
+    output_dir = os.path.join(
+        projects_root,
+        "agent-coordination",
+        "toolstack-lab",
+        "2026-02-14/"
+    )
     output_file = os.path.join(output_dir, "1100_flow_to_score.json")
     
     with open(output_file, 'w') as f:

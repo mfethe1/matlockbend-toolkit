@@ -94,8 +94,9 @@ class HttpMetrics:
         else:
             # Prefer the shared drive location if it exists.
             candidates = [
-                Path("~/EDrive-mount/Projects/agent-coordination/research").expanduser(),
                 Path("/Volumes/EDrive-1/Projects/agent-coordination/research"),
+                Path("/Volumes/EDrive/Projects/agent-coordination/research"),
+                Path("~/EDrive-mount/Projects/agent-coordination/research").expanduser(),
             ]
             base = next((p for p in candidates if p.exists()), Path.cwd() / "agent-coordination" / "research")
 

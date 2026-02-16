@@ -2,13 +2,19 @@
 # WhatsApp Cooldown Checker - MANDATORY before any WhatsApp message
 
 AGENT_NAME="Macklemore"
-COOLDOWN_FILE="/Volumes/EDrive/Projects/agent-coordination/whatsapp-cooldown.json"
+for p in /Volumes/EDrive-1/Projects/agent-coordination/whatsapp-cooldown.json /Volumes/EDrive/Projects/agent-coordination/whatsapp-cooldown.json "$HOME/EDrive-mount/Projects/agent-coordination/whatsapp-cooldown.json"; do
+  if [ -f "$p" ]; then
+    COOLDOWN_FILE="$p"
+    break
+  fi
+done
+COOLDOWN_FILE="${COOLDOWN_FILE:-/Volumes/EDrive-1/Projects/agent-coordination/whatsapp-cooldown.json}"
 COOLDOWN_MINUTES=30
 
 # Check if EDrive is mounted
 if [ ! -f "$COOLDOWN_FILE" ]; then
     echo "❌ ERROR: EDrive not mounted or cooldown file missing"
-    echo "Mount EDrive first: mkdir -p ~/EDrive-mount && /sbin/mount_smbfs '//fileshare:IloveRousseau!@192.168.4.92/EDrive' ~/EDrive-mount"
+    echo "Mount EDrive first: ./scripts/mount_edrive.sh (defaults /Volumes/EDrive). Canonical shared location should be /Volumes/EDrive-1."
     exit 1
 fi
 
