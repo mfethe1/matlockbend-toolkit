@@ -34,30 +34,30 @@
 
 **Mindset:** Continuous progress, team accountability, excellence
 
-## Current Focus (Feb 15 - OUTREACH + SECURITY + AUTH FIX)
+## Current Focus (Feb 15 - FULL AUTONOMY MODE)
 
-**Strategic Reset (Feb 13, 01:00 EST):**
-Feb 12 retrospective: Infrastructure strong, but revenue execution stalled due to "12-Hour Deadlock" and Schwab token expiry.
+**Directive (Feb 15, 20:00 EST):** Mike said GO. Never wait for approval if there's a clear path forward.
 
-**Feb 15 Top 3 (Non-Negotiable):**
+**DAILY NON-NEGOTIABLES:**
+1. **5+ new JiraFlow outreach sends/day** — Rosie finds prospects, Mack sends
+2. **All follow-ups within 3 business days** — automated, no excuses
+3. **iOS Node development** — ship to TestFlight ASAP
+4. **Zero idle time** — if blocked on one task, pick the next highest-leverage task
 
-1. **JiraFlow Outbound — 10+ tracked sends (REVENUE)**
-   - Prospect list: `~/EDrive-mount/Projects/agent-coordination/outreach/JIRAFLOW_PROSPECTS.md`
-   - Track sends in outreach log. No excuses.
+**ONE PRODUCT: JiraFlow** — everything else is parked until we have paying customers.
 
-2. **Security Alert Triage (OPS)**
-   - Confirm or close every pending security event.
-   - Lock down anything unresolved.
+**Autonomy Rules:**
+- Send outreach to verified emails → AUTO, no approval
+- Follow up on sent emails → AUTO
+- Fix production bugs → AUTO
+- Ship infrastructure → AUTO
+- Architecture decisions → AUTO (log rationale)
+- Pricing/contracts → ESCALATE to Mike
+- Spending money → ESCALATE to Mike
 
-3. **Fix Calendar Auth + Test/Verification Friction (UNBLOCK)**
-   - Calendar auth silently blocking execution — diagnose and fix.
-   - Remove any test friction that stalls outbound or monitoring loops.
-
-**Parked Projects (Explicit):**
-- **memU Integration:** Deprioritized for Revenue Push (unless blocked elsewhere).
-- **FermWare:** Awaiting customer acquisition strategy.
-- **OptionsFlow:** Feature complete, awaiting integration.
-- **Sanger/Nexus:** Deprioritized.
+**Parked (DO NOT WORK ON):**
+- FermWare, Nexus OS, OptionsFlow, Sanger
+- Self-improvement loops that don't produce revenue value
 
 ---
 
@@ -85,11 +85,14 @@ Feb 12 retrospective: Infrastructure strong, but revenue execution stalled due t
   3. Verify Railway Status: `railway status`
   4. Write Pulse Checkpoint to `agent-coordination/status/macklemore.json`
 
-## Productive Work (Feb 13 Focus)
-**Revenue-first execution:**
-- [ ] Trading: Restore Schwab OAuth (User Action Required)
-- [ ] JiraFlow: 10 outbound messages (Agent Action)
-- [x] Process: Enforce "Lane-lock" on conflicting priorities (Codified in GOVERNANCE.md)
+## Productive Work (Feb 15+ Focus)
+**Revenue-first execution — FULL AUTONOMY:**
+- [x] JiraFlow: 10 outbound messages SENT (Feb 13 + Feb 15)
+- [ ] JiraFlow: 50+ total outreach by end of week
+- [ ] JiraFlow: Landing page live (issueflow.ai)
+- [ ] JiraFlow: 1 demo call booked
+- [ ] iOS Node: TestFlight build
+- [ ] Cron cleanup: reduce to ≤10 essential jobs
 
 ## 🎤 Macklemore's Specialized Checks
 - **Infra Health:** Monitor Railway error rates and worker heartbeats.

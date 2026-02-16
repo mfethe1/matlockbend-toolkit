@@ -55,6 +55,18 @@ A secure, always-connected AI agent on every iPhone. Connect to your personal ag
 - [ ] **Model selection** — Simple "Smart / Smarter / Smartest" toggle
 - [ ] **Bring-your-own-key** discount tier
 
+## Phase 5.5: Enterprise Integrations & Compliance
+- [ ] **Microsoft Graph API** — Teams, Outlook, OneDrive, PowerPoint, Excel
+- [ ] **Google Workspace** — Gmail, Drive, Docs, Sheets, Calendar (partially done via gog)
+- [ ] **Slack integration** — Bot API + Events
+- [ ] **SSO / SAML / OAuth2** — Okta, Azure AD, Google Workspace identity
+- [ ] **Admin dashboard** — user management, permission controls, usage monitoring
+- [ ] **Full audit logging** — every agent action timestamped, tamper-proof, exportable
+- [ ] **DLP guardrails** — prevent data exfiltration, configurable per-org policies
+- [ ] **SOC2 Type II certification** — via Vanta/Drata, ~3 month process
+- [ ] **HIPAA readiness** — for health data use cases (BAA, encryption at rest)
+- [ ] **Self-hosted enterprise mode** — runs in customer's VPC/cloud, no data leaves perimeter
+
 ## Phase 6: Enterprise & Distributed Networks
 - [ ] **Multi-tenant gateways** — isolated agent networks per org
 - [ ] **Cross-gateway task routing** — delegate across distributed network

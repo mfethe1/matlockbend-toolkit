@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <!-- Service Label (unique identifier) -->
+    <key>Label</key>
+    <string>com.protelynx.chrome-agent</string>
+    
+    <!-- Program to run -->
+    <key>ProgramArguments</key>
+    <array>
+        <string>/Applications/Google Chrome.app/Contents/MacOS/Google Chrome</string>
+        <string>--remote-debugging-port=9222</string>
+        <string>--user-data-dir=/Users/mfethe/.chrome-agent</string>
+        <string>--no-first-run</string>
+        <string>--no-default-browser-check</string>
+        <string>--disable-background-networking</string>
+        <string>--disable-sync</string>
+        <string>--metrics-recording-only</string>
+        <string>--safebrowsing-disable-auto-update</string>
+    </array>
+    
+    <!-- Keep it running (restart if it crashes) -->
+    <key>KeepAlive</key>
+    <true/>
+    
+    <!-- Run at load -->
+    <key>RunAtLoad</key>
+    <true/>
+    
+    <!-- Working directory -->
+    <key>WorkingDirectory</key>
+    <string>/Users/mfethe</string>
+    
+    <!-- Environment variables -->
+    <key>EnvironmentVariables</key>
+    <dict>
+        <key>HOME</key>
+        <string>/Users/mfethe</string>
+    </dict>
+    
+    <!-- Standard output and error logs -->
+    <key>StandardOutPath</key>
+    <string>/Users/mfethe/openclaw-shared/workspace/logs/chrome-agent-stdout.log</string>
+    
+    <key>StandardErrorPath</key>
+    <string>/Users/mfethe/openclaw-shared/workspace/logs/chrome-agent-stderr.log</string>
+    
+    <!-- Process type -->
+    <key>ProcessType</key>
+    <string>Interactive</string>
+    
+    <!-- Nice value (lower priority) -->
+    <key>Nice</key>
+    <integer>1</integer>
+    
+    <!-- Throttle interval (seconds between restarts if crashing) -->
+    <key>ThrottleInterval</key>
+    <integer>10</integer>
+</dict>
+</plist>

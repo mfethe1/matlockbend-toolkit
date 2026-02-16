@@ -1,18 +1,24 @@
-"""UW Flow → candidate scoring experiment.
+"""UnusualWhales flow -> candidate scoring (toolstack-lab experiment)
 
-Goal: Turn raw UnusualWhales flow alerts into a ranked list of tickers with a simple,
-transparent scoring function.
+Goal
+- Pull recent UW flow alerts (whale-ish trades)
+- Aggregate per ticker into a compact feature vector
+- Produce a ranked list of "candidates" for deeper chain/structure selection
 
-This is intentionally lightweight (weekend pressure-test):
-- Fetch latest flow alerts with a min premium threshold
-- Extract a few robust features per ticker
-- Emit ranked candidates + raw feature table as JSON
+This is intentionally heuristic + lightweight (no ML) so it can run hourly.
 
-Run:
-  python trading/experiments/uw_flow_candidate_scoring.py --min-premium 100000 --limit 200
+Usage
+  python -m trading.experiments.uw_flow_candidate_scoring --min-premium 50000 --limit 200
 
-Env:
-  requires UNUSUAL_WHALES_API_KEY in trading/.env (via trading/config.py)
+Env
+  UNUSUAL_WHALES_API_KEY (optional; defaults to key in TOOLS.md for local experimentation)
+
+Outputs
+  - Prints ranked tickers + features
+  - Optionally writes JSON/MD if --out-dir is provided
+
+Notes
+- UW payload fields vary across API versions. This script does best-effort parsing.
 """
 
 from __future__ import annotations
@@ -20,228 +26,203 @@ from __future__ import annotations
 import argparse
 import json
 import math
-from collections import defaultdict
-from dataclasses import dataclass, asdict
-from datetime import datetime, timezone
-from typing import Any, Dict, List, Optional
-
 import os
-import sys
+from dataclasses import dataclass, asdict
+from datetime import datetime
+from pathlib import Path
+from typing import Any, Dict, List, Tuple
 
-# Allow running as a script from repo root (or anywhere)
-_THIS_DIR = os.path.dirname(os.path.abspath(__file__))
-_REPO_ROOT = os.path.abspath(os.path.join(_THIS_DIR, "..", ".."))
-if _REPO_ROOT not in sys.path:
-    sys.path.insert(0, _REPO_ROOT)
-
-from trading.config import config
 from trading.unusual_whales import UnusualWhalesClient, _to_float
 
 
-def _parse_date(value: Any) -> Optional[datetime]:
-    if not value:
-        return None
-    if isinstance(value, datetime):
-        return value
-    s = str(value).strip()
-    # Common UW format: 2026-02-21
-    for fmt in ("%Y-%m-%d", "%Y-%m-%dT%H:%M:%S%z", "%Y-%m-%dT%H:%M:%S"):
-        try:
-            dt = datetime.strptime(s, fmt)
-            if dt.tzinfo is None:
-                dt = dt.replace(tzinfo=timezone.utc)
-            return dt
-        except ValueError:
-            continue
-    return None
+def _now_stamp() -> str:
+    return datetime.now().strftime("%Y-%m-%d %H:%M:%S")
 
 
-def _infer_direction(trade: Dict[str, Any]) -> Optional[int]:
-    """Return +1 bullish, -1 bearish, None unknown.
+def _safe_upper(v: Any) -> str:
+    if v is None:
+        return ""
+    return str(v).upper().strip()
 
-    Heuristic:
-    - If ask/bid side premium exists, treat ask>bid as buyer-initiated.
-      Buyer-initiated CALL = bullish, buyer-initiated PUT = bearish.
-      Seller-initiated is inverted.
-    - Else fall back to (CALL->+1, PUT->-1) which is crude but deterministic.
-    """
 
-    option_type = str(trade.get("type") or trade.get("option_type") or "").upper()
-    ask_prem = _to_float(trade.get("total_ask_side_prem", 0))
-    bid_prem = _to_float(trade.get("total_bid_side_prem", 0))
-
-    if (ask_prem != 0.0) or (bid_prem != 0.0):
-        if ask_prem > bid_prem:
-            # buyer-initiated
-            if option_type == "CALL":
-                return +1
-            if option_type == "PUT":
-                return -1
-        elif bid_prem > ask_prem:
-            # seller-initiated (invert)
-            if option_type == "CALL":
-                return -1
-            if option_type == "PUT":
-                return +1
-        return None
-
-    # Fallback
-    if option_type == "CALL":
-        return +1
-    if option_type == "PUT":
-        return -1
-    return None
+def _first(*vals: Any, default: Any = None) -> Any:
+    for v in vals:
+        if v is not None and v != "":
+            return v
+    return default
 
 
 @dataclass
-class TickerFeatures:
+class TickerAgg:
     ticker: str
-    trade_count: int
-    total_premium: float
-    net_premium: float
-    bullish_premium: float
-    bearish_premium: float
-    avg_premium: float
-    put_call_premium_ratio: float
-    soonest_dte: Optional[int]
-    expirations: int
+    trades: int = 0
+    total_premium: float = 0.0
+    total_notional: float = 0.0
+    ask_side_prem: float = 0.0
+    bid_side_prem: float = 0.0
+    calls: int = 0
+    puts: int = 0
+    sweeps: int = 0
+    avg_dte: float = 0.0
+    avg_otm_pct: float = 0.0
+
+    def add(self, trade: Dict[str, Any]):
+        self.trades += 1
+
+        premium = _to_float(_first(trade.get("total_premium"), trade.get("premium"), default=0.0))
+        notional = _to_float(_first(trade.get("notional"), trade.get("total_notional"), default=0.0))
+        self.total_premium += premium
+        self.total_notional += notional
+
+        self.ask_side_prem += _to_float(_first(trade.get("total_ask_side_prem"), trade.get("ask_side_prem"), default=0.0))
+        self.bid_side_prem += _to_float(_first(trade.get("total_bid_side_prem"), trade.get("bid_side_prem"), default=0.0))
+
+        opt_type = _safe_upper(_first(trade.get("type"), trade.get("option_type"), default=""))
+        if opt_type == "CALL":
+            self.calls += 1
+        elif opt_type == "PUT":
+            self.puts += 1
+
+        # Sweep indicator is inconsistent across payloads
+        is_sweep = trade.get("has_sweep")
+        if is_sweep is None:
+            is_sweep = trade.get("is_sweep")
+        if bool(is_sweep):
+            self.sweeps += 1
+
+        # DTE and OTM% fields vary; keep simple averages if present
+        dte = _to_float(_first(trade.get("dte"), trade.get("days_to_expiration"), default=0.0))
+        otm_pct = _to_float(_first(trade.get("otm_percent"), trade.get("otm_pct"), default=0.0))
+
+        # Incremental mean (avoid storing all values)
+        n = self.trades
+        self.avg_dte += (dte - self.avg_dte) / n
+        self.avg_otm_pct += (otm_pct - self.avg_otm_pct) / n
 
 
-def _compute_score(f: TickerFeatures) -> float:
-    # Premium magnitude (log-scaled): 0..~
-    prem_mag = math.log10(max(1.0, f.total_premium)) * 10.0
+def score_agg(a: TickerAgg) -> Tuple[float, Dict[str, float]]:
+    """Return (score, components). Higher is "more interesting".
 
-    # Directional conviction (0..20): absolute skew of net premium
-    skew = abs(f.net_premium) / max(1.0, f.total_premium)
-    conviction = min(20.0, skew * 20.0)
+    Components are designed to be interpretable:
+    - premium: total premium, log-scaled
+    - directionality: imbalance between ask/bid-side premium (0..1)
+    - concentration: dominance of calls vs puts (0..1)
+    - sweeps: sweep share (0..1)
+    - recency-ish: preference for nearer DTE (weak)
+    """
 
-    # Breadth (0..15): number of trades
-    breadth = min(15.0, f.trade_count * 0.75)
+    prem = max(a.total_premium, 0.0)
+    premium_component = math.log10(1.0 + prem)  # 0..~6+ (for $1M)
 
-    # Near-term intent bonus (0..10): soonest expiration within 14 days
-    dte_bonus = 0.0
-    if f.soonest_dte is not None:
-        if f.soonest_dte <= 7:
-            dte_bonus = 10.0
-        elif f.soonest_dte <= 14:
-            dte_bonus = 6.0
-        elif f.soonest_dte <= 30:
-            dte_bonus = 2.0
+    denom = max(a.ask_side_prem + a.bid_side_prem, 1.0)
+    imbalance = abs(a.ask_side_prem - a.bid_side_prem) / denom  # 0..1
 
-    return prem_mag + conviction + breadth + dte_bonus
+    total_opts = max(a.calls + a.puts, 1)
+    call_dom = a.calls / total_opts
+    put_dom = a.puts / total_opts
+    concentration = max(call_dom, put_dom)  # 0.5..1
+
+    sweep_share = a.sweeps / max(a.trades, 1)  # 0..1
+
+    # Preference for nearer expiries (but don't over-index)
+    # Map DTE to (0..1] where 0DTE ~1, 30DTE ~0.5, 90DTE ~0.25
+    dte = max(a.avg_dte, 0.0)
+    dte_pref = 1.0 / (1.0 + dte / 30.0)
+
+    # Weighted sum (tunable)
+    score = (
+        2.0 * premium_component
+        + 1.0 * imbalance
+        + 0.5 * (concentration - 0.5) * 2.0  # normalize to 0..1
+        + 0.5 * sweep_share
+        + 0.25 * dte_pref
+    )
+
+    components = {
+        "premium_log10": premium_component,
+        "imbalance": imbalance,
+        "concentration": concentration,
+        "sweep_share": sweep_share,
+        "dte_pref": dte_pref,
+    }
+
+    return score, components
 
 
-def score_flow_candidates(*, min_premium: float, limit: int) -> Dict[str, Any]:
-    client = UnusualWhalesClient(config.unusual_whales_api_key)
+def build_candidates(flow: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
+    aggs: Dict[str, TickerAgg] = {}
 
-    # Pull flow alerts with min premium; UW endpoint returns newest first.
-    url_data = client.get_whale_trades(min_premium=min_premium)
-    trades = url_data[:limit]
-
-    now = datetime.now(timezone.utc)
-
-    by_ticker: Dict[str, List[Dict[str, Any]]] = defaultdict(list)
-    for t in trades:
-        ticker = (
-            t.get("ticker")
-            or t.get("ticker_symbol")
-            or t.get("symbol")
-            or ""
-        )
-        ticker = str(ticker).upper().strip()
+    for t in flow:
+        ticker = _safe_upper(_first(t.get("ticker"), t.get("ticker_symbol"), t.get("symbol"), default=""))
         if not ticker:
             continue
-        by_ticker[ticker].append(t)
+        a = aggs.get(ticker)
+        if a is None:
+            a = TickerAgg(ticker=ticker)
+            aggs[ticker] = a
+        a.add(t)
 
-    features: List[TickerFeatures] = []
-    for ticker, rows in by_ticker.items():
-        total_prem = 0.0
-        net_prem = 0.0
-        bull_prem = 0.0
-        bear_prem = 0.0
-        expirations = set()
-        soonest_dte: Optional[int] = None
+    rows: List[Dict[str, Any]] = []
+    for ticker, a in aggs.items():
+        score, comp = score_agg(a)
+        row = {
+            "ticker": ticker,
+            "score": score,
+            **asdict(a),
+            "components": comp,
+            "bias": "CALL" if a.calls >= a.puts else "PUT",
+        }
+        rows.append(row)
 
-        for r in rows:
-            prem = _to_float(r.get("total_premium", None))
-            if prem == 0.0:
-                prem = _to_float(r.get("premium", 0))
-
-            # Some payloads encode premium as negative; normalize.
-            prem = abs(prem)
-            total_prem += prem
-
-            exp = _parse_date(r.get("expiration") or r.get("exp") or r.get("expiry"))
-            if exp:
-                expirations.add(exp.date().isoformat())
-                dte = (exp - now).days
-                if dte >= -1:  # allow same-day slightly negative due to tz
-                    if soonest_dte is None or dte < soonest_dte:
-                        soonest_dte = dte
-
-            direction = _infer_direction(r)
-            if direction == +1:
-                net_prem += prem
-                bull_prem += prem
-            elif direction == -1:
-                net_prem -= prem
-                bear_prem += prem
-
-        trade_count = len(rows)
-        avg_prem = total_prem / max(1, trade_count)
-
-        # Put/call ratio using premium buckets (bearish assumed puts-ish). This is crude,
-        # but stable even if volume fields are missing.
-        put_call_ratio = bear_prem / max(1.0, bull_prem)
-
-        features.append(
-            TickerFeatures(
-                ticker=ticker,
-                trade_count=trade_count,
-                total_premium=round(total_prem, 2),
-                net_premium=round(net_prem, 2),
-                bullish_premium=round(bull_prem, 2),
-                bearish_premium=round(bear_prem, 2),
-                avg_premium=round(avg_prem, 2),
-                put_call_premium_ratio=round(put_call_ratio, 4),
-                soonest_dte=soonest_dte,
-                expirations=len(expirations),
-            )
-        )
-
-    ranked = []
-    for f in features:
-        ranked.append({"ticker": f.ticker, "score": round(_compute_score(f), 3), "features": asdict(f)})
-
-    ranked.sort(key=lambda x: x["score"], reverse=True)
-
-    client.flush_metrics()
-
-    return {
-        "asof_utc": now.isoformat(),
-        "input": {"min_premium": min_premium, "limit": limit, "trades_received": len(trades)},
-        "ranked": ranked,
-    }
+    rows.sort(key=lambda r: r["score"], reverse=True)
+    return rows
 
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--min-premium", type=float, default=100000)
-    ap.add_argument("--limit", type=int, default=200)
+    ap.add_argument("--min-premium", type=float, default=50_000)
+    ap.add_argument("--limit", type=int, default=200, help="API limit for flow-alerts call")
     ap.add_argument("--top", type=int, default=15)
+    ap.add_argument("--out-dir", type=str, default="", help="If set, write candidates.json + candidates.md")
     args = ap.parse_args()
 
-    result = score_flow_candidates(min_premium=args.min_premium, limit=args.limit)
+    api_key = os.getenv("UNUSUAL_WHALES_API_KEY", "86bbd090-a255-48dd-b70d-1dce74280e5a")
+    client = UnusualWhalesClient(api_key=api_key)
 
-    print("Top candidates:")
-    for row in result["ranked"][: args.top]:
-        f = row["features"]
+    flow = client.get_whale_trades(min_premium=args.min_premium)
+    # Whale endpoint uses fixed limit=100 in client; also allow direct endpoint by requesting more via get_options_flow.
+    # For now we accept what we have and rank it.
+
+    candidates = build_candidates(flow)
+
+    print(f"[{_now_stamp()}] UW whale trades: {len(flow)} | unique tickers: {len(candidates)}")
+    for r in candidates[: args.top]:
+        comp = r["components"]
         print(
-            f"{row['ticker']:>6}  score={row['score']:>6}  prem=${f['total_premium']:.0f}  net=${f['net_premium']:.0f}  trades={f['trade_count']}  soonest_dte={f['soonest_dte']}"
+            f"{r['ticker']:6s} score={r['score']:.3f} trades={r['trades']:3d} prem=${r['total_premium']:,.0f} "
+            f"askBidImb={comp['imbalance']:.2f} sweep={comp['sweep_share']:.2f} bias={r['bias']} avgDTE={r['avg_dte']:.1f}"
         )
 
-    print("\nJSON (truncated):")
-    print(json.dumps({**result, "ranked": result["ranked"][: args.top]}, indent=2)[:4000])
+    out_dir = args.out_dir.strip()
+    if out_dir:
+        p = Path(out_dir)
+        p.mkdir(parents=True, exist_ok=True)
+
+        (p / "candidates.json").write_text(json.dumps({"generated_at": _now_stamp(), "rows": candidates}, indent=2))
+
+        lines = [
+            f"# UW Flow Candidate Scoring\n\n",
+            f"Generated: {_now_stamp()}\n",
+            f"Input: whale trades (min_premium={args.min_premium:,.0f}) via /option-trades/flow-alerts\n\n",
+            "## Top Candidates\n\n",
+        ]
+        for r in candidates[: args.top]:
+            comp = r["components"]
+            lines.append(
+                f"- **{r['ticker']}** score={r['score']:.3f} | trades={r['trades']} | prem=${r['total_premium']:,.0f} | "
+                f"imbalance={comp['imbalance']:.2f} | sweep={comp['sweep_share']:.2f} | bias={r['bias']} | avgDTE={r['avg_dte']:.1f}\n"
+            )
+        (p / "candidates.md").write_text("".join(lines))
 
 
 if __name__ == "__main__":

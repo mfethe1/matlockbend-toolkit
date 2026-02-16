@@ -25,3 +25,7 @@
 - [ ] **Zep / Graphiti**: Temporal knowledge-graph memory (relationship + time-aware retrieval) for long-running agents; can complement pgvector.
 - [ ] **Cognee (topoteretes/cognee)**: ECL pipelines that build graph+vector memory via add/cognify/memify; good ingestion and modular memory blocks.
 - [ ] **Single-file BM25 Transcript Search MCP** (Eric Tramel blog): Minimal-deps MCP server indexing JSONL transcripts with debounced reindex; strong pattern for our local session-log search.
+- [ ] **Prefect + PydanticAI “resume from failure” pattern**: Durable execution + replay of cached state to avoid repeated LLM calls; good reference implementation for our cron loops.
+- [ ] **Temporal as durable workflow engine for agents**: Treat agent loops as workflows with event history, timers, retries, and deterministic replay; likely better than ad-hoc cron for long tasks.
+- [ ] **LangGraph Checkpointers (SQLite/Postgres/Redis)**: Pragmatic superstep checkpointing API; steal the storage-adapter interface and “thread state” semantics (even if we don’t adopt LangGraph).
+- [ ] **Graphite (event-driven agent framework)**: Event-sourcing as the single source of truth (state = replay(events)); directly maps to our trajectories + time-travel debugging.

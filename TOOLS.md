@@ -142,6 +142,33 @@ ssh -i ~/.ssh/id_mack_to_winnie mfeth@100.99.101.117 "powershell -File C:\Users\
 - **Webhook Secret:** `whsec_gvHVVY4Vbr1YgFUZESxFSKoQBangfTUq`
 - **Webhook URL:** `https://api-staging-5871.up.railway.app/api/v1/webhooks/stripe`
 
+## Google Ads API (2026-02-15)
+- **Client ID:** `500451770787-9v2mg98r0baj3v8vgsfrgpjsqfb7qk05.apps.googleusercontent.com`
+- **Client Secret:** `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`
+- **Developer Token:** `73mNZhVaR1yoUpOLTEZe0Q`
+- **Mode:** Test (not yet approved for production)
+- **Use:** Campaign management, performance monitoring, ad updates
+- **Customer ID:** `442-069-3646`
+- **Refresh Token:** `1//01SVMSOJFIRt1CgYIARAAGAESNwF-L9Irnac5XRKnGpmN4CPWVor_EEfi30n-XyLzA7okWyOxQNAx5hEilUl_A39cPWq7_AdccWA`
+- **Status:** ✅ Fully authenticated (Feb 15, 2026)
+
+## X/Twitter API (2026-02-15)
+- **Bearer Token:** `AAAAAAAAAAAAAAAAAAAAAJgz7gEAAAAAGhARDSQZDnC4lzlaGKSESttXpIQ%3Dy78WbanLgz98aIB3QLOcaV8kwPNCmuJEPKoG9tnhggL3RAXICd`
+- **API Key:** `ohG81W0nvWlP8ProoO288RzDQ`
+- **API Secret:** `THfluw36ttteJlMcsFP0ZNwPC0xwXsPlOSBNTow3FOmeSLJVMY`
+- **Access Token:** `1931415117490495488-CJEtYPI7hl3GBUwL9vknGHsnEMIQmP`
+- **Access Token Secret:** `AjueRxSJFskXMlTTB9d7acm2yoHjOvZASy3PWjndZu52H`
+- **OAuth 1.0 Consumer Key:** `JO4W83UvzVGpQgU1uCBL2MBhF`
+- **OAuth 1.0 Consumer Secret:** `xGUOxKsGTFcdiKZ80wWZ4IMfQMdaVR9iRLo8V4xQY32lZjI9QB`
+- **OAuth 2.0 Client ID:** `am1YSUI0QnFnc284VVU1emc1OXM6MTpjaQ`
+- **OAuth 2.0 Client Secret:** `Eob98rPPn71VUoYfI8H2ZasWB-udJCEonLEh8e1MUSzQaYmpmP`
+- **OAuth 2.0 Access Token:** `c2JuOFcyMm1MZ3BTUC1BNXQwdU1ENGE4QlVIY2xXUzJGMTFNV2U1YWhPYmxJOjE3NzEyMDk4NDczNTM6MTowOmF0OjE`
+- **OAuth 2.0 Refresh Token:** `b3NQSm5mM3lEelZ1STJ1ZFhseG1uWE8xejU4NGZjQ1N0N01ZSkZlRk9BUE5COjE3NzEyMDk4NDczNTQ6MToxOnJ0OjE`
+- **Token Expires:** 7200s (use refresh token to renew)
+- **Scopes:** tweet.write, tweet.read, users.read, offline.access
+- **Use:** Social media posting, monitoring, lead generation
+- **Status:** ✅ Fully authenticated (Feb 15, 2026)
+
 ## YouTube Analytics API
 
 - **API Key:** `AIzaSyDqjUYILItGsJdNxHtuRQcsBafCh8IuCUk`
