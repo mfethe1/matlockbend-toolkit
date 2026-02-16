@@ -6,7 +6,7 @@ import Security
 
 /// Manages a single WebSocket connection to an OpenClaw gateway.
 /// Provides typed RPC methods for sessions, chat, cron, snapshot, etc.
-class GatewayConnection: ObservableObject, Identifiable {
+class GatewayConnection: ObservableObject, Identifiable, @unchecked Sendable {
     let id: UUID
     let name: String
     let url: String
@@ -399,17 +399,18 @@ class GatewayConnection: ObservableObject, Identifiable {
             
         case "chat":
             if let payload = json["payload"] as? [String: Any] {
-                let actEvent = ActivityEvent(
-                    timestamp: Date(),
-                    gatewayId: id,
-                    gatewayName: name,
-                    type: .chat,
-                    sessionKey: payload["sessionKey"] as? String ?? "",
-                    state: payload["state"] as? String ?? "",
-                    summary: extractTextPreview(from: payload),
-                    rawPayload: payload
-                )
-                DispatchQueue.main.async {
+                let sessionKey = payload["sessionKey"] as? String ?? ""
+                let state = payload["state"] as? String ?? ""
+                let summary = extractTextPreview(from: payload)
+                let gwId = id
+                let gwName = name
+                DispatchQueue.main.async { [weak self] in
+                    guard let self else { return }
+                    let actEvent = ActivityEvent(
+                        timestamp: Date(), gatewayId: gwId, gatewayName: gwName,
+                        type: .chat, sessionKey: sessionKey, state: state,
+                        summary: summary, rawPayload: [:]
+                    )
                     self.activityEvents.insert(actEvent, at: 0)
                     if self.activityEvents.count > 500 { self.activityEvents.removeLast() }
                 }
@@ -417,17 +418,16 @@ class GatewayConnection: ObservableObject, Identifiable {
             
         case "agent":
             if let payload = json["payload"] as? [String: Any] {
-                let actEvent = ActivityEvent(
-                    timestamp: Date(),
-                    gatewayId: id,
-                    gatewayName: name,
-                    type: .agent,
-                    sessionKey: "",
-                    state: payload["stream"] as? String ?? "",
-                    summary: "",
-                    rawPayload: payload
-                )
-                DispatchQueue.main.async {
+                let stream = payload["stream"] as? String ?? ""
+                let gwId = id
+                let gwName = name
+                DispatchQueue.main.async { [weak self] in
+                    guard let self else { return }
+                    let actEvent = ActivityEvent(
+                        timestamp: Date(), gatewayId: gwId, gatewayName: gwName,
+                        type: .agent, sessionKey: "", state: stream,
+                        summary: "", rawPayload: [:]
+                    )
                     self.activityEvents.insert(actEvent, at: 0)
                     if self.activityEvents.count > 500 { self.activityEvents.removeLast() }
                 }
@@ -539,11 +539,11 @@ enum GatewayError: Error, LocalizedError {
 /// - Standard CA-signed certificates (normal validation)
 /// - Tailscale MagicDNS self-signed certificates (TOFU + pinning)
 /// - Pre-pinned fingerprints (after initial trust)
-class GatewayTLSDelegate: NSObject, URLSessionDelegate {
+final class GatewayTLSDelegate: NSObject, URLSessionDelegate, @unchecked Sendable {
     private let expectedFingerprint: String?
     private let allowTOFU: Bool
     private let stableID: String
-    private(set) var lastSeenFingerprint: String?
+    nonisolated(unsafe) private(set) var lastSeenFingerprint: String?
     
     init(expectedFingerprint: String?, allowTOFU: Bool, stableID: String) {
         self.expectedFingerprint = expectedFingerprint?.lowercased().filter(\.isHexDigit)

@@ -198,6 +198,24 @@ ssh -i ~/.ssh/id_mack_to_winnie mfeth@100.99.101.117 "powershell -File C:\Users\
 - **Status:** ✅ TESTED & WORKING (2026-02-11 07:20 AM)
 - **Integration:** Delta selector (strike selection by Greeks)
 
+## ORATS (Options Research & Technology Services)
+- **API Key:** `d45fad1e-06d6-4d76-85ab-b03b94666c95`
+- **Dashboard:** https://dashboard.orats.com/api-console
+- **Base URL:** `https://api.orats.io/datav2/`
+- **Auth:** Query param `?token=d45fad1e-06d6-4d76-85ab-b03b94666c95` (confirmed working)
+- **Rate Limit:** 100 requests/min, 5000 rows max per response
+- **Coverage:** Options IV surfaces, smoothed quotes, Greeks, earnings effects, dividend forecasts, 98 proprietary indicators, 300M+ backtests
+- **Use Case:** Options-specific analytics layered on top of Massive raw data
+
+## Massive (Market Data API)
+- **Base URL:** `https://api.massive.com/v3/`
+- **API Key:** `1jJZJz0wQp9tdhZn8hpxLxkZQoK21Y5U`
+- **Auth:** Query param `?apiKey=...` OR header `Authorization: Bearer ...`
+- **Docs:** https://massive.com/docs/rest/quickstart
+- **Python Client:** https://github.com/massive-com/client-python
+- **Coverage:** Stocks, Options, Crypto, Forex, Indices — OHLC aggregates, tick trades, quotes, dividends, reference data
+- **Example:** `GET https://api.massive.com/v3/reference/dividends?apiKey=1jJZJz0wQp9tdhZn8hpxLxkZQoK21Y5U`
+
 ## Telegram
 
 - **Coding Projects:** `-5198788775` (may be `-1005198788775` if upgraded to supergroup)

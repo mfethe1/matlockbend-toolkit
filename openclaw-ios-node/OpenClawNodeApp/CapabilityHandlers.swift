@@ -112,7 +112,7 @@ class ContactsHandler {
 
 // MARK: - Camera Handler
 
-class CameraHandler: NSObject, AVCapturePhotoCaptureDelegate {
+class CameraHandler: NSObject, AVCapturePhotoCaptureDelegate, @unchecked Sendable {
     private var captureSession: AVCaptureSession?
     private var photoOutput: AVCapturePhotoOutput?
     private var completion: (([String: Any]) -> Void)?

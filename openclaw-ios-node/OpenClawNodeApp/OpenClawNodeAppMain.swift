@@ -145,7 +145,7 @@ struct DeviceIdentity {
 
 // MARK: - Connection Manager
 
-class NodeConnectionManager: ObservableObject {
+class NodeConnectionManager: ObservableObject, @unchecked Sendable {
     @Published var status: ConnectionStatus = .disconnected
     @Published var gatewayURL: String {
         didSet { UserDefaults.standard.set(gatewayURL, forKey: "gatewayURL") }

@@ -1,0 +1,95 @@
+{
+  "timestamp": "2026-02-16T14:15:30.140320",
+  "rebalance_recommendations": [
+    {
+      "ticker": "GLD",
+      "price": 0.0,
+      "action": "HOLD",
+      "reason": "Whale flow aligns with position.",
+      "whale_sentiment": "BULLISH",
+      "whale_confidence": 0.6070278923583858,
+      "net_premium": 2740370.0,
+      "total_trades": 100
+    },
+    {
+      "ticker": "PLTR",
+      "price": 0.0,
+      "action": "HOLD",
+      "reason": "Flow is mixed/neutral.",
+      "whale_sentiment": "NEUTRAL",
+      "whale_confidence": 0.5,
+      "net_premium": -215986.0,
+      "total_trades": 100
+    },
+    {
+      "ticker": "QQQ",
+      "price": 0.0,
+      "action": "HOLD",
+      "reason": "Flow is mixed/neutral.",
+      "whale_sentiment": "NEUTRAL",
+      "whale_confidence": 0.5,
+      "net_premium": -8119657.0,
+      "total_trades": 100
+    },
+    {
+      "ticker": "COIN",
+      "price": 0.0,
+      "action": "HOLD",
+      "reason": "Flow is mixed/neutral.",
+      "whale_sentiment": "NEUTRAL",
+      "whale_confidence": 0.5,
+      "net_premium": 1038536.0,
+      "total_trades": 100
+    },
+    {
+      "ticker": "MU",
+      "price": 0.0,
+      "action": "HOLD",
+      "reason": "Whale flow aligns with position.",
+      "whale_sentiment": "BULLISH",
+      "whale_confidence": 0.632942368066532,
+      "net_premium": 41647886.0,
+      "total_trades": 100
+    },
+    {
+      "ticker": "VRT",
+      "price": 0.0,
+      "action": "HOLD",
+      "reason": "Whale flow aligns with position.",
+      "whale_sentiment": "BULLISH",
+      "whale_confidence": 0.6011430597992143,
+      "net_premium": 7918859.0,
+      "total_trades": 82
+    },
+    {
+      "ticker": "APP",
+      "price": 0.0,
+      "action": "HOLD",
+      "reason": "Flow is mixed/neutral.",
+      "whale_sentiment": "NEUTRAL",
+      "whale_confidence": 0.5,
+      "net_premium": -769064.0,
+      "total_trades": 100
+    },
+    {
+      "ticker": "SHOP",
+      "price": 0.0,
+      "action": "HOLD",
+      "reason": "Flow is mixed/neutral.",
+      "whale_sentiment": "NEUTRAL",
+      "whale_confidence": 0.5,
+      "net_premium": -2087468.0,
+      "total_trades": 100
+    },
+    {
+      "ticker": "LNG",
+      "price": 0.0,
+      "action": "HOLD",
+      "reason": "Whale flow aligns with position.",
+      "whale_sentiment": "BULLISH",
+      "whale_confidence": 0.6344459279038718,
+      "net_premium": -1038200.0,
+      "total_trades": 33
+    }
+  ]
+}

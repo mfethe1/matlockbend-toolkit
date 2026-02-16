@@ -2,11 +2,11 @@ name: OpenClawNode
 options:
   bundleIdPrefix: ai.openclaw
   deploymentTarget:
-    iOS: "16.0"
+    iOS: "17.0"
   xcodeVersion: "26.2"
 
 settings:
-  SWIFT_VERSION: "5.9"
+  SWIFT_VERSION: "6.0"
   DEVELOPMENT_TEAM: L84245UTHP
   CODE_SIGN_STYLE: Automatic
   CODE_SIGN_IDENTITY: "Apple Development"

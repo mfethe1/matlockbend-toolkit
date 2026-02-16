@@ -80,6 +80,14 @@
     "mckinsey-research": {
       "version": "1.0.2",
       "installedAt": 1771178033388
+    },
+    "x-twitter": {
+      "version": "2.3.1",
+      "installedAt": 1771249223483
+    },
+    "google-ads": {
+      "version": "1.1.0",
+      "installedAt": 1771249561083
     }
   }
 }

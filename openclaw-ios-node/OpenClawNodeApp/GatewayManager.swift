@@ -75,10 +75,12 @@ class GatewayManager: ObservableObject {
     }
     
     func refreshAll() {
+        let connectedGateways = gateways.filter { $0.status == .paired }
         Task {
             await withTaskGroup(of: Void.self) { group in
-                for gw in gateways where gw.status == .paired {
-                    group.addTask { try? await gw.refreshAll() }
+                for gw in connectedGateways {
+                    let gateway = gw
+                    group.addTask { try? await gateway.refreshAll() }
                 }
             }
         }
