@@ -5,6 +5,7 @@ import SwiftUI
 struct DashboardView: View {
     @EnvironmentObject var gatewayManager: GatewayManager
     @State private var showAddGateway = false
+    @State private var editingGateway: GatewayConnection?
     
     var body: some View {
         ScrollView {
@@ -12,14 +13,14 @@ struct DashboardView: View {
                 // Fleet Stats
                 fleetStatsBar
                 
-                // Gateway Grid
+                // Gateway List (easier to manage than grid)
                 Section {
-                    LazyVGrid(columns: [
-                        GridItem(.flexible(), spacing: 12),
-                        GridItem(.flexible(), spacing: 12)
-                    ], spacing: 12) {
+                    VStack(spacing: 8) {
                         ForEach(gatewayManager.gateways) { gw in
                             GatewayCard(gateway: gw)
+                                .onTapGesture {
+                                    editingGateway = gw
+                                }
                         }
                         
                         // Add gateway button
@@ -82,6 +83,9 @@ struct DashboardView: View {
         .sheet(isPresented: $showAddGateway) {
             AddGatewaySheet(gatewayManager: gatewayManager)
         }
+        .sheet(item: $editingGateway) { gw in
+            EditGatewaySheet(gatewayManager: gatewayManager, gateway: gw)
+        }
     }
     
     private var fleetStatsBar: some View {
@@ -114,59 +118,73 @@ struct GatewayCard: View {
     @ObservedObject var gateway: GatewayConnection
     
     var body: some View {
-        VStack(alignment: .leading, spacing: 8) {
-            HStack {
-                Circle()
-                    .fill(statusColor)
-                    .frame(width: 10, height: 10)
-                Text(gateway.name)
-                    .font(.subheadline.bold())
-                    .lineLimit(1)
-            }
+        HStack(spacing: 12) {
+            // Status indicator
+            Circle()
+                .fill(statusColor)
+                .frame(width: 12, height: 12)
             
-            HStack(spacing: 4) {
-                Text(gateway.status.rawValue)
-                    .font(.caption)
+            VStack(alignment: .leading, spacing: 4) {
+                HStack {
+                    Text(gateway.name)
+                        .font(.subheadline.bold())
+                        .lineLimit(1)
+                    if gateway.tlsFingerprint != nil {
+                        Image(systemName: "lock.fill")
+                            .font(.caption2)
+                            .foregroundColor(.green)
+                    }
+                }
+                
+                Text(gateway.url)
+                    .font(.caption2.monospaced())
                     .foregroundColor(.secondary)
-                if gateway.tlsFingerprint != nil {
-                    Image(systemName: "lock.fill")
+                    .lineLimit(1)
+                    .truncationMode(.middle)
+                
+                HStack(spacing: 8) {
+                    Text(gateway.status.rawValue)
+                        .font(.caption)
+                        .foregroundColor(gateway.status == .error ? .red : .secondary)
+                    
+                    if gateway.status == .paired {
+                        Text("\(gateway.sessions.count) sessions")
+                            .font(.caption)
+                            .foregroundColor(.secondary)
+                    }
+                }
+                
+                if let error = gateway.lastError, gateway.status == .error {
+                    Text(error)
                         .font(.caption2)
-                        .foregroundColor(.green)
+                        .foregroundColor(.red)
+                        .lineLimit(2)
                 }
             }
             
-            if let error = gateway.lastError, gateway.status == .error {
-                Text(error)
-                    .font(.caption2)
-                    .foregroundColor(.red)
-                    .lineLimit(2)
+            Spacer()
+            
+            // Quick action button
+            Button {
+                if gateway.status == .error || gateway.status == .disconnected {
+                    gateway.connect()
+                } else {
+                    gateway.disconnect()
+                }
+            } label: {
+                Image(systemName: gateway.status == .paired ? "wifi" : "arrow.clockwise")
+                    .font(.body)
+                    .foregroundColor(gateway.status == .paired ? .green : .blue)
             }
             
-            HStack {
-                Label("\(gateway.sessions.count)", systemImage: "bubble.left")
-                    .font(.caption2)
-                Spacer()
-                if let refresh = gateway.lastRefresh {
-                    Text(refresh, style: .relative)
-                        .font(.caption2)
-                        .foregroundColor(.secondary)
-                }
-            }
+            Image(systemName: "chevron.right")
+                .font(.caption)
+                .foregroundColor(.secondary)
         }
         .padding(12)
         .background(Color(.systemBackground))
         .cornerRadius(12)
         .shadow(color: .black.opacity(0.08), radius: 4, y: 2)
-        .contextMenu {
-            if gateway.status == .error || gateway.status == .disconnected {
-                Button("Reconnect") { gateway.connect() }
-            } else {
-                Button("Disconnect") { gateway.disconnect() }
-            }
-            Button("Refresh") {
-                Task { try? await gateway.refreshAll() }
-            }
-        }
     }
     
     private var statusColor: Color {
@@ -310,6 +328,111 @@ struct StatBadge: View {
                 .foregroundColor(.secondary)
         }
         .frame(maxWidth: .infinity)
+    }
+}
+
+// MARK: - Edit Gateway Sheet
+
+struct EditGatewaySheet: View {
+    @ObservedObject var gatewayManager: GatewayManager
+    let gateway: GatewayConnection
+    @Environment(\.dismiss) var dismiss
+    
+    @State private var name: String
+    @State private var url: String
+    @State private var token: String
+    @State private var showDeleteConfirm = false
+    
+    init(gatewayManager: GatewayManager, gateway: GatewayConnection) {
+        self.gatewayManager = gatewayManager
+        self.gateway = gateway
+        _name = State(initialValue: gateway.name)
+        _url = State(initialValue: gateway.url)
+        _token = State(initialValue: gateway.token)
+    }
+    
+    var body: some View {
+        NavigationStack {
+            Form {
+                Section("Gateway Details") {
+                    TextField("Name", text: $name)
+                    
+                    TextField("Host or URL", text: $url)
+                        .autocorrectionDisabled()
+                        .textInputAutocapitalization(.never)
+                        .keyboardType(.URL)
+                    
+                    SecureField("Token", text: $token)
+                        .autocorrectionDisabled()
+                        .textInputAutocapitalization(.never)
+                }
+                
+                Section("Status") {
+                    HStack {
+                        Text("Connection")
+                        Spacer()
+                        Text(gateway.status.rawValue)
+                            .foregroundColor(gateway.status == .paired ? .green : .secondary)
+                    }
+                    if let error = gateway.lastError {
+                        HStack {
+                            Text("Last Error")
+                            Spacer()
+                            Text(error)
+                                .font(.caption)
+                                .foregroundColor(.red)
+                                .lineLimit(2)
+                        }
+                    }
+                    if gateway.status == .paired {
+                        HStack {
+                            Text("Sessions")
+                            Spacer()
+                            Text("\(gateway.sessions.count)")
+                        }
+                    }
+                }
+                
+                Section {
+                    Button("Reconnect") {
+                        gateway.disconnect()
+                        DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) {
+                            gateway.connect()
+                        }
+                    }
+                    .foregroundColor(.blue)
+                }
+                
+                Section {
+                    Button("Delete Gateway", role: .destructive) {
+                        showDeleteConfirm = true
+                    }
+                }
+            }
+            .navigationTitle("Edit Gateway")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button("Cancel") { dismiss() }
+                }
+                ToolbarItem(placement: .confirmationAction) {
+                    Button("Save") {
+                        gatewayManager.updateGateway(gateway, name: name, url: url, token: token)
+                        dismiss()
+                    }
+                    .disabled(url.isEmpty || token.isEmpty)
+                }
+            }
+            .alert("Delete Gateway?", isPresented: $showDeleteConfirm) {
+                Button("Delete", role: .destructive) {
+                    gatewayManager.removeGateway(gateway)
+                    dismiss()
+                }
+                Button("Cancel", role: .cancel) {}
+            } message: {
+                Text("This will disconnect and remove \"\(gateway.name)\" from your fleet.")
+            }
+        }
     }
 }
 

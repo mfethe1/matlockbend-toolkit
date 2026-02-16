@@ -52,16 +52,18 @@ struct OpenClawNodeApp: App {
                         PairingConfirmationSheet(
                             payload: payload,
                             onConfirm: {
+                                let token = payload.token ?? ""
                                 // Add as a monitored gateway
                                 gatewayManager.addGateway(
                                     name: payload.name,
                                     url: payload.url,
-                                    token: payload.token ?? ""
+                                    token: token
                                 )
-                                // Also set as the primary node connection if none configured
-                                if manager.gatewayURL.isEmpty {
-                                    manager.gatewayURL = payload.url
-                                    manager.gatewayToken = payload.token ?? ""
+                                // Always update the primary node connection too
+                                manager.gatewayURL = payload.url
+                                manager.gatewayToken = token
+                                manager.disconnect()
+                                DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) {
                                     manager.connect()
                                 }
                                 showPairingSheet = false

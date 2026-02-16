@@ -8,9 +8,9 @@ import Security
 /// Provides typed RPC methods for sessions, chat, cron, snapshot, etc.
 class GatewayConnection: ObservableObject, Identifiable, @unchecked Sendable {
     let id: UUID
-    let name: String
-    let url: String
-    let token: String
+    var name: String
+    var url: String
+    var token: String
     
     @Published var status: ConnectionStatus = .disconnected
     @Published var sessions: [GatewaySession] = []

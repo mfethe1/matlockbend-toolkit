@@ -58,8 +58,19 @@ class GatewayManager: ObservableObject {
     
     func removeGateway(_ gateway: GatewayConnection) {
         gateway.disconnect()
+        // Clean up Keychain token
+        KeychainHelper.delete(key: "gw-token-\(gateway.id.uuidString)")
         gateways.removeAll { $0.id == gateway.id }
         saveGateways()
+    }
+    
+    func updateGateway(_ gateway: GatewayConnection, name: String, url: String, token: String) {
+        gateway.disconnect()
+        gateway.name = name
+        gateway.url = url
+        gateway.token = token
+        saveGateways()
+        gateway.connect()
     }
     
     func connectAll() {
