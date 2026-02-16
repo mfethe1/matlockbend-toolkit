@@ -1,10 +1,12 @@
 import Foundation
 import CryptoKit
+import OpenClawKit
 
 // MARK: - Gateway RPC Client
 
 /// Manages a single WebSocket connection to an OpenClaw gateway.
 /// Provides typed RPC methods for sessions, chat, cron, snapshot, etc.
+@MainActor
 class GatewayConnection: ObservableObject, Identifiable {
     let id: UUID
     let name: String
@@ -21,13 +23,13 @@ class GatewayConnection: ObservableObject, Identifiable {
     
     private var webSocket: URLSessionWebSocketTask?
     private var urlSession: URLSession?
-    private var pendingRequests: [String: CheckedContinuation<[String: Any], Error>] = [:]
+    private var pendingRequests: [String: CheckedContinuation<SendableDict, Error>] = [:]
     private var pingTimer: Timer?
     private var reconnectAttempts = 0
     private let maxReconnectAttempts = 15
     private var reconnectTimer: Timer?
     private var refreshTimer: Timer?
-    private let deviceIdentity: DeviceIdentity
+    private let deviceIdentity: OpenClawKit.DeviceIdentity
     
     enum ConnectionStatus: String {
         case disconnected = "Disconnected"
@@ -37,7 +39,7 @@ class GatewayConnection: ObservableObject, Identifiable {
         case error = "Error"
     }
     
-    init(id: UUID = UUID(), name: String, url: String, token: String, deviceIdentity: DeviceIdentity) {
+    init(id: UUID = UUID(), name: String, url: String, token: String, deviceIdentity: OpenClawKit.DeviceIdentity) {
         self.id = id
         self.name = name
         self.url = url
@@ -53,11 +55,11 @@ class GatewayConnection: ObservableObject, Identifiable {
         var urlString = url.trimmingCharacters(in: .whitespacesAndNewlines)
         if urlString.hasSuffix("/") { urlString = String(urlString.dropLast()) }
         guard let wsURL = URL(string: urlString) else {
-            DispatchQueue.main.async { self.status = .error }
+            self.status = .error
             return
         }
         
-        DispatchQueue.main.async { self.status = .connecting }
+        self.status = .connecting
         
         let config = URLSessionConfiguration.default
         urlSession = URLSession(configuration: config)
@@ -74,7 +76,7 @@ class GatewayConnection: ObservableObject, Identifiable {
         reconnectTimer?.invalidate()
         webSocket?.cancel(with: .goingAway, reason: nil)
         webSocket = nil
-        DispatchQueue.main.async { self.status = .disconnected }
+        self.status = .disconnected
     }
     
     // MARK: - RPC Methods
@@ -89,10 +91,10 @@ class GatewayConnection: ObservableObject, Identifiable {
         if let l = limit { params["limit"] = l }
         
         let result = try await rpc(method: "sessions.list", params: params)
-        guard let items = result["sessions"] as? [[String: Any]] else { return [] }
+        guard let items = result.value["sessions"] as? [[String: Any]] else { return [] }
         
         let parsed = items.compactMap { GatewaySession.from($0, gatewayId: id, gatewayName: name) }
-        DispatchQueue.main.async { self.sessions = parsed }
+        self.sessions = parsed
         return parsed
     }
     
@@ -101,11 +103,11 @@ class GatewayConnection: ObservableObject, Identifiable {
         var params: [String: Any] = ["sessionKey": sessionKey]
         if let l = limit { params["limit"] = l }
         let result = try await rpc(method: "chat.history", params: params)
-        return result["messages"] as? [[String: Any]] ?? []
+        return result.value["messages"] as? [[String: Any]] ?? []
     }
     
     /// Send a chat message to a session
-    func chatSend(sessionKey: String, message: String) async throws -> [String: Any] {
+    func chatSend(sessionKey: String, message: String) async throws -> SendableDict {
         let params: [String: Any] = [
             "sessionKey": sessionKey,
             "message": message,
@@ -121,7 +123,7 @@ class GatewayConnection: ObservableObject, Identifiable {
     }
     
     /// Get session usage/cost
-    func sessionUsage(sessionKey: String? = nil) async throws -> [String: Any] {
+    func sessionUsage(sessionKey: String? = nil) async throws -> SendableDict {
         var params: [String: Any] = [:]
         if let sk = sessionKey { params["key"] = sk }
         return try await rpc(method: "sessions.usage", params: params)
@@ -130,9 +132,9 @@ class GatewayConnection: ObservableObject, Identifiable {
     /// List cron jobs
     func listCron(includeDisabled: Bool = true) async throws -> [GatewayCronJob] {
         let result = try await rpc(method: "cron.list", params: ["includeDisabled": includeDisabled])
-        guard let items = result["jobs"] as? [[String: Any]] else { return [] }
+        guard let items = result.value["jobs"] as? [[String: Any]] else { return [] }
         let parsed = items.compactMap { GatewayCronJob.from($0, gatewayId: id, gatewayName: name) }
-        DispatchQueue.main.async { self.cronJobs = parsed }
+        self.cronJobs = parsed
         return parsed
     }
     
@@ -142,15 +144,15 @@ class GatewayConnection: ObservableObject, Identifiable {
     }
     
     /// Get gateway snapshot (health, presence, uptime)
-    func getSnapshot() async throws -> [String: Any] {
+    func getSnapshot() async throws -> SendableDict {
         let result = try await rpc(method: "snapshot", params: [:])
         
-        if let presenceArray = result["presence"] as? [[String: Any]] {
+        if let presenceArray = result.value["presence"] as? [[String: Any]] {
             let parsed = presenceArray.compactMap { PresenceEntry.from($0) }
-            DispatchQueue.main.async { self.presence = parsed }
+            self.presence = parsed
         }
-        if let uptime = result["uptimeMs"] as? Int {
-            DispatchQueue.main.async { self.uptimeMs = uptime }
+        if let uptime = result.value["uptimeMs"] as? Int {
+            self.uptimeMs = uptime
         }
         
         return result
@@ -177,14 +179,14 @@ class GatewayConnection: ObservableObject, Identifiable {
     }
     
     func refreshAll() async throws {
-        async let _ = try listSessions()
-        async let _ = try getSnapshot()
-        DispatchQueue.main.async { self.lastRefresh = Date() }
+        let _ = try await listSessions()
+        let _ = try await getSnapshot()
+        self.lastRefresh = Date()
     }
     
     // MARK: - RPC Core
     
-    private func rpc(method: String, params: [String: Any]) async throws -> [String: Any] {
+    private func rpc(method: String, params: [String: Any]) async throws -> SendableDict {
         let reqId = UUID().uuidString
         let request: [String: Any] = [
             "type": "req",
@@ -198,7 +200,7 @@ class GatewayConnection: ObservableObject, Identifiable {
             sendJSON(request)
             
             // Timeout after 30s
-            DispatchQueue.main.asyncAfter(deadline: .now() + 30) { [weak self] in
+            Task { [weak self] in try? await Task.sleep(nanoseconds: 30_000_000_000);
                 if let cont = self?.pendingRequests.removeValue(forKey: reqId) {
                     cont.resume(throwing: GatewayError.timeout)
                 }
@@ -211,25 +213,24 @@ class GatewayConnection: ObservableObject, Identifiable {
     private func listenForMessages() {
         webSocket?.receive { [weak self] result in
             guard let self else { return }
-            switch result {
-            case .success(let message):
-                switch message {
-                case .string(let text): self.handleMessage(text)
-                case .data(let data):
-                    if let text = String(data: data, encoding: .utf8) { self.handleMessage(text) }
-                @unknown default: break
-                }
-                self.listenForMessages()
-            case .failure(let error):
-                DispatchQueue.main.async {
+            Task { @MainActor in
+                switch result {
+                case .success(let message):
+                    switch message {
+                    case .string(let text): self.handleMessage(text)
+                    case .data(let data):
+                        if let text = String(data: data, encoding: .utf8) { self.handleMessage(text) }
+                    @unknown default: break
+                    }
+                    self.listenForMessages()
+                case .failure(let error):
                     self.status = .error
                     self.scheduleReconnect()
+                    for (_, cont) in self.pendingRequests {
+                        cont.resume(throwing: error)
+                    }
+                    self.pendingRequests.removeAll()
                 }
-                // Fail all pending requests
-                for (_, cont) in self.pendingRequests {
-                    cont.resume(throwing: error)
-                }
-                self.pendingRequests.removeAll()
             }
         }
     }
@@ -252,7 +253,7 @@ class GatewayConnection: ObservableObject, Identifiable {
             if let continuation = pendingRequests.removeValue(forKey: reqId) {
                 if ok {
                     let payload = json["payload"] as? [String: Any] ?? [:]
-                    continuation.resume(returning: payload)
+                    continuation.resume(returning: SendableDict(payload))
                 } else {
                     let error = json["error"] as? [String: Any]
                     let message = error?["message"] as? String ?? "Unknown error"
@@ -263,11 +264,9 @@ class GatewayConnection: ObservableObject, Identifiable {
                 if ok, let payload = json["payload"] as? [String: Any],
                    let payloadType = payload["type"] as? String,
                    payloadType == "hello-ok" {
-                    DispatchQueue.main.async {
-                        self.status = .paired
-                        self.reconnectAttempts = 0
-                        self.reconnectTimer?.invalidate()
-                    }
+                    self.status = .paired
+                    self.reconnectAttempts = 0
+                    self.reconnectTimer?.invalidate()
                     startPeriodicRefresh()
                 }
             }
@@ -302,10 +301,8 @@ class GatewayConnection: ObservableObject, Identifiable {
                     summary: extractTextPreview(from: payload),
                     rawPayload: payload
                 )
-                DispatchQueue.main.async {
-                    self.activityEvents.insert(actEvent, at: 0)
-                    if self.activityEvents.count > 500 { self.activityEvents.removeLast() }
-                }
+                self.activityEvents.insert(actEvent, at: 0)
+                if self.activityEvents.count > 500 { self.activityEvents.removeLast() }
             }
             
         case "agent":
@@ -320,10 +317,8 @@ class GatewayConnection: ObservableObject, Identifiable {
                     summary: "",
                     rawPayload: payload
                 )
-                DispatchQueue.main.async {
-                    self.activityEvents.insert(actEvent, at: 0)
-                    if self.activityEvents.count > 500 { self.activityEvents.removeLast() }
-                }
+                self.activityEvents.insert(actEvent, at: 0)
+                if self.activityEvents.count > 500 { self.activityEvents.removeLast() }
             }
             
         default:
@@ -351,7 +346,7 @@ class GatewayConnection: ObservableObject, Identifiable {
             String(ts), token, nonce
         ].joined(separator: "|")
         
-        let signature = deviceIdentity.sign(payload)
+        let signature = DeviceIdentityStore.signPayload(payload, identity: deviceIdentity) ?? ""
         
         let connectReq: [String: Any] = [
             "type": "req",
@@ -373,7 +368,7 @@ class GatewayConnection: ObservableObject, Identifiable {
                 "userAgent": "talon-ios/1.0.0",
                 "device": [
                     "id": deviceIdentity.deviceId,
-                    "publicKey": deviceIdentity.publicKeyBase64Url,
+                    "publicKey": DeviceIdentityStore.publicKeyBase64Url(deviceIdentity) ?? "",
                     "signature": signature,
                     "signedAt": ts,
                     "nonce": nonce
@@ -410,6 +405,13 @@ class GatewayConnection: ObservableObject, Identifiable {
 }
 
 // MARK: - Error
+
+/// Sendable wrapper for [String: Any] dictionaries crossing actor boundaries
+struct SendableDict: @unchecked Sendable {
+    let value: [String: Any]
+    init(_ value: [String: Any]) { self.value = value }
+    subscript(key: String) -> Any? { value[key] }
+}
 
 enum GatewayError: Error, LocalizedError {
     case timeout

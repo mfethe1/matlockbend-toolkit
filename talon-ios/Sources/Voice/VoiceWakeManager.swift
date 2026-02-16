@@ -3,7 +3,7 @@ import Foundation
 import Observation
 import OpenClawKit
 import Speech
-import SwabbleKit
+// SwabbleKit types inlined in WakeWordGate.swift (from upstream Swabble repo)
 
 private func makeAudioTapEnqueueCallback(queue: AudioBufferQueue) -> @Sendable (AVAudioPCMBuffer, AVAudioTime) -> Void {
     { buffer, _ in

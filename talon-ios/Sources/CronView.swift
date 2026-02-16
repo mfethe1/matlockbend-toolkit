@@ -42,10 +42,8 @@ struct CronView: View {
     }
     
     private func refreshCron() async {
-        await withTaskGroup(of: Void.self) { group in
-            for gw in gatewayManager.gateways where gw.status == .paired {
-                group.addTask { let _ = try? await gw.listCron() }
-            }
+        for gw in gatewayManager.gateways where gw.status == .paired {
+            Task { let _ = try? await gw.listCron() }
         }
     }
 }

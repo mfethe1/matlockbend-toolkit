@@ -1,12 +1,14 @@
 import Foundation
 import SwiftUI
+import OpenClawKit
 
 // MARK: - Gateway Manager (Multi-Gateway Orchestrator)
 
+@MainActor
 class GatewayManager: ObservableObject {
     @Published var gateways: [GatewayConnection] = []
     
-    private let deviceIdentity = DeviceIdentity()
+    private let deviceIdentity = DeviceIdentityStore.loadOrCreate()
     private let storageKey = "savedGateways"
     
     init() {
@@ -75,12 +77,8 @@ class GatewayManager: ObservableObject {
     }
     
     func refreshAll() {
-        Task {
-            await withTaskGroup(of: Void.self) { group in
-                for gw in gateways where gw.status == .paired {
-                    group.addTask { try? await gw.refreshAll() }
-                }
-            }
+        for gw in gateways where gw.status == .paired {
+            Task { try? await gw.refreshAll() }
         }
     }
     

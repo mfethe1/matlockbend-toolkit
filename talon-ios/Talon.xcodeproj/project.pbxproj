@@ -1,0 +1,786 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		0356717C7BCFE29976832390 /* GatewaySetupCode.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0C133F22A687530C8E964C9A /* GatewaySetupCode.swift */; };
+		0BCE3463F3C8E1F52BA7DB42 /* HealthHandler.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3A55F874D01A2300FAF94EC1 /* HealthHandler.swift */; };
+		0DC31801865DE2B488A631D0 /* PushCommandQueue.swift in Sources */ = {isa = PBXBuildFile; fileRef = E269E4C50A2B35FE583FD533 /* PushCommandQueue.swift */; };
+		100EA3D07D50586C4039C969 /* OpenClawApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2FAE51756F5D882E4161FD6E /* OpenClawApp.swift */; };
+		1568F12219176880263DAB84 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 1D320273A0D68FB45AF2AC61 /* Assets.xcassets */; };
+		162B05CF276F73811A195E3A /* KeychainStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 032302B73598AEB798BEAD3C /* KeychainStore.swift */; };
+		1AC86FBF514991219DABCB8A /* TCPProbe.swift in Sources */ = {isa = PBXBuildFile; fileRef = 46E04279C8F620AD23A38BFA /* TCPProbe.swift */; };
+		1BD53B58755563ADCBD81B38 /* LocationService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 77889540FECBDB440569F3C9 /* LocationService.swift */; };
+		1E884606D83E8A8CA2F8827C /* VoiceWakeWordsSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 006FA7211BB0B4F9FC0E5F08 /* VoiceWakeWordsSettingsView.swift */; };
+		22C503009758DFF8FD2ABEDB /* ScreenController.swift in Sources */ = {isa = PBXBuildFile; fileRef = E76EA04463E4B0A954ABB954 /* ScreenController.swift */; };
+		2B76C7F07B5F7201E54D7D63 /* PhotoLibraryService.swift in Sources */ = {isa = PBXBuildFile; fileRef = CDE74327BF2962364C888F06 /* PhotoLibraryService.swift */; };
+		2C56D2BF488B5BF35C0A79E4 /* ScreenTab.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9D85E2A6A60A469C4E7642C8 /* ScreenTab.swift */; };
+		359BCA4D70AE163D0008CC02 /* DeviceStatusService.swift in Sources */ = {isa = PBXBuildFile; fileRef = BFD7CB669D4BA89AE8E0DF6D /* DeviceStatusService.swift */; };
+		38205D7A8AA76DC64C2C0481 /* GatewayHealthMonitor.swift in Sources */ = {isa = PBXBuildFile; fileRef = FDFE50717A363B4490609930 /* GatewayHealthMonitor.swift */; };
+		3C90D801DC52796A2C6E681D /* NetworkStatusService.swift in Sources */ = {isa = PBXBuildFile; fileRef = E995DEBCD6B347FD8B1A57EF /* NetworkStatusService.swift */; };
+		3D1273EA7A3367B604795C2C /* TalkModeManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 89E0C20748A7FDEB2CE041B4 /* TalkModeManager.swift */; };
+		3E1D6C1C6701A513B2376153 /* EventKitAuthorization.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9CA4E958474DFEA7302DA0C6 /* EventKitAuthorization.swift */; };
+		3EA96D2EFE9DCA499739D554 /* GatewayOnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A8835D9ACB5F5675BC5C9A1 /* GatewayOnboardingView.swift */; };
+		3F4E4A60E30BE193D1BEA23E /* VoiceWakeManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = EFBADBE0FB5E9C331944ECA8 /* VoiceWakeManager.swift */; };
+		402CF952C4803BDDD0C0D2C4 /* GatewaySettingsStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 55923A5985866D045B0E000F /* GatewaySettingsStore.swift */; };
+		4283BDAE0640EBAC5CEF8E23 /* ActivityKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 2B8DB40378A1735D7DEA077D /* ActivityKit.framework */; };
+		45D1509A42AABD17A7EF7C8F /* ScreenRecordService.swift in Sources */ = {isa = PBXBuildFile; fileRef = D0B1344F5D468575929FD201 /* ScreenRecordService.swift */; };
+		4A122448233149B5DAC074BC /* RootTabs.swift in Sources */ = {isa = PBXBuildFile; fileRef = A6B0F8A0A7434D0A6704AA41 /* RootTabs.swift */; };
+		4CAA4A59A1CAB92550352FD3 /* ContactsService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C754CC65E50D9909E53571A /* ContactsService.swift */; };
+		4F0C1DC82BEF8BB3B222DA6E /* GatewayConnectConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = F133B3A66F728E33E4A17605 /* GatewayConnectConfig.swift */; };
+		4F159CA2D377F2C2FE8B0260 /* ScreenWebView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 320AB35989A69E7AFF6311B8 /* ScreenWebView.swift */; };
+		4FFB0CBA9CF29A720283C5DD /* NodeDisplayName.swift in Sources */ = {isa = PBXBuildFile; fileRef = 32690CE328F72B57123F0078 /* NodeDisplayName.swift */; };
+		53F5B2E81D72910E1B52D148 /* ChatSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9C501A4D6776E4BEC60A6E54 /* ChatSheet.swift */; };
+		55FBB4677306F8738197D924 /* OpenClawChatUI in Frameworks */ = {isa = PBXBuildFile; productRef = A3E041D6C816A190AFBBAE83 /* OpenClawChatUI */; };
+		6F2ED7530942246B820E8E74 /* GatewayDiscoveryModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 134CF6FD838D1364AA623DB0 /* GatewayDiscoveryModel.swift */; };
+		7355A7612B07738C3070CB0D /* StatusActivityBuilder.swift in Sources */ = {isa = PBXBuildFile; fileRef = C91773CB89BC4C7641D6DBDF /* StatusActivityBuilder.swift */; };
+		7697FCFFDD3AC956AA84B08D /* SessionKey.swift in Sources */ = {isa = PBXBuildFile; fileRef = 159EA081DEBC3DEDF1BC1A26 /* SessionKey.swift */; };
+		77F4E3217102616652038B99 /* GatewayConnectionController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 229D8EB83BCF0F61D9D2EF47 /* GatewayConnectionController.swift */; };
+		82B5CEB4931420D1F1C4FC2D /* DashboardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = ADA8FB04A5D0A463BE46E9F6 /* DashboardView.swift */; };
+		8AC979D77B3F209840B31136 /* HealthKitBackgroundService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3330C0BFBB4E1C37DDA8E4A4 /* HealthKitBackgroundService.swift */; };
+		98EAFE6DFD890282E4ADDF61 /* CronView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 249222A89D7F644E97C73F23 /* CronView.swift */; };
+		994554E13D9F963D2B757171 /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F265795D7B980CDFC7C73FF0 /* RootView.swift */; };
+		A0201A33887595B8FAFEE7AF /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = 76A0FF776D3ED86B8D1A19C6 /* Models.swift */; };
+		A6F4A5328A642310CB1B07DE /* SettingsTab.swift in Sources */ = {isa = PBXBuildFile; fileRef = D7DC425750DFCC7A9069C091 /* SettingsTab.swift */; };
+		A790812EA248476A9131F5FD /* MotionService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FC8BC2FD4E889E5CEF9B8E5 /* MotionService.swift */; };
+		A8B689DB01E1F29294A79641 /* OpenClawProtocol in Frameworks */ = {isa = PBXBuildFile; productRef = E3FBE65EF4BE002BA92AF725 /* OpenClawProtocol */; };
+		A8FBB0009B46D4BB38EFAA51 /* RootCanvas.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1CCB103387C72B8D88A1D90D /* RootCanvas.swift */; };
+		A95B7398B8C53AABEDD4C568 /* OpenClawKit in Frameworks */ = {isa = PBXBuildFile; productRef = 2AB6BC3227FA27096974C472 /* OpenClawKit */; };
+		AB3960906AED0B01EDC28FDB /* NodeServiceProtocols.swift in Sources */ = {isa = PBXBuildFile; fileRef = 11E5DBC9C03C14C265E4C5A1 /* NodeServiceProtocols.swift */; };
+		AEFECA8B6D34D9AD735A689B /* GatewayConnection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 56F256CED3EDDFE8AADA2FD7 /* GatewayConnection.swift */; };
+		B24C2FED175D495D7553C6D5 /* GatewayServiceResolver.swift in Sources */ = {isa = PBXBuildFile; fileRef = 79ED82491FF05912CE532ED4 /* GatewayServiceResolver.swift */; };
+		B61825C8B9BAFFD30B70E04A /* TalonRootTabs.swift in Sources */ = {isa = PBXBuildFile; fileRef = 398EDB6CEEC30E2C960F8B1F /* TalonRootTabs.swift */; };
+		B9581BA0954449726AA7C1EA /* TalonAppIntents.swift in Sources */ = {isa = PBXBuildFile; fileRef = 277B74AEA071E07B6C168DF8 /* TalonAppIntents.swift */; };
+		BACCBC2E6E8C5FEB35338C6A /* StatusPill.swift in Sources */ = {isa = PBXBuildFile; fileRef = F87E082122DDFA60207A5ED7 /* StatusPill.swift */; };
+		C085E030DD438F75FCD4ED4C /* NodeCapabilityRouter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9E560EACA24A6D01B983FC9C /* NodeCapabilityRouter.swift */; };
+		C64282FE402CDC3C047F031A /* TalkOrbOverlay.swift in Sources */ = {isa = PBXBuildFile; fileRef = C980FC0D40A42E8656D32F10 /* TalkOrbOverlay.swift */; };
+		C65C310CF9A1E277045B5077 /* VoiceWakePreferences.swift in Sources */ = {isa = PBXBuildFile; fileRef = ED6B12BD81FCE8735F36E99E /* VoiceWakePreferences.swift */; };
+		C949E134BFEEA25636C9B558 /* GatewayManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 422C26CC32F6A099D9876048 /* GatewayManager.swift */; };
+		D1F44CDEA4C1B30E64B0A2AA /* WakeWordGate.swift in Sources */ = {isa = PBXBuildFile; fileRef = E9B13B358275C090FF5EC0C5 /* WakeWordGate.swift */; };
+		D5E9BF4A022BA8403981B4F7 /* GatewayTrustPromptAlert.swift in Sources */ = {isa = PBXBuildFile; fileRef = F5183751F16FBA714CCDEFBA /* GatewayTrustPromptAlert.swift */; };
+		D61D8364E07C57BF017D1B53 /* AgentLiveActivity.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8FF3110CC802B80420B37DE6 /* AgentLiveActivity.swift */; };
+		D8388498FD03796AB709F1AA /* HealthKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = B2B6C3019A3A2B57909B3787 /* HealthKit.framework */; };
+		D93149D171D64693B2F8E537 /* IOSGatewayChatTransport.swift in Sources */ = {isa = PBXBuildFile; fileRef = 02A2A04BEAFBCE18D9520504 /* IOSGatewayChatTransport.swift */; };
+		DAAD3C7C6764C3462E6580EF /* VoiceWakeToast.swift in Sources */ = {isa = PBXBuildFile; fileRef = 47456794465E2A0A37E557BC /* VoiceWakeToast.swift */; };
+		DEB53F47BA88B19ECC9F2B5E /* GatewayDiscoveryDebugLogView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0D4C4F69F7E9E18E2C49C012 /* GatewayDiscoveryDebugLogView.swift */; };
+		E23A29ADCC24693CD573099C /* RemindersService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4DB80F7F109714D9F17F9E23 /* RemindersService.swift */; };
+		ECDA5CE35D44178E6706465D /* NodeAppModel+Canvas.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0C1231EE0CD5EE2E5FDA9A72 /* NodeAppModel+Canvas.swift */; };
+		ED7A20E306563A188E48FB08 /* NotificationService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 31C6189F22A9ECF39AB2B2F0 /* NotificationService.swift */; };
+		F2A7E27B88DCA678364E8A62 /* CalendarService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A8A519FA5EB77DB1E0B2BBC /* CalendarService.swift */; };
+		F5578DA6A7DA63A81C2BE015 /* VoiceTab.swift in Sources */ = {isa = PBXBuildFile; fileRef = EFAB4071F627D27F51401E1E /* VoiceTab.swift */; };
+		F593025392642D9D0620385C /* CameraController.swift in Sources */ = {isa = PBXBuildFile; fileRef = FF2634BAE1C7EAA52AF1836A /* CameraController.swift */; };
+		F623F43FACC68B26A6BAFEB4 /* SettingsNetworkingHelpers.swift in Sources */ = {isa = PBXBuildFile; fileRef = CF3E9CDE63E2EF5EDC6DFC1A /* SettingsNetworkingHelpers.swift */; };
+		F63AAFC7FA5A701C774E8EFC /* NodeAppModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 23168DA90CE0CD9AA7A595B2 /* NodeAppModel.swift */; };
+		F8A7C87B1FFA518E92D3C6E9 /* AppIntents.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 240FA5D0D00319105E35CF7A /* AppIntents.framework */; };
+		F9E61B3C28B143F25B8D9E40 /* SessionsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B6A05EC1F1CBDEAEB8F71F36 /* SessionsView.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		006FA7211BB0B4F9FC0E5F08 /* VoiceWakeWordsSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VoiceWakeWordsSettingsView.swift; sourceTree = "<group>"; };
+		02A2A04BEAFBCE18D9520504 /* IOSGatewayChatTransport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IOSGatewayChatTransport.swift; sourceTree = "<group>"; };
+		032302B73598AEB798BEAD3C /* KeychainStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeychainStore.swift; sourceTree = "<group>"; };
+		0A8A519FA5EB77DB1E0B2BBC /* CalendarService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalendarService.swift; sourceTree = "<group>"; };
+		0C1231EE0CD5EE2E5FDA9A72 /* NodeAppModel+Canvas.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "NodeAppModel+Canvas.swift"; sourceTree = "<group>"; };
+		0C133F22A687530C8E964C9A /* GatewaySetupCode.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GatewaySetupCode.swift; sourceTree = "<group>"; };
+		0D4C4F69F7E9E18E2C49C012 /* GatewayDiscoveryDebugLogView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GatewayDiscoveryDebugLogView.swift; sourceTree = "<group>"; };
+		11E5DBC9C03C14C265E4C5A1 /* NodeServiceProtocols.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NodeServiceProtocols.swift; sourceTree = "<group>"; };
+		134CF6FD838D1364AA623DB0 /* GatewayDiscoveryModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GatewayDiscoveryModel.swift; sourceTree = "<group>"; };
+		159EA081DEBC3DEDF1BC1A26 /* SessionKey.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionKey.swift; sourceTree = "<group>"; };
+		1CCB103387C72B8D88A1D90D /* RootCanvas.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootCanvas.swift; sourceTree = "<group>"; };
+		1D320273A0D68FB45AF2AC61 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		229D8EB83BCF0F61D9D2EF47 /* GatewayConnectionController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GatewayConnectionController.swift; sourceTree = "<group>"; };
+		23168DA90CE0CD9AA7A595B2 /* NodeAppModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NodeAppModel.swift; sourceTree = "<group>"; };
+		240FA5D0D00319105E35CF7A /* AppIntents.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AppIntents.framework; path = System/Library/Frameworks/AppIntents.framework; sourceTree = SDKROOT; };
+		249222A89D7F644E97C73F23 /* CronView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CronView.swift; sourceTree = "<group>"; };
+		277B74AEA071E07B6C168DF8 /* TalonAppIntents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TalonAppIntents.swift; sourceTree = "<group>"; };
+		2B8DB40378A1735D7DEA077D /* ActivityKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = ActivityKit.framework; path = System/Library/Frameworks/ActivityKit.framework; sourceTree = SDKROOT; };
+		2FAE51756F5D882E4161FD6E /* OpenClawApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OpenClawApp.swift; sourceTree = "<group>"; };
+		31C6189F22A9ECF39AB2B2F0 /* NotificationService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationService.swift; sourceTree = "<group>"; };
+		320AB35989A69E7AFF6311B8 /* ScreenWebView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScreenWebView.swift; sourceTree = "<group>"; };
+		32690CE328F72B57123F0078 /* NodeDisplayName.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NodeDisplayName.swift; sourceTree = "<group>"; };
+		3330C0BFBB4E1C37DDA8E4A4 /* HealthKitBackgroundService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HealthKitBackgroundService.swift; sourceTree = "<group>"; };
+		392D6DF0BC38AEF8007F5FC7 /* Talon.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Talon.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		398EDB6CEEC30E2C960F8B1F /* TalonRootTabs.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TalonRootTabs.swift; sourceTree = "<group>"; };
+		3A55F874D01A2300FAF94EC1 /* HealthHandler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HealthHandler.swift; sourceTree = "<group>"; };
+		422C26CC32F6A099D9876048 /* GatewayManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GatewayManager.swift; sourceTree = "<group>"; };
+		46E04279C8F620AD23A38BFA /* TCPProbe.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TCPProbe.swift; sourceTree = "<group>"; };
+		47456794465E2A0A37E557BC /* VoiceWakeToast.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VoiceWakeToast.swift; sourceTree = "<group>"; };
+		4C754CC65E50D9909E53571A /* ContactsService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContactsService.swift; sourceTree = "<group>"; };
+		4DB80F7F109714D9F17F9E23 /* RemindersService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RemindersService.swift; sourceTree = "<group>"; };
+		55923A5985866D045B0E000F /* GatewaySettingsStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GatewaySettingsStore.swift; sourceTree = "<group>"; };
+		56F256CED3EDDFE8AADA2FD7 /* GatewayConnection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GatewayConnection.swift; sourceTree = "<group>"; };
+		76A0FF776D3ED86B8D1A19C6 /* Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models.swift; sourceTree = "<group>"; };
+		77889540FECBDB440569F3C9 /* LocationService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocationService.swift; sourceTree = "<group>"; };
+		79ED82491FF05912CE532ED4 /* GatewayServiceResolver.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GatewayServiceResolver.swift; sourceTree = "<group>"; };
+		7A8835D9ACB5F5675BC5C9A1 /* GatewayOnboardingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GatewayOnboardingView.swift; sourceTree = "<group>"; };
+		89E0C20748A7FDEB2CE041B4 /* TalkModeManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TalkModeManager.swift; sourceTree = "<group>"; };
+		8FF3110CC802B80420B37DE6 /* AgentLiveActivity.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AgentLiveActivity.swift; sourceTree = "<group>"; };
+		9C501A4D6776E4BEC60A6E54 /* ChatSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatSheet.swift; sourceTree = "<group>"; };
+		9CA4E958474DFEA7302DA0C6 /* EventKitAuthorization.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EventKitAuthorization.swift; sourceTree = "<group>"; };
+		9D85E2A6A60A469C4E7642C8 /* ScreenTab.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScreenTab.swift; sourceTree = "<group>"; };
+		9E560EACA24A6D01B983FC9C /* NodeCapabilityRouter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NodeCapabilityRouter.swift; sourceTree = "<group>"; };
+		9FC8BC2FD4E889E5CEF9B8E5 /* MotionService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MotionService.swift; sourceTree = "<group>"; };
+		A6B0F8A0A7434D0A6704AA41 /* RootTabs.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootTabs.swift; sourceTree = "<group>"; };
+		ADA8FB04A5D0A463BE46E9F6 /* DashboardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DashboardView.swift; sourceTree = "<group>"; };
+		B2B6C3019A3A2B57909B3787 /* HealthKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = HealthKit.framework; path = System/Library/Frameworks/HealthKit.framework; sourceTree = SDKROOT; };
+		B6A05EC1F1CBDEAEB8F71F36 /* SessionsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionsView.swift; sourceTree = "<group>"; };
+		BFD7CB669D4BA89AE8E0DF6D /* DeviceStatusService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeviceStatusService.swift; sourceTree = "<group>"; };
+		C91773CB89BC4C7641D6DBDF /* StatusActivityBuilder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatusActivityBuilder.swift; sourceTree = "<group>"; };
+		C980FC0D40A42E8656D32F10 /* TalkOrbOverlay.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TalkOrbOverlay.swift; sourceTree = "<group>"; };
+		CDE74327BF2962364C888F06 /* PhotoLibraryService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoLibraryService.swift; sourceTree = "<group>"; };
+		CF3E9CDE63E2EF5EDC6DFC1A /* SettingsNetworkingHelpers.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsNetworkingHelpers.swift; sourceTree = "<group>"; };
+		D0A7806F8FB8ECCA21C6A4FE /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		D0B1344F5D468575929FD201 /* ScreenRecordService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScreenRecordService.swift; sourceTree = "<group>"; };
+		D7DC425750DFCC7A9069C091 /* SettingsTab.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsTab.swift; sourceTree = "<group>"; };
+		E269E4C50A2B35FE583FD533 /* PushCommandQueue.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PushCommandQueue.swift; sourceTree = "<group>"; };
+		E76EA04463E4B0A954ABB954 /* ScreenController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScreenController.swift; sourceTree = "<group>"; };
+		E995DEBCD6B347FD8B1A57EF /* NetworkStatusService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NetworkStatusService.swift; sourceTree = "<group>"; };
+		E9B13B358275C090FF5EC0C5 /* WakeWordGate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WakeWordGate.swift; sourceTree = "<group>"; };
+		ED6B12BD81FCE8735F36E99E /* VoiceWakePreferences.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VoiceWakePreferences.swift; sourceTree = "<group>"; };
+		EFAB4071F627D27F51401E1E /* VoiceTab.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VoiceTab.swift; sourceTree = "<group>"; };
+		EFBADBE0FB5E9C331944ECA8 /* VoiceWakeManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VoiceWakeManager.swift; sourceTree = "<group>"; };
+		F133B3A66F728E33E4A17605 /* GatewayConnectConfig.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GatewayConnectConfig.swift; sourceTree = "<group>"; };
+		F2373280A8459567202E5B1B /* OpenClawKit */ = {isa = PBXFileReference; lastKnownFileType = folder; name = OpenClawKit; path = OpenClawKit; sourceTree = SOURCE_ROOT; };
+		F265795D7B980CDFC7C73FF0 /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
+		F5183751F16FBA714CCDEFBA /* GatewayTrustPromptAlert.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GatewayTrustPromptAlert.swift; sourceTree = "<group>"; };
+		F87E082122DDFA60207A5ED7 /* StatusPill.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatusPill.swift; sourceTree = "<group>"; };
+		FDFE50717A363B4490609930 /* GatewayHealthMonitor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GatewayHealthMonitor.swift; sourceTree = "<group>"; };
+		FF2634BAE1C7EAA52AF1836A /* CameraController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CameraController.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		09A07082DA24F3610E6E5222 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A95B7398B8C53AABEDD4C568 /* OpenClawKit in Frameworks */,
+				55FBB4677306F8738197D924 /* OpenClawChatUI in Frameworks */,
+				A8B689DB01E1F29294A79641 /* OpenClawProtocol in Frameworks */,
+				F8A7C87B1FFA518E92D3C6E9 /* AppIntents.framework in Frameworks */,
+				D8388498FD03796AB709F1AA /* HealthKit.framework in Frameworks */,
+				4283BDAE0640EBAC5CEF8E23 /* ActivityKit.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		074AC4255B3336AFFFCE46AC /* Motion */ = {
+			isa = PBXGroup;
+			children = (
+				9FC8BC2FD4E889E5CEF9B8E5 /* MotionService.swift */,
+			);
+			path = Motion;
+			sourceTree = "<group>";
+		};
+		19524A19B8C90E16F72602AE /* Calendar */ = {
+			isa = PBXGroup;
+			children = (
+				0A8A519FA5EB77DB1E0B2BBC /* CalendarService.swift */,
+			);
+			path = Calendar;
+			sourceTree = "<group>";
+		};
+		1B1F77E3C5150B8FF4388A47 /* Onboarding */ = {
+			isa = PBXGroup;
+			children = (
+				7A8835D9ACB5F5675BC5C9A1 /* GatewayOnboardingView.swift */,
+			);
+			path = Onboarding;
+			sourceTree = "<group>";
+		};
+		2538A07738FBFBD1CA677694 /* Voice */ = {
+			isa = PBXGroup;
+			children = (
+				89E0C20748A7FDEB2CE041B4 /* TalkModeManager.swift */,
+				C980FC0D40A42E8656D32F10 /* TalkOrbOverlay.swift */,
+				EFAB4071F627D27F51401E1E /* VoiceTab.swift */,
+				EFBADBE0FB5E9C331944ECA8 /* VoiceWakeManager.swift */,
+				ED6B12BD81FCE8735F36E99E /* VoiceWakePreferences.swift */,
+				E9B13B358275C090FF5EC0C5 /* WakeWordGate.swift */,
+			);
+			path = Voice;
+			sourceTree = "<group>";
+		};
+		2E37A1C5773E475BDDA17B2C /* Packages */ = {
+			isa = PBXGroup;
+			children = (
+				F2373280A8459567202E5B1B /* OpenClawKit */,
+			);
+			name = Packages;
+			sourceTree = "<group>";
+		};
+		359236B2521CDF034749AA93 /* Contacts */ = {
+			isa = PBXGroup;
+			children = (
+				4C754CC65E50D9909E53571A /* ContactsService.swift */,
+			);
+			path = Contacts;
+			sourceTree = "<group>";
+		};
+		4856AF9B4480498E632F9FB0 /* Capabilities */ = {
+			isa = PBXGroup;
+			children = (
+				9E560EACA24A6D01B983FC9C /* NodeCapabilityRouter.swift */,
+			);
+			path = Capabilities;
+			sourceTree = "<group>";
+		};
+		4DBE4BE3F969BFD37F9BCBD6 = {
+			isa = PBXGroup;
+			children = (
+				2E37A1C5773E475BDDA17B2C /* Packages */,
+				71C940570186106CC5C77AB4 /* Sources */,
+				8A64CFA928F832BFED6FF269 /* Frameworks */,
+				64FF80E2510402AD08B70432 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		51812BA6C18A44FE95810443 /* Settings */ = {
+			isa = PBXGroup;
+			children = (
+				CF3E9CDE63E2EF5EDC6DFC1A /* SettingsNetworkingHelpers.swift */,
+				D7DC425750DFCC7A9069C091 /* SettingsTab.swift */,
+				006FA7211BB0B4F9FC0E5F08 /* VoiceWakeWordsSettingsView.swift */,
+			);
+			path = Settings;
+			sourceTree = "<group>";
+		};
+		55A36A0DB396FEE13A40E901 /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				3330C0BFBB4E1C37DDA8E4A4 /* HealthKitBackgroundService.swift */,
+				11E5DBC9C03C14C265E4C5A1 /* NodeServiceProtocols.swift */,
+				31C6189F22A9ECF39AB2B2F0 /* NotificationService.swift */,
+				E269E4C50A2B35FE583FD533 /* PushCommandQueue.swift */,
+				277B74AEA071E07B6C168DF8 /* TalonAppIntents.swift */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		5BD7EF48358E9597D8E7D27C /* Chat */ = {
+			isa = PBXGroup;
+			children = (
+				9C501A4D6776E4BEC60A6E54 /* ChatSheet.swift */,
+				02A2A04BEAFBCE18D9520504 /* IOSGatewayChatTransport.swift */,
+			);
+			path = Chat;
+			sourceTree = "<group>";
+		};
+		5ECCFAB48887D62B3C7DE3BF /* EventKit */ = {
+			isa = PBXGroup;
+			children = (
+				9CA4E958474DFEA7302DA0C6 /* EventKitAuthorization.swift */,
+			);
+			path = EventKit;
+			sourceTree = "<group>";
+		};
+		64FF80E2510402AD08B70432 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				392D6DF0BC38AEF8007F5FC7 /* Talon.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		6BBDA8A7A78669CF4EECFBB2 /* Media */ = {
+			isa = PBXGroup;
+			children = (
+				CDE74327BF2962364C888F06 /* PhotoLibraryService.swift */,
+			);
+			path = Media;
+			sourceTree = "<group>";
+		};
+		71C940570186106CC5C77AB4 /* Sources */ = {
+			isa = PBXGroup;
+			children = (
+				1D320273A0D68FB45AF2AC61 /* Assets.xcassets */,
+				249222A89D7F644E97C73F23 /* CronView.swift */,
+				ADA8FB04A5D0A463BE46E9F6 /* DashboardView.swift */,
+				3A55F874D01A2300FAF94EC1 /* HealthHandler.swift */,
+				D0A7806F8FB8ECCA21C6A4FE /* Info.plist */,
+				2FAE51756F5D882E4161FD6E /* OpenClawApp.swift */,
+				1CCB103387C72B8D88A1D90D /* RootCanvas.swift */,
+				A6B0F8A0A7434D0A6704AA41 /* RootTabs.swift */,
+				F265795D7B980CDFC7C73FF0 /* RootView.swift */,
+				159EA081DEBC3DEDF1BC1A26 /* SessionKey.swift */,
+				B6A05EC1F1CBDEAEB8F71F36 /* SessionsView.swift */,
+				398EDB6CEEC30E2C960F8B1F /* TalonRootTabs.swift */,
+				19524A19B8C90E16F72602AE /* Calendar */,
+				EDB7C4969D5DB5CBE4C2AF59 /* Camera */,
+				4856AF9B4480498E632F9FB0 /* Capabilities */,
+				5BD7EF48358E9597D8E7D27C /* Chat */,
+				359236B2521CDF034749AA93 /* Contacts */,
+				DD190047A1F9DF1215353B69 /* Device */,
+				5ECCFAB48887D62B3C7DE3BF /* EventKit */,
+				7F993C6DC2190AAB3242A8F4 /* Gateway */,
+				B24F214D7FDA6C090CA9732B /* Location */,
+				6BBDA8A7A78669CF4EECFBB2 /* Media */,
+				FDD11C10771098F154FD6F97 /* Model */,
+				074AC4255B3336AFFFCE46AC /* Motion */,
+				1B1F77E3C5150B8FF4388A47 /* Onboarding */,
+				CBAE233C51425D9C079EDCC2 /* Reminders */,
+				AF40777F107305C0AC2CDEB6 /* Screen */,
+				55A36A0DB396FEE13A40E901 /* Services */,
+				51812BA6C18A44FE95810443 /* Settings */,
+				8E541E24FB37DEB814088D28 /* Status */,
+				2538A07738FBFBD1CA677694 /* Voice */,
+			);
+			path = Sources;
+			sourceTree = "<group>";
+		};
+		7F993C6DC2190AAB3242A8F4 /* Gateway */ = {
+			isa = PBXGroup;
+			children = (
+				F133B3A66F728E33E4A17605 /* GatewayConnectConfig.swift */,
+				56F256CED3EDDFE8AADA2FD7 /* GatewayConnection.swift */,
+				229D8EB83BCF0F61D9D2EF47 /* GatewayConnectionController.swift */,
+				0D4C4F69F7E9E18E2C49C012 /* GatewayDiscoveryDebugLogView.swift */,
+				134CF6FD838D1364AA623DB0 /* GatewayDiscoveryModel.swift */,
+				FDFE50717A363B4490609930 /* GatewayHealthMonitor.swift */,
+				422C26CC32F6A099D9876048 /* GatewayManager.swift */,
+				79ED82491FF05912CE532ED4 /* GatewayServiceResolver.swift */,
+				55923A5985866D045B0E000F /* GatewaySettingsStore.swift */,
+				0C133F22A687530C8E964C9A /* GatewaySetupCode.swift */,
+				F5183751F16FBA714CCDEFBA /* GatewayTrustPromptAlert.swift */,
+				032302B73598AEB798BEAD3C /* KeychainStore.swift */,
+				46E04279C8F620AD23A38BFA /* TCPProbe.swift */,
+			);
+			path = Gateway;
+			sourceTree = "<group>";
+		};
+		8A64CFA928F832BFED6FF269 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				2B8DB40378A1735D7DEA077D /* ActivityKit.framework */,
+				240FA5D0D00319105E35CF7A /* AppIntents.framework */,
+				B2B6C3019A3A2B57909B3787 /* HealthKit.framework */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		8E541E24FB37DEB814088D28 /* Status */ = {
+			isa = PBXGroup;
+			children = (
+				8FF3110CC802B80420B37DE6 /* AgentLiveActivity.swift */,
+				C91773CB89BC4C7641D6DBDF /* StatusActivityBuilder.swift */,
+				F87E082122DDFA60207A5ED7 /* StatusPill.swift */,
+				47456794465E2A0A37E557BC /* VoiceWakeToast.swift */,
+			);
+			path = Status;
+			sourceTree = "<group>";
+		};
+		AF40777F107305C0AC2CDEB6 /* Screen */ = {
+			isa = PBXGroup;
+			children = (
+				E76EA04463E4B0A954ABB954 /* ScreenController.swift */,
+				D0B1344F5D468575929FD201 /* ScreenRecordService.swift */,
+				9D85E2A6A60A469C4E7642C8 /* ScreenTab.swift */,
+				320AB35989A69E7AFF6311B8 /* ScreenWebView.swift */,
+			);
+			path = Screen;
+			sourceTree = "<group>";
+		};
+		B24F214D7FDA6C090CA9732B /* Location */ = {
+			isa = PBXGroup;
+			children = (
+				77889540FECBDB440569F3C9 /* LocationService.swift */,
+			);
+			path = Location;
+			sourceTree = "<group>";
+		};
+		CBAE233C51425D9C079EDCC2 /* Reminders */ = {
+			isa = PBXGroup;
+			children = (
+				4DB80F7F109714D9F17F9E23 /* RemindersService.swift */,
+			);
+			path = Reminders;
+			sourceTree = "<group>";
+		};
+		DD190047A1F9DF1215353B69 /* Device */ = {
+			isa = PBXGroup;
+			children = (
+				BFD7CB669D4BA89AE8E0DF6D /* DeviceStatusService.swift */,
+				E995DEBCD6B347FD8B1A57EF /* NetworkStatusService.swift */,
+				32690CE328F72B57123F0078 /* NodeDisplayName.swift */,
+			);
+			path = Device;
+			sourceTree = "<group>";
+		};
+		EDB7C4969D5DB5CBE4C2AF59 /* Camera */ = {
+			isa = PBXGroup;
+			children = (
+				FF2634BAE1C7EAA52AF1836A /* CameraController.swift */,
+			);
+			path = Camera;
+			sourceTree = "<group>";
+		};
+		FDD11C10771098F154FD6F97 /* Model */ = {
+			isa = PBXGroup;
+			children = (
+				76A0FF776D3ED86B8D1A19C6 /* Models.swift */,
+				23168DA90CE0CD9AA7A595B2 /* NodeAppModel.swift */,
+				0C1231EE0CD5EE2E5FDA9A72 /* NodeAppModel+Canvas.swift */,
+			);
+			path = Model;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		C822EA20F9C6BC6BFF79D17E /* Talon */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 1B12ECA1D3E4A139BD855017 /* Build configuration list for PBXNativeTarget "Talon" */;
+			buildPhases = (
+				A70EABE3BAF52D64F9D2F915 /* Sources */,
+				4049015D24FA6CD145A6A60E /* Resources */,
+				09A07082DA24F3610E6E5222 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = Talon;
+			packageProductDependencies = (
+				2AB6BC3227FA27096974C472 /* OpenClawKit */,
+				A3E041D6C816A190AFBBAE83 /* OpenClawChatUI */,
+				E3FBE65EF4BE002BA92AF725 /* OpenClawProtocol */,
+			);
+			productName = Talon;
+			productReference = 392D6DF0BC38AEF8007F5FC7 /* Talon.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		231BC0AFD0326B357E9D2E71 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					C822EA20F9C6BC6BFF79D17E = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = F6C58A16DD9AD58BCDF3CBAD /* Build configuration list for PBXProject "Talon" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 4DBE4BE3F969BFD37F9BCBD6;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				70900CF8A14CA8E9486CE341 /* XCLocalSwiftPackageReference "OpenClawKit" */,
+			);
+			preferredProjectObjectVersion = 77;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				C822EA20F9C6BC6BFF79D17E /* Talon */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		4049015D24FA6CD145A6A60E /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				1568F12219176880263DAB84 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		A70EABE3BAF52D64F9D2F915 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				D61D8364E07C57BF017D1B53 /* AgentLiveActivity.swift in Sources */,
+				F2A7E27B88DCA678364E8A62 /* CalendarService.swift in Sources */,
+				F593025392642D9D0620385C /* CameraController.swift in Sources */,
+				53F5B2E81D72910E1B52D148 /* ChatSheet.swift in Sources */,
+				4CAA4A59A1CAB92550352FD3 /* ContactsService.swift in Sources */,
+				98EAFE6DFD890282E4ADDF61 /* CronView.swift in Sources */,
+				82B5CEB4931420D1F1C4FC2D /* DashboardView.swift in Sources */,
+				359BCA4D70AE163D0008CC02 /* DeviceStatusService.swift in Sources */,
+				3E1D6C1C6701A513B2376153 /* EventKitAuthorization.swift in Sources */,
+				4F0C1DC82BEF8BB3B222DA6E /* GatewayConnectConfig.swift in Sources */,
+				AEFECA8B6D34D9AD735A689B /* GatewayConnection.swift in Sources */,
+				77F4E3217102616652038B99 /* GatewayConnectionController.swift in Sources */,
+				DEB53F47BA88B19ECC9F2B5E /* GatewayDiscoveryDebugLogView.swift in Sources */,
+				6F2ED7530942246B820E8E74 /* GatewayDiscoveryModel.swift in Sources */,
+				38205D7A8AA76DC64C2C0481 /* GatewayHealthMonitor.swift in Sources */,
+				C949E134BFEEA25636C9B558 /* GatewayManager.swift in Sources */,
+				3EA96D2EFE9DCA499739D554 /* GatewayOnboardingView.swift in Sources */,
+				B24C2FED175D495D7553C6D5 /* GatewayServiceResolver.swift in Sources */,
+				402CF952C4803BDDD0C0D2C4 /* GatewaySettingsStore.swift in Sources */,
+				0356717C7BCFE29976832390 /* GatewaySetupCode.swift in Sources */,
+				D5E9BF4A022BA8403981B4F7 /* GatewayTrustPromptAlert.swift in Sources */,
+				0BCE3463F3C8E1F52BA7DB42 /* HealthHandler.swift in Sources */,
+				8AC979D77B3F209840B31136 /* HealthKitBackgroundService.swift in Sources */,
+				D93149D171D64693B2F8E537 /* IOSGatewayChatTransport.swift in Sources */,
+				162B05CF276F73811A195E3A /* KeychainStore.swift in Sources */,
+				1BD53B58755563ADCBD81B38 /* LocationService.swift in Sources */,
+				A0201A33887595B8FAFEE7AF /* Models.swift in Sources */,
+				A790812EA248476A9131F5FD /* MotionService.swift in Sources */,
+				3C90D801DC52796A2C6E681D /* NetworkStatusService.swift in Sources */,
+				ECDA5CE35D44178E6706465D /* NodeAppModel+Canvas.swift in Sources */,
+				F63AAFC7FA5A701C774E8EFC /* NodeAppModel.swift in Sources */,
+				C085E030DD438F75FCD4ED4C /* NodeCapabilityRouter.swift in Sources */,
+				4FFB0CBA9CF29A720283C5DD /* NodeDisplayName.swift in Sources */,
+				AB3960906AED0B01EDC28FDB /* NodeServiceProtocols.swift in Sources */,
+				ED7A20E306563A188E48FB08 /* NotificationService.swift in Sources */,
+				100EA3D07D50586C4039C969 /* OpenClawApp.swift in Sources */,
+				2B76C7F07B5F7201E54D7D63 /* PhotoLibraryService.swift in Sources */,
+				0DC31801865DE2B488A631D0 /* PushCommandQueue.swift in Sources */,
+				E23A29ADCC24693CD573099C /* RemindersService.swift in Sources */,
+				A8FBB0009B46D4BB38EFAA51 /* RootCanvas.swift in Sources */,
+				4A122448233149B5DAC074BC /* RootTabs.swift in Sources */,
+				994554E13D9F963D2B757171 /* RootView.swift in Sources */,
+				22C503009758DFF8FD2ABEDB /* ScreenController.swift in Sources */,
+				45D1509A42AABD17A7EF7C8F /* ScreenRecordService.swift in Sources */,
+				2C56D2BF488B5BF35C0A79E4 /* ScreenTab.swift in Sources */,
+				4F159CA2D377F2C2FE8B0260 /* ScreenWebView.swift in Sources */,
+				7697FCFFDD3AC956AA84B08D /* SessionKey.swift in Sources */,
+				F9E61B3C28B143F25B8D9E40 /* SessionsView.swift in Sources */,
+				F623F43FACC68B26A6BAFEB4 /* SettingsNetworkingHelpers.swift in Sources */,
+				A6F4A5328A642310CB1B07DE /* SettingsTab.swift in Sources */,
+				7355A7612B07738C3070CB0D /* StatusActivityBuilder.swift in Sources */,
+				BACCBC2E6E8C5FEB35338C6A /* StatusPill.swift in Sources */,
+				1AC86FBF514991219DABCB8A /* TCPProbe.swift in Sources */,
+				3D1273EA7A3367B604795C2C /* TalkModeManager.swift in Sources */,
+				C64282FE402CDC3C047F031A /* TalkOrbOverlay.swift in Sources */,
+				B9581BA0954449726AA7C1EA /* TalonAppIntents.swift in Sources */,
+				B61825C8B9BAFFD30B70E04A /* TalonRootTabs.swift in Sources */,
+				F5578DA6A7DA63A81C2BE015 /* VoiceTab.swift in Sources */,
+				3F4E4A60E30BE193D1BEA23E /* VoiceWakeManager.swift in Sources */,
+				C65C310CF9A1E277045B5077 /* VoiceWakePreferences.swift in Sources */,
+				DAAD3C7C6764C3462E6580EF /* VoiceWakeToast.swift in Sources */,
+				1E884606D83E8A8CA2F8827C /* VoiceWakeWordsSettingsView.swift in Sources */,
+				D1F44CDEA4C1B30E64B0A2AA /* WakeWordGate.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		07C69057D5779651EC1240AE /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_APPINTENTS_METADATA = NO;
+				INFOPLIST_FILE = Sources/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = ai.openclaw.talon;
+				SDKROOT = iphoneos;
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		0E47D7321DC8450F3869F70A /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 6.0;
+			};
+			name = Release;
+		};
+		78AFE1E76EDE4A5443157E8C /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 6.0;
+			};
+			name = Debug;
+		};
+		9E77822A99CA0984379312FF /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_APPINTENTS_METADATA = NO;
+				INFOPLIST_FILE = Sources/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = ai.openclaw.talon;
+				SDKROOT = iphoneos;
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		1B12ECA1D3E4A139BD855017 /* Build configuration list for PBXNativeTarget "Talon" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				9E77822A99CA0984379312FF /* Debug */,
+				07C69057D5779651EC1240AE /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		F6C58A16DD9AD58BCDF3CBAD /* Build configuration list for PBXProject "Talon" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				78AFE1E76EDE4A5443157E8C /* Debug */,
+				0E47D7321DC8450F3869F70A /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		70900CF8A14CA8E9486CE341 /* XCLocalSwiftPackageReference "OpenClawKit" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = OpenClawKit;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		2AB6BC3227FA27096974C472 /* OpenClawKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = OpenClawKit;
+		};
+		A3E041D6C816A190AFBBAE83 /* OpenClawChatUI */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = OpenClawChatUI;
+		};
+		E3FBE65EF4BE002BA92AF725 /* OpenClawProtocol */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = OpenClawProtocol;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = 231BC0AFD0326B357E9D2E71 /* Project object */;
+}
