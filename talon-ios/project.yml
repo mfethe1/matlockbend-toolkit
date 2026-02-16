@@ -39,8 +39,8 @@ targets:
       base:
         CODE_SIGN_IDENTITY: "Apple Development"
         CODE_SIGN_STYLE: Automatic
-        DEVELOPMENT_TEAM: ""
-        PRODUCT_BUNDLE_IDENTIFIER: ai.openclaw.talon
+        DEVELOPMENT_TEAM: L84245UTHP
+        PRODUCT_BUNDLE_IDENTIFIER: ai.openclaw.node
         SWIFT_VERSION: "6.0"
         SWIFT_STRICT_CONCURRENCY: complete
         ENABLE_APPINTENTS_METADATA: NO
