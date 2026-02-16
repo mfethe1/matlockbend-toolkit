@@ -1,0 +1,9 @@
+/Users/mfethe/openclaw-shared/workspace/openclaw-ios-node/Sources/OpenClawNode/Capabilities/CameraCapability.swift
+/Users/mfethe/openclaw-shared/workspace/openclaw-ios-node/Sources/OpenClawNode/Capabilities/ContactsCapability.swift
+/Users/mfethe/openclaw-shared/workspace/openclaw-ios-node/Sources/OpenClawNode/Capabilities/DeviceCapability.swift
+/Users/mfethe/openclaw-shared/workspace/openclaw-ios-node/Sources/OpenClawNode/Capabilities/LocationCapability.swift
+/Users/mfethe/openclaw-shared/workspace/openclaw-ios-node/Sources/OpenClawNode/Capabilities/ShortcutsCapability.swift
+/Users/mfethe/openclaw-shared/workspace/openclaw-ios-node/Sources/OpenClawNode/Core/CapabilityHandler.swift
+/Users/mfethe/openclaw-shared/workspace/openclaw-ios-node/Sources/OpenClawNode/Core/NodeConnection.swift
+/Users/mfethe/openclaw-shared/workspace/openclaw-ios-node/Sources/OpenClawNode/OpenClawNodeApp.swift
+/Users/mfethe/openclaw-shared/workspace/openclaw-ios-node/Sources/OpenClawNode/UI/NodeSetupView.swift

@@ -1,0 +1,68 @@
+{
+  "": {
+    "swift-dependencies": "/Users/mfethe/openclaw-shared/workspace/openclaw-ios-node/.build/arm64-apple-macosx/debug/OpenClawNode.build/master.swiftdeps"
+  },
+  "/Users/mfethe/openclaw-shared/workspace/openclaw-ios-node/Sources/OpenClawNode/Capabilities/CameraCapability.swift": {
+    "dependencies": "/Users/mfethe/openclaw-shared/workspace/openclaw-ios-node/.build/arm64-apple-macosx/debug/OpenClawNode.build/CameraCapability.d",
+    "object": "/Users/mfethe/openclaw-shared/workspace/openclaw-ios-node/.build/arm64-apple-macosx/debug/OpenClawNode.build/CameraCapability.swift.o",
+    "swiftmodule": "/Users/mfethe/openclaw-shared/workspace/openclaw-ios-node/.build/arm64-apple-macosx/debug/OpenClawNode.build/CameraCapability~partial.swiftmodule",
+    "swift-dependencies": "/Users/mfethe/openclaw-shared/workspace/openclaw-ios-node/.build/arm64-apple-macosx/debug/OpenClawNode.build/CameraCapability.swiftdeps",
+    "diagnostics": "/Users/mfethe/openclaw-shared/workspace/openclaw-ios-node/.build/arm64-apple-macosx/debug/OpenClawNode.build/CameraCapability.dia"
+  },
+  "/Users/mfethe/openclaw-shared/workspace/openclaw-ios-node/Sources/OpenClawNode/Capabilities/ContactsCapability.swift": {
+    "dependencies": "/Users/mfethe/openclaw-shared/workspace/openclaw-ios-node/.build/arm64-apple-macosx/debug/OpenClawNode.build/ContactsCapability.d",
+    "object": "/Users/mfethe/openclaw-shared/workspace/openclaw-ios-node/.build/arm64-apple-macosx/debug/OpenClawNode.build/ContactsCapability.swift.o",
+    "swiftmodule": "/Users/mfethe/openclaw-shared/workspace/openclaw-ios-node/.build/arm64-apple-macosx/debug/OpenClawNode.build/ContactsCapability~partial.swiftmodule",
+    "swift-dependencies": "/Users/mfethe/openclaw-shared/workspace/openclaw-ios-node/.build/arm64-apple-macosx/debug/OpenClawNode.build/ContactsCapability.swiftdeps",
+    "diagnostics": "/Users/mfethe/openclaw-shared/workspace/openclaw-ios-node/.build/arm64-apple-macosx/debug/OpenClawNode.build/ContactsCapability.dia"
+  },
+  "/Users/mfethe/openclaw-shared/workspace/openclaw-ios-node/Sources/OpenClawNode/Capabilities/DeviceCapability.swift": {
+    "dependencies": "/Users/mfethe/openclaw-shared/workspace/openclaw-ios-node/.build/arm64-apple-macosx/debug/OpenClawNode.build/DeviceCapability.d",
+    "object": "/Users/mfethe/openclaw-shared/workspace/openclaw-ios-node/.build/arm64-apple-macosx/debug/OpenClawNode.build/DeviceCapability.swift.o",
+    "swiftmodule": "/Users/mfethe/openclaw-shared/workspace/openclaw-ios-node/.build/arm64-apple-macosx/debug/OpenClawNode.build/DeviceCapability~partial.swiftmodule",
+    "swift-dependencies": "/Users/mfethe/openclaw-shared/workspace/openclaw-ios-node/.build/arm64-apple-macosx/debug/OpenClawNode.build/DeviceCapability.swiftdeps",
+    "diagnostics": "/Users/mfethe/openclaw-shared/workspace/openclaw-ios-node/.build/arm64-apple-macosx/debug/OpenClawNode.build/DeviceCapability.dia"
+  },
+  "/Users/mfethe/openclaw-shared/workspace/openclaw-ios-node/Sources/OpenClawNode/Capabilities/LocationCapability.swift": {
+    "dependencies": "/Users/mfethe/openclaw-shared/workspace/openclaw-ios-node/.build/arm64-apple-macosx/debug/OpenClawNode.build/LocationCapability.d",
+    "object": "/Users/mfethe/openclaw-shared/workspace/openclaw-ios-node/.build/arm64-apple-macosx/debug/OpenClawNode.build/LocationCapability.swift.o",
+    "swiftmodule": "/Users/mfethe/openclaw-shared/workspace/openclaw-ios-node/.build/arm64-apple-macosx/debug/OpenClawNode.build/LocationCapability~partial.swiftmodule",
+    "swift-dependencies": "/Users/mfethe/openclaw-shared/workspace/openclaw-ios-node/.build/arm64-apple-macosx/debug/OpenClawNode.build/LocationCapability.swiftdeps",
+    "diagnostics": "/Users/mfethe/openclaw-shared/workspace/openclaw-ios-node/.build/arm64-apple-macosx/debug/OpenClawNode.build/LocationCapability.dia"
+  },
+  "/Users/mfethe/openclaw-shared/workspace/openclaw-ios-node/Sources/OpenClawNode/Capabilities/ShortcutsCapability.swift": {
+    "dependencies": "/Users/mfethe/openclaw-shared/workspace/openclaw-ios-node/.build/arm64-apple-macosx/debug/OpenClawNode.build/ShortcutsCapability.d",
+    "object": "/Users/mfethe/openclaw-shared/workspace/openclaw-ios-node/.build/arm64-apple-macosx/debug/OpenClawNode.build/ShortcutsCapability.swift.o",
+    "swiftmodule": "/Users/mfethe/openclaw-shared/workspace/openclaw-ios-node/.build/arm64-apple-macosx/debug/OpenClawNode.build/ShortcutsCapability~partial.swiftmodule",
+    "swift-dependencies": "/Users/mfethe/openclaw-shared/workspace/openclaw-ios-node/.build/arm64-apple-macosx/debug/OpenClawNode.build/ShortcutsCapability.swiftdeps",
+    "diagnostics": "/Users/mfethe/openclaw-shared/workspace/openclaw-ios-node/.build/arm64-apple-macosx/debug/OpenClawNode.build/ShortcutsCapability.dia"
+  },
+  "/Users/mfethe/openclaw-shared/workspace/openclaw-ios-node/Sources/OpenClawNode/Core/CapabilityHandler.swift": {
+    "dependencies": "/Users/mfethe/openclaw-shared/workspace/openclaw-ios-node/.build/arm64-apple-macosx/debug/OpenClawNode.build/CapabilityHandler.d",
+    "object": "/Users/mfethe/openclaw-shared/workspace/openclaw-ios-node/.build/arm64-apple-macosx/debug/OpenClawNode.build/CapabilityHandler.swift.o",
+    "swiftmodule": "/Users/mfethe/openclaw-shared/workspace/openclaw-ios-node/.build/arm64-apple-macosx/debug/OpenClawNode.build/CapabilityHandler~partial.swiftmodule",
+    "swift-dependencies": "/Users/mfethe/openclaw-shared/workspace/openclaw-ios-node/.build/arm64-apple-macosx/debug/OpenClawNode.build/CapabilityHandler.swiftdeps",
+    "diagnostics": "/Users/mfethe/openclaw-shared/workspace/openclaw-ios-node/.build/arm64-apple-macosx/debug/OpenClawNode.build/CapabilityHandler.dia"
+  },
+  "/Users/mfethe/openclaw-shared/workspace/openclaw-ios-node/Sources/OpenClawNode/Core/NodeConnection.swift": {
+    "dependencies": "/Users/mfethe/openclaw-shared/workspace/openclaw-ios-node/.build/arm64-apple-macosx/debug/OpenClawNode.build/NodeConnection.d",
+    "object": "/Users/mfethe/openclaw-shared/workspace/openclaw-ios-node/.build/arm64-apple-macosx/debug/OpenClawNode.build/NodeConnection.swift.o",
+    "swiftmodule": "/Users/mfethe/openclaw-shared/workspace/openclaw-ios-node/.build/arm64-apple-macosx/debug/OpenClawNode.build/NodeConnection~partial.swiftmodule",
+    "swift-dependencies": "/Users/mfethe/openclaw-shared/workspace/openclaw-ios-node/.build/arm64-apple-macosx/debug/OpenClawNode.build/NodeConnection.swiftdeps",
+    "diagnostics": "/Users/mfethe/openclaw-shared/workspace/openclaw-ios-node/.build/arm64-apple-macosx/debug/OpenClawNode.build/NodeConnection.dia"
+  },
+  "/Users/mfethe/openclaw-shared/workspace/openclaw-ios-node/Sources/OpenClawNode/OpenClawNodeApp.swift": {
+    "dependencies": "/Users/mfethe/openclaw-shared/workspace/openclaw-ios-node/.build/arm64-apple-macosx/debug/OpenClawNode.build/OpenClawNodeApp.d",
+    "object": "/Users/mfethe/openclaw-shared/workspace/openclaw-ios-node/.build/arm64-apple-macosx/debug/OpenClawNode.build/OpenClawNodeApp.swift.o",
+    "swiftmodule": "/Users/mfethe/openclaw-shared/workspace/openclaw-ios-node/.build/arm64-apple-macosx/debug/OpenClawNode.build/OpenClawNodeApp~partial.swiftmodule",
+    "swift-dependencies": "/Users/mfethe/openclaw-shared/workspace/openclaw-ios-node/.build/arm64-apple-macosx/debug/OpenClawNode.build/OpenClawNodeApp.swiftdeps",
+    "diagnostics": "/Users/mfethe/openclaw-shared/workspace/openclaw-ios-node/.build/arm64-apple-macosx/debug/OpenClawNode.build/OpenClawNodeApp.dia"
+  },
+  "/Users/mfethe/openclaw-shared/workspace/openclaw-ios-node/Sources/OpenClawNode/UI/NodeSetupView.swift": {
+    "dependencies": "/Users/mfethe/openclaw-shared/workspace/openclaw-ios-node/.build/arm64-apple-macosx/debug/OpenClawNode.build/NodeSetupView.d",
+    "object": "/Users/mfethe/openclaw-shared/workspace/openclaw-ios-node/.build/arm64-apple-macosx/debug/OpenClawNode.build/NodeSetupView.swift.o",
+    "swiftmodule": "/Users/mfethe/openclaw-shared/workspace/openclaw-ios-node/.build/arm64-apple-macosx/debug/OpenClawNode.build/NodeSetupView~partial.swiftmodule",
+    "swift-dependencies": "/Users/mfethe/openclaw-shared/workspace/openclaw-ios-node/.build/arm64-apple-macosx/debug/OpenClawNode.build/NodeSetupView.swiftdeps",
+    "diagnostics": "/Users/mfethe/openclaw-shared/workspace/openclaw-ios-node/.build/arm64-apple-macosx/debug/OpenClawNode.build/NodeSetupView.dia"
+  }
+}

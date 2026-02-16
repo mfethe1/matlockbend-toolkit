@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>UIBackgroundModes</key>
+    <array>
+        <string>fetch</string>
+        <string>processing</string>
+        <string>remote-notification</string>
+    </array>
+    <key>BGTaskSchedulerPermittedIdentifiers</key>
+    <array>
+        <string>ai.openclaw.node.keepalive</string>
+        <string>ai.openclaw.node.reconnect</string>
+    </array>
+    <key>NSCameraUsageDescription</key>
+    <string>OpenClaw needs camera access to capture photos on request from your AI agent.</string>
+    <key>NSLocationWhenInUseUsageDescription</key>
+    <string>OpenClaw needs location access to share your location with your AI agent.</string>
+    <key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
+    <string>OpenClaw needs background location access to respond to location requests while the app is in the background.</string>
+    <key>NSContactsUsageDescription</key>
+    <string>OpenClaw needs contacts access to look up contacts on request from your AI agent.</string>
+    <key>NSHealthShareUsageDescription</key>
+    <string>OpenClaw reads your health data (blood glucose, heart rate, activity) to provide proactive health insights from your AI agent.</string>
+    <key>NSHealthUpdateUsageDescription</key>
+    <string>OpenClaw can log health data on your behalf when you confirm actions suggested by your AI agent.</string>
+</dict>
+</plist>

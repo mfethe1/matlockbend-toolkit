@@ -1,0 +1,431 @@
+import SwiftUI
+import CryptoKit
+import Foundation
+
+@main
+struct OpenClawNodeApp: App {
+    @StateObject private var manager = NodeConnectionManager()
+    
+    var body: some Scene {
+        WindowGroup {
+            NodeSetupScreen()
+                .environmentObject(manager)
+        }
+    }
+}
+
+// MARK: - Device Identity (Ed25519)
+
+struct DeviceIdentity {
+    let privateKey: Curve25519.Signing.PrivateKey
+    let publicKey: Curve25519.Signing.PublicKey
+    let publicKeyBase64Url: String
+    let deviceId: String // sha256 hex of raw public key
+    
+    init() {
+        // Load or create persisted keypair
+        let tag = "ai.openclaw.node.devicekey"
+        if let savedKeyData = UserDefaults.standard.data(forKey: tag) {
+            do {
+                self.privateKey = try Curve25519.Signing.PrivateKey(rawRepresentation: savedKeyData)
+            } catch {
+                self.privateKey = Curve25519.Signing.PrivateKey()
+                UserDefaults.standard.set(self.privateKey.rawRepresentation, forKey: tag)
+            }
+        } else {
+            self.privateKey = Curve25519.Signing.PrivateKey()
+            UserDefaults.standard.set(self.privateKey.rawRepresentation, forKey: tag)
+        }
+        
+        self.publicKey = self.privateKey.publicKey
+        let rawPubKey = self.publicKey.rawRepresentation
+        
+        // Base64url encode (no padding)
+        self.publicKeyBase64Url = rawPubKey.base64EncodedString()
+            .replacingOccurrences(of: "+", with: "-")
+            .replacingOccurrences(of: "/", with: "_")
+            .replacingOccurrences(of: "=", with: "")
+        
+        // Device ID = sha256 hex of raw public key bytes
+        let hash = SHA256.hash(data: rawPubKey)
+        self.deviceId = hash.map { String(format: "%02x", $0) }.joined()
+    }
+    
+    func sign(_ message: String) -> String {
+        let data = Data(message.utf8)
+        guard let signature = try? privateKey.signature(for: data) else { return "" }
+        return Data(signature).base64EncodedString()
+    }
+}
+
+// MARK: - Connection Manager
+
+class NodeConnectionManager: ObservableObject {
+    @Published var status: ConnectionStatus = .disconnected
+    @Published var gatewayURL: String {
+        didSet { UserDefaults.standard.set(gatewayURL, forKey: "gatewayURL") }
+    }
+    @Published var gatewayToken: String {
+        didSet { UserDefaults.standard.set(gatewayToken, forKey: "gatewayToken") }
+    }
+    @Published var displayName: String {
+        didSet { UserDefaults.standard.set(displayName, forKey: "displayName") }
+    }
+    @Published var capabilities: [String] = ["camera", "location", "contacts", "shortcuts", "device", "health"]
+    @Published var logs: [LogEntry] = []
+    
+    private var webSocket: URLSessionWebSocketTask?
+    private var session: URLSession?
+    private var pingTimer: Timer?
+    let deviceIdentity = DeviceIdentity()
+    
+    // Capability handlers
+    let locationHandler = LocationHandler()
+    let contactsHandler = ContactsHandler()
+    let cameraHandler = CameraHandler()
+    let deviceHandler = DeviceHandler()
+    let healthHandler = HealthHandler()
+    
+    enum ConnectionStatus: String {
+        case disconnected = "Disconnected"
+        case connecting = "Connecting..."
+        case connected = "Connected"
+        case waitingApproval = "Waiting for Approval"
+        case paired = "Paired ✅"
+        case error = "Error"
+    }
+    
+    struct LogEntry: Identifiable {
+        let id = UUID()
+        let timestamp = Date()
+        let message: String
+        let isError: Bool
+    }
+    
+    init() {
+        self.gatewayURL = UserDefaults.standard.string(forKey: "gatewayURL") ?? ""
+        self.gatewayToken = UserDefaults.standard.string(forKey: "gatewayToken") ?? ""
+        self.displayName = UserDefaults.standard.string(forKey: "displayName") ?? "Michael's iPhone"
+    }
+    
+    func connect() {
+        guard !gatewayURL.isEmpty else {
+            addLog("Gateway URL is empty", isError: true)
+            return
+        }
+        
+        var urlString = gatewayURL.trimmingCharacters(in: .whitespacesAndNewlines)
+        if urlString.hasSuffix("/") { urlString = String(urlString.dropLast()) }
+        
+        guard let url = URL(string: urlString) else {
+            addLog("Invalid URL: \(urlString)", isError: true)
+            return
+        }
+        
+        status = .connecting
+        addLog("Connecting to \(urlString)...")
+        addLog("Device ID: \(deviceIdentity.deviceId.prefix(16))...")
+        
+        let config = URLSessionConfiguration.default
+        session = URLSession(configuration: config)
+        webSocket = session?.webSocketTask(with: url)
+        webSocket?.resume()
+        
+        listenForMessages()
+        startPingTimer()
+    }
+    
+    func disconnect() {
+        pingTimer?.invalidate()
+        pingTimer = nil
+        webSocket?.cancel(with: .goingAway, reason: nil)
+        webSocket = nil
+        DispatchQueue.main.async { self.status = .disconnected }
+        addLog("Disconnected")
+    }
+    
+    private func sendConnectRequest(nonce: String) {
+        let ts = Int(Date().timeIntervalSince1970 * 1000)
+        
+        // Build v2 signing payload: v2|deviceId|clientId|clientMode|role|scopes|signedAtMs|token|nonce
+        let payload = [
+            "v2",
+            deviceIdentity.deviceId,
+            "cli",      // clientId - gateway accepts "cli"
+            "node",     // clientMode
+            "node",     // role
+            "",         // scopes (empty for node)
+            String(ts),
+            gatewayToken,
+            nonce
+        ].joined(separator: "|")
+        
+        let signature = deviceIdentity.sign(payload)
+        
+        let connectReq: [String: Any] = [
+            "type": "req",
+            "id": UUID().uuidString,
+            "method": "connect",
+            "params": [
+                "minProtocol": 3,
+                "maxProtocol": 3,
+                "client": [
+                    "id": "cli",
+                    "version": "1.0.0",
+                    "platform": "ios",
+                    "mode": "node"
+                ],
+                "role": "node",
+                "scopes": [] as [String],
+                "caps": capabilities,
+                "commands": ["camera.snap", "location.get", "contacts.search", "device.info",
+                             "health.glucose", "health.insulin", "health.heart_rate", "health.summary", "health.authorize"],
+                "permissions": ["camera.capture": true, "health.read": true],
+                "auth": ["token": gatewayToken],
+                "locale": Locale.current.identifier,
+                "userAgent": "openclaw-ios/1.0.0",
+                "device": [
+                    "id": deviceIdentity.deviceId,
+                    "publicKey": deviceIdentity.publicKeyBase64Url,
+                    "signature": signature,
+                    "signedAt": ts,
+                    "nonce": nonce
+                ] as [String: Any]
+            ] as [String: Any]
+        ]
+        
+        sendJSON(connectReq)
+        addLog("Sent v2 connect (signed)")
+    }
+    
+    private func sendJSON(_ dict: [String: Any]) {
+        guard let data = try? JSONSerialization.data(withJSONObject: dict),
+              let str = String(data: data, encoding: .utf8) else {
+            addLog("Failed to serialize JSON", isError: true)
+            return
+        }
+        webSocket?.send(.string(str)) { [weak self] error in
+            if let error {
+                DispatchQueue.main.async {
+                    self?.addLog("Send error: \(error.localizedDescription)", isError: true)
+                }
+            }
+        }
+    }
+    
+    private func listenForMessages() {
+        webSocket?.receive { [weak self] result in
+            guard let self else { return }
+            switch result {
+            case .success(let message):
+                switch message {
+                case .string(let text):
+                    self.handleMessage(text)
+                case .data(let data):
+                    if let text = String(data: data, encoding: .utf8) {
+                        self.handleMessage(text)
+                    }
+                @unknown default:
+                    break
+                }
+                self.listenForMessages()
+            case .failure(let error):
+                DispatchQueue.main.async {
+                    self.addLog("WebSocket error: \(error.localizedDescription)", isError: true)
+                    self.status = .error
+                }
+            }
+        }
+    }
+    
+    private func handleMessage(_ text: String) {
+        guard let data = text.data(using: .utf8),
+              let json = try? JSONSerialization.jsonObject(with: data) as? [String: Any] else {
+            addLog("← (unparseable): \(text.prefix(100))", isError: false)
+            return
+        }
+        
+        let type = json["type"] as? String ?? ""
+        let event = json["event"] as? String ?? ""
+        
+        DispatchQueue.main.async {
+            switch type {
+            case "event":
+                self.handleEvent(event: event, json: json)
+                
+            case "res":
+                let ok = json["ok"] as? Bool ?? false
+                if ok {
+                    if let payload = json["payload"] as? [String: Any],
+                       let payloadType = payload["type"] as? String,
+                       payloadType == "hello-ok" {
+                        self.addLog("✅ Connected to gateway (protocol 3)")
+                        self.status = .paired
+                        
+                        // Check if pairing is needed
+                        if let auth = payload["auth"] as? [String: Any],
+                           let deviceToken = auth["deviceToken"] as? String {
+                            self.addLog("Got device token: \(deviceToken.prefix(16))...")
+                            UserDefaults.standard.set(deviceToken, forKey: "deviceToken")
+                        }
+                    } else {
+                        self.addLog("← res OK: \(text.prefix(200))")
+                    }
+                } else {
+                    let error = json["error"] as? [String: Any]
+                    let message = error?["message"] as? String ?? "unknown error"
+                    self.addLog("← res ERROR: \(message)", isError: true)
+                    if message.contains("pairing") {
+                        self.status = .waitingApproval
+                    } else {
+                        self.status = .error
+                    }
+                }
+                
+            case "req":
+                // Gateway invoking a command on us
+                let method = json["method"] as? String ?? ""
+                let reqId = json["id"] as? String
+                self.addLog("← req: \(method)")
+                self.handleInvoke(method: method, params: json["params"] as? [String: Any] ?? [:], requestId: reqId)
+                
+            default:
+                self.addLog("← \(type): \(text.prefix(150))")
+            }
+        }
+    }
+    
+    private func handleEvent(event: String, json: [String: Any]) {
+        switch event {
+        case "connect.challenge":
+            if let payload = json["payload"] as? [String: Any],
+               let nonce = payload["nonce"] as? String {
+                addLog("← challenge (nonce: \(nonce.prefix(8))...)")
+                sendConnectRequest(nonce: nonce)
+            }
+            
+        case "pairing.required", "pairing.pending":
+            addLog("⏳ Pairing required — run `openclaw devices approve` on gateway")
+            status = .waitingApproval
+            
+        case "pairing.approved":
+            addLog("✅ Pairing approved!")
+            status = .paired
+            
+        case "health":
+            break // silent
+            
+        case "voicewake.changed":
+            addLog("← voice wake triggers updated")
+            
+        default:
+            addLog("← event: \(event)")
+        }
+    }
+    
+    private func handleInvoke(method: String, params: [String: Any], requestId: String?) {
+        addLog("Handling invoke: \(method)")
+        
+        switch method {
+        case "location.get":
+            locationHandler.requestLocation { [weak self] result in
+                self?.sendInvokeResult(requestId: requestId, result: result)
+                self?.addLog("📍 Location sent: \(result["latitude"] ?? result["error"] ?? "?")")
+            }
+            
+        case "camera.snap":
+            let facing = params["facing"] as? String ?? "back"
+            cameraHandler.capturePhoto(facing: facing) { [weak self] result in
+                self?.sendInvokeResult(requestId: requestId, result: result)
+                self?.addLog("📸 Photo captured: \(result["ok"] ?? result["error"] ?? "?")")
+            }
+            
+        case "contacts.search":
+            let query = params["query"] as? String ?? params["name"] as? String ?? ""
+            contactsHandler.searchContacts(query: query) { [weak self] result in
+                self?.sendInvokeResult(requestId: requestId, result: result)
+                self?.addLog("👥 Contacts: \(result["count"] ?? result["error"] ?? "?")")
+            }
+            
+        case "device.info":
+            let info = deviceHandler.getInfo()
+            sendInvokeResult(requestId: requestId, result: info)
+            addLog("📱 Device info sent")
+            
+        case "health.glucose", "health.blood_glucose":
+            let hours = params["hours"] as? Int ?? 4
+            healthHandler.getBloodGlucose(hours: hours) { [weak self] result in
+                self?.sendInvokeResult(requestId: requestId, result: result)
+                self?.addLog("🩸 Blood glucose data sent")
+            }
+            
+        case "health.insulin":
+            let hours = params["hours"] as? Int ?? 4
+            healthHandler.getInsulinDelivery(hours: hours) { [weak self] result in
+                self?.sendInvokeResult(requestId: requestId, result: result)
+                self?.addLog("💉 Insulin delivery data sent")
+            }
+            
+        case "health.heart_rate":
+            let minutes = params["minutes"] as? Int ?? 30
+            healthHandler.getHeartRate(minutes: minutes) { [weak self] result in
+                self?.sendInvokeResult(requestId: requestId, result: result)
+                self?.addLog("❤️ Heart rate data sent")
+            }
+            
+        case "health.summary":
+            healthHandler.getHealthSummary { [weak self] result in
+                self?.sendInvokeResult(requestId: requestId, result: result)
+                self?.addLog("🏥 Health summary sent")
+            }
+            
+        case "health.authorize":
+            healthHandler.requestAuthorization { [weak self] success in
+                self?.sendInvokeResult(requestId: requestId, result: ["authorized": success])
+                self?.addLog("🏥 Health auth: \(success ? "granted" : "denied")")
+            }
+            
+        default:
+            sendInvokeResult(requestId: requestId, result: ["error": "Unknown method: \(method)"])
+            addLog("❓ Unknown method: \(method)", isError: true)
+        }
+    }
+    
+    private func sendInvokeResult(requestId: String?, result: [String: Any]) {
+        var response: [String: Any] = [
+            "type": "res",
+            "ok": result["error"] == nil,
+            "payload": result
+        ]
+        if let rid = requestId {
+            response["id"] = rid
+        }
+        sendJSON(response)
+    }
+    
+    private func startPingTimer() {
+        pingTimer?.invalidate()
+        pingTimer = Timer.scheduledTimer(withTimeInterval: 30, repeats: true) { [weak self] _ in
+            self?.webSocket?.sendPing { error in
+                if let error {
+                    DispatchQueue.main.async {
+                        self?.addLog("Ping failed: \(error.localizedDescription)", isError: true)
+                    }
+                }
+            }
+        }
+    }
+    
+    func addLog(_ message: String, isError: Bool = false) {
+        let entry = LogEntry(message: message, isError: isError)
+        if Thread.isMainThread {
+            logs.insert(entry, at: 0)
+            if logs.count > 200 { logs.removeLast() }
+        } else {
+            DispatchQueue.main.async { [weak self] in
+                self?.logs.insert(entry, at: 0)
+                if (self?.logs.count ?? 0) > 200 { self?.logs.removeLast() }
+            }
+        }
+    }
+}

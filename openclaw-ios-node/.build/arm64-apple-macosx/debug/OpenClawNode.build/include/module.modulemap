@@ -1,0 +1,3 @@
+module OpenClawNode {
+    header "/Users/mfethe/openclaw-shared/workspace/openclaw-ios-node/.build/arm64-apple-macosx/debug/OpenClawNode.build/include/OpenClawNode-Swift.h"
+}
