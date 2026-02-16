@@ -7,6 +7,7 @@ from datetime import datetime
 sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from unusual_whales import UnusualWhalesClient
+from flow_scoring import scored_candidate
 from utils.lock import file_lock, LockBusy
 from utils.logger import setup_logger
 from utils.env import load_simple_env_files
@@ -63,10 +64,20 @@ def main():
             whales = client.get_whale_trades(min_premium=250000)
             logger.info(f"Fetched {len(whales)} whale trades (> $250k premium)")
 
+            # Rank whale trades into "candidates" with a simple heuristic score.
+            candidates = []
+            for tr in whales:
+                try:
+                    candidates.append(scored_candidate(tr))
+                except Exception as e:
+                    logger.debug(f"Failed to score trade: {e}")
+            candidates.sort(key=lambda x: float(x.get("score") or 0.0), reverse=True)
+
             output = {
                 "ts": datetime.now().isoformat(),
                 "ticker_sentiment": results,
                 "massive_whales": whales[:10],  # keep it small
+                "whale_candidates": candidates[:15],
             }
 
             out_path = os.path.join(_base_dir, "market-research", "uw_scan_latest.json")
