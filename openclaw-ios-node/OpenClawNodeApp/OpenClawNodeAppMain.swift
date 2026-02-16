@@ -38,6 +38,17 @@ struct OpenClawNodeApp: App {
                     DebugLog.log("App appeared, auto-connecting all gateways (\(gatewayManager.gateways.count) saved)")
                     DebugLog.log("Node URL: '\(manager.gatewayURL)' token: '\(manager.gatewayToken.prefix(8))...'")
                     gatewayManager.autoConnectAll()
+                    
+                    // Bridge: if NodeConnectionManager has a URL/token but GatewayManager has no gateways,
+                    // auto-add the node's gateway to the Dashboard for monitoring
+                    if gatewayManager.gateways.isEmpty && !manager.gatewayURL.isEmpty && !manager.gatewayToken.isEmpty {
+                        DebugLog.log("Bridge: adding node's gateway to Dashboard monitoring")
+                        gatewayManager.addGateway(
+                            name: manager.displayName.isEmpty ? "My Gateway" : manager.displayName,
+                            url: manager.gatewayURL,
+                            token: manager.gatewayToken
+                        )
+                    }
                 }
                 .onOpenURL { url in
                     // Handle openclaw:// deep links (from Telegram, QR codes, etc.)

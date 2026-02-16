@@ -498,12 +498,16 @@ class GatewayConnection: ObservableObject, Identifiable, @unchecked Sendable {
     
     private func sendConnectRequest(nonce: String) {
         let ts = Int(Date().timeIntervalSince1970 * 1000)
+        let scopes = ["sessions", "chat", "cron", "snapshot", "nodes"]
         let payload = [
-            "v2", deviceIdentity.deviceId, "openclaw-ios", "ui", "operator", "",
+            "v2", deviceIdentity.deviceId, "openclaw-ios", "ui", "operator",
+            scopes.joined(separator: ","),
             String(ts), token, nonce
         ].joined(separator: "|")
         
         let signature = deviceIdentity.sign(payload)
+        
+        DebugLog.log("[GW:\(self.name)] Signing: \(payload.prefix(100))...")
         
         let connectReq: [String: Any] = [
             "type": "req",
