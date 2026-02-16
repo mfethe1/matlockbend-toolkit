@@ -19,3 +19,8 @@
   - Progress (2026-02-15): scaffold created at `self_improvement/prototypes/local_memory_api/` (SQLite table + basic add/get/list + naive text search).
   - Progress (2026-02-15): added best-effort **FTS5** (`memories_fts` + triggers) and a tiny `micro_eval.py` sanity harness; `search_fts()` now uses MATCH+bm25 w/ LIKE fallback.
   - Next: add a “write normalization” hook (timestamps, simple coref) + optional embeddings column (pluggable provider).
+
+- [ ] ROADMAP (Rosie 22:00): Add autonomy telemetry fields to `self_improvement/tasks.db` (`requires_human`, `human_blocked_seconds`, `initiator`, `owner_agent`) and compute first-class autonomy KPI from schema instead of text-proxy.
+- [ ] ROADMAP (Rosie 22:00): Normalize trajectory `model_used` identifiers to canonical provider/model strings and backfill existing rows for clean analytics.
+- [ ] ROADMAP (Rosie 22:00): Introduce benchmark gate for memory changes (micro-eval now, MemoryAgentBench/LongMemEval next) before promoting prototypes.
+- [ ] ROADMAP (Rosie 22:00): Apply superstep checkpoint + idempotency wrapper to all multi-step cron loops as default reliability policy.
