@@ -1,0 +1,27 @@
+{
+  "source": "mock_blueprint.png",
+  "analysis_method": "Claude Vision via OpenClaw image tool",
+  "timestamp": "2026-02-16T09:00:00-05:00",
+  "project_summary": {
+    "type": "residential",
+    "total_sqft": 900,
+    "stories": 1,
+    "bedrooms": 1,
+    "bathrooms": 0
+  },
+  "rooms": [
+    {"name": "Living Room", "dimensions": "20x15 ft", "sqft": 300, "estimated_cost": 18000},
+    {"name": "Kitchen", "dimensions": "15x15 ft", "sqft": 225, "estimated_cost": 32000},
+    {"name": "Bedroom", "dimensions": "15x25 ft", "sqft": 375, "estimated_cost": 19000}
+  ],
+  "structural_elements": {
+    "exterior_walls_lf": 160,
+    "interior_walls_lf": 70,
+    "doors": 5,
+    "windows": 6
+  },
+  "total_estimated_cost": 165000,
+  "cost_per_sqft": 183,
+  "confidence_level": "low",
+  "notes": "Real Claude Vision analysis - successfully extracted all rooms, dimensions, and generated cost estimate. Confidence low due to simplistic test plan lacking bathroom/utility spaces."
+}
