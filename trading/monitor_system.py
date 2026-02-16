@@ -171,22 +171,26 @@ def update_heartbeat(status_dict):
         json.dump(data, f, indent=2)
 
     # Shared heartbeat (if mount exists)
-    shared_root = next((
-        Path(p) / "Projects" / "agent-coordination" / "status"
-        for p in ("/Volumes/EDrive-1", "/Volumes/EDrive", str(Path.home() / "EDrive-mount") )
-        if Path(p).exists()
-    ), Path.home() / "EDrive-mount" / "Projects" / "agent-coordination" / "status")
-    shared_path = shared_root / "trading_status.json"
-    if shared_path.parent.exists():
-        try:
-            shared_path.parent.mkdir(parents=True, exist_ok=True)
-            with open(shared_path, "w") as f:
-                json.dump(data, f, indent=2)
-            logging.info(f"Shared status updated: {shared_path}")
-        except Exception as e:
-            logging.error(f"Failed to update shared status: {e}")
-    else:
-        logging.warning(f"Shared status path not found: {shared_path.parent}")
+    shared_path = next(
+        (
+            Path(base) / "Projects" / "agent-coordination" / "status" / "trading_status.json"
+            for base in ("/Volumes/EDrive-1", "/Volumes/EDrive", str(Path.home() / "EDrive-mount"))
+            if (Path(base) / "Projects" / "agent-coordination" / "status").exists()
+            or (Path(base) / "Projects" / "agent-coordination").exists()
+        ),
+        None,
+    )
+
+    if shared_path is None:
+        shared_path = Path.home() / "EDrive-mount" / "Projects" / "agent-coordination" / "status" / "trading_status.json"
+
+    try:
+        shared_path.parent.mkdir(parents=True, exist_ok=True)
+        with open(shared_path, "w") as f:
+            json.dump(data, f, indent=2)
+        logging.info(f"Shared status updated: {shared_path}")
+    except Exception as e:
+        logging.error(f"Failed to update shared status: {e}")
 
 
 def main():
