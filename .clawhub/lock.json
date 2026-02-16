@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "skills": {
+    "agent-browser-core": {
+      "version": "1.0.1",
+      "installedAt": 1771177886958
+    },
+    "mckinsey-research": {
+      "version": "1.0.2",
+      "installedAt": 1771178010578
+    },
+    "supermemory": {
+      "version": "1.0.0",
+      "installedAt": 1771178044543
+    }
+  }
+}

@@ -43,6 +43,28 @@ Skills are shared. Your setup is yours. Keeping them apart means you can update 
 - Access Token (expires): stored in memory, regenerate via /api/v1/auth/login
 - Refresh Token: stored in memory
 
+### Google Ads API
+- Client ID: 500451770787-9v2mg98r0baj3v8vgsfrgpjsqfb7qk05.apps.googleusercontent.com
+- Client Secret: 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
+- Developer Token: 73mNZhVaR1yoUpOLTEZe0Q
+- Status: Test mode
+- Gtag ID: AW-17716841198
+- Customer ID: 442-069-3646
+- Refresh Token: 1//01N8omPg1DCHOCgYIARAAGAESNwF-L9Ir1R-Ovw-qM_I-6-4VEjnQkUGYA-jgsnEiSh455rO5pELRdlDU78N1pX1DOUCT-wmiX54
+
+### X/Twitter API
+- Bearer Token: AAAAAAAAAAAAAAAAAAAAAJgz7gEAAAAAGhARDSQZDnC4lzlaGKSESttXpIQ%3Dy78WbanLgz98aIB3QLOcaV8kwPNCmuJEPKoG9tnhggL3RAXICd
+- API Key (old, read-only): ohG81W0nvWlP8ProoO288RzDQ
+- API Secret (old, read-only): THfluw36ttteJlMcsFP0ZNwPC0xwXsPlOSBNTow3FOmeSLJVMY
+- Consumer Key (OAuth 1.0a, read+write): JO4W83UvzVGpQgU1uCBL2MBhF
+- Consumer Secret (OAuth 1.0a, read+write): xGUOxKsGTFcdiKZ80wWZ4IMfQMdaVR9iRLo8V4xQY32lZjI9QB
+- Access Token: 1931415117490495488-jDfuxsAB9C5tW5kVEa5tQmQuolsp78
+- Access Token Secret: jzZIISyjKwES2kmls1J5p5h79CiVZHnQOJ2I3D3RqGr7W
+- OAuth 2.0 Client ID: am1YSUI0QnFnc284VVU1emc1OXM6MTpjaQ
+- OAuth 2.0 Client Secret: Eob98rPPn71VUoYfI8H2ZasWB-udJCEonLEh8e1MUSzQaYmpmP
+- OAuth 2.0 Access Token: c2JuOFcyMm1MZ3BTUC1BNXQwdU1ENGE4QlVIY2xXUzJGMTFNV2U1YWhPYmxJOjE3NzEyMDk4NDczNTM6MTowOmF0OjE
+- OAuth 2.0 Refresh Token: b3NQSm5mM3lEelZ1STJ1ZFhseG1uWE8xejU4NGZjQ1N0N01ZSkZlRk9BUE5COjE3NzEyMDk4NDczNTQ6MToxOnJ0OjE
+
 ### AudioPod
 - API Key: ap_TmtAV5xQ93yUHUX-BF5ZjRCKZAgFnRdPHkva_CUryn0
 
