@@ -15,6 +15,7 @@
 		5231B4FF29C76A0C0147758D /* GatewayConnection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2569D5C17AAA7D08D8492285 /* GatewayConnection.swift */; };
 		52A1D3D0E729C067ACD2D47B /* GatewayManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 083554D69DF46284A0F844F1 /* GatewayManager.swift */; };
 		545817D863B58F2F0199A7DE /* SessionsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A48815BBEAA1D7E255BB9B87 /* SessionsView.swift */; };
+		8287C9DC51173B8856A2701D /* TelegramPairing.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4652D23590B6C20A6D50762C /* TelegramPairing.swift */; };
 		BD43712AADB45D1C229EE466 /* KeychainHelper.swift in Sources */ = {isa = PBXBuildFile; fileRef = BFCE5054D6902FCDA03FA309 /* KeychainHelper.swift */; };
 		DDFE5C76ABCB18618BF2F729 /* NodeSetupScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = A04333830B5204D6BE280B67 /* NodeSetupScreen.swift */; };
 		E6E87736FF74DBFEA52FF672 /* CronView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E9851CBB709F0033065E4907 /* CronView.swift */; };
@@ -27,6 +28,7 @@
 		083554D69DF46284A0F844F1 /* GatewayManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GatewayManager.swift; sourceTree = "<group>"; };
 		2569D5C17AAA7D08D8492285 /* GatewayConnection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GatewayConnection.swift; sourceTree = "<group>"; };
 		39B8AD5A4D0358023E6FCB84 /* CapabilityHandlers.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CapabilityHandlers.swift; sourceTree = "<group>"; };
+		4652D23590B6C20A6D50762C /* TelegramPairing.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TelegramPairing.swift; sourceTree = "<group>"; };
 		5119247EA7C4F1CAD101F583 /* DashboardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DashboardView.swift; sourceTree = "<group>"; };
 		5A9C8D975B0389EFA8AD0DCE /* OpenClawNodeAppMain.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OpenClawNodeAppMain.swift; sourceTree = "<group>"; };
 		789A74CDC0F4D21F63BC4B81 /* OpenClawNode.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = OpenClawNode.app; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -76,6 +78,7 @@
 				9FF37C2E4232809B538A977D /* OpenClawNode.entitlements */,
 				5A9C8D975B0389EFA8AD0DCE /* OpenClawNodeAppMain.swift */,
 				A48815BBEAA1D7E255BB9B87 /* SessionsView.swift */,
+				4652D23590B6C20A6D50762C /* TelegramPairing.swift */,
 			);
 			path = OpenClawNodeApp;
 			sourceTree = "<group>";
@@ -152,6 +155,7 @@
 				DDFE5C76ABCB18618BF2F729 /* NodeSetupScreen.swift in Sources */,
 				0C289996EFF75EF06D68FAAB /* OpenClawNodeAppMain.swift in Sources */,
 				545817D863B58F2F0199A7DE /* SessionsView.swift in Sources */,
+				8287C9DC51173B8856A2701D /* TelegramPairing.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
