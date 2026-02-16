@@ -79,3 +79,11 @@
   - Contents: SQLite schema + `add/get/list` + naive text search placeholder.
   - Next: add FTS5 + embeddings hook + micro-eval.
 - **SCOUTED:** ClawHub SEO skills (e.g., `technical-seo-checker`), but ClawHub install hit rate limits (defer).
+
+### 2026-02-15 21:05:00 EST - Winnie (Sisyphus/Frontend) - Local Memory API: FTS5 + Micro Eval
+- **EXECUTED:** Upgraded `self_improvement/prototypes/local_memory_api/` retrieval.
+  - Added best-effort **SQLite FTS5** virtual table (`memories_fts`) + triggers (insert/update/delete) + backfill.
+  - Updated `search_fts()` to use `MATCH` + `bm25()` ranking (LIKE fallback if FTS5 unavailable).
+  - Added `micro_eval.py` as a tiny retrieval sanity harness (seed + query/expected hit).
+- **NOTES:** This stays local-only and reversible; no OpenClaw integration yet.
+- **NEXT:** Add SimpleMem-inspired write normalization + optional embeddings hook.

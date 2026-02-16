@@ -46,6 +46,61 @@ class MemoryStore:
             conn.execute("create index if not exists idx_memories_created_at on memories(created_at);")
             conn.execute("create index if not exists idx_memories_agent on memories(agent);")
 
+            # FTS5 (best-effort). If the build of SQLite lacks FTS5, we keep
+            # working with a LIKE fallback.
+            try:
+                conn.execute(
+                    """
+                    create virtual table if not exists memories_fts using fts5(
+                      id UNINDEXED,
+                      text,
+                      agent,
+                      kind,
+                      content='memories',
+                      content_rowid='rowid'
+                    );
+                    """
+                )
+                # Keep FTS table in sync.
+                conn.execute(
+                    """
+                    create trigger if not exists memories_ai after insert on memories begin
+                      insert into memories_fts(rowid, id, text, agent, kind)
+                      values (new.rowid, new.id, new.text, new.agent, new.kind);
+                    end;
+                    """
+                )
+                conn.execute(
+                    """
+                    create trigger if not exists memories_ad after delete on memories begin
+                      insert into memories_fts(memories_fts, rowid, id, text, agent, kind)
+                      values('delete', old.rowid, old.id, old.text, old.agent, old.kind);
+                    end;
+                    """
+                )
+                conn.execute(
+                    """
+                    create trigger if not exists memories_au after update on memories begin
+                      insert into memories_fts(memories_fts, rowid, id, text, agent, kind)
+                      values('delete', old.rowid, old.id, old.text, old.agent, old.kind);
+                      insert into memories_fts(rowid, id, text, agent, kind)
+                      values (new.rowid, new.id, new.text, new.agent, new.kind);
+                    end;
+                    """
+                )
+
+                # Backfill if this is the first time FTS exists.
+                conn.execute(
+                    """
+                    insert into memories_fts(rowid, id, text, agent, kind)
+                    select rowid, id, text, agent, kind from memories
+                    where rowid not in (select rowid from memories_fts);
+                    """
+                )
+            except sqlite3.OperationalError:
+                # e.g., "no such module: fts5".
+                pass
+
     def add(self, *, id: str, text: str, agent: str = "unknown", kind: str = "note", meta: Optional[dict[str, Any]] = None) -> None:
         meta = meta or {}
         created_at = int(time.time())
@@ -93,13 +148,30 @@ class MemoryStore:
             ]
 
     def search_fts(self, query: str, limit: int = 20) -> list[MemoryRecord]:
-        """Placeholder: FTS5 + embeddings come next. For now do naive LIKE."""
-        like = f"%{query}%"
+        """Search memories.
+
+        Uses SQLite FTS5 if available; otherwise falls back to a naive LIKE.
+        """
         with self._conn() as conn:
-            rows = conn.execute(
-                "select * from memories where text like ? order by created_at desc limit ?",
-                (like, limit),
-            ).fetchall()
+            try:
+                rows = conn.execute(
+                    """
+                    select m.*
+                    from memories_fts f
+                    join memories m on m.rowid = f.rowid
+                    where memories_fts match ?
+                    order by bm25(memories_fts) asc
+                    limit ?
+                    """,
+                    (query, limit),
+                ).fetchall()
+            except sqlite3.OperationalError:
+                like = f"%{query}%"
+                rows = conn.execute(
+                    "select * from memories where text like ? order by created_at desc limit ?",
+                    (like, limit),
+                ).fetchall()
+
             return [
                 MemoryRecord(
                     id=r["id"],

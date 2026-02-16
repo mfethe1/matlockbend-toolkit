@@ -16,4 +16,6 @@
 
 - [x] RESEARCH: Quick eval SimpleMem vs mem0 vs MemoryAgentBench (notes + recommendation). (Done: 2026-02-15; notes: `self_improvement/discoveries/2026-02-15_simplemem_mem0_memoryagentbench_quick_eval.md`)
 - [ ] NEXT: Prototype local-only mem0-style API (SQLite + embeddings + optional FTS5/BM25), plus SimpleMem-style write normalization (absolute time + coref resolution best-effort). (Small reversible scaffold; no hosted services)
-  - Progress (2026-02-15): scaffold created at `self_improvement/prototypes/local_memory_api/` (SQLite table + basic add/get/list + naive text search). Next: add FTS5 table + small eval script.
+  - Progress (2026-02-15): scaffold created at `self_improvement/prototypes/local_memory_api/` (SQLite table + basic add/get/list + naive text search).
+  - Progress (2026-02-15): added best-effort **FTS5** (`memories_fts` + triggers) and a tiny `micro_eval.py` sanity harness; `search_fts()` now uses MATCH+bm25 w/ LIKE fallback.
+  - Next: add a “write normalization” hook (timestamps, simple coref) + optional embeddings column (pluggable provider).
