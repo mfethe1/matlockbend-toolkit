@@ -253,8 +253,13 @@ class NodeConnectionManager: ObservableObject, @unchecked Sendable {
     
     func connect() {
         guard !gatewayURL.isEmpty else {
-            addLog("Gateway URL is empty", isError: true)
+            addLog("Gateway URL is empty — enter your gateway address", isError: true)
             DebugLog.log("[NODE] connect() — URL is empty, aborting")
+            return
+        }
+        guard !gatewayToken.isEmpty else {
+            addLog("Gateway token is empty — enter your token from openclaw.json", isError: true)
+            DebugLog.log("[NODE] connect() — token is empty, aborting")
             return
         }
         
@@ -446,31 +451,47 @@ class NodeConnectionManager: ObservableObject, @unchecked Sendable {
                 
             case "res":
                 let ok = json["ok"] as? Bool ?? false
-                DebugLog.log("[NODE] Response ok=\(ok) payload=\(String(describing: json["payload"]).prefix(200)) error=\(String(describing: json["error"]).prefix(200))")
+                DebugLog.log("[NODE] Response ok=\(ok) payload=\(String(describing: json["payload"]).prefix(300)) error=\(String(describing: json["error"]).prefix(200))")
                 if ok {
                     if let payload = json["payload"] as? [String: Any],
                        let payloadType = payload["type"] as? String,
                        payloadType == "hello-ok" {
-                        self.addLog("✅ Connected to gateway (protocol 3)")
+                        self.addLog("✅ Connected and paired! (protocol 3)")
                         self.status = .paired
                         self.reconnectAttempts = 0
                         self.reconnectTimer?.invalidate()
                         
-                        // Check if pairing is needed
+                        // Store device token for future auth (avoids re-pairing)
                         if let auth = payload["auth"] as? [String: Any],
                            let deviceToken = auth["deviceToken"] as? String {
-                            self.addLog("Got device token: \(deviceToken.prefix(16))...")
-                            UserDefaults.standard.set(deviceToken, forKey: "deviceToken")
+                            self.addLog("🔑 Device token saved")
+                            KeychainHelper.save(key: "deviceToken", value: deviceToken)
+                            DebugLog.log("[NODE] Device token stored: \(deviceToken.prefix(16))...")
                         }
                     } else {
                         self.addLog("← res OK: \(text.prefix(200))")
                     }
                 } else {
                     let error = json["error"] as? [String: Any]
+                    let errorCode = error?["code"] as? String ?? ""
                     let message = error?["message"] as? String ?? "unknown error"
-                    self.addLog("← res ERROR: \(message)", isError: true)
-                    if message.contains("pairing") {
+                    self.addLog("← ERROR: \(message) (\(errorCode))", isError: true)
+                    DebugLog.log("[NODE] Connect error: code=\(errorCode) message=\(message)")
+                    
+                    if errorCode == "NOT_PAIRED" || message.contains("pairing") {
                         self.status = .waitingApproval
+                        // Extract request ID for display
+                        if let details = error?["details"] as? [String: Any],
+                           let requestId = details["requestId"] as? String {
+                            self.addLog("⏳ Pairing pending — approve on gateway or via Telegram")
+                            self.addLog("📋 Request: \(requestId.prefix(12))...")
+                            DebugLog.log("[NODE] Pairing request: \(requestId)")
+                            // Keep reconnecting — gateway will accept once approved
+                            self.scheduleReconnect()
+                        }
+                    } else if message.contains("signature") {
+                        self.status = .error
+                        self.addLog("🔐 Signature rejected — device key may have changed", isError: true)
                     } else {
                         self.status = .error
                     }
