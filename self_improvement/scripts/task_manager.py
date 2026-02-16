@@ -104,6 +104,31 @@ def init_db():
         """
         )
 
+        # Indexes for common queries
+        cursor.execute(
+            "CREATE INDEX IF NOT EXISTS idx_tasks_status_priority_created ON tasks(status, priority, created_at)"
+        )
+        cursor.execute(
+            "CREATE INDEX IF NOT EXISTS idx_trajectories_task_id_created ON trajectories(task_id, created_at)"
+        )
+        cursor.execute(
+            "CREATE INDEX IF NOT EXISTS idx_loop_checkpoints_lookup ON loop_checkpoints(loop_name, run_id, status)"
+        )
+
+        # Keep tasks.updated_at correct even when updated outside our helper.
+        # NOTE: SQLite can't mutate NEW.* directly; use an AFTER UPDATE trigger.
+        cursor.execute(
+            """
+            CREATE TRIGGER IF NOT EXISTS trg_tasks_touch_updated_at
+            AFTER UPDATE ON tasks
+            FOR EACH ROW
+            WHEN NEW.updated_at = OLD.updated_at
+            BEGIN
+              UPDATE tasks SET updated_at = CURRENT_TIMESTAMP WHERE id = NEW.id;
+            END;
+            """
+        )
+
         conn.commit()
         conn.close()
 
