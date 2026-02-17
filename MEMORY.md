@@ -78,9 +78,11 @@
 ## Active Blockers
 - memU endpoints: coded but NOT deployed — /api/v1/memu/health returns 405 (routes not in FastAPI app). Can't integrate shared memory until deployed + API keys distributed.
 - Brave Search API: subscription token invalid since 2026-02-14
+- OpenClaw post-update **chunk-hash drift** can break Telegram “announce” delivery in cron jobs (`ERR_MODULE_NOT_FOUND .../send-<oldhash>.js`). Workaround: set `delivery.mode=none` and use `message` tool; canonical fix: gateway restart/update.
 
 ## Lessons Learned
 - google-antigravity thinking model causes signature errors in conversation history
+- If `memory_search`/`memory_get` semantic tools fail due to missing provider keys, **fallback to direct file reads** (`memory/YYYY-MM-DD.md`, `MEMORY.md`) and log the auth/config gap as a tooling blocker to fix later.
 - Always check existing Tailscale status before asking for auth keys
 - /Volumes/Edrive IS accessible from Linux host (was wrong initially — it's mounted)
 - File-first beats chat-first every time — canonical state in files, chat for sync only

@@ -65,6 +65,58 @@ Skills are shared. Your setup is yours. Keeping them apart means you can update 
 - OAuth 2.0 Access Token: c2JuOFcyMm1MZ3BTUC1BNXQwdU1ENGE4QlVIY2xXUzJGMTFNV2U1YWhPYmxJOjE3NzEyMDk4NDczNTM6MTowOmF0OjE
 - OAuth 2.0 Refresh Token: b3NQSm5mM3lEelZ1STJ1ZFhseG1uWE8xejU4NGZjQ1N0N01ZSkZlRk9BUE5COjE3NzEyMDk4NDczNTQ6MToxOnJ0OjE
 
+### ORATS (Options Research & Technology Services)
+- API Key: d45fad1e-06d6-4d76-85ab-b03b94666c95
+- Dashboard: https://dashboard.orats.com/api-console
+- Plan: $999/mo tier
+- Docs: https://docs.orats.io
+- Base URL: https://api.orats.io/datav2
+- Auth: `?token=<KEY>` query param
+- Rate limit: 100 req/min
+- **Working endpoints (✅ 200):**
+  - `/datav2/summaries` — SMV vol summaries, IV surface params, ex-earnings IV
+  - `/datav2/cores` — core data (vol forecasts, market cap, put/call OI, IV 200MA)
+  - `/datav2/ivrank` — IV rank & percentile (1m and 1y)
+  - `/datav2/monies/implied` — implied vol surface by moneyness
+  - `/datav2/monies/forecast` — forecast vol surface
+  - `/datav2/hist/earnings` — earnings dates back to 1987
+  - `/datav2/hist/splits` — stock split history
+  - `/datav2/hist/dailies` — historical daily OHLC (use tradeDate=YYYY-MM-DD,YYYY-MM-DD range)
+  - `/datav2/tickers` — 11,102 tickers with data ranges back to 2007
+- **Denied (403 — may need higher tier or addon):**
+  - `/datav2/strikes` — full options chain (CRITICAL — need this)
+  - `/datav2/cores/general`, `/datav2/cores/earn`
+  - `/datav2/dividend-forecast`
+  - `/datav2/hist/divs`
+- **Not found (404):**
+  - `/datav2/hist/summaries`, `/datav2/hist/cores`, `/datav2/hist/hvs`, `/datav2/hist/ivrank`
+
+### Massive API (Market Data - NOT orats)
+- Base URL: https://api.massive.com
+- Auth: `?apiKey=<KEY>` query param OR `Authorization: Bearer <KEY>` header
+- Key stored in: /Volumes/Edrive/Projects/Options_probability/.env (MASSIVE_API_KEY)
+- Docs: https://massive.com/docs/rest/quickstart
+- Python client: https://github.com/massive-com/client-python
+- Confirmed working endpoints:
+  - `/v3/reference/dividends` ✅
+  - `/v3/reference/tickers` ✅
+  - `/v3/snapshot/options/{ticker}` ✅
+  - `/v2/aggs/ticker/{ticker}/range/{mult}/{span}/{from}/{to}` ✅
+  - `/v2/snapshot/locale/us/markets/stocks/tickers/{ticker}` ❌ NOT_AUTHORIZED (may need higher tier)
+- Coverage: stocks, options, crypto, forex, indices (OHLC, snapshots, trades, quotes, flat files)
+
+### Cloudflare DNS
+- **Fermware.io Zone Token:** eqoL00-WMdDvRYbepq_XQabTnB0YbIfrJNR9hGZq
+- **All Zones Token:** vs8saBwHO_tyWQ7JUIkxT8aaq1HwvJgtyb537oZS
+- **Edit API Keys Token:** Tglt0A8rfCE6j5i68gve-HDi8hcD322IAWb-_RvX
+- **API Base:** https://api.cloudflare.com/client/v4
+- **Auth Header:** `Authorization: Bearer <token>`
+- **Usage:** All Zones token for listing zones + editing DNS across all domains
+- **Zone IDs:**
+  - fermware.io: a2d7d0becf7987fc7320f33f0356eaa3
+  - issueflow.ai: 1572196e9020dc6d97908c23f1a9d26a
+  - protelynx.ai: 808c6eefecaeb2eaf1ec119bd5e9f7d0
+
 ### AudioPod
 - API Key: ap_TmtAV5xQ93yUHUX-BF5ZjRCKZAgFnRdPHkva_CUryn0
 
