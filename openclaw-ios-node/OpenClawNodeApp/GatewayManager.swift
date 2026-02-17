@@ -44,7 +44,17 @@ class GatewayManager: ObservableObject {
     
     // MARK: - Gateway CRUD
     
+    /// Callback to wire up chat events from new gateways
+    var onChatEvent: ((_ text: String, _ sessionKey: String, _ agentName: String, _ state: String) -> Void)?
+    
     func addGateway(name: String, url: String, token: String) {
+        // Don't add duplicates (same URL)
+        let normalizedURL = GatewayConnection.normalizeURL(url)?.absoluteString ?? url
+        if gateways.contains(where: { GatewayConnection.normalizeURL($0.url)?.absoluteString == normalizedURL }) {
+            DebugLog.log("addGateway: skipping duplicate URL \(url)")
+            return
+        }
+        
         DebugLog.log("addGateway: name=\(name) url=\(url) token=\(token.prefix(8))...")
         let gw = GatewayConnection(
             name: name,
@@ -52,6 +62,8 @@ class GatewayManager: ObservableObject {
             token: token,
             deviceIdentity: deviceIdentity
         )
+        // Wire up chat callback
+        gw.onChatEvent = onChatEvent
         gateways.append(gw)
         gw.connect()
         saveGateways()

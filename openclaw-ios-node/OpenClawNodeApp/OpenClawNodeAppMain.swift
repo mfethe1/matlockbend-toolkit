@@ -49,6 +49,17 @@ struct OpenClawNodeApp: App {
                             token: manager.gatewayToken
                         )
                     }
+                    
+                    // Bridge: wire up chat event callbacks from all gateway connections
+                    for gw in gatewayManager.gateways {
+                        gw.onChatEvent = { [weak manager] text, sessionKey, agentName, _ in
+                            guard let manager else { return }
+                            let msg = ChatMessage(text: text, isFromUser: false, agentName: agentName)
+                            DispatchQueue.main.async {
+                                manager.chatMessages.append(msg)
+                            }
+                        }
+                    }
                 }
                 .onOpenURL { url in
                     // Handle openclaw:// deep links (from Telegram, QR codes, etc.)

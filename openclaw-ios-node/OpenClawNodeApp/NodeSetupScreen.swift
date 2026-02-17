@@ -2,6 +2,7 @@ import SwiftUI
 
 struct NodeSetupScreen: View {
     @EnvironmentObject var manager: NodeConnectionManager
+    @EnvironmentObject var gatewayManager: GatewayManager
     @State private var showLogs = false
     
     var body: some View {
@@ -126,12 +127,15 @@ struct NodeSetupScreen: View {
         
         // Try as openclaw:// URL
         if let url = URL(string: raw), let payload = DeepLinkHandler.parse(url) {
+            let token = payload.token ?? ""
             manager.gatewayURL = payload.url
-            manager.gatewayToken = payload.token ?? ""
+            manager.gatewayToken = token
             manager.disconnect()
             DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) {
                 manager.connect()
             }
+            // Also register as a gateway for dashboard monitoring
+            gatewayManager.addGateway(name: payload.name, url: payload.url, token: token)
             setupStatus = "✅ Applied from pairing link"
             setupCode = ""
             DebugLog.log("Setup code applied as pairing URL: \(payload.url)")

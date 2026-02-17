@@ -60,6 +60,9 @@ class GatewayConnection: ObservableObject, Identifiable, @unchecked Sendable {
     @Published var lastError: String?
     @Published var tlsFingerprint: String?
     
+    /// Callback for chat events — used to bridge to NodeConnectionManager's chat display
+    var onChatEvent: ((_ text: String, _ sessionKey: String, _ agentName: String, _ state: String) -> Void)?
+    
     private var webSocket: URLSessionWebSocketTask?
     private var urlSession: URLSession?
     private var tlsDelegate: GatewayTLSDelegate?
@@ -449,6 +452,23 @@ class GatewayConnection: ObservableObject, Identifiable, @unchecked Sendable {
                 let summary = extractTextPreview(from: payload)
                 let gwId = id
                 let gwName = name
+                
+                // Extract chat text before async to avoid Swift 6 data race
+                var chatText: String?
+                if (state == "final" || state == "complete"),
+                   let message = payload["message"] as? [String: Any],
+                   let role = message["role"] as? String, role == "assistant" {
+                    var text = ""
+                    if let content = message["content"] as? [[String: Any]] {
+                        for part in content {
+                            if let t = part["text"] as? String { text += t }
+                        }
+                    } else if let content = message["content"] as? String {
+                        text = content
+                    }
+                    if !text.isEmpty { chatText = text }
+                }
+                
                 DispatchQueue.main.async { [weak self] in
                     guard let self else { return }
                     let actEvent = ActivityEvent(
@@ -458,6 +478,12 @@ class GatewayConnection: ObservableObject, Identifiable, @unchecked Sendable {
                     )
                     self.activityEvents.insert(actEvent, at: 0)
                     if self.activityEvents.count > 500 { self.activityEvents.removeLast() }
+                    
+                    // Forward chat responses to the chat view
+                    if let chatText {
+                        let agentName = sessionKey.contains("main") ? self.name : "Agent"
+                        self.onChatEvent?(chatText, sessionKey, agentName, state)
+                    }
                 }
             }
             
