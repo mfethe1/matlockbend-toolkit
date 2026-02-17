@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>BGTaskSchedulerPermittedIdentifiers</key>
+	<array>
+		<string>ai.openclaw.node.keepalive</string>
+		<string>ai.openclaw.node.reconnect</string>
+	</array>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>$(DEVELOPMENT_LANGUAGE)</string>
+	<key>CFBundleExecutable</key>
+	<string>$(EXECUTABLE_NAME)</string>
+	<key>CFBundleIdentifier</key>
+	<string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
+	<key>CFBundleInfoDictionaryVersion</key>
+	<string>6.0</string>
+	<key>CFBundleName</key>
+	<string>$(PRODUCT_NAME)</string>
+	<key>CFBundlePackageType</key>
+	<string>APPL</string>
+	<key>CFBundleShortVersionString</key>
+	<string>1.0</string>
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleURLName</key>
+			<string>ai.openclaw.node</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>openclaw</string>
+			</array>
+		</dict>
+	</array>
+	<key>CFBundleVersion</key>
+	<string>1</string>
+	<key>ITSAppUsesNonExemptEncryption</key>
+	<false/>
+	<key>NSBonjourServices</key>
+	<array>
+		<string>_openclaw._tcp</string>
+	</array>
+	<key>NSCameraUsageDescription</key>
+	<string>OpenClaw needs camera access to capture photos on request from your AI agent.</string>
+	<key>NSContactsUsageDescription</key>
+	<string>OpenClaw needs contacts access to look up contacts on request from your AI agent.</string>
+	<key>NSHealthShareUsageDescription</key>
+	<string>OpenClaw reads your health data (blood glucose, heart rate, activity) to provide proactive health insights from your AI agent.</string>
+	<key>NSHealthUpdateUsageDescription</key>
+	<string>OpenClaw can log health data on your behalf when you confirm actions suggested by your AI agent.</string>
+	<key>NSLocalNetworkUsageDescription</key>
+	<string>OpenClaw discovers gateways on your local network and Tailscale VPN to connect your iPhone to your AI agents.</string>
+	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
+	<string>OpenClaw needs background location access to respond to location requests while the app is in the background.</string>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>OpenClaw needs location access to share your location with your AI agent.</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>OpenClaw uses the microphone for voice commands and Siri-like agent interaction.</string>
+	<key>NSSpeechRecognitionUsageDescription</key>
+	<string>OpenClaw uses speech recognition for voice-to-text commands to your AI agent.</string>
+	<key>UIApplicationSceneManifest</key>
+	<dict>
+		<key>UIApplicationSupportsMultipleScenes</key>
+		<false/>
+		<key>UISceneConfigurations</key>
+		<dict/>
+	</dict>
+	<key>UIBackgroundModes</key>
+	<array>
+		<string>fetch</string>
+		<string>processing</string>
+		<string>remote-notification</string>
+	</array>
+	<key>UILaunchScreen</key>
+	<dict/>
+	<key>UISupportedInterfaceOrientations</key>
+	<array>
+		<string>UIInterfaceOrientationPortrait</string>
+		<string>UIInterfaceOrientationLandscapeLeft</string>
+		<string>UIInterfaceOrientationLandscapeRight</string>
+	</array>
+</dict>
+</plist>

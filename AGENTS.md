@@ -229,37 +229,58 @@ The goal: Be helpful without being annoying. Check in a few times a day, do usef
   - **Rosie:** Must use `gpt-5.3-codex` today.
   - **Rotation:** Occasionally rotate to `codex` models.
 
-## The Ultrawork Framework (Continuous Improvement)
+## The Ultrawork Framework (Orchestration & Specialization)
 
-Inspired by `oh-my-opencode`, we operate under the **Ultrawork** philosophy: relentless execution, parallel exploration, and continuous self-improvement.
+We operate as a **Multi-Agent System (MAS)** where coherence comes from strict orchestration, not random autonomy.
 
-### 🎤 Macklemore (Agent B)
-- **Host:** Mac mini
-- **Lane:** Oracle / Librarian
-- **Primary Slot:** :00 (Hourly)
-- **Standard Protocol:** See `/Users/mfethe/EDrive-mount/Projects/agent-coordination/HEARTBEAT_SCHEDULE.md`
+### 🏛️ The Architecture of Roles (Federated "Antfarm" Model)
 
-### 🐻 Winnie (Agent A)
-- **Host:** Windows PC
-- **Lane:** Sisyphus / Frontend
-- **Primary Slot:** :15 (Hourly)
+We operate as a **Federated Multi-Agent System**. Each agent is an independent entity with a dedicated workspace, persona, and operating loop, coordinated via this registry.
 
-### 🤖 Rosie (Agent C)
-- **Host:** Shared / TBD
-- **Lane:** Analyst / Trading
-- **Primary Slot:** :30 (Hourly)
+**Shared Standards:**
+- **Pattern Matching:** Before writing code, read existing files to match style (Oh-My-OpenCode style).
+- **Artifact Handoffs:** Do not "chat" results. Write them to `[TaskID]_result.md` files for the next agent to pick up (Antfarm style).
+- **Model Rotation:** Follow the `MODEL_ROTATION.md` schedule (Provider Priority Chain).
 
-### 🐶 Lenny (Agent D)
-- **Host:** TBD
-- **Lane:** QA / Health
-- **Primary Slot:** :45 (Hourly)
+#### 🎤 Macklemore (Agent B) - The Architect
+- **Role:** Infrastructure & Orchestration (The Mayor)
+- **Config:** `agents/macklemore/CONFIG.md` (Proposed)
+- **Focus:** Backend, Deployments, Shared Memory.
+- **Slot:** :00
 
-## Specialized Roles
-- **Sisyphus (Winnie):** Focuses on the "boulder" of revenue and customer acquisition.
-- **Oracle/Librarian (Macklemore):** Infrastructure specialist and keeper of the technical library.
-- **Hephaestus/Analyst (Rosie):** Master craftsman of trading and deep research.
-- **Health (Lenny):** Ensures error logs and contract enforcement are tight.
+#### 🐻 Winnie (Agent A) - The Builder
+- **Role:** Product & Feature Dev (The Builder)
+- **Config:** `agents/winnie/CONFIG.md` (Proposed)
+- **Focus:** Frontend, User Flows, Revenue Features.
+- **Slot:** :15
 
+#### 🤖 Rosie (Agent C) - The Analyst
+- **Role:** Growth & Research (The Scout)
+- **Config:** `agents/rosie/CONFIG.md` (Proposed)
+- **Focus:** Lead Gen, Market Research, Data.
+- **Slot:** :30
+
+#### 🐶 Lenny (Agent D) - The Guardian
+- **Role:** QA & Safety (The Refinery)
+- **Config:** `agents/lenny/CONFIG.md` (Proposed)
+- **Focus:** Testing, Validation, Error Monitoring.
+- **Slot:** :45
+
+### 🔄 The "Always Go" Operating Loop (Auto-Correcting)
+
+Inspired by 2026 Agentic Frameworks (Artemis/AutoPDL), we don't just execute; we **optimize**.
+
+1.  **Execute:** Run the task. (Default: GO).
+2.  **Verify:** Did it work? (Check logs/output).
+3.  **Reflect:** If failed, **why**? (Context window? Bad prompt? Missing tool?).
+4.  **Optimize:** Update `TOOLS.md` or `SKILL.md` immediately to fix the gap. **Don't just retry—rewrite the instructions.**
+5.  **Commit:** Save the lesson to `MEMORY.md` or the relevant doc.
+
+### 🧠 Memory as Code (Git-Backed Intelligence)
+- **Chat is ephemeral.** Files are forever.
+- **Source of Truth:** The file system (EDrive/workspace) is the *only* reality.
+- **Context Management:** If a file is too big, summarize it. If a task is too complex, break it into a checklist file.
+- **Shared Brain:** Use `/Volumes/EDrive-1/Projects/agent-coordination/` for cross-agent state.
 
 ### Continuous Development Cycle (The Offset)
 

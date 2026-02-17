@@ -129,6 +129,15 @@ On each 3-hour improvement turn, assess the health of the entire self-improvemen
   - Prefer small, safe fixes: throttling, lockfiles to prevent overlap, smaller payloads, better logging.
   - After any fix: write a short note to the relevant folder (what changed + why).
 
+## Agent Comparison Pipeline (Every 48 Hours)
+- **Schedule:** Every 2 days (check `agent-coordination/AGENT_COMPARISON_PIPELINE.md`).
+- **Trigger:** If last run > 48h, execute pipeline.
+- **Action:**
+  1. Read `SOUL.md`, `HEARTBEAT.md`, `AGENTS.md` from shared EDrive.
+  2. Compare against local versions for Winnie, Rosie, Lenny.
+  3. Generate `SUGGESTIONS.md` for each agent.
+  4. Notify agents to apply upgrades.
+
 ## Track state in: memory/heartbeat-state.json
 
 **Last updated:** 2026-02-13 12:15 EST

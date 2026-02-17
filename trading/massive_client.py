@@ -134,36 +134,41 @@ class MassiveClient:
         except ValueError as e:
             print(f"❌ {e}")
             return None
+        except requests.exceptions.HTTPError as e:
+            if e.response is not None and e.response.status_code == 403:
+                print(f"⚠️ Massive 403: options snapshots not available on current plan. Use ORATS for Greeks/IV.")
+            else:
+                print(f"❌ Error fetching options snapshot: {e}")
+            return None
         except requests.exceptions.RequestException as e:
             print(f"❌ Error fetching options snapshot: {e}")
             return None
     
     def get_stock_quote(self, ticker: str) -> Optional[Dict]:
-        """Get real-time stock quote via options snapshot (workaround for 403 on stock endpoint)"""
+        """Get stock quote via previous-day aggregates (our tier supports /v2/aggs, NOT snapshots)."""
         try:
-            # Use options snapshot to get underlying price
-            url = f"{self.base_url}/v3/snapshot/options/{ticker}"
-            params = {"apiKey": self.api_key, "limit": 1}
-            
+            url = f"{self.base_url}/v2/aggs/ticker/{ticker}/prev"
+            params = {"apiKey": self.api_key}
+
             response = self._get(url, params=params, timeout=10)
             response.raise_for_status()
             data = response.json()
-            
+
             results = data.get('results', [])
             if not results:
+                print(f"⚠️ Massive: no aggs data for {ticker}")
                 return None
-                
-            underlying = results[0].get('underlying_asset', {})
-            # Return in a format compatible with existing main.py logic
-            price = underlying.get('price', 0.0)
+
+            bar = results[0]
             return {
                 'ticker': ticker,
                 'day': {
-                    'c': price,
-                    'o': price, # Fallback to prevent crash (missing stock data on this tier)
-                    'h': price,
-                    'l': price,
-                    'v': 1000000 # Hardcode liquidity for scan workaround
+                    'c': bar.get('c', 0.0),
+                    'o': bar.get('o', 0.0),
+                    'h': bar.get('h', 0.0),
+                    'l': bar.get('l', 0.0),
+                    'v': bar.get('v', 0),
+                    'vw': bar.get('vw', 0.0),
                 }
             }
             

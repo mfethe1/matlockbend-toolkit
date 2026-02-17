@@ -238,9 +238,15 @@ class GatewayConnection: ObservableObject, Identifiable, @unchecked Sendable {
         if let l = limit { params["limit"] = l }
         
         let result = try await rpc(method: "sessions.list", params: params)
-        guard let items = result["sessions"] as? [[String: Any]] else { return [] }
+        DebugLog.log("[GW:\(self.name)] sessions.list result keys: \(result.keys.sorted()), sessions type: \(type(of: result["sessions"] as Any))")
+        guard let items = result["sessions"] as? [[String: Any]] else {
+            DebugLog.log("[GW:\(self.name)] sessions.list: no 'sessions' array in result! Raw: \(String(describing: result).prefix(500))")
+            return []
+        }
         
+        DebugLog.log("[GW:\(self.name)] sessions.list: \(items.count) sessions parsed")
         let parsed = items.compactMap { GatewaySession.from($0, gatewayId: id, gatewayName: name) }
+        DebugLog.log("[GW:\(self.name)] sessions.list: \(parsed.count) valid sessions after parsing")
         DispatchQueue.main.async { self.sessions = parsed }
         return parsed
     }
@@ -326,8 +332,18 @@ class GatewayConnection: ObservableObject, Identifiable, @unchecked Sendable {
     }
     
     func refreshAll() async throws {
-        async let _ = try listSessions()
-        async let _ = try getSnapshot()
+        DebugLog.log("[GW:\(self.name)] refreshAll starting...")
+        do {
+            let s = try await listSessions()
+            DebugLog.log("[GW:\(self.name)] refreshAll done: \(s.count) sessions")
+        } catch {
+            DebugLog.log("[GW:\(self.name)] refreshAll sessions ERROR: \(error)")
+        }
+        do {
+            let _ = try await listCron()
+        } catch {
+            DebugLog.log("[GW:\(self.name)] refreshAll cron ERROR: \(error)")
+        }
         DispatchQueue.main.async { self.lastRefresh = Date() }
     }
     
@@ -342,6 +358,8 @@ class GatewayConnection: ObservableObject, Identifiable, @unchecked Sendable {
             "params": params
         ]
         
+        DebugLog.log("[GW:\(self.name)] RPC → \(method) id=\(reqId.prefix(8))")
+        
         return try await withCheckedThrowingContinuation { continuation in
             pendingRequests[reqId] = continuation
             sendJSON(request)
@@ -349,6 +367,7 @@ class GatewayConnection: ObservableObject, Identifiable, @unchecked Sendable {
             // Timeout after 30s
             DispatchQueue.main.asyncAfter(deadline: .now() + 30) { [weak self] in
                 if let cont = self?.pendingRequests.removeValue(forKey: reqId) {
+                    DebugLog.log("[GW:\(self?.name ?? "?")] RPC TIMEOUT: \(method) id=\(reqId.prefix(8))")
                     cont.resume(throwing: GatewayError.timeout)
                 }
             }
@@ -404,26 +423,35 @@ class GatewayConnection: ObservableObject, Identifiable, @unchecked Sendable {
             let reqId = json["id"] as? String ?? ""
             let ok = json["ok"] as? Bool ?? false
             
+            DebugLog.log("[GW:\(self.name)] RPC ← res id=\(reqId.prefix(8)) ok=\(ok)")
+            
             if let continuation = pendingRequests.removeValue(forKey: reqId) {
                 if ok {
                     let payload = json["payload"] as? [String: Any] ?? [:]
+                    DebugLog.log("[GW:\(self.name)] RPC ← payload keys: \(payload.keys.sorted())")
                     continuation.resume(returning: payload)
                 } else {
                     let error = json["error"] as? [String: Any]
                     let message = error?["message"] as? String ?? "Unknown error"
+                    let code = error?["code"] as? String ?? "?"
+                    DebugLog.log("[GW:\(self.name)] RPC ← ERROR: \(code) \(message)")
                     continuation.resume(throwing: GatewayError.rpcError(message))
                 }
             } else {
                 // Might be the connect response
+                DebugLog.log("[GW:\(self.name)] RPC ← no pending request for id=\(reqId.prefix(8)), checking hello-ok...")
                 if ok, let payload = json["payload"] as? [String: Any],
                    let payloadType = payload["type"] as? String,
                    payloadType == "hello-ok" {
+                    DebugLog.log("[GW:\(self.name)] ✅ hello-ok! Starting periodic refresh...")
                     DispatchQueue.main.async {
                         self.status = .paired
                         self.reconnectAttempts = 0
                         self.reconnectTimer?.invalidate()
                     }
                     startPeriodicRefresh()
+                } else {
+                    DebugLog.log("[GW:\(self.name)] Unmatched res: \(String(text.prefix(300)))")
                 }
             }
             
