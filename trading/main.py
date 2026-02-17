@@ -16,11 +16,13 @@ try:
     from .risk_manager import RiskManager, Position, PositionStatus
     from .unusual_whales import UnusualWhalesClient
     from .massive_client import MassiveClient
+    from .orats_client import ORATSClient
 except ImportError:  # pragma: no cover - fallback for direct script execution
     from config import config
     from risk_manager import RiskManager, Position, PositionStatus
     from unusual_whales import UnusualWhalesClient
     from massive_client import MassiveClient
+    from orats_client import ORATSClient
 
 class TradingBot:
     """Main trading bot orchestrator"""
@@ -32,6 +34,7 @@ class TradingBot:
         self.risk_manager.load_state(self.state_file)
         self.whales_client = UnusualWhalesClient(config.unusual_whales_api_key)
         self.massive_client = MassiveClient(config.massive_api_key)
+        self.orats_client = ORATSClient(config.orats_api_key)
         
         print("🤖 Trading Bot initialized")
         print(f"📊 Risk limits: ${config.max_risk_per_position}/position, ${config.aggregate_open_risk} aggregate, ${config.daily_kill_switch} daily kill-switch")
@@ -308,12 +311,32 @@ class TradingBot:
                     'last_price': last_price,
                     'timestamp': datetime.now().isoformat()
                 }
+
+                # Enrich with ORATS analytics (IV rank, term structure, skew, earnings)
+                orats_score = self.orats_client.score_ticker_for_selling(ticker)
+                if orats_score:
+                    opportunity['orats'] = orats_score
+                    opportunity['orats_score'] = orats_score['score']
+                    opportunity['iv_hv_spread'] = orats_score['iv_hv_spread']
+                    opportunity['days_to_earnings'] = orats_score['days_to_earnings']
+                    # Skip if ORATS says too close to earnings
+                    if orats_score['days_to_earnings'] < self.config.min_days_before_earnings and orats_score['days_to_earnings'] > 0:
+                        print(f"  ⚠️ Skipping {ticker}: ORATS shows {orats_score['days_to_earnings']}d to earnings", flush=True)
+                        continue
+                else:
+                    opportunity['orats'] = None
+                    opportunity['orats_score'] = 0
+
                 opportunities.append(opportunity)
                 
-                print(f"  ✅ {ticker}: {sentiment['sentiment']} (confidence: {confirmation_score:.1f}/100)", flush=True)
+                orats_tag = f" ORATS:{orats_score['score']:.0f}/100" if orats_score else ""
+                print(f"  ✅ {ticker}: {sentiment['sentiment']} (UW:{confirmation_score:.1f}/100{orats_tag})", flush=True)
         
-        # Sort by confirmation score
-        opportunities.sort(key=lambda x: x['confirmation_score'], reverse=True)
+        # Sort by combined score: 60% UW confirmation + 40% ORATS score
+        opportunities.sort(
+            key=lambda x: x['confirmation_score'] * 0.6 + x.get('orats_score', 0) * 0.4,
+            reverse=True,
+        )
         
         print(f"🎯 Found {len(opportunities)} high-confidence opportunities", flush=True)
         return opportunities

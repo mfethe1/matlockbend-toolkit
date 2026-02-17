@@ -50,6 +50,14 @@ class TradingConfig:
     unusual_whales_base_url: str = "https://api.unusualwhales.com/api"
     massive_base_url: str = "https://api.massive.com"
     
+    # ORATS API
+    orats_api_key: str = field(
+        default_factory=lambda: os.getenv(
+            "ORATS_API_KEY", "d45fad1e-06d6-4d76-85ab-b03b94666c95"
+        )
+    )
+    orats_base_url: str = "https://api.orats.io/datav2"
+    
     def validate(self) -> bool:
         """Validate configuration"""
         if not self.unusual_whales_api_key or len(self.unusual_whales_api_key) < 20:
