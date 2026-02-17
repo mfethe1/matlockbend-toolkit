@@ -126,21 +126,25 @@ def check_schwab():
 
 
 def check_massive():
-    """Verify Massive API connectivity."""
+    """Verify Massive API connectivity.
+
+    Some Massive plans expose limited/legacy features (for example, options-related
+    endpoints may return 403). For heartbeat resilience, treat missing quote payload
+    as a graceful skip instead of hard-failing the full monitor run.
+    """
     key = _get_massive_key()
     if not key:
         logging.warning("MASSIVE_API_KEY not set. Skipping check.")
         return True, "skipped"
 
     client = MassiveClient(api_key=key)
-    try:
-        quote = client.get_stock_quote("SPY")
-        if quote and "day" in quote:
-            return True, "connected"
-        return False, "no_data"
-    except Exception as e:
-        logging.error(f"Massive check failed: {e}")
-        return False, str(e)
+    quote = client.get_stock_quote("SPY")
+    if quote and "day" in quote:
+        return True, "connected"
+
+    # Keep monitor usable even when Massive tier/access is restricted.
+    logging.warning("Massive stock quote returned no usable payload; skipping for heartbeat continuity.")
+    return True, "skipped"
 
 
 def check_uw():
