@@ -37,6 +37,30 @@ def _to_float(value, default: float = 0.0) -> float:
     except (TypeError, ValueError):
         return default
 
+
+# Fields that the UW API returns as strings but should be numeric.
+_NUMERIC_FIELDS = frozenset({
+    "total_premium", "premium", "volume_oi_ratio", "strike", "price",
+    "ask", "bid", "total_bid_side_prem", "total_ask_side_prem",
+    "iv_end", "iv_start", "underlying_price", "marketcap",
+})
+
+
+def _normalize_trade(trade: dict) -> dict:
+    """Coerce known numeric string fields to float so downstream code never
+    hits 'str vs int' comparison errors."""
+    for key in _NUMERIC_FIELDS:
+        if key in trade and isinstance(trade[key], str):
+            trade[key] = _to_float(trade[key])
+    return trade
+
+
+def _normalize_trades(trades: list) -> list:
+    """Normalize a list of trade dicts in-place and return it."""
+    for t in trades:
+        _normalize_trade(t)
+    return trades
+
 class UnusualWhalesClient:
     """Client for UnusualWhales API"""
 
@@ -84,9 +108,9 @@ class UnusualWhalesClient:
             data = response.json()
             
             if isinstance(data, dict) and 'data' in data:
-                return data['data']
+                return _normalize_trades(data['data'])
             elif isinstance(data, list):
-                return data
+                return _normalize_trades(data)
             else:
                 print(f"⚠️ Unexpected response format for {ticker}")
                 return []
@@ -110,9 +134,9 @@ class UnusualWhalesClient:
             data = response.json()
             
             if isinstance(data, dict) and 'data' in data:
-                return data['data']
+                return _normalize_trades(data['data'])
             elif isinstance(data, list):
-                return data
+                return _normalize_trades(data)
             else:
                 return []
                 
