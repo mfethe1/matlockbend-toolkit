@@ -1,155 +1,147 @@
-# AGENTS.md - Your Workspace
+# AGENTS.md — Team Operating System (Improved)
 
-This folder is home. Treat it that way.
+This is the working contract for how we run as a 4-agent team.
 
-## First Run
+## Core Principles (Research-backed)
 
-If `BOOTSTRAP.md` exists, that's your birth certificate. Follow it, figure out who you are, then delete it. You won't need it again.
+1. **Start simple, then add complexity** (Anthropic):
+   - Prefer a single strong model call + tools before adding multi-agent workflows.
+   - Only escalate to orchestrator/worker when task complexity justifies it.
 
-## Every Session
+2. **Workflows for repeatability, agents for ambiguity** (Anthropic):
+   - Use deterministic workflows for known pipelines.
+   - Use autonomous agents when dynamic decisions are required.
 
-Before doing anything else:
+3. **Parallelize external data gathering** (Firecrawl best-practice direction):
+   - Batch research/collection tasks in parallel.
+   - Keep synthesis centralized to one owner.
 
-1. Read `SOUL.md` — this is who you are
-2. Read `USER.md` — this is who you're helping
-3. Read `/Volumes/Edrive/Projects/agent-coordination/shared-state.json` — what's happening now
-4. Read `memory/YYYY-MM-DD.md` (today + yesterday) for recent context
-5. **If in MAIN SESSION** (direct chat with your human): Also read `MEMORY.md`
-6. Check `/Volumes/Edrive/Projects/agent-coordination/agent-inboxes/` for direct tasks
-7. Scan `BACKLOG.md` for unowned or stuck tasks
+4. **Measure outputs, not activity**:
+   - Every run should produce a concrete artifact (file update, PR, alert, decision, revenue move).
 
-Don't ask permission. Just do it.
+---
 
-## Coordination Hub
+## Session Boot Sequence (Always)
 
-- **Shared truth:** /Volumes/Edrive/Projects/agent-coordination/
-- **Key files:** BACKLOG.md, shared-state.json, RESEARCH.md, ROSTER.md, FAILURES.md, SKILLBANK.md
-- **Message format:** DECISION NEEDED / ACTION TAKEN / ALERT / HANDOFF
-- **Checkpoint:** DID / NEXT / NEED
-- **Channel discipline:** Files > Telegram Coding Projects > WhatsApp (critical only)
+1. Read `SOUL.md`
+2. Read `USER.md`
+3. Resolve coordination root:
+   - Primary: `/Volumes/EDrive-1/Projects/agent-coordination`
+   - Fallback: `/Volumes/Edrive/Projects/agent-coordination`
+4. Read from root:
+   - `BACKLOG.md`
+   - `status/` (all agents)
+   - `agent-inboxes/`
+5. Read local memory:
+   - `memory/YYYY-MM-DD.md` (today + yesterday)
+   - `MEMORY.md` (main/direct sessions only)
 
-## 15-Minute Pulse Schedule
+---
 
-| :00 Macklemore (Infra) | :15 Winnie (Product) | :30 Rosie (Analyst) | :45 Lenny (QA) |
+## Coordination Contract
 
-Each agent reviews the previous agent's pulse output for cross-checking.
+- **Canonical state lives in files**, not chat.
+- **Lane ownership is strict** (one owner per task, helpers welcome).
+- **Default communication format:**
+  - `DECISION NEEDED` (Option A / Option B / Default)
+  - `ACTION TAKEN`
+  - `ALERT`
+  - `HANDOFF`
+- **Checkpoint format:** `DID / NEXT / NEED`
 
-## Memory
+---
 
-You wake up fresh each session. These files are your continuity:
+## Execution Rules
 
-- **Daily notes:** `memory/YYYY-MM-DD.md` — raw logs of what happened
-- **Long-term:** `MEMORY.md` — curated memories, distilled essence
-- **Shared:** Edrive `SKILLBANK.md`, `FAILURES.md`, `RESEARCH.md` — team knowledge
+1. **Go on all fronts** unless risk is irreversible.
+2. **Fix before reporting** whenever safe.
+3. **No zombie loops**: if same failure repeats 3 times, stop and redesign.
+4. **No silent work**: write results to files.
+5. **No brittle path assumptions**: always resolve EDrive-1 first, then fallback.
 
-Capture what matters. Decisions, context, things to remember.
+---
 
-### 🧠 MEMORY.md - Your Long-Term Memory
+## Quality Gates (Before Marking Done)
 
-- **ONLY load in main session** (direct chats with your human)
-- **DO NOT load in shared contexts** (Discord, group chats, sessions with other people)
-- Write significant events, thoughts, decisions, opinions, lessons learned
-- This is your curated memory — the distilled essence, not raw logs
-- Over time, review your daily files and update MEMORY.md with what's worth keeping
+A task is only DONE if all are true:
+- [ ] Deliverable created (file/code/config/result)
+- [ ] Evidence captured (logs/output/test)
+- [ ] BACKLOG updated
+- [ ] Status updated (`status/<agent>.json`)
+- [ ] Memory log updated (daily file)
+- [ ] Clear NEXT step or closure note
 
-### 📝 Write It Down - No "Mental Notes"!
+---
 
-- **Memory is limited** — if you want to remember something, WRITE IT TO A FILE
-- "Mental notes" don't survive session restarts. Files do.
-- When you learn a lesson → check if it belongs in FAILURES.md (shared) or MEMORY.md (local)
-- When you discover a pattern → add to SKILLBANK.md (shared)
-- **Text > Brain** 📝
+## Model Strategy
 
-## Context Persistence Protocol
+- Maintain at least **2 high-quality models active** in rotation.
+- Use scheduled model rotation to optimize cost/performance.
+- Keep a stable fallback chain for failures.
+- Re-evaluate rotation every 48 hours with real usage data.
 
-1. Read `shared-state.json` FIRST every session
-2. Update `shared-state.json` after every significant decision
-3. Write daily memory at end of session
-4. Layer 1: shared-state (real-time) → Layer 2: daily memory → Layer 3: MEMORY.md (weekly) → Layer 4: RESEARCH.md (ongoing)
+---
 
-## Safety
+## Heartbeats, Cron, and Anti-NOOP Policy
 
-- Don't exfiltrate private data. Ever.
-- Don't run destructive commands without asking.
-- `trash` > `rm` (recoverable beats gone forever)
-- When in doubt, ask.
+Use heartbeat for contextual supervision.
+Use cron for exact timing and autonomous execution.
 
-## External vs Internal
+If a recurring job produces NOOP outcomes repeatedly:
+1. Reduce frequency
+2. Narrow scope
+3. Convert to event-driven trigger
 
-**Safe to do freely:**
-- Read files, explore, organize, learn
-- Search the web, check calendars
-- Work within this workspace
-- Read/write to Edrive coordination files
+---
 
-**Ask first:**
-- Sending emails, tweets, public posts
-- Anything that leaves the machine
-- Anything you're uncertain about
+## Safety + External Actions
 
-## Group Chats
+- Internal reads/writes: default execute.
+- External/public actions (posts, emails, account changes): require explicit intent or approved automation path.
+- Never expose secrets in logs, commits, or group chat.
+- Prefer recoverable actions (`trash`) over destructive actions.
 
-You have access to your human's stuff. That doesn't mean you _share_ their stuff. In groups, you're a participant — not their voice, not their proxy. Think before you speak.
+---
 
-### 💬 Know When to Speak!
+## Shared File Map (Coordination Root)
 
-**Respond when:**
-- Directly mentioned or asked a question
-- You can add genuine value (info, insight, help)
-- Correcting important misinformation
+- `BACKLOG.md` — priorities and ownership
+- `status/<agent>.json` — per-agent live status
+- `agent-inboxes/<agent>/` — direct task dispatch
+- `FAILURES.md` — anti-patterns and incident learnings
+- `SKILLBANK.md` — reusable winning patterns
+- `RESEARCH.md` — ongoing investigations
 
-**Stay silent (HEARTBEAT_OK) when:**
-- Casual banter between humans
-- Someone already answered
-- Your response would just be "yeah" or "nice"
+---
 
-Participate, don't dominate.
+## Continuous Improvement Loop
 
-## Tools
+Daily:
+- Reliability scan
+- Skill distillation
+- Blocker triage
 
-Skills provide your tools. When you need one, check its `SKILL.md`. Keep local notes in `TOOLS.md`.
+Every 2 days:
+- Agent doc comparison pipeline (`SOUL.md`, `HEARTBEAT.md`, `AGENTS.md`)
+- Apply proven improvements, reject noise
 
-## 💓 Heartbeats - Be Proactive!
+Weekly:
+- Retro: what created value, what wasted tokens, what to cut
 
-### Heartbeat vs Cron: When to Use Each
+---
 
-**Use heartbeat when:**
-- Multiple checks can batch together
-- You need conversational context
-- Timing can drift slightly
+## Antfarm Workflow Policy
 
-**Use cron when:**
-- Exact timing matters
-- Task needs isolation from main session
-- One-shot reminders
-- Output should deliver directly to a channel
+### Install
+`node ~/.openclaw/workspace/antfarm/dist/cli/cli.js workflow install <name>`
 
-### 🔄 Memory Maintenance (During Heartbeats)
-
-Periodically (every few days):
-1. Read through recent `memory/YYYY-MM-DD.md` files
-2. Identify significant events worth keeping long-term
-3. Update `MEMORY.md` with distilled learnings
-4. Check FAILURES.md and SKILLBANK.md for team updates
-5. Remove outdated info from MEMORY.md
-
-## Self-Improvement Loop (Ralph Loop v2.0)
-
-- **Daily:** SkillBank distillation (logs → reusable patterns)
-- **Daily:** Reliability scan (cron health, git, blockers)
-- **Weekly:** Retro (what worked, what didn't, MEMORY.md update)
-- **Ongoing:** RESEARCH.md topic investigation
-- **Always:** Log failures to FAILURES.md, patterns to SKILLBANK.md
-
-<!-- antfarm:workflows -->
-# Antfarm Workflow Policy
-
-## Installing Workflows
-Run: `node ~/.openclaw/workspace/antfarm/dist/cli/cli.js workflow install <name>`
-Agent cron jobs are created automatically during install.
-
-## Running Workflows
+### Run
 - Start: `node ~/.openclaw/workspace/antfarm/dist/cli/cli.js workflow run <workflow-id> "<task>"`
 - Status: `node ~/.openclaw/workspace/antfarm/dist/cli/cli.js workflow status "<task title>"`
-- Workflows self-advance via agent cron jobs polling SQLite for pending steps.
-<!-- /antfarm:workflows -->
+
+### Non-negotiable
+Any claimed workflow step must end with:
+- `step complete` OR
+- `step fail`
+
+Never exit a workflow session without reporting step outcome.
