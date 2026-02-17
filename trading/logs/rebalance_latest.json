@@ -1,54 +1,54 @@
 {
-  "timestamp": "2026-02-16T14:45:30.899888",
+  "timestamp": "2026-02-17T11:46:13.370768",
   "rebalance_recommendations": [
     {
       "ticker": "GLD",
-      "price": 0.0,
+      "price": 462.62,
       "action": "HOLD",
       "reason": "Whale flow aligns with position.",
       "whale_sentiment": "BULLISH",
-      "whale_confidence": 0.6070278923583858,
-      "net_premium": 2740370.0,
+      "whale_confidence": 0.6773451563437562,
+      "net_premium": 1125553.0,
       "total_trades": 100
     },
     {
       "ticker": "PLTR",
-      "price": 0.0,
+      "price": 131.41,
       "action": "HOLD",
       "reason": "Flow is mixed/neutral.",
       "whale_sentiment": "NEUTRAL",
       "whale_confidence": 0.5,
-      "net_premium": -215986.0,
+      "net_premium": -4090807.0,
       "total_trades": 100
     },
     {
       "ticker": "QQQ",
-      "price": 0.0,
-      "action": "HOLD",
-      "reason": "Flow is mixed/neutral.",
-      "whale_sentiment": "NEUTRAL",
-      "whale_confidence": 0.5,
-      "net_premium": -8119657.0,
+      "price": 601.92,
+      "action": "SCALE IN",
+      "reason": "Strong BULLISH flow (Conf: 0.74). Net Prem: $11,683,210",
+      "whale_sentiment": "BULLISH",
+      "whale_confidence": 0.7367291516762754,
+      "net_premium": 11683210.0,
       "total_trades": 100
     },
     {
       "ticker": "COIN",
-      "price": 0.0,
+      "price": 164.32,
       "action": "HOLD",
       "reason": "Flow is mixed/neutral.",
       "whale_sentiment": "NEUTRAL",
       "whale_confidence": 0.5,
-      "net_premium": 1038536.0,
+      "net_premium": 1812383.0,
       "total_trades": 100
     },
     {
       "ticker": "MU",
-      "price": 0.0,
+      "price": 411.66,
       "action": "HOLD",
-      "reason": "Whale flow aligns with position.",
-      "whale_sentiment": "BULLISH",
-      "whale_confidence": 0.632942368066532,
-      "net_premium": 41647886.0,
+      "reason": "Flow is mixed/neutral.",
+      "whale_sentiment": "NEUTRAL",
+      "whale_confidence": 0.5,
+      "net_premium": -609825.0,
       "total_trades": 100
     },
     {
@@ -57,9 +57,9 @@
       "action": "HOLD",
       "reason": "Whale flow aligns with position.",
       "whale_sentiment": "BULLISH",
-      "whale_confidence": 0.6011430597992143,
-      "net_premium": 7918859.0,
-      "total_trades": 82
+      "whale_confidence": 0.6356052564696736,
+      "net_premium": 8181230.0,
+      "total_trades": 72
     },
     {
       "ticker": "APP",
@@ -68,7 +68,7 @@
       "reason": "Flow is mixed/neutral.",
       "whale_sentiment": "NEUTRAL",
       "whale_confidence": 0.5,
-      "net_premium": -769064.0,
+      "net_premium": -800455.0,
       "total_trades": 100
     },
     {
@@ -78,7 +78,7 @@
       "reason": "Flow is mixed/neutral.",
       "whale_sentiment": "NEUTRAL",
       "whale_confidence": 0.5,
-      "net_premium": -2087468.0,
+      "net_premium": -1395595.0,
       "total_trades": 100
     },
     {
@@ -87,9 +87,9 @@
       "action": "HOLD",
       "reason": "Whale flow aligns with position.",
       "whale_sentiment": "BULLISH",
-      "whale_confidence": 0.6329758713136729,
-      "net_premium": -1107500.0,
-      "total_trades": 32
+      "whale_confidence": 0.6317822823189965,
+      "net_premium": -1150700.0,
+      "total_trades": 31
     }
   ]
 }
