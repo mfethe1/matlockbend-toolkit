@@ -66,3 +66,36 @@ export MEMU_API_KEY="..."
 2. **Search schema contract must be explicit** and documented (required fields, header requirements).
 3. **Rate-limit behavior** should not be wrapped as 500 without clear code (health and openapi need stable behavior).
 4. Smoke tests above should be run in CI after each deployment with request-id logging for 5xx/429 traces.
+
+## Backup-layer strategy: SuperMemory integration (memU-first)
+
+memU is the canonical long-term store by policy; **SuperMemory is competitive redundancy + recall backup**.
+
+### Critical-write rule (mandatory for high-value items)
+- Decision, artifact, failure/recovery items MUST be written to both stores:
+  - local daily memory (`memory/YYYY-MM-DD.md`) first
+  - memU second
+  - SuperMemory third (same payload + same `custom_id`)
+
+### Shared metadata envelope (use for both stores)
+Use these keys so records stay interoperable:
+- `custom_id`: deterministic ID, `sm::<region>::<date>::<agent>::<type>::<slug>::<sha8>`
+- `tags`: array (`lane:<agent>`, `memory:critical`, `type:decision|artifact|failure|lesson|pattern`, `topic:<slug>`, `state:active|deprecated`, `urgency:p0..p3`)
+- `title`, `decision_state`, `artifact_paths`, `evidence`, `source`, `scope`, `run_id`, `dupe_key`, `links`
+
+Recommended memU fields:
+- `memory_type`: `fact|decision|lesson|pattern|failure`
+- `agent_id`, `parent_id` (for decision → outcome chains), `confidence`, `metadata`
+
+SuperMemory write should include `origin_system: "memu"`, `canonical_backup: true` and matching `custom_id`.
+
+### Search + reconciliation behavior
+1. Query memU first (primary speed + freshest).
+2. On low confidence/empty result, query SuperMemory as fallback.
+3. Merge + dedupe by `custom_id`/`dupe_key`.
+4. On inconsistency, treat local canonical files as source of truth, then re-write both stores and mark older item `state:deprecated` where needed.
+
+### Outage handling
+- memU down: continue with local + SuperMemory.
+- SuperMemory down: continue with memU + local.
+- Both down: local-only with `source=local-only` and explicit retry queue.
