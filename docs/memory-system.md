@@ -53,6 +53,7 @@ Reference docs:
 - **Write-ahead log for delegation**: every spawned task writes a `task_started` + `task_done` memory record with a stable task id.
 - **Memory assertions**: allow agents to store `assertion` items that can be contradicted later (track confidence + provenance).
 - **Retrieval optimization idea:** add a **composite ANN+metadata index strategy** on memU: create a 1536-dim `vector_cosine_ops` index for `embedding` with `ivfflat` (or `hnsw`) and separate B-tree/GIN indexes on `agent_id`, `scope`, `memory_type`, and `tags`. Use strict metadata filter (agent/scope/type) before ANN query to cut candidate set and stabilize recall latency under mixed-tenant load.
+- **Query decomposition & routing:** implement a lightweight query-planner step that breaks complex user requests into atomic sub-queries (e.g., "why did we choose pgvector?" -> `type:decision topic:pgvector`) and routes them to specific memory types (fact vs decision vs artifact) to improve precision and reduce context window noise.
 
 ## QA: proof-first gate
 A handoff is only valid if it includes:
