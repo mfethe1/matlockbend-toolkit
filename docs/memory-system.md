@@ -33,6 +33,21 @@ Default retrieval should be **hybrid**:
 - keyword match + vector similarity
 - recency boost (but never override scope filters)
 
+## Public contribution policy (open-source safety)
+For the public memory-system repository, every implementation change should follow this process:
+1. **Open PR with security + compatibility notes** (docs + tests)
+2. **No secrets in code** (`.env`, keys, tokens in source are prohibited)
+3. **Contract compatibility**:
+   - keep legacy route aliases where needed
+   - document breaking changes and migration
+4. **Operational proof**:
+   - record `status + request_id + payload_hash` for handoff-relevant changes
+5. **Review gate** must include endpoint contract, auth behavior, and fallback strategy.
+
+Reference docs:
+- `docs/fumemory-open-source-contribution-guide.md`
+- `docs/fumemory-setup-guide.md`
+
 ## Non-consensus (but high-leverage) ideas
 - **Event-sourced memory**: store raw events append-only; derive summaries/facts asynchronously.
 - **Write-ahead log for delegation**: every spawned task writes a `task_started` + `task_done` memory record with a stable task id.
@@ -58,9 +73,9 @@ export MEMU_API_KEY="..."
 - `GET /api/v1/memu/health` works and route discovery shows `GET/PUT /api/v1/memu/memories` and `POST /api/v1/memu/search`.
 - Local smoke test is currently **blocked** if `MEMU_API_KEY` is not set (by design). This prevents us from producing proof tuples from cron without secrets injection.
 - `POST /api/v1/memu/store` and some older `POST /api/v1/memu/search` assumptions are incorrect for the current deployed API.
-- `POST /api/v1/memu/search` currently requires `query_embedding` payload (sending `query` alone returns 422).
+- `POST /api/v1/memu/search` currently requires `query_embedding` payload per validation path.
 - Search with short embeddings (e.g., `[0.1,0.2,0.3]`) returns 500 because vector dimension must be 1536 in current backend (`DBAPIError different vector dimensions 1536 and 3`).
-- Route compatibility risk: older `/api/v1/memu/store/search` may be expected by clients; compatibility shim exists in patched backend but path stability still needs deployment verification.
+- Route compatibility risk: older `/api/v1/memu/store/search` may be expected by clients; compatibility shim exists in patched backend, but path stability still needs deployment verification.
 - `PUT /api/v1/memu/memories` writes are currently intermittent (timeouts) under live traffic.
 - Brave Search subscription token is currently invalid (research constrained).
 
@@ -133,5 +148,3 @@ Since external search keys can be unstable, this is the default evidence-first w
 2. Capture route-level deltas and schema changes every sweep.
 3. Track recall latency/precision deltas in session notes.
 4. Keep a short “what’s new” section in `/home/michael-fethe/.openclaw/workspace/docs/memory-system.md` with any vendor/OS updates.
-
-
