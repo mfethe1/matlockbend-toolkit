@@ -1,0 +1,131 @@
+Hourly Market Research (Winnie) — Tue 2026-02-17 10:00 ET
+
+Context / Regime
+- Coming off a Monday market holiday (Feb 16). Expect “re-open” gap risk + elevated headline sensitivity.
+- Rotation narrative still intact per recent coverage: equal-weight (RSP) outperforming cap-weight (SPY) YTD; tech/software weakness highlighted in commentary.
+- Energy headline risk elevated (Reuters headlines via MarketScreener: Iran naval drills near Strait of Hormuz ahead of U.S.-Iran nuclear talks). This can create intraday oil spikes → XLE/XOM beta.
+
+1) Breaking opportunities (momentum / breakouts / unusual volume)
+- No reliable real-time scanner available in this job run (no live tape). Proposals below are structured as conditional entries based on objective triggers (break of prior day high/low, VWAP reclaim, ORB).
+
+2) Rotation signals (RSP/SPY, XLE/XLK, sector flows)
+Signal read
+- RSP vs SPY: recent articles cite ~+5pp YTD outperformance for RSP vs SPY → breadth/anti-megacap tilt.
+- XLE theme supported by geopolitics + buyback narrative (XOM continued buybacks referenced in market commentary).
+- XLK/software: ORCL cited as “canary” in tech weakness commentary; suggests keep hedges on mega-cap tech risk.
+
+Trade Proposal A — Rotation Pair (core)
+- Symbol(s): RSP vs QQQ
+- Strategy: Options-defined-risk pair to express “breadth > megacap tech”
+  1) Long RSP via bull call spread
+  2) Short QQQ via bear put spread
+- Structure (example, 30-45 DTE; confirm exact expiries/strikes with chain):
+  - RSP: Buy 45DTE ATM call / Sell ~3-5% OTM call (debit)
+  - QQQ: Buy 45DTE ATM put / Sell ~3-5% OTM put (debit)
+- Thesis: If equal-weight leadership persists while mega-cap tech chops/down, pair reduces market-direction risk.
+- Entry timing:
+  - Prefer after first 30–60 min: enter only if RSP holds above VWAP and QQQ fails VWAP on a retest.
+  - Add-on trigger: RSP/SPY ratio makes new 5-day high while QQQ/SPY ratio makes new 5-day low.
+- Risk/Reward:
+  - Max loss = total net debit (defined).
+  - Target: 40–70% of max profit on each spread OR close one leg if it reaches target while the other lags.
+- Position sizing:
+  - Start 0.5R each leg (1.0R total) due to correlation/gap risk after holiday.
+
+3) Monitor existing positions (ORCL, XLI, XOM, RSP/QQQ if executed)
+
+ORCL (Oracle)
+- What’s new: Mixed “capitulation/bottoming” takes + noted role in tech weakness commentary. Treat as high-beta-to-software sentiment.
+
+Trade Proposal B — ORCL downside hedge / structured recovery
+- Symbol: ORCL
+- Strategy (choose based on where ORCL is vs VWAP / 50DMA once validated):
+  Option 1 (if ORCL weak / below VWAP): Put debit spread (bearish)
+  - Buy 30–45 DTE ATM put / Sell ~5–7% OTM put
+  - Goal: protect against renewed software unwind.
+  Option 2 (if ORCL stabilizing / reclaiming key MAs): Call diagonal (bullish + IV-aware)
+  - Buy 90DTE slightly ITM call; Sell 21–30DTE OTM call against it
+  - Goal: participate in rebound while financing with short-dated premium.
+- Entry timing:
+  - Option 1: enter on failed VWAP retest + lower high on 5–15m.
+  - Option 2: enter only after VWAP reclaim + first pullback holds (higher low).
+- Risk/Reward:
+  - Defined risk for put spread; diagonal risk = long vega/long duration (manage by rolling short call).
+- Sizing:
+  - Hedge version: size so max loss ≈ 0.5–1.0% of portfolio.
+
+XLI (Industrials ETF)
+- Use as “soft landing / cyclicals” proxy. If breadth is real, XLI often participates.
+
+Trade Proposal C — XLI momentum continuation (defined risk)
+- Symbol: XLI
+- Strategy: Call debit spread (30–45 DTE)
+  - Buy ATM call / Sell ~3–4% OTM call
+- Entry timing:
+  - ORB(30): buy only if first 30-min high breaks AND price holds above VWAP on next 2–3 candles.
+- Risk/Reward:
+  - Target 40–60% of max profit; stop if XLI loses VWAP and fails to reclaim within 30 min.
+- Sizing:
+  - 0.5R initial; add 0.25R on successful VWAP retest.
+
+XOM (Exxon)
+- Catalyst watch: geopolitics (Hormuz / U.S.-Iran talks) can move crude intraday; XOM is a clean expression.
+
+Trade Proposal D — XOM catalyst-driven premium capture (if IV elevated)
+- Symbol: XOM
+- Strategy: Put credit spread (bullish, defined risk) OR call debit spread (momentum)
+  Option 1 (premium selling, preferred if IV is rich):
+  - Sell 30–45 DTE put spread ~10–15 delta short put; buy further OTM put
+  - Thesis: Energy headlines bid underlying; sell downside tail.
+  Option 2 (if breakout):
+  - Buy 21–30 DTE call spread (ATM / +3–5%) on clean breakout + volume.
+- Entry timing:
+  - Avoid first 15 minutes (headline whipsaw). Enter on trend confirmation (higher highs above VWAP).
+- Risk/Reward:
+  - Credit spread: take profits at 50–70% of credit; cut if short strike threatened (delta expands / closes below key support).
+- Sizing:
+  - Credit spread: keep max loss ≤ 0.75% portfolio given headline risk.
+
+4) IV levels for premium selling opportunities
+Without direct IV feed in this job, use this process today (fast manual validation):
+- Pull IV Rank/IV %ile on watchlist in broker (ORCL, XOM, SPY/QQQ, XLE, XLK).
+- Premium-selling candidates if:
+  - IV Rank > 40 AND no earnings within next ~10 trading days (unless explicitly trading earnings).
+  - Skew favorable (puts bid) → prefer put credit spreads on bullish underlyings.
+
+Trade Proposal E — Index premium sale (if IV elevated post-holiday)
+- Symbol: SPY or QQQ
+- Strategy: 0DTE/1DTE is not recommended for this workflow (too execution-dependent). Prefer 7–14 DTE defined-risk.
+  - Sell put credit spread (10–15 delta) when index holds above VWAP + morning low.
+- Risk controls:
+  - Max loss hard-capped via spread width; close if underlying breaks morning low and fails reclaim.
+- Sizing:
+  - Small: 0.25–0.5R (these can snowball fast in intraday breaks).
+
+5) Catalysts (news, earnings, economic data)
+- Geopolitics/oil: Strait of Hormuz / U.S.-Iran nuclear-talk headlines (potential intraday crude spikes).
+- Macro calendar: no definitive confirmation from reliable source in this run; treat 10:00–11:00 ET as typical window for secondary data / Fed speakers and expect “headline tape” sensitivity.
+Action: before entering midday positions, quickly verify today’s econ releases + any Fed speaker times in a reliable calendar (e.g., ForexFactory, Investing.com, WSJ/Morningstar).
+
+6) Midday trading setups (11:30–14:00 ET)
+
+Setup 1 — VWAP trend day continuation
+- Instruments: SPY, RSP, XLI
+- Rule:
+  - If price stays above VWAP all morning and pulls back to VWAP with declining volume → enter call spread (21–30 DTE) on the first higher-low.
+- Exit:
+  - Partial take at prior high; trail stop below VWAP.
+
+Setup 2 — Mean reversion (failed breakout)
+- Instruments: QQQ, XLK
+- Rule:
+  - If morning breakout fails (breaks high then loses VWAP and makes a lower high) → enter put spread (21–30 DTE) targeting VWAP-to-morning-low move.
+
+To validate immediately (checklist for Winnie)
+1) Confirm: RSP/SPY ratio direction today (higher high?) and QQQ relative weakness/strength.
+2) ORCL: where vs VWAP + 50DMA; choose Hedge (put spread) vs Recovery (diagonal).
+3) XOM/XLE: check crude headline tape + XOM IV Rank; pick credit spread vs momentum call spread.
+4) Avoid oversizing until first hour volatility settles.
+
+Deliverable format note
+- Strike selection intentionally expressed as delta/%OTM rules; finalize exact strikes using chain at time of entry.

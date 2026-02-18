@@ -1774,6 +1774,14 @@ private extension NodeAppModel {
                                 self.gatewayConnected = true
                                 self.screen.errorText = nil
                                 UserDefaults.standard.set(true, forKey: "gateway.autoconnect")
+
+                                // Auto-save gateway to the saved list for multi-gateway switching.
+                                GatewayListStore.autoSaveFromConnection(
+                                    stableID: stableID,
+                                    displayName: url.host ?? "gateway",
+                                    host: url.host ?? "",
+                                    port: url.port ?? (url.scheme == "wss" ? 443 : 18789),
+                                    useTLS: url.scheme == "wss")
                             }
                             let relayData = await MainActor.run {
                                 (

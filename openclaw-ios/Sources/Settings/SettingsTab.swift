@@ -246,6 +246,8 @@ struct SettingsTab: View {
                     }
                 }
 
+                SavedGatewayListView()
+
                 Section("Device") {
                     DisclosureGroup("Features") {
                         self.featureToggle(
