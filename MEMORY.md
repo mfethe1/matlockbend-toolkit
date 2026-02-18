@@ -88,6 +88,10 @@
 - Cross-agent review prevents blind spots — each agent checks the previous agent's output
 - Personality differences between agents are features, not bugs — specialize the vibe
 - WhatsApp spam incident taught channel discipline — gateway enforcement > social pressure
+- **Secret hygiene:** never commit tokens/keys to repo; keep in env/secrets manager; if exposure is suspected/confirmed, rotate immediately and scrub history if needed.
+- **memU search gotcha:** `/search` may require `query_embedding` (expected dimension ~1536); sending only `query` can 422; wrong vector dims can 500.
+- **Cron hash drift fix:** `ERR_MODULE_NOT_FOUND .../send-<oldhash>.js` is usually stale openclaw dist output; fix via `npm i -g openclaw@<current>` and/or gateway restart.
+- **Status freshness is a reliability primitive:** enforce an SLA (e.g., update lane status every ≤12h) and surface stale lanes in dashboard/alerts.
 
 ## Weekly Retro — 2026-02-15
 - First week online (Feb 13-15). Stood up all QA infrastructure in ~48h.

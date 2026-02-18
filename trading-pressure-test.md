@@ -254,3 +254,231 @@ class Engine:
 3. Add a tiny **API health ledger** (status, latency, parse_quality) and auto-degrade confidence to 0.35 for stale/unreliable layers.
 4. Build a correlation-checker process that correlates flow, macro, and sentiment scores over rolling windows to reduce false breakouts.
 5. Evaluate whether TradingView scanner can replace one high-cost universe query by acting as a pre-filter layer.
+
+---
+
+### Iteration 15 — CROSS-TOOL CORRELATION: lead/lag + divergence detector (2026-02-18 09:00 ET)
+**Focus:** Rotate from new tool discovery → **cross-tool correlation**. Goal: add *structure* to the stack so we can detect when layers are confirming vs. diverging, and make slow/weekly signals (COT positioning) usable as regime priors.
+
+#### 1) Real connectivity work (new source: CFTC COT via Socrata API)
+**Why this matters:** COT positioning is a proven *slow* positioning signal (esp. FX, rates, commodities, equity index futures). It’s free, weekly, and pairs well with faster layers (options flow, technical breaks) as a regime filter.
+
+**Discovery path:** CFTC Public Reporting Environment runs on Socrata; their public search API returns dataset ids.
+
+- Search endpoint (no auth):
+  - `https://publicreporting.cftc.gov/api/search/views.json?query=commitments%20of%20traders&limit=50`
+- Datasets found (via live Node JSON parse):
+  - `Legacy_All` → **`srt6-5q2f`**
+  - `Disaggregated_All` → **`rxbv-e226`**
+  - `TFF_All` → **`udgc-27he`**
+  - `CIT_All` → **`j83k-qyrd`**
+
+**Live data pull (✅ 200, no token):**
+- `https://publicreporting.cftc.gov/resource/srt6-5q2f.json?$limit=1`
+  - Returns structured JSON with fields like `market_and_exchange_names`, `report_date_as_yyyy_mm_dd`, `open_interest_all`, `noncomm_positions_long_all`, etc.
+
+Implementation-ready fetch (Python):
+```python
+import requests
+
+def fetch_cot_legacy(limit=5, market_like='BITCOIN'):
+    # Legacy_All dataset id: srt6-5q2f
+    url = 'https://publicreporting.cftc.gov/resource/srt6-5q2f.json'
+    params = {
+        '$limit': limit,
+        '$order': 'report_date_as_yyyy_mm_dd DESC',
+        '$where': f"upper(market_and_exchange_names) like '%{market_like.upper()}%'"
+    }
+    r = requests.get(url, params=params, timeout=15)
+    r.raise_for_status()
+    return r.json()
+
+rows = fetch_cot_legacy(limit=3, market_like='NASDAQ')
+print(rows[0]['market_and_exchange_names'], rows[0]['report_date_as_yyyy_mm_dd'])
+```
+
+#### 2) Free/cheap API gaps surfaced (actionable onboarding)
+1. **EIA Open Data API** (energy macro shock detector: crude inventories, gasoline demand, etc.)
+   - Endpoint is reachable but key-gated (✅ reachable / ❌ key missing):
+   - `https://api.eia.gov/v2/` → `{ "code": "API_KEY_MISSING" ... }`
+   - **Action:** register free key and add `EIA_API_KEY` to env; treat as macro layer feeding risk-on/off.
+2. **GDELT** (global news attention/sentiment) appears **network-timeout** from this environment (curl timed out). Might be ISP/DNS/firewall.
+   - **Action:** re-test from another network / via Firecrawl; if still blocked, deprioritize.
+3. **Brave web_search tool** currently fails (`SUBSCRIPTION_TOKEN_INVALID`).
+   - **Action:** fix gateway subscription token if we want automated web discovery to stay online.
+
+#### 3) Cross-tool correlation design (concrete, tradable)
+**Problem:** a composite score is necessary but not sufficient—alpha comes from *when* independent layers converge and *when* they diverge.
+
+**Solution:** Maintain a rolling “signal ledger” and compute:
+- **Layer correlation** (are flow + technical + sentiment moving together?)
+- **Lead/lag** (does COT or insider lead price moves by 1–4 weeks?)
+- **Divergence alerts** (price breaks out but positioning/sentiment is fading → lower conviction / fade setup)
+
+##### A) Rolling correlation + divergence detector (Python, minimal dependencies)
+```python
+import pandas as pd
+
+def corr_and_divergence(df: pd.DataFrame, window=30):
+    """df columns: ['ret_1d','flow','sentiment','macro','technical','cot']"""
+    corr = df[['flow','sentiment','macro','technical','cot','ret_1d']].rolling(window).corr()
+
+    # Example divergence: technical breakout but flow + sentiment negative
+    latest = df.iloc[-1]
+    div = (latest['technical'] > 0.6) and (latest['flow'] < -0.2) and (latest['sentiment'] < -0.2)
+
+    # Agreement score (vote-based) to gate regime flips
+    votes = sum(1 if latest[c] > 0 else -1 if latest[c] < 0 else 0 for c in ['flow','sentiment','macro','technical','cot'])
+    agreement = abs(votes) / 5.0
+
+    return {
+        'latest_agreement': agreement,
+        'divergence_flag': bool(div),
+        'corr_tail': corr.tail(1).to_dict()
+    }
+```
+
+##### B) Use COT as *slow regime prior* + fast confirmation layers
+- **COT layer (weekly):** convert net spec length to z-score by market; map to score -1..+1.
+- **Fast confirmers (daily/intraday):** options flow bias, technical breakout, funding skew.
+
+Rule template:
+- If **COT extreme long** (z > +1.5) and **fast layers turn negative** → look for mean reversion / avoid chasing.
+- If **COT extreme short** (z < -1.5) and **fast layers turn positive** → high-conviction reversal entry.
+
+#### 4) New signal-stacking strategies (correlation-aware)
+**Stack C (COT reversal + flow confirmation + breakout):**
+- Universe: index futures proxies (SPX/NDX/RTY), FX, energy, metals.
+- Conditions:
+  1) `cot_z <= -1.5` (extreme short positioning)
+  2) `flow_score >= +0.4` (bullish positioning in options / derivatives)
+  3) `technical_breakout == True` (e.g., 20D high with volume expansion)
+- Entry: on breakout close; Size = `base * (1 + 0.5*agreement)`; cap 1.5x.
+- Risk off: if `divergence_flag` triggers within next 48h.
+
+**Stack D (Divergence fade):**
+- If price/technical goes strongly positive but (flow + sentiment) are negative for 2 consecutive reads → either no-trade or short-term fade with tight stops.
+
+#### 5) Next iteration priorities
+1. Add **CFTC COT module** into `master_signal_composite.py` as a weekly-updating layer (TTL ~ 10 days) with confidence scaled to data age.
+2. Implement a lightweight `signal_ledger.csv` (timestamped layer outputs) + nightly job to compute rolling corr + divergence stats.
+3. Onboard **EIA API key** and add 1–2 energy macro shock features (WTI inventories surprise, gasoline demand).
+4. Decide whether to treat the correlation output as:
+   - a) separate “meta-layer” (recommended), or
+   - b) direct weight-shifter on the composite.
+
+---
+
+### Iteration 16 — STRATEGY SYNTHESIS: tradeable playbooks + execution gates (2026-02-18 11:00 ET)
+**Focus:** Rotate from cross-tool correlation → **strategy synthesis**. Goal: convert the multi-layer engine into a small set of *explicit playbooks* with crisp triggers, regime gates, and position sizing rules.
+
+#### 1) Real connectivity / data-quality checks (what is actually usable right now)
+**CFTC COT (✅ stable):** verified all major COT datasets return JSON.
+- Disaggregated_All (id `rxbv-e226`): `https://publicreporting.cftc.gov/resource/rxbv-e226.json?$limit=1` ✅
+- TFF_All (id `udgc-27he`): `https://publicreporting.cftc.gov/resource/udgc-27he.json?$limit=1` ✅
+- CIT_All (id `j83k-qyrd`): `https://publicreporting.cftc.gov/resource/j83k-qyrd.json?$limit=1` ✅
+
+**Stooq EOD (✅ free, no key):** usable as a low-cost historical fallback.
+- Example (SPY daily CSV): `https://stooq.com/q/l/?s=spy.us&i=d` ✅
+  - Returned line example: `SPY.US,20260218,164544,684.02,688.52,682.83,688.165,16905948,`
+
+**SEC endpoints (⚠️ degraded today):** previously-open endpoints appear to be failing in this runtime.
+- `https://data.sec.gov/api/xbrl/companyfacts/...` returned 403 MissingAuthenticationTokenException.
+- `https://efts.sec.gov/LATEST/search-index?...` returned “Internal server error”.
+**Interpretation:** treat SEC as *non-blocking* until we re-validate from a different network/runtime.
+
+**FRED validation (works when key is correct):** confirming the API rejects malformed keys (expected).
+
+#### 2) Strategy synthesis: 4 canonical playbooks (implemented-ready rules)
+Each playbook uses: **Regime Gate → Setup Trigger → Confirmation Stack → Execution Guardrails → Exit/Fail-safe**.
+
+##### Playbook 1 — "Positioning Reversal Breakout" (COT extreme + technical breakout + flow confirm)
+**Why it works:** slow positioning extremes create asymmetry; fast layers time the entry.
+- Universe: SPY/QQQ/IWM proxies + liquid futures-linked ETFs + major FX/commodities ETFs.
+- Regime prior (weekly):
+  - `cot_z <= -1.5` (specs extreme short) → bullish prior
+  - `cot_z >= +1.5` (specs extreme long) → bearish prior
+- Trigger (daily): 20D high breakout (bullish) / 20D low breakdown (bearish)
+- Confirmations (need 2 of 3):
+  1) options/derivs positioning bias (`flow_score >= +0.35`)
+  2) technical momentum (`rsi_14 > 55` for long; `<45` for short)
+  3) breadth proxy (TradingView scanner % above 50DMA if available)
+- Execution guard:
+  - Market open check (session open) and avoid first 5 minutes if slippage spikes.
+- Exit:
+  - 1R stop; take 1/2 off at 1.5R; trail remainder on 10D low/high.
+
+##### Playbook 2 — "Divergence Fade" (breakout w/o sponsorship)
+**Why it works:** avoids chasing breakouts driven by liquidity/short-term mechanics.
+- Setup:
+  - `technical_score > 0.70` (breakout)
+  - AND `flow_score < -0.15`
+  - AND `sentiment_score < -0.15` for 2 consecutive reads
+- Action:
+  - Either **no-trade** (default) or small fade (0.25–0.50x) with tight stop.
+- Exit:
+  - Cover at mean reversion to VWAP/20EMA or stop if breakout holds for 2 closes.
+
+##### Playbook 3 — "Macro Shock Filter + Trend Follow" (EIA/FRED macro turns into risk throttle)
+**Why it works:** macro doesn’t pick direction well intraday, but it *does* change payoff distributions.
+- Macro risk throttle:
+  - If macro composite < -0.30 → cap size at 0.5x and require 3/3 confirmations for longs.
+  - If macro composite > +0.30 → allow 1.25–1.5x with 2/3 confirmations.
+- Signals (daily): trend template (price > 50DMA and 20DMA > 50DMA) + vol compression breakout.
+- Note: EIA API key still missing; once onboarded, add crude inventory surprise and gasoline demand as shock detectors.
+
+##### Playbook 4 — "Volatility Regime Switch" (ORATS vol + price trend = structure selection)
+**Why it works:** the same directional view should be expressed differently depending on IV regime.
+- Inputs:
+  - ORATS IV rank / percentile (or Massive options snapshot) + realized vol proxy
+- Rules:
+  - If IV rank high (>70): prefer defined-risk credit/neutral structures, smaller delta.
+  - If IV rank low (<30): prefer long optionality / directional trend structures.
+- Entry:
+  - Only when technical+flow agreement ≥ 0.60.
+
+#### 3) Integration pattern: playbook router (code skeleton)
+```python
+from dataclasses import dataclass
+
+@dataclass
+class Snapshot:
+    symbol: str
+    technical: float   # -1..+1
+    flow: float        # -1..+1
+    sentiment: float   # -1..+1
+    macro: float       # -1..+1
+    cot_z: float | None
+    iv_rank: float | None
+
+
+def pick_playbook(s: Snapshot):
+    # Slow prior
+    cot_extreme_short = (s.cot_z is not None) and (s.cot_z <= -1.5)
+    cot_extreme_long  = (s.cot_z is not None) and (s.cot_z >=  1.5)
+
+    # Divergence guard
+    divergence = (s.technical > 0.7) and (s.flow < -0.15) and (s.sentiment < -0.15)
+    if divergence:
+        return "divergence_fade"
+
+    if cot_extreme_short or cot_extreme_long:
+        return "positioning_reversal_breakout"
+
+    if (s.iv_rank is not None) and (s.iv_rank > 70 or s.iv_rank < 30):
+        return "vol_regime_switch"
+
+    return "macro_shock_trend"  # default
+```
+
+#### 4) Free/cheap alpha APIs identified/validated this iteration
+- **CFTC COT via Socrata** (FREE): positioning extremes + slow priors.
+- **Stooq CSV** (FREE): easy historical price series for backtests / sanity checks.
+- **EIA Open Data** (FREE key required): energy macro shocks.
+
+#### 5) Next iteration priorities
+1. Implement **COT z-score normalization** per contract and integrate into `master_signal_composite.py` (weekly TTL).
+2. Add **playbook router** + output a *named strategy* in daily Telegram brief (not just composite score).
+3. Fix/replace **SEC layer** (endpoints failing today) — either via alternate SEC endpoints or FMP SEC filings module.
+4. Repair `web_search` subscription token so automated API discovery is back online.
+

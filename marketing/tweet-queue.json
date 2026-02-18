@@ -25,9 +25,11 @@
   },
   {
     "id": 4,
-    "text": "The gap between \"cool AI demo\" and \"production AI system\" is about 10x more work than most people think.\n\nThat 10x gap?\n\nError handling. Auth. Audit trails. Monitoring. Failover. Rate limiting. Access control. Compliance.\n\nThat gap is where we live. \ud83e\uddec\n\nprotelynx.ai",
-    "posted": false,
-    "scheduled": "2026-02-18T14:00:00"
+    "text": "The gap between \"cool AI demo\" and \"production AI system\" is about 10x more work than most people think.\n\nThat 10x gap?\n\nError handling. Auth. Audit trails. Monitoring. Failover. Rate limiting. Access control. Compliance.\n\nThat gap is where we live. \ud83e\uddea\n\nprotelynx.ai",
+    "posted": true,
+    "scheduled": "2026-02-18T14:00:00",
+    "posted_at": "2026-02-18T09:08:33-05:00",
+    "tweet_id": "2024123856068223370"
   },
   {
     "id": 5,

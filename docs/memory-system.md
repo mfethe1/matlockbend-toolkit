@@ -52,6 +52,7 @@ Reference docs:
 - **Event-sourced memory**: store raw events append-only; derive summaries/facts asynchronously.
 - **Write-ahead log for delegation**: every spawned task writes a `task_started` + `task_done` memory record with a stable task id.
 - **Memory assertions**: allow agents to store `assertion` items that can be contradicted later (track confidence + provenance).
+- **Retrieval optimization idea:** add a **composite ANN+metadata index strategy** on memU: create a 1536-dim `vector_cosine_ops` index for `embedding` with `ivfflat` (or `hnsw`) and separate B-tree/GIN indexes on `agent_id`, `scope`, `memory_type`, and `tags`. Use strict metadata filter (agent/scope/type) before ANN query to cut candidate set and stabilize recall latency under mixed-tenant load.
 
 ## QA: proof-first gate
 A handoff is only valid if it includes:
