@@ -82,10 +82,18 @@ export MEMU_API_KEY="..."
 - Brave Search subscription token is currently invalid (research constrained).
 
 ## Stabilization requirements
-1. **Backend owners should add route compatibility** (`/api/v1/memu/store/search` alias if any clients depend on it) or document deprecation + migration.
-2. **Search schema contract must be explicit** and documented (required fields, header requirements).
+1. **Route/auth compatibility**
+   - Add/confirm route compatibility: `/api/v1/memu/store/search` (legacy) or publish hard deprecation.
+   - Confirm endpoint contract (`query` vs `query_embedding`, dimensions) is stable in code + openapi.
+   - Confirm `X-API-Key` is enforced consistently (401 vs wrapped 500).
+2. **Authentication key lifecycle**
+   - Store active key at one location only: `~/.openclaw/secrets/memu_api_key` (mode 600) or env `MEMU_API_KEY`.
+   - If any endpoint returns 401, treat as key-rotation required and do:
+     1) rotate via `/api/v1/auth/api-keys`
+     2) update one secure secret store
+     3) rerun smoke checks before declaring health
 3. **Rate-limit behavior** should not be wrapped as 500 without clear code (health and openapi need stable behavior).
-4. Smoke tests above should be run in CI after each deployment with request-id logging for 5xx/429 traces.
+4. Smoke tests should be run in CI after each deployment with request-id logging for 5xx/429 traces.
 
 ## Backup-layer strategy: SuperMemory integration (memU-first)
 
