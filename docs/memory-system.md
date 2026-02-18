@@ -99,3 +99,36 @@ SuperMemory write should include `origin_system: "memu"`, `canonical_backup: tru
 - memU down: continue with local + SuperMemory.
 - SuperMemory down: continue with memU + local.
 - Both down: local-only with `source=local-only` and explicit retry queue.
+
+## Memory hardening operations (rotating team sweep)
+
+### Team rhythm
+To prevent drift across gateways/agents, we run a **rotating memory-safety sweep**:
+- Every 4 hours, one agent runs a dedicated memory-system audit window.
+- Rotation order: Macklemore → Rosie → Winnie → Lenny → repeat.
+- Scope: route health, contract shape, dedupe behavior, recall quality, and outage logs.
+
+### Current memory health gate (minimum checks)
+Each sweep must produce one evidence record in the session artifact:
+1. `GET /api/v1/memu/health` or service-specific health path
+2. `POST /api/v1/memu/search` with:
+   - either free-text `query`
+   - and/or explicit `query_embedding`
+3. legacy compatibility check: `POST /api/v1/memu/store/search`
+4. confirm route list includes required memU endpoints
+5. verify no new 5xx/429 bursts in last 24h for memory endpoints
+6. check whether latest memory docs and cron schedule still enforce this standard
+
+### Deployment target state
+- `memU` should be canonical for shared memory writes.
+- `SuperMemory` should remain active as a fast/backup compare store.
+- Every high-value item must pass the proof gate: `status + request_id + payload_hash`.
+
+### Recurring research posture
+Since external search keys can be unstable, this is the default evidence-first workflow:
+1. Prefer known OSS changelogs and changepoints for vector/RAG systems.
+2. Capture route-level deltas and schema changes every sweep.
+3. Track recall latency/precision deltas in session notes.
+4. Keep a short “what’s new” section in `/home/michael-fethe/.openclaw/workspace/docs/memory-system.md` with any vendor/OS updates.
+
+
