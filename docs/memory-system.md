@@ -56,9 +56,12 @@ export MEMU_API_KEY="..."
 
 ## Current known issues (as of 2026-02-18)
 - `GET /api/v1/memu/health` works and route discovery shows `GET/PUT /api/v1/memu/memories` and `POST /api/v1/memu/search`.
-- `POST /api/v1/memu/store` and `POST /api/v1/memu/search` contract are incorrect assumptions for current deployed API.
-- `POST /api/v1/memu/search` appears to require `query_embedding` payload per validation path.
-- Route compatibility risk: older `/api/v1/memu/store/search` may be expected by clients but is not consistently available.
+- Local smoke test is currently **blocked** if `MEMU_API_KEY` is not set (by design). This prevents us from producing proof tuples from cron without secrets injection.
+- `POST /api/v1/memu/store` and some older `POST /api/v1/memu/search` assumptions are incorrect for the current deployed API.
+- `POST /api/v1/memu/search` currently requires `query_embedding` payload (sending `query` alone returns 422).
+- Search with short embeddings (e.g., `[0.1,0.2,0.3]`) returns 500 because vector dimension must be 1536 in current backend (`DBAPIError different vector dimensions 1536 and 3`).
+- Route compatibility risk: older `/api/v1/memu/store/search` may be expected by clients; compatibility shim exists in patched backend but path stability still needs deployment verification.
+- `PUT /api/v1/memu/memories` writes are currently intermittent (timeouts) under live traffic.
 - Brave Search subscription token is currently invalid (research constrained).
 
 ## Stabilization requirements
