@@ -38,15 +38,32 @@ probe GET /api/v1/health
 probe GET /api/openapi.json
 
 echo "[memU discovery]"
-probe GET /api/v1/memu/health
-probe GET /api/v1/memu/memories
-probe PUT /api/v1/memu/memories -d '{"title":"smoketest","content":"smoketest","kind":"fact"}'
-probe DELETE /api/v1/memu/memories/does_not_exist
 
-probe GET /api/v1/memu/search
-probe POST /api/v1/memu/search '{"query":"memu_smoketest"}'
-probe POST /api/v1/memu/search '{"query_embedding":[0.1,0.2,0.3],"top_k":5}'
-probe GET /api/v1/memu/store/search
-probe POST /api/v1/memu/store/search '{"query_embedding":[0.1,0.2,0.3],"top_k":5}'
+# memU upstream contract (see memu-oss/README.md + memu/api.py):
+#   GET  /health
+#   POST /memories
+#   POST /search
+#   POST /chat
+# Some deployments may be reverse-proxied behind a prefix like /api/v1/memu.
+# This smoketest tries both and reports which contract is live.
 
-echo "\nNOTE: script validates HTTP contract + headers/body requirements, and reports where routes/contract drift exists."
+STAMP="$(date -u +%Y%m%dT%H%M%SZ)"
+CONTENT="memu_smoketest ${STAMP}"
+CREATE_BODY=$(printf '{"content":%q,"memory_type":"fact","agent_id":"smoketest","metadata":{"topic":"memu","scope":"ops","stamp":%q}}' "$CONTENT" "$STAMP")
+SEARCH_BODY=$(printf '{"query":%q,"limit":3}' "${CONTENT}")
+
+try_contract() {
+  local prefix="$1"  # "" or "/api/v1/memu"
+  echo "\n== contract prefix: ${prefix:-/} =="
+
+  probe GET "${prefix}/health"
+  probe POST "${prefix}/memories" "$CREATE_BODY"
+  probe POST "${prefix}/search" "$SEARCH_BODY"
+  # /chat requires LLM keys in some deployments; probe existence only
+  probe POST "${prefix}/chat" '{"question":"ping","agent_id":null}'
+}
+
+try_contract ""
+try_contract "/api/v1/memu"
+
+echo "\nNOTE: Canonical memU endpoints are /health, /memories, /search, /chat (no /store). If prefixed routes work, a proxy/router is rewriting paths."

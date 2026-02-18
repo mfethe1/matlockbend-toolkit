@@ -1,0 +1,19 @@
+{
+  "agent": "lenny",
+  "timestamp": "2026-02-18T01:30:00-05:00",
+  "status": "yellow",
+  "current_task": "Dashboard status writer (cron)",
+  "blockers": [
+    "EDrive mount hanging — cannot write to /Volumes/Edrive/Projects/agent-coordination/status/lenny.json"
+  ],
+  "cron_health": {
+    "total_jobs": 20,
+    "consecutive_errors": {
+      "Daily Reliability Scan": 1,
+      "Weekly Marketing Strategy Review": 1
+    },
+    "max_consecutive_errors": 1,
+    "summary": "No job above 1 consecutive error. Two jobs at 1 error (Reliability Scan, Weekly Marketing Strategy Review — both ERR_MODULE_NOT_FOUND from prior gateway issue). All other jobs healthy at 0 errors."
+  },
+  "notes": "EDrive mount unresponsive (commands hang/SIGKILL). Status written to local workspace fallback. Will resume writing to coordination root when mount recovers."
+}

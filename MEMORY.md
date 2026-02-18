@@ -82,6 +82,7 @@
 
 ## Lessons Learned
 - google-antigravity thinking model causes signature errors in conversation history
+- **memU API contract (canonical):** `GET /health`, `POST /memories`, `POST /search`, `POST /chat` (no `/store` endpoint). If deployed behind `/api/v1/memu`, that must be a reverse-proxy rewrite.
 - If `memory_search`/`memory_get` semantic tools fail due to missing provider keys, **fallback to direct file reads** (`memory/YYYY-MM-DD.md`, `MEMORY.md`) and log the auth/config gap as a tooling blocker to fix later.
 - Always check existing Tailscale status before asking for auth keys
 - /Volumes/Edrive IS accessible from Linux host (was wrong initially — it's mounted)
