@@ -69,11 +69,8 @@
 - Trading Pressure Test: every 2 hours
 
 ## Twilio
-- Account SID: ACa833891b8048e8f5c86553364c8cc792
-- Auth Token: f2655aad9c805633950a8b7082c9cf75
-- API Key SID: SKaefb8142ed97529b72e64fa1f63e5ec7
-- API Key Secret: WXRJWisZZqM0wonqi1WXHrB1pbBOeLbl
 - Phone Number: +13152734843
+- **Credentials:** stored outside git (env vars / secrets manager). Do not paste tokens into MEMORY.md.
 
 ## Active Blockers
 - memU endpoints: **partially deployed / drifting** — `GET /api/v1/memu/health` returns 200 with memU key, but `POST /api/v1/memu/store` returns 404 (route mismatch or deployment drift). Can't rely on shared memory until store/search are restored.

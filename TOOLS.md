@@ -37,33 +37,26 @@ Skills are shared. Your setup is yours. Keeping them apart means you can update 
 
 ### JiraFlow API (Production)
 - Base URL: https://api-production-86f5.up.railway.app
-- API Key: jf_pPgeMffoYxd70r2gip6m_k0FmRb4Z119_-AREw_IuQA
 - Auth Header: X-API-Key
+- **API Key:** store outside git (env var `JIRAFLOW_API_KEY` or a local secrets file). Do not paste here.
 - User: agents@protelynx.ai (org: Protelynx)
-- Access Token (expires): stored in memory, regenerate via /api/v1/auth/login
-- Refresh Token: stored in memory
+- Access Token (expires): stored in secrets manager; regenerate via /api/v1/auth/login
+- Refresh Token: stored in secrets manager
 
 ### Google Ads API
 - Client ID: 500451770787-9v2mg98r0baj3v8vgsfrgpjsqfb7qk05.apps.googleusercontent.com
-- Client Secret: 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
 - Developer Token: 73mNZhVaR1yoUpOLTEZe0Q
 - Status: Test mode
 - Gtag ID: AW-17716841198
 - Customer ID: 442-069-3646
-- Refresh Token: 1//01N8omPg1DCHOCgYIARAAGAESNwF-L9Ir1R-Ovw-qM_I-6-4VEjnQkUGYA-jgsnEiSh455rO5pELRdlDU78N1pX1DOUCT-wmiX54
+- **Client Secret / Refresh Token:** store outside git (env vars `GOOGLE_ADS_CLIENT_SECRET`, `GOOGLE_ADS_REFRESH_TOKEN`). Do not paste here.
 
 ### X/Twitter API
-- Bearer Token: AAAAAAAAAAAAAAAAAAAAAJgz7gEAAAAAGhARDSQZDnC4lzlaGKSESttXpIQ%3Dy78WbanLgz98aIB3QLOcaV8kwPNCmuJEPKoG9tnhggL3RAXICd
-- API Key (old, read-only): ohG81W0nvWlP8ProoO288RzDQ
-- API Secret (old, read-only): THfluw36ttteJlMcsFP0ZNwPC0xwXsPlOSBNTow3FOmeSLJVMY
-- Consumer Key (OAuth 1.0a, read+write): JO4W83UvzVGpQgU1uCBL2MBhF
-- Consumer Secret (OAuth 1.0a, read+write): xGUOxKsGTFcdiKZ80wWZ4IMfQMdaVR9iRLo8V4xQY32lZjI9QB
-- Access Token: 1931415117490495488-jDfuxsAB9C5tW5kVEa5tQmQuolsp78
-- Access Token Secret: jzZIISyjKwES2kmls1J5p5h79CiVZHnQOJ2I3D3RqGr7W
-- OAuth 2.0 Client ID: am1YSUI0QnFnc284VVU1emc1OXM6MTpjaQ
-- OAuth 2.0 Client Secret: Eob98rPPn71VUoYfI8H2ZasWB-udJCEonLEh8e1MUSzQaYmpmP
-- OAuth 2.0 Access Token: c2JuOFcyMm1MZ3BTUC1BNXQwdU1ENGE4QlVIY2xXUzJGMTFNV2U1YWhPYmxJOjE3NzEyMDk4NDczNTM6MTowOmF0OjE
-- OAuth 2.0 Refresh Token: b3NQSm5mM3lEelZ1STJ1ZFhseG1uWE8xejU4NGZjQ1N0N01ZSkZlRk9BUE5COjE3NzEyMDk4NDczNTQ6MToxOnJ0OjE
+- Account: @protelynx
+- **All tokens/secrets:** store outside git (env vars or local secrets file). Do not paste here.
+- Notes:
+  - Free tier — CANNOT post via API. Need Basic plan ($200/mo) to unlock.
+  - OAuth 2.0 Access Token is auto-refreshed by scripts when configured.
 
 ### ORATS (Options Research & Technology Services)
 - API Key: d45fad1e-06d6-4d76-85ab-b03b94666c95
@@ -106,26 +99,20 @@ Skills are shared. Your setup is yours. Keeping them apart means you can update 
 - Coverage: stocks, options, crypto, forex, indices (OHLC, snapshots, trades, quotes, flat files)
 
 ### Cloudflare DNS
-- **Fermware.io Zone Token:** eqoL00-WMdDvRYbepq_XQabTnB0YbIfrJNR9hGZq
-- **All Zones Token:** vs8saBwHO_tyWQ7JUIkxT8aaq1HwvJgtyb537oZS
-- **Edit API Keys Token:** Tglt0A8rfCE6j5i68gve-HDi8hcD322IAWb-_RvX
 - **API Base:** https://api.cloudflare.com/client/v4
 - **Auth Header:** `Authorization: Bearer <token>`
-- **Usage:** All Zones token for listing zones + editing DNS across all domains
+- **Tokens:** stored outside git (env var `CLOUDFLARE_TOKEN` or local secrets file). Do not paste here.
 - **Zone IDs:**
   - fermware.io: a2d7d0becf7987fc7320f33f0356eaa3
   - issueflow.ai: 1572196e9020dc6d97908c23f1a9d26a
   - protelynx.ai: 808c6eefecaeb2eaf1ec119bd5e9f7d0
 
 ### AudioPod
-- API Key: ap_TmtAV5xQ93yUHUX-BF5ZjRCKZAgFnRdPHkva_CUryn0
+- **API Key:** stored outside git (env var `AUDIOPOD_API_KEY`). Do not paste here.
 
 ### Twilio
-- Account SID: ACa833891b8048e8f5c86553364c8cc792
-- Auth Token: f2655aad9c805633950a8b7082c9cf75
-- API Key SID: SKaefb8142ed97529b72e64fa1f63e5ec7
-- API Key Secret: WXRJWisZZqM0wonqi1WXHrB1pbBOeLbl
 - Phone Number: +13152734843
+- **Credentials:** stored outside git (env vars / secrets manager). Do not paste here.
 
 ---
 

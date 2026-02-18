@@ -1,1 +1,18 @@
+# Dependencies / build
 antfarm/
+node_modules/
+**/node_modules/
+
+# Local secrets
+.env
+.env.*
+**/.env
+**/.env.*
+.secrets/
+**/.secrets/
+*.pem
+*.key
+
+# Local-only credential notes (use these instead of committing secrets)
+*CREDENTIALS.local.md
+*SECRETS.local.md
