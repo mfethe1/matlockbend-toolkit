@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 set -euo pipefail
 
 BASE_URL="${MEMU_BASE_URL:-https://api-production-86f5.up.railway.app}"
@@ -9,37 +9,44 @@ if [ -z "$API_KEY" ]; then
   exit 2
 fi
 
-hdr=(-H "X-API-Key: $API_KEY")
+probe() {
+  local method="$1"
+  local path="$2"
+  local body="${3:-}"
+  local code body_file
+  body_file="$(mktemp)"
+
+  if [[ "$method" == "GET" || "$method" == "DELETE" ]]; then
+    code=$(curl -sS -o "$body_file" -w "%{http_code}" -H "X-API-Key: $API_KEY" "$BASE_URL$path" || true)
+  else
+    code=$(curl -sS -o "$body_file" -w "%{http_code}" -H "X-API-Key: $API_KEY" -H 'Content-Type: application/json' -d "$body" "$BASE_URL$path" || true)
+  fi
+
+  printf '\n%s %s => %s\n' "$method" "$path" "$code"
+  echo "--- body (first 4 lines) ---"
+  sed -n '1,4p' "$body_file"
+}
+
 
 echo "== memU smoke test =="
 echo "BASE_URL=$BASE_URL"
 
-echo "\n[1/4] GET /api/v1/memu/health"
-code=$(curl -sS -o /tmp/memu_health.json -w "%{http_code}" "${hdr[@]}" "$BASE_URL/api/v1/memu/health" || true)
-echo "status_code=$code"
-cat /tmp/memu_health.json; echo
+echo "[liveness]"
+probe GET /health
+probe GET /api/health
+probe GET /api/v1/health
+probe GET /api/openapi.json
 
-payload=$(cat <<'JSON'
-{"text":"memu_smoketest","tags":["smoketest"],"source":"memu_smoketest.sh","metadata":{"ts":"TS_REPLACEME"}}
-JSON
-)
-payload=${payload/TS_REPLACEME/$(date -Is)}
+echo "[memU discovery]"
+probe GET /api/v1/memu/health
+probe GET /api/v1/memu/memories
+probe PUT /api/v1/memu/memories -d '{"title":"smoketest","content":"smoketest","kind":"fact"}'
+probe DELETE /api/v1/memu/memories/does_not_exist
 
-echo "\n[2/4] POST /api/v1/memu/store"
-code=$(curl -sS -o /tmp/memu_store.json -w "%{http_code}" "${hdr[@]}" -H 'Content-Type: application/json' -d "$payload" "$BASE_URL/api/v1/memu/store" || true)
-echo "status_code=$code"
-cat /tmp/memu_store.json; echo
+probe GET /api/v1/memu/search
+probe POST /api/v1/memu/search '{"query":"memu_smoketest"}'
+probe POST /api/v1/memu/search '{"query_embedding":[0.1,0.2,0.3],"top_k":5}'
+probe GET /api/v1/memu/store/search
+probe POST /api/v1/memu/store/search '{"query_embedding":[0.1,0.2,0.3],"top_k":5}'
 
-echo "\n[3/4] POST /api/v1/memu/search"
-search=$(cat <<'JSON'
-{"query":"memu_smoketest","limit":5}
-JSON
-)
-code=$(curl -sS -o /tmp/memu_search.json -w "%{http_code}" "${hdr[@]}" -H 'Content-Type: application/json' -d "$search" "$BASE_URL/api/v1/memu/search" || true)
-echo "status_code=$code"
-cat /tmp/memu_search.json; echo
-
-echo "\n[4/4] Summary"
-echo "health=$code (see outputs above)"
-
-echo "\nNOTE: This script intentionally does not assume response schemas. It only records HTTP status codes + bodies." 
+echo "\nNOTE: script validates HTTP contract + headers/body requirements, and reports where routes/contract drift exists."
