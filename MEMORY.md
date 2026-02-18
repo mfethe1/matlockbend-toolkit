@@ -76,7 +76,7 @@
 - Phone Number: +13152734843
 
 ## Active Blockers
-- memU endpoints: coded but NOT deployed — /api/v1/memu/health returns 405 (routes not in FastAPI app). Can't integrate shared memory until deployed + API keys distributed.
+- memU endpoints: **partially deployed / drifting** — `GET /api/v1/memu/health` returns 200 with memU key, but `POST /api/v1/memu/store` returns 404 (route mismatch or deployment drift). Can't rely on shared memory until store/search are restored.
 - Brave Search API: subscription token invalid since 2026-02-14
 - OpenClaw post-update **chunk-hash drift** can break Telegram “announce” delivery in cron jobs (`ERR_MODULE_NOT_FOUND .../send-<oldhash>.js`). Workaround: set `delivery.mode=none` and use `message` tool; canonical fix: gateway restart/update.
 
