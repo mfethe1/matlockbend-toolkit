@@ -48,13 +48,15 @@ async def memorize_text(*, user_id: str, text: str, metadata: Optional[Dict[str,
         return r.json()
 
 
-async def retrieve(*, user_id: str, query: str, k: int = 8) -> List[Dict[str, Any]]:
-    """Retrieve memories via JiraFlow HTTPS endpoint (local-safe)."""
+async def retrieve(*, user_id: str, query: str, k: int = 8, agent_id: str = None) -> List[Dict[str, Any]]:
+    """Retrieve memories via text search (no embeddings needed)."""
     import httpx
 
-    url = f"{get_base_url()}/api/v1/memu/search"
+    url = f"{get_base_url()}/api/v1/memu/search-text"
     headers = {"x-api-key": get_api_key()}
-    payload = {"query": query, "k": k, "metadata": {"user_id": user_id}}
+    payload: Dict[str, Any] = {"query": query, "limit": k}
+    if agent_id:
+        payload["agent_id"] = agent_id
 
     async with httpx.AsyncClient(timeout=15) as client:
         r = await client.post(url, json=payload, headers=headers)
