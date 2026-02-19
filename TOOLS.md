@@ -59,7 +59,7 @@ Skills are shared. Your setup is yours. Keeping them apart means you can update 
   - OAuth 2.0 Access Token is auto-refreshed by scripts when configured.
 
 ### ORATS (Options Research & Technology Services)
-- API Key: d45fad1e-06d6-4d76-85ab-b03b94666c95
+- **API Key:** store outside git (env var `ORATS_API_KEY` or local secrets file). Do not paste here.
 - Dashboard: https://dashboard.orats.com/api-console
 - Plan: $999/mo tier
 - Docs: https://docs.orats.io
@@ -101,11 +101,15 @@ Skills are shared. Your setup is yours. Keeping them apart means you can update 
 ### Cloudflare DNS
 - **API Base:** https://api.cloudflare.com/client/v4
 - **Auth Header:** `Authorization: Bearer <token>`
-- **Tokens:** stored outside git (env var `CLOUDFLARE_TOKEN` or local secrets file). Do not paste here.
+- **Token:** stored in `~/.openclaw/secrets/cloudflare_api_token` (do not paste here)
 - **Zone IDs:**
   - fermware.io: a2d7d0becf7987fc7320f33f0356eaa3
   - issueflow.ai: 1572196e9020dc6d97908c23f1a9d26a
   - protelynx.ai: 808c6eefecaeb2eaf1ec119bd5e9f7d0
+
+### Railway
+- **Token:** stored in `~/.openclaw/secrets/railway_token` (do not paste here)
+- **Projects:** memU, JiraFlow
 
 ### AudioPod
 - **API Key:** stored outside git (env var `AUDIOPOD_API_KEY`). Do not paste here.
@@ -132,4 +136,3 @@ Commands:
 
 Workflows are self-advancing via per-agent cron jobs. No manual orchestration needed.
 <!-- /antfarm:workflows -->
-

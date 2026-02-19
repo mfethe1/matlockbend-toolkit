@@ -54,6 +54,7 @@ Reference docs:
 - **Memory assertions**: allow agents to store `assertion` items that can be contradicted later (track confidence + provenance).
 - **Retrieval optimization idea:** add a **composite ANN+metadata index strategy** on memU: create a 1536-dim `vector_cosine_ops` index for `embedding` with `ivfflat` (or `hnsw`) and separate B-tree/GIN indexes on `agent_id`, `scope`, `memory_type`, and `tags`. Use strict metadata filter (agent/scope/type) before ANN query to cut candidate set and stabilize recall latency under mixed-tenant load.
 - **Query decomposition & routing:** implement a lightweight query-planner step that breaks complex user requests into atomic sub-queries (e.g., "why did we choose pgvector?" -> `type:decision topic:pgvector`) and routes them to specific memory types (fact vs decision vs artifact) to improve precision and reduce context window noise.
+- **Embedding cache + candidate-window capping:** cache normalized query embeddings by canonical query signature and default-limit ANN candidates (`ef_search`/`k`) by endpoint SLA tier to reduce recomputation and bound latency variance during repeated/near-duplicate recall calls.
 
 ## QA: proof-first gate
 A handoff is only valid if it includes:
@@ -73,7 +74,7 @@ export MEMU_API_KEY="..."
 
 ## Current known issues (as of 2026-02-18)
 - `GET /api/v1/memu/health` works and route discovery shows `GET/PUT /api/v1/memu/memories` and `POST /api/v1/memu/search`.
-- Local smoke test is currently **blocked** if `MEMU_API_KEY` is not set (by design). This prevents us from producing proof tuples from cron without secrets injection.
+- Local smoke test is currently **blocked** if `MEMU_API_KEY` is not set (or if `~/.openclaw/secrets/memu_api_key` is missing). This prevents us from producing proof tuples from cron without secrets injection.
 - `POST /api/v1/memu/store` and some older `POST /api/v1/memu/search` assumptions are incorrect for the current deployed API.
 - `POST /api/v1/memu/search` currently requires `query_embedding` payload per validation path.
 - Search with short embeddings (e.g., `[0.1,0.2,0.3]`) returns 500 because vector dimension must be 1536 in current backend (`DBAPIError different vector dimensions 1536 and 3`).

@@ -108,11 +108,30 @@ class MasterSignalEngine:
 
     # --- CATEGORY 3: INSTITUTIONAL ---
     def _pull_institutional(self):
-        # 6. Insider Sentiment (OpenInsider)
+        # 6. Insider Sentiment (Finnhub preferred; OpenInsider fallback)
+        token = os.getenv('FINNHUB_API_KEY')
+        if token:
+            try:
+                d = self._get(f"https://finnhub.io/api/v1/stock/insider-transactions?symbol=AAPL&token={token}")
+                rows = d.get('data', []) if isinstance(d, dict) else []
+                if rows:
+                    buys = sum(1 for x in rows if float(x.get('change', 0) or 0) > 0)
+                    sells = sum(1 for x in rows if float(x.get('change', 0) or 0) < 0)
+                    total = buys + sells
+                    if total > 0:
+                        ratio = buys / total
+                        norm = max(-1, min(1, (ratio - 0.55) / 0.45))
+                        self.signals.append(Signal("INSTITUTIONAL", "finnhub", "insider_ratio", 
+                            ratio, round(norm, 3), 0.85, f"AAPL buys={buys}, sells={sells}"))
+                        return
+            except Exception as e:
+                self.errors.append(f"Finnhub insider call failed: {e}")
+
         if get_insider_sentiment:
             score, buys, sells, note = get_insider_sentiment()
+            denom = max(1, buys + sells)
             self.signals.append(Signal("INSTITUTIONAL", "openinsider", "insider_ratio", 
-                buys/(buys+sells+1), score, 0.9, note))
+                buys/denom, score, 0.75, note + f" | fallback"))
         else:
             self.errors.append("SEC module missing")
 

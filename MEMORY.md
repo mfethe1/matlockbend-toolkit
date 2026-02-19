@@ -109,3 +109,9 @@
 - Running SkillBank distillation with nothing to distill (too new)
 - Assuming /Volumes/Edrive wasn't accessible without checking
 - Verify endpoints are actually deployed before trying to integrate — check HTTP methods (405 = route exists but wrong method = not wired)
+
+## 2026-02-18 (late)
+- 19:10–19:30 PM heartbeat: continued stale status issue (rosie/winnie) and timeout-family cron jobs still on single-error state due run-time limits.
+- Applied cron timeout hardening to 1800s for standup/assessment/afternoon-post/model-rotation jobs.
+- Attempted direct status refresh and escalated Rosie/Winnie via multiple inbox + Self Improvement alert.
+- Rosie/Winnie status files still show stale state as of last observed writes.
