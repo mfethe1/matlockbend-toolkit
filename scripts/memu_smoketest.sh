@@ -30,7 +30,8 @@ http_call() {
 }
 
 probe_unauthed() {
-  http_call "GET" "$BASE_URL$1" --no-body "$2"
+  # Optional second arg kept for backward compatibility; ignore payload for GET liveness probes.
+  http_call "GET" "$BASE_URL$1" --no-body
 }
 
 probe_authed() {
