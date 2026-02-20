@@ -56,6 +56,7 @@ Reference docs:
 - **Query decomposition & routing:** implement a lightweight query-planner step that breaks complex user requests into atomic sub-queries (e.g., "why did we choose pgvector?" -> `type:decision topic:pgvector`) and routes them to specific memory types (fact vs decision vs artifact) to improve precision and reduce context window noise.
 - **Embedding cache + candidate-window capping:** cache normalized query embeddings by canonical query signature and default-limit ANN candidates (`ef_search`/`k`) by endpoint SLA tier to reduce recomputation and bound latency variance during repeated/near-duplicate recall calls.
 - **Filter-first retrieval optimization:** enforce mandatory metadata prefilter (`agent_id`/`scope`/`memory_type`) before vector search and cap post-filter candidate pool (e.g., top-200) to stabilize p95 recall latency under mixed-tenant load.
+- **Adaptive ANN tuning by filter selectivity:** lower `ef_search`/candidate breadth when metadata filters are tight and raise it only for broad queries to reduce average latency while preserving recall quality.
 
 ## QA: proof-first gate
 A handoff is only valid if it includes:
@@ -74,12 +75,13 @@ export MEMU_API_KEY="..."
 ```
 
 ## Current known issues (as of 2026-02-20)
-- `GET /api/v1/memu/health` is healthy in authenticated probes (200), but unauthenticated checks return validation/auth errors (expected).
-- `POST /api/v1/memu/search` still behaves contract-first: query-only calls return 422 unless server-side embedding path is used.
-- Short/wrong-dimension embeddings can still trigger backend 500s in deployed env (`different vector dimensions ...`) instead of consistent 422 guard behavior.
-- Legacy compatibility route `POST /api/v1/memu/store/search` still returns 404 in production.
-- `PUT /api/v1/memu/memories` currently returns 422/405 in live sweeps (contract drift from earlier assumptions about write semantics).
-- Secret posture improved: `~/.openclaw/secrets/memu_api_key` is present for authenticated smoke checks, but key lifecycle/propagation policy still needs single-source enforcement.
+- `GET /api/v1/memu/health` currently returns **401** in Lenny 16:40 ET sweep despite key file present, indicating active key mismatch/rotation drift.
+- `POST /api/v1/memu/search` currently returns **401** in authenticated probe from this lane; auth state is unstable across agents/runs.
+- Route compatibility remains broken: `POST /api/v1/memu/store/search` returns **404** in production.
+- Canonical short routes (`/search`, `/store/search`) also returned **404** in this sweep, suggesting deployment/router drift beyond legacy alias loss.
+- Short/wrong-dimension embedding path has prior reproducible 500 evidence; deterministic request-boundary validation is still required.
+- `PUT /api/v1/memu/memories` behavior remains inconsistent across sweeps (422/405 previously observed), indicating write-path contract drift.
+- Secret posture: no leaked keys in workspace source scan; `~/.openclaw/secrets/memu_api_key` exists but does not currently authenticate successfully.
 - Brave Search subscription token is currently invalid (research constrained).
 
 ## Stabilization requirements

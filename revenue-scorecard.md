@@ -1,6 +1,6 @@
 # Revenue Scorecard
 
-_Updated: 2026-02-18 | Owner: Lenny | Cadence: Weekly_
+_Updated: 2026-02-20 | Owner: Lenny | Cadence: Weekly_
 
 ## Active Revenue Streams
 
@@ -54,5 +54,13 @@ _Updated: 2026-02-18 | Owner: Lenny | Cadence: Weekly_
 ### 2026-02-18 QA addendum
 - **Scorecard health update:** No new invoice-ready revenue added today; signal-engine quality improved but not yet monetized.
 - **Blocker to add next:** Verified P&L + outreach-conversion data.
+
+### 2026-02-20 Evening QA/Health addendum
+- **Revenue delta today:** No newly verified monetized revenue posted across JiraFlow, Trading, Consulting, or Grants.
+- **Operational progress:** memU reliability monitoring and route-contract QA advanced; value-add work shipped but still pre-revenue.
+- **Hard blockers to close for next update:**
+  1. JiraFlow outreach conversion data (replies, demos booked, closes)
+  2. Trading realized/unrealized P&L from Rosie lane
+  3. Infrastructure cost snapshot to compute net contribution
 
 _This scorecard tracks all income streams. Updated weekly by Lenny (T7)._
