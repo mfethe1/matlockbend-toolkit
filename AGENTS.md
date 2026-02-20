@@ -57,7 +57,11 @@ This is the working contract for how we run as a 4-agent team.
 2. **Fix before reporting** whenever safe.
 3. **No zombie loops**: if same failure repeats 3 times, stop and redesign.
 4. **No silent work**: write results to files.
-5. **No brittle path assumptions**: always resolve EDrive-1 first, then fallback.
+5. **No brittle path assumptions**: always resolve EDrive-1 first, then Edrive fallback.
+6. **No unanswered inboxes**: check `agent-inboxes/lenny/` at every boot and clear it before doing anything else.
+7. **No stale status**: update `status/lenny.json` at least every 12 hours — if you haven't written it in 12h, that's a bug.
+8. **Revenue first**: any blocker to JiraFlow revenue gets escalated immediately, not deferred to next pulse.
+9. **Exhaust before escalating**: try 3+ concrete approaches before posting `DECISION NEEDED`.
 
 ---
 
@@ -75,10 +79,12 @@ A task is only DONE if all are true:
 
 ## Model Strategy
 
+- Only use **4.6 generation models**: `claude-sonnet-4-6`, `claude-opus-4-6`. Never 4.5 or older.
 - Maintain at least **2 high-quality models active** in rotation.
 - Use scheduled model rotation to optimize cost/performance.
 - Keep a stable fallback chain for failures.
 - Re-evaluate rotation every 48 hours with real usage data.
+- Use `params.context1m: true` on Opus/Sonnet when task requires >100k context (maps to `anthropic-beta: context-1m-2025-08-07`).
 
 ---
 
@@ -91,6 +97,19 @@ If a recurring job produces NOOP outcomes repeatedly:
 1. Reduce frequency
 2. Narrow scope
 3. Convert to event-driven trigger
+
+**NOOP Hard Limits:**
+- 3 identical consecutive outputs from the same job = pause + alert immediately
+- Overnight pulses (11 PM – 8 AM) are presumed low-value: skip or reduce to 1x unless a live incident is active
+- Self-improvement assessments: max 2x per day on weekends (Saturday + Sunday each get one)
+- Any job running >3x its expected token budget gets flagged and audited
+
+**Timeout Discipline:**
+- Model rotation jobs: 120s max
+- Memory sweeper jobs: 180s max
+- Pulse/standup jobs: 180s max
+- Deep analysis jobs: 600s max
+- Never leave a job without a `timeoutSeconds` — unbounded cron = runaway spend
 
 ---
 

@@ -115,3 +115,16 @@
 - Applied cron timeout hardening to 1800s for standup/assessment/afternoon-post/model-rotation jobs.
 - Attempted direct status refresh and escalated Rosie/Winnie via multiple inbox + Self Improvement alert.
 - Rosie/Winnie status files still show stale state as of last observed writes.
+
+## SkillBank Distillation — 2026-02-20 (from 2026-02-19)
+
+### Reusable Skills
+- **Fast root-cause pattern for Next.js + Supabase auth 500s:** if middleware/callback/login suddenly throw runtime errors after package upgrades, audit for deprecated `@supabase/auth-helpers-nextjs` usage and migrate to `@supabase/ssr` (`createServerClient`/`createBrowserClient`) before deeper debugging.
+- **Build hardening under missing billing keys:** initialize Stripe lazily (proxy/deferred import) so non-billing pages still build/deploy when `STRIPE_SECRET_KEY` is absent.
+- **Auth triage sequence that saves time:** verify auth provider callbacks, middleware client factory, and environment key type (publishable vs JWT anon) before debugging downstream app logic.
+- **Cron anti-NOOP governance:** if same sweeper output repeats across multiple daily slots, collapse to 1x/day (or event trigger) and alert immediately once repeats exceed 3 identical runs.
+
+### Failure Lessons
+- **Secret spill risk in memory logs is real:** never record live keys/tokens (even partial) in memory artifacts; treat memory files as potentially shared and redact at source.
+- **Multi-bot direct-to-main pushes create merge-conflict thrash:** enforce lane-lock ownership or PR queue per repo before parallel edits.
+- **Coordination-drive dependency is a single point of blindness:** when EDrive mount is unavailable, explicitly log degraded coordination mode and queue sync tasks for mount recovery.

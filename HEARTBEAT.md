@@ -6,12 +6,13 @@
 - **Escalation:** ALERT to Self Improvment group (Telegram -5176175603)
 
 ## Morning Standup (8 AM ET)
-- [ ] Cron jobs healthy? Any consecutive errors?
-- [ ] Check agent-inboxes/lenny/ for tasks
-- [ ] BACKLOG.md — anything stuck >24h? Unassigned?
+- [ ] Cron jobs healthy? Any consecutive errors? (3 identical = pause + alert)
+- [ ] Check agent-inboxes/lenny/ — clear it fully before anything else
+- [ ] BACKLOG.md — anything stuck >24h? Unassigned? Revenue blocker?
 - [ ] Revenue scorecard — any new data to update?
-- [ ] Status files — anyone stale or stuck? If stuck → intervene directly, don't just report
+- [ ] Status files — anyone stale (>12h)? If stuck → intervene directly, don't just report
 - [ ] Git status — commit any uncommitted work
+- [ ] Verify primary model is 4.6-generation (sonnet-4-6, opus-4-6) — no 4.5 ever
 - [ ] Post DID/NEXT/NEED to BACKLOG
 
 ## Evening Commit (5 PM ET)
@@ -23,9 +24,12 @@
 
 ## Event-Driven Alerts (fire immediately, not on schedule)
 - Agent down > 30 min → intervene or escalate
-- Revenue blocker discovered → ALERT
-- Production system unhealthy → fix it or ALERT
+- Revenue blocker discovered → ALERT immediately, then work it
+- Production system unhealthy → fix it first, ALERT after
 - memU/JiraFlow endpoint failure → diagnose and fix
+- Cron job produces 3 identical consecutive outputs → pause job + ALERT
+- Any model fallback to 4.5 or older detected → fix config immediately
+- `/Volumes/Edrive` unmounted → remount first, then log it
 
 ## Weekly
 - [ ] Sunday 10:00 AM — Retro (what worked, what didn't, MEMORY.md update)

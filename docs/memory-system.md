@@ -55,6 +55,7 @@ Reference docs:
 - **Retrieval optimization idea:** add a **composite ANN+metadata index strategy** on memU: create a 1536-dim `vector_cosine_ops` index for `embedding` with `ivfflat` (or `hnsw`) and separate B-tree/GIN indexes on `agent_id`, `scope`, `memory_type`, and `tags`. Use strict metadata filter (agent/scope/type) before ANN query to cut candidate set and stabilize recall latency under mixed-tenant load.
 - **Query decomposition & routing:** implement a lightweight query-planner step that breaks complex user requests into atomic sub-queries (e.g., "why did we choose pgvector?" -> `type:decision topic:pgvector`) and routes them to specific memory types (fact vs decision vs artifact) to improve precision and reduce context window noise.
 - **Embedding cache + candidate-window capping:** cache normalized query embeddings by canonical query signature and default-limit ANN candidates (`ef_search`/`k`) by endpoint SLA tier to reduce recomputation and bound latency variance during repeated/near-duplicate recall calls.
+- **Filter-first retrieval optimization:** enforce mandatory metadata prefilter (`agent_id`/`scope`/`memory_type`) before vector search and cap post-filter candidate pool (e.g., top-200) to stabilize p95 recall latency under mixed-tenant load.
 
 ## QA: proof-first gate
 A handoff is only valid if it includes:
@@ -72,14 +73,13 @@ export MEMU_API_KEY="..."
 ./scripts/memu_smoketest.sh
 ```
 
-## Current known issues (as of 2026-02-18)
-- `GET /api/v1/memu/health` works and route discovery shows `GET/PUT /api/v1/memu/memories` and `POST /api/v1/memu/search`.
-- Local smoke test is currently **blocked** if `MEMU_API_KEY` is not set (or if `~/.openclaw/secrets/memu_api_key` is missing). This prevents us from producing proof tuples from cron without secrets injection.
-- `POST /api/v1/memu/store` and some older `POST /api/v1/memu/search` assumptions are incorrect for the current deployed API.
-- `POST /api/v1/memu/search` currently requires `query_embedding` payload per validation path.
-- Search with short embeddings (e.g., `[0.1,0.2,0.3]`) returns 500 because vector dimension must be 1536 in current backend (`DBAPIError different vector dimensions 1536 and 3`).
-- Route compatibility risk: older `/api/v1/memu/store/search` may be expected by clients; compatibility shim exists in patched backend, but path stability still needs deployment verification.
-- `PUT /api/v1/memu/memories` writes are currently intermittent (timeouts) under live traffic.
+## Current known issues (as of 2026-02-20)
+- `GET /api/v1/memu/health` is healthy in authenticated probes (200), but unauthenticated checks return validation/auth errors (expected).
+- `POST /api/v1/memu/search` still behaves contract-first: query-only calls return 422 unless server-side embedding path is used.
+- Short/wrong-dimension embeddings can still trigger backend 500s in deployed env (`different vector dimensions ...`) instead of consistent 422 guard behavior.
+- Legacy compatibility route `POST /api/v1/memu/store/search` still returns 404 in production.
+- `PUT /api/v1/memu/memories` currently returns 422/405 in live sweeps (contract drift from earlier assumptions about write semantics).
+- Secret posture improved: `~/.openclaw/secrets/memu_api_key` is present for authenticated smoke checks, but key lifecycle/propagation policy still needs single-source enforcement.
 - Brave Search subscription token is currently invalid (research constrained).
 
 ## Stabilization requirements
