@@ -20,11 +20,17 @@ try:
     from market_technicals import get_technicals
     from sec_insider import get_insider_sentiment
 except ImportError as e:
-    print(f"Warning: Local modules not found ({e}). Running in degraded mode.")
+    print(f"Warning: Core local modules not found ({e}). Running in degraded mode.")
     get_cot_zscore = None
     PlaybookRouter = None
     get_technicals = None
     get_insider_sentiment = None
+
+try:
+    from fng_signal import get_signal as get_fng_signal
+except ImportError as e:
+    print(f"Warning: fng_signal module not found ({e}). Falling back to direct alt.me call.")
+    get_fng_signal = None
 
 @dataclass
 class Signal:
@@ -64,14 +70,34 @@ class MasterSignalEngine:
 
     # --- CATEGORY 1: SENTIMENT ---
     def _pull_sentiment(self):
-        # 1. Crypto Fear & Greed
-        d = self._get("https://api.alternative.me/fng/?limit=7")
-        if d:
-            val = int(d["data"][0]["value"])
-            week_avg = sum(int(x["value"]) for x in d["data"]) / len(d["data"])
-            norm = (50 - val) / 50.0 
-            self.signals.append(Signal("SENTIMENT", "alt.me", "crypto_fear_greed", 
-                val, round(norm, 3), 0.8, f"Week Avg: {week_avg:.0f}"))
+        # 1. Crypto Fear & Greed (module-first, fallback to direct API)
+        if get_fng_signal:
+            try:
+                sig = get_fng_signal()
+                if sig.get("status") == "ok":
+                    self.signals.append(Signal(
+                        "SENTIMENT",
+                        "alt.me/fng_signal",
+                        "crypto_fear_greed",
+                        float(sig.get("raw_value", 50)),
+                        float(sig.get("score", 0.0)),  # already contrarian-normalized
+                        0.9,
+                        f"{sig.get('classification', 'unknown')} | normalized_fng={sig.get('normalized_fng', 0)}"
+                    ))
+                else:
+                    self.errors.append("fng_signal returned non-ok status; using fallback alt.me call")
+            except Exception as e:
+                self.errors.append(f"fng_signal module failed: {e}")
+
+        if not any(s.name == "crypto_fear_greed" for s in self.signals):
+            d = self._get("https://api.alternative.me/fng/?limit=7")
+            if d and d.get("data"):
+                val = int(d["data"][0]["value"])
+                week_avg = sum(int(x["value"]) for x in d["data"]) / len(d["data"])
+                # contrarian: low fear = bullish, high greed = bearish
+                norm = (50 - val) / 50.0
+                self.signals.append(Signal("SENTIMENT", "alt.me", "crypto_fear_greed",
+                    val, round(norm, 3), 0.8, f"Week Avg: {week_avg:.0f} | fallback"))
 
         # 2. CoinGecko Momentum
         d = self._get("https://api.coingecko.com/api/v3/global")
