@@ -75,7 +75,7 @@ export MEMU_API_KEY="..."
 ```
 
 ## Current known issues (as of 2026-02-20)
-- `GET /api/v1/memu/health` currently returns **401** in Lenny 16:40 ET sweep despite key file present, indicating active key mismatch/rotation drift.
+- `GET /api/v1/memu/health` returned **503** at 00:40 ET 2/21 (service unavailable); previously **401** at 16:40 ET 2/20 (key drift). Service stability is degrading overnight.
 - `POST /api/v1/memu/search` currently returns **401** in authenticated probe from this lane; auth state is unstable across agents/runs.
 - Route compatibility remains broken: `POST /api/v1/memu/store/search` returns **404** in production.
 - Canonical short routes (`/search`, `/store/search`) also returned **404** in this sweep, suggesting deployment/router drift beyond legacy alias loss.
