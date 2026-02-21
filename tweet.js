@@ -48,6 +48,8 @@ async function refreshAccessToken() {
     refreshToken = data.refresh_token || refreshToken;
     fs.writeFileSync(TOKEN_FILE, JSON.stringify({ access_token: accessToken, refresh_token: refreshToken }));
     console.log('Token refreshed');
+  } else {
+    console.error('Refresh failed:', res.body);
   }
   return data;
 }

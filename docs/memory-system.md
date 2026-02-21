@@ -57,6 +57,7 @@ Reference docs:
 - **Embedding cache + candidate-window capping:** cache normalized query embeddings by canonical query signature and default-limit ANN candidates (`ef_search`/`k`) by endpoint SLA tier to reduce recomputation and bound latency variance during repeated/near-duplicate recall calls.
 - **Filter-first retrieval optimization:** enforce mandatory metadata prefilter (`agent_id`/`scope`/`memory_type`) before vector search and cap post-filter candidate pool (e.g., top-200) to stabilize p95 recall latency under mixed-tenant load.
 - **Adaptive ANN tuning by filter selectivity:** lower `ef_search`/candidate breadth when metadata filters are tight and raise it only for broad queries to reduce average latency while preserving recall quality.
+- **Hybrid Semantic-BM25 Pre-filtering:** implement a keyword-based (BM25) pre-filter logic that reduces the vector search candidate space using high-selectivity tags (e.g., `project`, `lane`, `type`) and frequent terms, cutting ANN latency by up to 40% on large collections.
 
 ## QA: proof-first gate
 A handoff is only valid if it includes:

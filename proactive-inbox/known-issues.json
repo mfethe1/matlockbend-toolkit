@@ -1,0 +1,114 @@
+{
+  "version": 1,
+  "description": "Registry of known issues to prevent duplicate proactive scan findings. Auto-expires after 7 days.",
+  "issues": [
+    {
+      "id": "invalid-model-gemini-3.1-pro",
+      "title": "Unknown model: google-antigravity/gemini-3.1-pro",
+      "severity": "high",
+      "firstSeen": "2026-02-21T10:04:00-05:00",
+      "lastSeen": "2026-02-21T12:02:00-05:00",
+      "count": 38,
+      "expiresAt": "2026-02-28T10:04:00-05:00"
+    },
+    {
+      "id": "cron-list-timeout",
+      "title": "openclaw cron list hangs/times out",
+      "severity": "medium",
+      "firstSeen": "2026-02-21T10:04:00-05:00",
+      "lastSeen": "2026-02-21T12:02:00-05:00",
+      "count": 3,
+      "expiresAt": "2026-02-28T10:04:00-05:00"
+    },
+    {
+      "id": "buildbid-monday-demo-features",
+      "title": "BuildBid Monday demo features not implemented (contradiction detector, NIC hunter, RFI, etc.)",
+      "severity": "critical",
+      "firstSeen": "2026-02-21T10:31:00-05:00",
+      "lastSeen": "2026-02-21T10:31:00-05:00",
+      "count": 1,
+      "expiresAt": "2026-02-24T10:31:00-05:00"
+    },
+    {
+      "id": "buildbid-railway-env-vars",
+      "title": "BuildBid Railway missing DATABASE_URL, ANTHROPIC_API_KEY, STRIPE keys",
+      "severity": "high",
+      "firstSeen": "2026-02-21T10:31:00-05:00",
+      "lastSeen": "2026-02-21T10:31:00-05:00",
+      "count": 1,
+      "expiresAt": "2026-02-28T10:31:00-05:00"
+    },
+    {
+      "id": "buildbid-supabase-site-url",
+      "title": "Supabase Site URL and redirect URLs not configured for buildbid.app",
+      "severity": "high",
+      "firstSeen": "2026-02-21T10:31:00-05:00",
+      "lastSeen": "2026-02-21T10:31:00-05:00",
+      "count": 1,
+      "expiresAt": "2026-02-28T10:31:00-05:00"
+    },
+    {
+      "id": "memory-sweeper-noop-excess",
+      "title": "Memory sweeper crons fire 9+/day — NOOP violation, recommended 1x/day",
+      "severity": "medium",
+      "firstSeen": "2026-02-21T10:31:00-05:00",
+      "lastSeen": "2026-02-21T10:31:00-05:00",
+      "count": 1,
+      "expiresAt": "2026-02-28T10:31:00-05:00"
+    },
+    {
+      "id": "brave-search-api-broken",
+      "title": "Brave Search API subscription invalid since 2026-02-14",
+      "severity": "medium",
+      "firstSeen": "2026-02-21T10:31:00-05:00",
+      "lastSeen": "2026-02-21T10:31:00-05:00",
+      "count": 1,
+      "expiresAt": "2026-02-28T10:31:00-05:00"
+    },
+    {
+      "id": "buildbid-multibot-merge-conflicts",
+      "title": "Multi-bot merge conflicts on bidcraft repo — needs lane-lock or PR queue",
+      "severity": "medium",
+      "firstSeen": "2026-02-21T10:31:00-05:00",
+      "lastSeen": "2026-02-21T10:31:00-05:00",
+      "count": 1,
+      "expiresAt": "2026-02-28T10:31:00-05:00"
+    },
+    {
+      "id": "bidcraft-env-example-drift",
+      "title": "Bidcraft .env.local.example out of sync — missing Supabase/Stripe keys, has stale DATABASE_URL",
+      "severity": "medium",
+      "firstSeen": "2026-02-21T11:00:00-05:00",
+      "lastSeen": "2026-02-21T11:00:00-05:00",
+      "count": 1,
+      "expiresAt": "2026-02-28T11:00:00-05:00"
+    },
+    {
+      "id": "bidcraft-ts-error-test-types",
+      "title": "Bidcraft tsc --noEmit fails: tests/accuracy.test.ts missing beforeAll type (no @types/jest)",
+      "severity": "medium",
+      "firstSeen": "2026-02-21T11:00:00-05:00",
+      "lastSeen": "2026-02-21T11:00:00-05:00",
+      "count": 1,
+      "expiresAt": "2026-02-28T11:00:00-05:00"
+    },
+    {
+      "id": "api-rate-limit-openai-codex",
+      "title": "OpenAI Codex API rate limit reached (cooldown active)",
+      "severity": "medium",
+      "firstSeen": "2026-02-21T12:02:00-05:00",
+      "lastSeen": "2026-02-21T12:02:00-05:00",
+      "count": 1,
+      "expiresAt": "2026-02-28T12:02:00-05:00"
+    },
+    {
+      "id": "gateway-recent-restart",
+      "title": "Gateway process recently restarted (low uptime)",
+      "severity": "low",
+      "firstSeen": "2026-02-21T12:02:00-05:00",
+      "lastSeen": "2026-02-21T12:02:00-05:00",
+      "count": 1,
+      "expiresAt": "2026-02-22T12:02:00-05:00"
+    }
+  ]
+}
