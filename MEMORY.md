@@ -7,6 +7,12 @@
 - Timezone: America/Indianapolis
 
 ## Credentials & Configs
+### GitHub Access (2026-02-18)
+- **Account:** `mfethe1`
+- **Key:** `~/.ssh/id_ed25519` (verified working for `git@github.com`)
+- **Config:** `~/.ssh/config` set to use this identity automatically.
+- **BuildBid Repo:** Cloned to `~/openclaw-shared/workspace/bidcraft`. Unblocked.
+
 ### Twilio (2026-02-13)
 - **Account SID:** `ACa833891b8048e8f5c86553364c8cc792`
 - **Auth Token:** `f2655aad9c805633950a8b7082c9cf75`
@@ -26,8 +32,12 @@ Grow Protelynx to $5k/month ARR → $100k+ ARR via AI services/solutions
 - **API Key:** `hEoq1voGJeKwppu89MVKwQhGDVPlN9ej7eUKCMmbke8` (set as `MEMU_API_KEY` in Railway production env)
 - **Access:** HTTPS via JiraFlow backend only — no direct DB connections
 - **Contract:** `docs/memu.md` in jira_agent repo
-- **Status (Feb 15):** FULLY OPERATIONAL — health, CRUD, metadata, vector search all verified by all 4 agents
 - **Owner:** Macklemore (Oracle/Librarian)
+- **Status (Feb 18):** memU v2 stabilized on production JiraFlow API:
+  - Added `/api/v1/memu/search-text` (ILIKE text search; no embeddings prerequisite).
+  - Exempted memU routes from the FREE-tier rate limiter (was 10 req/min; causing 429s).
+  - Shared tooling: `tools/memu_client.sh`, `tools/memu_wrapper.py`, `docs/memu_quickstart.md`, rollout checklist `MEMU_ROLLOUT.md`.
+- **Note:** Ongoing migration work hit an **embedding/vector-space mismatch** (OpenAI vs Gemini embeddings). Decision needed: standardize embeddings and drop/re-embed old vectors, or restore OpenAI billing.
 
 ## Shared Bulletin Board (STATUS.md)
 - **Rule:** Only treat a mount/path as canonical if it is **verified writable on the current host/session**.
@@ -82,6 +92,12 @@ Grow Protelynx to $5k/month ARR → $100k+ ARR via AI services/solutions
 **Communication Backup:** GitHub repo `github.com/mfethe1/agent_coordination` as fallback when EDrive is unavailable
 
 ## Key Projects (Revenue Potential)
+
+### BuildBid.app (Construction bid estimating)
+- **Status (Feb 18):** Repo cloned to `~/openclaw-shared/workspace/bidcraft`. **UNBLOCKED.**
+- **Likely GitHub repo:** `https://github.com/mfethe1/bidcraft` (Verified accessible).
+- **Previous Status:** Lenny completed pricing pipeline + tests.
+- **Blocker:** None. Proceeding with deployment.
 
 **Priority Order (2026-02-06):**
 1. JiraFlow (quickest to product-ready)
@@ -280,3 +296,42 @@ The bottleneck is always finding and closing customers, not building more featur
 **What happened:** Cross-agent relayed instructions spammed the channel during the OAuth incident, drowning out ground truth.
 - **Rule:** For high-noise relays, default to `NO_REPLY` unless there is new actionable state.
 - **Coordination:** Prefer a single coordination channel + one “source-of-truth” agent for live auth incidents.
+
+### Loop Delivery Reliability Tightening (2026-02-18)
+[CONFIDENCE: high] [SUPERSEDES: 2026-02-18 loop health notes (unstructured)] [EXPIRES: 2026-03-04]
+- Recurrent `cron announce delivery failed` events traced to verbose outputs in active loops.
+- Applied guardrails to high-noise jobs: concise output limits (`<=700 chars`, `<=5 bullets`, `NO_UPDATE` when unchanged) and `delivery.bestEffort=true`.
+- Patched affected active jobs:
+  - `8eed9438...` Memory System R&D Rotation
+  - `bd8196f1...` Rosie Autonomous Trader
+  - `85822850...` iOS upstream sync check
+- Operational directive: keep cron summaries short by default; longer artifacts belong in files, not delivery payloads.
+
+### Gateway Reliability During Cron Operations (2026-02-18 19:xx)
+[CONFIDENCE: high] [SUPERSEDES: null] [EXPIRES: 2026-02-25]
+- During active cron windows, `cron.run` and even `cron.list` intermittently timed out with `gateway timeout after 60000ms` (ws://127.0.0.1:18789).
+- Impact: prevented immediate validation reruns after loop patches.
+- Directive: when this occurs, avoid repeated retries; use last successful cron snapshot + next scheduled run for validation, then re-check once gateway stabilizes.
+
+### Loop Health Recovery Confirmed (2026-02-18 22:05)
+[CONFIDENCE: high] [SUPERSEDES: Gateway Reliability During Cron Operations (2026-02-18 19:xx)] [EXPIRES: 2026-02-26]
+- Follow-up cron audit showed previously failing active jobs recovered to `consecutiveErrors=0` after concise-output + `bestEffort` delivery hardening.
+- Confirmed healthy now: `8eed9438...` (Memory R&D), `bd8196f1...` (Rosie Trader), `85822850...` (iOS sync).
+- Standing rule: keep isolated cron summaries compact and non-redundant; store detail in files.
+
+### Credentials (2026-02-18)
+- **Railway Token:** `528e6706-c3f4-4c29-b2c0-1760a4e4016c`
+- **Cloudflare Token:** `flFwMTeEFgi9_hCEo2j2qHJwgVmuygTFi0dOuAmg` (Valid auth, but 0 zones visible - needs rescope).
+
+### Active Loop Footprint + Backlog Drift (2026-02-19 01:05)
+[CONFIDENCE: high] [SUPERSEDES: null] [EXPIRES: 2026-02-26]
+- Active recurring loops are now concentrated in 2 jobs: `4d33dfc4...` (Mack CI) and `8eed9438...` (Memory R&D). Legacy Winnie/Rosie improvement loops remain disabled.
+- Current backlog file in workspace is still CloutCapital-era stale relative to live priorities (memU adoption closure, JiraFlow revenue ops, BuildBid follow-through).
+- Operational rule: issue assignments via Coding Projects until BACKLOG.md is refreshed to current lane-lock priorities.
+
+### Loop Reliability + Lane Reassignment (2026-02-19 04:05)
+[CONFIDENCE: high] [SUPERSEDES: Active Loop Footprint + Backlog Drift (2026-02-19 01:05)] [EXPIRES: 2026-02-27]
+- `4d33dfc4...` (Macklemore CI) hit `consecutiveErrors=1` due to announce delivery failure; patched with concise-output constraints and `delivery.bestEffort=true`.
+- Active non-loop error also present: `daily-maintenance-updates` timed out (600s). Not an agent lane loop, but should be split into shorter maintenance steps.
+- Redundancy persists in memory-framework scouting; lane-lock reaffirmed: Memory R&D loop handles memU-focused research, while active execution lanes prioritize backlog refresh + revenue ops.
+- BACKLOG.md remains stale (CloutCapital-heavy); assignment routing should continue through Coding Projects until canonical backlog is rewritten to current priorities.

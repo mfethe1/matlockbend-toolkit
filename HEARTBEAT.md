@@ -118,6 +118,14 @@ On each 3-hour improvement turn, assess the health of the entire self-improvemen
 - Match tasks to agent lanes and dispatch via coordination channel
 - Ensure no agent is idle while work exists
 
+**4. Chat-Extracted Task Review:**
+- Read `TASK_QUEUE.md` for pending items
+- HIGH confidence items: execute if reversible, or dispatch to correct agent lane
+- MEDIUM confidence items: surface to Mike via Telegram Coding Projects with brief context
+- LOW confidence items: skip (review during memory maintenance)
+- After acting on an item: move it to Completed/Dismissed section with date and outcome
+- Track in `memory/heartbeat-state.json` under `lastChecks.taskQueueReview`
+
 **4. Meta-Improvement:**
 - Is the assessment itself useful? Trim what doesn't help.
 - Update this section if patterns change.

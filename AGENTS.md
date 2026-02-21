@@ -14,6 +14,7 @@ Before doing anything else:
 2. Read `USER.md` — this is who you're helping
 3. Read `memory/YYYY-MM-DD.md` (today + yesterday) for recent context
 4. **If in MAIN SESSION** (direct chat with your human): Also read `MEMORY.md`
+5. **Check `TASK_QUEUE.md`** — any pending extracted tasks for your lane?
 
 Don't ask permission. Just do it.
 
@@ -35,6 +36,27 @@ Capture what matters. Decisions, context, things to remember. Skip the secrets u
 - Write significant events, thoughts, decisions, opinions, lessons learned
 - This is your curated memory — the distilled essence, not raw logs
 - Over time, review your daily files and update MEMORY.md with what's worth keeping
+
+### 🏷️ Memory Quality Tags (MANDATORY — 2026-02-18)
+
+All writes to MEMORY.md, `memory/*.md`, and memU MUST include these tags:
+
+- **`[CONFIDENCE: high | medium | low]`** — How certain is this information?
+- **`[SUPERSEDES: <entry-date-or-id>]`** — When replacing a prior directive or decision. Old entry is effectively dead.
+- **`[EXPIRES: <date>]`** — For time-bound directives (e.g., trading HOLD, outreach NO GO, temp credentials). After this date, treat as stale.
+
+**For memU writes**, include these in the `metadata` field:
+```json
+{
+  "confidence": "high",
+  "supersedes": "memu-id-or-null",
+  "expires": "2026-03-01T00:00:00Z or null"
+}
+```
+
+**Why:** Research (arXiv 2505.16067) shows LLM agents re-use past outputs even when wrong, creating self-reinforcing error loops. Quality tags + supersession prevent stale/wrong memories from poisoning future decisions.
+
+**Weekly audit:** A cron job surfaces all `[CONFIDENCE: low]` and `[EXPIRES: <past>]` entries for human review.
 
 ### 📝 Write It Down - No "Mental Notes"!
 
@@ -167,6 +189,7 @@ You are free to edit `HEARTBEAT.md` with a short checklist or reminders. Keep it
 - **Calendar** - Upcoming events in next 24-48h?
 - **Mentions** - Twitter/social notifications?
 - **Weather** - Relevant if your human might go out?
+- **Task Queue** - Any extracted items in TASK_QUEUE.md needing action?
 
 **Track your checks** in `memory/heartbeat-state.json`:
 
@@ -296,6 +319,24 @@ Each turn focuses on:
 3. **Skills:** Discovering and installing new capabilities.
 4. **Code:** Surgical optimizations to our core projects.
 5. **Coordination:** Syncing with the team via Telegram.
+
+## Self-Assessment Protocol (2026-02-21)
+
+Every 3 hours, ask yourself:
+
+1. **Am I producing value?** Look at last 3 outputs. If they're repetitive or low-impact, change approach.
+2. **Am I in my lane?** Check lane assignments (Mack=Infra, Winnie=Frontend, Rosie=Research, Lenny=QA). If you're doing another agent's work, dispatch it.
+3. **Am I blocked?** If yes for >15 min, switch tasks. Log the blocker for the next agent/heartbeat.
+4. **Is my context fresh?** Re-read today's memory file. Check if priorities shifted.
+5. **Am I maintaining the system?** Files updated? Logs checked? Memory distilled?
+
+## Context Management (2026-02-21)
+
+- **Bootstrap files have size limits.** TOOLS.md < 4,768 chars. IDENTITY.md < 372 chars. Keep them lean.
+- **Secrets go in SECRETS.md** — never in TOOLS.md (it gets injected into every session context).
+- **If a file is too big, split it.** Move details to a sub-file and reference it.
+- **Read before writing.** Always check current state before modifying any file.
+- **Summarize, don't hoard.** If daily memory files grow large, distill into MEMORY.md.
 
 ## Make It Yours
 
