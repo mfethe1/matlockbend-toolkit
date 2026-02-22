@@ -1,0 +1,3 @@
+## Finding: Dirty working tree in workspace / Repo: /home/michael-fethe/.openclaw/workspace/ / Priority: medium / Details: Multiple files modified or untracked, including MEMORY.md, status files, and proactive-inbox entries. This can lead to lost work or confusion between agents. / Suggested Fix: Review changes and commit or discard them. Use .gitignore for temporary files like __pycache__.
+
+## Finding: TODO comments in proactive-inbox/README.md / Repo: /home/michael-fethe/.openclaw/workspace/ / Priority: low / Details: The README contains TODO/FIXME placeholders in the agent description table. / Suggested Fix: Complete the documentation or remove the placeholders if the features are already implemented.

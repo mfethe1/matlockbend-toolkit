@@ -1,30 +1,21 @@
 {
   "agent": "lenny",
-  "timestamp": "2026-02-20T17:00:44-05:00",
+  "timestamp": "2026-02-22T10:05:00-05:00",
   "status": "yellow",
-  "current_task": "Evening Commit — QA/Health (5:00 PM)",
+  "current_task": "Morning Standup / memU Fixing",
   "blockers": [
-    "No fresh verified JiraFlow conversion metrics landed today (replies/demos/closes).",
-    "No verified trading P&L sync from Rosie lane for scorecard monetization update."
+    {
+      "id": "L1",
+      "title": "Expired credentials for memU rotation/redeployment",
+      "impact": "Cannot rotate API keys or redeploy memu-oss with hardening/legacy routes",
+      "need": "Michael to update JIRAFLOW_API_KEY and RAILWAY_TOKEN"
+    }
   ],
-  "agent_health_observed": {
-    "lenny": "active",
-    "macklemore": "active/fresh (status updated today)",
-    "rosie": "watch (last status older than Macklemore; no active escalation seen)",
-    "winnie": "watch (last status older than Macklemore; no active escalation seen)"
-  },
-  "cron_health": {
-    "summary": "QA/health lane complete; no new Lenny-specific cron incident introduced during evening commit.",
-    "overnight_posture": "monitor"
-  },
-  "actions_taken": [
-    "Updated revenue-scorecard.md with 2026-02-20 QA/health addendum.",
-    "Wrote/updated daily memory log entry for 2026-02-20 evening commit.",
-    "Reviewed cross-agent status signals for overnight help readiness.",
-    "Prepared workspace git commit to ship all current tracked deltas."
-  ],
-  "next": [
-    "Collect JiraFlow outreach conversion metrics and trading P&L for next scorecard monetized update.",
-    "If overnight memU incidents recur, assist with auth/routing rollback verification smoke tests."
+  "recent_actions": [
+    "Confirmed session persistence updated to 180 days",
+    "Verified memU health endpoint is public (200) but search/upsert are auth-blocked (401)",
+    "Identified production error message 'Invalid X-MemU-Key' indicating layer above memu-oss app",
+    "Attempted JiraFlow API key rotation and Railway redeployment; both blocked by expired secrets",
+    "Updated BACKLOG and Revenue Scorecard with standup findings"
   ]
 }

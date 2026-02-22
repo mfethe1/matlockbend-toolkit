@@ -15,7 +15,7 @@ Additionally, the legacy route `/api/v1/memu/store/search` remains 404, and over
 4. Verify health returns 200 before closing.
 
 ## Evidence
-- `GET /health` -> 401
-- `POST /search` -> 401
-- `POST /store/search` -> 404
-- Request ID: `11963b63-8f86-4dc9-b77b-1a9947f7963a` (401 trace)
+- `GET /api/v1/memu/health` -> 401 (`aca79ad0-1e96-483e-83d0-a8fd45c95f01`)
+- `POST /api/v1/memu/search` -> 401 (`c1215a6c-3e59-4359-bddf-f00ecf4e156b`)
+- `POST /api/v1/memu/store/search` -> 404 (`6f2171ec-195e-4ea0-814f-363fb3a874af`)
+- Latest same-status run confirms token is still invalid at 8:10 PM ET; no new route regressions.

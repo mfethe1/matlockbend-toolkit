@@ -58,6 +58,10 @@ Reference docs:
 - **Filter-first retrieval optimization:** enforce mandatory metadata prefilter (`agent_id`/`scope`/`memory_type`) before vector search and cap post-filter candidate pool (e.g., top-200) to stabilize p95 recall latency under mixed-tenant load.
 - **Adaptive ANN tuning by filter selectivity:** lower `ef_search`/candidate breadth when metadata filters are tight and raise it only for broad queries to reduce average latency while preserving recall quality.
 - **Hybrid Semantic-BM25 Pre-filtering:** implement a keyword-based (BM25) pre-filter logic that reduces the vector search candidate space using high-selectivity tags (e.g., `project`, `lane`, `type`) and frequent terms, cutting ANN latency by up to 40% on large collections.
+- **Autonomous Memory Recency Decay & Reinforcement:** Implement a decay score for memories based on age and lack of retrieval, but allow explicit "reinforcement" (boosting) for high-value items or items flagged as `critical` in the metadata. This prevents the vector search from being cluttered by stale, one-off facts from weeks ago while keeping core decisions and patterns high in the recall candidate set.
+- **Vector-Summarized Consolidation (Dedupe-by-Synthesis):** Implement an asynchronous background process that identifies high-similarity clusters of fragmented memories and synthesizes them into a single, high-fidelity "Consolidated Memory" with a new embedding. This reduces index bloat, mitigates "small-to-large" retrieval issues, and improves the signal-to-noise ratio in long-running sessions.
+- **Agentic Memory Relevance Gating:** Introduce a relevance score threshold for retrieval. If the most similar vector memories fall below a dynamic confidence score, the system should trigger a "knowledge search" or "discovery" sub-task instead of providing low-relevance context to the model, reducing hallucinations and noise.
+- **Temporal-Graph Memory Threading:** Implement a graph-based linking system where memories can explicitly reference parent/child memory IDs. During retrieval, the system should not only return the closest vector matches but also traverse the graph to retrieve "contextual neighbors" (e.g., the original decision that led to the currently retrieved failure log), providing the model with causal history rather than just semantic similarity.
 
 ## QA: proof-first gate
 A handoff is only valid if it includes:
@@ -75,15 +79,21 @@ export MEMU_API_KEY="..."
 ./scripts/memu_smoketest.sh
 ```
 
-## Current known issues (as of 2026-02-20)
-- `GET /api/v1/memu/health` returned **503** at 00:40 ET 2/21 (service unavailable); previously **401** at 16:40 ET 2/20 (key drift). Service stability is degrading overnight.
-- `POST /api/v1/memu/search` currently returns **401** in authenticated probe from this lane; auth state is unstable across agents/runs.
+## Current known issues (as of 2026-02-22 12:40 ET)
+- `GET /api/v1/memu/health` returns **200** ✅. **Note:** `total_memories` is 8.
+- `POST /api/v1/memu/search` consistently returns **401** in authenticated probes across lanes using current `~/.openclaw/secrets/memu_api_key` (key expired/invalid).
 - Route compatibility remains broken: `POST /api/v1/memu/store/search` returns **404** in production.
-- Canonical short routes (`/search`, `/store/search`) also returned **404** in this sweep, suggesting deployment/router drift beyond legacy alias loss.
-- Short/wrong-dimension embedding path has prior reproducible 500 evidence; deterministic request-boundary validation is still required.
-- `PUT /api/v1/memu/memories` behavior remains inconsistent across sweeps (422/405 previously observed), indicating write-path contract drift.
-- Secret posture: no leaked keys in workspace source scan; `~/.openclaw/secrets/memu_api_key` exists but does not currently authenticate successfully.
-- Brave Search subscription token is currently invalid (research constrained).
+- `GET /api/openapi.json` returns **200** ✅. Verified endpoints: `/add`, `/health`, `/recent`, `/search`, `/search-text`, `/upsert`.
+- `Daily Crypto Signal` cron job failing (error: 500).
+- `Auto-Post to X (Morning/Afternoon)` in error state.
+- `Weekly Retro` cron job failed at 10:00 AM (error).
+- Brave Search subscription token is still invalid.
+
+## 24h Deployment Sprint Recommendation
+- **Sprint Goal:** memU Service Recovery & Cron Reliability
+- **Primary Task:** Restore memU authentication (Key Rotation) and legacy route compatibility.
+- **Secondary Task:** Audit and fix failing cron jobs (`Weekly Retro`, `Daily Crypto Signal`, `Auto-Post to X`).
+- **Tertiary Task:** Consolidate `FAILURES.md` between local and Edrive roots.
 
 ## Stabilization requirements
 1. **Route/auth compatibility**

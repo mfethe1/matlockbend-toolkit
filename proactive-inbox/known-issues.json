@@ -3,13 +3,52 @@
   "description": "Registry of known issues to prevent duplicate proactive scan findings. Auto-expires after 7 days.",
   "issues": [
     {
+      "id": "memu-429-rate-limit",
+      "title": "memU API returning 429 Rate Limit Exceeded",
+      "severity": "high",
+      "firstSeen": "2026-02-22T11:08:00-05:00",
+      "lastSeen": "2026-02-22T11:08:00-05:00",
+      "count": 1,
+      "expiresAt": "2026-03-01T11:08:00-05:00"
+    },
+    {
+      "id": "cron-timeout-increased",
+      "title": "Morning cron timeouts (Crypto/X) increased to 600s",
+      "severity": "low",
+      "status": "resolved",
+      "firstSeen": "2026-02-22T11:10:00-05:00",
+      "lastSeen": "2026-02-22T11:10:00-05:00",
+      "count": 1,
+      "expiresAt": "2026-03-01T11:10:00-05:00"
+    },
+    {
       "id": "invalid-model-gemini-3.1-pro",
       "title": "Unknown model: google-antigravity/gemini-3.1-pro",
       "severity": "high",
       "firstSeen": "2026-02-21T10:04:00-05:00",
-      "lastSeen": "2026-02-21T12:02:00-05:00",
+      "lastSeen": "2026-02-21T18:02:00-05:00",
       "count": 38,
-      "expiresAt": "2026-02-28T10:04:00-05:00"
+      "expiresAt": "2026-02-28T10:04:00-05:00",
+      "status": "resolved",
+      "resolution": "Fixed in 8:02 AM run by updating all 4 rotation cron payloads and config fallbacks to gemini-3-pro-low."
+    },
+    {
+      "id": "api-rate-limit-openai-codex",
+      "title": "OpenAI Codex API rate limit reached (cooldown active)",
+      "severity": "medium",
+      "firstSeen": "2026-02-21T12:02:00-05:00",
+      "lastSeen": "2026-02-21T18:02:00-05:00",
+      "count": 8,
+      "expiresAt": "2026-02-28T12:02:00-05:00"
+    },
+    {
+      "id": "cron-job-timeout",
+      "title": "Cron job execution timed out pattern observed in 24h runs",
+      "severity": "medium",
+      "firstSeen": "2026-02-21T18:02:00-05:00",
+      "lastSeen": "2026-02-21T18:02:00-05:00",
+      "count": 27,
+      "expiresAt": "2026-02-28T18:02:00-05:00"
     },
     {
       "id": "cron-list-timeout",
@@ -19,6 +58,33 @@
       "lastSeen": "2026-02-21T12:02:00-05:00",
       "count": 3,
       "expiresAt": "2026-02-28T10:04:00-05:00"
+    },
+    {
+      "id": "gateway-recent-restart",
+      "title": "Gateway process recently restarted (low uptime)",
+      "severity": "low",
+      "firstSeen": "2026-02-21T12:02:00-05:00",
+      "lastSeen": "2026-02-21T12:02:00-05:00",
+      "count": 1,
+      "expiresAt": "2026-02-22T12:02:00-05:00"
+    },
+    {
+      "id": "bidcraft-env-example-drift",
+      "title": "Bidcraft .env.local.example out of sync \u2014 missing Supabase/Stripe keys, has stale DATABASE_URL",
+      "severity": "medium",
+      "firstSeen": "2026-02-21T11:00:00-05:00",
+      "lastSeen": "2026-02-21T11:00:00-05:00",
+      "count": 1,
+      "expiresAt": "2026-02-28T11:00:00-05:00"
+    },
+    {
+      "id": "bidcraft-ts-error-test-types",
+      "title": "Bidcraft tsc --noEmit fails: tests/accuracy.test.ts missing beforeAll type (no @types/jest)",
+      "severity": "medium",
+      "firstSeen": "2026-02-21T11:00:00-05:00",
+      "lastSeen": "2026-02-21T11:00:00-05:00",
+      "count": 1,
+      "expiresAt": "2026-02-28T11:00:00-05:00"
     },
     {
       "id": "buildbid-monday-demo-features",
@@ -49,7 +115,7 @@
     },
     {
       "id": "memory-sweeper-noop-excess",
-      "title": "Memory sweeper crons fire 9+/day — NOOP violation, recommended 1x/day",
+      "title": "Memory sweeper crons fire 9+/day \u2014 NOOP violation, recommended 1x/day",
       "severity": "medium",
       "firstSeen": "2026-02-21T10:31:00-05:00",
       "lastSeen": "2026-02-21T10:31:00-05:00",
@@ -67,7 +133,7 @@
     },
     {
       "id": "buildbid-multibot-merge-conflicts",
-      "title": "Multi-bot merge conflicts on bidcraft repo — needs lane-lock or PR queue",
+      "title": "Multi-bot merge conflicts on bidcraft repo \u2014 needs lane-lock or PR queue",
       "severity": "medium",
       "firstSeen": "2026-02-21T10:31:00-05:00",
       "lastSeen": "2026-02-21T10:31:00-05:00",
@@ -75,40 +141,58 @@
       "expiresAt": "2026-02-28T10:31:00-05:00"
     },
     {
-      "id": "bidcraft-env-example-drift",
-      "title": "Bidcraft .env.local.example out of sync — missing Supabase/Stripe keys, has stale DATABASE_URL",
-      "severity": "medium",
-      "firstSeen": "2026-02-21T11:00:00-05:00",
-      "lastSeen": "2026-02-21T11:00:00-05:00",
-      "count": 1,
-      "expiresAt": "2026-02-28T11:00:00-05:00"
+      "id": "memu-auth-401",
+      "title": "memU API returning 401 Unauthorized (Auth Key Expired)",
+      "severity": "critical",
+      "firstSeen": "2026-02-21T00:20:00-05:00",
+      "lastSeen": "2026-02-22T08:40:00-05:00",
+      "count": 12,
+      "expiresAt": "2026-02-28T08:40:00-05:00"
     },
     {
-      "id": "bidcraft-ts-error-test-types",
-      "title": "Bidcraft tsc --noEmit fails: tests/accuracy.test.ts missing beforeAll type (no @types/jest)",
-      "severity": "medium",
-      "firstSeen": "2026-02-21T11:00:00-05:00",
-      "lastSeen": "2026-02-21T11:00:00-05:00",
+      "id": "buildbid-civil-cost-db-missing",
+      "title": "BuildBid cost database missing civil/infrastructure categories",
+      "severity": "critical",
+      "firstSeen": "2026-02-21T18:18:00-05:00",
+      "lastSeen": "2026-02-21T18:18:00-05:00",
       "count": 1,
-      "expiresAt": "2026-02-28T11:00:00-05:00"
+      "expiresAt": "2026-02-28T18:18:00-05:00"
     },
     {
-      "id": "api-rate-limit-openai-codex",
-      "title": "OpenAI Codex API rate limit reached (cooldown active)",
-      "severity": "medium",
-      "firstSeen": "2026-02-21T12:02:00-05:00",
-      "lastSeen": "2026-02-21T12:02:00-05:00",
-      "count": 1,
-      "expiresAt": "2026-02-28T12:02:00-05:00"
+      "id": "gateway-pairing-required-1008",
+      "title": "Sub-agent spawning failed: 1008 pairing required",
+      "severity": "high",
+      "firstSeen": "2026-02-21T18:18:00-05:00",
+      "lastSeen": "2026-02-21T18:18:00-05:00",
+      "count": 3,
+      "expiresAt": "2026-02-28T18:18:00-05:00"
     },
     {
-      "id": "gateway-recent-restart",
-      "title": "Gateway process recently restarted (low uptime)",
-      "severity": "low",
-      "firstSeen": "2026-02-21T12:02:00-05:00",
-      "lastSeen": "2026-02-21T12:02:00-05:00",
+      "id": "browser-automation-service-down",
+      "title": "OpenClaw browser control service down (browser tools unavailable)",
+      "severity": "high",
+      "firstSeen": "2026-02-20T17:00:00-05:00",
+      "lastSeen": "2026-02-21T18:18:00-05:00",
+      "count": 2,
+      "expiresAt": "2026-02-28T18:18:00-05:00"
+    },
+    {
+      "id": "memu-search-compatibility-drift",
+      "title": "memU /search and /store/search route/input contract drift",
+      "severity": "medium",
+      "firstSeen": "2026-02-20T08:10:00-05:00",
+      "lastSeen": "2026-02-21T08:30:00-05:00",
+      "count": 5,
+      "expiresAt": "2026-02-28T08:30:00-05:00"
+    },
+    {
+      "id": "workspace-dirty-tree",
+      "title": "Dirty working tree in /home/michael-fethe/.openclaw/workspace/",
+      "severity": "medium",
+      "firstSeen": "2026-02-22T11:00:00-05:00",
+      "lastSeen": "2026-02-22T11:00:00-05:00",
       "count": 1,
-      "expiresAt": "2026-02-22T12:02:00-05:00"
+      "expiresAt": "2026-03-01T11:00:00-05:00"
     }
   ]
 }

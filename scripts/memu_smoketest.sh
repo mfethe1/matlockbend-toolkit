@@ -41,10 +41,16 @@ probe_authed() {
     return
   fi
 
-  if [ -z "$body" ]; then
-    http_call "$method" "$BASE_URL$path" --no-body -H "X-API-Key: $API_KEY"
+  if [[ "$path" == *"/memu/"* ]]; then
+    local auth_header="X-MemU-Key: $API_KEY"
   else
-    http_call "$method" "$BASE_URL$path" "$body" -H "X-API-Key: $API_KEY"
+    local auth_header="X-API-Key: $API_KEY"
+  fi
+
+  if [ -z "$body" ]; then
+    http_call "$method" "$BASE_URL$path" --no-body -H "$auth_header"
+  else
+    http_call "$method" "$BASE_URL$path" "$body" -H "$auth_header"
   fi
 }
 
@@ -62,12 +68,12 @@ probe_unauthed "/api/v1/health" ""
 echo "[2] memU discovery"
 probe_authed "/api/openapi.json" "GET" ""
 probe_authed "/api/v1/memu/health" "GET" ""
-probe_authed "/api/v1/memu/memories" "GET" ""
+probe_authed "/api/v1/memu/recent" "GET" ""
 
-probe_authed "/api/v1/memu/search" "POST" '{"query_embedding":[0.1,0.2,0.3],"top_k":5}'
-probe_authed "/api/v1/memu/search" "POST" '{"query_embedding":'"$EMBED1536"',"top_k":5,"agent_id":"lenny"}'
-probe_authed "/api/v1/memu/store/search" "POST" '{"query_embedding":'"$EMBED1536"',"top_k":5,"agent_id":"lenny"}'
-probe_authed "/api/v1/memu/memories" "PUT" '{"content":"memu smoke test placeholder","memory_type":"fact","agent_id":"smoke_test"}'
+probe_authed "/api/v1/memu/search" "POST" '{"query":"smoke test","k":5}'
+probe_authed "/api/v1/memu/search-text" "POST" '{"query":"smoke test","k":5}'
+probe_authed "/api/v1/memu/upsert" "POST" '{"content":"memu smoke test placeholder","metadata":{"agent_id":"smoke_test"}}'
+probe_authed "/api/v1/memu/add" "POST" '{"content":"memu smoke test placeholder","metadata":{"agent_id":"smoke_test"}}'
 
 echo "[3] notes"
 echo "- If you get 401 on /api/v1/memu/health and /api/v1/memu/memories, rotate the memU API key and update ~/.openclaw/secrets/memu_api_key or MEMU_API_KEY."
