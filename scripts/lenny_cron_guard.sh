@@ -77,13 +77,19 @@ else
 fi
 pairing_errs=$(tail -n 400 ~/.openclaw/logs/gateway.err.log 2>/dev/null | grep -c 'pairing required' || true)
 proxy_warns=$(tail -n 400 ~/.openclaw/logs/gateway.err.log 2>/dev/null | grep -c 'Proxy headers detected from untrusted address' || true)
+mem_truncs=$(tail -n 400 ~/.openclaw/logs/gateway.err.log 2>/dev/null | grep -c 'MEMORY.md is .* truncating in injected context' || true)
 echo "gateway-pairing-required-last400=$pairing_errs"
 echo "gateway-untrusted-proxy-last400=$proxy_warns"
+echo "gateway-memory-truncations-last400=$mem_truncs"
 echo "ready=$(curl -sS https://api-production-86f5.up.railway.app/ready)"
 
 if [ "$pairing_errs" -gt 50 ]; then
   echo "ERROR: gateway pairing-required storm detected ($pairing_errs/400 lines)" >&2
   exit 3
+fi
+if [ "$mem_truncs" -gt 25 ]; then
+  echo "ERROR: MEMORY.md context truncation storm detected ($mem_truncs/400 lines)" >&2
+  exit 4
 fi
 
 if [ "$memu_fail" -ne 0 ]; then
