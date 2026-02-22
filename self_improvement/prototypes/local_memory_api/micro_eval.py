@@ -23,6 +23,7 @@ def main() -> None:
     store.add(id="e3", agent="macklemore", kind="ops", text="Worker heartbeat verified healthy via /ready endpoint.")
     store.add(id="e4", agent="rosie", kind="trading", text="Schwab API has a zombie position CUSIP 91337M104; manual close needed.")
     store.add(id="e5", agent="rosie", kind="note", text="Follow up tomorrow with verified prospects only.")
+    store.add(id="e6", agent="rosie", kind="note", text="It needs legal review before sending.", meta={"subject": "NDA draft"})
 
     queries = [
         ("LinkedIn", {"e1"}),
@@ -30,6 +31,7 @@ def main() -> None:
         ("/ready", {"e3"}),
         ("CUSIP 91337M104", {"e4"}),
         ("tomorrow", {"e5"}),
+        ("NDA draft", {"e6"}),
     ]
 
     print("== micro-eval ==")

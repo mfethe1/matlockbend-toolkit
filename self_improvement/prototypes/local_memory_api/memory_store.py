@@ -23,11 +23,8 @@ class MemoryStore:
     """Local-only memory store (SQLite). Meant to emulate mem0-ish ergonomics."""
 
     @staticmethod
-    def _normalize_text(text: str, now: Optional[datetime] = None) -> str:
-        """Best-effort write normalization: relative time -> absolute date tokens.
-
-        This is intentionally lightweight and reversible.
-        """
+    def _normalize_text(text: str, now: Optional[datetime] = None, subject: Optional[str] = None) -> str:
+        """Best-effort normalization: relative time + lightweight coref expansion."""
         base = now or datetime.now(timezone.utc)
         date_map = {
             "today": base.date().isoformat(),
@@ -37,6 +34,10 @@ class MemoryStore:
         out = text
         for rel, abs_date in date_map.items():
             out = re.sub(rf"\b{rel}\b", f"{rel} ({abs_date})", out, flags=re.IGNORECASE)
+
+        if subject:
+            # SimpleMem-inspired write enrichment: bind ambiguous pronouns to a known subject.
+            out = re.sub(r"\b(it|this|that)\b", f"\\1 [{subject}]", out, flags=re.IGNORECASE)
         return out
 
     def __init__(self, path: str = "./memory.db"):
@@ -132,7 +133,8 @@ class MemoryStore:
     ) -> None:
         meta = dict(meta or {})
         created_at = int(time.time())
-        final_text = self._normalize_text(text) if normalize else text
+        subject = meta.get("subject") if isinstance(meta, dict) else None
+        final_text = self._normalize_text(text, subject=subject) if normalize else text
         meta.setdefault("normalized", normalize)
         with self._conn() as conn:
             conn.execute(
