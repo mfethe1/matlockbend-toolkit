@@ -19,15 +19,26 @@ run_script() {
   local name=$(basename "$script" .sh)
   local attempts=0
   local max_attempts=3
+  local timeout_sec=45
 
   echo "---" >> "$REPORT"
   echo "## $name" >> "$REPORT"
   echo "" >> "$REPORT"
 
-  until bash "$script" 2>&1; do
+  run_with_timeout() {
+    if command -v timeout >/dev/null 2>&1; then
+      timeout "$timeout_sec" bash "$script"
+    elif command -v gtimeout >/dev/null 2>&1; then
+      gtimeout "$timeout_sec" bash "$script"
+    else
+      bash "$script"
+    fi
+  }
+
+  until run_with_timeout 2>&1; do
     attempts=$((attempts + 1))
     if [ "$attempts" -ge "$max_attempts" ]; then
-      echo "⚠️  $name failed after $max_attempts attempts" >> "$REPORT"
+      echo "⚠️  $name failed after $max_attempts attempts (timeout=${timeout_sec}s)" >> "$REPORT"
       echo "" >> "$REPORT"
       return
     fi
