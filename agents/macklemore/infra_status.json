@@ -1,7 +1,7 @@
 {
-  "timestamp": "2026-02-22T08:03:02Z",
+  "timestamp": "2026-02-22T09:02:48Z",
   "disk_percent": 5,
-  "memory_free_pages": 48981,
+  "memory_free_pages": 20563,
   "gateway_running": true,
   "edrive_mounted": true
 }

@@ -17,6 +17,8 @@ DISK_PCT=$(grep -oE 'Root disk at [0-9]+' "$REPORT" | grep -oE '[0-9]+' || echo 
 FREE_PAGES=$(grep -oE 'Free pages: [0-9]+' "$REPORT" | grep -oE '[0-9]+' || echo "null")
 GATEWAY=$(grep -q "✅ OpenClaw process running" "$REPORT" && echo "true" || echo "false")
 EDRIVE=$(grep -q "✅ EDrive mounted" "$REPORT" && echo "true" || echo "false")
+MEMU_HEALTHY=$(grep -q "✅ Health endpoint OK" "$WORKSPACE/agents/macklemore/memu_health_report.md" 2>/dev/null && echo "true" || echo "false")
+MEMU_AUTH_ENFORCED=$(grep -q "✅ Search endpoint enforces auth" "$WORKSPACE/agents/macklemore/memu_health_report.md" 2>/dev/null && echo "true" || echo "false")
 
 cat <<EOF > "$JSON_OUT"
 {
@@ -24,7 +26,9 @@ cat <<EOF > "$JSON_OUT"
   "disk_percent": ${DISK_PCT:-null},
   "memory_free_pages": ${FREE_PAGES:-null},
   "gateway_running": $GATEWAY,
-  "edrive_mounted": $EDRIVE
+  "edrive_mounted": $EDRIVE,
+  "memu_health_ok": $MEMU_HEALTHY,
+  "memu_auth_enforced": $MEMU_AUTH_ENFORCED
 }
 EOF
 

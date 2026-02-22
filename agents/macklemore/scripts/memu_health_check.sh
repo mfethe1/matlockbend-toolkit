@@ -1,0 +1,52 @@
+#!/usr/bin/env bash
+# memU health check with latency + auth contract probe
+# Usage: bash agents/macklemore/scripts/memu_health_check.sh
+set -euo pipefail
+
+REPORT_FILE="agents/macklemore/memu_health_report.md"
+MEMU_BASE_URL="${MEMU_BASE_URL:-https://api-production-86f5.up.railway.app/api/v1/memu}"
+HEALTH_URL="$MEMU_BASE_URL/health"
+SEARCH_URL="$MEMU_BASE_URL/search"
+
+NOW=$(date '+%Y-%m-%d %H:%M')
+
+echo "# memU Health Check — $NOW" > "$REPORT_FILE"
+echo "" >> "$REPORT_FILE"
+echo "## Endpoint" >> "$REPORT_FILE"
+echo "- Base: $MEMU_BASE_URL" >> "$REPORT_FILE"
+
+# health check with latency
+TMP_BODY=$(mktemp)
+HTTP_CODE=$(curl -sS -o "$TMP_BODY" -w "%{http_code}" --connect-timeout 5 --max-time 15 "$HEALTH_URL" || echo "000")
+LATENCY_MS=$(curl -sS -o /dev/null -w "%{time_total}" --connect-timeout 5 --max-time 15 "$HEALTH_URL" 2>/dev/null | awk '{printf("%d", $1*1000)}' || echo "-1")
+BODY=$(cat "$TMP_BODY" || true)
+rm -f "$TMP_BODY"
+
+if [ "$HTTP_CODE" = "200" ]; then
+  if echo "$BODY" | grep -qi 'ok\|healthy\|status'; then
+    echo "✅ Health endpoint OK (http=200, latency=${LATENCY_MS}ms)" >> "$REPORT_FILE"
+  else
+    echo "⚠️  Health endpoint responded 200 but body unexpected (latency=${LATENCY_MS}ms)" >> "$REPORT_FILE"
+  fi
+else
+  echo "⚠️  Health endpoint failed (http=${HTTP_CODE})" >> "$REPORT_FILE"
+fi
+
+# auth contract probe: unauthenticated search should be denied
+SEARCH_CODE=$(curl -sS -o /dev/null -w "%{http_code}" --connect-timeout 5 --max-time 15 \
+  -X POST "$SEARCH_URL" \
+  -H 'content-type: application/json' \
+  -d '{"query":"health probe","limit":1}' || echo "000")
+
+echo "## Auth Contract" >> "$REPORT_FILE"
+if [ "$SEARCH_CODE" = "401" ] || [ "$SEARCH_CODE" = "403" ]; then
+  echo "✅ Search endpoint enforces auth (http=${SEARCH_CODE})" >> "$REPORT_FILE"
+elif [ "$SEARCH_CODE" = "200" ]; then
+  echo "⚠️  Search endpoint allowed unauthenticated access (http=200)" >> "$REPORT_FILE"
+else
+  echo "⚠️  Search probe returned unexpected status (http=${SEARCH_CODE})" >> "$REPORT_FILE"
+fi
+
+echo ""
+echo "memU health check complete. Report: $REPORT_FILE"
+cat "$REPORT_FILE"

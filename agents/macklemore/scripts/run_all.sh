@@ -43,6 +43,7 @@ run_script() {
 }
 
 run_script "agents/macklemore/scripts/pulse_check.sh" "agents/macklemore/pulse_report.md"
+run_script "agents/macklemore/scripts/memu_health_check.sh" "agents/macklemore/memu_health_report.md"
 run_script "agents/macklemore/scripts/memory_audit.sh" "agents/macklemore/memory_audit_report.md"
 
 echo "---" >> "$REPORT"
