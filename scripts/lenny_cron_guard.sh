@@ -39,12 +39,28 @@ for cid,name,ch,to in delivery_risk[:10]:
 PY
 
 echo "memu endpoint contract probes"
+MEMU_KEY="${MEMU_API_KEY:-}"
 for ep in search search-text add; do
   allow=$(curl -sSI "https://api-production-86f5.up.railway.app/api/v1/memu/$ep" | awk -F': ' 'tolower($1)=="allow"{print $2}' | tr -d '\r')
-  body=$(curl -sS -X POST "https://api-production-86f5.up.railway.app/api/v1/memu/$ep" -H 'content-type: application/json' -d '{"query":"health","limit":1}' || true)
-  auth_state="ok"
-  echo "$body" | grep -q 'Missing authentication credentials' && auth_state="auth-required"
-  echo "- /api/v1/memu/$ep allow=${allow:-unknown} post=${auth_state}"
+  payload='{"query":"health","limit":1}'
+  [ "$ep" = "add" ] && payload='{"text":"lenny-guard-probe","metadata":{"source":"lenny-guard"}}'
+
+  if [ -n "$MEMU_KEY" ]; then
+    body=$(curl -sS -X POST "https://api-production-86f5.up.railway.app/api/v1/memu/$ep" -H "X-API-Key: $MEMU_KEY" -H 'content-type: application/json' -d "$payload" || true)
+  else
+    body=$(curl -sS -X POST "https://api-production-86f5.up.railway.app/api/v1/memu/$ep" -H 'content-type: application/json' -d "$payload" || true)
+  fi
+
+  state="ok"
+  echo "$body" | grep -q 'Missing authentication credentials' && state="auth-required"
+  echo "$body" | grep -q 'Invalid X-MemU-Key' && state="invalid-key-or-header-mismatch"
+  echo "- /api/v1/memu/$ep allow=${allow:-unknown} post=${state}"
 done
 
+if [ -n "$MEMU_KEY" ]; then
+  memu_health=$(curl -sS -H "X-API-Key: $MEMU_KEY" https://api-production-86f5.up.railway.app/api/v1/memu/health)
+  echo "memu-health=$memu_health"
+else
+  echo "memu-health=no-key"
+fi
 echo "ready=$(curl -sS https://api-production-86f5.up.railway.app/ready)"
