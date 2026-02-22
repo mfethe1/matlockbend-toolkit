@@ -1,0 +1,28 @@
+{
+  "generated_at": "2026-02-22T12:30:23.876925+00:00",
+  "outreach": {
+    "total_sent": 5,
+    "delivery_rate": 1.0,
+    "reply_rate": 0.0,
+    "bounce_rate": 0.0,
+    "followups_due": 5,
+    "followup_ratio": 1.0,
+    "pipeline_risk": "HIGH",
+    "health": "AT_RISK"
+  },
+  "x_marketing": {
+    "recommended_next_slot": "morning",
+    "slot_scores": {
+      "morning": 0.3333333333333333,
+      "midday": 0.325,
+      "evening": 0.3333333333333333,
+      "weekend": 0.3333333333333333
+    },
+    "why": "Highest smoothed engagement score (0.333) with current sparse data"
+  },
+  "next_actions": [
+    "Clear P1 follow-up queue before sending new cold emails.",
+    "Run X auto-poster in recommended slot and log metrics in x_engagement_log.json.",
+    "Rotate/fix memU API key so shared memory writes can resume."
+  ]
+}

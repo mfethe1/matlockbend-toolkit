@@ -16,6 +16,7 @@
 
 - [ ] ROADMAP: Add autonomy telemetry fields to `self_improvement/tasks.db` (`requires_human`, `human_blocked_seconds`, `initiator`, `owner_agent`) and compute schema-based autonomy KPI.
 - [ ] ROADMAP: Normalize trajectory `model_used` IDs to canonical provider/model strings + backfill.
+- [ ] ROADMAP: Wire `outreach/growth_kpi_dashboard.py` into hourly cron report rollup (single-pane KPI health).
 - [ ] ROADMAP: Introduce benchmark gate for memory changes (micro-eval now, MemoryAgentBench/LongMemEval next).
 - [ ] ROADMAP: Apply superstep checkpoint + idempotency wrapper to multi-step cron loops.
 - [ ] BLOCKER: Rotate/fetch active Railway memU API key; public memU endpoints currently reject known key with `Invalid X-MemU-Key`.
