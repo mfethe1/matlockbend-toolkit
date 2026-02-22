@@ -1,4 +1,4 @@
-# Combined Pulse Report — 2026-02-21 20:02
+# Combined Pulse Report — 2026-02-21 21:02
 
 ---
 ## pulse_check
@@ -6,9 +6,10 @@
 ## Disk
 ✅ Root disk at 5%
 ## Memory
-Free pages: 31348
+Free pages: 46947
 ## Git
-⚠️  77 uncommitted changes — consider committing
+Total uncommitted: 75 (agent-owned: 5)
+ℹ️  75 total changes (mostly non-agent files, likely Mike's WIP)
 ## EDrive
 ✅ EDrive mounted
 ## Gateway
