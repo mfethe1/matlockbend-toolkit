@@ -121,10 +121,37 @@ PY
 )
 fi
 delta_memu_fails=$((memu_fail_count - prev_memu_fails))
-printf '{"pairing_errs":%s,"proxy_warns":%s,"mem_truncs":%s,"memu_fail_count":%s}\n' "$pairing_errs" "$proxy_warns" "$mem_truncs" "$memu_fail_count" > "$state_file"
+now_epoch=$(date +%s)
+prev_epoch=$now_epoch
+has_prev_ts=0
+if [ -f "$state_file" ]; then
+  prev_epoch=$(python3 - <<'PY' "$state_file"
+import json,sys,time
+try:
+    d=json.load(open(sys.argv[1]))
+    print(d.get('ts',int(time.time())))
+except Exception:
+    print(int(time.time()))
+PY
+)
+  has_prev_ts=$(python3 - <<'PY' "$state_file"
+import json,sys
+try:
+    d=json.load(open(sys.argv[1]))
+    print(1 if 'ts' in d else 0)
+except Exception:
+    print(0)
+PY
+)
+fi
+elapsed=$((now_epoch - prev_epoch)); [ "$elapsed" -le 0 ] && elapsed=1
+[ "$has_prev_ts" -eq 0 ] && elapsed=3600
+pairing_rate_per_hr=$((pairing_errs * 3600 / elapsed))
+printf '{"ts":%s,"pairing_errs":%s,"proxy_warns":%s,"mem_truncs":%s,"memu_fail_count":%s}\n' "$now_epoch" "$pairing_errs" "$proxy_warns" "$mem_truncs" "$memu_fail_count" > "$state_file"
 
 echo "gateway-pairing-required-last400=$pairing_errs"
 echo "gateway-pairing-delta=$delta_pairing"
+echo "gateway-pairing-rate-per-hour=$pairing_rate_per_hr"
 echo "gateway-untrusted-proxy-last400=$proxy_warns"
 echo "gateway-memory-truncations-last400=$mem_truncs"
 echo "gateway-memory-truncations-delta=$delta_mem_truncs"
