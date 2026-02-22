@@ -3,11 +3,11 @@
 ## Disk
 ✅ Root disk at 5%
 ## Memory
-Free pages: 170061
-Memory delta vs last run: 163527 pages
+Free pages: 165945
+Memory delta vs last run: -4116 pages
 ## Git
-Total uncommitted: 123 (agent-owned: 2)
-ℹ️  123 total changes (mostly non-agent files, likely Mike's WIP)
+Total uncommitted: 125 (agent-owned: 4)
+ℹ️  125 total changes (mostly non-agent files, likely Mike's WIP)
 ## EDrive
 ✅ EDrive mounted
 ## Railway

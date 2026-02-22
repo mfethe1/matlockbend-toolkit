@@ -15,11 +15,20 @@ echo "" >> "$REPORT_FILE"
 echo "## Endpoint" >> "$REPORT_FILE"
 echo "- Base: $MEMU_BASE_URL" >> "$REPORT_FILE"
 
-# health check with latency
+# health check with latency + retry (handles transient network flakiness)
 TMP_BODY=$(mktemp)
-HTTP_CODE=$(curl -sS -o "$TMP_BODY" -w "%{http_code}" --connect-timeout 5 --max-time 15 "$HEALTH_URL" || echo "000")
-LATENCY_MS=$(curl -sS -o /dev/null -w "%{time_total}" --connect-timeout 5 --max-time 15 "$HEALTH_URL" 2>/dev/null | awk '{printf("%d", $1*1000)}' || echo "-1")
-BODY=$(cat "$TMP_BODY" || true)
+HTTP_CODE="000"
+LATENCY_MS="-1"
+BODY=""
+for attempt in 1 2 3; do
+  HTTP_CODE=$(curl -sS -o "$TMP_BODY" -w "%{http_code}" --connect-timeout 5 --max-time 15 "$HEALTH_URL" || echo "000")
+  LATENCY_MS=$(curl -sS -o /dev/null -w "%{time_total}" --connect-timeout 5 --max-time 15 "$HEALTH_URL" 2>/dev/null | awk '{printf("%d", $1*1000)}' || echo "-1")
+  BODY=$(cat "$TMP_BODY" || true)
+  if [ "$HTTP_CODE" = "200" ]; then
+    break
+  fi
+  sleep 1
+done
 rm -f "$TMP_BODY"
 
 if [ "$HTTP_CODE" = "200" ]; then
@@ -33,10 +42,17 @@ else
 fi
 
 # auth contract probe: unauthenticated search should be denied
-SEARCH_CODE=$(curl -sS -o /dev/null -w "%{http_code}" --connect-timeout 5 --max-time 15 \
-  -X POST "$SEARCH_URL" \
-  -H 'content-type: application/json' \
-  -d '{"query":"health probe","limit":1}' || echo "000")
+SEARCH_CODE="000"
+for attempt in 1 2 3; do
+  SEARCH_CODE=$(curl -sS -o /dev/null -w "%{http_code}" --connect-timeout 5 --max-time 15 \
+    -X POST "$SEARCH_URL" \
+    -H 'content-type: application/json' \
+    -d '{"query":"health probe","limit":1}' || echo "000")
+  if [ "$SEARCH_CODE" = "401" ] || [ "$SEARCH_CODE" = "403" ] || [ "$SEARCH_CODE" = "200" ]; then
+    break
+  fi
+  sleep 1
+done
 
 echo "## Auth Contract" >> "$REPORT_FILE"
 if [ "$SEARCH_CODE" = "401" ] || [ "$SEARCH_CODE" = "403" ]; then
