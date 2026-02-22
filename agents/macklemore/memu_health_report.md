@@ -1,9 +1,9 @@
-# memU Health Check — 2026-02-22 18:02
+# memU Health Check — 2026-02-22 18:03
 
 ## Endpoint
 - Base: https://api-production-86f5.up.railway.app/api/v1/memu
-✅ Health endpoint OK (http=200, latency=171ms)
-✅ memU latency within target (<250ms): 171ms
+✅ Health endpoint OK (http=200, latency=145ms)
+✅ memU latency within target (<250ms): 145ms
 ## Auth Contract
 ✅ Search endpoint enforces auth (http=401)
 ✅ Search-text endpoint enforces auth (http=401)
