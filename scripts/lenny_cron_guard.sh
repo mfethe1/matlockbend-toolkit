@@ -10,6 +10,7 @@ p=sys.argv[1]
 data=json.load(open(p))
 now=int(time.time()*1000)
 issues=[]
+silent=[]
 for j in data.get('jobs',[]):
     s=j.get('state',{})
     name=j.get('name',j.get('id'))
@@ -20,11 +21,15 @@ for j in data.get('jobs',[]):
     stale = bool(last and now-last>6*60*60*1000)
     if ce>0 or stale:
         issues.append((cid,name,ce,last,nxt,s.get('lastError','')))
-print(f"jobs={len(data.get('jobs',[]))} issues={len(issues)}")
+    if s.get('lastStatus')=='ok' and (s.get('lastDurationMs') or 0) < 50 and last:
+        silent.append((cid,name,s.get('lastDurationMs')))
+print(f"jobs={len(data.get('jobs',[]))} issues={len(issues)} silent={len(silent)}")
 for cid,name,ce,last,nxt,err in issues[:20]:
     print(f"- {cid} | {name} | consecutiveErrors={ce} | lastRunAtMs={last} | nextRunAtMs={nxt}")
     if err:
         print(f"  lastError={err[:180]}")
+for cid,name,dur in silent[:10]:
+    print(f"* silent-ok? {cid} | {name} | lastDurationMs={dur}")
 PY
 
 echo "memu endpoint contract probes"
