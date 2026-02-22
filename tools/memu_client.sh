@@ -2,6 +2,7 @@
 # memU Client — resilient CLI for agents
 # Usage:
 #   memu_client.sh health
+#   memu_client.sh auth-check
 #   memu_client.sh store <agent_id> <key> <content> [namespace]
 #   memu_client.sh add <agent_id> <key> <content> [namespace]
 #   memu_client.sh search-text <query> [agent_id] [limit]
@@ -29,6 +30,14 @@ fi
 case "${1:-}" in
   health)
     curl -s "$API_BASE/health"
+    ;;
+
+  auth-check)
+    [ -n "$API_KEY" ] || { echo "ERROR: MEMU_API_KEY is not set" >&2; exit 2; }
+    code=$(curl -s -o /tmp/memu_auth_body.json -w "%{http_code}" -X POST "${headers[@]}" \
+      -d '{"content":"auth-check","metadata":{"agent":"winnie","source":"memu_client_auth_check"}}' \
+      "$API_BASE/upsert" || true)
+    echo "status=$code body=$(cat /tmp/memu_auth_body.json)"
     ;;
 
   store|add)
@@ -132,7 +141,7 @@ PY
     ;;
 
   *)
-    echo "Usage: $0 {health|store|add|search-text|recent}" >&2
+    echo "Usage: $0 {health|auth-check|store|add|search-text|recent}" >&2
     exit 1
     ;;
 esac
