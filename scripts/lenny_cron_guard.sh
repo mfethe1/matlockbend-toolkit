@@ -11,6 +11,7 @@ data=json.load(open(p))
 now=int(time.time()*1000)
 issues=[]
 silent=[]
+delivery_risk=[]
 for j in data.get('jobs',[]):
     s=j.get('state',{})
     name=j.get('name',j.get('id'))
@@ -23,13 +24,18 @@ for j in data.get('jobs',[]):
         issues.append((cid,name,ce,last,nxt,s.get('lastError','')))
     if s.get('lastStatus')=='ok' and (s.get('lastDurationMs') or 0) < 50 and last:
         silent.append((cid,name,s.get('lastDurationMs')))
-print(f"jobs={len(data.get('jobs',[]))} issues={len(issues)} silent={len(silent)}")
+    d=j.get('delivery',{})
+    if d.get('mode')=='announce' and not d.get('bestEffort',False):
+        delivery_risk.append((cid,name,d.get('channel'),d.get('to')))
+print(f"jobs={len(data.get('jobs',[]))} issues={len(issues)} silent={len(silent)} deliveryRisk={len(delivery_risk)}")
 for cid,name,ce,last,nxt,err in issues[:20]:
     print(f"- {cid} | {name} | consecutiveErrors={ce} | lastRunAtMs={last} | nextRunAtMs={nxt}")
     if err:
         print(f"  lastError={err[:180]}")
 for cid,name,dur in silent[:10]:
     print(f"* silent-ok? {cid} | {name} | lastDurationMs={dur}")
+for cid,name,ch,to in delivery_risk[:10]:
+    print(f"! delivery-risk {cid} | {name} | channel={ch} to={to}")
 PY
 
 echo "memu endpoint contract probes"
