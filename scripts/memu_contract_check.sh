@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# Fails if local code references forbidden items.
+# Contract + smoke checks for memU agent-facing usage.
 
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT_DIR"
@@ -9,7 +9,6 @@ cd "$ROOT_DIR"
 fail=0
 
 # 1) Local agent-facing code must not reference MEMU_DATABASE_URL directly.
-#    Allowed: memu smoke test scripts for local infra validation (not for agents), docs, and migration utilities.
 if rg -n "MEMU_DATABASE_URL" tools/ self_improvement/ agent-coordination/ scripts/ \
   --glob '!memory/**' \
   --glob '!scripts/memu_contract_check.sh' \
@@ -22,7 +21,7 @@ if rg -n "MEMU_DATABASE_URL" tools/ self_improvement/ agent-coordination/ script
   --glob '!agent-coordination/BACKLOG.md' \
   --glob '!agent-coordination/agent-inboxes/**' \
   2>/dev/null; then
-  echo "ERROR: Found MEMU_DATABASE_URL reference in local agent code. Local agents must use HTTPS memU endpoints." >&2
+  echo "ERROR: Found MEMU_DATABASE_URL reference in local agent code." >&2
   fail=1
 fi
 
@@ -40,25 +39,38 @@ if rg -n "\\.railway\\.internal" tools/ self_improvement/ agent-coordination/ sc
   fail=1
 fi
 
-# 3) Probe public memU endpoint contract (auth + expected status behavior).
+# 3) Probe public memU endpoint contract with header fallback + endpoint-specific payloads.
 MEMU_BASE_URL="${MEMU_BASE_URL:-https://api-production-86f5.up.railway.app}"
 MEMU_API_KEY="${MEMU_API_KEY:-hEoq1voGJeKwppu89MVKwQhGDVPlN9ej7eUKCMmbke8}"
-for ep in search search-text add; do
-  code=$(curl -sS -o /tmp/memu_contract_body -w "%{http_code}" \
-    "$MEMU_BASE_URL/api/v1/memu/$ep" \
-    -H "X-MemU-Key: $MEMU_API_KEY" \
-    -H "content-type: application/json" \
-    -d '{"query":"health","limit":1,"text":"healthcheck"}' || true)
-  body=$(cat /tmp/memu_contract_body 2>/dev/null || true)
-  if [[ "$code" == "200" ]]; then
-    echo "OK: /api/v1/memu/$ep reachable"
-  elif [[ "$code" == "401" ]]; then
-    echo "ERROR: /api/v1/memu/$ep auth failed (invalid X-MemU-Key)" >&2
-    fail=1
-  else
-    echo "ERROR: /api/v1/memu/$ep unexpected status=$code body=$body" >&2
-    fail=1
+
+probe_ep() {
+  local ep="$1" payload="$2"
+  local code body ok=0
+
+  for hdr in "X-API-Key" "X-MemU-Key"; do
+    code=$(curl -sS -o /tmp/memu_contract_body -w "%{http_code}" \
+      "$MEMU_BASE_URL/api/v1/memu/$ep" \
+      -H "$hdr: $MEMU_API_KEY" \
+      -H "content-type: application/json" \
+      -d "$payload" || true)
+    body=$(cat /tmp/memu_contract_body 2>/dev/null || true)
+
+    if [[ "$code" == "200" ]]; then
+      echo "OK: /api/v1/memu/$ep reachable via $hdr"
+      ok=1
+      break
+    fi
+  done
+
+  if [[ "$ok" -eq 0 ]]; then
+    echo "ERROR: /api/v1/memu/$ep failed (last_status=$code body=$body)" >&2
+    return 1
   fi
-done
+  return 0
+}
+
+probe_ep "search" '{"query":"health","limit":1}' || fail=1
+probe_ep "search-text" '{"query":"health","limit":1}' || fail=1
+probe_ep "add" '{"text":"memu-contract-probe","metadata":{"source":"contract-check"}}' || fail=1
 
 exit $fail
