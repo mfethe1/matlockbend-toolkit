@@ -40,6 +40,11 @@ if [ "$HTTP_CODE" = "200" ]; then
 else
   echo "⚠️  Health endpoint failed (http=${HTTP_CODE})" >> "$REPORT_FILE"
 fi
+if [ "$LATENCY_MS" -ge 500 ]; then
+  echo "⚠️  High memU latency (>=500ms): ${LATENCY_MS}ms" >> "$REPORT_FILE"
+else
+  echo "✅ memU latency within target (<500ms): ${LATENCY_MS}ms" >> "$REPORT_FILE"
+fi
 
 # auth contract probe: unauthenticated search should be denied
 SEARCH_CODE="000"

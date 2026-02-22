@@ -19,6 +19,7 @@ GATEWAY=$(grep -q "✅ OpenClaw process running" "$REPORT" && echo "true" || ech
 EDRIVE=$(grep -q "✅ EDrive mounted" "$REPORT" && echo "true" || echo "false")
 MEMU_HEALTHY=$(grep -q "✅ Health endpoint OK" "$WORKSPACE/agents/macklemore/memu_health_report.md" 2>/dev/null && echo "true" || echo "false")
 MEMU_AUTH_ENFORCED=$(grep -q "✅ Search endpoint enforces auth" "$WORKSPACE/agents/macklemore/memu_health_report.md" 2>/dev/null && echo "true" || echo "false")
+MEMU_LATENCY_MS=$(grep -oE 'latency=([0-9]+)ms' "$WORKSPACE/agents/macklemore/memu_health_report.md" 2>/dev/null | head -n1 | grep -oE '[0-9]+' || echo "null")
 
 cat <<EOF > "$JSON_OUT"
 {
@@ -28,7 +29,8 @@ cat <<EOF > "$JSON_OUT"
   "gateway_running": $GATEWAY,
   "edrive_mounted": $EDRIVE,
   "memu_health_ok": $MEMU_HEALTHY,
-  "memu_auth_enforced": $MEMU_AUTH_ENFORCED
+  "memu_auth_enforced": $MEMU_AUTH_ENFORCED,
+  "memu_latency_ms": ${MEMU_LATENCY_MS:-null}
 }
 EOF
 
