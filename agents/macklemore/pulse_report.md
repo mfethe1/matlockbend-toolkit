@@ -3,8 +3,8 @@
 ## Disk
 ✅ Root disk at 5%
 ## Memory
-Free pages: 28514
-Memory delta vs last run: -105323 pages
+Free pages: 27524
+Memory delta vs last run: -990 pages
 ## Git
 Total uncommitted: 125 (agent-owned: 4)
 ℹ️  125 total changes (mostly non-agent files, likely Mike's WIP)

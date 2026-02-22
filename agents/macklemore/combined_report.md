@@ -6,8 +6,8 @@
 ## Disk
 ✅ Root disk at 5%
 ## Memory
-Free pages: 28514
-Memory delta vs last run: -105323 pages
+Free pages: 27524
+Memory delta vs last run: -990 pages
 ## Git
 Total uncommitted: 125 (agent-owned: 4)
 ℹ️  125 total changes (mostly non-agent files, likely Mike's WIP)
@@ -26,8 +26,8 @@ Total uncommitted: 125 (agent-owned: 4)
 
 ## Endpoint
 - Base: https://api-production-86f5.up.railway.app/api/v1/memu
-✅ Health endpoint OK (http=200, latency=161ms)
-✅ memU latency within target (<500ms): 161ms
+✅ Health endpoint OK (http=200, latency=131ms)
+✅ memU latency within target (<500ms): 131ms
 ## Auth Contract
 ✅ Search endpoint enforces auth (http=401)
 
