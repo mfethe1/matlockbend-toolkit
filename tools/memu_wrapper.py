@@ -39,7 +39,8 @@ async def memorize_text(*, user_id: str, text: str, metadata: Optional[Dict[str,
     import httpx
 
     url = f"{get_base_url()}/api/v1/memu/upsert"
-    headers = {"x-api-key": get_api_key()}
+    key = get_api_key()
+    headers = {"x-memu-key": key, "x-api-key": key}
     payload = {"content": text, "metadata": {**(metadata or {}), "user_id": user_id}}
 
     async with httpx.AsyncClient(timeout=15) as client:
@@ -53,8 +54,9 @@ async def retrieve(*, user_id: str, query: str, k: int = 8, agent_id: str = None
     import httpx
 
     url = f"{get_base_url()}/api/v1/memu/search-text"
-    headers = {"x-api-key": get_api_key()}
-    payload: Dict[str, Any] = {"query": query, "limit": k}
+    key = get_api_key()
+    headers = {"x-memu-key": key, "x-api-key": key}
+    payload: Dict[str, Any] = {"query": query, "k": k}
     if agent_id:
         payload["agent_id"] = agent_id
 
