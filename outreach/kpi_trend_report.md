@@ -1,5 +1,5 @@
 # KPI Trend Report
-- Samples: 9
+- Samples: 10
 - Latest health: AT_RISK
 - Latest followups_due: 5
 - Avg reply rate: 0.00%

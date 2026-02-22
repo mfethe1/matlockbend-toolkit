@@ -1,0 +1,78 @@
+{
+  "base": "https://api-production-86f5.up.railway.app/api/v1/memu",
+  "ok": false,
+  "results": [
+    {
+      "endpoint": "search",
+      "header": "X-MemU-Key",
+      "code": 401,
+      "snippet": "{\"detail\":\"Invalid X-MemU-Key\"}"
+    },
+    {
+      "endpoint": "search",
+      "header": "X-API-Key",
+      "code": 401,
+      "snippet": "{\"detail\":\"Invalid X-MemU-Key\"}"
+    },
+    {
+      "endpoint": "search",
+      "header": "x-api-key",
+      "code": 401,
+      "snippet": "{\"detail\":\"Invalid X-MemU-Key\"}"
+    },
+    {
+      "endpoint": "search",
+      "header": "Authorization",
+      "code": 401,
+      "snippet": "{\"detail\":\"Invalid X-MemU-Key\"}"
+    },
+    {
+      "endpoint": "search-text",
+      "header": "X-MemU-Key",
+      "code": 401,
+      "snippet": "{\"detail\":\"Invalid X-MemU-Key\"}"
+    },
+    {
+      "endpoint": "search-text",
+      "header": "X-API-Key",
+      "code": 401,
+      "snippet": "{\"detail\":\"Invalid X-MemU-Key\"}"
+    },
+    {
+      "endpoint": "search-text",
+      "header": "x-api-key",
+      "code": 401,
+      "snippet": "{\"detail\":\"Invalid X-MemU-Key\"}"
+    },
+    {
+      "endpoint": "search-text",
+      "header": "Authorization",
+      "code": 401,
+      "snippet": "{\"detail\":\"Invalid X-MemU-Key\"}"
+    },
+    {
+      "endpoint": "add",
+      "header": "X-MemU-Key",
+      "code": 401,
+      "snippet": "{\"detail\":\"Invalid X-MemU-Key\"}"
+    },
+    {
+      "endpoint": "add",
+      "header": "X-API-Key",
+      "code": 401,
+      "snippet": "{\"detail\":\"Invalid X-MemU-Key\"}"
+    },
+    {
+      "endpoint": "add",
+      "header": "x-api-key",
+      "code": 401,
+      "snippet": "{\"detail\":\"Invalid X-MemU-Key\"}"
+    },
+    {
+      "endpoint": "add",
+      "header": "Authorization",
+      "code": 401,
+      "snippet": "{\"detail\":\"Invalid X-MemU-Key\"}"
+    }
+  ]
+}
