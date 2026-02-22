@@ -17,19 +17,27 @@ run_script() {
   local script="$1"
   local output_file="$2"
   local name=$(basename "$script" .sh)
+  local attempts=0
+  local max_attempts=3
 
   echo "---" >> "$REPORT"
   echo "## $name" >> "$REPORT"
   echo "" >> "$REPORT"
 
-  if bash "$script" 2>&1; then
-    if [ -f "$output_file" ]; then
-      tail -n +3 "$output_file" >> "$REPORT"
-    else
-      echo "_No report file found_" >> "$REPORT"
+  until bash "$script" 2>&1; do
+    attempts=$((attempts + 1))
+    if [ "$attempts" -ge "$max_attempts" ]; then
+      echo "⚠️  $name failed after $max_attempts attempts" >> "$REPORT"
+      echo "" >> "$REPORT"
+      return
     fi
+    sleep 1
+  done
+
+  if [ -f "$output_file" ]; then
+    tail -n +3 "$output_file" >> "$REPORT"
   else
-    echo "⚠️  $name failed" >> "$REPORT"
+    echo "_No report file found_" >> "$REPORT"
   fi
   echo "" >> "$REPORT"
 }
