@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 tmp=$(mktemp)
 openclaw cron list --json | awk 'BEGIN{p=0} /^\{/ {p=1} p{print}' > "$tmp"
 
@@ -78,7 +79,22 @@ fi
 pairing_errs=$(tail -n 400 ~/.openclaw/logs/gateway.err.log 2>/dev/null | grep -c 'pairing required' || true)
 proxy_warns=$(tail -n 400 ~/.openclaw/logs/gateway.err.log 2>/dev/null | grep -c 'Proxy headers detected from untrusted address' || true)
 mem_truncs=$(tail -n 400 ~/.openclaw/logs/gateway.err.log 2>/dev/null | grep -c 'MEMORY.md is .* truncating in injected context' || true)
+
+state_file="$ROOT_DIR/memory/guard-state.json"
+prev_pairing=0
+[ -f "$state_file" ] && prev_pairing=$(python3 - <<'PY' "$state_file"
+import json,sys
+try:
+    print(json.load(open(sys.argv[1])).get('pairing_errs',0))
+except Exception:
+    print(0)
+PY
+)
+delta_pairing=$((pairing_errs - prev_pairing))
+printf '{"pairing_errs":%s,"proxy_warns":%s,"mem_truncs":%s}\n' "$pairing_errs" "$proxy_warns" "$mem_truncs" > "$state_file"
+
 echo "gateway-pairing-required-last400=$pairing_errs"
+echo "gateway-pairing-delta=$delta_pairing"
 echo "gateway-untrusted-proxy-last400=$proxy_warns"
 echo "gateway-memory-truncations-last400=$mem_truncs"
 echo "ready=$(curl -sS https://api-production-86f5.up.railway.app/ready)"
