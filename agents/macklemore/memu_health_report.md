@@ -2,7 +2,7 @@
 
 ## Endpoint
 - Base: https://api-production-86f5.up.railway.app/api/v1/memu
-✅ Health endpoint OK (http=200, latency=187ms)
-✅ memU latency within target (<500ms): 187ms
+✅ Health endpoint OK (http=200, latency=159ms)
+✅ memU latency within target (<500ms): 159ms
 ## Auth Contract
 ✅ Search endpoint enforces auth (http=401)
