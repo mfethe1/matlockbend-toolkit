@@ -2,7 +2,7 @@
 set -euo pipefail
 
 tmp=$(mktemp)
-openclaw cron list --json | sed -n '/^{/,$p' > "$tmp"
+openclaw cron list --json | awk 'BEGIN{p=0} /^\{/ {p=1} p{print}' > "$tmp"
 
 python3 - "$tmp" <<'PY'
 import json,sys,time
@@ -27,10 +27,13 @@ for cid,name,ce,last,nxt,err in issues[:20]:
         print(f"  lastError={err[:180]}")
 PY
 
-echo "memu endpoint method probes"
+echo "memu endpoint contract probes"
 for ep in search search-text add; do
   allow=$(curl -sSI "https://api-production-86f5.up.railway.app/api/v1/memu/$ep" | awk -F': ' 'tolower($1)=="allow"{print $2}' | tr -d '\r')
-  echo "- /api/v1/memu/$ep allow=${allow:-unknown}"
+  body=$(curl -sS -X POST "https://api-production-86f5.up.railway.app/api/v1/memu/$ep" -H 'content-type: application/json' -d '{"query":"health","limit":1}' || true)
+  auth_state="ok"
+  echo "$body" | grep -q 'Missing authentication credentials' && auth_state="auth-required"
+  echo "- /api/v1/memu/$ep allow=${allow:-unknown} post=${auth_state}"
 done
 
 echo "ready=$(curl -sS https://api-production-86f5.up.railway.app/ready)"
