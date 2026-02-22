@@ -18,3 +18,4 @@
 - [ ] ROADMAP: Normalize trajectory `model_used` IDs to canonical provider/model strings + backfill.
 - [ ] ROADMAP: Introduce benchmark gate for memory changes (micro-eval now, MemoryAgentBench/LongMemEval next).
 - [ ] ROADMAP: Apply superstep checkpoint + idempotency wrapper to multi-step cron loops.
+- [ ] BLOCKER: Rotate/fetch active Railway memU API key; public memU endpoints currently reject known key with `Invalid X-MemU-Key`.

@@ -1,0 +1,23 @@
+{
+  "generated_at": "2026-02-22T11:30:35.995269+00:00",
+  "scores": {
+    "morning": 0.3333333333333333,
+    "midday": 0.325,
+    "evening": 0.3333333333333333,
+    "weekend": 0.3333333333333333
+  },
+  "trials": {
+    "morning": 1,
+    "midday": 2,
+    "evening": 1,
+    "weekend": 1
+  },
+  "engagement_proxy": {
+    "morning": 0.0,
+    "midday": 0.30000000000000004,
+    "evening": 0.0,
+    "weekend": 0.0
+  },
+  "recommended_next_slot": "morning",
+  "why": "Highest smoothed engagement score (0.333) with current sparse data"
+}
