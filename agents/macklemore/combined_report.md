@@ -1,4 +1,4 @@
-# Combined Pulse Report — 2026-02-22 12:02
+# Combined Pulse Report — 2026-02-22 12:03
 
 ---
 ## pulse_check
@@ -6,11 +6,11 @@
 ## Disk
 ✅ Root disk at 5%
 ## Memory
-Free pages: 164935
-Memory delta vs last run: 44221 pages
+Free pages: 180219
+Memory delta vs last run: 15284 pages
 ## Git
-Total uncommitted: 128 (agent-owned: 2)
-ℹ️  128 total changes (mostly non-agent files, likely Mike's WIP)
+Total uncommitted: 131 (agent-owned: 5)
+ℹ️  131 total changes (mostly non-agent files, likely Mike's WIP)
 ## EDrive
 ✅ EDrive mounted
 ## Railway
@@ -27,6 +27,13 @@ Total uncommitted: 128 (agent-owned: 2)
 ## Summary
 - jobs_total: 24
 - jobs_with_issues: 0
+- avg_last_duration_ms: 34542
+- slow_jobs_over_60s: 4
+## Slow Jobs
+- 54eaf645-2fc6-4c21-8a00-44a9e98a8a70 | QMD Chrome Extension Index Reset (3 AM daily) | lastDurationMs=129149
+- 241887d8-6b43-44f2-bbea-e8bb6736ee1f | Morning Trading Plan (Pre-Market) | lastDurationMs=73532
+- db9015c8-5d2a-462f-b4b4-545d41d9da79 | Daily JiraFlow Outreach (9 AM) | lastDurationMs=84995
+- f9e9cf05-6f92-4f21-8de0-239119b3fea3 | JiraFlow Outreach Safety Net (3 PM Catch-Up) | lastDurationMs=133777
 ✅ No cron failures/stale jobs detected
 
 ---
@@ -34,8 +41,8 @@ Total uncommitted: 128 (agent-owned: 2)
 
 ## Endpoint
 - Base: https://api-production-86f5.up.railway.app/api/v1/memu
-✅ Health endpoint OK (http=200, latency=181ms)
-✅ memU latency within target (<500ms): 181ms
+✅ Health endpoint OK (http=200, latency=160ms)
+✅ memU latency within target (<500ms): 160ms
 ## Auth Contract
 ✅ Search endpoint enforces auth (http=401)
 

@@ -26,6 +26,8 @@ with open(p) as f:
 now = int(time.time() * 1000)
 jobs = data.get('jobs', [])
 issues = []
+durations = []
+slow_jobs = []
 for j in jobs:
     s = j.get('state', {}) or {}
     name = j.get('name', j.get('id', 'unknown'))
@@ -35,13 +37,25 @@ for j in jobs:
     nxt = s.get('nextRunAtMs')
     overdue = bool(nxt and now > (nxt + 15 * 60 * 1000))
     stale = bool(last and now - last > 6 * 60 * 60 * 1000 and overdue)
+    dur = s.get('lastDurationMs')
+    if isinstance(dur, (int, float)) and dur >= 0:
+        durations.append(int(dur))
+        if dur > 60000:
+            slow_jobs.append((cid, name, int(dur)))
     if ce > 0 or stale:
         issues.append((cid, name, ce, stale, s.get('lastStatus', 'unknown'), s.get('lastError', '')))
 
 with open(report, 'a') as f:
     f.write('## Summary\n')
     f.write(f"- jobs_total: {len(jobs)}\n")
+    avg_duration = int(sum(durations) / len(durations)) if durations else -1
     f.write(f"- jobs_with_issues: {len(issues)}\n")
+    f.write(f"- avg_last_duration_ms: {avg_duration}\n")
+    f.write(f"- slow_jobs_over_60s: {len(slow_jobs)}\n")
+    if slow_jobs:
+        f.write('## Slow Jobs\n')
+        for cid, name, dur in slow_jobs[:10]:
+            f.write(f"- {cid} | {name} | lastDurationMs={dur}\n")
     if issues:
         f.write('## Issues\n')
         for cid, name, ce, stale, status, err in issues[:15]:
