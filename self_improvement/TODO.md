@@ -19,4 +19,5 @@
 - [ ] ROADMAP: Wire `outreach/growth_kpi_dashboard.py` into hourly cron report rollup (single-pane KPI health).
 - [ ] ROADMAP: Introduce benchmark gate for memory changes (micro-eval now, MemoryAgentBench/LongMemEval next).
 - [ ] ROADMAP: Apply superstep checkpoint + idempotency wrapper to multi-step cron loops.
-- [ ] BLOCKER: Rotate/fetch active Railway memU API key; public memU endpoints currently reject known key with `Invalid X-MemU-Key`.
+- [ ] BLOCKER: Rotate/fetch active Railway memU API key (contract probe failing repeatedly with `Invalid X-MemU-Key`).
+- [ ] ROADMAP: Auto-generate `outreach/followup_execution_queue.csv` after conversion metrics refresh for immediate operator action.
