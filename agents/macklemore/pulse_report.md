@@ -1,11 +1,10 @@
-# Pulse Check — 2026-02-22 15:02
+# Pulse Check — 2026-02-22 16:02
 
 ## Disk
 ✅ Root disk at 5%
 ## Memory
-Free pages: 23800
-Memory delta vs last run: -34527 pages
-⚠️  Rapid memory decline (>5000 pages since last run, free<30000)
+Free pages: 28117
+Memory delta vs last run: 4317 pages
 ## Git
 Total uncommitted: 129 (agent-owned: 3)
 ℹ️  129 total changes (mostly non-agent files, likely Mike's WIP)

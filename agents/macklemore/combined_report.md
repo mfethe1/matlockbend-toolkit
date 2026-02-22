@@ -1,4 +1,4 @@
-# Combined Pulse Report — 2026-02-22 15:02
+# Combined Pulse Report — 2026-02-22 16:02
 
 ---
 ## pulse_check
@@ -6,9 +6,8 @@
 ## Disk
 ✅ Root disk at 5%
 ## Memory
-Free pages: 23800
-Memory delta vs last run: -34527 pages
-⚠️  Rapid memory decline (>5000 pages since last run, free<30000)
+Free pages: 28117
+Memory delta vs last run: 4317 pages
 ## Git
 Total uncommitted: 129 (agent-owned: 3)
 ℹ️  129 total changes (mostly non-agent files, likely Mike's WIP)
@@ -28,7 +27,7 @@ Total uncommitted: 129 (agent-owned: 3)
 ## Summary
 - jobs_total: 24
 - jobs_with_issues: 0
-- avg_last_duration_ms: 36194
+- avg_last_duration_ms: 35816
 - slow_jobs_over_60s: 4
 ## Slow Jobs
 - 54eaf645-2fc6-4c21-8a00-44a9e98a8a70 | QMD Chrome Extension Index Reset (3 AM daily) | lastDurationMs=129149
@@ -42,8 +41,8 @@ Total uncommitted: 129 (agent-owned: 3)
 
 ## Endpoint
 - Base: https://api-production-86f5.up.railway.app/api/v1/memu
-✅ Health endpoint OK (http=200, latency=170ms)
-✅ memU latency within target (<500ms): 170ms
+✅ Health endpoint OK (http=200, latency=290ms)
+✅ memU latency within target (<500ms): 290ms
 ## Auth Contract
 ✅ Search endpoint enforces auth (http=401)
 ✅ Search-text endpoint enforces auth (http=401)
