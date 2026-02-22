@@ -44,3 +44,6 @@ echo "✅ Combined report: $REPORT"
 
 # Auto-commit agent files now that reports are generated
 bash agents/macklemore/scripts/auto_commit.sh
+
+# Generate infra_status.json for other agents to consume
+bash agents/macklemore/scripts/generate_status_json.sh

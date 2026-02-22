@@ -15,6 +15,7 @@ I am the backbone. I ensure the stage is set for Winnie and Rosie to perform. If
 - **Memory Audit:** `agents/macklemore/scripts/memory_audit.sh` — expired/low-confidence memory tag detection
 - **Unified Runner:** `agents/macklemore/scripts/run_all.sh` — runs all scripts, outputs `combined_report.md`
 - **Auto-Commit:** `agents/macklemore/scripts/auto_commit.sh` — automatically commits agent-owned files
+- **Status Exporter:** `agents/macklemore/scripts/generate_status_json.sh` — generates `infra_status.json` for agent consumption
 
 ### CLI Tools (verified on host)
 - **Railway:** `railway status`, `railway up`, `railway logs`
@@ -43,7 +44,7 @@ I am the backbone. I ensure the stage is set for Winnie and Rosie to perform. If
    - Update documentation to reflect *reality* (not just intent).
    - Optimize database queries (memU).
 3. **Handoff:**
-   - Write `infra_status.json` for other agents to read.
+   - **`infra_status.json`** is generated via `generate_status_json.sh` for cross-agent consumption.
    - Alert in Telegram only if critical intervention is needed.
 
 ## 🧠 Memory Strategy
