@@ -1,6 +1,8 @@
 from __future__ import annotations
 
+import hashlib
 import json
+import math
 import re
 import sqlite3
 import time
@@ -22,6 +24,8 @@ class MemoryRecord:
 class MemoryStore:
     """Local-only memory store (SQLite). Meant to emulate mem0-ish ergonomics."""
 
+    EMBED_DIM = 64
+
     @staticmethod
     def _normalize_text(text: str, now: Optional[datetime] = None, subject: Optional[str] = None) -> str:
         """Best-effort normalization: relative time + lightweight coref expansion."""
@@ -39,6 +43,29 @@ class MemoryStore:
             # SimpleMem-inspired write enrichment: bind ambiguous pronouns to a known subject.
             out = re.sub(r"\b(it|this|that)\b", f"\\1 [{subject}]", out, flags=re.IGNORECASE)
         return out
+
+    @classmethod
+    def _embed_text(cls, text: str) -> list[float]:
+        """Deterministic lightweight embedding (no external model dependency)."""
+        vec = [0.0] * cls.EMBED_DIM
+        tokens = re.findall(r"[a-z0-9]+", text.lower())
+        if not tokens:
+            return vec
+        for tok in tokens:
+            h = hashlib.blake2b(tok.encode("utf-8"), digest_size=16).digest()
+            for i, b in enumerate(h):
+                idx = i % cls.EMBED_DIM
+                vec[idx] += ((b / 255.0) * 2.0) - 1.0
+        norm = math.sqrt(sum(v * v for v in vec))
+        if norm == 0:
+            return vec
+        return [v / norm for v in vec]
+
+    @staticmethod
+    def _cosine(a: list[float], b: list[float]) -> float:
+        if not a or not b or len(a) != len(b):
+            return 0.0
+        return sum(x * y for x, y in zip(a, b))
 
     def __init__(self, path: str = "./memory.db"):
         self.path = path
@@ -63,6 +90,11 @@ class MemoryStore:
                 );
                 """
             )
+            # Migration-safe optional embedding column.
+            cols = {r[1] for r in conn.execute("pragma table_info(memories)").fetchall()}
+            if "embedding_json" not in cols:
+                conn.execute("alter table memories add column embedding_json text")
+
             conn.execute("create index if not exists idx_memories_created_at on memories(created_at);")
             conn.execute("create index if not exists idx_memories_agent on memories(agent);")
 
@@ -136,10 +168,11 @@ class MemoryStore:
         subject = meta.get("subject") if isinstance(meta, dict) else None
         final_text = self._normalize_text(text, subject=subject) if normalize else text
         meta.setdefault("normalized", normalize)
+        embedding = self._embed_text(final_text)
         with self._conn() as conn:
             conn.execute(
-                "insert or replace into memories (id, created_at, agent, kind, text, meta_json) values (?, ?, ?, ?, ?, ?)",
-                (id, created_at, agent, kind, final_text, json.dumps(meta, ensure_ascii=False)),
+                "insert or replace into memories (id, created_at, agent, kind, text, meta_json, embedding_json) values (?, ?, ?, ?, ?, ?, ?)",
+                (id, created_at, agent, kind, final_text, json.dumps(meta, ensure_ascii=False), json.dumps(embedding)),
             )
 
     def get(self, id: str) -> Optional[MemoryRecord]:
@@ -215,3 +248,32 @@ class MemoryStore:
                 )
                 for r in rows
             ]
+
+    def search_semantic(self, query: str, limit: int = 20) -> list[MemoryRecord]:
+        """Semantic-ish retrieval via deterministic local embeddings (cosine ranking)."""
+        qv = self._embed_text(query)
+        with self._conn() as conn:
+            rows = conn.execute("select * from memories order by created_at desc limit 500").fetchall()
+        scored: list[tuple[float, sqlite3.Row]] = []
+        for r in rows:
+            ev_raw = r["embedding_json"]
+            if not ev_raw:
+                continue
+            try:
+                ev = json.loads(ev_raw)
+            except json.JSONDecodeError:
+                continue
+            scored.append((self._cosine(qv, ev), r))
+        scored.sort(key=lambda x: x[0], reverse=True)
+        top = [r for _, r in scored[:limit]]
+        return [
+            MemoryRecord(
+                id=r["id"],
+                created_at=r["created_at"],
+                agent=r["agent"],
+                kind=r["kind"],
+                text=r["text"],
+                meta=json.loads(r["meta_json"]),
+            )
+            for r in top
+        ]

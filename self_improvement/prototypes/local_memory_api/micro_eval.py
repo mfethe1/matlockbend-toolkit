@@ -34,12 +34,24 @@ def main() -> None:
         ("NDA draft", {"e6"}),
     ]
 
-    print("== micro-eval ==")
+    print("== micro-eval: lexical (FTS/LIKE) ==")
     for q, expected in queries:
         got = store.search_fts(q, limit=5)
         got_ids = [r.id for r in got]
         hit = any(i in expected for i in got_ids)
-        print(f"query={q!r} hit={hit} got={got_ids}")
+        print(f"fts query={q!r} hit={hit} got={got_ids}")
+
+    semantic_queries = [
+        ("manual position close needed", {"e4"}),
+        ("first-party validated contacts", {"e2"}),
+        ("legal approval required", {"e6"}),
+    ]
+    print("== micro-eval: semantic (local hash-embeddings) ==")
+    for q, expected in semantic_queries:
+        got = store.search_semantic(q, limit=5)
+        got_ids = [r.id for r in got]
+        hit = any(i in expected for i in got_ids)
+        print(f"sem query={q!r} hit={hit} got={got_ids}")
 
 
 if __name__ == "__main__":
