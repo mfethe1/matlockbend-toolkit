@@ -23,6 +23,14 @@ echo "## Memory" >> "$REPORT_FILE"
 if command -v vm_stat &>/dev/null; then
   FREE_PAGES=$(vm_stat | awk '/Pages free/{gsub(/\./,"",$3); print $3}')
   echo "Free pages: $FREE_PAGES" >> "$REPORT_FILE"
+  PREV_STATUS="agents/macklemore/infra_status.json"
+  if [ -f "$PREV_STATUS" ]; then
+    PREV_PAGES=$(grep -oE '"memory_free_pages": [0-9]+' "$PREV_STATUS" | grep -oE '[0-9]+' || echo "")
+    if [ -n "$PREV_PAGES" ]; then
+      DELTA=$((FREE_PAGES - PREV_PAGES))
+      echo "Memory delta vs last run: $DELTA pages" >> "$REPORT_FILE"
+    fi
+  fi
   if [ "$FREE_PAGES" -lt 10000 ]; then
     echo "⚠️  Low free pages (<10000) — memory pressure risk" >> "$REPORT_FILE"
   fi
