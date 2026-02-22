@@ -41,7 +41,8 @@ fi
 
 # 3) Probe public memU endpoint contract with header fallback + endpoint-specific payloads.
 MEMU_BASE_URL="${MEMU_BASE_URL:-https://api-production-86f5.up.railway.app}"
-MEMU_API_KEY="${MEMU_API_KEY:-hEoq1voGJeKwppu89MVKwQhGDVPlN9ej7eUKCMmbke8}"
+MEMU_API_KEY="${MEMU_API_KEY:-${MEMU_SHARED_SECRET:-}}"
+[ -n "$MEMU_API_KEY" ] || { echo "ERROR: set MEMU_API_KEY or MEMU_SHARED_SECRET" >&2; exit 2; }
 
 probe_ep() {
   local ep="$1" payload="$2"
@@ -71,6 +72,6 @@ probe_ep() {
 
 probe_ep "search" '{"query":"health","limit":1}' || fail=1
 probe_ep "search-text" '{"query":"health","limit":1}' || fail=1
-probe_ep "add" '{"text":"memu-contract-probe","metadata":{"source":"contract-check"}}' || fail=1
+probe_ep "add" '{"content":"memu-contract-probe","metadata":{"source":"contract-check"}}' || fail=1
 
 exit $fail

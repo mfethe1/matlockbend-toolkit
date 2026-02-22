@@ -41,12 +41,12 @@ for cid,name,ch,to in delivery_risk[:10]:
 PY
 
 echo "memu endpoint contract probes"
-MEMU_KEY="${MEMU_API_KEY:-}"
+MEMU_KEY="${MEMU_API_KEY:-${MEMU_SHARED_SECRET:-}}"
 memu_fail=0
 for ep in search search-text add; do
   allow=$(curl -sSI "https://api-production-86f5.up.railway.app/api/v1/memu/$ep" | awk -F': ' 'tolower($1)=="allow"{print $2}' | tr -d '\r')
   payload='{"query":"health","limit":1}'
-  [ "$ep" = "add" ] && payload='{"text":"lenny-guard-probe","metadata":{"source":"lenny-guard"}}'
+  [ "$ep" = "add" ] && payload='{"content":"lenny-guard-probe","metadata":{"source":"lenny-guard"}}'
 
   attempt=0; state="transport-error"; body=""
   while [ $attempt -lt 3 ]; do
