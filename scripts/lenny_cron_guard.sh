@@ -19,7 +19,9 @@ for j in data.get('jobs',[]):
     ce=s.get('consecutiveErrors',0) or 0
     last=s.get('lastRunAtMs')
     nxt=s.get('nextRunAtMs')
-    stale = bool(last and now-last>6*60*60*1000)
+    # mark stale only when job is overdue beyond expected nextRun window
+    overdue = bool(nxt and now > (nxt + 15*60*1000))
+    stale = bool(last and now-last>6*60*60*1000 and overdue)
     if ce>0 or stale:
         issues.append((cid,name,ce,last,nxt,s.get('lastError','')))
     if s.get('lastStatus')=='ok' and (s.get('lastDurationMs') or 0) < 50 and last:
