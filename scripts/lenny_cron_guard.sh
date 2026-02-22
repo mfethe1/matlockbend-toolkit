@@ -81,8 +81,9 @@ proxy_warns=$(tail -n 400 ~/.openclaw/logs/gateway.err.log 2>/dev/null | grep -c
 mem_truncs=$(tail -n 400 ~/.openclaw/logs/gateway.err.log 2>/dev/null | grep -c 'MEMORY.md is .* truncating in injected context' || true)
 
 state_file="$ROOT_DIR/memory/guard-state.json"
-prev_pairing=0
-[ -f "$state_file" ] && prev_pairing=$(python3 - <<'PY' "$state_file"
+prev_pairing=$pairing_errs
+if [ -f "$state_file" ]; then
+  prev_pairing=$(python3 - <<'PY' "$state_file"
 import json,sys
 try:
     print(json.load(open(sys.argv[1])).get('pairing_errs',0))
@@ -90,6 +91,7 @@ except Exception:
     print(0)
 PY
 )
+fi
 delta_pairing=$((pairing_errs - prev_pairing))
 printf '{"pairing_errs":%s,"proxy_warns":%s,"mem_truncs":%s}\n' "$pairing_errs" "$proxy_warns" "$mem_truncs" > "$state_file"
 
