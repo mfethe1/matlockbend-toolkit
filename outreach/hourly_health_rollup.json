@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-02-22T20:30:44.756970+00:00",
+  "generated_at": "2026-02-22T21:30:35.897540+00:00",
   "ok": true,
   "steps": [
     {
@@ -50,6 +50,13 @@
       "stdout": "wrote=outreach/health_alerts.json\nwrote=outreach/health_alerts.md\nalerts=3 top_severity=high",
       "stderr": "",
       "ok": true
+    },
+    {
+      "cmd": "python3 outreach/alert_escalation_check.py",
+      "code": 0,
+      "stdout": "wrote=outreach/alert_escalation.json\nwrote=outreach/alert_escalation.md\nescalate=True reason=Sustained high risk + backlog >=5 for 3+ runs",
+      "stderr": "",
+      "ok": true
     }
   ],
   "summary": {
@@ -60,6 +67,8 @@
     "trend": "flat",
     "high_risk_ratio": 1.0,
     "alert_count": 3,
-    "top_alert_severity": "high"
+    "top_alert_severity": "high",
+    "escalate": true,
+    "escalation_reason": "Sustained high risk + backlog >=5 for 3+ runs"
   }
 }

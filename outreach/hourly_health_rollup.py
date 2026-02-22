@@ -18,6 +18,7 @@ STEPS = [
     ['python3', 'outreach/append_kpi_history.py'],
     ['python3', 'outreach/kpi_trend_report.py'],
     ['python3', 'outreach/health_alerts.py'],
+    ['python3', 'outreach/alert_escalation_check.py'],
 ]
 
 
@@ -46,6 +47,9 @@ def main() -> None:
     alerts_path = ROOT / 'outreach' / 'health_alerts.json'
     alerts = json.loads(alerts_path.read_text()) if alerts_path.exists() else {}
 
+    esc_path = ROOT / 'outreach' / 'alert_escalation.json'
+    esc = json.loads(esc_path.read_text()) if esc_path.exists() else {}
+
     payload = {
         'generated_at': datetime.now(timezone.utc).isoformat(),
         'ok': ok,
@@ -59,6 +63,8 @@ def main() -> None:
             'high_risk_ratio': trend.get('high_risk_ratio', None),
             'alert_count': alerts.get('count', 0),
             'top_alert_severity': alerts.get('top_severity', 'none'),
+            'escalate': esc.get('escalate', False),
+            'escalation_reason': esc.get('reason', 'n/a'),
         },
     }
     OUT.write_text(json.dumps(payload, indent=2))
@@ -75,6 +81,8 @@ def main() -> None:
         f"- High-risk ratio: {payload['summary']['high_risk_ratio']}",
         f"- Alert count: {payload['summary']['alert_count']}",
         f"- Top alert severity: {payload['summary']['top_alert_severity']}",
+        f"- Escalate: {payload['summary']['escalate']}",
+        f"- Escalation reason: {payload['summary']['escalation_reason']}",
         '',
         '## Step Results',
     ]
