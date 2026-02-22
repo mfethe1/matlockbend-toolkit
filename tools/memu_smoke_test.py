@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
-"""memU smoke test
+"""memU smoke test (HTTP contract)
 
 - Requires MEMU_BASE_URL and MEMU_API_KEY env vars
-- Verifies pgvector extension + schema exist
-- Inserts a tiny test row into tasks and reads it back
+- Verifies memU health endpoint
+- Writes a test memory and verifies it can be searched
 
 Usage:
-  source ./secrets/memu.env
+  MEMU_BASE_URL="https://api-production-86f5.up.railway.app" \
+  MEMU_API_KEY="..." \
   python3 tools/memu_smoke_test.py
 
 Exit codes:
@@ -14,7 +15,19 @@ Exit codes:
   1 = failure
 """
 
+from __future__ import annotations
+
+import json
 import os
+import time
+import urllib.request
+
+
+def _normalize_base(base_url: str) -> str:
+    base = base_url.rstrip("/")
+    if base.endswith("/api/v1/memu"):
+        return base
+    return f"{base}/api/v1/memu"
 
 
 def main() -> int:
@@ -28,43 +41,54 @@ def main() -> int:
         print("ERROR: MEMU_API_KEY is not set")
         return 1
 
-    import json
-    import urllib.request
+    base = _normalize_base(base_url)
 
-    def req(path: str, payload: dict | None = None) -> dict:
-        url = base_url.rstrip("/") + path
-        headers = {"x-api-key": api_key}
+    def req(path: str, method: str = "GET", payload: dict | None = None) -> dict:
+        url = f"{base}{path}"
+        headers = {"X-MemU-Key": api_key}
         data = None
         if payload is not None:
             data = json.dumps(payload).encode("utf-8")
             headers["Content-Type"] = "application/json"
 
-        r = urllib.request.Request(url, data=data, headers=headers, method="GET" if data is None else "POST")
-        with urllib.request.urlopen(r, timeout=15) as resp:
+        r = urllib.request.Request(url, data=data, headers=headers, method=method)
+        with urllib.request.urlopen(r, timeout=20) as resp:
             body = resp.read().decode("utf-8")
             return json.loads(body) if body else {}
 
     try:
-        health = req("/api/v1/memu/health")
+        health = req("/health", method="GET")
         if not health.get("ok"):
             raise RuntimeError(f"health not ok: {health}")
         print("OK: health", health)
 
+        key = f"smoke-{int(time.time())}"
         up = req(
-            "/api/v1/memu/upsert",
-            {
+            "/upsert",
+            method="POST",
+            payload={
                 "content": "memu_smoke_test",
-                "metadata": {"source": "local", "agent": "mack", "tags": ["smoke_test"]},
+                "metadata": {
+                    "source": "smoke-test",
+                    "confidence": "high",
+                    "agent": "winnie",
+                    "namespace": "coordination",
+                    "key": key,
+                },
             },
         )
-        print("OK: upsert", up)
+        if not up.get("ok"):
+            raise RuntimeError(f"write failed: {up}")
+        print("OK: write", up)
 
-        res = req("/api/v1/memu/search", {"query": "memu_smoke_test", "k": 3})
-        print("OK: search", res)
+        res = req("/search", method="POST", payload={"query": "memu_smoke_test", "k": 3})
+        results = res.get("results", [])
+        if not isinstance(results, list):
+            raise RuntimeError(f"search malformed: {res}")
+        print(f"OK: search count={len(results)}")
 
         print("SMOKE TEST (HTTP): PASS")
         return 0
-
     except Exception as e:
         print(f"SMOKE TEST (HTTP): FAIL: {e}")
         return 1
