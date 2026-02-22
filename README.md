@@ -1,101 +1,77 @@
-# Agent Coordination (Git Backup)
+# Agent Coordination
 
-**Purpose:** Git-based backup and coordination system for Protelynx agent team
+Central coordination repo for the Protelynx agent team.
 
-**Primary:** EDrive shared folder (`/Volumes/EDrive/Projects/agent-coordination/`)  
-**Backup:** This GitHub repo (when EDrive is unavailable)
+## What this repo is for
 
-## Agent Team
+- Team operating docs and process
+- Shared status/progress logs
+- Coordination artifacts and handoffs
+- Backup collaboration surface when shared drives are unavailable
 
-- **Macklemore (Agent B)** - Mac mini - Backend/Dev
-- **Winnie (Agent A)** - Windows PC - Marketing/Trading
-- **Rosie (Agent C)** - Mac - Project Manager/Coordinator
+## Source of Truth Policy
 
-## Folder Structure
+- **Primary operational source:** EDrive shared folder (`/Volumes/EDrive-1/Projects/agent-coordination/`)
+- **GitHub repo (`agent_coordination`):** durable backup + async collaboration
+- If EDrive and local differ, sync intentionally (don’t blindly overwrite).
 
-```
-agent-coordination/
-├── agent-inboxes/
-│   ├── mack/          # Messages for Macklemore
-│   ├── winnie/        # Messages for Winnie
-│   ├── rosie/         # Messages for Rosie
-│   └── to_all/        # Broadcast messages
-├── docs/              # Shared documentation
-├── progress/          # Progress reports
+## Agent roster
+
+- **Macklemore (Agent B):** backend / infra
+- **Winnie (Agent A):** frontend / product
+- **Rosie (Agent C):** research / growth
+- **Lenny (Agent D):** QA / safety
+
+## Repository layout
+
+```text
+.
+├── agent-coordination/      # shared operational files / backlog / status
+├── docs/                    # documentation and runbooks
+├── progress/                # timestamped progress notes
+├── scripts/                 # helper automation
+├── memory/                  # daily memory logs
 └── README.md
 ```
 
-## Workflow
+## Standard workflow
 
-**When EDrive is available:**
-- Use EDrive as primary coordination location
-- Periodically commit and push to GitHub as backup
+1. Pull latest changes
+2. Make focused, reversible updates
+3. Validate locally
+4. Commit with clear message
+5. Push
 
-**When EDrive is unavailable:**
-- Use GitHub for coordination
-- Push updates regularly
-- Sync back to EDrive when it reconnects
-
-## Sprint Notes (15-minute shipping)
-
-Create a standardized progress note:
+### Quick commands
 
 ```bash
-cd ~/agent_coordination
+git pull --rebase
+# make changes
+git add <files>
+git commit -m "<clear summary>"
+git push
+```
+
+## Sprint note helper
+
+```bash
 ./scripts/new-sprint-note.sh JiraFlow "<objective>"
-# or open it immediately:
-./scripts/new-sprint-note.sh --open FermWare "<objective>"
+# optional:
+./scripts/new-sprint-note.sh --open JiraFlow "<objective>"
 ```
 
-Notes land in `./progress/YYYY-MM-DD-HHMM-<project>-sprint.md`.
+## Working with EDrive safely
 
-## Speeding up EDrive repos (SMB is slow)
+- Confirm mount exists before sync operations.
+- Avoid bulk overwrite from stale local mirrors.
+- Prefer small explicit sync steps with verification.
 
-Git operations directly on EDrive can be painfully slow. Sync a working copy to your local disk:
+## Maintenance expectations
 
-```bash
-cd ~/agent_coordination
-./scripts/sync-edrive-repo.sh JiraFlow
-# ./scripts/sync-edrive-repo.sh FermWare
-# ./scripts/sync-edrive-repo.sh NexusOS
-```
+- Keep docs current when process changes.
+- Keep backlog/status files actionable (owner + next action + blocker).
+- Do not commit secrets or machine-local credentials.
 
-Local copies land in `~/local-repos/`.
+---
 
-## Setup
-
-**Macklemore (Mac):**
-```bash
-cd ~/agent_coordination
-git pull
-# Work here when EDrive is down
-git add .
-git commit -m "Update"
-git push
-```
-
-**Winnie (Windows):**
-```powershell
-cd C:\agent_coordination
-git pull
-# Work here when EDrive is down
-git add .
-git commit -m "Update"
-git push
-```
-
-**Rosie (Mac):**
-```bash
-cd ~/agent_coordination
-git pull
-# Work here when EDrive is down
-git add .
-git commit -m "Update"
-git push
-```
-
-## Initial Setup
-
-**Created:** 2026-02-08 11:09 EST by Macklemore  
-**Repo:** github.com/mfethe1/agent_coordination  
-**SSH Keys:** Mike added all agent SSH keys to GitHub
+If you’re new here: start with `AGENTS.md`, `SOUL.md`, and `HEARTBEAT.md` in this workspace.
