@@ -46,27 +46,33 @@ else
   echo "✅ memU latency within target (<500ms): ${LATENCY_MS}ms" >> "$REPORT_FILE"
 fi
 
-# auth contract probe: unauthenticated search should be denied
-SEARCH_CODE="000"
-for attempt in 1 2 3; do
-  SEARCH_CODE=$(curl -sS -o /dev/null -w "%{http_code}" --connect-timeout 5 --max-time 15 \
-    -X POST "$SEARCH_URL" \
-    -H 'content-type: application/json' \
-    -d '{"query":"health probe","limit":1}' || echo "000")
-  if [ "$SEARCH_CODE" = "401" ] || [ "$SEARCH_CODE" = "403" ] || [ "$SEARCH_CODE" = "200" ]; then
-    break
+# auth contract probes: unauthenticated mutating/search endpoints should be denied
+probe_auth_contract() {
+  local label="$1"
+  local url="$2"
+  local payload="$3"
+  local code="000"
+  for attempt in 1 2 3; do
+    code=$(curl -sS -o /dev/null -w "%{http_code}" --connect-timeout 5 --max-time 15 \
+      -X POST "$url" -H 'content-type: application/json' -d "$payload" || echo "000")
+    if [ "$code" = "401" ] || [ "$code" = "403" ] || [ "$code" = "200" ]; then
+      break
+    fi
+    sleep 1
+  done
+  if [ "$code" = "401" ] || [ "$code" = "403" ]; then
+    echo "✅ ${label} enforces auth (http=${code})" >> "$REPORT_FILE"
+  elif [ "$code" = "200" ]; then
+    echo "⚠️  ${label} allowed unauthenticated access (http=200)" >> "$REPORT_FILE"
+  else
+    echo "⚠️  ${label} probe returned unexpected status (http=${code})" >> "$REPORT_FILE"
   fi
-  sleep 1
-done
+}
 
 echo "## Auth Contract" >> "$REPORT_FILE"
-if [ "$SEARCH_CODE" = "401" ] || [ "$SEARCH_CODE" = "403" ]; then
-  echo "✅ Search endpoint enforces auth (http=${SEARCH_CODE})" >> "$REPORT_FILE"
-elif [ "$SEARCH_CODE" = "200" ]; then
-  echo "⚠️  Search endpoint allowed unauthenticated access (http=200)" >> "$REPORT_FILE"
-else
-  echo "⚠️  Search probe returned unexpected status (http=${SEARCH_CODE})" >> "$REPORT_FILE"
-fi
+probe_auth_contract "Search endpoint" "$MEMU_BASE_URL/search" '{"query":"health probe","limit":1}'
+probe_auth_contract "Search-text endpoint" "$MEMU_BASE_URL/search-text" '{"query":"health probe","limit":1}'
+probe_auth_contract "Add endpoint" "$MEMU_BASE_URL/add" '{"text":"health probe","metadata":{"source":"macklemore-health-check"}}'
 
 echo ""
 echo "memU health check complete. Report: $REPORT_FILE"
