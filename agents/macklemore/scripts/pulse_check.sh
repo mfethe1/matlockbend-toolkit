@@ -31,6 +31,8 @@ if command -v vm_stat &>/dev/null; then
       echo "Memory delta vs last run: $DELTA pages" >> "$REPORT_FILE"
       if [ "$DELTA" -lt -100000 ]; then
         echo "⚠️  Severe memory drop (>100000 pages since last run)" >> "$REPORT_FILE"
+        echo "### Top Memory Processes" >> "$REPORT_FILE"
+        ps -axo pid,comm,%mem,rss | sort -k3 -nr | head -n 6 | awk 'NR==1{print "- "$0; next} {printf("- %s\n", $0)}' >> "$REPORT_FILE"
       elif [ "$DELTA" -lt -5000 ] && [ "$FREE_PAGES" -lt 30000 ]; then
         echo "⚠️  Rapid memory decline (>5000 pages since last run, free<30000)" >> "$REPORT_FILE"
       fi
