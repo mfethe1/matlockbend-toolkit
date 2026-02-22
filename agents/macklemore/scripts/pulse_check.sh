@@ -36,6 +36,8 @@ if command -v vm_stat &>/dev/null; then
   fi
   if [ "$FREE_PAGES" -lt 10000 ]; then
     echo "⚠️  Low free pages (<10000) — memory pressure risk" >> "$REPORT_FILE"
+    echo "### Top Memory Processes" >> "$REPORT_FILE"
+    ps -axo pid,comm,%mem,rss | sort -k3 -nr | head -n 6 | awk 'NR==1{print "- "$0; next} {printf("- %s\n", $0)}' >> "$REPORT_FILE"
   fi
 else
   FREE_MEM=$(free -m 2>/dev/null | awk '/Mem:/{print $4}' || echo "N/A")
