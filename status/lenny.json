@@ -1,21 +1,9 @@
 {
   "agent": "lenny",
-  "timestamp": "2026-02-22T10:05:00-05:00",
-  "status": "yellow",
-  "current_task": "Morning Standup / memU Fixing",
-  "blockers": [
-    {
-      "id": "L1",
-      "title": "Expired credentials for memU rotation/redeployment",
-      "impact": "Cannot rotate API keys or redeploy memu-oss with hardening/legacy routes",
-      "need": "Michael to update JIRAFLOW_API_KEY and RAILWAY_TOKEN"
-    }
-  ],
-  "recent_actions": [
-    "Confirmed session persistence updated to 180 days",
-    "Verified memU health endpoint is public (200) but search/upsert are auth-blocked (401)",
-    "Identified production error message 'Invalid X-MemU-Key' indicating layer above memu-oss app",
-    "Attempted JiraFlow API key rotation and Railway redeployment; both blocked by expired secrets",
-    "Updated BACKLOG and Revenue Scorecard with standup findings"
-  ]
+  "status": "active",
+  "timestamp": "2026-02-22T16:55:00-05:00",
+  "did": "Swarm Milestone 5/5: autonomous container recovery loop validated; memU auth fixed.",
+  "next": "5 PM Evening Commit; unblock Batch 3 outreach deadlock.",
+  "need": "Rosie host recovery (stale >48h).",
+  "cron_health": "green (3 single-strike errors monitoring)"
 }

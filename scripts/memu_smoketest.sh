@@ -72,6 +72,7 @@ probe_authed "/api/v1/memu/recent" "GET" ""
 
 probe_authed "/api/v1/memu/search" "POST" '{"query":"smoke test","k":5}'
 probe_authed "/api/v1/memu/search-text" "POST" '{"query":"smoke test","k":5}'
+probe_authed "/api/v1/memu/store/search" "POST" '{"query":"smoke test","k":5}'
 probe_authed "/api/v1/memu/upsert" "POST" '{"content":"memu smoke test placeholder","metadata":{"agent_id":"smoke_test"}}'
 probe_authed "/api/v1/memu/add" "POST" '{"content":"memu smoke test placeholder","metadata":{"agent_id":"smoke_test"}}'
 

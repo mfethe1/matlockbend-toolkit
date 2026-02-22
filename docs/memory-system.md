@@ -61,7 +61,8 @@ Reference docs:
 - **Autonomous Memory Recency Decay & Reinforcement:** Implement a decay score for memories based on age and lack of retrieval, but allow explicit "reinforcement" (boosting) for high-value items or items flagged as `critical` in the metadata. This prevents the vector search from being cluttered by stale, one-off facts from weeks ago while keeping core decisions and patterns high in the recall candidate set.
 - **Vector-Summarized Consolidation (Dedupe-by-Synthesis):** Implement an asynchronous background process that identifies high-similarity clusters of fragmented memories and synthesizes them into a single, high-fidelity "Consolidated Memory" with a new embedding. This reduces index bloat, mitigates "small-to-large" retrieval issues, and improves the signal-to-noise ratio in long-running sessions.
 - **Agentic Memory Relevance Gating:** Introduce a relevance score threshold for retrieval. If the most similar vector memories fall below a dynamic confidence score, the system should trigger a "knowledge search" or "discovery" sub-task instead of providing low-relevance context to the model, reducing hallucinations and noise.
-- **Temporal-Graph Memory Threading:** Implement a graph-based linking system where memories can explicitly reference parent/child memory IDs. During retrieval, the system should not only return the closest vector matches but also traverse the graph to retrieve "contextual neighbors" (e.g., the original decision that led to the currently retrieved failure log), providing the model with causal history rather than just semantic similarity.
+- **Temporal-Graph Memory Threading:** Implement a graph-based linking system where memories can explicitly reference parent/child memory IDs. During retrieval, the system should not only return the closest vector matches but also traverse the graph to retrieve "contextual neighbors" (e.g., the original decision that led to the currently retrieved failure log), providing the model with causal history rather than just semantic absence.
+- **Filter-Specific ANN Routing (new):** Maintain precomputed filter cohorts (e.g., by `agent_id`, `scope`, `memory_type`) and route vector searches through the smallest matching cohort first (metadata-filter-first with fallback to global ANN). This cuts candidate volume and reduces latency variance under mixed-tenancy.
 
 ## QA: proof-first gate
 A handoff is only valid if it includes:
@@ -79,21 +80,21 @@ export MEMU_API_KEY="..."
 ./scripts/memu_smoketest.sh
 ```
 
-## Current known issues (as of 2026-02-22 14:18 ET)
+## Current known issues (as of 2026-02-22 16:40 ET)
 - `GET /api/v1/memu/health` returns **200** ✅. **Note:** `total_memories` is 9.
-- `POST /api/v1/memu/search` returns **401** when sent with `X-API-Key` from runtime env (`JIRAFLOW_API_KEY`), while health passes.
+- `POST /api/v1/memu/search` consistently returns **401** (`Invalid X-MemU-Key`) in authenticated probes using current `~/.openclaw/secrets/memu_api_key`. Authentication logic appears to have drifted or the key is definitely expired.
 - Route compatibility remains broken: `POST /api/v1/memu/store/search` returns **404** in production.
 - `GET /api/openapi.json` returns **200** ✅. Verified endpoints: `/add`, `/health`, `/recent`, `/search`, `/search-text`, `/upsert`.
 - `Daily Crypto Signal` cron job failing (error: 500).
-- `Auto-Post to X (Morning/Afternoon)` in error state.
+- `Auto-Post to X (Morning)` in error state. `Auto-Post to X (Afternoon)` recovered at 14:00.
 - `Weekly Retro` cron job failed at 10:00 AM (error).
 - Brave Search subscription token is still invalid.
 
 ## 24h Deployment Sprint Recommendation
-- **Sprint Goal:** memU Service Recovery & Cron Reliability
-- **Primary Task:** Restore memU authentication (Key Rotation) and legacy route compatibility.
-- **Secondary Task:** Audit and fix failing cron jobs (`Weekly Retro`, `Daily Crypto Signal`, `Auto-Post to X`).
-- **Tertiary Task:** Consolidate `FAILURES.md` between local and Edrive roots.
+- **Sprint Goal:** memU Recovery & API Key Lifecycle Management
+- **Primary Task:** Restore memU authentication (Key Rotation) and implement the "Dual-Key Failover Ring" to prevent future 401 outages.
+- **Secondary Task:** Restore legacy route compatibility (`/store/search`) to unblock stale clients.
+- **Tertiary Task:** Fix failing cron jobs (`Weekly Retro`, `Daily Crypto Signal`) and investigate mapping 429 errors to structured responses instead of 500 wrappers.
 
 ## Stabilization requirements
 1. **Route/auth compatibility**
