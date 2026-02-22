@@ -18,7 +18,8 @@
 - [ ] ROADMAP: Add autonomy telemetry fields to `self_improvement/tasks.db` (`requires_human`, `human_blocked_seconds`, `initiator`, `owner_agent`) and compute schema-based autonomy KPI.
 - [ ] ROADMAP: Normalize trajectory `model_used` IDs to canonical provider/model strings + backfill.
 - [x] DONE (2026-02-22): Wired outreach KPI scripts into `outreach/hourly_health_rollup.py` (single-pane hourly health + step status).
-- [ ] ROADMAP: Introduce benchmark gate for memory changes (micro-eval now, MemoryAgentBench/LongMemEval next).
+- [x] DONE (2026-02-22): Added local memory benchmark gate (`benchmark_gate.py`) with lexical+semantic recall thresholds.
+- [ ] ROADMAP: Extend benchmark gate toward MemoryAgentBench/LongMemEval scenarios (AR/TTL/LRU/CR).
 - [x] DONE (2026-02-22): Persist hourly outreach KPI snapshots to `outreach/kpi_history.jsonl` via rollup chain.
 - [ ] ROADMAP: Apply superstep checkpoint + idempotency wrapper to multi-step cron loops.
 - [x] DONE (2026-02-22): Added KPI trend summarizer (`outreach/kpi_trend_report.py`) over `kpi_history.jsonl` and wired trend into hourly rollup summary.

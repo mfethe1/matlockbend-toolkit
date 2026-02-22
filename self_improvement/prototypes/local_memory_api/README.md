@@ -14,4 +14,5 @@ This is *not* wired into OpenClaw yet — it’s just a harness we can evolve.
 python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 python demo.py
+python benchmark_gate.py
 ```

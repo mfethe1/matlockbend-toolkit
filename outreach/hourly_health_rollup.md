@@ -1,5 +1,5 @@
 # Hourly Outreach Health Rollup
-- Generated: 2026-02-22T18:30:24.704314+00:00
+- Generated: 2026-02-22T19:30:07.772403+00:00
 - Status: OK
 - Outreach health: AT_RISK
 - Pipeline risk: HIGH
