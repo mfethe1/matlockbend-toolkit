@@ -34,10 +34,16 @@ case "${1:-}" in
 
   auth-check)
     [ -n "$API_KEY" ] || { echo "ERROR: MEMU_API_KEY is not set" >&2; exit 2; }
-    code=$(curl -s -o /tmp/memu_auth_body.json -w "%{http_code}" -X POST "${headers[@]}" \
+    upsert_code=$(curl -s -o /tmp/memu_auth_upsert.json -w "%{http_code}" -X POST "${headers[@]}" \
       -d '{"content":"auth-check","metadata":{"agent":"winnie","source":"memu_client_auth_check"}}' \
       "$API_BASE/upsert" || true)
-    echo "status=$code body=$(cat /tmp/memu_auth_body.json)"
+
+    legacy_code=$(curl -s -o /tmp/memu_auth_legacy.json -w "%{http_code}" -X PUT "${headers[@]}" \
+      -d '{"agent_id":"winnie","key":"auth-check","content":"auth-check","namespace":"coordination"}' \
+      "$API_BASE/memories" || true)
+
+    echo "upsert_status=$upsert_code upsert_body=$(cat /tmp/memu_auth_upsert.json)"
+    echo "legacy_status=$legacy_code legacy_body=$(cat /tmp/memu_auth_legacy.json)"
     ;;
 
   store|add)
