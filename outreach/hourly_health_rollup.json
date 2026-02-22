@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-02-22T19:30:07.772403+00:00",
+  "generated_at": "2026-02-22T20:30:44.756970+00:00",
   "ok": true,
   "steps": [
     {
@@ -43,6 +43,13 @@
       "stdout": "wrote=outreach/kpi_trend_report.json\nwrote=outreach/kpi_trend_report.md\ntrend=flat avg_reply=0.00% high_risk_ratio=100.00%",
       "stderr": "",
       "ok": true
+    },
+    {
+      "cmd": "python3 outreach/health_alerts.py",
+      "code": 0,
+      "stdout": "wrote=outreach/health_alerts.json\nwrote=outreach/health_alerts.md\nalerts=3 top_severity=high",
+      "stderr": "",
+      "ok": true
     }
   ],
   "summary": {
@@ -51,6 +58,8 @@
     "followups_due": 5,
     "reply_rate": 0.0,
     "trend": "flat",
-    "high_risk_ratio": 1.0
+    "high_risk_ratio": 1.0,
+    "alert_count": 3,
+    "top_alert_severity": "high"
   }
 }

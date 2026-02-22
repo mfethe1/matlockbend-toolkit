@@ -1,0 +1,22 @@
+{
+  "generated_at": "2026-02-22T20:30:44.754061+00:00",
+  "count": 3,
+  "top_severity": "high",
+  "alerts": [
+    {
+      "severity": "high",
+      "code": "FOLLOWUP_BACKLOG",
+      "msg": "5 follow-ups overdue"
+    },
+    {
+      "severity": "high",
+      "code": "SUSTAINED_HIGH_RISK",
+      "msg": "high_risk_ratio=100.00%"
+    },
+    {
+      "severity": "medium",
+      "code": "LOW_REPLY_RATE",
+      "msg": "reply_rate=0.00%"
+    }
+  ]
+}

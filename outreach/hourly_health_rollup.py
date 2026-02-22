@@ -17,6 +17,7 @@ STEPS = [
     ['python3', 'outreach/followup_execution_queue.py'],
     ['python3', 'outreach/append_kpi_history.py'],
     ['python3', 'outreach/kpi_trend_report.py'],
+    ['python3', 'outreach/health_alerts.py'],
 ]
 
 
@@ -42,6 +43,9 @@ def main() -> None:
     trend_path = ROOT / 'outreach' / 'kpi_trend_report.json'
     trend = json.loads(trend_path.read_text()) if trend_path.exists() else {}
 
+    alerts_path = ROOT / 'outreach' / 'health_alerts.json'
+    alerts = json.loads(alerts_path.read_text()) if alerts_path.exists() else {}
+
     payload = {
         'generated_at': datetime.now(timezone.utc).isoformat(),
         'ok': ok,
@@ -53,6 +57,8 @@ def main() -> None:
             'reply_rate': outreach.get('reply_rate', None),
             'trend': trend.get('trend', 'unknown'),
             'high_risk_ratio': trend.get('high_risk_ratio', None),
+            'alert_count': alerts.get('count', 0),
+            'top_alert_severity': alerts.get('top_severity', 'none'),
         },
     }
     OUT.write_text(json.dumps(payload, indent=2))
@@ -67,6 +73,8 @@ def main() -> None:
         f"- Reply rate: {payload['summary']['reply_rate']}",
         f"- Trend: {payload['summary']['trend']}",
         f"- High-risk ratio: {payload['summary']['high_risk_ratio']}",
+        f"- Alert count: {payload['summary']['alert_count']}",
+        f"- Top alert severity: {payload['summary']['top_alert_severity']}",
         '',
         '## Step Results',
     ]
