@@ -23,9 +23,15 @@ echo "## Memory" >> "$REPORT_FILE"
 if command -v vm_stat &>/dev/null; then
   FREE_PAGES=$(vm_stat | awk '/Pages free/{gsub(/\./,"",$3); print $3}')
   echo "Free pages: $FREE_PAGES" >> "$REPORT_FILE"
+  if [ "$FREE_PAGES" -lt 10000 ]; then
+    echo "⚠️  Low free pages (<10000) — memory pressure risk" >> "$REPORT_FILE"
+  fi
 else
   FREE_MEM=$(free -m 2>/dev/null | awk '/Mem:/{print $4}' || echo "N/A")
   echo "Free memory: ${FREE_MEM}MB" >> "$REPORT_FILE"
+  if [ "$FREE_MEM" != "N/A" ] && [ "$FREE_MEM" -lt 1024 ]; then
+    echo "⚠️  Low free memory (<1024MB) — memory pressure risk" >> "$REPORT_FILE"
+  fi
 fi
 
 # 3. Git repo status (uncommitted work = risk)

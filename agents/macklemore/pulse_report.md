@@ -3,10 +3,10 @@
 ## Disk
 ✅ Root disk at 5%
 ## Memory
-Free pages: 175146
+Free pages: 168652
 ## Git
-Total uncommitted: 72 (agent-owned: 3)
-ℹ️  72 total changes (mostly non-agent files, likely Mike's WIP)
+Total uncommitted: 73 (agent-owned: 4)
+ℹ️  73 total changes (mostly non-agent files, likely Mike's WIP)
 ## EDrive
 ✅ EDrive mounted
 ## Gateway
