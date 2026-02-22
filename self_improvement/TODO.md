@@ -1,4 +1,4 @@
-- [ ] PROTOTYPE: Agno "Learning Agent" (persistent memory test). (Harness created at `self_improvement/prototypes/agno_learning_agent/`; blocked by OpenAI quota; retry on alternative provider.)
+- [ ] PROTOTYPE: Agno "Learning Agent" (persistent memory test). (Harness exists at `self_improvement/prototypes/agno_learning_agent/`; deferred until non-OpenAI provider wiring is added.)
 
 - [ ] CANDIDATE: **SimpleMem** (aiming-lab/SimpleMem) — decide local-only prototype vs adopting service.
 - [ ] CANDIDATE: **MemOS** (MemTensor/MemOS) — verify practical library usability.

@@ -1,0 +1,44 @@
+{
+  "generated_at": "2026-02-22T10:30:56.801688+00:00",
+  "total": 5,
+  "status_counts": {
+    "SENT": 5
+  },
+  "delivery_rate": 1.0,
+  "reply_rate": 0.0,
+  "bounce_rate": 0.0,
+  "followups_due": 5,
+  "followups_p1": 5,
+  "followup_queue": [
+    {
+      "recipient": "jeff.kavlick@morelandconnect.com",
+      "company": "MorelandConnect",
+      "age_days_overdue": 3,
+      "priority": "P1"
+    },
+    {
+      "recipient": "contact@markmurphy.io",
+      "company": "MorelandConnect",
+      "age_days_overdue": 3,
+      "priority": "P1"
+    },
+    {
+      "recipient": "hello@kingsmendv.com",
+      "company": "Kingsmen Digital Ventures",
+      "age_days_overdue": 3,
+      "priority": "P1"
+    },
+    {
+      "recipient": "iot@clearobject.com",
+      "company": "ClearObject",
+      "age_days_overdue": 3,
+      "priority": "P1"
+    },
+    {
+      "recipient": "solutions@appfire.com",
+      "company": "Appfire",
+      "age_days_overdue": 3,
+      "priority": "P1"
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+#!/usr/bin/env python3
+from __future__ import annotations
+
+from collections import Counter
+from datetime import datetime, timezone
+from pathlib import Path
+import json
+import re
+
+LOG = Path("outreach/send_log_2026-02-16.txt")
+OUT = Path("outreach/conversion_metrics.json")
+FOLLOWUP_DAYS = 3
+
+
+def parse_row(line: str) -> dict | None:
+    ts = re.match(r"^(\S+)", line)
+    recipient = re.search(r"recipient=([^/ ]+)", line)
+    company = re.search(r"company=([^/]+)", line)
+    status = re.search(r"status=([^/]+)", line)
+    if not (ts and recipient and status):
+        return None
+    sent_at = datetime.fromisoformat(ts.group(1).replace("Z", "+00:00"))
+    return {
+        "sent_at": sent_at,
+        "recipient": recipient.group(1).strip(),
+        "company": (company.group(1).strip() if company else "unknown"),
+        "status": status.group(1).strip().upper(),
+    }
+
+
+def main() -> None:
+    if not LOG.exists():
+        print("missing_log")
+        return
+
+    rows = [r for r in (parse_row(l) for l in LOG.read_text().splitlines()) if r]
+    now = datetime.now(timezone.utc)
+    status = Counter(r["status"] for r in rows)
+
+    delivered = status.get("SENT", 0)
+    replied = status.get("REPLIED", 0) + status.get("REPLY", 0)
+    bounced = status.get("BOUNCED", 0) + status.get("FAILED", 0)
+
+    overdue = []
+    for r in rows:
+        due = r["sent_at"].timestamp() + FOLLOWUP_DAYS * 86400
+        if now.timestamp() >= due and r["status"] == "SENT":
+            age_days = int((now.timestamp() - due) // 86400)
+            priority = "P1" if age_days >= 2 else "P2"
+            overdue.append({
+                "recipient": r["recipient"],
+                "company": r["company"],
+                "age_days_overdue": age_days,
+                "priority": priority,
+            })
+
+    payload = {
+        "generated_at": now.isoformat(),
+        "total": len(rows),
+        "status_counts": dict(status),
+        "delivery_rate": round((delivered / len(rows)) if rows else 0.0, 4),
+        "reply_rate": round((replied / delivered) if delivered else 0.0, 4),
+        "bounce_rate": round((bounced / len(rows)) if rows else 0.0, 4),
+        "followups_due": len(overdue),
+        "followups_p1": sum(1 for r in overdue if r["priority"] == "P1"),
+        "followup_queue": sorted(overdue, key=lambda r: (r["priority"], -r["age_days_overdue"])),
+    }
+
+    OUT.write_text(json.dumps(payload, indent=2))
+    print(f"wrote={OUT}")
+    print(
+        f"delivery_rate={payload['delivery_rate']:.2%} reply_rate={payload['reply_rate']:.2%} "
+        f"bounce_rate={payload['bounce_rate']:.2%} followups_due={payload['followups_due']} p1={payload['followups_p1']}"
+    )
+
+
+if __name__ == "__main__":
+    main()
