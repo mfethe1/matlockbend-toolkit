@@ -1,14 +1,15 @@
 {
-  "timestamp": "2026-02-22T19:03:14Z",
+  "timestamp": "2026-02-22T20:03:01Z",
   "disk_percent": 5,
-  "memory_free_pages": 58327,
+  "memory_free_pages": 23800,
   "gateway_running": true,
   "edrive_mounted": true,
   "memu_health_ok": true,
   "memu_auth_enforced": true,
-  "memu_latency_ms": 172,
+  "memu_latency_ms": 170,
   "cron_jobs_total": 24,
   "cron_jobs_with_issues": 0,
-  "cron_avg_last_duration_ms": 35314,
-  "cron_slow_jobs_over_60s": 4
+  "cron_avg_last_duration_ms": 36194,
+  "cron_slow_jobs_over_60s": 4,
+  "cron_performance_degraded": true
 }
