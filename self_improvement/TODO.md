@@ -26,5 +26,5 @@
 - [x] DONE (2026-02-22): Added escalation detector (`outreach/alert_escalation_check.py`) and surfaced `escalate` flag in rollup.
 - [x] DONE (2026-02-22): Added KPI trend summarizer (`outreach/kpi_trend_report.py`) over `kpi_history.jsonl` and wired trend into hourly rollup summary.
 - [ ] BLOCKER: Rotate/fetch active Railway memU API key (contract probe + header matrix diagnostics both failing with `Invalid X-MemU-Key`).
-- [x] DONE (2026-02-22): Added `tools/memu_auth_diagnostics.py` to test header/auth permutations across memU endpoints.
+- [x] DONE (2026-02-22): Added `tools/memu_auth_diagnostics.py` to test header/auth permutations across memU endpoints and auto-write latest diagnostics JSON.
 - [x] DONE (2026-02-22): Auto-generate follow-up execution queue via `outreach/hourly_health_rollup.py` chain.

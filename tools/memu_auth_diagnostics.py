@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import json
 import os
+from pathlib import Path
 import urllib.request
 import urllib.error
 
@@ -37,7 +38,10 @@ def main() -> int:
             rows.append({'endpoint': ep, 'header': h, 'code': code, 'snippet': snippet})
             if code == 200:
                 ok = True
-    print(json.dumps({'base': BASE, 'ok': ok, 'results': rows}, indent=2))
+    payload = {'base': BASE, 'ok': ok, 'results': rows}
+    latest = Path(__file__).with_name('memu_auth_diagnostics_latest.json')
+    latest.write_text(json.dumps(payload, indent=2))
+    print(json.dumps(payload, indent=2))
     return 0 if ok else 1
 
 

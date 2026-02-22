@@ -1,6 +1,6 @@
 # Hourly Outreach Health Rollup
-- Generated: 2026-02-22T22:30:09.243515+00:00
-- Status: OK
+- Generated: 2026-02-22T23:30:41.805505+00:00
+- Status: FAIL
 - Outreach health: AT_RISK
 - Pipeline risk: HIGH
 - Follow-ups due: 5
@@ -11,6 +11,7 @@
 - Top alert severity: high
 - Escalate: True
 - Escalation reason: Sustained high risk + backlog >=5 for 3+ runs
+- memU auth ok: False
 
 ## Step Results
 - ✅ `python3 outreach/pipeline_health_snapshot.py`
@@ -21,3 +22,4 @@
 - ✅ `python3 outreach/kpi_trend_report.py`
 - ✅ `python3 outreach/health_alerts.py`
 - ✅ `python3 outreach/alert_escalation_check.py`
+- ❌ `python3 tools/memu_auth_diagnostics.py`

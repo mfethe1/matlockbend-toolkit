@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-02-22T22:30:09.243515+00:00",
-  "ok": true,
+  "generated_at": "2026-02-22T23:30:41.805505+00:00",
+  "ok": false,
   "steps": [
     {
       "cmd": "python3 outreach/pipeline_health_snapshot.py",
@@ -57,6 +57,13 @@
       "stdout": "wrote=outreach/alert_escalation.json\nwrote=outreach/alert_escalation.md\nescalate=True reason=Sustained high risk + backlog >=5 for 3+ runs",
       "stderr": "",
       "ok": true
+    },
+    {
+      "cmd": "python3 tools/memu_auth_diagnostics.py",
+      "code": 1,
+      "stdout": "{\n  \"base\": \"https://api-production-86f5.up.railway.app/api/v1/memu\",\n  \"ok\": false,\n  \"results\": [\n    {\n      \"endpoint\": \"search\",\n      \"header\": \"X-MemU-Key\",\n      \"code\": 401,\n      \"snippet\": \"{\\\"detail\\\":\\\"Invalid X-MemU-Key\\\"}\"\n    },\n    {\n      \"endpoint\": \"search\",\n      \"header\": \"X-API-Key\",\n      \"code\": 401,\n      \"snippet\": \"{\\\"detail\\\":\\\"Invalid X-MemU-Key\\\"}\"\n    },\n    {\n      \"endpoint\": \"search\",\n      \"header\": \"x-api-key\",\n      \"code\": 401,\n      \"snippet\": \"{\\\"detail\\\":\\\"Invalid X-MemU-Key\\\"}\"\n    },\n    {\n      \"endpoint\": \"search\",\n      \"header\": \"Authorization\",\n      \"code\": 401,\n      \"snippet\": \"{\\\"detail\\\":\\\"Invalid X-MemU-Key\\\"}\"\n    },\n    {\n      \"endpoint\": \"search-text\",\n      \"header\": \"X-MemU-Key\",\n      \"code\": 401,\n      \"snippet\": \"{\\\"detail\\\":\\\"Invalid X-MemU-Key\\\"}\"\n    },\n    {\n      \"endpoint\": \"search-text\",\n      \"header\": \"X-API-Key\",\n      \"code\": 401,\n      \"snippet\": \"{\\\"detail\\\":\\\"Invalid X-MemU-Key\\\"}\"\n    },\n    {\n      \"endpoint\": \"search-text\",\n      \"header\": \"x-api-key\",\n      \"code\": 401,\n      \"snippet\": \"{\\\"detail\\\":\\\"Invalid X-MemU-Key\\\"}\"\n    },\n    {\n      \"endpoint\": \"search-text\",\n      \"header\": \"Authorization\",\n      \"code\": 401,\n      \"snippet\": \"{\\\"detail\\\":\\\"Invalid X-MemU-Key\\\"}\"\n    },\n    {\n      \"endpoint\": \"add\",\n      \"header\": \"X-MemU-Key\",\n      \"code\": 401,\n      \"snippet\": \"{\\\"detail\\\":\\\"Invalid X-MemU-Key\\\"}\"\n    },\n    {\n      \"endpoint\": \"add\",\n      \"header\": \"X-API-Key\",\n      \"code\": 401,\n      \"snippet\": \"{\\\"detail\\\":\\\"Invalid X-MemU-Key\\\"}\"\n    },\n    {\n      \"endpoint\": \"add\",\n      \"header\": \"x-api-key\",\n      \"code\": 401,\n      \"snippet\": \"{\\\"detail\\\":\\\"Invalid X-MemU-Key\\\"}\"\n    },\n    {\n      \"endpoint\": \"add\",\n      \"header\": \"Authorization\",\n      \"code\": 401,\n      \"snippet\": \"{\\\"detail\\\":\\\"Invalid X-MemU-Key\\\"}\"\n    }\n  ]\n}",
+      "stderr": "",
+      "ok": false
     }
   ],
   "summary": {
@@ -69,6 +76,7 @@
     "alert_count": 3,
     "top_alert_severity": "high",
     "escalate": true,
-    "escalation_reason": "Sustained high risk + backlog >=5 for 3+ runs"
+    "escalation_reason": "Sustained high risk + backlog >=5 for 3+ runs",
+    "memu_auth_ok": false
   }
 }
