@@ -1,9 +1,9 @@
-# Cron Health Check — 2026-02-22 13:02
+# Cron Health Check — 2026-02-22 13:05
 
 ## Summary
 - jobs_total: 24
 - jobs_with_issues: 0
-- avg_last_duration_ms: 36108
+- avg_last_duration_ms: 35256
 - slow_jobs_over_60s: 4
 ## Slow Jobs
 - 54eaf645-2fc6-4c21-8a00-44a9e98a8a70 | QMD Chrome Extension Index Reset (3 AM daily) | lastDurationMs=129149
