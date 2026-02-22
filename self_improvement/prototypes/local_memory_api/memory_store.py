@@ -3,6 +3,7 @@ from __future__ import annotations
 import hashlib
 import json
 import math
+import os
 import re
 import sqlite3
 import time
@@ -67,8 +68,33 @@ class MemoryStore:
             return 0.0
         return sum(x * y for x, y in zip(a, b))
 
-    def __init__(self, path: str = "./memory.db"):
+    def _resolve_embedding(self, text: str) -> list[float]:
+        """Feature-flagged embedding path.
+
+        Providers:
+        - local (default): deterministic hash embedding
+        - none: disable semantic embeddings (stores empty vector)
+        - custom: provide embedding_fn callable in constructor
+        """
+        if self.embedding_provider == "none":
+            return [0.0] * self.EMBED_DIM
+        if self.embedding_fn is not None:
+            vec = self.embedding_fn(text)
+            if isinstance(vec, list) and len(vec) == self.EMBED_DIM:
+                return vec
+            raise ValueError("custom embedding_fn must return list[float] with EMBED_DIM length")
+        # Reserved for future remote providers; fallback keeps behavior stable.
+        return self._embed_text(text)
+
+    def __init__(
+        self,
+        path: str = "./memory.db",
+        embedding_provider: Optional[str] = None,
+        embedding_fn: Optional[callable] = None,
+    ):
         self.path = path
+        self.embedding_provider = (embedding_provider or os.getenv("MEMORY_EMBED_PROVIDER", "local")).lower()
+        self.embedding_fn = embedding_fn
         self._init_db()
 
     def _conn(self) -> sqlite3.Connection:
@@ -168,7 +194,7 @@ class MemoryStore:
         subject = meta.get("subject") if isinstance(meta, dict) else None
         final_text = self._normalize_text(text, subject=subject) if normalize else text
         meta.setdefault("normalized", normalize)
-        embedding = self._embed_text(final_text)
+        embedding = self._resolve_embedding(final_text)
         with self._conn() as conn:
             conn.execute(
                 "insert or replace into memories (id, created_at, agent, kind, text, meta_json, embedding_json) values (?, ?, ?, ?, ?, ?, ?)",

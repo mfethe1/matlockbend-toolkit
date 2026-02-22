@@ -3,6 +3,7 @@
 Goal: a **local-only**, small, reversible scaffold for a mem0-style memory API:
 - SQLite storage (no hosted services)
 - minimal CRUD + semantic search placeholder
+- feature-flagged embedding provider (`MEMORY_EMBED_PROVIDER=local|none`, plus optional custom callable)
 - deterministic write-normalization hooks (SimpleMem-inspired) later
 
 This is *not* wired into OpenClaw yet — it’s just a harness we can evolve.
