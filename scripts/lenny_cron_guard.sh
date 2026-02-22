@@ -42,6 +42,7 @@ PY
 
 echo "memu endpoint contract probes"
 MEMU_KEY="${MEMU_API_KEY:-}"
+memu_fail=0
 for ep in search search-text add; do
   allow=$(curl -sSI "https://api-production-86f5.up.railway.app/api/v1/memu/$ep" | awk -F': ' 'tolower($1)=="allow"{print $2}' | tr -d '\r')
   payload='{"query":"health","limit":1}'
@@ -52,6 +53,9 @@ for ep in search search-text add; do
     attempt=$((attempt+1))
     if [ -n "$MEMU_KEY" ]; then
       body=$(curl -sS -X POST "https://api-production-86f5.up.railway.app/api/v1/memu/$ep" -H "X-API-Key: $MEMU_KEY" -H 'content-type: application/json' -d "$payload" || true)
+      if echo "$body" | grep -q 'Invalid X-MemU-Key'; then
+        body=$(curl -sS -X POST "https://api-production-86f5.up.railway.app/api/v1/memu/$ep" -H "X-MemU-Key: $MEMU_KEY" -H 'content-type: application/json' -d "$payload" || true)
+      fi
     else
       body=$(curl -sS -X POST "https://api-production-86f5.up.railway.app/api/v1/memu/$ep" -H 'content-type: application/json' -d "$payload" || true)
     fi
@@ -62,6 +66,7 @@ for ep in search search-text add; do
     sleep 1
   done
   echo "- /api/v1/memu/$ep allow=${allow:-unknown} post=${state} attempts=$attempt"
+  [ "$state" != "ok" ] && memu_fail=1
 done
 
 if [ -n "$MEMU_KEY" ]; then
@@ -75,3 +80,8 @@ proxy_warns=$(tail -n 400 ~/.openclaw/logs/gateway.err.log 2>/dev/null | grep -c
 echo "gateway-pairing-required-last400=$pairing_errs"
 echo "gateway-untrusted-proxy-last400=$proxy_warns"
 echo "ready=$(curl -sS https://api-production-86f5.up.railway.app/ready)"
+
+if [ "$memu_fail" -ne 0 ]; then
+  echo "ERROR: memu contract probe failed" >&2
+  exit 2
+fi
