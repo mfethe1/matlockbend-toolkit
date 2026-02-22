@@ -65,4 +65,8 @@ if [ -n "$MEMU_KEY" ]; then
 else
   echo "memu-health=no-key"
 fi
+pairing_errs=$(tail -n 400 ~/.openclaw/logs/gateway.err.log 2>/dev/null | grep -c 'pairing required' || true)
+proxy_warns=$(tail -n 400 ~/.openclaw/logs/gateway.err.log 2>/dev/null | grep -c 'Proxy headers detected from untrusted address' || true)
+echo "gateway-pairing-required-last400=$pairing_errs"
+echo "gateway-untrusted-proxy-last400=$proxy_warns"
 echo "ready=$(curl -sS https://api-production-86f5.up.railway.app/ready)"
