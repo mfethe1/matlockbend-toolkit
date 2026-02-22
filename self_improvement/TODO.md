@@ -19,6 +19,7 @@
 - [ ] ROADMAP: Normalize trajectory `model_used` IDs to canonical provider/model strings + backfill.
 - [x] DONE (2026-02-22): Wired outreach KPI scripts into `outreach/hourly_health_rollup.py` (single-pane hourly health + step status).
 - [ ] ROADMAP: Introduce benchmark gate for memory changes (micro-eval now, MemoryAgentBench/LongMemEval next).
+- [x] DONE (2026-02-22): Persist hourly outreach KPI snapshots to `outreach/kpi_history.jsonl` via rollup chain.
 - [ ] ROADMAP: Apply superstep checkpoint + idempotency wrapper to multi-step cron loops.
 - [ ] BLOCKER: Rotate/fetch active Railway memU API key (contract probe failing repeatedly with `Invalid X-MemU-Key`).
 - [x] DONE (2026-02-22): Auto-generate follow-up execution queue via `outreach/hourly_health_rollup.py` chain.

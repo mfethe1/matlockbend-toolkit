@@ -15,6 +15,7 @@ STEPS = [
     ['python3', 'outreach/conversion_metrics.py'],
     ['python3', 'outreach/growth_kpi_dashboard.py'],
     ['python3', 'outreach/followup_execution_queue.py'],
+    ['python3', 'outreach/append_kpi_history.py'],
 ]
 
 

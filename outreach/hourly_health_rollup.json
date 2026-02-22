@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-02-22T14:30:20.727755+00:00",
+  "generated_at": "2026-02-22T16:30:21.268911+00:00",
   "ok": true,
   "steps": [
     {
@@ -27,6 +27,13 @@
       "cmd": "python3 outreach/followup_execution_queue.py",
       "code": 0,
       "stdout": "wrote=outreach/followup_execution_queue.csv\nwrote=outreach/followup_execution_queue.md\nqueue_size=5 p1=5",
+      "stderr": "",
+      "ok": true
+    },
+    {
+      "cmd": "python3 outreach/append_kpi_history.py",
+      "code": 0,
+      "stdout": "wrote=outreach/kpi_history.jsonl\nhealth=AT_RISK followups_due=5 x_slot=morning",
       "stderr": "",
       "ok": true
     }
