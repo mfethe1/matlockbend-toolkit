@@ -3,6 +3,7 @@
 # Usage:
 #   memu_client.sh health
 #   memu_client.sh store <agent_id> <key> <content> [namespace]
+#   memu_client.sh add <agent_id> <key> <content> [namespace]   # alias for store
 #   memu_client.sh list [agent_id] [namespace] [limit]
 #   memu_client.sh get <memory_id>
 #   memu_client.sh delete <memory_id>
@@ -11,19 +12,33 @@
 # Env: MEMU_API_KEY (required), MEMU_BASE_URL (optional)
 
 BASE_URL="${MEMU_BASE_URL:-https://api-production-86f5.up.railway.app}"
-API_KEY="${MEMU_API_KEY:-hEoq1voGJeKwppu89MVKwQhGDVPlN9ej7eUKCMmbke8}"
+API_KEY="${MEMU_API_KEY:-}"
+if [ -z "$API_KEY" ]; then
+  echo "ERROR: MEMU_API_KEY is not set. Export a valid key first." >&2
+  exit 2
+fi
 
 case "$1" in
   health)
     curl -s -H "X-API-Key: $API_KEY" "$BASE_URL/api/v1/memu/health"
     ;;
-  store)
+  store|add)
     agent_id="${2:?agent_id required}"
     key="${3:?key required}"
     content="${4:?content required}"
     namespace="${5:-default}"
+    payload="$(python3 - "$agent_id" "$key" "$content" "$namespace" <<'PY'
+import json,sys
+print(json.dumps({
+  'agent_id': sys.argv[1],
+  'key': sys.argv[2],
+  'content': sys.argv[3],
+  'namespace': sys.argv[4],
+}))
+PY
+)"
     curl -s -X PUT -H "X-API-Key: $API_KEY" -H "Content-Type: application/json" \
-      -d "$(python3 -c "import json,sys; print(json.dumps({'agent_id':'$agent_id','key':'$key','content':sys.argv[1],'namespace':'$namespace'}))" "$content")" \
+      -d "$payload" \
       "$BASE_URL/api/v1/memu/memories"
     ;;
   list)

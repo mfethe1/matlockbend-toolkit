@@ -1,26 +1,19 @@
-- [x] GENERATE: 10 new prospects for JiraFlow Batch 2 (Monday 2026-02-16). (Done: 2026-02-15; shortlist in `self_improvement/discoveries/2026-02-15_jiraflow_batch2_prospects_shortlist.md` — copy into `/Volumes/EDrive-1/Projects/agent-coordination/outreach/` when authorized)
-- [ ] PROTOTYPE: Agno "Learning Agent" (persistent memory test). (Harness created at `self_improvement/prototypes/agno_learning_agent/`; deps fixed: added `sqlalchemy` + `openai`. BLOCKED: OpenAI API returns 429 insufficient_quota when running; re-test when quota/billing restored or swap to a non-OpenAI model/provider in harness.)
-- [x] SCOUT: Evaluate **Mastra** (TypeScript agent framework by Gatsby team) for clean agent orchestration. (Done: 2026-02-14)
-- [x] RESEARCH: Check legitimacy and potential integration of MemU/MemOS (claim OpenClaw-specific memory). (Done: 2026-02-15; notes: `self_improvement/discoveries/2026-02-15_memu_memos_assessment.md`)
-- [x] EXECUTE: Customer Lens - Review frontend status and plan next outreach. (Done: Frontend 200, Batch 1 Sent, Batch 2 Planned).
-- [x] SCOUT: Investigate `cmo` skill (v1.0.1) for marketing strategy vs installed `cgo`. (Done: Installed `cmo` to `skills/cmo`).
-- [x] SCOUT: Evaluate **MemEvolve** (GitHub: bingreeky/MemEvolve) for meta-evolution of memory systems. (Done: 2026-02-15; notes in discoveries)
-- [x] SCOUT: Investigate **MemAgent** (GitHub: BytedTsinghua-SIA/MemAgent) for RL-based memory workflows. (Done: 2026-02-15; notes in discoveries)
-- [x] RESEARCH: Deep dive into **Pathway** (pathwaycom/pathway) for unified live data + AI frameworks. (Done: 2026-02-15; notes in discoveries)
-- [ ] CANDIDATE: **SimpleMem** (aiming-lab/SimpleMem) — semantic “lossless” compression + intent-aware retrieval planning; also ships an MCP server. (Decide: local-only prototype vs adopting their service)
-- [ ] CANDIDATE: **MemOS** (MemTensor/MemOS) — “memory OS” + MAG framing; verify if usable library vs research-only.
-- [ ] CANDIDATE: **AgeMem / Agentic Memory** (arXiv:2601.01885) — unify STM+LTM as explicit tool-actions; copy the action-space idea even if we don’t do RL.
-- [ ] CANDIDATE: **MemoryAgentBench / LongMemEval** (HUST-AI-HYZ/MemoryAgentBench) — benchmark harness for AR/TTL/LRU/CR; use it to keep us honest.
-- [ ] CANDIDATE: **mem0** (mem0ai/mem0) — practical “universal memory layer” with multi-level memory (user/session/agent) + SDKs; mine their memory write/read API ergonomics + eval claims.
-- [ ] CANDIDATE: **Microsoft Agent Framework Workflows (Checkpoints)** — superstep checkpointing + resume + checkpoint storage abstractions; steal the pattern for our long-running loops (durable state + replay).
+- [ ] PROTOTYPE: Agno "Learning Agent" (persistent memory test). (Harness created at `self_improvement/prototypes/agno_learning_agent/`; blocked by OpenAI quota; retry on alternative provider.)
 
-- [x] RESEARCH: Quick eval SimpleMem vs mem0 vs MemoryAgentBench (notes + recommendation). (Done: 2026-02-15; notes: `self_improvement/discoveries/2026-02-15_simplemem_mem0_memoryagentbench_quick_eval.md`)
-- [ ] NEXT: Prototype local-only mem0-style API (SQLite + embeddings + optional FTS5/BM25), plus SimpleMem-style write normalization (absolute time + coref resolution best-effort). (Small reversible scaffold; no hosted services)
-  - Progress (2026-02-15): scaffold created at `self_improvement/prototypes/local_memory_api/` (SQLite table + basic add/get/list + naive text search).
-  - Progress (2026-02-15): added best-effort **FTS5** (`memories_fts` + triggers) and a tiny `micro_eval.py` sanity harness; `search_fts()` now uses MATCH+bm25 w/ LIKE fallback.
-  - Next: add a “write normalization” hook (timestamps, simple coref) + optional embeddings column (pluggable provider).
+- [ ] CANDIDATE: **SimpleMem** (aiming-lab/SimpleMem) — decide local-only prototype vs adopting service.
+- [ ] CANDIDATE: **MemOS** (MemTensor/MemOS) — verify practical library usability.
+- [ ] CANDIDATE: **AgeMem / Agentic Memory** (arXiv:2601.01885) — copy STM+LTM action-space ideas.
+- [ ] CANDIDATE: **MemoryAgentBench / LongMemEval** — adopt benchmark harness for AR/TTL/LRU/CR.
+- [ ] CANDIDATE: **mem0** (mem0ai/mem0) — mine API ergonomics + eval claims.
+- [ ] CANDIDATE: **Microsoft Agent Framework Checkpoints** — steal durable checkpoint/resume pattern.
 
-- [ ] ROADMAP (Rosie 22:00): Add autonomy telemetry fields to `self_improvement/tasks.db` (`requires_human`, `human_blocked_seconds`, `initiator`, `owner_agent`) and compute first-class autonomy KPI from schema instead of text-proxy.
-- [ ] ROADMAP (Rosie 22:00): Normalize trajectory `model_used` identifiers to canonical provider/model strings and backfill existing rows for clean analytics.
-- [ ] ROADMAP (Rosie 22:00): Introduce benchmark gate for memory changes (micro-eval now, MemoryAgentBench/LongMemEval next) before promoting prototypes.
-- [ ] ROADMAP (Rosie 22:00): Apply superstep checkpoint + idempotency wrapper to all multi-step cron loops as default reliability policy.
+- [ ] NEXT: Prototype local-only mem0-style API (SQLite + embeddings + optional FTS5/BM25), plus SimpleMem-style write normalization (absolute time + coref best-effort).
+  - Progress (2026-02-15): scaffold + CRUD + naive search at `self_improvement/prototypes/local_memory_api/`.
+  - Progress (2026-02-15): added FTS5 table/triggers + `micro_eval.py` (MATCH+bm25 with LIKE fallback).
+  - Progress (2026-02-21): added write normalization hook for relative time tokens (today/tomorrow/yesterday) in `memory_store.py` + eval coverage for normalized retrieval.
+  - Next: optional embeddings column + pluggable provider.
+
+- [ ] ROADMAP: Add autonomy telemetry fields to `self_improvement/tasks.db` (`requires_human`, `human_blocked_seconds`, `initiator`, `owner_agent`) and compute schema-based autonomy KPI.
+- [ ] ROADMAP: Normalize trajectory `model_used` IDs to canonical provider/model strings + backfill.
+- [ ] ROADMAP: Introduce benchmark gate for memory changes (micro-eval now, MemoryAgentBench/LongMemEval next).
+- [ ] ROADMAP: Apply superstep checkpoint + idempotency wrapper to multi-step cron loops.

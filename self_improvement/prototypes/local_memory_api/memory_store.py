@@ -1,10 +1,12 @@
 from __future__ import annotations
 
 import json
+import re
 import sqlite3
 import time
 from dataclasses import dataclass
-from typing import Any, Iterable, Optional
+from datetime import datetime, timedelta, timezone
+from typing import Any, Optional
 
 
 @dataclass
@@ -19,6 +21,23 @@ class MemoryRecord:
 
 class MemoryStore:
     """Local-only memory store (SQLite). Meant to emulate mem0-ish ergonomics."""
+
+    @staticmethod
+    def _normalize_text(text: str, now: Optional[datetime] = None) -> str:
+        """Best-effort write normalization: relative time -> absolute date tokens.
+
+        This is intentionally lightweight and reversible.
+        """
+        base = now or datetime.now(timezone.utc)
+        date_map = {
+            "today": base.date().isoformat(),
+            "tomorrow": (base.date() + timedelta(days=1)).isoformat(),
+            "yesterday": (base.date() - timedelta(days=1)).isoformat(),
+        }
+        out = text
+        for rel, abs_date in date_map.items():
+            out = re.sub(rf"\b{rel}\b", f"{rel} ({abs_date})", out, flags=re.IGNORECASE)
+        return out
 
     def __init__(self, path: str = "./memory.db"):
         self.path = path
@@ -101,13 +120,24 @@ class MemoryStore:
                 # e.g., "no such module: fts5".
                 pass
 
-    def add(self, *, id: str, text: str, agent: str = "unknown", kind: str = "note", meta: Optional[dict[str, Any]] = None) -> None:
-        meta = meta or {}
+    def add(
+        self,
+        *,
+        id: str,
+        text: str,
+        agent: str = "unknown",
+        kind: str = "note",
+        meta: Optional[dict[str, Any]] = None,
+        normalize: bool = True,
+    ) -> None:
+        meta = dict(meta or {})
         created_at = int(time.time())
+        final_text = self._normalize_text(text) if normalize else text
+        meta.setdefault("normalized", normalize)
         with self._conn() as conn:
             conn.execute(
-                "insert or replace into memories (id, created_at, agent, kind, text, meta_json) values (?, ?, ?, ?, ?, ?)" ,
-                (id, created_at, agent, kind, text, json.dumps(meta, ensure_ascii=False)),
+                "insert or replace into memories (id, created_at, agent, kind, text, meta_json) values (?, ?, ?, ?, ?, ?)",
+                (id, created_at, agent, kind, final_text, json.dumps(meta, ensure_ascii=False)),
             )
 
     def get(self, id: str) -> Optional[MemoryRecord]:
