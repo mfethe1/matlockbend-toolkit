@@ -29,6 +29,9 @@ if command -v vm_stat &>/dev/null; then
     if [ -n "$PREV_PAGES" ]; then
       DELTA=$((FREE_PAGES - PREV_PAGES))
       echo "Memory delta vs last run: $DELTA pages" >> "$REPORT_FILE"
+      if [ "$DELTA" -lt -5000 ]; then
+        echo "⚠️  Rapid memory decline (>5000 pages since last run)" >> "$REPORT_FILE"
+      fi
     fi
   fi
   if [ "$FREE_PAGES" -lt 10000 ]; then
