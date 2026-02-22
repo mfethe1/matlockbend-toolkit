@@ -31,11 +31,15 @@ fi
 # 3. Git repo status (uncommitted work = risk)
 echo "## Git" >> "$REPORT_FILE"
 cd /Users/mfethe/openclaw-shared/workspace
-DIRTY=$(git status --porcelain 2>/dev/null | wc -l | tr -d ' ')
-if [ "$DIRTY" -gt 20 ]; then
-  echo "⚠️  $DIRTY uncommitted changes — consider committing" >> "$REPORT_FILE"
+TOTAL_DIRTY=$(git status --porcelain 2>/dev/null | wc -l | tr -d ' ')
+AGENT_DIRTY=$(git status --porcelain agents/ memory/ MEMORY.md TOOLS.md 2>/dev/null | wc -l | tr -d ' ')
+echo "Total uncommitted: $TOTAL_DIRTY (agent-owned: $AGENT_DIRTY)" >> "$REPORT_FILE"
+if [ "$AGENT_DIRTY" -gt 5 ]; then
+  echo "⚠️  $AGENT_DIRTY agent-owned files uncommitted — auto-commit candidate" >> "$REPORT_FILE"
+elif [ "$TOTAL_DIRTY" -gt 30 ]; then
+  echo "ℹ️  $TOTAL_DIRTY total changes (mostly non-agent files, likely Mike's WIP)" >> "$REPORT_FILE"
 else
-  echo "✅ $DIRTY uncommitted changes" >> "$REPORT_FILE"
+  echo "✅ Git clean enough" >> "$REPORT_FILE"
 fi
 
 # 4. EDrive mount check
