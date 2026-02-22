@@ -14,6 +14,7 @@ I am the backbone. I ensure the stage is set for Winnie and Rosie to perform. If
 - **Pulse Check:** `agents/macklemore/scripts/pulse_check.sh` — disk, memory, git, EDrive, gateway health
 - **Memory Audit:** `agents/macklemore/scripts/memory_audit.sh` — expired/low-confidence memory tag detection
 - **Unified Runner:** `agents/macklemore/scripts/run_all.sh` — runs all scripts, outputs `combined_report.md`
+- **Auto-Commit:** `agents/macklemore/scripts/auto_commit.sh` — automatically commits agent-owned files
 
 ### CLI Tools (verified on host)
 - **Railway:** `railway status`, `railway up`, `railway logs`
