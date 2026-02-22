@@ -42,8 +42,10 @@ else
 fi
 if [ "$LATENCY_MS" -ge 500 ]; then
   echo "⚠️  High memU latency (>=500ms): ${LATENCY_MS}ms" >> "$REPORT_FILE"
+elif [ "$LATENCY_MS" -ge 250 ]; then
+  echo "⚠️  Elevated memU latency (>=250ms): ${LATENCY_MS}ms" >> "$REPORT_FILE"
 else
-  echo "✅ memU latency within target (<500ms): ${LATENCY_MS}ms" >> "$REPORT_FILE"
+  echo "✅ memU latency within target (<250ms): ${LATENCY_MS}ms" >> "$REPORT_FILE"
 fi
 
 # auth contract probes: unauthenticated mutating/search endpoints should be denied

@@ -20,6 +20,7 @@ EDRIVE=$(grep -q "✅ EDrive mounted" "$REPORT" && echo "true" || echo "false")
 MEMU_HEALTHY=$(grep -q "✅ Health endpoint OK" "$WORKSPACE/agents/macklemore/memu_health_report.md" 2>/dev/null && echo "true" || echo "false")
 MEMU_AUTH_ENFORCED=$( [ "$(grep -c "enforces auth" "$WORKSPACE/agents/macklemore/memu_health_report.md" 2>/dev/null || echo 0)" -ge 3 ] && ! grep -q "allowed unauthenticated access" "$WORKSPACE/agents/macklemore/memu_health_report.md" 2>/dev/null && echo "true" || echo "false")
 MEMU_LATENCY_MS=$(grep -oE 'latency=([0-9]+)ms' "$WORKSPACE/agents/macklemore/memu_health_report.md" 2>/dev/null | head -n1 | grep -oE '[0-9]+' || echo "null")
+MEMU_LATENCY_DEGRADED=$( [ "${MEMU_LATENCY_MS:-0}" != "null" ] && [ "${MEMU_LATENCY_MS:-0}" -ge 250 ] && echo "true" || echo "false")
 CRON_JOBS_TOTAL=$(grep -oE 'jobs_total: [0-9]+' "$WORKSPACE/agents/macklemore/cron_health_report.md" 2>/dev/null | head -n1 | grep -oE '[0-9]+' || echo "null")
 CRON_ISSUES=$(grep -oE 'jobs_with_issues: [0-9]+' "$WORKSPACE/agents/macklemore/cron_health_report.md" 2>/dev/null | head -n1 | grep -oE '[0-9]+' || echo "null")
 CRON_AVG_DURATION_MS=$(grep -oE 'avg_last_duration_ms: -?[0-9]+' "$WORKSPACE/agents/macklemore/cron_health_report.md" 2>/dev/null | head -n1 | sed -E 's/.*: *(-?[0-9]+).*/\1/' || echo "null")
@@ -36,6 +37,7 @@ cat <<EOF > "$JSON_OUT"
   "memu_health_ok": $MEMU_HEALTHY,
   "memu_auth_enforced": $MEMU_AUTH_ENFORCED,
   "memu_latency_ms": ${MEMU_LATENCY_MS:-null},
+  "memu_latency_degraded": ${MEMU_LATENCY_DEGRADED},
   "cron_jobs_total": ${CRON_JOBS_TOTAL:-null},
   "cron_jobs_with_issues": ${CRON_ISSUES:-null},
   "cron_avg_last_duration_ms": ${CRON_AVG_DURATION_MS:-null},
