@@ -93,12 +93,25 @@ PY
 )
 fi
 delta_pairing=$((pairing_errs - prev_pairing))
+prev_mem_truncs=$mem_truncs
+if [ -f "$state_file" ]; then
+  prev_mem_truncs=$(python3 - <<'PY' "$state_file"
+import json,sys
+try:
+    print(json.load(open(sys.argv[1])).get('mem_truncs',0))
+except Exception:
+    print(0)
+PY
+)
+fi
+delta_mem_truncs=$((mem_truncs - prev_mem_truncs))
 printf '{"pairing_errs":%s,"proxy_warns":%s,"mem_truncs":%s}\n' "$pairing_errs" "$proxy_warns" "$mem_truncs" > "$state_file"
 
 echo "gateway-pairing-required-last400=$pairing_errs"
 echo "gateway-pairing-delta=$delta_pairing"
 echo "gateway-untrusted-proxy-last400=$proxy_warns"
 echo "gateway-memory-truncations-last400=$mem_truncs"
+echo "gateway-memory-truncations-delta=$delta_mem_truncs"
 echo "ready=$(curl -sS https://api-production-86f5.up.railway.app/ready)"
 
 if [ "$pairing_errs" -gt 50 ] && [ "$delta_pairing" -ge 0 ]; then
@@ -108,9 +121,12 @@ fi
 if [ "$pairing_errs" -gt 50 ] && [ "$delta_pairing" -lt 0 ]; then
   echo "WARN: gateway pairing high but improving ($pairing_errs/400 lines, delta=$delta_pairing)" >&2
 fi
-if [ "$mem_truncs" -gt 25 ]; then
-  echo "ERROR: MEMORY.md context truncation storm detected ($mem_truncs/400 lines)" >&2
+if [ "$mem_truncs" -gt 25 ] && [ "$delta_mem_truncs" -ge 0 ]; then
+  echo "ERROR: MEMORY.md context truncation storm detected ($mem_truncs/400 lines, delta=$delta_mem_truncs)" >&2
   exit 4
+fi
+if [ "$mem_truncs" -gt 25 ] && [ "$delta_mem_truncs" -lt 0 ]; then
+  echo "WARN: MEMORY.md truncation high but improving ($mem_truncs/400 lines, delta=$delta_mem_truncs)" >&2
 fi
 
 if [ "$memu_fail" -ne 0 ]; then
