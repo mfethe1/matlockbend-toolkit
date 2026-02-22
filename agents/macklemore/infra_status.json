@@ -1,10 +1,12 @@
 {
-  "timestamp": "2026-02-22T15:02:48Z",
+  "timestamp": "2026-02-22T15:03:16Z",
   "disk_percent": 5,
-  "memory_free_pages": 226768,
+  "memory_free_pages": 229887,
   "gateway_running": true,
   "edrive_mounted": true,
   "memu_health_ok": true,
   "memu_auth_enforced": true,
-  "memu_latency_ms": 163
+  "memu_latency_ms": 169,
+  "cron_jobs_total": 24,
+  "cron_jobs_with_issues": 0
 }
