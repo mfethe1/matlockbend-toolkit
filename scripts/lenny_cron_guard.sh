@@ -1,0 +1,36 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+tmp=$(mktemp)
+openclaw cron list --json | sed -n '/^{/,$p' > "$tmp"
+
+python3 - "$tmp" <<'PY'
+import json,sys,time
+p=sys.argv[1]
+data=json.load(open(p))
+now=int(time.time()*1000)
+issues=[]
+for j in data.get('jobs',[]):
+    s=j.get('state',{})
+    name=j.get('name',j.get('id'))
+    cid=j.get('id')
+    ce=s.get('consecutiveErrors',0) or 0
+    last=s.get('lastRunAtMs')
+    nxt=s.get('nextRunAtMs')
+    stale = bool(last and now-last>6*60*60*1000)
+    if ce>0 or stale:
+        issues.append((cid,name,ce,last,nxt,s.get('lastError','')))
+print(f"jobs={len(data.get('jobs',[]))} issues={len(issues)}")
+for cid,name,ce,last,nxt,err in issues[:20]:
+    print(f"- {cid} | {name} | consecutiveErrors={ce} | lastRunAtMs={last} | nextRunAtMs={nxt}")
+    if err:
+        print(f"  lastError={err[:180]}")
+PY
+
+echo "memu endpoint method probes"
+for ep in search search-text add; do
+  allow=$(curl -sSI "https://api-production-86f5.up.railway.app/api/v1/memu/$ep" | awk -F': ' 'tolower($1)=="allow"{print $2}' | tr -d '\r')
+  echo "- /api/v1/memu/$ep allow=${allow:-unknown}"
+done
+
+echo "ready=$(curl -sS https://api-production-86f5.up.railway.app/ready)"
