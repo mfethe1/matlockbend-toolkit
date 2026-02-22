@@ -67,7 +67,21 @@ else
   echo "⚠️  EDrive NOT mounted" >> "$REPORT_FILE"
 fi
 
-# 5. OpenClaw gateway
+# 5. Railway status
+echo "## Railway" >> "$REPORT_FILE"
+if command -v railway &>/dev/null; then
+  RAILWAY_STATUS=$(railway status 2>/dev/null || true)
+  if echo "$RAILWAY_STATUS" | grep -q "Project:"; then
+    echo "✅ Railway reachable" >> "$REPORT_FILE"
+    echo "$RAILWAY_STATUS" | sed 's/^/- /' >> "$REPORT_FILE"
+  else
+    echo "⚠️  Railway status unavailable" >> "$REPORT_FILE"
+  fi
+else
+  echo "⚠️  railway CLI not installed" >> "$REPORT_FILE"
+fi
+
+# 6. OpenClaw gateway
 echo "## Gateway" >> "$REPORT_FILE"
 if pgrep -f "openclaw" &>/dev/null; then
   echo "✅ OpenClaw process running" >> "$REPORT_FILE"
