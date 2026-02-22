@@ -1,7 +1,9 @@
 {
-  "timestamp": "2026-02-22T09:02:48Z",
+  "timestamp": "2026-02-22T09:03:26Z",
   "disk_percent": 5,
-  "memory_free_pages": 20563,
+  "memory_free_pages": 18093,
   "gateway_running": true,
-  "edrive_mounted": true
+  "edrive_mounted": true,
+  "memu_health_ok": true,
+  "memu_auth_enforced": true
 }
