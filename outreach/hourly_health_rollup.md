@@ -1,0 +1,13 @@
+# Hourly Outreach Health Rollup
+- Generated: 2026-02-22T14:30:20.727755+00:00
+- Status: OK
+- Outreach health: AT_RISK
+- Pipeline risk: HIGH
+- Follow-ups due: 5
+- Reply rate: 0.0
+
+## Step Results
+- ✅ `python3 outreach/pipeline_health_snapshot.py`
+- ✅ `python3 outreach/conversion_metrics.py`
+- ✅ `python3 outreach/growth_kpi_dashboard.py`
+- ✅ `python3 outreach/followup_execution_queue.py`

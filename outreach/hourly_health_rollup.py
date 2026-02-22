@@ -1,0 +1,74 @@
+#!/usr/bin/env python3
+from __future__ import annotations
+
+from datetime import datetime, timezone
+from pathlib import Path
+import json
+import subprocess
+
+ROOT = Path(__file__).resolve().parents[1]
+OUT = ROOT / 'outreach' / 'hourly_health_rollup.json'
+OUT_MD = ROOT / 'outreach' / 'hourly_health_rollup.md'
+
+STEPS = [
+    ['python3', 'outreach/pipeline_health_snapshot.py'],
+    ['python3', 'outreach/conversion_metrics.py'],
+    ['python3', 'outreach/growth_kpi_dashboard.py'],
+    ['python3', 'outreach/followup_execution_queue.py'],
+]
+
+
+def run_step(cmd: list[str]) -> dict:
+    p = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True)
+    return {
+        'cmd': ' '.join(cmd),
+        'code': p.returncode,
+        'stdout': p.stdout.strip(),
+        'stderr': p.stderr.strip(),
+        'ok': p.returncode == 0,
+    }
+
+
+def main() -> None:
+    results = [run_step(s) for s in STEPS]
+    ok = all(r['ok'] for r in results)
+
+    dash_path = ROOT / 'outreach' / 'growth_kpi_dashboard.json'
+    dash = json.loads(dash_path.read_text()) if dash_path.exists() else {}
+    outreach = dash.get('outreach', {})
+
+    payload = {
+        'generated_at': datetime.now(timezone.utc).isoformat(),
+        'ok': ok,
+        'steps': results,
+        'summary': {
+            'health': outreach.get('health', 'unknown'),
+            'pipeline_risk': outreach.get('pipeline_risk', 'unknown'),
+            'followups_due': outreach.get('followups_due', None),
+            'reply_rate': outreach.get('reply_rate', None),
+        },
+    }
+    OUT.write_text(json.dumps(payload, indent=2))
+
+    lines = [
+        '# Hourly Outreach Health Rollup',
+        f"- Generated: {payload['generated_at']}",
+        f"- Status: {'OK' if ok else 'FAIL'}",
+        f"- Outreach health: {payload['summary']['health']}",
+        f"- Pipeline risk: {payload['summary']['pipeline_risk']}",
+        f"- Follow-ups due: {payload['summary']['followups_due']}",
+        f"- Reply rate: {payload['summary']['reply_rate']}",
+        '',
+        '## Step Results',
+    ]
+    for r in results:
+        lines.append(f"- {'✅' if r['ok'] else '❌'} `{r['cmd']}`")
+    OUT_MD.write_text('\n'.join(lines) + '\n')
+
+    print(f'wrote={OUT}')
+    print(f'wrote={OUT_MD}')
+    print(f"status={'OK' if ok else 'FAIL'} health={payload['summary']['health']} followups_due={payload['summary']['followups_due']}")
+
+
+if __name__ == '__main__':
+    main()
