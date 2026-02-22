@@ -44,6 +44,9 @@ case "${1:-}" in
 
     echo "upsert_status=$upsert_code upsert_body=$(cat /tmp/memu_auth_upsert.json)"
     echo "legacy_status=$legacy_code legacy_body=$(cat /tmp/memu_auth_legacy.json)"
+    if [ "$upsert_code" != "200" ] && [ "$upsert_code" != "201" ] && [ "$legacy_code" != "200" ] && [ "$legacy_code" != "201" ]; then
+      exit 1
+    fi
     ;;
 
   store|add)
