@@ -79,9 +79,10 @@
 
 ## Lessons Learned
 - google-antigravity thinking model causes signature errors in conversation history
+- **memU status:** ✅ **RESTORED** (2026-02-22). Service verified functional via `X-MemU-Key`.
 - **memU API contract (canonical):** `GET /health`, `POST /memories`, `POST /search`, `POST /chat` (no `/store` endpoint). If deployed behind `/api/v1/memu`, that must be a reverse-proxy rewrite.
 - **Session Persistence:** Updated to **180 days** (from 7 days) in `openclaw.json` at Michael's request (2026-02-22).
-- **memU Fixing Attempt (2026-02-22):** Confirmed key `hEoq1voGJeKwppu89MVKwQhGDVPlN9ej7eUKCMmbke8` is invalid. Attempted rotation via JiraFlow API and redeployment via Railway CLI, but both failed due to expired `memu_api_key` and `railway_token`. Michael needs to provide fresh credentials to unblock.
+- **memU Restoration (2026-02-22):** Winnie rotated the key to `memu_YTwYX33NfIWYU33B1ixyOGA_JajxPohd3ftPWH4pcCc`. Verified search-text and health return 200. BACKLOG C5 marked DONE.
 - If `memory_search`/`memory_get` semantic tools fail due to missing provider keys, **fallback to direct file reads** (`memory/YYYY-MM-DD.md`, `MEMORY.md`) and log the auth/config gap as a tooling blocker to fix later.
 - Always check existing Tailscale status before asking for auth keys
 - /Volumes/Edrive IS accessible from Linux host (was wrong initially — it's mounted)

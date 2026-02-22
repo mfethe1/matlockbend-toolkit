@@ -79,9 +79,9 @@ export MEMU_API_KEY="..."
 ./scripts/memu_smoketest.sh
 ```
 
-## Current known issues (as of 2026-02-22 12:40 ET)
-- `GET /api/v1/memu/health` returns **200** ✅. **Note:** `total_memories` is 8.
-- `POST /api/v1/memu/search` consistently returns **401** in authenticated probes across lanes using current `~/.openclaw/secrets/memu_api_key` (key expired/invalid).
+## Current known issues (as of 2026-02-22 14:18 ET)
+- `GET /api/v1/memu/health` returns **200** ✅. **Note:** `total_memories` is 9.
+- `POST /api/v1/memu/search` returns **401** when sent with `X-API-Key` from runtime env (`JIRAFLOW_API_KEY`), while health passes.
 - Route compatibility remains broken: `POST /api/v1/memu/store/search` returns **404** in production.
 - `GET /api/openapi.json` returns **200** ✅. Verified endpoints: `/add`, `/health`, `/recent`, `/search`, `/search-text`, `/upsert`.
 - `Daily Crypto Signal` cron job failing (error: 500).

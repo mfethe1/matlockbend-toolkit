@@ -145,9 +145,10 @@
       "title": "memU API returning 401 Unauthorized (Auth Key Expired)",
       "severity": "critical",
       "firstSeen": "2026-02-21T00:20:00-05:00",
-      "lastSeen": "2026-02-22T08:40:00-05:00",
-      "count": 12,
-      "expiresAt": "2026-02-28T08:40:00-05:00"
+      "lastSeen": "2026-02-22T15:02:00-05:00",
+      "count": 13,
+      "expiresAt": "2026-03-01T15:02:00-05:00",
+      "status": "active"
     },
     {
       "id": "buildbid-civil-cost-db-missing",
@@ -181,9 +182,10 @@
       "title": "memU /search and /store/search route/input contract drift",
       "severity": "medium",
       "firstSeen": "2026-02-20T08:10:00-05:00",
-      "lastSeen": "2026-02-21T08:30:00-05:00",
-      "count": 5,
-      "expiresAt": "2026-02-28T08:30:00-05:00"
+      "lastSeen": "2026-02-22T15:02:00-05:00",
+      "count": 6,
+      "expiresAt": "2026-02-28T08:30:00-05:00",
+      "status": "active"
     },
     {
       "id": "workspace-dirty-tree",
