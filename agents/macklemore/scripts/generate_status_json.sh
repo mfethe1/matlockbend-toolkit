@@ -26,6 +26,8 @@ CRON_ISSUES=$(grep -oE 'jobs_with_issues: [0-9]+' "$WORKSPACE/agents/macklemore/
 CRON_AVG_DURATION_MS=$(grep -oE 'avg_last_duration_ms: -?[0-9]+' "$WORKSPACE/agents/macklemore/cron_health_report.md" 2>/dev/null | head -n1 | sed -E 's/.*: *(-?[0-9]+).*/\1/' || echo "null")
 CRON_SLOW_JOBS=$(grep -oE 'slow_jobs_over_60s: [0-9]+' "$WORKSPACE/agents/macklemore/cron_health_report.md" 2>/dev/null | head -n1 | sed -E 's/.*: *([0-9]+).*/\1/' || echo "null")
 CRON_PERF_DEGRADED=$( [ "${CRON_SLOW_JOBS:-0}" != "null" ] && [ "${CRON_SLOW_JOBS:-0}" -ge 3 ] && echo "true" || echo "false")
+CRON_MAX_SLOW_JOB_MS=$(grep -oE 'lastDurationMs=[0-9]+' "$WORKSPACE/agents/macklemore/cron_health_report.md" 2>/dev/null | sed -E 's/.*=([0-9]+)/\1/' | sort -nr | head -n1 || true)
+[ -z "$CRON_MAX_SLOW_JOB_MS" ] && CRON_MAX_SLOW_JOB_MS="null"
 
 cat <<EOF > "$JSON_OUT"
 {
@@ -42,6 +44,7 @@ cat <<EOF > "$JSON_OUT"
   "cron_jobs_with_issues": ${CRON_ISSUES:-null},
   "cron_avg_last_duration_ms": ${CRON_AVG_DURATION_MS:-null},
   "cron_slow_jobs_over_60s": ${CRON_SLOW_JOBS:-null},
+  "cron_max_slow_job_ms": ${CRON_MAX_SLOW_JOB_MS:-null},
   "cron_performance_degraded": ${CRON_PERF_DEGRADED}
 }
 EOF
