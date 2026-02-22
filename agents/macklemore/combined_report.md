@@ -1,4 +1,4 @@
-# Combined Pulse Report — 2026-02-22 10:02
+# Combined Pulse Report — 2026-02-22 10:03
 
 ---
 ## pulse_check
@@ -6,11 +6,11 @@
 ## Disk
 ✅ Root disk at 5%
 ## Memory
-Free pages: 226768
-Memory delta vs last run: 208156 pages
+Free pages: 229887
+Memory delta vs last run: 3119 pages
 ## Git
-Total uncommitted: 123 (agent-owned: 2)
-ℹ️  123 total changes (mostly non-agent files, likely Mike's WIP)
+Total uncommitted: 127 (agent-owned: 6)
+⚠️  6 agent-owned files uncommitted — auto-commit candidate
 ## EDrive
 ✅ EDrive mounted
 ## Railway
@@ -22,12 +22,20 @@ Total uncommitted: 123 (agent-owned: 2)
 ✅ OpenClaw process running
 
 ---
+## cron_health_check
+
+## Summary
+- jobs_total: 24
+- jobs_with_issues: 0
+✅ No cron failures/stale jobs detected
+
+---
 ## memu_health_check
 
 ## Endpoint
 - Base: https://api-production-86f5.up.railway.app/api/v1/memu
-✅ Health endpoint OK (http=200, latency=163ms)
-✅ memU latency within target (<500ms): 163ms
+✅ Health endpoint OK (http=200, latency=169ms)
+✅ memU latency within target (<500ms): 169ms
 ## Auth Contract
 ✅ Search endpoint enforces auth (http=401)
 
