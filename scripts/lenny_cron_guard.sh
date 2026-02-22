@@ -47,16 +47,21 @@ for ep in search search-text add; do
   payload='{"query":"health","limit":1}'
   [ "$ep" = "add" ] && payload='{"text":"lenny-guard-probe","metadata":{"source":"lenny-guard"}}'
 
-  if [ -n "$MEMU_KEY" ]; then
-    body=$(curl -sS -X POST "https://api-production-86f5.up.railway.app/api/v1/memu/$ep" -H "X-API-Key: $MEMU_KEY" -H 'content-type: application/json' -d "$payload" || true)
-  else
-    body=$(curl -sS -X POST "https://api-production-86f5.up.railway.app/api/v1/memu/$ep" -H 'content-type: application/json' -d "$payload" || true)
-  fi
-
-  state="ok"
-  echo "$body" | grep -q 'Missing authentication credentials' && state="auth-required"
-  echo "$body" | grep -q 'Invalid X-MemU-Key' && state="invalid-key-or-header-mismatch"
-  echo "- /api/v1/memu/$ep allow=${allow:-unknown} post=${state}"
+  attempt=0; state="transport-error"; body=""
+  while [ $attempt -lt 3 ]; do
+    attempt=$((attempt+1))
+    if [ -n "$MEMU_KEY" ]; then
+      body=$(curl -sS -X POST "https://api-production-86f5.up.railway.app/api/v1/memu/$ep" -H "X-API-Key: $MEMU_KEY" -H 'content-type: application/json' -d "$payload" || true)
+    else
+      body=$(curl -sS -X POST "https://api-production-86f5.up.railway.app/api/v1/memu/$ep" -H 'content-type: application/json' -d "$payload" || true)
+    fi
+    state="ok"
+    echo "$body" | grep -q 'Missing authentication credentials' && state="auth-required"
+    echo "$body" | grep -q 'Invalid X-MemU-Key' && state="invalid-key-or-header-mismatch"
+    [ "$state" != "transport-error" ] && break
+    sleep 1
+  done
+  echo "- /api/v1/memu/$ep allow=${allow:-unknown} post=${state} attempts=$attempt"
 done
 
 if [ -n "$MEMU_KEY" ]; then
