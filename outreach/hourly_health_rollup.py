@@ -16,6 +16,7 @@ STEPS = [
     ['python3', 'outreach/growth_kpi_dashboard.py'],
     ['python3', 'outreach/followup_execution_queue.py'],
     ['python3', 'outreach/append_kpi_history.py'],
+    ['python3', 'outreach/kpi_trend_report.py'],
 ]
 
 
@@ -38,6 +39,9 @@ def main() -> None:
     dash = json.loads(dash_path.read_text()) if dash_path.exists() else {}
     outreach = dash.get('outreach', {})
 
+    trend_path = ROOT / 'outreach' / 'kpi_trend_report.json'
+    trend = json.loads(trend_path.read_text()) if trend_path.exists() else {}
+
     payload = {
         'generated_at': datetime.now(timezone.utc).isoformat(),
         'ok': ok,
@@ -47,6 +51,8 @@ def main() -> None:
             'pipeline_risk': outreach.get('pipeline_risk', 'unknown'),
             'followups_due': outreach.get('followups_due', None),
             'reply_rate': outreach.get('reply_rate', None),
+            'trend': trend.get('trend', 'unknown'),
+            'high_risk_ratio': trend.get('high_risk_ratio', None),
         },
     }
     OUT.write_text(json.dumps(payload, indent=2))
@@ -59,6 +65,8 @@ def main() -> None:
         f"- Pipeline risk: {payload['summary']['pipeline_risk']}",
         f"- Follow-ups due: {payload['summary']['followups_due']}",
         f"- Reply rate: {payload['summary']['reply_rate']}",
+        f"- Trend: {payload['summary']['trend']}",
+        f"- High-risk ratio: {payload['summary']['high_risk_ratio']}",
         '',
         '## Step Results',
     ]

@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-02-22T17:30:05.750351+00:00",
+  "generated_at": "2026-02-22T18:30:24.704314+00:00",
   "ok": true,
   "steps": [
     {
@@ -36,12 +36,21 @@
       "stdout": "wrote=outreach/kpi_history.jsonl\nhealth=AT_RISK followups_due=5 x_slot=morning",
       "stderr": "",
       "ok": true
+    },
+    {
+      "cmd": "python3 outreach/kpi_trend_report.py",
+      "code": 0,
+      "stdout": "wrote=outreach/kpi_trend_report.json\nwrote=outreach/kpi_trend_report.md\ntrend=flat avg_reply=0.00% high_risk_ratio=100.00%",
+      "stderr": "",
+      "ok": true
     }
   ],
   "summary": {
     "health": "AT_RISK",
     "pipeline_risk": "HIGH",
     "followups_due": 5,
-    "reply_rate": 0.0
+    "reply_rate": 0.0,
+    "trend": "flat",
+    "high_risk_ratio": 1.0
   }
 }

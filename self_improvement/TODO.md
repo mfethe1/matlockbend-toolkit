@@ -21,6 +21,6 @@
 - [ ] ROADMAP: Introduce benchmark gate for memory changes (micro-eval now, MemoryAgentBench/LongMemEval next).
 - [x] DONE (2026-02-22): Persist hourly outreach KPI snapshots to `outreach/kpi_history.jsonl` via rollup chain.
 - [ ] ROADMAP: Apply superstep checkpoint + idempotency wrapper to multi-step cron loops.
-- [x] DONE (2026-02-22): Added KPI trend summarizer (`outreach/kpi_trend_report.py`) over `kpi_history.jsonl`.
+- [x] DONE (2026-02-22): Added KPI trend summarizer (`outreach/kpi_trend_report.py`) over `kpi_history.jsonl` and wired trend into hourly rollup summary.
 - [ ] BLOCKER: Rotate/fetch active Railway memU API key (contract probe failing repeatedly with `Invalid X-MemU-Key`).
 - [x] DONE (2026-02-22): Auto-generate follow-up execution queue via `outreach/hourly_health_rollup.py` chain.
