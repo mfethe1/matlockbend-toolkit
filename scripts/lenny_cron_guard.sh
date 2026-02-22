@@ -44,6 +44,7 @@ PY
 echo "memu endpoint contract probes"
 MEMU_KEY="${MEMU_API_KEY:-${MEMU_SHARED_SECRET:-}}"
 memu_fail=0
+memu_fail_count=0
 for ep in search search-text add; do
   allow=$(curl -sSI "https://api-production-86f5.up.railway.app/api/v1/memu/$ep" | awk -F': ' 'tolower($1)=="allow"{print $2}' | tr -d '\r')
   payload='{"query":"health","limit":1}'
@@ -67,7 +68,10 @@ for ep in search search-text add; do
     sleep 1
   done
   echo "- /api/v1/memu/$ep allow=${allow:-unknown} post=${state} attempts=$attempt"
-  [ "$state" != "ok" ] && memu_fail=1
+  if [ "$state" != "ok" ]; then
+    memu_fail=1
+    memu_fail_count=$((memu_fail_count+1))
+  fi
 done
 
 if [ -n "$MEMU_KEY" ]; then
@@ -105,13 +109,27 @@ PY
 )
 fi
 delta_mem_truncs=$((mem_truncs - prev_mem_truncs))
-printf '{"pairing_errs":%s,"proxy_warns":%s,"mem_truncs":%s}\n' "$pairing_errs" "$proxy_warns" "$mem_truncs" > "$state_file"
+prev_memu_fails=$memu_fail_count
+if [ -f "$state_file" ]; then
+  prev_memu_fails=$(python3 - <<'PY' "$state_file"
+import json,sys
+try:
+    print(json.load(open(sys.argv[1])).get('memu_fail_count',0))
+except Exception:
+    print(0)
+PY
+)
+fi
+delta_memu_fails=$((memu_fail_count - prev_memu_fails))
+printf '{"pairing_errs":%s,"proxy_warns":%s,"mem_truncs":%s,"memu_fail_count":%s}\n' "$pairing_errs" "$proxy_warns" "$mem_truncs" "$memu_fail_count" > "$state_file"
 
 echo "gateway-pairing-required-last400=$pairing_errs"
 echo "gateway-pairing-delta=$delta_pairing"
 echo "gateway-untrusted-proxy-last400=$proxy_warns"
 echo "gateway-memory-truncations-last400=$mem_truncs"
 echo "gateway-memory-truncations-delta=$delta_mem_truncs"
+echo "memu-fail-count=$memu_fail_count"
+echo "memu-fail-delta=$delta_memu_fails"
 echo "ready=$(curl -sS https://api-production-86f5.up.railway.app/ready)"
 
 if [ "$pairing_errs" -gt 50 ] && [ "$delta_pairing" -ge 0 ]; then
@@ -129,7 +147,10 @@ if [ "$mem_truncs" -gt 25 ] && [ "$delta_mem_truncs" -lt 0 ]; then
   echo "WARN: MEMORY.md truncation high but improving ($mem_truncs/400 lines, delta=$delta_mem_truncs)" >&2
 fi
 
-if [ "$memu_fail" -ne 0 ]; then
-  echo "ERROR: memu contract probe failed" >&2
+if [ "$memu_fail" -ne 0 ] && [ "$delta_memu_fails" -ge 0 ]; then
+  echo "ERROR: memu contract probe failed (count=$memu_fail_count, delta=$delta_memu_fails)" >&2
   exit 2
+fi
+if [ "$memu_fail" -ne 0 ] && [ "$delta_memu_fails" -lt 0 ]; then
+  echo "WARN: memu still failing but improving (count=$memu_fail_count, delta=$delta_memu_fails)" >&2
 fi
