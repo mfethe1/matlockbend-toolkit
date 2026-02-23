@@ -17,17 +17,30 @@ fi
 
 python3 - "$CRON_FILE" "$REPORT_FILE" <<'PY'
 import json, re, sys, time
+from pathlib import Path
 cron_file, report = sys.argv[1], sys.argv[2]
 now = int(time.time() * 1000)
 
 with open(cron_file) as f:
     data = json.load(f)
+original_data = json.loads(json.dumps(data))
 
 jobs = [j for j in data.get("jobs", []) if j.get("enabled", True)]
 issues = []
 model_issues = []
+model_fixes = []
 running = 0
 model_pattern = re.compile(r"^[a-z0-9-]+/[A-Za-z0-9._-]+$")
+
+MODEL_ALIASES = {
+    "gpt-5.3-codex": "openai-codex/gpt-5.3-codex",
+    "gpt-5-codex": "openai-codex/gpt-5-codex",
+    "claude-opus-4-6": "anthropic/claude-opus-4-6",
+    "claude-sonnet-4-5": "anthropic/claude-sonnet-4-5",
+    "gemini-2.5-pro": "google/gemini-2.5-pro",
+}
+DEFAULT_MODEL = "openai-codex/gpt-5.3-codex"
+changed = False
 
 for j in jobs:
     st = j.get("state", {}) or {}
@@ -48,10 +61,23 @@ for j in jobs:
     payload = j.get("payload", {}) or {}
     model = payload.get("model")
     if model and not model_pattern.match(str(model).strip()):
-        model_issues.append((jid, name, str(model)))
+        bad = str(model).strip()
+        fixed = MODEL_ALIASES.get(bad, DEFAULT_MODEL)
+        payload["model"] = fixed
+        j["payload"] = payload
+        model_issues.append((jid, name, bad))
+        model_fixes.append((jid, name, bad, fixed))
+        changed = True
 
     if failed or stale or never_ran:
         issues.append((jid, name, status, ce, stale, never_ran))
+
+if changed:
+    cron_path = Path(cron_file)
+    backup_path = cron_path.with_suffix(cron_path.suffix + f".bak.{int(time.time())}")
+    backup_path.write_text(json.dumps(original_data, indent=2))
+    with open(cron_file, "w") as out_json:
+        json.dump(data, out_json, indent=2)
 
 with open(report, "a") as out:
     out.write("## Summary\n")
@@ -60,6 +86,7 @@ with open(report, "a") as out:
     out.write(f"- jobs_running_now: {running}\n")
     out.write(f"- jobs_with_issues: {len(issues)}\n")
     out.write(f"- jobs_with_invalid_model_refs: {len(model_issues)}\n")
+    out.write(f"- model_autofixes_applied: {len(model_fixes)}\n")
     if issues:
         out.write("## Issues\n")
         for jid, name, status, ce, stale, never_ran in issues[:20]:
@@ -71,6 +98,11 @@ with open(report, "a") as out:
         out.write("## Invalid Model Refs\n")
         for jid, name, model in model_issues[:20]:
             out.write(f"- {jid} | {name} | model={model}\n")
+
+    if model_fixes:
+        out.write("## Auto-Fixes Applied\n")
+        for jid, name, before, after in model_fixes[:20]:
+            out.write(f"- {jid} | {name} | {before} -> {after}\n")
 PY
 
 echo "Cron health check complete. Report: $REPORT_FILE"
