@@ -16,7 +16,7 @@ if [ ! -f "$CRON_FILE" ]; then
 fi
 
 python3 - "$CRON_FILE" "$REPORT_FILE" <<'PY'
-import json, sys, time
+import json, re, sys, time
 cron_file, report = sys.argv[1], sys.argv[2]
 now = int(time.time() * 1000)
 
@@ -25,7 +25,10 @@ with open(cron_file) as f:
 
 jobs = [j for j in data.get("jobs", []) if j.get("enabled", True)]
 issues = []
+model_issues = []
 running = 0
+model_pattern = re.compile(r"^[a-z0-9-]+/[A-Za-z0-9._-]+$")
+
 for j in jobs:
     st = j.get("state", {}) or {}
     name = j.get("name", j.get("id", "unknown"))
@@ -42,6 +45,11 @@ for j in jobs:
     failed = ce > 0 or status in ("error", "failed")
     never_ran = last_ms is None and next_ms is None
 
+    payload = j.get("payload", {}) or {}
+    model = payload.get("model")
+    if model and not model_pattern.match(str(model).strip()):
+        model_issues.append((jid, name, str(model)))
+
     if failed or stale or never_ran:
         issues.append((jid, name, status, ce, stale, never_ran))
 
@@ -51,12 +59,18 @@ with open(report, "a") as out:
     out.write(f"- jobs_enabled: {len(jobs)}\n")
     out.write(f"- jobs_running_now: {running}\n")
     out.write(f"- jobs_with_issues: {len(issues)}\n")
+    out.write(f"- jobs_with_invalid_model_refs: {len(model_issues)}\n")
     if issues:
         out.write("## Issues\n")
         for jid, name, status, ce, stale, never_ran in issues[:20]:
             out.write(f"- {jid} | {name} | status={status} | consecutiveErrors={ce} | stale={str(stale).lower()} | neverRan={str(never_ran).lower()}\n")
     else:
         out.write("✅ No cron failures/stale jobs detected\n")
+
+    if model_issues:
+        out.write("## Invalid Model Refs\n")
+        for jid, name, model in model_issues[:20]:
+            out.write(f"- {jid} | {name} | model={model}\n")
 PY
 
 echo "Cron health check complete. Report: $REPORT_FILE"
