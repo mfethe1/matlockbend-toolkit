@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-02-23T05:30:41.875817+00:00",
+  "generated_at": "2026-02-23T14:31:06.441338+00:00",
   "outreach": {
     "total_sent": 5,
     "delivery_rate": 1.0,
@@ -7,6 +7,8 @@
     "bounce_rate": 0.0,
     "followups_due": 5,
     "followup_ratio": 1.0,
+    "avg_overdue_hours": 0.0,
+    "p1_due_count": 5,
     "pipeline_risk": "HIGH",
     "health": "AT_RISK"
   },
@@ -21,8 +23,8 @@
     "why": "Highest smoothed engagement score (0.333) with current sparse data"
   },
   "next_actions": [
-    "Clear P1 follow-up queue before sending new cold emails.",
+    "Clear P1 follow-up queue (5 due, avg overdue 0.0h) before sending new cold emails.",
     "Run X auto-poster in recommended slot and log metrics in x_engagement_log.json.",
-    "Rotate/fix memU API key so shared memory writes can resume."
+    "memU auth is healthy; keep diagnostics in hourly rollup to catch future key drift."
   ]
 }

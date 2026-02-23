@@ -1,6 +1,6 @@
 # Hourly Outreach Health Rollup
-- Generated: 2026-02-23T05:30:44.261397+00:00
-- Status: DEGRADED
+- Generated: 2026-02-23T14:31:06.423934+00:00
+- Status: OK
 - Core pipeline ok: True
 - Outreach health: AT_RISK
 - Pipeline risk: HIGH
@@ -12,7 +12,7 @@
 - Top alert severity: high
 - Escalate: True
 - Escalation reason: Sustained high risk + backlog >=5 for 3+ runs
-- memU auth ok: False
+- memU auth ok: True
 - Ops score: 0 (RED)
 - Ops score trend: flat (delta=0.0)
 
@@ -25,7 +25,7 @@
 - ✅ `python3 outreach/kpi_trend_report.py`
 - ✅ `python3 outreach/health_alerts.py`
 - ✅ `python3 outreach/alert_escalation_check.py`
-- ❌ `python3 tools/memu_auth_diagnostics.py`
+- ✅ `python3 tools/memu_auth_diagnostics.py`
 - ✅ `python3 outreach/ops_scorecard.py`
 - ✅ `python3 outreach/append_ops_score_history.py`
 - ✅ `python3 outreach/ops_score_trend.py`

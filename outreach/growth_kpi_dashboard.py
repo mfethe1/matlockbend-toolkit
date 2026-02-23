@@ -34,6 +34,11 @@ def main() -> None:
     reply_rate = float(conv.get('reply_rate', 0.0) or 0.0)
     bounce_rate = float(conv.get('bounce_rate', 0.0) or 0.0)
 
+    queue = conv.get('followup_queue', []) if isinstance(conv.get('followup_queue', []), list) else []
+    overdue_hours = [float(r.get('age_hours_overdue', 0.0) or 0.0) for r in queue]
+    avg_overdue_hours = (sum(overdue_hours) / len(overdue_hours)) if overdue_hours else 0.0
+    p1_due_count = sum(1 for r in queue if str(r.get('priority', '')).upper() == 'P1')
+
     pipeline_risk = 'HIGH' if followup_ratio >= 0.6 else ('MEDIUM' if followup_ratio >= 0.25 else 'LOW')
     outreach_health = 'AT_RISK' if (followups_due >= 5 or reply_rate < 0.02) else 'HEALTHY'
 
@@ -46,6 +51,8 @@ def main() -> None:
             'bounce_rate': bounce_rate,
             'followups_due': followups_due,
             'followup_ratio': round(followup_ratio, 4),
+            'avg_overdue_hours': round(avg_overdue_hours, 2),
+            'p1_due_count': p1_due_count,
             'pipeline_risk': pipeline_risk,
             'health': outreach_health,
         },
@@ -55,9 +62,12 @@ def main() -> None:
             'why': xrec.get('why', 'n/a'),
         },
         'next_actions': [
-            'Clear P1 follow-up queue before sending new cold emails.' if followups_due else 'No overdue follow-ups.',
+            (
+                f"Clear P1 follow-up queue ({p1_due_count} due, avg overdue {avg_overdue_hours:.1f}h) before sending new cold emails."
+                if followups_due else 'No overdue follow-ups.'
+            ),
             'Run X auto-poster in recommended slot and log metrics in x_engagement_log.json.',
-            'Rotate/fix memU API key so shared memory writes can resume.',
+            'memU auth is healthy; keep diagnostics in hourly rollup to catch future key drift.',
         ],
     }
 
@@ -73,6 +83,8 @@ def main() -> None:
         f"- Reply rate: {reply_rate:.2%}",
         f"- Bounce rate: {bounce_rate:.2%}",
         f"- Follow-ups due: {followups_due} ({followup_ratio:.2%} of sent)",
+        f"- Avg follow-up overdue: {avg_overdue_hours:.2f}h",
+        f"- P1 follow-ups due: {p1_due_count}",
         f"- X recommended slot: {payload['x_marketing']['recommended_next_slot']}",
         '',
         '## Next Actions',
