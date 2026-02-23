@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>memU Dashboard — Agent Shared Memory</title>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background:#0a0a0f; color:#e0e0e0; min-height:100vh; }
+.header { background:linear-gradient(135deg,#1a1a2e,#16213e); padding:24px 32px; border-bottom:1px solid #2a2a4a; display:flex; align-items:center; gap:16px; }
+.header h1 { font-size:24px; color:#fff; }
+.header .status { padding:4px 12px; border-radius:12px; font-size:12px; font-weight:600; }
+.status.healthy { background:#064e3b; color:#6ee7b7; }
+.status.unhealthy { background:#7f1d1d; color:#fca5a5; }
+.grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:16px; padding:24px 32px; }
+.card { background:#12121f; border:1px solid #2a2a4a; border-radius:12px; padding:20px; }
+.card .label { font-size:12px; color:#888; text-transform:uppercase; letter-spacing:1px; margin-bottom:8px; }
+.card .value { font-size:28px; font-weight:700; color:#fff; }
+.card .sub { font-size:12px; color:#666; margin-top:4px; }
+.section { padding:0 32px 24px; }
+.section h2 { font-size:18px; color:#ccc; margin-bottom:16px; border-bottom:1px solid #1a1a2a; padding-bottom:8px; }
+.agent-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:12px; }
+.agent-card { background:#12121f; border:1px solid #2a2a4a; border-radius:10px; padding:16px; text-align:center; }
+.agent-card .emoji { font-size:32px; margin-bottom:8px; }
+.agent-card .name { font-size:16px; font-weight:600; color:#fff; text-transform:capitalize; }
+.agent-card .count { font-size:24px; font-weight:700; color:#818cf8; margin-top:4px; }
+.agent-card .count-label { font-size:11px; color:#666; }
+table { width:100%; border-collapse:collapse; }
+th { text-align:left; padding:10px 12px; color:#888; font-size:12px; text-transform:uppercase; letter-spacing:1px; border-bottom:1px solid #1a1a2a; }
+td { padding:10px 12px; border-bottom:1px solid #111; font-size:13px; }
+td.agent { font-weight:600; }
+td.key { color:#818cf8; font-family:monospace; font-size:12px; }
+td.preview { color:#aaa; max-width:400px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+td.time { color:#666; font-size:12px; white-space:nowrap; }
+.refresh-bar { padding:8px 32px; display:flex; align-items:center; gap:12px; }
+.refresh-bar button { background:#818cf8; color:#fff; border:none; padding:6px 16px; border-radius:6px; cursor:pointer; font-size:13px; }
+.refresh-bar button:hover { background:#6366f1; }
+.refresh-bar .last-refresh { font-size:12px; color:#666; }
+.ns-chips { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:16px; }
+.ns-chip { background:#1e1e3a; border:1px solid #2a2a4a; border-radius:16px; padding:4px 12px; font-size:12px; color:#a5b4fc; }
+.ns-chip .ns-count { color:#666; margin-left:4px; }
+.loading { text-align:center; padding:40px; color:#666; }
+.error-banner { background:#7f1d1d; color:#fca5a5; padding:12px 32px; font-size:14px; }
+/* Memory detail modal */
+.modal-overlay { display:none; position:fixed; inset:0; background:rgba(0,0,0,0.7); z-index:100; justify-content:center; align-items:center; }
+.modal-overlay.active { display:flex; }
+.modal { background:#12121f; border:1px solid #2a2a4a; border-radius:12px; padding:24px; max-width:700px; width:90%; max-height:80vh; overflow-y:auto; }
+.modal h3 { color:#fff; margin-bottom:12px; }
+.modal pre { background:#0a0a0f; padding:12px; border-radius:8px; font-size:13px; white-space:pre-wrap; word-break:break-all; color:#a5b4fc; }
+.modal .close { float:right; cursor:pointer; color:#888; font-size:20px; }
+</style>
+</head>
+<body>
+<div class="header">
+  <h1>🧠 memU Dashboard</h1>
+  <span id="health-status" class="status">loading…</span>
+  <span style="flex:1"></span>
+  <span style="font-size:12px;color:#666">Multi-Agent Shared Memory</span>
+</div>
+
+<div class="refresh-bar">
+  <button onclick="refresh()">↻ Refresh</button>
+  <span class="last-refresh" id="last-refresh">—</span>
+  <label style="margin-left:auto;font-size:12px;color:#666"><input type="checkbox" id="auto-refresh" checked> Auto-refresh 30s</label>
+</div>
+
+<div id="error-banner" class="error-banner" style="display:none"></div>
+
+<div class="grid" id="stats-grid">
+  <div class="card"><div class="label">Total Memories</div><div class="value" id="total">—</div></div>
+  <div class="card"><div class="label">Active Agents</div><div class="value" id="agent-count">—</div></div>
+  <div class="card"><div class="label">Namespaces</div><div class="value" id="ns-count">—</div></div>
+  <div class="card"><div class="label">Last Update</div><div class="value" id="last-update" style="font-size:16px">—</div></div>
+</div>
+
+<div class="section">
+  <h2>Agents</h2>
+  <div class="agent-grid" id="agents"></div>
+</div>
+
+<div class="section">
+  <h2>Namespaces</h2>
+  <div class="ns-chips" id="namespaces"></div>
+</div>
+
+<div class="section">
+  <h2>Recent Activity</h2>
+  <div style="background:#12121f;border:1px solid #2a2a4a;border-radius:12px;overflow:hidden;">
+    <table>
+      <thead><tr><th>ID</th><th>Agent</th><th>Namespace</th><th>Key</th><th>Preview</th><th>Updated</th></tr></thead>
+      <tbody id="activity"></tbody>
+    </table>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal" onclick="if(event.target===this)closeModal()">
+  <div class="modal">
+    <span class="close" onclick="closeModal()">✕</span>
+    <h3 id="modal-title"></h3>
+    <pre id="modal-content"></pre>
+  </div>
+</div>
+
+<script>
+const AGENT_EMOJI = { macklemore:'🎤', winnie:'🐻', rosie:'🤖', lenny:'🐶', shared:'🌐' };
+let refreshTimer;
+
+function scheduleRefresh() {
+  clearTimeout(refreshTimer);
+  if (document.hidden) {
+    document.getElementById('last-refresh').textContent = 'Auto-refresh paused (tab hidden)';
+    return;
+  }
+  if (document.getElementById('auto-refresh').checked) {
+    refreshTimer = setTimeout(refresh, 30000);
+  }
+}
+
+async function refresh() {
+  try {
+    const r = await fetch('/stats');
+    if (!r.ok) throw new Error(`HTTP ${r.status}`);
+    const d = await r.json();
+    document.getElementById('error-banner').style.display = 'none';
+
+    // Health
+    const hs = document.getElementById('health-status');
+    hs.textContent = d.health?.status || 'unknown';
+    hs.className = 'status ' + (d.health?.status === 'healthy' ? 'healthy' : 'unhealthy');
+
+    // Stats
+    document.getElementById('total').textContent = d.totalMemories;
+    document.getElementById('agent-count').textContent = Object.keys(d.agents).length;
+    document.getElementById('ns-count').textContent = Object.keys(d.namespaces).length;
+    document.getElementById('last-update').textContent = d.newestUpdate ? timeAgo(new Date(d.newestUpdate)) : '—';
+
+    // Agents
+    document.getElementById('agents').innerHTML = Object.entries(d.agents)
+      .sort((a,b) => b[1]-a[1])
+      .map(([name,count]) => `<div class="agent-card"><div class="emoji">${AGENT_EMOJI[name]||'🤖'}</div><div class="name">${name}</div><div class="count">${count}</div><div class="count-label">memories</div></div>`).join('');
+
+    // Namespaces
+    document.getElementById('namespaces').innerHTML = Object.entries(d.namespaces)
+      .sort((a,b) => b[1]-a[1])
+      .map(([ns,c]) => `<div class="ns-chip">${ns}<span class="ns-count">(${c})</span></div>`).join('');
+
+    // Activity
+    document.getElementById('activity').innerHTML = (d.recentActivity || [])
+      .map(m => `<tr onclick="showMemory(${m.id})" style="cursor:pointer"><td>${m.id}</td><td class="agent">${AGENT_EMOJI[m.agent]||''} ${m.agent}</td><td>${m.ns}</td><td class="key">${esc(m.key)}</td><td class="preview">${esc(m.preview)}</td><td class="time">${timeAgo(new Date(m.updated))}</td></tr>`).join('');
+
+    document.getElementById('last-refresh').textContent = 'Last refresh: ' + new Date().toLocaleTimeString();
+  } catch(e) {
+    document.getElementById('error-banner').textContent = '⚠ ' + e.message;
+    document.getElementById('error-banner').style.display = 'block';
+  }
+  // Schedule next
+  scheduleRefresh();
+}
+
+async function showMemory(id) {
+  try {
+    const r = await fetch(`/api/memories/${id}`);
+    const d = await r.json();
+    document.getElementById('modal-title').textContent = `${d.agent_id} / ${d.namespace} / ${d.key}`;
+    document.getElementById('modal-content').textContent = d.content + (d.metadata ? '\n\n--- metadata ---\n' + JSON.stringify(d.metadata, null, 2) : '');
+    document.getElementById('modal').classList.add('active');
+  } catch(e) { alert(e.message); }
+}
+
+function closeModal() { document.getElementById('modal').classList.remove('active'); }
+function esc(s) { const d=document.createElement('div'); d.textContent=s; return d.innerHTML; }
+function timeAgo(d) {
+  const s=Math.floor((Date.now()-d)/1000);
+  if(s<60)return s+'s ago'; if(s<3600)return Math.floor(s/60)+'m ago';
+  if(s<86400)return Math.floor(s/3600)+'h ago'; return Math.floor(s/86400)+'d ago';
+}
+
+document.getElementById('auto-refresh').addEventListener('change', (e) => {
+  if (e.target.checked) refresh(); else clearTimeout(refreshTimer);
+});
+
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden && document.getElementById('auto-refresh').checked) {
+    refresh();
+  } else {
+    scheduleRefresh();
+  }
+});
+
+refresh();
+</script>
+</body>
+</html>
