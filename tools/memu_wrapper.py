@@ -68,19 +68,51 @@ def _save_cache(query: str, results: List[Dict[str, Any]]) -> None:
     data[query.lower()] = {"ts": time.time(), "results": results[:25]}
     p.write_text(json.dumps(data))
 
+
+def _pending_writes_path() -> Path:
+    return Path(__file__).with_name("memu_pending_writes.jsonl")
+
+
+def _queue_pending_write(payload: Dict[str, Any], reason: str) -> None:
+    rec = {"ts": time.time(), "reason": reason, "payload": payload}
+    with _pending_writes_path().open("a", encoding="utf-8") as f:
+        f.write(json.dumps(rec) + "\n")
+
+
 async def memorize_text(*, user_id: str, text: str, metadata: Optional[Dict[str, Any]] = None) -> Any:
-    """Store a text memory via JiraFlow HTTPS endpoint (local-safe)."""
+    """Store a text memory with retry/fallback and local queue on rate-limit.
+
+    Primary path: /upsert
+    Fallback path: /add
+    Degrade path: local queue file for async replay by ops jobs
+    """
     import httpx
 
-    url = f"{get_base_url()}/api/v1/memu/upsert"
     key = get_api_key()
     headers = {"x-memu-key": key, "x-api-key": key}
     payload = {"content": text, "metadata": {**(metadata or {}), "user_id": user_id}}
 
     async with httpx.AsyncClient(timeout=15) as client:
-        r = await client.post(url, json=payload, headers=headers)
-        r.raise_for_status()
-        return r.json()
+        # Primary: /upsert with retry on transient/rate-limit.
+        for attempt in range(3):
+            r = await client.post(f"{get_base_url()}/api/v1/memu/upsert", json=payload, headers=headers)
+            if r.status_code == 200:
+                return r.json()
+            if r.status_code in {429, 500, 502, 503, 504}:
+                await asyncio.sleep(0.8 * (attempt + 1))
+                continue
+            r.raise_for_status()
+
+        # Fallback: /add can succeed on deployments where /upsert is constrained.
+        r2 = await client.post(f"{get_base_url()}/api/v1/memu/add", json=payload, headers=headers)
+        if r2.status_code == 200:
+            return r2.json()
+        if r2.status_code not in {429, 500, 502, 503, 504}:
+            r2.raise_for_status()
+
+    # Last-resort durability: queue write locally instead of dropping it.
+    _queue_pending_write(payload, reason=f"http_{r2.status_code}")
+    return {"ok": False, "queued": True, "reason": f"http_{r2.status_code}"}
 
 
 async def retrieve(*, user_id: str, query: str, k: int = 8, agent_id: str = None) -> List[Dict[str, Any]]:
