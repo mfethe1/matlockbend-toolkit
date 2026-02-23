@@ -145,6 +145,7 @@ fi
 pairing_errs=$(tail -n 400 ~/.openclaw/logs/gateway.err.log 2>/dev/null | grep -c 'pairing required' || true)
 proxy_warns=$(tail -n 400 ~/.openclaw/logs/gateway.err.log 2>/dev/null | grep -c 'Proxy headers detected from untrusted address' || true)
 mem_truncs=$(tail -n 400 ~/.openclaw/logs/gateway.err.log 2>/dev/null | grep -c 'MEMORY.md is .* truncating in injected context' || true)
+embed_quota_errs=$(tail -n 400 ~/.openclaw/logs/gateway.err.log 2>/dev/null | grep -c 'openai embeddings failed: 429' || true)
 
 state_file="$ROOT_DIR/memory/guard-state.json"
 prev_pairing=$pairing_errs
@@ -210,14 +211,28 @@ elapsed=$((now_epoch - prev_epoch)); [ "$elapsed" -le 0 ] && elapsed=1
 [ "$has_prev_ts" -eq 0 ] && elapsed=3600
 pairing_rate_per_hr=$((pairing_errs * 3600 / elapsed))
 pairing_delta_rate_per_hr=$((delta_pairing * 3600 / elapsed))
-printf '{"ts":%s,"pairing_errs":%s,"proxy_warns":%s,"mem_truncs":%s,"memu_fail_count":%s}\n' "$now_epoch" "$pairing_errs" "$proxy_warns" "$mem_truncs" "$memu_fail_count" > "$state_file"
+prev_embed_quota_errs=$embed_quota_errs
+if [ -f "$state_file" ]; then
+  prev_embed_quota_errs=$(python3 - <<'PY' "$state_file"
+import json,sys
+try:
+    print(json.load(open(sys.argv[1])).get('embed_quota_errs',0))
+except Exception:
+    print(0)
+PY
+)
+fi
+delta_embed_quota_errs=$((embed_quota_errs - prev_embed_quota_errs))
+printf '{"ts":%s,"pairing_errs":%s,"proxy_warns":%s,"mem_truncs":%s,"memu_fail_count":%s,"embed_quota_errs":%s}\n' "$now_epoch" "$pairing_errs" "$proxy_warns" "$mem_truncs" "$memu_fail_count" "$embed_quota_errs" > "$state_file"
 
 echo "gateway-pairing-required-last400=$pairing_errs"
 echo "gateway-pairing-delta=$delta_pairing"
 echo "gateway-pairing-rate-per-hour=$pairing_rate_per_hr"
 echo "gateway-pairing-delta-rate-per-hour=$pairing_delta_rate_per_hr"
 echo "gateway-untrusted-proxy-last400=$proxy_warns"
-gateway_risk_score=$(( pairing_errs + mem_truncs + (proxy_warns*2) + (memu_fail_count*10) ))
+echo "gateway-embed-quota-errors-last400=$embed_quota_errs"
+echo "gateway-embed-quota-errors-delta=$delta_embed_quota_errs"
+gateway_risk_score=$(( pairing_errs + mem_truncs + (proxy_warns*2) + (memu_fail_count*10) + (embed_quota_errs*2) ))
 gateway_risk_level="low"
 [ "$gateway_risk_score" -ge 120 ] && gateway_risk_level="medium"
 [ "$gateway_risk_score" -ge 170 ] && gateway_risk_level="high"
@@ -304,6 +319,14 @@ if [ "$mem_truncs" -gt 25 ] && [ "$delta_mem_truncs" -ge 0 ] && [ "$delta_mem_tr
 fi
 if [ "$mem_truncs" -gt 25 ] && [ "$delta_mem_truncs" -lt 0 ]; then
   echo "WARN: MEMORY.md truncation high but improving ($mem_truncs/400 lines, delta=$delta_mem_truncs)" >&2
+fi
+
+if [ "$embed_quota_errs" -gt 80 ] && [ "$delta_embed_quota_errs" -ge 0 ]; then
+  echo "ERROR: embeddings quota failure storm detected ($embed_quota_errs/400 lines, delta=$delta_embed_quota_errs)" >&2
+  exit 7
+fi
+if [ "$embed_quota_errs" -gt 20 ] && [ "$delta_embed_quota_errs" -ge 0 ]; then
+  echo "WARN: embeddings quota failures elevated ($embed_quota_errs/400 lines, delta=$delta_embed_quota_errs)" >&2
 fi
 
 if [[ "$readiness_state" == degraded-critical:* ]]; then
