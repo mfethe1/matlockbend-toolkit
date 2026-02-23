@@ -20,6 +20,7 @@ import json, re, sys, time
 from pathlib import Path
 cron_file, report = sys.argv[1], sys.argv[2]
 now = int(time.time() * 1000)
+gateway_log = Path.home() / ".openclaw" / "logs" / "gateway.err.log"
 
 with open(cron_file) as f:
     data = json.load(f)
@@ -79,6 +80,24 @@ if changed:
     with open(cron_file, "w") as out_json:
         json.dump(data, out_json, indent=2)
 
+# Light log-signal scan so cron can be green while platform errors are still visible.
+mem_quota_hits = 0
+delivery_budget_hits = 0
+telegram_chat_not_found_hits = 0
+if gateway_log.exists():
+    try:
+        lines = gateway_log.read_text(errors="ignore").splitlines()[-2000:]
+        for line in lines:
+            low = line.lower()
+            if "insufficient_quota" in low and "embeddings" in low:
+                mem_quota_hits += 1
+            if "recovery time budget exceeded" in low:
+                delivery_budget_hits += 1
+            if "chat not found" in low:
+                telegram_chat_not_found_hits += 1
+    except Exception:
+        pass
+
 with open(report, "a") as out:
     out.write("## Summary\n")
     out.write("- parser_mode: jobs.json\n")
@@ -87,6 +106,9 @@ with open(report, "a") as out:
     out.write(f"- jobs_with_issues: {len(issues)}\n")
     out.write(f"- jobs_with_invalid_model_refs: {len(model_issues)}\n")
     out.write(f"- model_autofixes_applied: {len(model_fixes)}\n")
+    out.write(f"- gateway_embeddings_quota_errors(last2k): {mem_quota_hits}\n")
+    out.write(f"- gateway_delivery_recovery_budget_exceeded(last2k): {delivery_budget_hits}\n")
+    out.write(f"- gateway_telegram_chat_not_found(last2k): {telegram_chat_not_found_hits}\n")
     if issues:
         out.write("## Issues\n")
         for jid, name, status, ce, stale, never_ran in issues[:20]:

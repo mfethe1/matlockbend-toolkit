@@ -1,4 +1,4 @@
-# Cron Health Check — 2026-02-23 13:03
+# Cron Health Check — 2026-02-23 14:02
 
 ## Summary
 - parser_mode: jobs.json
@@ -7,4 +7,7 @@
 - jobs_with_issues: 0
 - jobs_with_invalid_model_refs: 0
 - model_autofixes_applied: 0
+- gateway_embeddings_quota_errors(last2k): 0
+- gateway_delivery_recovery_budget_exceeded(last2k): 28
+- gateway_telegram_chat_not_found(last2k): 12
 ✅ No cron failures/stale jobs detected
