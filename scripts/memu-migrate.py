@@ -27,8 +27,8 @@ except ImportError:
     subprocess.run([sys.executable, "-m", "pip", "install", "httpx", "-q"])
     import httpx
 
-MEMU_BASE = "https://api-production-86f5.up.railway.app/api/v1/memu"
-MEMU_API_KEY = "hEoq1voGJeKwppu89MVKwQhGDVPlN9ej7eUKCMmbke8"
+MEMU_BASE = os.environ.get("MEMU_BASE_URL", "https://api-production-86f5.up.railway.app").rstrip("/") + "/api/v1/memu"
+MEMU_API_KEY = os.environ.get("MEMU_API_KEY", os.environ.get("MEMU_SHARED_SECRET", ""))
 OPENAI_API_KEY = os.environ.get("OPENAI_API_KEY", "")
 WORKSPACE = Path(__file__).parent.parent
 EMBED_MODEL = "text-embedding-3-small"  # 1536 dims for OpenAI
@@ -121,6 +121,29 @@ def categorize_chunk(content: str) -> list[str]:
     return tags or ["general"]
 
 
+def memu_request(method: str, endpoint: str, payload: dict | None = None) -> httpx.Response:
+    """Call memU with header fallback for auth compatibility."""
+    if not MEMU_API_KEY:
+        raise RuntimeError("MEMU_API_KEY or MEMU_SHARED_SECRET is required for memU writes/search")
+
+    url = f"{MEMU_BASE}{endpoint}"
+    headers_to_try = ["X-MemU-Key", "X-API-Key"]
+    last_resp = None
+
+    with httpx.Client(timeout=15) as client:
+        for header in headers_to_try:
+            headers = {header: MEMU_API_KEY, "Content-Type": "application/json"}
+            resp = client.request(method, url, headers=headers, json=payload)
+            if resp.status_code < 400:
+                return resp
+            last_resp = resp
+            if resp.status_code not in (401, 403):
+                return resp
+
+    assert last_resp is not None
+    return last_resp
+
+
 def get_embeddings(texts: list[str]) -> list[list[float]]:
     """Get embeddings — tries Gemini first (free), falls back to OpenAI."""
     import time
@@ -203,26 +226,22 @@ def upload_to_memu(chunk: dict, embedding: list[float], agent_id: str = "shared"
         },
     }
 
-    resp = httpx.put(
-        f"{MEMU_BASE}/memories",
-        headers={"X-API-Key": MEMU_API_KEY, "Content-Type": "application/json"},
-        json=payload,
-        timeout=15,
-    )
-    resp.raise_for_status()
+    resp = memu_request("PUT", "/memories", payload)
+    if resp.status_code >= 400:
+        raise RuntimeError(f"memU PUT /memories failed ({resp.status_code}): {resp.text[:220]}")
     return resp.json()
 
 
 def search_memu(query: str, limit: int = 5) -> list:
     """Search memU with a text query (embeds the query first)."""
     embeddings = get_embeddings([query])
-    resp = httpx.post(
-        f"{MEMU_BASE}/search",
-        headers={"X-API-Key": MEMU_API_KEY, "Content-Type": "application/json"},
-        json={"query_embedding": embeddings[0], "limit": limit, "min_similarity": 0.3},
-        timeout=15,
+    resp = memu_request(
+        "POST",
+        "/search",
+        {"query_embedding": embeddings[0], "limit": limit, "min_similarity": 0.3},
     )
-    resp.raise_for_status()
+    if resp.status_code >= 400:
+        raise RuntimeError(f"memU POST /search failed ({resp.status_code}): {resp.text[:220]}")
     return resp.json().get("results", [])
 
 
@@ -292,7 +311,8 @@ def main():
     print(f"\n📦 memU Migration — {mode}")
     print(f"   Files: {len(files)}")
     print(f"   Agent: {args.agent}")
-    print(f"   Embed model: {EMBED_MODEL}\n")
+    embed_engine = "gemini-embedding-001" if (USE_GEMINI and GEMINI_API_KEY) else EMBED_MODEL
+    print(f"   Embed model: {embed_engine}\n")
 
     total = 0
     for f in files:
