@@ -13,10 +13,12 @@ from __future__ import annotations
 
 import json
 import os
-import sys
+import re
+import subprocess
 import time
 import urllib.error
 import urllib.request
+from pathlib import Path
 from typing import Any, Dict, Tuple
 
 DEFAULT_BASE = "https://api-production-86f5.up.railway.app"
@@ -64,10 +66,51 @@ def is_auth_enforced(status: int, body: Dict[str, Any] | str) -> bool:
     return False
 
 
+def _load_memu_key() -> str:
+    env_key = os.getenv("MEMU_API_KEY", "").strip() or os.getenv("MEMU_SHARED_SECRET", "").strip()
+    if env_key:
+        return env_key
+
+    try:
+        proc = subprocess.run(
+            ["railway", "variables", "--service", "api", "--json"],
+            capture_output=True,
+            text=True,
+            timeout=20,
+            check=True,
+        )
+        data = json.loads(proc.stdout)
+        rail_key = (data.get("MEMU_API_KEY") or data.get("MEMU_SHARED_SECRET") or "").strip()
+        if rail_key:
+            return rail_key
+    except Exception:
+        pass
+
+    secrets = Path(__file__).resolve().parents[1] / "SECRETS.md"
+    if secrets.exists():
+        text = secrets.read_text(errors="ignore")
+        m = re.search(r"(?im)^\s*[-*]\s*\*\*memu[^\n:]*key[^\n:]*:\*\*\s*`([^`]+)`", text)
+        if m:
+            return m.group(1).strip()
+
+    return ""
+
+
+def _with_retry(url: str, payload: Dict[str, Any], headers: Dict[str, str], retries: int = 3) -> Tuple[int, Dict[str, Any] | str]:
+    for attempt in range(1, retries + 1):
+        code, body = request_json(url, method="POST", payload=payload, headers=headers)
+        body_text = json.dumps(body).lower() if isinstance(body, dict) else str(body).lower()
+        if code != 429 and "rate limit" not in body_text:
+            return code, body
+        if attempt < retries:
+            time.sleep(1.25 * attempt)
+    return code, body
+
+
 def main() -> int:
     base = os.getenv("MEMU_BASE_URL", DEFAULT_BASE).rstrip("/")
     memu_base = f"{base}/api/v1/memu"
-    api_key = os.getenv("MEMU_API_KEY")
+    api_key = _load_memu_key()
 
     print(f"[1/3] backend ready check: {base}/ready")
     ready_code, ready_body = request_json(f"{base}/ready")
@@ -105,9 +148,8 @@ def main() -> int:
     probe_id = f"memu-smoke-{int(time.time())}"
     headers = {"X-MemU-Key": api_key}
 
-    add_code, add_body = request_json(
+    add_code, add_body = _with_retry(
         f"{memu_base}/add",
-        method="POST",
         payload={
             "content": f"health probe {probe_id}",
             "metadata": {"probe_id": probe_id, "source": "tools/memu_smoke_test_http.py"},
@@ -119,9 +161,8 @@ def main() -> int:
         print("FAIL: authenticated add failed")
         return 1
 
-    search_code, search_body = request_json(
+    search_code, search_body = _with_retry(
         f"{memu_base}/search-text",
-        method="POST",
         payload={"query": probe_id, "k": 3},
         headers=headers,
     )
