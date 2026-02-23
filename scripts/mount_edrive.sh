@@ -17,12 +17,24 @@ SHARE_URL="${SHARE_URL:-//fileshare:IloveRousseau!@192.168.4.92/EDrive}"
 mkdir -p "$MOUNT_POINT"
 
 # If already mounted, exit clean.
-if mount | grep -q "on ${MOUNT_POINT} "; then
+if /sbin/mount | grep -q "on ${MOUNT_POINT} "; then
   echo "Already mounted: ${MOUNT_POINT}"
   exit 0
 fi
 
-# 501/20 are the default local user/staff ids on this Mac mini.
-/sbin/mount_smbfs -o uid=501,gid=20,dir_mode=0755,file_mode=0644 "$SHARE_URL" "$MOUNT_POINT"
+# Newer macOS mount_smbfs may reject uid/gid options; try with options, then fallback.
+if /sbin/mount_smbfs -o uid=501,gid=20,dir_mode=0755,file_mode=0644 "$SHARE_URL" "$MOUNT_POINT" 2>/tmp/mount_edrive.err; then
+  echo "Mounted EDrive at: ${MOUNT_POINT}"
+  exit 0
+fi
 
-echo "Mounted EDrive at: ${MOUNT_POINT}"
+if grep -qi "option not supported" /tmp/mount_edrive.err; then
+  echo "mount_smbfs uid/gid options unsupported on this host; retrying without -o flags..."
+  /sbin/mount_smbfs "$SHARE_URL" "$MOUNT_POINT"
+  echo "Mounted EDrive at: ${MOUNT_POINT}"
+  exit 0
+fi
+
+echo "Failed to mount EDrive. Error:"
+cat /tmp/mount_edrive.err
+exit 1
