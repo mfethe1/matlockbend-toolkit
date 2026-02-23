@@ -13,6 +13,7 @@ now=int(time.time()*1000)
 issues=[]
 silent=[]
 delivery_risk=[]
+delivery_failures=[]
 for j in data.get('jobs',[]):
     s=j.get('state',{})
     name=j.get('name',j.get('id'))
@@ -23,14 +24,18 @@ for j in data.get('jobs',[]):
     # mark stale only when job is overdue beyond expected nextRun window
     overdue = bool(nxt and now > (nxt + 15*60*1000))
     stale = bool(last and now-last>6*60*60*1000 and overdue)
-    if ce>0 or stale:
-        issues.append((cid,name,ce,last,nxt,s.get('lastError','')))
+    last_error = (s.get('lastError','') or '')
+    delivery_error = any(x in last_error.lower() for x in ["chat not found", "upgraded to a supergroup", "direct announce failed"])
+    if ce>0 or stale or delivery_error:
+        issues.append((cid,name,ce,last,nxt,last_error))
+    if delivery_error:
+        delivery_failures.append((cid,name,last_error[:180]))
     if s.get('lastStatus')=='ok' and (s.get('lastDurationMs') or 0) < 50 and last:
         silent.append((cid,name,s.get('lastDurationMs')))
     d=j.get('delivery',{})
     if d.get('mode')=='announce' and not d.get('bestEffort',False):
         delivery_risk.append((cid,name,d.get('channel'),d.get('to')))
-print(f"jobs={len(data.get('jobs',[]))} issues={len(issues)} silent={len(silent)} deliveryRisk={len(delivery_risk)}")
+print(f"jobs={len(data.get('jobs',[]))} issues={len(issues)} silent={len(silent)} deliveryRisk={len(delivery_risk)} deliveryFailures={len(delivery_failures)}")
 for cid,name,ce,last,nxt,err in issues[:20]:
     print(f"- {cid} | {name} | consecutiveErrors={ce} | lastRunAtMs={last} | nextRunAtMs={nxt}")
     if err:
@@ -39,6 +44,8 @@ for cid,name,dur in silent[:10]:
     print(f"* silent-ok? {cid} | {name} | lastDurationMs={dur}")
 for cid,name,ch,to in delivery_risk[:10]:
     print(f"! delivery-risk {cid} | {name} | channel={ch} to={to}")
+for cid,name,err in delivery_failures[:10]:
+    print(f"! delivery-failure {cid} | {name} | lastError={err}")
 PY
 
 echo "memu endpoint contract probes"
