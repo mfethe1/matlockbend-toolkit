@@ -1,4 +1,4 @@
-# Combined Pulse Report — 2026-02-23 05:03
+# Combined Pulse Report — 2026-02-23 07:11
 
 ---
 ## pulse_check
@@ -6,11 +6,20 @@
 ## Disk
 ✅ Root disk at 5%
 ## Memory
-Free pages: 32661
-Memory delta vs last run: 19184 pages
+Free pages: 5538
+Memory delta vs last run: -27123 pages
+⚠️  Rapid memory decline (>5000 pages since last run, free<30000)
+⚠️  Low free pages (<10000) — memory pressure risk
+### Top Memory Processes
+-  2186 /Users/mfethe/.o 20.8 5227120
+-  3922 openclaw-gateway  2.4 606688
+-  1755 opencode          1.8 459216
+-  4163 openclaw          1.2 309840
+-  4222 /opt/homebrew/Ce  0.9 220848
+-   638 /Applications/Go  0.5 133568
 ## Git
-Total uncommitted: 142 (agent-owned: 4)
-ℹ️  142 total changes (mostly non-agent files, likely Mike's WIP)
+Total uncommitted: 154 (agent-owned: 8)
+⚠️  8 agent-owned files uncommitted — auto-commit candidate
 ## EDrive
 ✅ EDrive mounted
 ## Railway
@@ -24,35 +33,17 @@ Total uncommitted: 142 (agent-owned: 4)
 ---
 ## cron_health_check
 
-## Summary
-- jobs_total: 24
-- jobs_with_issues: 0
-- avg_last_duration_ms: 48145
-- p95_last_duration_ms: 129149
-- slow_jobs_over_60s: 8
-## Slow Jobs
-- 4f221ef9-2e3d-41a6-9b1b-d1222f5691f8 | Macklemore Hourly Self-Improvement | lastDurationMs=91442 | timeoutMs=900000 | timeoutUtilizationPct=10.2
-- 947b5fa8-7cf3-46bb-8eba-b38b1e619c8d | Winnie Hourly Self-Improvement | lastDurationMs=108233 | timeoutMs=900000 | timeoutUtilizationPct=12.0
-- 9fea161a-d61d-4a1a-aa64-1ba7edd3f3c7 | Rosie Hourly Self-Improvement | lastDurationMs=109727 | timeoutMs=900000 | timeoutUtilizationPct=12.2
-- df142ef6-dba0-4829-b44d-ecb11eb7697a | Lenny Hourly Self-Improvement | lastDurationMs=83398 | timeoutMs=900000 | timeoutUtilizationPct=9.3
-- 241887d8-6b43-44f2-bbea-e8bb6736ee1f | Morning Trading Plan (Pre-Market) | lastDurationMs=73532 | timeoutMs=600000 | timeoutUtilizationPct=12.3
-- db9015c8-5d2a-462f-b4b4-545d41d9da79 | Daily JiraFlow Outreach (9 AM) | lastDurationMs=84995 | timeoutMs=600000 | timeoutUtilizationPct=14.2
-- f9e9cf05-6f92-4f21-8de0-239119b3fea3 | JiraFlow Outreach Safety Net (3 PM Catch-Up) | lastDurationMs=133777 | timeoutMs=600000 | timeoutUtilizationPct=22.3
-- 54eaf645-2fc6-4c21-8a00-44a9e98a8a70 | QMD Chrome Extension Index Reset (3 AM daily) | lastDurationMs=129149 | timeoutMs=300000 | timeoutUtilizationPct=43.0
-## Slow-Path Triage
-- high_timeout_utilization_jobs(>=80%): 0
-- chronic_slow_jobs(>=max(90s,p95)): 2
-- recommendation: move heavy work to spawned sub-agent and keep cron payload minimal.
-✅ No cron failures/stale jobs detected
+⚠️ openclaw cron list failed/timed out (20s)
+
 
 ---
 ## memu_health_check
 
 ## Endpoint
 - Base: https://api-production-86f5.up.railway.app/api/v1/memu
-✅ Health endpoint OK (http=200, latency=191ms)
-- Latency samples(ms): 169 191 193
-✅ memU latency within target (<250ms): 191ms
+✅ Health endpoint OK (http=200, latency=182ms)
+- Latency samples(ms): 197 143 182
+✅ memU latency within target (<250ms): 182ms
 ## Auth Contract
 ✅ Search endpoint enforces auth (http=401)
 ✅ Search-text endpoint enforces auth (http=401)

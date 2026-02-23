@@ -16,7 +16,32 @@ if ! command -v openclaw >/dev/null 2>&1; then
 fi
 
 tmp=$(mktemp)
-openclaw cron list --json | awk 'BEGIN{p=0} /^\{/ {p=1} p{print}' > "$tmp"
+if ! python3 - "$tmp" <<'PY'
+import subprocess, sys
+out_path = sys.argv[1]
+try:
+    proc = subprocess.run(["openclaw", "cron", "list", "--json"], capture_output=True, text=True, timeout=20)
+except subprocess.TimeoutExpired:
+    print("timeout", file=sys.stderr)
+    sys.exit(2)
+if proc.returncode != 0:
+    sys.stderr.write(proc.stderr[-500:])
+    sys.exit(proc.returncode)
+out = proc.stdout
+start = out.find('{')
+if start == -1:
+    print("json_start_not_found", file=sys.stderr)
+    sys.exit(3)
+with open(out_path, 'w') as f:
+    f.write(out[start:])
+PY
+then
+  echo "⚠️ openclaw cron list failed/timed out (20s)" >> "$REPORT_FILE"
+  echo "" >> "$REPORT_FILE"
+  cat "$REPORT_FILE"
+  rm -f "$tmp"
+  exit 0
+fi
 
 python3 - "$tmp" "$REPORT_FILE" <<'PY'
 import json, sys, time
