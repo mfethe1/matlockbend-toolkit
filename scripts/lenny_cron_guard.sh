@@ -171,6 +171,7 @@ echo "ready=$(curl -sS https://api-production-86f5.up.railway.app/ready)"
 
 if [ "$pairing_errs" -gt 50 ] && [ "$delta_pairing" -ge 0 ]; then
   echo "ERROR: gateway pairing-required storm detected ($pairing_errs/400 lines, delta=$delta_pairing)" >&2
+  [ "$gateway_risk_level" = "high" ] && echo "ERROR: compounded risk level high" >&2
   exit 3
 fi
 if [ "$pairing_errs" -gt 50 ] && [ "$delta_pairing" -lt 0 ]; then
