@@ -230,11 +230,11 @@ fi
 if [ "$pairing_errs" -gt 50 ] && [ "$delta_pairing" -lt 0 ]; then
   echo "WARN: gateway pairing high but improving ($pairing_errs/400 lines, delta=$delta_pairing)" >&2
 fi
-if [ "$mem_truncs" -gt 25 ] && [ "$delta_mem_truncs" -ge 5 ]; then
+if [ "$mem_truncs" -gt 80 ] || { [ "$mem_truncs" -gt 25 ] && [ "$delta_mem_truncs" -ge 8 ]; }; then
   echo "ERROR: MEMORY.md context truncation storm detected ($mem_truncs/400 lines, delta=$delta_mem_truncs)" >&2
   exit 4
 fi
-if [ "$mem_truncs" -gt 25 ] && [ "$delta_mem_truncs" -ge 0 ] && [ "$delta_mem_truncs" -lt 5 ]; then
+if [ "$mem_truncs" -gt 25 ] && [ "$delta_mem_truncs" -ge 0 ] && [ "$delta_mem_truncs" -lt 8 ]; then
   echo "WARN: MEMORY.md truncation elevated but not spiking ($mem_truncs/400 lines, delta=$delta_mem_truncs)" >&2
 fi
 if [ "$mem_truncs" -gt 25 ] && [ "$delta_mem_truncs" -lt 0 ]; then
