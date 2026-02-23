@@ -1,0 +1,70 @@
+#!/usr/bin/env python3
+from __future__ import annotations
+
+from datetime import datetime, timezone
+from pathlib import Path
+import json
+
+ROLLUP = Path('outreach/hourly_health_rollup.json')
+ALERTS = Path('outreach/health_alerts.json')
+TREND = Path('outreach/kpi_trend_report.json')
+OUT = Path('outreach/ops_scorecard.json')
+OUT_MD = Path('outreach/ops_scorecard.md')
+
+
+def clamp(x: float, lo: float, hi: float) -> float:
+    return max(lo, min(hi, x))
+
+
+def main() -> None:
+    r = json.loads(ROLLUP.read_text()) if ROLLUP.exists() else {}
+    a = json.loads(ALERTS.read_text()) if ALERTS.exists() else {}
+    t = json.loads(TREND.read_text()) if TREND.exists() else {}
+
+    s = r.get('summary', {})
+    followups_due = float(s.get('followups_due') or 0)
+    reply_rate = float(s.get('reply_rate') or 0.0)
+    high_risk_ratio = float(s.get('high_risk_ratio') or 0.0)
+    alert_count = float(a.get('count') or 0)
+
+    # 0-100 score (higher is better)
+    score = 100.0
+    score -= clamp(followups_due * 8.0, 0, 40)      # backlog penalty
+    score -= clamp((1.0 - min(reply_rate, 0.1) / 0.1) * 20.0, 0, 20)  # reply rate penalty
+    score -= clamp(high_risk_ratio * 25.0, 0, 25)   # sustained risk penalty
+    score -= clamp(alert_count * 5.0, 0, 15)        # alert load penalty
+    if s.get('memu_auth_ok') is False:
+        score -= 5.0                                 # memory system degraded
+
+    score = round(clamp(score, 0, 100), 1)
+    band = 'GREEN' if score >= 75 else ('YELLOW' if score >= 50 else 'RED')
+
+    payload = {
+        'generated_at': datetime.now(timezone.utc).isoformat(),
+        'score': score,
+        'band': band,
+        'inputs': {
+            'followups_due': followups_due,
+            'reply_rate': reply_rate,
+            'high_risk_ratio': high_risk_ratio,
+            'alert_count': alert_count,
+            'memu_auth_ok': s.get('memu_auth_ok'),
+            'trend': t.get('trend'),
+        },
+    }
+    OUT.write_text(json.dumps(payload, indent=2))
+
+    md = [
+        '# Outreach Ops Scorecard',
+        f"- Generated: {payload['generated_at']}",
+        f"- Score: {score}/100 ({band})",
+        f"- Inputs: followups_due={followups_due}, reply_rate={reply_rate:.2%}, high_risk_ratio={high_risk_ratio:.2%}, alerts={int(alert_count)}, memu_auth_ok={s.get('memu_auth_ok')}",
+    ]
+    OUT_MD.write_text('\n'.join(md) + '\n')
+    print(f'wrote={OUT}')
+    print(f'wrote={OUT_MD}')
+    print(f'score={score} band={band}')
+
+
+if __name__ == '__main__':
+    main()

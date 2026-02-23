@@ -20,6 +20,7 @@ STEPS = [
     ['python3', 'outreach/health_alerts.py'],
     ['python3', 'outreach/alert_escalation_check.py'],
     ['python3', 'tools/memu_auth_diagnostics.py'],
+    ['python3', 'outreach/ops_scorecard.py'],
 ]
 
 
@@ -52,6 +53,8 @@ def main() -> None:
     esc = json.loads(esc_path.read_text()) if esc_path.exists() else {}
     memu_diag_path = ROOT / 'tools' / 'memu_auth_diagnostics_latest.json'
     memu_diag = json.loads(memu_diag_path.read_text()) if memu_diag_path.exists() else {}
+    ops_path = ROOT / 'outreach' / 'ops_scorecard.json'
+    ops = json.loads(ops_path.read_text()) if ops_path.exists() else {}
 
     payload = {
         'generated_at': datetime.now(timezone.utc).isoformat(),
@@ -69,6 +72,8 @@ def main() -> None:
             'escalate': esc.get('escalate', False),
             'escalation_reason': esc.get('reason', 'n/a'),
             'memu_auth_ok': memu_diag.get('ok', False),
+            'ops_score': ops.get('score', None),
+            'ops_band': ops.get('band', 'unknown'),
         },
     }
     OUT.write_text(json.dumps(payload, indent=2))
@@ -88,6 +93,7 @@ def main() -> None:
         f"- Escalate: {payload['summary']['escalate']}",
         f"- Escalation reason: {payload['summary']['escalation_reason']}",
         f"- memU auth ok: {payload['summary']['memu_auth_ok']}",
+        f"- Ops score: {payload['summary']['ops_score']} ({payload['summary']['ops_band']})",
         '',
         '## Step Results',
     ]

@@ -28,3 +28,4 @@
 - [ ] BLOCKER: Rotate/fetch active Railway memU API key (contract probe + header matrix diagnostics both failing with `Invalid X-MemU-Key`).
 - [x] DONE (2026-02-22): Added `tools/memu_auth_diagnostics.py` to test header/auth permutations across memU endpoints and auto-write latest diagnostics JSON.
 - [x] DONE (2026-02-22): Auto-generate follow-up execution queue via `outreach/hourly_health_rollup.py` chain.
+- [x] DONE (2026-02-22): Added `outreach/ops_scorecard.py` and surfaced `ops_score`/`ops_band` in rollup summary.

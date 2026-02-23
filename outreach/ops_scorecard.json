@@ -1,0 +1,13 @@
+{
+  "generated_at": "2026-02-23T00:30:46.808598+00:00",
+  "score": 0,
+  "band": "RED",
+  "inputs": {
+    "followups_due": 5.0,
+    "reply_rate": 0.0,
+    "high_risk_ratio": 1.0,
+    "alert_count": 3.0,
+    "memu_auth_ok": false,
+    "trend": "flat"
+  }
+}

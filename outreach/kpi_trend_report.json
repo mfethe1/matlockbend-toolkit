@@ -1,7 +1,7 @@
 {
-  "samples": 12,
+  "samples": 14,
   "latest": {
-    "ts": "2026-02-22T23:30:39.270978+00:00",
+    "ts": "2026-02-23T00:30:44.333358+00:00",
     "health": "AT_RISK",
     "pipeline_risk": "HIGH",
     "total_sent": 5,
