@@ -89,6 +89,34 @@ probe_auth_contract "Search endpoint" "$MEMU_BASE_URL/search" '{"query":"health 
 probe_auth_contract "Search-text endpoint" "$MEMU_BASE_URL/search-text" '{"query":"health probe","limit":1}'
 probe_auth_contract "Add endpoint" "$MEMU_BASE_URL/add" '{"text":"health probe","metadata":{"source":"macklemore-health-check"}}'
 
+echo "## Authenticated Roundtrip" >> "$REPORT_FILE"
+MEMU_AUTH_KEY="${MEMU_SHARED_SECRET:-${MEMU_API_KEY:-}}"
+if [ -n "$MEMU_AUTH_KEY" ]; then
+  probe_id="macklemore-health-$(date +%s)-$RANDOM"
+  add_payload=$(printf '{"content":"%s","metadata":{"source":"macklemore-health-check","probe_id":"%s","agent":"macklemore"}}' "$probe_id" "$probe_id")
+  add_code=$(curl -sS -o /tmp/memu_add_resp.json -w "%{http_code}" --connect-timeout 5 --max-time 20 \
+    -X POST "$MEMU_BASE_URL/add" \
+    -H 'content-type: application/json' \
+    -H "X-MemU-Key: $MEMU_AUTH_KEY" \
+    -d "$add_payload" || echo "000")
+
+  search_payload=$(printf '{"query":"%s","k":3}' "$probe_id")
+  search_code=$(curl -sS -o /tmp/memu_search_resp.json -w "%{http_code}" --connect-timeout 5 --max-time 20 \
+    -X POST "$MEMU_BASE_URL/search-text" \
+    -H 'content-type: application/json' \
+    -H "X-MemU-Key: $MEMU_AUTH_KEY" \
+    -d "$search_payload" || echo "000")
+
+  if [ "$add_code" = "200" ] && [ "$search_code" = "200" ] && grep -q "$probe_id" /tmp/memu_search_resp.json; then
+    echo "✅ Authenticated add+search roundtrip OK" >> "$REPORT_FILE"
+  else
+    echo "⚠️  Authenticated roundtrip failed (add_http=$add_code, search_http=$search_code)" >> "$REPORT_FILE"
+  fi
+  rm -f /tmp/memu_add_resp.json /tmp/memu_search_resp.json
+else
+  echo "ℹ️  Skipped authenticated roundtrip (MEMU_SHARED_SECRET/MEMU_API_KEY not set in env)" >> "$REPORT_FILE"
+fi
+
 echo ""
 echo "memU health check complete. Report: $REPORT_FILE"
 cat "$REPORT_FILE"
