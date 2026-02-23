@@ -35,8 +35,15 @@ def main() -> None:
     bounce_rate = float(conv.get('bounce_rate', 0.0) or 0.0)
 
     queue = conv.get('followup_queue', []) if isinstance(conv.get('followup_queue', []), list) else []
-    overdue_hours = [float(r.get('age_hours_overdue', 0.0) or 0.0) for r in queue]
+    overdue_hours = [
+        float(
+            r.get('overdue_hours', r.get('age_hours_overdue', (float(r.get('age_days_overdue', 0.0) or 0.0) * 24.0)))
+            or 0.0
+        )
+        for r in queue
+    ]
     avg_overdue_hours = (sum(overdue_hours) / len(overdue_hours)) if overdue_hours else 0.0
+    max_overdue_hours = max(overdue_hours) if overdue_hours else 0.0
     p1_due_count = sum(1 for r in queue if str(r.get('priority', '')).upper() == 'P1')
 
     pipeline_risk = 'HIGH' if followup_ratio >= 0.6 else ('MEDIUM' if followup_ratio >= 0.25 else 'LOW')
@@ -52,6 +59,7 @@ def main() -> None:
             'followups_due': followups_due,
             'followup_ratio': round(followup_ratio, 4),
             'avg_overdue_hours': round(avg_overdue_hours, 2),
+            'max_overdue_hours': round(max_overdue_hours, 2),
             'p1_due_count': p1_due_count,
             'pipeline_risk': pipeline_risk,
             'health': outreach_health,
@@ -63,8 +71,12 @@ def main() -> None:
         },
         'next_actions': [
             (
-                f"Clear P1 follow-up queue ({p1_due_count} due, avg overdue {avg_overdue_hours:.1f}h) before sending new cold emails."
+                f"Clear P1 follow-up queue ({p1_due_count} due, avg overdue {avg_overdue_hours:.1f}h, max {max_overdue_hours:.1f}h) before sending new cold emails."
                 if followups_due else 'No overdue follow-ups.'
+            ),
+            (
+                f"Escalate outreach owner now: oldest follow-up is {max_overdue_hours:.1f}h overdue (SLA 72h)."
+                if max_overdue_hours >= 72 else 'Follow-up SLA healthy (<72h oldest overdue).'
             ),
             'Run X auto-poster in recommended slot and log metrics in x_engagement_log.json.',
             'memU auth is healthy; keep diagnostics in hourly rollup to catch future key drift.',
@@ -84,6 +96,7 @@ def main() -> None:
         f"- Bounce rate: {bounce_rate:.2%}",
         f"- Follow-ups due: {followups_due} ({followup_ratio:.2%} of sent)",
         f"- Avg follow-up overdue: {avg_overdue_hours:.2f}h",
+        f"- Max follow-up overdue: {max_overdue_hours:.2f}h",
         f"- P1 follow-ups due: {p1_due_count}",
         f"- X recommended slot: {payload['x_marketing']['recommended_next_slot']}",
         '',
