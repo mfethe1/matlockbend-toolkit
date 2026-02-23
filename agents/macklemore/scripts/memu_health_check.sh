@@ -7,6 +7,18 @@ REPORT_FILE="agents/macklemore/memu_health_report.md"
 MEMU_BASE_URL="${MEMU_BASE_URL:-https://api-production-86f5.up.railway.app/api/v1/memu}"
 HEALTH_URL="$MEMU_BASE_URL/health"
 
+# Optional local secret bootstrap for unattended cron runs.
+# Loads MEMU_SHARED_SECRET / MEMU_API_KEY if present, without printing values.
+if [ -z "${MEMU_SHARED_SECRET:-}" ] && [ -z "${MEMU_API_KEY:-}" ]; then
+  for f in "$PWD/secrets/memu.env" "$HOME/.config/memu.env"; do
+    if [ -f "$f" ]; then
+      # shellcheck disable=SC1090
+      set -a; . "$f"; set +a
+      break
+    fi
+  done
+fi
+
 TMP_DIR="$(mktemp -d)"
 trap 'rm -rf "$TMP_DIR"' EXIT
 
@@ -96,8 +108,8 @@ probe_auth_contract() {
     code=$(post_json_code "$url" "$payload" "$tmp")
     body=$(cat "$tmp" 2>/dev/null || true)
 
-    # Accept explicit auth responses quickly
-    if [ "$code" = "401" ] || [ "$code" = "403" ] || [ "$code" = "200" ]; then
+    # Accept explicit auth/rate-limit responses quickly
+    if [ "$code" = "401" ] || [ "$code" = "403" ] || [ "$code" = "200" ] || [ "$code" = "429" ]; then
       break
     fi
 
@@ -116,6 +128,8 @@ probe_auth_contract() {
     echo "✅ ${label} enforces auth (http=${code})" >> "$REPORT_FILE"
   elif [ "$code" = "200" ]; then
     echo "⚠️  ${label} allowed unauthenticated access (http=200)" >> "$REPORT_FILE"
+  elif [ "$code" = "429" ]; then
+    echo "⚠️  ${label} probe rate-limited (http=429); auth contract inconclusive" >> "$REPORT_FILE"
   elif [ "$code" = "500" ] && echo "$body" | grep -qi 'rate limit exceeded'; then
     echo "⚠️  ${label} probe hit upstream rate limit (wrapped http=500/429); auth contract inconclusive" >> "$REPORT_FILE"
   elif [ "$code" = "500" ] && echo "$body" | grep -qi 'invalid x-memu-key\|invalid memu api key'; then
