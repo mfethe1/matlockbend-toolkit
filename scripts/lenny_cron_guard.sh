@@ -226,31 +226,59 @@ primary_incident="none"
 [ "$pairing_errs" -gt 50 ] && primary_incident="gateway_pairing"
 if [ "$memu_fail_count" -ge 3 ]; then primary_incident="memu_auth"; fi
 echo "primary-incident=$primary_incident"
-ready_json=$(curl -sS https://api-production-86f5.up.railway.app/ready)
+ready_tmp=$(mktemp)
+for i in 1 2 3; do
+  curl -sS -m 10 https://api-production-86f5.up.railway.app/ready >> "$ready_tmp" || echo '{"status":"error","checks":{"transport":"failed"}}' >> "$ready_tmp"
+  echo >> "$ready_tmp"
+  [ "$i" -lt 3 ] && sleep 1
+done
+ready_json=$(tail -n 1 "$ready_tmp")
 echo "ready=$ready_json"
-readiness_state=$(python3 - <<'PY' "$ready_json"
+readiness_eval=$(python3 - <<'PY' "$ready_tmp"
 import json,sys
-raw=sys.argv[1]
 critical={"database","redis","jira"}
-try:
-    data=json.loads(raw)
-except Exception:
+states=[]
+for line in open(sys.argv[1]):
+    raw=line.strip()
+    if not raw:
+        continue
+    try:
+        data=json.loads(raw)
+    except Exception:
+        states.append("invalid-json")
+        continue
+    checks=data.get("checks",{}) if isinstance(data,dict) else {}
+    bad=[(k,v) for k,v in checks.items() if isinstance(v,str) and v not in ("healthy","ok","unknown")]
+    if not bad:
+        states.append("ok")
+        continue
+    critical_bad=[f"{k}:{v}" for k,v in bad if k in critical]
+    noncritical_bad=[f"{k}:{v}" for k,v in bad if k not in critical]
+    if critical_bad:
+        states.append("degraded-critical:"+",".join(sorted(critical_bad)))
+    else:
+        states.append("degraded-noncritical:"+",".join(sorted(noncritical_bad)))
+if not states:
     print("invalid-json")
     raise SystemExit(0)
-checks=data.get("checks",{}) if isinstance(data,dict) else {}
-bad=[(k,v) for k,v in checks.items() if isinstance(v,str) and v not in ("healthy","ok","unknown")]
-if not bad:
-    print("ok")
-    raise SystemExit(0)
-critical_bad=[f"{k}:{v}" for k,v in bad if k in critical]
-noncritical_bad=[f"{k}:{v}" for k,v in bad if k not in critical]
-if critical_bad:
-    print("degraded-critical:"+",".join(sorted(critical_bad)))
+critical_hits=[s for s in states if s.startswith("degraded-critical:")]
+noncritical_hits=[s for s in states if s.startswith("degraded-noncritical:")]
+invalid_hits=[s for s in states if s=="invalid-json"]
+ok_hits=[s for s in states if s=="ok"]
+if len(critical_hits) >= 2:
+    print(f"{critical_hits[-1]}|samples={','.join(states)}")
+elif len(noncritical_hits) >= 2:
+    print(f"{noncritical_hits[-1]}|samples={','.join(states)}")
+elif len(ok_hits) >= 2:
+    print(f"ok|samples={','.join(states)}")
 else:
-    print("degraded-noncritical:"+",".join(sorted(noncritical_bad)))
+    print(f"invalid-json|samples={','.join(states)}")
 PY
 )
+readiness_state="${readiness_eval%%|*}"
 echo "readiness-state=$readiness_state"
+echo "readiness-samples=${readiness_eval#*|}"
+rm -f "$ready_tmp"
 
 if [ "$pairing_errs" -gt 50 ] && [ "$delta_pairing" -gt 0 ]; then
   echo "ERROR: gateway pairing-required storm detected ($pairing_errs/400 lines, delta=$delta_pairing)" >&2
