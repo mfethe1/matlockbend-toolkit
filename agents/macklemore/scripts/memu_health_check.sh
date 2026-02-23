@@ -20,20 +20,28 @@ TMP_BODY=$(mktemp)
 HTTP_CODE="000"
 LATENCY_MS="-1"
 BODY=""
+LAT_SAMPLES=()
 for attempt in 1 2 3; do
   HTTP_CODE=$(curl -sS -o "$TMP_BODY" -w "%{http_code}" --connect-timeout 5 --max-time 15 "$HEALTH_URL" || echo "000")
-  LATENCY_MS=$(curl -sS -o /dev/null -w "%{time_total}" --connect-timeout 5 --max-time 15 "$HEALTH_URL" 2>/dev/null | awk '{printf("%d", $1*1000)}' || echo "-1")
+  sample_ms=$(curl -sS -o /dev/null -w "%{time_total}" --connect-timeout 5 --max-time 15 "$HEALTH_URL" 2>/dev/null | awk '{printf("%d", $1*1000)}' || echo "-1")
+  [ "$sample_ms" -ge 0 ] && LAT_SAMPLES+=("$sample_ms")
   BODY=$(cat "$TMP_BODY" || true)
   if [ "$HTTP_CODE" = "200" ]; then
     break
   fi
   sleep 1
 done
+if [ "${#LAT_SAMPLES[@]}" -gt 0 ]; then
+  SORTED_SAMPLES=$(printf "%s\n" "${LAT_SAMPLES[@]}" | sort -n)
+  LATENCY_MS=$(echo "$SORTED_SAMPLES" | sed -n '2p')
+  [ -z "$LATENCY_MS" ] && LATENCY_MS=$(echo "$SORTED_SAMPLES" | head -n1)
+fi
 rm -f "$TMP_BODY"
 
 if [ "$HTTP_CODE" = "200" ]; then
   if echo "$BODY" | grep -qi 'ok\|healthy\|status'; then
     echo "✅ Health endpoint OK (http=200, latency=${LATENCY_MS}ms)" >> "$REPORT_FILE"
+    echo "- Latency samples(ms): ${LAT_SAMPLES[*]:-none}" >> "$REPORT_FILE"
   else
     echo "⚠️  Health endpoint responded 200 but body unexpected (latency=${LATENCY_MS}ms)" >> "$REPORT_FILE"
   fi
