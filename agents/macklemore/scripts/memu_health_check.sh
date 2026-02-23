@@ -34,13 +34,22 @@ post_json_code() {
   local payload="$2"
   local out="$3"
   local auth_key="${4:-}"
+  local auth_mode="${5:-x-memu-key}"
 
   if [ -n "$auth_key" ]; then
-    curl -sS -o "$out" -w "%{http_code}" --connect-timeout 5 --max-time 20 \
-      -X POST "$url" \
-      -H 'content-type: application/json' \
-      -H "X-MemU-Key: $auth_key" \
-      -d "$payload" || echo "000"
+    if [ "$auth_mode" = "bearer" ]; then
+      curl -sS -o "$out" -w "%{http_code}" --connect-timeout 5 --max-time 20 \
+        -X POST "$url" \
+        -H 'content-type: application/json' \
+        -H "Authorization: Bearer $auth_key" \
+        -d "$payload" || echo "000"
+    else
+      curl -sS -o "$out" -w "%{http_code}" --connect-timeout 5 --max-time 20 \
+        -X POST "$url" \
+        -H 'content-type: application/json' \
+        -H "X-MemU-Key: $auth_key" \
+        -d "$payload" || echo "000"
+    fi
   else
     curl -sS -o "$out" -w "%{http_code}" --connect-timeout 5 --max-time 20 \
       -X POST "$url" \
@@ -153,15 +162,23 @@ if [ -n "$MEMU_AUTH_KEY" ]; then
   add_resp="$TMP_DIR/memu_add_resp.json"
   search_resp="$TMP_DIR/memu_search_resp.json"
 
-  add_code=$(post_json_code "$MEMU_BASE_URL/add" "$add_payload" "$add_resp" "$MEMU_AUTH_KEY")
+  auth_mode_used="x-memu-key"
+  add_code=$(post_json_code "$MEMU_BASE_URL/add" "$add_payload" "$add_resp" "$MEMU_AUTH_KEY" "$auth_mode_used")
 
   search_payload=$(printf '{"query":"%s","k":3}' "$probe_id")
-  search_code=$(post_json_code "$MEMU_BASE_URL/search-text" "$search_payload" "$search_resp" "$MEMU_AUTH_KEY")
+  search_code=$(post_json_code "$MEMU_BASE_URL/search-text" "$search_payload" "$search_resp" "$MEMU_AUTH_KEY" "$auth_mode_used")
+
+  # Fallback for deployments expecting Authorization: Bearer instead of X-MemU-Key
+  if ! { [ "$add_code" = "200" ] && [ "$search_code" = "200" ]; }; then
+    auth_mode_used="bearer"
+    add_code=$(post_json_code "$MEMU_BASE_URL/add" "$add_payload" "$add_resp" "$MEMU_AUTH_KEY" "$auth_mode_used")
+    search_code=$(post_json_code "$MEMU_BASE_URL/search-text" "$search_payload" "$search_resp" "$MEMU_AUTH_KEY" "$auth_mode_used")
+  fi
 
   if [ "$add_code" = "200" ] && [ "$search_code" = "200" ] && grep -q "$probe_id" "$search_resp"; then
-    echo "✅ Authenticated add+search roundtrip OK" >> "$REPORT_FILE"
+    echo "✅ Authenticated add+search roundtrip OK (auth_mode=$auth_mode_used)" >> "$REPORT_FILE"
   else
-    echo "⚠️  Authenticated roundtrip failed (add_http=$add_code, search_http=$search_code)" >> "$REPORT_FILE"
+    echo "⚠️  Authenticated roundtrip failed (add_http=$add_code, search_http=$search_code, auth_mode_tried=x-memu-key,bearer)" >> "$REPORT_FILE"
   fi
 else
   echo "ℹ️  Skipped authenticated roundtrip (MEMU_SHARED_SECRET/MEMU_API_KEY not set in env)" >> "$REPORT_FILE"
