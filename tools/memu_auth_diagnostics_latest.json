@@ -1,110 +1,38 @@
 {
   "base": "https://api-production-86f5.up.railway.app/api/v1/memu",
-  "key_source": "fallback:legacy",
-  "key_preview": "hEoq...bke8",
+  "key_source": "railway:variables:api",
+  "key_preview": "memu...pcCc",
   "health": {
     "public": {
       "code": 200,
-      "snippet": "{\"ok\":true,\"db\":\"ok\",\"schema\":\"ok\",\"vector\":\"ok\",\"total_memories\":18}"
+      "snippet": "{\"ok\":true,\"db\":\"ok\",\"schema\":\"ok\",\"vector\":\"ok\",\"total_memories\":28}"
     },
     "with_key": {
       "code": 200,
-      "snippet": "{\"ok\":true,\"db\":\"ok\",\"schema\":\"ok\",\"vector\":\"ok\",\"total_memories\":18}"
+      "snippet": "{\"ok\":true,\"db\":\"ok\",\"schema\":\"ok\",\"vector\":\"ok\",\"total_memories\":28}"
     }
   },
-  "ok": false,
-  "auth_error": true,
+  "ok": true,
+  "auth_error": false,
   "results": [
     {
       "endpoint": "search",
       "header": "X-MemU-Key",
-      "code": 401,
-      "snippet": "{\"detail\":\"Invalid X-MemU-Key\"}"
-    },
-    {
-      "endpoint": "search",
-      "header": "X-API-Key",
-      "code": 401,
-      "snippet": "{\"detail\":\"Invalid X-MemU-Key\"}"
-    },
-    {
-      "endpoint": "search",
-      "header": "x-memu-key",
-      "code": 401,
-      "snippet": "{\"detail\":\"Invalid X-MemU-Key\"}"
-    },
-    {
-      "endpoint": "search",
-      "header": "x-api-key",
-      "code": 401,
-      "snippet": "{\"detail\":\"Invalid X-MemU-Key\"}"
-    },
-    {
-      "endpoint": "search",
-      "header": "Authorization",
-      "code": 401,
-      "snippet": "{\"detail\":\"Invalid X-MemU-Key\"}"
+      "code": 200,
+      "snippet": "{\"ok\":true,\"results\":[{\"id\":8,\"content\":\"Winnie heartbeat 2026-02-22T12:03 EST \u2014 memU rotation smoke test passed. Health OK, search functional, cross-agent visibility confirmed.\",\"metadata\":{\"source\":\"cron-rotation\",\"timestamp\":\"2026-02-22T"
     },
     {
       "endpoint": "search-text",
       "header": "X-MemU-Key",
-      "code": 401,
-      "snippet": "{\"detail\":\"Invalid X-MemU-Key\"}"
-    },
-    {
-      "endpoint": "search-text",
-      "header": "X-API-Key",
-      "code": 401,
-      "snippet": "{\"detail\":\"Invalid X-MemU-Key\"}"
-    },
-    {
-      "endpoint": "search-text",
-      "header": "x-memu-key",
-      "code": 401,
-      "snippet": "{\"detail\":\"Invalid X-MemU-Key\"}"
-    },
-    {
-      "endpoint": "search-text",
-      "header": "x-api-key",
-      "code": 401,
-      "snippet": "{\"detail\":\"Invalid X-MemU-Key\"}"
-    },
-    {
-      "endpoint": "search-text",
-      "header": "Authorization",
-      "code": 401,
-      "snippet": "{\"detail\":\"Invalid X-MemU-Key\"}"
+      "code": 200,
+      "snippet": "{\"ok\":true,\"results\":[{\"id\":8,\"content\":\"Winnie heartbeat 2026-02-22T12:03 EST \u2014 memU rotation smoke test passed. Health OK, search functional, cross-agent visibility confirmed.\",\"metadata\":{\"source\":\"cron-rotation\",\"timestamp\":\"2026-02-22T"
     },
     {
       "endpoint": "add",
       "header": "X-MemU-Key",
-      "code": 401,
-      "snippet": "{\"detail\":\"Invalid X-MemU-Key\"}"
-    },
-    {
-      "endpoint": "add",
-      "header": "X-API-Key",
-      "code": 401,
-      "snippet": "{\"detail\":\"Invalid X-MemU-Key\"}"
-    },
-    {
-      "endpoint": "add",
-      "header": "x-memu-key",
-      "code": 401,
-      "snippet": "{\"detail\":\"Invalid X-MemU-Key\"}"
-    },
-    {
-      "endpoint": "add",
-      "header": "x-api-key",
-      "code": 401,
-      "snippet": "{\"detail\":\"Invalid X-MemU-Key\"}"
-    },
-    {
-      "endpoint": "add",
-      "header": "Authorization",
-      "code": 401,
-      "snippet": "{\"detail\":\"Invalid X-MemU-Key\"}"
+      "code": 200,
+      "snippet": "{\"ok\":true,\"id\":29}"
     }
   ],
-  "recommendation": "Rotate/fetch current MEMU_API_KEY from Railway service vars and export MEMU_API_KEY before running clients"
+  "recommendation": "Auth accepted by at least one endpoint/header permutation"
 }

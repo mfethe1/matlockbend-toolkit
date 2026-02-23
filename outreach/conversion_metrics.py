@@ -47,11 +47,17 @@ def main() -> None:
         if now.timestamp() >= due and r["status"] == "SENT":
             age_days = int((now.timestamp() - due) // 86400)
             priority = "P1" if age_days >= 2 else "P2"
+            overdue_seconds = max(0, now.timestamp() - due)
+            overdue_hours = round(overdue_seconds / 3600, 2)
+            urgency_score = round(min(100.0, 40.0 + overdue_hours / 2.0 + (20.0 if priority == "P1" else 0.0)), 2)
             overdue.append({
                 "recipient": r["recipient"],
                 "company": r["company"],
+                "due_at": datetime.fromtimestamp(due, tz=timezone.utc).isoformat(),
                 "age_days_overdue": age_days,
+                "overdue_hours": overdue_hours,
                 "priority": priority,
+                "urgency_score": urgency_score,
             })
 
     payload = {
@@ -63,7 +69,7 @@ def main() -> None:
         "bounce_rate": round((bounced / len(rows)) if rows else 0.0, 4),
         "followups_due": len(overdue),
         "followups_p1": sum(1 for r in overdue if r["priority"] == "P1"),
-        "followup_queue": sorted(overdue, key=lambda r: (r["priority"], -r["age_days_overdue"])),
+        "followup_queue": sorted(overdue, key=lambda r: (r["priority"], -r.get("urgency_score", 0), -r["age_days_overdue"])),
     }
 
     OUT.write_text(json.dumps(payload, indent=2))

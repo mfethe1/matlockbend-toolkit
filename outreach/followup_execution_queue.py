@@ -22,16 +22,17 @@ def main() -> None:
     # Rank by priority then age overdue desc
     def key(r: dict):
         p = 0 if r.get('priority') == 'P1' else 1
-        return (p, -(r.get('age_days_overdue', 0)))
+        return (p, -(r.get('urgency_score', 0)), -(r.get('age_days_overdue', 0)))
 
     queue = sorted(queue, key=key)
 
     with OUT_CSV.open('w', newline='') as f:
         w = csv.writer(f)
-        w.writerow(['rank', 'priority', 'age_days_overdue', 'company', 'recipient', 'recommended_action'])
+        w.writerow(['rank', 'priority', 'urgency_score', 'overdue_hours', 'age_days_overdue', 'due_at', 'company', 'recipient', 'recommended_action'])
         for i, r in enumerate(queue, 1):
-            action = 'Send follow-up now' if r.get('priority') == 'P1' else 'Send follow-up today'
-            w.writerow([i, r.get('priority'), r.get('age_days_overdue', 0), r.get('company'), r.get('recipient'), action])
+            urgency = float(r.get('urgency_score', 0) or 0)
+            action = 'Send follow-up now' if urgency >= 80 or r.get('priority') == 'P1' else 'Send follow-up today'
+            w.writerow([i, r.get('priority'), urgency, r.get('overdue_hours', 0), r.get('age_days_overdue', 0), r.get('due_at', ''), r.get('company'), r.get('recipient'), action])
 
     lines = [
         '# Follow-up Execution Queue',
@@ -40,9 +41,11 @@ def main() -> None:
         '',
     ]
     for i, r in enumerate(queue, 1):
+        urgency = float(r.get('urgency_score', 0) or 0)
         lines.append(
             f"- #{i} [{r.get('priority','P2')}] {r.get('recipient')} ({r.get('company')}) "
-            f"overdue={r.get('age_days_overdue',0)}d -> {'Send follow-up now' if r.get('priority')=='P1' else 'Send today'}"
+            f"urgency={urgency:.1f} overdue={r.get('overdue_hours',0)}h (due {r.get('due_at','n/a')}) -> "
+            f"{'Send follow-up now' if urgency >= 80 or r.get('priority')=='P1' else 'Send today'}"
         )
 
     OUT_MD.write_text('\n'.join(lines) + '\n')

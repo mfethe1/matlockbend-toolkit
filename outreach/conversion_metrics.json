@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-02-23T05:30:41.854325+00:00",
+  "generated_at": "2026-02-23T07:31:03.271194+00:00",
   "total": 5,
   "status_counts": {
     "SENT": 5
@@ -13,32 +13,47 @@
     {
       "recipient": "jeff.kavlick@morelandconnect.com",
       "company": "MorelandConnect",
-      "age_days_overdue": 3,
-      "priority": "P1"
+      "due_at": "2026-02-19T05:42:03+00:00",
+      "age_days_overdue": 4,
+      "overdue_hours": 97.82,
+      "priority": "P1",
+      "urgency_score": 100.0
     },
     {
       "recipient": "contact@markmurphy.io",
       "company": "MorelandConnect",
-      "age_days_overdue": 3,
-      "priority": "P1"
+      "due_at": "2026-02-19T05:42:11+00:00",
+      "age_days_overdue": 4,
+      "overdue_hours": 97.81,
+      "priority": "P1",
+      "urgency_score": 100.0
     },
     {
       "recipient": "hello@kingsmendv.com",
       "company": "Kingsmen Digital Ventures",
-      "age_days_overdue": 3,
-      "priority": "P1"
+      "due_at": "2026-02-19T05:42:19+00:00",
+      "age_days_overdue": 4,
+      "overdue_hours": 97.81,
+      "priority": "P1",
+      "urgency_score": 100.0
     },
     {
       "recipient": "iot@clearobject.com",
       "company": "ClearObject",
-      "age_days_overdue": 3,
-      "priority": "P1"
+      "due_at": "2026-02-19T05:42:28+00:00",
+      "age_days_overdue": 4,
+      "overdue_hours": 97.81,
+      "priority": "P1",
+      "urgency_score": 100.0
     },
     {
       "recipient": "solutions@appfire.com",
       "company": "Appfire",
-      "age_days_overdue": 3,
-      "priority": "P1"
+      "due_at": "2026-02-19T05:42:37+00:00",
+      "age_days_overdue": 4,
+      "overdue_hours": 97.81,
+      "priority": "P1",
+      "urgency_score": 100.0
     }
   ]
 }
