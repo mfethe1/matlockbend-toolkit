@@ -16,6 +16,7 @@ from urllib.request import urlopen
 ROOT = Path(__file__).resolve().parents[1]
 GATEWAY_ERR_LOG = Path.home() / ".openclaw" / "logs" / "gateway.err.log"
 READY_URL = "https://api-production-86f5.up.railway.app/ready"
+STATE_PATH = ROOT / "memory" / "lenny_guard_state.json"
 
 
 def run_json(cmd: list[str], cwd: Path | None = None) -> dict:
@@ -54,18 +55,49 @@ def check_cron(overdue_grace_minutes: int = 20) -> list[str]:
     return failures
 
 
-def check_ready() -> list[str]:
+def _load_state() -> dict:
+    if not STATE_PATH.exists():
+        return {}
+    try:
+        return json.loads(STATE_PATH.read_text())
+    except Exception:
+        return {}
+
+
+def _save_state(data: dict) -> None:
+    STATE_PATH.parent.mkdir(parents=True, exist_ok=True)
+    STATE_PATH.write_text(json.dumps(data, indent=2) + "\n")
+
+
+def check_ready(worker_degraded_fail_after: int = 3) -> tuple[list[str], list[str]]:
     with urlopen(READY_URL, timeout=15) as resp:
         body = resp.read().decode("utf-8", errors="replace")
     data = json.loads(body)
     failures: list[str] = []
+    warnings: list[str] = []
     if data.get("status") != "ready":
         failures.append("ready:status_not_ready")
     checks = data.get("checks", {})
-    for dep in ("database", "redis"):
+    for dep in ("database", "redis", "jira"):
         if checks.get(dep) != "healthy":
             failures.append(f"ready:{dep}={checks.get(dep)}")
-    return failures
+
+    state = _load_state()
+    worker_state = checks.get("worker")
+    streak = int(state.get("worker_degraded_streak", 0) or 0)
+    if worker_state == "degraded":
+        streak += 1
+        warnings.append(f"ready:worker=degraded(streak={streak})")
+    else:
+        streak = 0
+    if streak >= worker_degraded_fail_after:
+        failures.append(f"ready:worker_persistently_degraded(streak={streak})")
+    state["worker_degraded_streak"] = streak
+    state["last_ready_checks"] = checks
+    state["last_checked_at"] = datetime.now(timezone.utc).isoformat()
+    _save_state(state)
+
+    return failures, warnings
 
 
 def check_memu() -> list[str]:
@@ -106,9 +138,10 @@ def scan_gateway_errors(lines: int = 120) -> list[str]:
 def main() -> int:
     failures = []
     failures += check_cron()
-    failures += check_ready()
+    ready_failures, ready_warnings = check_ready()
+    failures += ready_failures
     failures += check_memu()
-    warnings = scan_gateway_errors()
+    warnings = ready_warnings + scan_gateway_errors()
 
     payload = {
         "ts": datetime.now(timezone.utc).isoformat(),

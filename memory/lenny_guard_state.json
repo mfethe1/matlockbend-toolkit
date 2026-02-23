@@ -1,0 +1,13 @@
+{
+  "worker_degraded_streak": 1,
+  "last_ready_checks": {
+    "database": "healthy",
+    "redis": "healthy",
+    "worker": "degraded",
+    "jira": "healthy",
+    "github": "unknown",
+    "anthropic": "healthy",
+    "stripe": "healthy"
+  },
+  "last_checked_at": "2026-02-23T23:46:01.448128+00:00"
+}
