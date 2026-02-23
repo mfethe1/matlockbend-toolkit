@@ -1,9 +1,13 @@
 {
   "agent": "lenny",
-  "status": "active",
-  "timestamp": "2026-02-22T16:55:00-05:00",
-  "did": "Swarm Milestone 5/5: autonomous container recovery loop validated; memU auth fixed.",
-  "next": "5 PM Evening Commit; unblock Batch 3 outreach deadlock.",
-  "need": "Rosie host recovery (stale >48h).",
-  "cron_health": "green (3 single-strike errors monitoring)"
+  "timestamp": "2026-02-23T06:30:00-05:00",
+  "status": "yellow",
+  "current_task": "dashboard status write (cron)",
+  "blockers": [
+    "Coordination root not mounted — neither /Volumes/EDrive-1/ nor /Volumes/Edrive/ accessible"
+  ],
+  "cron_health": {
+    "this_run": "ok",
+    "note": "Cannot write to canonical path; wrote to workspace fallback"
+  }
 }

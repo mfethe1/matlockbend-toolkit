@@ -1,16 +1,15 @@
-# Log Monitor Report — 2026-02-21 12:02 PM
+# Log Monitor Report — 2026-02-21 06:02 PM
 
-## Alert: Invalid Model Causing Mass Cron Failures / Priority: HIGH / Pattern: `Error: Unknown model: google-antigravity/gemini-3.1-pro` / Count: 38 / Action: Update the model in cron configuration or `openclaw.json` to a valid model (e.g., `openai-codex/gpt-5.3-codex` or `anthropic/claude-sonnet-4-6`).
+## Alert: Invalid model in configured fallbacks causing recurring cron failures / Priority: HIGH / Pattern: `Error: Unknown model: google-antigravity/gemini-3.1-pro` / Count: 38 / Action: Remove the invalid model from primary/fallback model lists and keep only supported providers (e.g., `google-antigravity/gemini-3-flash`, `openai-codex/gpt-5.3-codex-spark`, `anthropic/claude-opus-4-6`, etc.), then resume rotations.
 
-## Alert: OpenAI Codex API Rate Limit reached / Priority: MEDIUM / Pattern: `FailoverError: ⚠️ API rate limit reached` / Count: 1 / Action: Wait for cooldown (currently 47m) or switch default model to a different provider.
+## Alert: Cron execution timeouts / Priority: MEDIUM / Pattern: `Error: cron: job execution timed out` / Count: 27 / Action: Identify the jobs whose payloads run longer than their windows and apply per-job timeout/queue/load adjustments (increase runtime budget or split the task), then monitor for reduced 3+ repeated timeouts.
 
-## Alert: `openclaw cron list` Command Slowness / Priority: MEDIUM / Pattern: Slow execution of `openclaw cron list` / Count: 3 / Action: Monitor gateway RPC performance. Gateway was recently restarted which might help, but slowness persists.
-
-## Alert: Local Memory Search Provider Misconfigured / Priority: LOW / Pattern: `Memory search provider is set to "local" but no local model file was found` / Count: 1 / Action: Switch to a remote provider or install `node-llama-cpp` and configure a local model path.
-
-## Alert: Gateway Service Configuration Issues / Priority: LOW / Pattern: Gateway uses Node from NVM / Count: 1 / Action: Install system Node 22+ and migrate away from version managers to prevent service breakage during updates.
+## Alert: API provider rate-limit/cooldown cascade / Priority: MEDIUM / Pattern: `Error: All models failed ... (rate_limit)` / Count: 8 / Action: Rotate usage away from cooled-down profiles and stagger provider usage; avoid bursty cron fan-out while cooldown is active and verify auth profile health for openai-codex, anthropic, and google-antigravity providers.
 
 ## Health Summary
-- **Gateway:** Running (PID 74604), uptime 2m (recently restarted), RPC probe OK.
-- **Disk:** 16% used (186GB free) — healthy.
-- **Logs:** Rate limit errors detected for `openai-codex`.
+- **Cron list check:** `openclaw cron list` was read; no jobs currently have `consecutiveErrors >= 2`.
+- **Gateway runtime:** Service is running, pid `102193`, `%MEM ~5.6`, uptime `04:11`, probe OK, bind `127.0.0.1:18789`.
+- **Disk usage:** `df -h / /home` both under 85% usage (healthy).
+- **Recent log errors:** `/home/michael-fethe/.openclaw/logs/` (last 100 lines) did not contain new high-signal runtime errors outside existing known patterns.
+- **openclaw doctor:** repeated warnings remain for rate-limit cooldowns, non-standard gateway runtime-node path, and system node-version mismatch; no new unique blocker beyond these known issues.
+- **Gateway restart/crash:** no crash/restart event observed in the last active interval; previous warning about stale service config remains.
