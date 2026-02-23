@@ -123,10 +123,11 @@ else
 fi
 
 if [ -n "$MEMU_KEY" ]; then
-  memu_health=$(curl -sS -H "X-API-Key: $MEMU_KEY" https://api-production-86f5.up.railway.app/api/v1/memu/health)
-  echo "memu-health=$memu_health"
+  memu_health=$(curl -sS -H "X-MemU-Key: $MEMU_KEY" https://api-production-86f5.up.railway.app/api/v1/memu/health)
+  echo "memu-health(auth)=$memu_health"
 else
-  echo "memu-health=no-key"
+  memu_health=$(curl -sS https://api-production-86f5.up.railway.app/api/v1/memu/health)
+  echo "memu-health(public)=$memu_health"
 fi
 pairing_errs=$(tail -n 400 ~/.openclaw/logs/gateway.err.log 2>/dev/null | grep -c 'pairing required' || true)
 proxy_warns=$(tail -n 400 ~/.openclaw/logs/gateway.err.log 2>/dev/null | grep -c 'Proxy headers detected from untrusted address' || true)
