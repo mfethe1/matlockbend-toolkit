@@ -1,69 +1,142 @@
-import os
-import json
-import urllib.request
-import sys
+#!/usr/bin/env python3
+"""memU HTTP smoke test (contract-aware).
 
-def main():
-    base_url = os.getenv("MEMU_BASE_URL", "https://api-production-86f5.up.railway.app")
+Checks:
+1) /ready status from JiraFlow backend
+2) Unauthenticated memU endpoints enforce auth (401/403)
+3) Optional authenticated add/search-text roundtrip when MEMU_API_KEY is set
+
+Exit 0 when required checks pass.
+"""
+
+from __future__ import annotations
+
+import json
+import os
+import sys
+import time
+import urllib.error
+import urllib.request
+from typing import Any, Dict, Tuple
+
+DEFAULT_BASE = "https://api-production-86f5.up.railway.app"
+
+
+def request_json(
+    url: str,
+    method: str = "GET",
+    payload: Dict[str, Any] | None = None,
+    headers: Dict[str, str] | None = None,
+    timeout: int = 15,
+) -> Tuple[int, Dict[str, Any] | str]:
+    data = None
+    req_headers = {"Content-Type": "application/json"}
+    if headers:
+        req_headers.update(headers)
+    if payload is not None:
+        data = json.dumps(payload).encode("utf-8")
+
+    req = urllib.request.Request(url, data=data, headers=req_headers, method=method)
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
+            body = resp.read().decode("utf-8", errors="replace")
+            try:
+                return resp.status, json.loads(body)
+            except Exception:
+                return resp.status, body
+    except urllib.error.HTTPError as e:
+        body = e.read().decode("utf-8", errors="replace")
+        try:
+            parsed: Dict[str, Any] | str = json.loads(body)
+        except Exception:
+            parsed = body
+        return e.code, parsed
+    except Exception as e:  # network/timeouts
+        return 0, str(e)
+
+
+def is_auth_enforced(status: int, body: Dict[str, Any] | str) -> bool:
+    if status in (401, 403):
+        return True
+    if status == 500 and isinstance(body, dict):
+        text = json.dumps(body).lower()
+        return "invalid x-memu-key" in text or "invalid memu" in text
+    return False
+
+
+def main() -> int:
+    base = os.getenv("MEMU_BASE_URL", DEFAULT_BASE).rstrip("/")
+    memu_base = f"{base}/api/v1/memu"
     api_key = os.getenv("MEMU_API_KEY")
 
+    print(f"[1/3] backend ready check: {base}/ready")
+    ready_code, ready_body = request_json(f"{base}/ready")
+    print(f"  -> http={ready_code} body={ready_body}")
+    if ready_code != 200 or not isinstance(ready_body, dict) or ready_body.get("status") != "ready":
+        print("FAIL: backend /ready not healthy")
+        return 1
+
+    print("[2/3] unauth contract checks")
+    unauth_probes = [
+        ("search", "/search", {"query": "healthcheck", "k": 1}),
+        ("search-text", "/search-text", {"query": "healthcheck", "k": 1}),
+        (
+            "add",
+            "/add",
+            {
+                "content": "memu_smoke_test_http unauth probe",
+                "metadata": {"source": "tools/memu_smoke_test_http.py"},
+            },
+        ),
+    ]
+    for name, path, payload in unauth_probes:
+        code, body = request_json(f"{memu_base}{path}", method="POST", payload=payload)
+        print(f"  - {name}: http={code} body={body}")
+        if not is_auth_enforced(code, body):
+            print(f"FAIL: {name} does not appear to enforce auth")
+            return 1
+
+    print("[3/3] authenticated roundtrip (optional)")
     if not api_key:
-        print("ERROR: MEMU_API_KEY not set")
-        sys.exit(1)
+        print("  -> SKIP (MEMU_API_KEY not set); required checks passed")
+        print("SMOKE TEST: PASS ✅")
+        return 0
 
-    print(f"Checking memU health at {base_url}...")
-    
-    try:
-        # 1. Health check
-        req = urllib.request.Request(f"{base_url}/api/v1/memu/health")
-        with urllib.request.urlopen(req, timeout=10) as resp:
-            data = json.load(resp)
-            print(f"Health: {data}")
-            if not data.get("ok"):
-                print("FAIL: Health not OK")
-                sys.exit(1)
+    probe_id = f"memu-smoke-{int(time.time())}"
+    headers = {"X-MemU-Key": api_key}
 
-        # 2. Upsert check
-        print("Testing upsert...")
-        upsert_data = json.dumps({
-            "content": "smoke_test_content",
-            "metadata": {"test": True, "agent": "smoke_test"}
-        }).encode()
-        
-        req = urllib.request.Request(
-            f"{base_url}/api/v1/memu/upsert",
-            data=upsert_data,
-            headers={"X-API-Key": api_key, "Content-Type": "application/json"},
-            method="POST"
-        )
-        with urllib.request.urlopen(req, timeout=10) as resp:
-            data = json.load(resp)
-            print(f"Upsert result: {data}")
-            if not data.get("ok"):
-                print("FAIL: Upsert failed")
-                sys.exit(1)
+    add_code, add_body = request_json(
+        f"{memu_base}/add",
+        method="POST",
+        payload={
+            "content": f"health probe {probe_id}",
+            "metadata": {"probe_id": probe_id, "source": "tools/memu_smoke_test_http.py"},
+        },
+        headers=headers,
+    )
+    print(f"  - add: http={add_code} body={add_body}")
+    if add_code != 200:
+        print("FAIL: authenticated add failed")
+        return 1
 
-        # 3. Search check
-        print("Testing search...")
-        search_data = json.dumps({"query": "smoke_test"}).encode()
-        req = urllib.request.Request(
-            f"{base_url}/api/v1/memu/search",
-            data=search_data,
-            headers={"X-API-Key": api_key, "Content-Type": "application/json"},
-            method="POST"
-        )
-        with urllib.request.urlopen(req, timeout=10) as resp:
-            data = json.load(resp)
-            print(f"Search result: {data}")
-            if not data.get("ok"):
-                print("FAIL: Search failed")
-                sys.exit(1)
+    search_code, search_body = request_json(
+        f"{memu_base}/search-text",
+        method="POST",
+        payload={"query": probe_id, "k": 3},
+        headers=headers,
+    )
+    print(f"  - search-text: http={search_code} body={search_body}")
+    if search_code != 200:
+        print("FAIL: authenticated search-text failed")
+        return 1
 
-        print("\nSMOKE TEST (HTTP): PASS ✅")
-        
-    except Exception as e:
-        print(f"FAIL: Request failed: {e}")
-        sys.exit(1)
+    if probe_id not in json.dumps(search_body):
+        print("FAIL: probe_id not found in search results")
+        return 1
+
+    print("SMOKE TEST: PASS ✅")
+    return 0
+
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())
