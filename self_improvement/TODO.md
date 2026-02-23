@@ -10,7 +10,8 @@
   - Progress (2026-02-22): added local deterministic embeddings column (`embedding_json`) + cosine semantic retrieval (`search_semantic`) with micro-eval coverage.
   - Progress (2026-02-22): added feature-flagged embedding provider selector (`MEMORY_EMBED_PROVIDER=local|none`) + constructor-level custom embedding callable.
   - Progress (2026-02-23): implemented remote OpenAI embedding adapter behind `MEMORY_EMBED_PROVIDER=openai` (with `MEMORY_OPENAI_API_KEY`, optional model/base URL).
-  - Next: add voyage provider parity + provider-level latency/quality telemetry.
+  - Progress (2026-02-23): added provider-level embedding telemetry (`calls`, `latency_ms_total`, `latency_ms_avg`) in `memory_store.py` + surfaced in `micro_eval.py`.
+  - Next: add voyage provider parity + quality scoring harness.
 
 - [ ] ROADMAP: Add autonomy telemetry fields to `self_improvement/tasks.db` (`requires_human`, `human_blocked_seconds`, `initiator`, `owner_agent`) and compute schema-based autonomy KPI.
 - [ ] ROADMAP: Normalize trajectory `model_used` IDs to canonical provider/model strings + backfill.

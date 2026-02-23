@@ -53,6 +53,9 @@ def main() -> None:
         hit = any(i in expected for i in got_ids)
         print(f"sem query={q!r} hit={hit} got={got_ids}")
 
+    print("== embedding telemetry ==")
+    print(store.get_embedding_stats())
+
 
 if __name__ == "__main__":
     main()

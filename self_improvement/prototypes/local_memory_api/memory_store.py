@@ -120,17 +120,32 @@ class MemoryStore:
         - openai: remote embedding API adapter (projected to EMBED_DIM)
         - none: disable semantic embeddings (stores empty vector)
         - custom: provide embedding_fn callable in constructor
+
+        Also records provider-level latency + call counters in `self.embedding_stats`.
         """
-        if self.embedding_provider == "none":
-            return [0.0] * self.EMBED_DIM
-        if self.embedding_fn is not None:
-            vec = self.embedding_fn(text)
-            if isinstance(vec, list) and len(vec) == self.EMBED_DIM:
-                return vec
-            raise ValueError("custom embedding_fn must return list[float] with EMBED_DIM length")
-        if self.embedding_provider == "openai":
-            return self._remote_embed_openai(text)
-        return self._embed_text(text)
+        started = time.perf_counter()
+        source = self.embedding_provider
+        try:
+            if self.embedding_provider == "none":
+                source = "none"
+                return [0.0] * self.EMBED_DIM
+            if self.embedding_fn is not None:
+                source = "custom"
+                vec = self.embedding_fn(text)
+                if isinstance(vec, list) and len(vec) == self.EMBED_DIM:
+                    return vec
+                raise ValueError("custom embedding_fn must return list[float] with EMBED_DIM length")
+            if self.embedding_provider == "openai":
+                source = "openai"
+                return self._remote_embed_openai(text)
+            source = "local"
+            return self._embed_text(text)
+        finally:
+            latency_ms = (time.perf_counter() - started) * 1000.0
+            stats = self.embedding_stats.setdefault(source, {"calls": 0, "latency_ms_total": 0.0, "latency_ms_avg": 0.0})
+            stats["calls"] += 1
+            stats["latency_ms_total"] += latency_ms
+            stats["latency_ms_avg"] = stats["latency_ms_total"] / stats["calls"]
 
     def __init__(
         self,
@@ -141,6 +156,7 @@ class MemoryStore:
         self.path = path
         self.embedding_provider = (embedding_provider or os.getenv("MEMORY_EMBED_PROVIDER", "local")).lower()
         self.embedding_fn = embedding_fn
+        self.embedding_stats: dict[str, dict[str, float | int]] = {}
         self._init_db()
 
     def _conn(self) -> sqlite3.Connection:
@@ -320,6 +336,9 @@ class MemoryStore:
                 )
                 for r in rows
             ]
+
+    def get_embedding_stats(self) -> dict[str, dict[str, float | int]]:
+        return self.embedding_stats
 
     def search_semantic(self, query: str, limit: int = 20) -> list[MemoryRecord]:
         """Semantic retrieval via configured embedding provider (cosine ranking)."""
