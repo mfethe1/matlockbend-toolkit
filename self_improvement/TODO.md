@@ -13,7 +13,8 @@
   - Progress (2026-02-23): added provider-level embedding telemetry (`calls`, `latency_ms_total`, `latency_ms_avg`) in `memory_store.py` + surfaced in `micro_eval.py`.
   - Progress (2026-02-23): implemented remote Voyage embedding adapter (`MEMORY_EMBED_PROVIDER=voyage`) with model/base-url env overrides.
   - Progress (2026-02-23): added retrieval quality harness upgrades in `benchmark_gate.py` (hybrid recall + MRR thresholds) to catch ranking regressions.
-  - Next: emit benchmark JSON snapshots over time for trend tracking.
+  - Progress (2026-02-23): benchmark gate now emits timestamped JSON snapshots + `benchmark_snapshots/latest.json` for trend tracking.
+  - Next: add a tiny trend-diff reporter (last vs previous snapshot) for automatic regression alerts.
 
 - [ ] ROADMAP: Add autonomy telemetry fields to `self_improvement/tasks.db` (`requires_human`, `human_blocked_seconds`, `initiator`, `owner_agent`) and compute schema-based autonomy KPI.
 - [ ] ROADMAP: Normalize trajectory `model_used` IDs to canonical provider/model strings + backfill.

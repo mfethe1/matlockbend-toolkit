@@ -7,6 +7,10 @@ Adds MRR@k so we catch ranking regressions (not just hit/miss recall).
 
 from __future__ import annotations
 
+import json
+from datetime import datetime, timezone
+from pathlib import Path
+
 from memory_store import MemoryStore
 
 
@@ -73,6 +77,17 @@ def mrr_at_k(store: MemoryStore, queries: list[tuple[str, set[str]]], mode: str 
     return rr_total / len(queries) if queries else 0.0
 
 
+def _write_snapshot(payload: dict) -> Path:
+    out_dir = Path(__file__).resolve().parent / "benchmark_snapshots"
+    out_dir.mkdir(parents=True, exist_ok=True)
+    ts = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+    snap_path = out_dir / f"benchmark_gate_{ts}.json"
+    snap_path.write_text(json.dumps(payload, indent=2) + "\n")
+    latest_path = out_dir / "latest.json"
+    latest_path.write_text(json.dumps(payload, indent=2) + "\n")
+    return snap_path
+
+
 def main() -> int:
     store = MemoryStore("./memory.db")
     seed(store)
@@ -90,10 +105,31 @@ def main() -> int:
     hybrid_ok = hybrid_recall >= 1.0 and hybrid_mrr >= 0.80
     ok = lexical_ok and semantic_ok and hybrid_ok
 
+    payload = {
+        "timestamp_utc": datetime.now(timezone.utc).isoformat(),
+        "k": 5,
+        "metrics": {
+            "lexical_recall": lexical_recall,
+            "semantic_recall": semantic_recall,
+            "hybrid_recall": hybrid_recall,
+            "lexical_mrr": lexical_mrr,
+            "semantic_mrr": semantic_mrr,
+            "hybrid_mrr": hybrid_mrr,
+        },
+        "thresholds": {
+            "lexical": {"recall_min": 1.0, "mrr_min": 0.80},
+            "semantic": {"recall_min": 1.0, "mrr_min": 0.50},
+            "hybrid": {"recall_min": 1.0, "mrr_min": 0.80},
+        },
+        "gate": "PASS" if ok else "FAIL",
+    }
+    snapshot = _write_snapshot(payload)
+
     print(
         f"lexical_recall@5={lexical_recall:.2f} semantic_recall@5={semantic_recall:.2f} hybrid_recall@5={hybrid_recall:.2f}"
     )
     print(f"lexical_mrr@5={lexical_mrr:.2f} semantic_mrr@5={semantic_mrr:.2f} hybrid_mrr@5={hybrid_mrr:.2f}")
+    print(f"snapshot={snapshot}")
     print(f"gate={'PASS' if ok else 'FAIL'}")
     return 0 if ok else 1
 
