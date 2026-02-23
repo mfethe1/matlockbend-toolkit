@@ -13,6 +13,8 @@ from pathlib import Path
 
 from memory_store import MemoryStore
 
+DELTA_EPS = 1e-6
+
 
 LEXICAL_QUERIES = [
     ("LinkedIn", {"e1"}),
@@ -88,6 +90,24 @@ def _write_snapshot(payload: dict) -> Path:
     return snap_path
 
 
+def _compute_regressions_for_latest() -> list[str]:
+    snap_dir = Path(__file__).resolve().parent / "benchmark_snapshots"
+    snaps = sorted(snap_dir.glob("benchmark_gate_*.json"))
+    if len(snaps) < 2:
+        return []
+    prev = json.loads(snaps[-2].read_text())
+    curr = json.loads(snaps[-1].read_text())
+    prev_m = prev.get("metrics", {})
+    curr_m = curr.get("metrics", {})
+    regressions: list[str] = []
+    for key in ["lexical_recall", "semantic_recall", "hybrid_recall", "lexical_mrr", "semantic_mrr", "hybrid_mrr"]:
+        p = float(prev_m.get(key, 0.0))
+        c = float(curr_m.get(key, 0.0))
+        if (c - p) < -DELTA_EPS:
+            regressions.append(key)
+    return regressions
+
+
 def main() -> int:
     store = MemoryStore("./memory.db")
     seed(store)
@@ -100,14 +120,19 @@ def main() -> int:
     semantic_mrr = mrr_at_k(store, SEMANTIC_QUERIES, mode="semantic", k=5)
     hybrid_mrr = mrr_at_k(store, HYBRID_QUERIES, mode="hybrid", k=5)
 
+    embed_provider = store.embedding_provider
+    semantic_enabled = embed_provider != "none"
+
     lexical_ok = lexical_recall >= 1.0 and lexical_mrr >= 0.80
-    semantic_ok = semantic_recall >= 1.0 and semantic_mrr >= 0.50
-    hybrid_ok = hybrid_recall >= 1.0 and hybrid_mrr >= 0.80
+    semantic_ok = (semantic_recall >= 1.0 and semantic_mrr >= 0.50) if semantic_enabled else True
+    hybrid_ok = (hybrid_recall >= 1.0 and hybrid_mrr >= 0.80) if semantic_enabled else True
     ok = lexical_ok and semantic_ok and hybrid_ok
 
     payload = {
         "timestamp_utc": datetime.now(timezone.utc).isoformat(),
         "k": 5,
+        "embedding_provider": embed_provider,
+        "semantic_enabled": semantic_enabled,
         "metrics": {
             "lexical_recall": lexical_recall,
             "semantic_recall": semantic_recall,
@@ -118,20 +143,28 @@ def main() -> int:
         },
         "thresholds": {
             "lexical": {"recall_min": 1.0, "mrr_min": 0.80},
-            "semantic": {"recall_min": 1.0, "mrr_min": 0.50},
-            "hybrid": {"recall_min": 1.0, "mrr_min": 0.80},
+            "semantic": ({"recall_min": 1.0, "mrr_min": 0.50} if semantic_enabled else {"skipped": True}),
+            "hybrid": ({"recall_min": 1.0, "mrr_min": 0.80} if semantic_enabled else {"skipped": True}),
         },
-        "gate": "PASS" if ok else "FAIL",
     }
     snapshot = _write_snapshot(payload)
+    regressions = _compute_regressions_for_latest()
+    trend_ok = len(regressions) == 0
+    gate_ok = ok and trend_ok
+    payload["trend_regressions"] = regressions
+    payload["gate"] = "PASS" if gate_ok else "FAIL"
+    snapshot.write_text(json.dumps(payload, indent=2) + "\n")
+    (snapshot.parent / "latest.json").write_text(json.dumps(payload, indent=2) + "\n")
 
     print(
         f"lexical_recall@5={lexical_recall:.2f} semantic_recall@5={semantic_recall:.2f} hybrid_recall@5={hybrid_recall:.2f}"
     )
     print(f"lexical_mrr@5={lexical_mrr:.2f} semantic_mrr@5={semantic_mrr:.2f} hybrid_mrr@5={hybrid_mrr:.2f}")
+    print(f"provider={embed_provider} semantic_enabled={semantic_enabled}")
+    print(f"trend_regressions={','.join(regressions) if regressions else 'none'}")
     print(f"snapshot={snapshot}")
-    print(f"gate={'PASS' if ok else 'FAIL'}")
-    return 0 if ok else 1
+    print(f"gate={'PASS' if gate_ok else 'FAIL'}")
+    return 0 if gate_ok else 1
 
 
 if __name__ == "__main__":

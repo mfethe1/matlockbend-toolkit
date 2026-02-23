@@ -17,4 +17,8 @@ pip install -r requirements.txt
 python demo.py
 python benchmark_gate.py
 python benchmark_scenarios.py
+python benchmark_trend_diff.py
 ```
+
+`benchmark_gate.py` now includes built-in trend regression checks (latest snapshot vs prior) and auto-skips semantic/hybrid threshold gating when `MEMORY_EMBED_PROVIDER=none`.
+

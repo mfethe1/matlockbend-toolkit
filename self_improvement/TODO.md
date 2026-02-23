@@ -14,7 +14,9 @@
   - Progress (2026-02-23): implemented remote Voyage embedding adapter (`MEMORY_EMBED_PROVIDER=voyage`) with model/base-url env overrides.
   - Progress (2026-02-23): added retrieval quality harness upgrades in `benchmark_gate.py` (hybrid recall + MRR thresholds) to catch ranking regressions.
   - Progress (2026-02-23): benchmark gate now emits timestamped JSON snapshots + `benchmark_snapshots/latest.json` for trend tracking.
-  - Next: add a tiny trend-diff reporter (last vs previous snapshot) for automatic regression alerts.
+  - Progress (2026-02-23): added `benchmark_trend_diff.py` to compare latest two benchmark snapshots and fail on regressions with per-metric deltas.
+  - Progress (2026-02-23): integrated trend-diff checks directly into `benchmark_gate.py` and added provider-aware semantic/hybrid gate auto-skip when `MEMORY_EMBED_PROVIDER=none`.
+  - Next: add per-provider delta tolerances (local vs remote embeddings) to reduce noisy false regression flags.
 
 - [ ] ROADMAP: Add autonomy telemetry fields to `self_improvement/tasks.db` (`requires_human`, `human_blocked_seconds`, `initiator`, `owner_agent`) and compute schema-based autonomy KPI.
 - [ ] ROADMAP: Normalize trajectory `model_used` IDs to canonical provider/model strings + backfill.
