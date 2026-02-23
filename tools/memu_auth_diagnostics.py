@@ -18,6 +18,7 @@ ADD_HEADERS = ["X-MemU-Key"]
 MAX_RETRIES = int(os.getenv("MEMU_DIAG_MAX_RETRIES", "2"))
 RETRY_DELAY_SECONDS = float(os.getenv("MEMU_DIAG_RETRY_DELAY_SECONDS", "1.5"))
 SKIP_ADD = os.getenv("MEMU_DIAG_SKIP_ADD", "1").strip().lower() in {"1", "true", "yes"}
+DEGRADED_ON_RATE_LIMIT = os.getenv("MEMU_DIAG_DEGRADED_ON_RATE_LIMIT", "1").strip().lower() in {"1", "true", "yes"}
 PAYLOADS = {
     "search": {"query": "health", "k": 1, "limit": 1},
     "search-text": {"query": "health", "limit": 1},
@@ -120,7 +121,11 @@ def main() -> int:
     )
     auth_ok = 200 <= health_auth_code < 300
 
+    degraded_mode = False
     for ep in ENDPOINTS:
+        if degraded_mode:
+            rows.append({"endpoint": ep, "skipped": True, "reason": "degraded_after_rate_limit"})
+            continue
         if ep == "add" and SKIP_ADD:
             rows.append({"endpoint": ep, "skipped": True, "reason": "MEMU_DIAG_SKIP_ADD=1"})
             continue
@@ -128,6 +133,7 @@ def main() -> int:
         headers = ADD_HEADERS if ep == "add" else HEADERS
         for h in headers:
             code, snippet, attempts, mode = _retry_call(ep, h, key)
+            is_rl = _is_rate_limited(code, snippet)
             row = {
                 "endpoint": ep,
                 "header": h,
@@ -135,11 +141,14 @@ def main() -> int:
                 "attempts": attempts,
                 "code": code,
                 "snippet": snippet,
-                "rate_limited": _is_rate_limited(code, snippet),
+                "rate_limited": is_rl,
             }
             rows.append(row)
             if 200 <= code < 300:
                 auth_ok = True
+                break
+            if is_rl and DEGRADED_ON_RATE_LIMIT:
+                degraded_mode = True
                 break
 
     invalid_key_hits = sum(

@@ -1,5 +1,4 @@
 - [ ] CANDIDATE: **SimpleMem** (aiming-lab/SimpleMem) — decide local-only prototype vs adopting service.
-- [ ] CANDIDATE: **MemOS** (MemTensor/MemOS) — verify practical library usability.
 - [ ] CANDIDATE: **AgeMem / Agentic Memory** (arXiv:2601.01885) — copy STM+LTM action-space ideas.
 - [ ] CANDIDATE: **MemoryAgentBench / LongMemEval** — adopt benchmark harness for AR/TTL/LRU/CR.
 - [ ] CANDIDATE: **Microsoft Agent Framework Checkpoints** — steal durable checkpoint/resume pattern.
@@ -19,5 +18,7 @@
 ## Completed (archived)
 - [x] 2026-02-23: cron health check hardened with 20s timeout + graceful fallback in `agents/macklemore/scripts/cron_health_check.sh` to prevent loop hangs.
 - [x] 2026-02-23: memU auth self-healed via Railway var auto-fetch in `tools/memu_auth_diagnostics.py` (X-MemU-Key verified).
+- [x] 2026-02-23: memU diagnostics now auto-degrade after first 429 to prevent endpoint hammering while preserving auth-health signal.
+- [x] 2026-02-23: removed stale MemOS candidate TODO (already assessed in prior discovery docs) to reduce redundant queue noise.
 - [x] 2026-02-23: removed stale deferred Agno TODO item from active queue; kept focus on shippable memory upgrades.
 - [x] 2026-02-22..23: Outreach KPI rollup + alerts/escalation + ops score/trends + memU auth diagnostics shipped.
