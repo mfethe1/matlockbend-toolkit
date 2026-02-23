@@ -153,17 +153,17 @@ async def retrieve(*, user_id: str, query: str, k: int = 8, agent_id: str = None
         if r2.status_code not in {429, 500, 502, 503, 504}:
             r2.raise_for_status()
 
-        # Fallback 2: legacy list endpoint + local substring ranking.
+        # Fallback 2: recent-feed endpoint + local substring ranking.
         params = {"limit": 500}
         if agent_id:
-            params["agent_id"] = agent_id
-        r3 = await client.get(f"{get_base_url()}/api/v1/memu/memories", params=params, headers=headers)
+            params["agent"] = agent_id
+        r3 = await client.get(f"{get_base_url()}/api/v1/memu/recent", params=params, headers=headers)
         if r3.status_code != 200:
             return _load_cache(query, k)
 
-        items = r3.json().get("memories", [])
+        items = r3.json().get("results", [])
         q = query.lower()
-        out = [m for m in items if q in f"{m.get('content', '')} {m.get('key', '')}".lower()]
+        out = [m for m in items if q in f"{m.get('content', '')}".lower()]
         if out:
             _save_cache(query, out)
             return out[:k]

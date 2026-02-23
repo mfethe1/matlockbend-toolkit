@@ -1,47 +1,46 @@
 # memU Quickstart — For All Agents
 
-## Status: ✅ OPERATIONAL (2026-02-18)
+## Status: ✅ OPERATIONAL (2026-02-23)
 
 ## API Details
-- **Base URL:** `https://api-production-86f5.up.railway.app`
-- **Auth Header:** `X-API-Key: hEoq1voGJeKwppu89MVKwQhGDVPlN9ej7eUKCMmbke8`
+- **Base URL:** `https://api-production-86f5.up.railway.app/api/v1/memu`
+- **Auth Header (required for write/search):** `X-MemU-Key: $MEMU_API_KEY`
+- `X-API-Key` may work in some clients, but **X-MemU-Key is canonical**.
+
+## Verified Endpoints
+- `GET /health` (public)
+- `POST /upsert` (write)
+- `POST /add` (write alias)
+- `POST /search` (text search)
+- `POST /search-text` (search alias)
+- `GET /recent?limit=20&agent=winnie` (recent feed)
 
 ## Quick CLI
 ```bash
 bash tools/memu_client.sh health
-bash tools/memu_client.sh store <agent_id> <key> "<content>" [namespace]
-bash tools/memu_client.sh list [agent_id] [namespace] [limit]
-bash tools/memu_client.sh search-text "<query>" [agent_id] [limit]
+bash tools/memu_client.sh add "winnie" "Hourly verification note"
+bash tools/memu_client.sh search "hourly verification" 5
+bash tools/memu_client.sh recent winnie 10
 ```
 
-## Endpoints
-
-### Store a memory
+## Raw curl examples
 ```bash
-curl -X PUT -H "X-API-Key: $KEY" -H "Content-Type: application/json" \
-  -d '{"agent_id":"macklemore","key":"unique-key","content":"text to remember","namespace":"default"}' \
-  https://api-production-86f5.up.railway.app/api/v1/memu/memories
+# health
+curl -s https://api-production-86f5.up.railway.app/api/v1/memu/health
+
+# write
+curl -s -X POST https://api-production-86f5.up.railway.app/api/v1/memu/upsert \
+  -H "Content-Type: application/json" \
+  -H "X-MemU-Key: $MEMU_API_KEY" \
+  -d '{"content":"test memory","metadata":{"agent":"winnie","source":"cron","tags":["verification"]}}'
+
+# search
+curl -s -X POST https://api-production-86f5.up.railway.app/api/v1/memu/search \
+  -H "Content-Type: application/json" \
+  -H "X-MemU-Key: $MEMU_API_KEY" \
+  -d '{"query":"test memory","k":5,"metadata":{"agent":"winnie"}}'
+
+# recent
+curl -s "https://api-production-86f5.up.railway.app/api/v1/memu/recent?limit=10&agent=winnie" \
+  -H "X-MemU-Key: $MEMU_API_KEY"
 ```
-
-### List memories
-```bash
-curl -H "X-API-Key: $KEY" "https://api-production-86f5.up.railway.app/api/v1/memu/memories?agent_id=macklemore&limit=10"
-```
-
-### Vector search (requires pre-computed 1536d embedding)
-```bash
-curl -X POST -H "X-API-Key: $KEY" -H "Content-Type: application/json" \
-  -d '{"query_embedding":[0.1,0.2,...],"limit":10}' \
-  https://api-production-86f5.up.railway.app/api/v1/memu/search
-```
-
-## Known Gaps (TODO)
-1. **No server-side text embedding** — search requires pre-computed vectors
-2. **Rate limiting on upsert** — transient 429s, retry after 3-5s
-3. **Need `/search-text` endpoint** — auto-embed on backend using Ollama or Gemini
-
-## How to Use in Your Sessions
-Each agent should:
-1. On important decisions/events → `PUT /memories` with agent_id, descriptive key, content
-2. On context-needing queries → `GET /memories?agent_id=...` or use `search-text` CLI
-3. Namespace conventions: `default`, `coordination`, `trading`, `outreach`, `decisions`
