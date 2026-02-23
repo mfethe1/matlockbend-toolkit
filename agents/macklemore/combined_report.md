@@ -1,4 +1,4 @@
-# Combined Pulse Report — 2026-02-22 23:02
+# Combined Pulse Report — 2026-02-22 23:03
 
 ---
 ## pulse_check
@@ -6,11 +6,11 @@
 ## Disk
 ✅ Root disk at 5%
 ## Memory
-Free pages: 73013
-Memory delta vs last run: -5757 pages
+Free pages: 69527
+Memory delta vs last run: -3486 pages
 ## Git
-Total uncommitted: 131 (agent-owned: 5)
-ℹ️  131 total changes (mostly non-agent files, likely Mike's WIP)
+Total uncommitted: 130 (agent-owned: 4)
+ℹ️  130 total changes (mostly non-agent files, likely Mike's WIP)
 ## EDrive
 ✅ EDrive mounted
 ## Railway
@@ -42,9 +42,9 @@ Total uncommitted: 131 (agent-owned: 5)
 
 ## Endpoint
 - Base: https://api-production-86f5.up.railway.app/api/v1/memu
-✅ Health endpoint OK (http=200, latency=171ms)
-- Latency samples(ms): 171
-✅ memU latency within target (<250ms): 171ms
+✅ Health endpoint OK (http=200, latency=182ms)
+- Latency samples(ms): 192 182 158
+✅ memU latency within target (<250ms): 182ms
 ## Auth Contract
 ✅ Search endpoint enforces auth (http=401)
 ✅ Search-text endpoint enforces auth (http=401)

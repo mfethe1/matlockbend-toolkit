@@ -15,7 +15,7 @@ echo "" >> "$REPORT_FILE"
 echo "## Endpoint" >> "$REPORT_FILE"
 echo "- Base: $MEMU_BASE_URL" >> "$REPORT_FILE"
 
-# health check with latency + retry (handles transient network flakiness)
+# health check status retry + independent 3-sample latency (less noisy)
 TMP_BODY=$(mktemp)
 HTTP_CODE="000"
 LATENCY_MS="-1"
@@ -23,14 +23,19 @@ BODY=""
 LAT_SAMPLES=()
 for attempt in 1 2 3; do
   HTTP_CODE=$(curl -sS -o "$TMP_BODY" -w "%{http_code}" --connect-timeout 5 --max-time 15 "$HEALTH_URL" || echo "000")
-  sample_ms=$(curl -sS -o /dev/null -w "%{time_total}" --connect-timeout 5 --max-time 15 "$HEALTH_URL" 2>/dev/null | awk '{printf("%d", $1*1000)}' || echo "-1")
-  [ "$sample_ms" -ge 0 ] && LAT_SAMPLES+=("$sample_ms")
   BODY=$(cat "$TMP_BODY" || true)
   if [ "$HTTP_CODE" = "200" ]; then
     break
   fi
   sleep 1
 done
+
+for _ in 1 2 3; do
+  sample_ms=$(curl -sS -o /dev/null -w "%{time_total}" --connect-timeout 5 --max-time 15 "$HEALTH_URL" 2>/dev/null | awk '{printf("%d", $1*1000)}' || echo "-1")
+  [ "$sample_ms" -ge 0 ] && LAT_SAMPLES+=("$sample_ms")
+  sleep 1
+done
+
 if [ "${#LAT_SAMPLES[@]}" -gt 0 ]; then
   SORTED_SAMPLES=$(printf "%s\n" "${LAT_SAMPLES[@]}" | sort -n)
   LATENCY_MS=$(echo "$SORTED_SAMPLES" | sed -n '2p')
