@@ -1,4 +1,4 @@
-# Combined Pulse Report — 2026-02-23 00:03
+# Combined Pulse Report — 2026-02-23 01:02
 
 ---
 ## pulse_check
@@ -6,11 +6,11 @@
 ## Disk
 ✅ Root disk at 5%
 ## Memory
-Free pages: 144273
-Memory delta vs last run: -7543 pages
+Free pages: 45756
+Memory delta vs last run: -98517 pages
 ## Git
-Total uncommitted: 131 (agent-owned: 5)
-ℹ️  131 total changes (mostly non-agent files, likely Mike's WIP)
+Total uncommitted: 125 (agent-owned: 4)
+ℹ️  125 total changes (mostly non-agent files, likely Mike's WIP)
 ## EDrive
 ✅ EDrive mounted
 ## Railway
@@ -27,10 +27,14 @@ Total uncommitted: 131 (agent-owned: 5)
 ## Summary
 - jobs_total: 24
 - jobs_with_issues: 0
-- avg_last_duration_ms: 34845
-- p95_last_duration_ms: 129149
-- slow_jobs_over_60s: 4
+- avg_last_duration_ms: 46866
+- p95_last_duration_ms: 132373
+- slow_jobs_over_60s: 8
 ## Slow Jobs
+- 4f221ef9-2e3d-41a6-9b1b-d1222f5691f8 | Macklemore Hourly Self-Improvement | lastDurationMs=66917
+- 947b5fa8-7cf3-46bb-8eba-b38b1e619c8d | Winnie Hourly Self-Improvement | lastDurationMs=132373
+- 9fea161a-d61d-4a1a-aa64-1ba7edd3f3c7 | Rosie Hourly Self-Improvement | lastDurationMs=102074
+- df142ef6-dba0-4829-b44d-ecb11eb7697a | Lenny Hourly Self-Improvement | lastDurationMs=108187
 - 54eaf645-2fc6-4c21-8a00-44a9e98a8a70 | QMD Chrome Extension Index Reset (3 AM daily) | lastDurationMs=129149
 - 241887d8-6b43-44f2-bbea-e8bb6736ee1f | Morning Trading Plan (Pre-Market) | lastDurationMs=73532
 - db9015c8-5d2a-462f-b4b4-545d41d9da79 | Daily JiraFlow Outreach (9 AM) | lastDurationMs=84995
@@ -42,9 +46,9 @@ Total uncommitted: 131 (agent-owned: 5)
 
 ## Endpoint
 - Base: https://api-production-86f5.up.railway.app/api/v1/memu
-✅ Health endpoint OK (http=200, latency=179ms)
-- Latency samples(ms): 179 136 238
-✅ memU latency within target (<250ms): 179ms
+✅ Health endpoint OK (http=200, latency=152ms)
+- Latency samples(ms): 152 132 209
+✅ memU latency within target (<250ms): 152ms
 ## Auth Contract
 ✅ Search endpoint enforces auth (http=401)
 ✅ Search-text endpoint enforces auth (http=401)

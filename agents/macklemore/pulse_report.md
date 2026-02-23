@@ -1,13 +1,13 @@
-# Pulse Check — 2026-02-23 00:03
+# Pulse Check — 2026-02-23 01:02
 
 ## Disk
 ✅ Root disk at 5%
 ## Memory
-Free pages: 144273
-Memory delta vs last run: -7543 pages
+Free pages: 45756
+Memory delta vs last run: -98517 pages
 ## Git
-Total uncommitted: 131 (agent-owned: 5)
-ℹ️  131 total changes (mostly non-agent files, likely Mike's WIP)
+Total uncommitted: 125 (agent-owned: 4)
+ℹ️  125 total changes (mostly non-agent files, likely Mike's WIP)
 ## EDrive
 ✅ EDrive mounted
 ## Railway
