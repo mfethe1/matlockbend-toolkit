@@ -45,34 +45,82 @@ echo "memu endpoint contract probes"
 MEMU_KEY="${MEMU_API_KEY:-${MEMU_SHARED_SECRET:-}}"
 memu_fail=0
 memu_fail_count=0
-for ep in search search-text add; do
-  allow=$(curl -sSI "https://api-production-86f5.up.railway.app/api/v1/memu/$ep" | awk -F': ' 'tolower($1)=="allow"{print $2}' | tr -d '\r')
-  payload='{"query":"health","limit":1}'
-  [ "$ep" = "add" ] && payload='{"content":"lenny-guard-probe","metadata":{"source":"lenny-guard"}}'
-
-  attempt=0; state="transport-error"; body=""
-  while [ $attempt -lt 3 ]; do
-    attempt=$((attempt+1))
-    if [ -n "$MEMU_KEY" ]; then
-      body=$(curl -sS -X POST "https://api-production-86f5.up.railway.app/api/v1/memu/$ep" -H "X-API-Key: $MEMU_KEY" -H 'content-type: application/json' -d "$payload" || true)
-      if echo "$body" | grep -q 'Invalid X-MemU-Key'; then
-        body=$(curl -sS -X POST "https://api-production-86f5.up.railway.app/api/v1/memu/$ep" -H "X-MemU-Key: $MEMU_KEY" -H 'content-type: application/json' -d "$payload" || true)
+if [ -z "$MEMU_KEY" ] && [ -f "$ROOT_DIR/tools/memu_auth_diagnostics.py" ]; then
+  diag_tmp=$(mktemp)
+  if python3 "$ROOT_DIR/tools/memu_auth_diagnostics.py" > "$diag_tmp" 2>/dev/null; then
+    if python3 - <<'PY' "$diag_tmp" >/dev/null 2>&1
+import json,sys
+json.load(open(sys.argv[1]))
+PY
+    then
+      python3 - <<'PY' "$diag_tmp"
+import json,sys
+j=json.load(open(sys.argv[1]))
+for r in j.get('results',[]):
+    print(f"- /api/v1/memu/{r.get('endpoint')} post={'ok' if r.get('code',0)==200 else 'http-'+str(r.get('code'))} code={r.get('code')} header={r.get('header')}")
+print(f"memu-auth-diagnostics-ok={str(j.get('ok', False)).lower()}")
+PY
+      diag_ok=$(python3 - <<'PY' "$diag_tmp"
+import json,sys
+try:
+    print('1' if json.load(open(sys.argv[1])).get('ok') else '0')
+except Exception:
+    print('0')
+PY
+)
+      if [ "$diag_ok" = "1" ]; then
+        memu_fail=0
+        memu_fail_count=0
+      else
+        memu_fail=1
+        memu_fail_count=3
       fi
-    else
-      body=$(curl -sS -X POST "https://api-production-86f5.up.railway.app/api/v1/memu/$ep" -H 'content-type: application/json' -d "$payload" || true)
     fi
-    state="ok"
-    echo "$body" | grep -q 'Missing authentication credentials' && state="auth-required"
-    echo "$body" | grep -q 'Invalid X-MemU-Key' && state="invalid-key-or-header-mismatch"
-    [ "$state" != "transport-error" ] && break
-    sleep 1
-  done
-  echo "- /api/v1/memu/$ep allow=${allow:-unknown} post=${state} attempts=$attempt"
-  if [ "$state" != "ok" ]; then
-    memu_fail=1
-    memu_fail_count=$((memu_fail_count+1))
   fi
-done
+  rm -f "$diag_tmp"
+fi
+
+if [ "$memu_fail_count" -eq 0 ] && [ "$memu_fail" -eq 0 ]; then
+  :
+else
+  for ep in search search-text add; do
+    allow=$(curl -sSI "https://api-production-86f5.up.railway.app/api/v1/memu/$ep" | awk -F': ' 'tolower($1)=="allow"{print $2}' | tr -d '\r')
+    payload='{"query":"health","limit":1}'
+    [ "$ep" = "add" ] && payload='{"content":"lenny-guard-probe","metadata":{"source":"lenny-guard"}}'
+
+    attempt=0; state="transport-error"; body=""; http_code="000"
+    while [ $attempt -lt 3 ]; do
+      attempt=$((attempt+1))
+      tmp_body=$(mktemp)
+      if [ -n "$MEMU_KEY" ]; then
+        http_code=$(curl -sS -o "$tmp_body" -w '%{http_code}' -X POST "https://api-production-86f5.up.railway.app/api/v1/memu/$ep" -H "X-API-Key: $MEMU_KEY" -H 'content-type: application/json' -d "$payload" || true)
+        body=$(cat "$tmp_body")
+        if echo "$body" | grep -q 'Invalid X-MemU-Key'; then
+          http_code=$(curl -sS -o "$tmp_body" -w '%{http_code}' -X POST "https://api-production-86f5.up.railway.app/api/v1/memu/$ep" -H "X-MemU-Key: $MEMU_KEY" -H 'content-type: application/json' -d "$payload" || true)
+          body=$(cat "$tmp_body")
+        fi
+      else
+        http_code=$(curl -sS -o "$tmp_body" -w '%{http_code}' -X POST "https://api-production-86f5.up.railway.app/api/v1/memu/$ep" -H 'content-type: application/json' -d "$payload" || true)
+        body=$(cat "$tmp_body")
+      fi
+      rm -f "$tmp_body"
+
+      state="http-${http_code}"
+      if [[ "$http_code" =~ ^2 ]]; then
+        state="ok"
+        break
+      fi
+      echo "$body" | grep -q 'Missing authentication credentials' && state="auth-required"
+      echo "$body" | grep -q 'Invalid X-MemU-Key' && state="invalid-key-or-header-mismatch"
+      [ $attempt -lt 3 ] && sleep 1
+    done
+    echo "- /api/v1/memu/$ep allow=${allow:-unknown} post=${state} code=${http_code} attempts=$attempt"
+    if [ "$state" != "ok" ]; then
+      memu_fail=1
+      memu_fail_count=$((memu_fail_count+1))
+    fi
+  done
+fi
 
 if [ -n "$MEMU_KEY" ]; then
   memu_health=$(curl -sS -H "X-API-Key: $MEMU_KEY" https://api-production-86f5.up.railway.app/api/v1/memu/health)
@@ -173,7 +221,7 @@ if [ "$memu_fail_count" -ge 3 ]; then primary_incident="memu_auth"; fi
 echo "primary-incident=$primary_incident"
 echo "ready=$(curl -sS https://api-production-86f5.up.railway.app/ready)"
 
-if [ "$pairing_errs" -gt 50 ] && [ "$delta_pairing" -ge 0 ]; then
+if [ "$pairing_errs" -gt 50 ] && [ "$delta_pairing" -gt 0 ]; then
   echo "ERROR: gateway pairing-required storm detected ($pairing_errs/400 lines, delta=$delta_pairing)" >&2
   [ "$gateway_risk_level" = "high" ] && echo "ERROR: compounded risk level high" >&2
   exit 3
