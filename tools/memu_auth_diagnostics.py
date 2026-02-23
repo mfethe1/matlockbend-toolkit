@@ -8,7 +8,6 @@ import subprocess
 import time
 from pathlib import Path
 import urllib.error
-import urllib.parse
 import urllib.request
 
 BASE = os.getenv("MEMU_BASE_URL", "https://api-production-86f5.up.railway.app").rstrip("/") + "/api/v1/memu"
@@ -83,15 +82,18 @@ def _try_call(ep: str, header: str, key: str) -> tuple[int, str, str]:
     value = key if header != "Authorization" else f"Bearer {key}"
     headers = {header: value}
 
-    if ep == "search-text":
-        # Compatibility: some deployments expect query params, others accept JSON body.
-        query = urllib.parse.urlencode({"query": "health", "limit": 1})
-        url = f"{BASE}/{ep}?{query}"
-        return (*_request(url, method="POST", headers=headers), "query")
-
     url = f"{BASE}/{ep}"
     payload = PAYLOADS[ep]
-    return (*_request(url, method="POST", body=payload, headers=headers), "json")
+    code, snippet = _request(url, method="POST", body=payload, headers=headers)
+
+    # Backward compatibility: some older deployments may require query params for /search-text.
+    if ep == "search-text" and code == 422:
+        fallback_url = f"{BASE}/{ep}?query=health&limit=1"
+        fallback_code, fallback_snippet = _request(fallback_url, method="POST", headers=headers)
+        if 200 <= fallback_code < 300:
+            return fallback_code, fallback_snippet, "query-fallback"
+
+    return code, snippet, "json"
 
 
 def _retry_call(ep: str, header: str, key: str) -> tuple[int, str, int, str]:
