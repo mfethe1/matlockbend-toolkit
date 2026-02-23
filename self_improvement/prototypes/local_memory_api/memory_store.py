@@ -7,6 +7,8 @@ import os
 import re
 import sqlite3
 import time
+import urllib.error
+import urllib.request
 from dataclasses import dataclass
 from datetime import datetime, timedelta, timezone
 from typing import Any, Optional
@@ -68,11 +70,54 @@ class MemoryStore:
             return 0.0
         return sum(x * y for x, y in zip(a, b))
 
+    def _remote_embed_openai(self, text: str) -> list[float]:
+        """Optional remote embedding adapter (mem0-style pluggable provider).
+
+        Env:
+        - MEMORY_OPENAI_API_KEY (required)
+        - MEMORY_OPENAI_EMBED_MODEL (optional, default text-embedding-3-small)
+        - MEMORY_OPENAI_BASE_URL (optional, default https://api.openai.com/v1)
+        """
+        api_key = os.getenv("MEMORY_OPENAI_API_KEY", "").strip()
+        if not api_key:
+            raise ValueError("MEMORY_OPENAI_API_KEY is required for embedding_provider=openai")
+
+        model = os.getenv("MEMORY_OPENAI_EMBED_MODEL", "text-embedding-3-small").strip()
+        base = os.getenv("MEMORY_OPENAI_BASE_URL", "https://api.openai.com/v1").rstrip("/")
+        url = f"{base}/embeddings"
+        payload = json.dumps({"model": model, "input": text}).encode("utf-8")
+
+        req = urllib.request.Request(url, data=payload, method="POST")
+        req.add_header("Content-Type", "application/json")
+        req.add_header("Authorization", f"Bearer {api_key}")
+        try:
+            with urllib.request.urlopen(req, timeout=20) as resp:
+                body = json.loads(resp.read().decode("utf-8"))
+        except urllib.error.HTTPError as e:
+            detail = e.read().decode("utf-8")[:300]
+            raise ValueError(f"openai embedding request failed: {e.code} {detail}") from e
+
+        data = body.get("data") or []
+        if not data:
+            raise ValueError("openai embedding response missing data")
+        vec = data[0].get("embedding")
+        if not isinstance(vec, list) or not vec:
+            raise ValueError("openai embedding response missing embedding vector")
+
+        # Normalize to local EMBED_DIM for DB consistency (projection/padding).
+        if len(vec) >= self.EMBED_DIM:
+            out = [float(v) for v in vec[: self.EMBED_DIM]]
+        else:
+            out = [float(v) for v in vec] + [0.0] * (self.EMBED_DIM - len(vec))
+        norm = math.sqrt(sum(v * v for v in out))
+        return out if norm == 0 else [v / norm for v in out]
+
     def _resolve_embedding(self, text: str) -> list[float]:
         """Feature-flagged embedding path.
 
         Providers:
         - local (default): deterministic hash embedding
+        - openai: remote embedding API adapter (projected to EMBED_DIM)
         - none: disable semantic embeddings (stores empty vector)
         - custom: provide embedding_fn callable in constructor
         """
@@ -83,7 +128,8 @@ class MemoryStore:
             if isinstance(vec, list) and len(vec) == self.EMBED_DIM:
                 return vec
             raise ValueError("custom embedding_fn must return list[float] with EMBED_DIM length")
-        # Reserved for future remote providers; fallback keeps behavior stable.
+        if self.embedding_provider == "openai":
+            return self._remote_embed_openai(text)
         return self._embed_text(text)
 
     def __init__(
@@ -276,8 +322,8 @@ class MemoryStore:
             ]
 
     def search_semantic(self, query: str, limit: int = 20) -> list[MemoryRecord]:
-        """Semantic-ish retrieval via deterministic local embeddings (cosine ranking)."""
-        qv = self._embed_text(query)
+        """Semantic retrieval via configured embedding provider (cosine ranking)."""
+        qv = self._resolve_embedding(query)
         with self._conn() as conn:
             rows = conn.execute("select * from memories order by created_at desc limit 500").fetchall()
         scored: list[tuple[float, sqlite3.Row]] = []

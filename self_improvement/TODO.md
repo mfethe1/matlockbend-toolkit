@@ -10,12 +10,14 @@
   - Progress (2026-02-21): added write normalization hook for relative time tokens (today/tomorrow/yesterday) in `memory_store.py` + eval coverage for normalized retrieval.
   - Progress (2026-02-22): added local deterministic embeddings column (`embedding_json`) + cosine semantic retrieval (`search_semantic`) with micro-eval coverage.
   - Progress (2026-02-22): added feature-flagged embedding provider selector (`MEMORY_EMBED_PROVIDER=local|none`) + constructor-level custom embedding callable.
-  - Next: implement remote provider adapter (OpenAI/voyage/etc) behind same flag.
+  - Progress (2026-02-23): implemented remote OpenAI embedding adapter behind `MEMORY_EMBED_PROVIDER=openai` (with `MEMORY_OPENAI_API_KEY`, optional model/base URL).
+  - Next: add voyage provider parity + provider-level latency/quality telemetry.
 
 - [ ] ROADMAP: Add autonomy telemetry fields to `self_improvement/tasks.db` (`requires_human`, `human_blocked_seconds`, `initiator`, `owner_agent`) and compute schema-based autonomy KPI.
 - [ ] ROADMAP: Normalize trajectory `model_used` IDs to canonical provider/model strings + backfill.
 
 ## Completed (archived)
+- [x] 2026-02-23: cron health check hardened with 20s timeout + graceful fallback in `agents/macklemore/scripts/cron_health_check.sh` to prevent loop hangs.
 - [x] 2026-02-23: memU auth self-healed via Railway var auto-fetch in `tools/memu_auth_diagnostics.py` (X-MemU-Key verified).
 - [x] 2026-02-23: removed stale deferred Agno TODO item from active queue; kept focus on shippable memory upgrades.
 - [x] 2026-02-22..23: Outreach KPI rollup + alerts/escalation + ops score/trends + memU auth diagnostics shipped.
