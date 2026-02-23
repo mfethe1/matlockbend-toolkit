@@ -112,6 +112,9 @@ probe_auth_contract() {
   local code="000"
   local tmp="$TMP_DIR/auth_probe_${RANDOM}.json"
   local body=""
+  local invalid_code="000"
+  local invalid_body=""
+  local invalid_tmp="$TMP_DIR/auth_probe_invalid_${RANDOM}.json"
 
   for attempt in 1 2 3; do
     code=$(post_json_code "$url" "$payload" "$tmp")
@@ -133,12 +136,28 @@ probe_auth_contract() {
     sleep "$attempt"
   done
 
+  # If unauthenticated probe is rate-limited, run an explicit invalid-key probe to still verify auth contract.
+  if [ "$code" = "429" ] || { [ "$code" = "500" ] && echo "$body" | grep -qi 'rate limit exceeded'; }; then
+    invalid_code=$(post_json_code "$url" "$payload" "$invalid_tmp" "invalid-health-probe-key" "x-memu-key")
+    invalid_body=$(cat "$invalid_tmp" 2>/dev/null || true)
+
+    # Some deployments expect Authorization bearer instead of X-MemU-Key.
+    if ! { [ "$invalid_code" = "401" ] || [ "$invalid_code" = "403" ] || { [ "$invalid_code" = "500" ] && echo "$invalid_body" | grep -qi 'invalid x-memu-key\|invalid memu api key\|invalid token\|unauthorized'; }; }; then
+      invalid_code=$(post_json_code "$url" "$payload" "$invalid_tmp" "invalid-health-probe-key" "bearer")
+      invalid_body=$(cat "$invalid_tmp" 2>/dev/null || true)
+    fi
+  fi
+
   if [ "$code" = "401" ] || [ "$code" = "403" ]; then
     echo "✅ ${label} enforces auth (http=${code})" >> "$REPORT_FILE"
   elif [ "$code" = "200" ]; then
     echo "⚠️  ${label} allowed unauthenticated access (http=200)" >> "$REPORT_FILE"
+  elif [ "$code" = "429" ] && { [ "$invalid_code" = "401" ] || [ "$invalid_code" = "403" ] || { [ "$invalid_code" = "500" ] && echo "$invalid_body" | grep -qi 'invalid x-memu-key\|invalid memu api key\|invalid token\|unauthorized'; }; }; then
+    echo "✅ ${label} enforces auth (rate-limited unauth probe; invalid-key probe denied http=${invalid_code})" >> "$REPORT_FILE"
   elif [ "$code" = "429" ]; then
     echo "⚠️  ${label} probe rate-limited (http=429); auth contract inconclusive" >> "$REPORT_FILE"
+  elif [ "$code" = "500" ] && echo "$body" | grep -qi 'rate limit exceeded' && { [ "$invalid_code" = "401" ] || [ "$invalid_code" = "403" ] || { [ "$invalid_code" = "500" ] && echo "$invalid_body" | grep -qi 'invalid x-memu-key\|invalid memu api key\|invalid token\|unauthorized'; }; }; then
+    echo "✅ ${label} enforces auth (wrapped 500/429 on unauth probe; invalid-key probe denied http=${invalid_code})" >> "$REPORT_FILE"
   elif [ "$code" = "500" ] && echo "$body" | grep -qi 'rate limit exceeded'; then
     echo "⚠️  ${label} probe hit upstream rate limit (wrapped http=500/429); auth contract inconclusive" >> "$REPORT_FILE"
   elif [ "$code" = "500" ] && echo "$body" | grep -qi 'invalid x-memu-key\|invalid memu api key'; then
