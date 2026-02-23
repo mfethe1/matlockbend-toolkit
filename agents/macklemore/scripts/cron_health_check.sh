@@ -17,7 +17,9 @@ fi
 
 python3 - "$CRON_FILE" "$REPORT_FILE" <<'PY'
 import json, re, sys, time
+from collections import Counter
 from pathlib import Path
+
 cron_file, report = sys.argv[1], sys.argv[2]
 now = int(time.time() * 1000)
 gateway_log = Path.home() / ".openclaw" / "logs" / "gateway.err.log"
@@ -84,6 +86,13 @@ if changed:
 mem_quota_hits = 0
 delivery_budget_hits = 0
 telegram_chat_not_found_hits = 0
+chat_not_found_targets = Counter()
+delivery_budget_jobs = Counter()
+
+chat_id_re = re.compile(r"chat_id=([^\)\s]+)")
+input_re = re.compile(r'Input was: "([^"]+)"')
+run_re = re.compile(r"run\s+([0-9a-f-]{36})")
+
 if gateway_log.exists():
     try:
         lines = gateway_log.read_text(errors="ignore").splitlines()[-2000:]
@@ -93,8 +102,23 @@ if gateway_log.exists():
                 mem_quota_hits += 1
             if "recovery time budget exceeded" in low:
                 delivery_budget_hits += 1
+                mrun = run_re.search(line)
+                if mrun:
+                    delivery_budget_jobs[mrun.group(1)] += 1
             if "chat not found" in low:
                 telegram_chat_not_found_hits += 1
+                cid = chat_id_re.search(line)
+                inp = input_re.search(line)
+                if cid:
+                    chat_not_found_targets[cid.group(1)] += 1
+                elif inp:
+                    chat_not_found_targets[inp.group(1)] += 1
+                else:
+                    # fallback for lines with @heartbeat but no chat_id token
+                    for token in ["@heartbeat", "heartbeat"]:
+                        if token in low:
+                            chat_not_found_targets[token] += 1
+                            break
     except Exception:
         pass
 
@@ -109,6 +133,17 @@ with open(report, "a") as out:
     out.write(f"- gateway_embeddings_quota_errors(last2k): {mem_quota_hits}\n")
     out.write(f"- gateway_delivery_recovery_budget_exceeded(last2k): {delivery_budget_hits}\n")
     out.write(f"- gateway_telegram_chat_not_found(last2k): {telegram_chat_not_found_hits}\n")
+
+    if chat_not_found_targets:
+        out.write("## Top chat_not_found targets\n")
+        for target, count in chat_not_found_targets.most_common(5):
+            out.write(f"- {target}: {count}\n")
+
+    if delivery_budget_jobs:
+        out.write("## Top delivery-budget-exceeded runs\n")
+        for run_id, count in delivery_budget_jobs.most_common(5):
+            out.write(f"- run {run_id}: {count}\n")
+
     if issues:
         out.write("## Issues\n")
         for jid, name, status, ce, stale, never_ran in issues[:20]:
