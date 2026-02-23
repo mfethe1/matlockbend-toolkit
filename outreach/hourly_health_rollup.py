@@ -21,6 +21,8 @@ STEPS = [
     ['python3', 'outreach/alert_escalation_check.py'],
     ['python3', 'tools/memu_auth_diagnostics.py'],
     ['python3', 'outreach/ops_scorecard.py'],
+    ['python3', 'outreach/append_ops_score_history.py'],
+    ['python3', 'outreach/ops_score_trend.py'],
 ]
 
 
@@ -55,6 +57,8 @@ def main() -> None:
     memu_diag = json.loads(memu_diag_path.read_text()) if memu_diag_path.exists() else {}
     ops_path = ROOT / 'outreach' / 'ops_scorecard.json'
     ops = json.loads(ops_path.read_text()) if ops_path.exists() else {}
+    ops_trend_path = ROOT / 'outreach' / 'ops_score_trend.json'
+    ops_trend = json.loads(ops_trend_path.read_text()) if ops_trend_path.exists() else {}
 
     payload = {
         'generated_at': datetime.now(timezone.utc).isoformat(),
@@ -74,6 +78,8 @@ def main() -> None:
             'memu_auth_ok': memu_diag.get('ok', False),
             'ops_score': ops.get('score', None),
             'ops_band': ops.get('band', 'unknown'),
+            'ops_score_trend': ops_trend.get('trend', 'unknown'),
+            'ops_score_delta': ops_trend.get('delta', None),
         },
     }
     OUT.write_text(json.dumps(payload, indent=2))
@@ -94,6 +100,7 @@ def main() -> None:
         f"- Escalation reason: {payload['summary']['escalation_reason']}",
         f"- memU auth ok: {payload['summary']['memu_auth_ok']}",
         f"- Ops score: {payload['summary']['ops_score']} ({payload['summary']['ops_band']})",
+        f"- Ops score trend: {payload['summary']['ops_score_trend']} (delta={payload['summary']['ops_score_delta']})",
         '',
         '## Step Results',
     ]
