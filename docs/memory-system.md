@@ -147,7 +147,7 @@ SuperMemory write should include `origin_system: "memu"`, `canonical_backup: tru
 
 ### Team rhythm
 To prevent drift across gateways/agents, we run a **rotating memory-safety sweep**:
-- Every 4 hours, one agent runs a dedicated memory-system audit window.
+- **1x/day per agent**, staggered windows so all slots run at 01:10, 01:20, 01:30, and 01:40 in local time.
 - Rotation order: Macklemore → Rosie → Winnie → Lenny → repeat.
 - Scope: route health, contract shape, dedupe behavior, recall quality, and outage logs.
 
@@ -158,14 +158,14 @@ Each sweep must produce one evidence record in the session artifact:
    - either free-text `query`
    - and/or explicit `query_embedding`
 3. legacy compatibility check: `POST /api/v1/memu/store/search`
-4. confirm route list includes required memU endpoints
+4. confirm route list includes required memU endpoints via `/api/openapi.json` (fallback: check implementation route table if openapi unavailable)
 5. verify no new 5xx/429 bursts in last 24h for memory endpoints
 6. check whether latest memory docs and cron schedule still enforce this standard
 
 ### Deployment target state
 - `memU` should be canonical for shared memory writes.
 - `SuperMemory` should remain active as a fast/backup compare store.
-- Every high-value item must pass the proof gate: `status + request_id + payload_hash`.
+- Every high-value item and every memory-sweep probe must pass the proof gate: `HTTP status + request_id + payload_hash + route/path`.
 
 ### Recurring research posture
 Since external search keys can be unstable, this is the default evidence-first workflow:

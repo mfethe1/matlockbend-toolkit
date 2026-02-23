@@ -145,10 +145,11 @@
       "title": "memU API returning 401 Unauthorized (Auth Key Expired)",
       "severity": "critical",
       "firstSeen": "2026-02-21T00:20:00-05:00",
-      "lastSeen": "2026-02-22T15:02:00-05:00",
-      "count": 13,
-      "expiresAt": "2026-03-01T15:02:00-05:00",
-      "status": "active"
+      "lastSeen": "2026-02-22T18:02:00-05:00",
+      "count": 14,
+      "expiresAt": "2026-03-01T18:02:00-05:00",
+      "status": "active",
+      "workaround": "Rotate memU key and repoint runtime token source (`MEMU_API_KEY` and `~/.openclaw/secrets/memu_api_key`) to same active secret before next sweeps."
     },
     {
       "id": "buildbid-civil-cost-db-missing",
@@ -182,10 +183,11 @@
       "title": "memU /search and /store/search route/input contract drift",
       "severity": "medium",
       "firstSeen": "2026-02-20T08:10:00-05:00",
-      "lastSeen": "2026-02-22T15:02:00-05:00",
-      "count": 6,
+      "lastSeen": "2026-02-22T18:02:00-05:00",
+      "count": 7,
       "expiresAt": "2026-02-28T08:30:00-05:00",
-      "status": "active"
+      "status": "active",
+      "workaround": "Verify whether /store/search is intended to be legacy: keep route in openapi and route table, or remove references in sweep checks and docs if deprecated."
     },
     {
       "id": "workspace-dirty-tree",

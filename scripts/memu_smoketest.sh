@@ -16,15 +16,25 @@ http_call() {
   shift 2
   local header_cmd=("$@")
   local out=/tmp/memu_probe.json
-  local code
+  local headers=/tmp/memu_probe.headers
+  local code request_id payload_hash
+  local payload=""
 
   if [ "${header_cmd[0]:-}" = "--no-body" ]; then
-    code=$(curl -sS -o "$out" -w "%{http_code}" -m 20 "${header_cmd[@]:1}" "$url" || true)
+    code=$(curl -sS -D "$headers" -o "$out" -w "%{http_code}" -m 20 "${header_cmd[@]:1}" "$url" || true)
   else
-    code=$(curl -sS -o "$out" -w "%{http_code}" -m 20 -H 'Content-Type: application/json' -d "${header_cmd[0]}" "${header_cmd[@]:1}" "$url" || true)
+    payload="${header_cmd[0]}"
+    code=$(curl -sS -D "$headers" -o "$out" -w "%{http_code}" -m 20 -H 'Content-Type: application/json' -d "$payload" "${header_cmd[@]:1}" "$url" || true)
   fi
 
-  printf "%s %s => %s\n" "$method" "$url" "$code"
+  request_id=$(tr -d '\r' < "$headers" | grep -i '^x-request-id:' | head -1 | sed 's/^x-request-id:[[:space:]]*//I')
+  payload_hash="${payload:-none}"
+  if [ "$payload" != "" ]; then
+    payload_hash=$(printf '%s' "$payload" | sha256sum | awk '{print $1}')
+  else
+    payload_hash=""
+  fi
+  printf "%s %s => status=%s request_id=%s payload_hash=%s\n" "$method" "$url" "$code" "${request_id:-unknown}" "${payload_hash:-none}"
   sed -n '1,3p' "$out" || true
   echo
 }
