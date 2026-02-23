@@ -57,7 +57,13 @@ PY
 import json,sys
 j=json.load(open(sys.argv[1]))
 for r in j.get('results',[]):
-    print(f"- /api/v1/memu/{r.get('endpoint')} post={'ok' if r.get('code',0)==200 else 'http-'+str(r.get('code'))} code={r.get('code')} header={r.get('header')}")
+    ep = r.get('endpoint')
+    if r.get('skipped'):
+        print(f"- /api/v1/memu/{ep} post=skipped reason={r.get('reason')}")
+        continue
+    code = r.get('code')
+    state = 'ok' if code == 200 else f"http-{code}"
+    print(f"- /api/v1/memu/{ep} post={state} code={code} header={r.get('header')}")
 print(f"memu-auth-diagnostics-ok={str(j.get('ok', False)).lower()}")
 PY
       diag_ok=$(python3 - <<'PY' "$diag_tmp"
