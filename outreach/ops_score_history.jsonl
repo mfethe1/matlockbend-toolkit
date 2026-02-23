@@ -1,2 +1,4 @@
 {"ts": "2026-02-23T01:30:47.068281+00:00", "score": 0, "band": "RED", "inputs": {"followups_due": 5.0, "reply_rate": 0.0, "high_risk_ratio": 1.0, "alert_count": 3.0, "memu_auth_ok": false, "trend": "flat"}}
 {"ts": "2026-02-23T02:30:14.670762+00:00", "score": 0, "band": "RED", "inputs": {"followups_due": 5.0, "reply_rate": 0.0, "high_risk_ratio": 1.0, "alert_count": 3.0, "memu_auth_ok": false, "trend": "flat"}}
+{"ts": "2026-02-23T03:30:12.133380+00:00", "score": 0, "band": "RED", "inputs": {"followups_due": 5.0, "reply_rate": 0.0, "high_risk_ratio": 1.0, "alert_count": 3.0, "memu_auth_ok": false, "trend": "flat"}}
+{"ts": "2026-02-23T03:30:44.125071+00:00", "score": 0, "band": "RED", "inputs": {"followups_due": 5.0, "reply_rate": 0.0, "high_risk_ratio": 1.0, "alert_count": 3.0, "memu_auth_ok": false, "trend": "flat"}}

@@ -30,3 +30,4 @@
 - [x] DONE (2026-02-22): Auto-generate follow-up execution queue via `outreach/hourly_health_rollup.py` chain.
 - [x] DONE (2026-02-22): Added `outreach/ops_scorecard.py` and surfaced `ops_score`/`ops_band` in rollup summary.
 - [x] DONE (2026-02-22): Added ops score history + trend (`append_ops_score_history.py`, `ops_score_trend.py`) and exposed trend in rollup.
+- [x] DONE (2026-02-22): Split rollup status into `core_ok` vs external memU auth degradation (`DEGRADED` state).

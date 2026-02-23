@@ -40,6 +40,7 @@ def run_step(cmd: list[str]) -> dict:
 def main() -> None:
     results = [run_step(s) for s in STEPS]
     ok = all(r['ok'] for r in results)
+    core_ok = all(r['ok'] for r in results if 'memu_auth_diagnostics.py' not in r['cmd'])
 
     dash_path = ROOT / 'outreach' / 'growth_kpi_dashboard.json'
     dash = json.loads(dash_path.read_text()) if dash_path.exists() else {}
@@ -63,6 +64,7 @@ def main() -> None:
     payload = {
         'generated_at': datetime.now(timezone.utc).isoformat(),
         'ok': ok,
+        'core_ok': core_ok,
         'steps': results,
         'summary': {
             'health': outreach.get('health', 'unknown'),
@@ -84,10 +86,12 @@ def main() -> None:
     }
     OUT.write_text(json.dumps(payload, indent=2))
 
+    status_label = 'OK' if ok else ('DEGRADED' if core_ok else 'FAIL')
     lines = [
         '# Hourly Outreach Health Rollup',
         f"- Generated: {payload['generated_at']}",
-        f"- Status: {'OK' if ok else 'FAIL'}",
+        f"- Status: {status_label}",
+        f"- Core pipeline ok: {payload['core_ok']}",
         f"- Outreach health: {payload['summary']['health']}",
         f"- Pipeline risk: {payload['summary']['pipeline_risk']}",
         f"- Follow-ups due: {payload['summary']['followups_due']}",
@@ -110,7 +114,7 @@ def main() -> None:
 
     print(f'wrote={OUT}')
     print(f'wrote={OUT_MD}')
-    print(f"status={'OK' if ok else 'FAIL'} health={payload['summary']['health']} followups_due={payload['summary']['followups_due']}")
+    print(f"status={status_label} core_ok={core_ok} health={payload['summary']['health']} followups_due={payload['summary']['followups_due']}")
 
 
 if __name__ == '__main__':
