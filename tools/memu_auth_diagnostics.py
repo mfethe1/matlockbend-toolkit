@@ -3,47 +3,104 @@ from __future__ import annotations
 
 import json
 import os
+import re
 from pathlib import Path
-import urllib.request
 import urllib.error
+import urllib.request
 
-BASE = os.getenv('MEMU_BASE_URL', 'https://api-production-86f5.up.railway.app').rstrip('/') + '/api/v1/memu'
-KEY = os.getenv('MEMU_API_KEY', 'hEoq1voGJeKwppu89MVKwQhGDVPlN9ej7eUKCMmbke8')
+BASE = os.getenv("MEMU_BASE_URL", "https://api-production-86f5.up.railway.app").rstrip("/") + "/api/v1/memu"
+ENDPOINTS = ["search", "search-text", "add"]
+HEADERS = ["X-MemU-Key", "X-API-Key", "x-memu-key", "x-api-key", "Authorization"]
+PAYLOADS = {
+    "search": {"query": "health", "k": 1, "limit": 1},
+    "search-text": {"query": "health", "limit": 1},
+    "add": {
+        "text": "memu_auth_diagnostics healthcheck",
+        "metadata": {"agent": "rosie", "source": "tools/memu_auth_diagnostics.py"},
+    },
+}
 
-ENDPOINTS = ['search', 'search-text', 'add']
-HEADERS = ['X-MemU-Key', 'X-API-Key', 'x-api-key', 'Authorization']
-PAYLOAD = {"query": "health", "limit": 1, "text": "healthcheck"}
+
+def _load_key() -> tuple[str, str]:
+    env_key = os.getenv("MEMU_API_KEY", "").strip()
+    if env_key:
+        return env_key, "env:MEMU_API_KEY"
+
+    secrets = Path(__file__).resolve().parents[1] / "SECRETS.md"
+    if secrets.exists():
+        text = secrets.read_text(errors="ignore")
+        m = re.search(r"(?im)^\s*[-*]\s*\*\*memu[^\n:]*key[^\n:]*:\*\*\s*`([^`]+)`", text)
+        if m:
+            return m.group(1).strip(), "SECRETS.md"
+
+    fallback = "hEoq1voGJeKwppu89MVKwQhGDVPlN9ej7eUKCMmbke8"
+    return fallback, "fallback:legacy"
 
 
-def try_call(ep: str, header: str) -> tuple[int, str]:
-    url = f"{BASE}/{ep}"
-    body = json.dumps(PAYLOAD).encode('utf-8')
-    value = KEY if header != 'Authorization' else f"Bearer {KEY}"
-    req = urllib.request.Request(url, data=body, method='POST', headers={header: value, 'content-type': 'application/json'})
+def _request(url: str, method: str = "GET", body: dict | None = None, headers: dict | None = None) -> tuple[int, str]:
+    data = json.dumps(body).encode("utf-8") if body is not None else None
+    req = urllib.request.Request(url, data=data, method=method)
+    for k, v in (headers or {}).items():
+        req.add_header(k, v)
+    if body is not None:
+        req.add_header("content-type", "application/json")
     try:
-        with urllib.request.urlopen(req, timeout=20) as r:
-            txt = r.read().decode('utf-8')
-            return r.status, txt[:180]
+        with urllib.request.urlopen(req, timeout=20) as resp:
+            return resp.status, resp.read().decode("utf-8")[:240]
     except urllib.error.HTTPError as e:
-        txt = e.read().decode('utf-8')
-        return e.code, txt[:180]
+        return e.code, e.read().decode("utf-8")[:240]
+
+
+def _try_call(ep: str, header: str, key: str) -> tuple[int, str]:
+    url = f"{BASE}/{ep}"
+    payload = PAYLOADS[ep]
+    value = key if header != "Authorization" else f"Bearer {key}"
+    return _request(url, method="POST", body=payload, headers={header: value})
 
 
 def main() -> int:
+    key, key_source = _load_key()
     rows = []
-    ok = False
+    auth_ok = False
+
+    health_public_code, health_public_body = _request(f"{BASE}/health")
+    health_auth_code, health_auth_body = _request(
+        f"{BASE}/health", headers={"X-MemU-Key": key, "X-API-Key": key}
+    )
+
     for ep in ENDPOINTS:
         for h in HEADERS:
-            code, snippet = try_call(ep, h)
-            rows.append({'endpoint': ep, 'header': h, 'code': code, 'snippet': snippet})
+            code, snippet = _try_call(ep, h, key)
+            rows.append({"endpoint": ep, "header": h, "code": code, "snippet": snippet})
             if code == 200:
-                ok = True
-    payload = {'base': BASE, 'ok': ok, 'results': rows}
-    latest = Path(__file__).with_name('memu_auth_diagnostics_latest.json')
+                auth_ok = True
+
+    invalid_key_hits = sum(1 for r in rows if r["code"] == 401 and "Invalid X-MemU-Key" in r["snippet"])
+    auth_error = (not auth_ok) and invalid_key_hits == len(rows)
+
+    payload = {
+        "base": BASE,
+        "key_source": key_source,
+        "key_preview": f"{key[:4]}...{key[-4:]}" if key else "missing",
+        "health": {
+            "public": {"code": health_public_code, "snippet": health_public_body},
+            "with_key": {"code": health_auth_code, "snippet": health_auth_body},
+        },
+        "ok": auth_ok,
+        "auth_error": auth_error,
+        "results": rows,
+        "recommendation": (
+            "Rotate/fetch current MEMU_API_KEY from Railway service vars and export MEMU_API_KEY before running clients"
+            if auth_error
+            else "Auth accepted by at least one endpoint/header permutation"
+        ),
+    }
+
+    latest = Path(__file__).with_name("memu_auth_diagnostics_latest.json")
     latest.write_text(json.dumps(payload, indent=2))
     print(json.dumps(payload, indent=2))
-    return 0 if ok else 1
+    return 0 if auth_ok else 1
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     raise SystemExit(main())

@@ -1,6 +1,19 @@
 {
   "base": "https://api-production-86f5.up.railway.app/api/v1/memu",
+  "key_source": "fallback:legacy",
+  "key_preview": "hEoq...bke8",
+  "health": {
+    "public": {
+      "code": 200,
+      "snippet": "{\"ok\":true,\"db\":\"ok\",\"schema\":\"ok\",\"vector\":\"ok\",\"total_memories\":18}"
+    },
+    "with_key": {
+      "code": 200,
+      "snippet": "{\"ok\":true,\"db\":\"ok\",\"schema\":\"ok\",\"vector\":\"ok\",\"total_memories\":18}"
+    }
+  },
   "ok": false,
+  "auth_error": true,
   "results": [
     {
       "endpoint": "search",
@@ -16,6 +29,12 @@
     },
     {
       "endpoint": "search",
+      "header": "x-memu-key",
+      "code": 401,
+      "snippet": "{\"detail\":\"Invalid X-MemU-Key\"}"
+    },
+    {
+      "endpoint": "search",
       "header": "x-api-key",
       "code": 401,
       "snippet": "{\"detail\":\"Invalid X-MemU-Key\"}"
@@ -40,6 +59,12 @@
     },
     {
       "endpoint": "search-text",
+      "header": "x-memu-key",
+      "code": 401,
+      "snippet": "{\"detail\":\"Invalid X-MemU-Key\"}"
+    },
+    {
+      "endpoint": "search-text",
       "header": "x-api-key",
       "code": 401,
       "snippet": "{\"detail\":\"Invalid X-MemU-Key\"}"
@@ -64,6 +89,12 @@
     },
     {
       "endpoint": "add",
+      "header": "x-memu-key",
+      "code": 401,
+      "snippet": "{\"detail\":\"Invalid X-MemU-Key\"}"
+    },
+    {
+      "endpoint": "add",
       "header": "x-api-key",
       "code": 401,
       "snippet": "{\"detail\":\"Invalid X-MemU-Key\"}"
@@ -74,5 +105,6 @@
       "code": 401,
       "snippet": "{\"detail\":\"Invalid X-MemU-Key\"}"
     }
-  ]
+  ],
+  "recommendation": "Rotate/fetch current MEMU_API_KEY from Railway service vars and export MEMU_API_KEY before running clients"
 }

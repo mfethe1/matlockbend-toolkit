@@ -1,5 +1,5 @@
 # Growth KPI Dashboard
-- Generated: 2026-02-22T14:30:20.699092+00:00
+- Generated: 2026-02-23T05:30:41.875817+00:00
 - Outreach health: AT_RISK
 - Pipeline risk: HIGH
 - Total sent: 5

@@ -17,17 +17,5 @@
 
 - [ ] ROADMAP: Add autonomy telemetry fields to `self_improvement/tasks.db` (`requires_human`, `human_blocked_seconds`, `initiator`, `owner_agent`) and compute schema-based autonomy KPI.
 - [ ] ROADMAP: Normalize trajectory `model_used` IDs to canonical provider/model strings + backfill.
-- [x] DONE (2026-02-22): Wired outreach KPI scripts into `outreach/hourly_health_rollup.py` (single-pane hourly health + step status).
-- [x] DONE (2026-02-22): Added local memory benchmark gate (`benchmark_gate.py`) with lexical+semantic recall thresholds.
-- [x] DONE (2026-02-22): Extended memory benchmark harness with AR/TTL/LRU/CR-style scenarios in `benchmark_scenarios.py`.
-- [x] DONE (2026-02-22): Persist hourly outreach KPI snapshots to `outreach/kpi_history.jsonl` via rollup chain.
-- [x] DONE (2026-02-22): Added idempotent hourly guards to KPI/ops history appenders to prevent duplicate same-hour writes.
-- [x] DONE (2026-02-22): Added `outreach/health_alerts.py` and wired alert severity into hourly rollup summary.
-- [x] DONE (2026-02-22): Added escalation detector (`outreach/alert_escalation_check.py`) and surfaced `escalate` flag in rollup.
-- [x] DONE (2026-02-22): Added KPI trend summarizer (`outreach/kpi_trend_report.py`) over `kpi_history.jsonl` and wired trend into hourly rollup summary.
-- [ ] BLOCKER: Rotate/fetch active Railway memU API key (contract probe + header matrix diagnostics both failing with `Invalid X-MemU-Key`).
-- [x] DONE (2026-02-22): Added `tools/memu_auth_diagnostics.py` to test header/auth permutations across memU endpoints and auto-write latest diagnostics JSON.
-- [x] DONE (2026-02-22): Auto-generate follow-up execution queue via `outreach/hourly_health_rollup.py` chain.
-- [x] DONE (2026-02-22): Added `outreach/ops_scorecard.py` and surfaced `ops_score`/`ops_band` in rollup summary.
-- [x] DONE (2026-02-22): Added ops score history + trend (`append_ops_score_history.py`, `ops_score_trend.py`) and exposed trend in rollup.
-- [x] DONE (2026-02-22): Split rollup status into `core_ok` vs external memU auth degradation (`DEGRADED` state).
+- [ ] BLOCKER: Rotate/fetch active Railway memU API key (auth probe shows `/health`=200 while `/search|/search-text|/add` all return `Invalid X-MemU-Key`).
+- [x] DONE (2026-02-22..23): Outreach KPI rollup chain + alerts/escalation + ops score/trends + memU auth diagnostics are implemented and producing hourly artifacts.

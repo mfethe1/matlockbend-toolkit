@@ -1,5 +1,5 @@
 # Hourly Outreach Health Rollup
-- Generated: 2026-02-23T04:30:45.300899+00:00
+- Generated: 2026-02-23T05:30:44.261397+00:00
 - Status: DEGRADED
 - Core pipeline ok: True
 - Outreach health: AT_RISK

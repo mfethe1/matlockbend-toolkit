@@ -18,3 +18,4 @@
 {"ts": "2026-02-23T03:30:09.629975+00:00", "health": "AT_RISK", "pipeline_risk": "HIGH", "total_sent": 5, "followups_due": 5, "reply_rate": 0.0, "bounce_rate": 0.0, "x_slot": "morning"}
 {"ts": "2026-02-23T03:30:41.337056+00:00", "health": "AT_RISK", "pipeline_risk": "HIGH", "total_sent": 5, "followups_due": 5, "reply_rate": 0.0, "bounce_rate": 0.0, "x_slot": "morning"}
 {"ts": "2026-02-23T04:30:12.452930+00:00", "health": "AT_RISK", "pipeline_risk": "HIGH", "total_sent": 5, "followups_due": 5, "reply_rate": 0.0, "bounce_rate": 0.0, "x_slot": "morning"}
+{"ts": "2026-02-23T05:30:41.916395+00:00", "health": "AT_RISK", "pipeline_risk": "HIGH", "total_sent": 5, "followups_due": 5, "reply_rate": 0.0, "bounce_rate": 0.0, "x_slot": "morning"}
