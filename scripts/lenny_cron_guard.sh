@@ -226,7 +226,31 @@ primary_incident="none"
 [ "$pairing_errs" -gt 50 ] && primary_incident="gateway_pairing"
 if [ "$memu_fail_count" -ge 3 ]; then primary_incident="memu_auth"; fi
 echo "primary-incident=$primary_incident"
-echo "ready=$(curl -sS https://api-production-86f5.up.railway.app/ready)"
+ready_json=$(curl -sS https://api-production-86f5.up.railway.app/ready)
+echo "ready=$ready_json"
+readiness_state=$(python3 - <<'PY' "$ready_json"
+import json,sys
+raw=sys.argv[1]
+critical={"database","redis","jira"}
+try:
+    data=json.loads(raw)
+except Exception:
+    print("invalid-json")
+    raise SystemExit(0)
+checks=data.get("checks",{}) if isinstance(data,dict) else {}
+bad=[(k,v) for k,v in checks.items() if isinstance(v,str) and v not in ("healthy","ok","unknown")]
+if not bad:
+    print("ok")
+    raise SystemExit(0)
+critical_bad=[f"{k}:{v}" for k,v in bad if k in critical]
+noncritical_bad=[f"{k}:{v}" for k,v in bad if k not in critical]
+if critical_bad:
+    print("degraded-critical:"+",".join(sorted(critical_bad)))
+else:
+    print("degraded-noncritical:"+",".join(sorted(noncritical_bad)))
+PY
+)
+echo "readiness-state=$readiness_state"
 
 if [ "$pairing_errs" -gt 50 ] && [ "$delta_pairing" -gt 0 ]; then
   echo "ERROR: gateway pairing-required storm detected ($pairing_errs/400 lines, delta=$delta_pairing)" >&2
@@ -245,6 +269,18 @@ if [ "$mem_truncs" -gt 25 ] && [ "$delta_mem_truncs" -ge 0 ] && [ "$delta_mem_tr
 fi
 if [ "$mem_truncs" -gt 25 ] && [ "$delta_mem_truncs" -lt 0 ]; then
   echo "WARN: MEMORY.md truncation high but improving ($mem_truncs/400 lines, delta=$delta_mem_truncs)" >&2
+fi
+
+if [[ "$readiness_state" == degraded-critical:* ]]; then
+  echo "ERROR: backend readiness degraded ($readiness_state)" >&2
+  exit 5
+fi
+if [[ "$readiness_state" == degraded-noncritical:* ]]; then
+  echo "WARN: backend readiness degraded ($readiness_state)" >&2
+fi
+if [ "$readiness_state" = "invalid-json" ]; then
+  echo "ERROR: backend readiness returned invalid JSON" >&2
+  exit 6
 fi
 
 if [ "$memu_fail" -ne 0 ] && [ "$delta_memu_fails" -ge 0 ]; then
