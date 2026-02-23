@@ -1,9 +1,9 @@
-# Cron Health Check — 2026-02-22 23:03
+# Cron Health Check — 2026-02-23 00:02
 
 ## Summary
 - jobs_total: 24
 - jobs_with_issues: 0
-- avg_last_duration_ms: 35473
+- avg_last_duration_ms: 34845
 - p95_last_duration_ms: 129149
 - slow_jobs_over_60s: 4
 ## Slow Jobs
