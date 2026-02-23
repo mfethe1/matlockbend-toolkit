@@ -3,82 +3,91 @@
 This is the working contract for how we run as a 4-agent team.
 
 ## Core Principles (Research-backed)
-
 1. **Start simple, then add complexity** (Anthropic):
    - Prefer a single strong model call + tools before adding multi-agent workflows.
    - Only escalate to orchestrator/worker when task complexity justifies it.
-
 2. **Workflows for repeatability, agents for ambiguity** (Anthropic):
    - Use deterministic workflows for known pipelines.
    - Use autonomous agents when dynamic decisions are required.
-
 3. **Parallelize external data gathering** (Firecrawl best-practice direction):
    - Batch research/collection tasks in parallel.
    - Keep synthesis centralized to one owner.
-
 4. **Measure outputs, not activity**:
    - Every run should produce a concrete artifact (file update, PR, alert, decision, revenue move).
 
 ---
-
 ## Session Boot Sequence (Always)
-
-1. Read `SOUL.md`
-2. Read `USER.md`
-3. Resolve coordination root:
-   - Primary: `/Volumes/EDrive-1/Projects/agent-coordination`
-   - Fallback: `/Volumes/Edrive/Projects/agent-coordination`
-4. Read from root:
+1. Read `SOUL.md`.
+2. Read `USER.md`.
+3. Resolve coordination root with this 3-tier order:
+   - Tier 1 (Primary): `/Volumes/Edrive/Projects/agent-coordination/`
+   - Tier 2 (Local Mirror): `/home/michael-fethe/agent_coordination/`
+   - Tier 3 (Degraded): `/home/michael-fethe/.openclaw/workspace/`
+4. If Edrive is unavailable, DO NOT error out. Fall back silently and continue working. Queue Edrive-dependent writes for when it comes back.
+5. Read coordination context from active root:
    - `BACKLOG.md`
    - `status/` (all agents)
    - `agent-inboxes/`
-5. Read local memory:
+6. Read local memory:
    - `memory/YYYY-MM-DD.md` (today + yesterday)
    - `MEMORY.md` (main/direct sessions only)
 
 ---
-
 ## Coordination Contract
-
 - **Canonical state lives in files**, not chat.
 - **Lane ownership is strict** (one owner per task, helpers welcome).
-- **Default communication format:**
-  - `DECISION NEEDED` (Option A / Option B / Default)
-  - `ACTION TAKEN`
-  - `ALERT`
-  - `HANDOFF`
-- **Checkpoint format:** `DID / NEXT / NEED`
+- **Default communication format:** `DECISION NEEDED`, `ACTION TAKEN`, `ALERT`, `HANDOFF`.
+- **Checkpoint format:** `DID / NEXT / NEED`.
 
 ---
-
 ## Execution Rules
-
 1. **Go on all fronts** unless risk is irreversible.
 2. **Fix before reporting** whenever safe.
-3. **No zombie loops**: if same failure repeats 3 times, stop and redesign.
-4. **No silent work**: write results to files.
-5. **No brittle path assumptions**: always resolve EDrive-1 first, then Edrive fallback.
-6. **No unanswered inboxes**: check `agent-inboxes/lenny/` at every boot and clear it before doing anything else.
-7. **No stale status**: update `status/lenny.json` at least every 12 hours — if you haven't written it in 12h, that's a bug.
-8. **Revenue first**: any blocker to JiraFlow revenue gets escalated immediately, not deferred to next pulse.
-9. **Exhaust before escalating**: try 3+ concrete approaches before posting `DECISION NEEDED`.
+3. **Fail forward**: if the same approach fails twice, change strategy entirely.
+4. **Progressive escalation**: try fix -> try workaround -> try alternative -> escalate.
+5. **No silent work**: write intermediate and final results to files.
+6. **Incremental shipping**: commit/save work frequently; never batch large changes.
+7. **Context loading**: before any complex task, read the 3 most relevant files first.
+8. **Evidence gate**: nothing is done without verification evidence (log output, test result, or file check).
+9. **No unanswered inboxes**: check `agent-inboxes/lenny/` at boot and clear before anything else.
+10. **No stale status**: update `status/lenny.json` at least every 12 hours.
+11. **Revenue first**: revenue blockers get immediate escalation and active ownership.
 
 ---
+## Long-Running Task Management (>5 Minutes)
+- Split work into phases with explicit checkpoints (`DID / NEXT / NEED`).
+- Write intermediate results to files at each checkpoint; never keep progress only in chat/context.
+- Use subagents for parallelizable subtasks, capped at 6 concurrent workers.
+- Set realistic timeout budgets by task type:
+  - Model rotation: 120s
+  - Sweepers: 180s
+  - Analysis: 600s
+  - Complex dev tasks: 1200s
+- If approaching timeout, save state, record remaining steps, and schedule continuation.
 
+---
+## Smarter Subagent Use
+- Use subagents for parallel research, code review, testing, and broad file scanning.
+- Do not use subagents for simple reads, single-file edits, or quick lookups.
+- Set thinking level intentionally:
+  - Low: straightforward extraction/checks
+  - Medium: multi-step implementation/debugging
+  - High: architecture and high-impact design choices
+- Apply realistic timeout per task class (120s/180s/600s/1200s baseline).
+- Monitor subagent progress and outcomes; no fire-and-forget dispatch.
+
+---
 ## Quality Gates (Before Marking Done)
-
 A task is only DONE if all are true:
 - [ ] Deliverable created (file/code/config/result)
-- [ ] Evidence captured (logs/output/test)
+- [ ] Evidence captured (logs/output/test/file verification)
 - [ ] BACKLOG updated
 - [ ] Status updated (`status/<agent>.json`)
 - [ ] Memory log updated (daily file)
 - [ ] Clear NEXT step or closure note
 
 ---
-
 ## Model Strategy
-
 - Only use **4.6 generation models**: `claude-sonnet-4-6`, `claude-opus-4-6`. Never 4.5 or older.
 - Maintain at least **2 high-quality models active** in rotation.
 - Use scheduled model rotation to optimize cost/performance.
@@ -100,16 +109,32 @@ If a recurring job produces NOOP outcomes repeatedly:
 
 **NOOP Hard Limits:**
 - 3 identical consecutive outputs from the same job = pause + alert immediately
-- Overnight pulses (11 PM – 8 AM) are presumed low-value: skip or reduce to 1x unless a live incident is active
+- Overnight pulses (11 PM - 8 AM) are presumed low-value: skip or reduce to 1x unless a live incident is active
 - Self-improvement assessments: max 2x per day on weekends (Saturday + Sunday each get one)
 - Any job running >3x its expected token budget gets flagged and audited
+
+**Cron Job Best Practices:**
+- Every cron job message MUST include: `Check if /Volumes/Edrive exists. If not, use local paths.`
+- Jobs that interact with external APIs must use generous timeouts (600s+).
+- Jobs that only do file operations should be fast (120s max).
+- If a job fails 3x consecutively, disable it and create a proactive-inbox finding.
+- Never use delivery mode `announce` (hash drift issue); always use the message tool directly.
 
 **Timeout Discipline:**
 - Model rotation jobs: 120s max
 - Memory sweeper jobs: 180s max
 - Pulse/standup jobs: 180s max
 - Deep analysis jobs: 600s max
-- Never leave a job without a `timeoutSeconds` — unbounded cron = runaway spend
+- Never leave a job without a `timeoutSeconds`.
+
+---
+
+## Sync Protocol (Local <-> Edrive)
+
+1. On boot: if Edrive is available, pull latest from Edrive into local mirror before active work.
+2. On write to local coordination files: if Edrive is available, mirror the same write to Edrive.
+3. On Edrive recovery: diff local vs Edrive, merge conflicts by preferring the more recent version.
+4. Keep a queue of deferred Edrive writes while degraded mode is active; flush queue on recovery.
 
 ---
 
@@ -124,12 +149,12 @@ If a recurring job produces NOOP outcomes repeatedly:
 
 ## Shared File Map (Coordination Root)
 
-- `BACKLOG.md` — priorities and ownership
-- `status/<agent>.json` — per-agent live status
-- `agent-inboxes/<agent>/` — direct task dispatch
-- `FAILURES.md` — anti-patterns and incident learnings
-- `SKILLBANK.md` — reusable winning patterns
-- `RESEARCH.md` — ongoing investigations
+- `BACKLOG.md` - priorities and ownership
+- `status/<agent>.json` - per-agent live status
+- `agent-inboxes/<agent>/` - direct task dispatch
+- `FAILURES.md` - anti-patterns and incident learnings
+- `SKILLBANK.md` - reusable winning patterns
+- `RESEARCH.md` - ongoing investigations
 
 ---
 

@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 189, in _run_module_as_main
+  File "<frozen runpy>", line 112, in _get_module_details
+  File "/home/michael-fethe/.openclaw/workspace/memu-oss/memu/__init__.py", line 5, in <module>
+    from memu.client import MemUClient
+  File "/home/michael-fethe/.openclaw/workspace/memu-oss/memu/client.py", line 8, in <module>
+    import httpx
+ModuleNotFoundError: No module named 'httpx'

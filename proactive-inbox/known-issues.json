@@ -194,9 +194,100 @@
       "title": "Dirty working tree in /home/michael-fethe/.openclaw/workspace/",
       "severity": "medium",
       "firstSeen": "2026-02-22T11:00:00-05:00",
-      "lastSeen": "2026-02-22T11:00:00-05:00",
-      "count": 1,
+      "lastSeen": "2026-02-23T11:00:00-05:00",
+      "count": 2,
       "expiresAt": "2026-03-01T11:00:00-05:00"
+    },
+    {
+      "id": "jiraflow-credentials-expired",
+      "title": "JiraFlow outreach blocked by expired JIRAFLOW_API_KEY and RAILWAY_TOKEN",
+      "severity": "high",
+      "firstSeen": "2026-02-23T10:30:00-05:00",
+      "lastSeen": "2026-02-23T10:30:00-05:00",
+      "count": 1,
+      "expiresAt": "2026-03-02T10:30:00-05:00"
+    },
+    {
+      "id": "nats-jetstream-ephemeral-storage",
+      "title": "NATS JetStream on Railway uses /tmp (ephemeral) \u2014 data lost on redeploy",
+      "severity": "high",
+      "firstSeen": "2026-02-23T10:30:00-05:00",
+      "lastSeen": "2026-02-23T10:30:00-05:00",
+      "count": 1,
+      "expiresAt": "2026-03-02T10:30:00-05:00"
+    },
+    {
+      "id": "warden-respawn-409-collision",
+      "title": "Warden respawn 409 name collision needs UUID suffix fix",
+      "severity": "medium",
+      "status": "resolved",
+      "resolution": "Updated warden_runtime.py to use uuid4()[:8] suffix instead of timestamp.",
+      "firstSeen": "2026-02-23T10:30:00-05:00",
+      "lastSeen": "2026-02-23T10:30:00-05:00",
+      "count": 1,
+      "expiresAt": "2026-03-02T10:30:00-05:00"
+    },
+    {
+      "id": "rosie-status-persistently-stale",
+      "title": "Rosie agent status file stale >24h (recurring since 2/18)",
+      "severity": "medium",
+      "status": "blocked",
+      "blocker": "Host harrisons-mac-mini is offline per tailscale status.",
+      "firstSeen": "2026-02-23T10:30:00-05:00",
+      "lastSeen": "2026-02-23T10:30:00-05:00",
+      "count": 1,
+      "expiresAt": "2026-03-02T10:30:00-05:00"
+    },
+    {
+      "id": "buildbid-pdf-estimation-inflated",
+      "title": "BuildBid PDF extraction produces wildly inflated estimates ($86M-$179M) for large projects",
+      "severity": "medium",
+      "firstSeen": "2026-02-23T10:30:00-05:00",
+      "lastSeen": "2026-02-23T10:30:00-05:00",
+      "count": 1,
+      "expiresAt": "2026-03-02T10:30:00-05:00"
+    },
+    {
+      "id": "workspace-pycache-natslog-tracked",
+      "title": "__pycache__/ and nats.log tracked in git (should be gitignored)",
+      "severity": "medium",
+      "status": "resolved",
+      "resolution": "Updated .gitignore and ran git rm --cached -r __pycache__/ nats.log.",
+      "firstSeen": "2026-02-23T11:00:00-05:00",
+      "lastSeen": "2026-02-23T11:00:00-05:00",
+      "count": 1,
+      "expiresAt": "2026-03-02T11:00:00-05:00"
+    },
+    {
+      "id": "cortexcontent-uncommitted-changes",
+      "title": "cortexcontent submodule has uncommitted TWITTER_INTEGRATION.md changes",
+      "severity": "low",
+      "status": "resolved",
+      "resolution": "Committed redacted secret placeholders in cortexcontent repo.",
+      "firstSeen": "2026-02-23T11:00:00-05:00",
+      "lastSeen": "2026-02-23T11:00:00-05:00",
+      "count": 1,
+      "expiresAt": "2026-03-02T11:00:00-05:00"
+    },
+    {
+      "id": "agent-coord-trading-dev-unmerged",
+      "title": "agent_coordination trading-dev branch has 5 unmerged commits (Feb 11)",
+      "severity": "low",
+      "firstSeen": "2026-02-23T11:00:00-05:00",
+      "lastSeen": "2026-02-23T11:00:00-05:00",
+      "count": 1,
+      "expiresAt": "2026-03-02T11:00:00-05:00"
+    },
+    {
+      "id": "dashboard-status-writer-timeout",
+      "title": "Dashboard Status Writer cron has 3 consecutive timeouts",
+      "severity": "medium",
+      "status": "open",
+      "firstSeen": "2026-02-23T15:28:00-05:00",
+      "lastSeen": "2026-02-23T15:28:00-05:00",
+      "count": 1,
+      "expiresAt": "2026-03-02T15:28:00-05:00",
+      "notes": "ConsecutiveErrors=3 at 15:28 EDT from cron list; lastError=cron job execution timed out."
     }
   ]
 }

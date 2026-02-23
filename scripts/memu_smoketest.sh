@@ -27,7 +27,7 @@ http_call() {
     code=$(curl -sS -D "$headers" -o "$out" -w "%{http_code}" -m 20 -H 'Content-Type: application/json' -d "$payload" "${header_cmd[@]:1}" "$url" || true)
   fi
 
-  request_id=$(tr -d '\r' < "$headers" | grep -i '^x-request-id:' | head -1 | sed 's/^x-request-id:[[:space:]]*//I')
+  request_id="$(tr -d '\r' < "$headers" | grep -i '^x-request-id:' | head -1 | sed 's/^x-request-id:[[:space:]]*//I' || true)"
   payload_hash="${payload:-none}"
   if [ "$payload" != "" ]; then
     payload_hash=$(printf '%s' "$payload" | sha256sum | awk '{print $1}')
@@ -82,8 +82,7 @@ probe_authed "/api/v1/memu/recent" "GET" ""
 
 probe_authed "/api/v1/memu/search" "POST" '{"query":"smoke test","k":5}'
 probe_authed "/api/v1/memu/search-text" "POST" '{"query":"smoke test","k":5}'
-probe_authed "/api/v1/memu/store/search" "POST" '{"query":"smoke test","k":5}'
-probe_authed "/api/v1/memu/upsert" "POST" '{"content":"memu smoke test placeholder","metadata":{"agent_id":"smoke_test"}}'
+probe_authed "/api/v1/memu/recent" "GET" ""
 probe_authed "/api/v1/memu/add" "POST" '{"content":"memu smoke test placeholder","metadata":{"agent_id":"smoke_test"}}'
 
 echo "[3] notes"

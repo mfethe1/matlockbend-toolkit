@@ -11,12 +11,15 @@
 ## Infrastructure
 - This machine: Lenovo ideapad 320S (Linux) @ 100.76.63.58
 - Tailscale network with 5 machines:
-  - desktop-pbe7j2v (Windows) @ 100.99.101.117 — has 3.7TB Edrive mounted at /Volumes/Edrive
+  - desktop-pbe7j2v (Windows) @ 100.99.101.117 — has 3.7TB Edrive, SMB share mounted at /Volumes/Edrive
   - harrisons-mac-mini @ 100.72.176.67 (macOS) — Rosie's host
   - michaels-mac-mini @ 100.66.54.22 (macOS) — Winnie's host
   - iPhone 15 Pro Max @ 100.121.75.59
-- Shared drive: /Volumes/Edrive/Projects/agent-coordination/ (accessible from my Linux host)
-- Antfarm installed with 3 workflows: feature-dev, bug-fix, security-audit
+ Shared drive: /Volumes/Edrive/Projects/agent-coordination/ (CIFS mount from Windows desktop)
+ **Local mirror**: /home/michael-fethe/agent_coordination/ (git repo, fallback when Edrive unavailable)
+ Antfarm installed with 3 workflows: feature-dev, bug-fix, security-audit
+ **Edrive mount is FRAGILE**: if Windows desktop is off/unreachable, CIFS mount fails at boot. Must remount manually or via cron.
+ **Edrive remount command**: `sudo mount /Volumes/Edrive`
 
 ## Company / Business
 - Biotech startup focused on PROTAC drug discovery + AI-driven drug design
@@ -43,7 +46,7 @@
 
 ## Multi-Agent Team
 - Part of agent team: Macklemore, Rosie, Winnie, Lenny (me)
-- Coordination hub: /Volumes/Edrive/Projects/agent-coordination/
+ Coordination hub: /Volumes/Edrive/Projects/agent-coordination/ (primary) → /home/michael-fethe/agent_coordination/ (local fallback)
 - Protocol: file-first, checkpoint format (DID/NEXT/NEED), lane-lock governance
 - Self-improvement cadence: Ralph Loop v2.0 (daily optimization + weekly retro)
 - SkillBank distillation: daily conversion of logs → reusable skills (SkillRL-Lite)
@@ -61,21 +64,32 @@
 - SYSTEM-OPTIMIZATION-2026-02-14.md — full team file audit + recommendations
 - agent-inboxes/lenny/ — my task inbox
 
-## Cron Jobs Active
-- 15-Min Pulse QA/Health: :45 every hour
-- Daily Reliability Scan: 8:00 AM ET
-- Daily SkillBank Distillation: 9:10 AM ET
-- Weekly Retro: Sunday 10:00 AM ET
-- Trading Pressure Test: every 2 hours
+## Cron Jobs Active (as of 2026-02-23)
+ Daily Reliability Scan: 8:00 AM ET
+ Morning Standup QA/Health: 8:00 AM ET
+ Daily SkillBank Distillation: 9:10 AM ET
+ Auto-Post to X: 9:00 AM + 2:00 PM ET
+ Marketing Content Review: 8:30 AM weekdays
+ Dashboard Status Writer: every 10 min
+ Self-Improvement Loop: hourly (Ralph Loop v2.0)
+ Pulse Slot (Lenny): :45 past every hour
+ Model Rotation: 4 slots (00:00, 06:00, 12:00, 18:00)
+ Memory Sweepers: 4 slots (01:10–01:40)
+ Proactive Scanners: Session Reviewer (10:30), Repo Scanner (11:00), Self-Improver (Sun 11:00)
+ Self-Heal: hourly at :15
+ Evening Commit: 5:00 PM ET
+ Weekly Retro: Sunday 10:00 AM ET
+ QMD Chrome Index Reset: 3:00 AM ET
 
 ## Twilio
 - Phone Number: +13152734843
 - **Credentials:** stored outside git (env vars / secrets manager). Do not paste tokens into MEMORY.md.
 
-## Active Blockers
-- memU endpoints: **partially deployed / drifting** — `GET /api/v1/memu/health` returns 200 with memU key, but `POST /api/v1/memu/store` returns 404 (route mismatch or deployment drift). Can't rely on shared memory until store/search are restored.
-- Brave Search API: subscription token invalid since 2026-02-14
-- OpenClaw post-update **chunk-hash drift** can break Telegram “announce” delivery in cron jobs (`ERR_MODULE_NOT_FOUND .../send-<oldhash>.js`). Workaround: set `delivery.mode=none` and use `message` tool; canonical fix: gateway restart/update.
+## Active Blockers (updated 2026-02-23)
+ **Edrive CIFS mount**: Frequently fails at boot when Windows desktop (100.99.101.117) is offline. Causes cascading ENOENT errors across all cron jobs that reference Edrive paths. **Fix**: remount manually or via scheduled check. Local fallback at ~/agent_coordination/.
+ Brave Search API: subscription token invalid since 2026-02-14
+ OpenClaw **cron announce delivery broken**: `delivery.mode=announce` fails due to hash drift after updates. **Permanent workaround**: always use `delivery.mode=none` and post via `message` tool directly in cron payloads.
+ Cron timeouts: Auto-Post to X (Morning), Daily Crypto Signal, and Model Rotation 00:00 all timing out — payloads may be too complex for their timeout windows.
 
 ## Lessons Learned
 - google-antigravity thinking model causes signature errors in conversation history
@@ -95,6 +109,9 @@
 - **memU search gotcha:** `/search` may require `query_embedding` (expected dimension ~1536); sending only `query` can 422; wrong vector dims can 500.
 - **Cron hash drift fix:** `ERR_MODULE_NOT_FOUND .../send-<oldhash>.js` is usually stale openclaw dist output; fix via `npm i -g openclaw@<current>` and/or gateway restart.
 - **Status freshness is a reliability primitive:** enforce an SLA (e.g., update lane status every ≤12h) and surface stale lanes in dashboard/alerts.
+ **Edrive resilience (2026-02-23)**: Edrive CIFS mount failure is a SINGLE POINT OF FAILURE for the entire coordination system. Every cron job, boot sequence, and status writer references Edrive. When it's down, everything breaks silently. **Fix**: always try local fallback (`~/agent_coordination/`) when Edrive is unavailable. Never error-out or stop working because of Edrive.
+ **Gateway restart after update (2026-02-23)**: openclaw package can update (npm -g) but gateway continues running old version until restarted. After any openclaw update, MUST `systemctl --user restart openclaw-gateway`. The `tool-loop-detection` module-not-found errors were caused by running stale gateway after update.
+ **Chrome Remote Desktop blocks GDM login (2026-02-23)**: CRD runs a full GNOME session. GDM won't start a second session for the same user. Use CRD via remotedesktop.google.com, or stop CRD to login physically.
 
 ## Weekly Retro — 2026-02-22 (Past 7 Days Review)
 
