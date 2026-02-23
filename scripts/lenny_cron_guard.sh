@@ -147,11 +147,13 @@ fi
 elapsed=$((now_epoch - prev_epoch)); [ "$elapsed" -le 0 ] && elapsed=1
 [ "$has_prev_ts" -eq 0 ] && elapsed=3600
 pairing_rate_per_hr=$((pairing_errs * 3600 / elapsed))
+pairing_delta_rate_per_hr=$((delta_pairing * 3600 / elapsed))
 printf '{"ts":%s,"pairing_errs":%s,"proxy_warns":%s,"mem_truncs":%s,"memu_fail_count":%s}\n' "$now_epoch" "$pairing_errs" "$proxy_warns" "$mem_truncs" "$memu_fail_count" > "$state_file"
 
 echo "gateway-pairing-required-last400=$pairing_errs"
 echo "gateway-pairing-delta=$delta_pairing"
 echo "gateway-pairing-rate-per-hour=$pairing_rate_per_hr"
+echo "gateway-pairing-delta-rate-per-hour=$pairing_delta_rate_per_hr"
 echo "gateway-untrusted-proxy-last400=$proxy_warns"
 gateway_risk_score=$(( pairing_errs + mem_truncs + (proxy_warns*2) + (memu_fail_count*10) ))
 echo "gateway-memory-truncations-last400=$mem_truncs"
