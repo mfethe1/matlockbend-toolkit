@@ -1,5 +1,24 @@
-# Memory Audit — 2026-02-23 16:02
+# Memory Audit — 2026-02-23 16:03
+
+## Summary
+- files_scanned: 37
+- expired_tags: 0
+- expiring_soon(<=3d): 0
+- low_confidence_entries: 0
+- missing_confidence_candidates: 0
+- missing_supersedes_candidates: 0
 
 ## Expired Tags
+- none
+
+## Expiring Soon (<=3 days)
+- none
 
 ## Low Confidence Entries
+- none
+
+## Missing Confidence Tag (Candidates)
+- none
+
+## Missing [SUPERSEDES] Tag (Candidates)
+- none
