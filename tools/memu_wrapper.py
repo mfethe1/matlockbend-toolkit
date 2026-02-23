@@ -17,7 +17,11 @@ NOTE: This wrapper intentionally uses HTTPS to avoid Railway private DNS. It doe
 
 from __future__ import annotations
 
+import asyncio
+import json
 import os
+import time
+from pathlib import Path
 from typing import Any, Dict, List, Optional
 
 
@@ -33,6 +37,36 @@ def get_api_key() -> str:
     if not key:
         raise RuntimeError("MEMU_API_KEY is not set")
     return key
+
+
+def _cache_path() -> Path:
+    return Path(__file__).with_name("memu_search_cache.json")
+
+
+def _load_cache(query: str, k: int, ttl_seconds: int = 21600) -> List[Dict[str, Any]]:
+    p = _cache_path()
+    if not p.exists():
+        return []
+    try:
+        data = json.loads(p.read_text())
+    except Exception:
+        return []
+    rec = data.get(query.lower())
+    if not rec:
+        return []
+    if time.time() - float(rec.get("ts", 0)) > ttl_seconds:
+        return []
+    return list(rec.get("results", []))[:k]
+
+
+def _save_cache(query: str, results: List[Dict[str, Any]]) -> None:
+    p = _cache_path()
+    try:
+        data = json.loads(p.read_text()) if p.exists() else {}
+    except Exception:
+        data = {}
+    data[query.lower()] = {"ts": time.time(), "results": results[:25]}
+    p.write_text(json.dumps(data))
 
 async def memorize_text(*, user_id: str, text: str, metadata: Optional[Dict[str, Any]] = None) -> Any:
     """Store a text memory via JiraFlow HTTPS endpoint (local-safe)."""
@@ -50,19 +84,55 @@ async def memorize_text(*, user_id: str, text: str, metadata: Optional[Dict[str,
 
 
 async def retrieve(*, user_id: str, query: str, k: int = 8, agent_id: str = None) -> List[Dict[str, Any]]:
-    """Retrieve memories via text search (no embeddings needed)."""
+    """Retrieve memories with rate-limit resilience.
+
+    Primary path: /search-text (text rank)
+    Fallback path: /search (vector+hybrid where available)
+    """
     import httpx
 
-    url = f"{get_base_url()}/api/v1/memu/search-text"
     key = get_api_key()
     headers = {"x-memu-key": key, "x-api-key": key}
-    payload: Dict[str, Any] = {"query": query, "k": k}
+    payload: Dict[str, Any] = {"query": query, "k": k, "limit": k}
     if agent_id:
         payload["agent_id"] = agent_id
 
     async with httpx.AsyncClient(timeout=15) as client:
-        r = await client.post(url, json=payload, headers=headers)
-        r.raise_for_status()
-        data = r.json()
+        # Retry /search-text on transient failures & rate limits.
+        for attempt in range(3):
+            r = await client.post(f"{get_base_url()}/api/v1/memu/search-text", json=payload, headers=headers)
+            if r.status_code == 200:
+                results = r.json().get("results", [])
+                if results:
+                    _save_cache(query, results)
+                return results
+            if r.status_code in {429, 500, 502, 503, 504}:
+                await asyncio.sleep(0.8 * (attempt + 1))
+                continue
+            r.raise_for_status()
 
-    return data.get("results", [])
+        # Fallback 1: /search if /search-text remains unavailable.
+        r2 = await client.post(f"{get_base_url()}/api/v1/memu/search", json=payload, headers=headers)
+        if r2.status_code == 200:
+            results = r2.json().get("results", [])
+            if results:
+                _save_cache(query, results)
+            return results
+        if r2.status_code not in {429, 500, 502, 503, 504}:
+            r2.raise_for_status()
+
+        # Fallback 2: legacy list endpoint + local substring ranking.
+        params = {"limit": 500}
+        if agent_id:
+            params["agent_id"] = agent_id
+        r3 = await client.get(f"{get_base_url()}/api/v1/memu/memories", params=params, headers=headers)
+        if r3.status_code != 200:
+            return _load_cache(query, k)
+
+        items = r3.json().get("memories", [])
+        q = query.lower()
+        out = [m for m in items if q in f"{m.get('content', '')} {m.get('key', '')}".lower()]
+        if out:
+            _save_cache(query, out)
+            return out[:k]
+        return _load_cache(query, k)

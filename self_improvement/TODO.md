@@ -2,7 +2,6 @@
 - [ ] CANDIDATE: **MemOS** (MemTensor/MemOS) — verify practical library usability.
 - [ ] CANDIDATE: **AgeMem / Agentic Memory** (arXiv:2601.01885) — copy STM+LTM action-space ideas.
 - [ ] CANDIDATE: **MemoryAgentBench / LongMemEval** — adopt benchmark harness for AR/TTL/LRU/CR.
-- [x] (DEDUPED) mem0 candidate moved to Completed section (2026-02-23).
 - [ ] CANDIDATE: **Microsoft Agent Framework Checkpoints** — steal durable checkpoint/resume pattern.
 
 - [ ] NEXT: Prototype local-only mem0-style API (SQLite + embeddings + optional FTS5/BM25), plus SimpleMem-style write normalization (absolute time + coref best-effort).
