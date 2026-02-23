@@ -47,7 +47,7 @@ memu_fail=0
 memu_fail_count=0
 if [ -z "$MEMU_KEY" ] && [ -f "$ROOT_DIR/tools/memu_auth_diagnostics.py" ]; then
   diag_tmp=$(mktemp)
-  if python3 "$ROOT_DIR/tools/memu_auth_diagnostics.py" > "$diag_tmp" 2>/dev/null; then
+  if MEMU_DIAG_SKIP_ADD=0 python3 "$ROOT_DIR/tools/memu_auth_diagnostics.py" > "$diag_tmp" 2>/dev/null; then
     if python3 - <<'PY' "$diag_tmp" >/dev/null 2>&1
 import json,sys
 json.load(open(sys.argv[1]))
