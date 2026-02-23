@@ -1,4 +1,4 @@
-# Combined Pulse Report — 2026-02-23 09:04
+# Combined Pulse Report — 2026-02-23 10:02
 
 ---
 ## pulse_check
@@ -6,11 +6,19 @@
 ## Disk
 ✅ Root disk at 5%
 ## Memory
-Free pages: 585865
-Memory delta vs last run: -59499 pages
+Free pages: 454179
+Memory delta vs last run: -131686 pages
+⚠️  Severe memory drop (>100000 pages since last run)
+### Top Memory Processes
+-  3922 openclaw-gateway  3.1 776544
+-   780 /System/Library/  2.2 559920
+- 10882 openclaw-node     1.6 395008
+-  1755 opencode          1.5 368720
+-   868 /System/Library/  1.1 266624
+-   638 /Applications/Go  0.8 194896
 ## Git
-Total uncommitted: 151 (agent-owned: 3)
-ℹ️  151 total changes (mostly non-agent files, likely Mike's WIP)
+Total uncommitted: 146 (agent-owned: 3)
+ℹ️  146 total changes (mostly non-agent files, likely Mike's WIP)
 ## EDrive
 ✅ EDrive mounted
 ## Railway
@@ -36,13 +44,13 @@ Total uncommitted: 151 (agent-owned: 3)
 
 ## Endpoint
 - Base: https://api-production-86f5.up.railway.app/api/v1/memu
-✅ Health endpoint OK (http=200, latency=202ms)
-- Latency samples(ms): 202 193 209
-✅ memU latency within target (<250ms): 202ms
+✅ Health endpoint OK (http=200, latency=153ms)
+- Latency samples(ms): 163 153 144
+✅ memU latency within target (<250ms): 153ms
 ## Auth Contract
 ✅ Search endpoint enforces auth (http=401)
-✅ Search-text endpoint enforces auth (http=401)
-✅ Add endpoint enforces auth (http=401)
+⚠️  Search-text endpoint probe rate-limited (http=429); auth contract inconclusive
+⚠️  Add endpoint probe rate-limited (http=429); auth contract inconclusive
 ## Authenticated Roundtrip
 ℹ️  Skipped authenticated roundtrip (MEMU_SHARED_SECRET/MEMU_API_KEY not set in env)
 
