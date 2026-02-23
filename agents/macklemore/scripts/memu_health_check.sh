@@ -90,12 +90,25 @@ probe_auth_contract() {
   local payload="$3"
   local code="000"
   local tmp="$TMP_DIR/auth_probe_${RANDOM}.json"
+  local body=""
 
   for attempt in 1 2 3; do
     code=$(post_json_code "$url" "$payload" "$tmp")
+    body=$(cat "$tmp" 2>/dev/null || true)
+
+    # Accept explicit auth responses quickly
     if [ "$code" = "401" ] || [ "$code" = "403" ] || [ "$code" = "200" ]; then
       break
     fi
+
+    # Railway/JiraFlow wrapper can convert HTTPException(429/401/403) into http=500
+    if [ "$code" = "500" ] && echo "$body" | grep -qi 'rate limit exceeded'; then
+      break
+    fi
+    if [ "$code" = "500" ] && echo "$body" | grep -qi 'invalid x-memu-key\|invalid memu api key'; then
+      break
+    fi
+
     sleep "$attempt"
   done
 
@@ -103,15 +116,19 @@ probe_auth_contract() {
     echo "✅ ${label} enforces auth (http=${code})" >> "$REPORT_FILE"
   elif [ "$code" = "200" ]; then
     echo "⚠️  ${label} allowed unauthenticated access (http=200)" >> "$REPORT_FILE"
+  elif [ "$code" = "500" ] && echo "$body" | grep -qi 'rate limit exceeded'; then
+    echo "⚠️  ${label} probe hit upstream rate limit (wrapped http=500/429); auth contract inconclusive" >> "$REPORT_FILE"
+  elif [ "$code" = "500" ] && echo "$body" | grep -qi 'invalid x-memu-key\|invalid memu api key'; then
+    echo "✅ ${label} enforces auth (wrapped http=500 with Invalid X-MemU-Key)" >> "$REPORT_FILE"
   else
     echo "⚠️  ${label} probe returned unexpected status (http=${code})" >> "$REPORT_FILE"
   fi
 }
 
 echo "## Auth Contract" >> "$REPORT_FILE"
-probe_auth_contract "Search endpoint" "$MEMU_BASE_URL/search" '{"query":"health probe","limit":1}'
-probe_auth_contract "Search-text endpoint" "$MEMU_BASE_URL/search-text" '{"query":"health probe","limit":1}'
-probe_auth_contract "Add endpoint" "$MEMU_BASE_URL/add" '{"text":"health probe","metadata":{"source":"macklemore-health-check"}}'
+probe_auth_contract "Search endpoint" "$MEMU_BASE_URL/search" '{"query":"health probe","k":1}'
+probe_auth_contract "Search-text endpoint" "$MEMU_BASE_URL/search-text" '{"query":"health probe","k":1}'
+probe_auth_contract "Add endpoint" "$MEMU_BASE_URL/add" '{"content":"health probe","metadata":{"source":"macklemore-health-check"}}'
 
 echo "## Authenticated Roundtrip" >> "$REPORT_FILE"
 MEMU_AUTH_KEY="${MEMU_SHARED_SECRET:-${MEMU_API_KEY:-}}"
