@@ -159,8 +159,10 @@ gateway_risk_score=$(( pairing_errs + mem_truncs + (proxy_warns*2) + (memu_fail_
 echo "gateway-memory-truncations-last400=$mem_truncs"
 echo "gateway-memory-truncations-delta=$delta_mem_truncs"
 echo "gateway-risk-score=$gateway_risk_score"
+memu_fail_rate=$((memu_fail_count * 100 / 3))
 echo "memu-fail-count=$memu_fail_count"
 echo "memu-fail-delta=$delta_memu_fails"
+echo "memu-fail-rate-percent=$memu_fail_rate"
 echo "ready=$(curl -sS https://api-production-86f5.up.railway.app/ready)"
 
 if [ "$pairing_errs" -gt 50 ] && [ "$delta_pairing" -ge 0 ]; then
