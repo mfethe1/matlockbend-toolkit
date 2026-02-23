@@ -167,6 +167,10 @@ memu_fail_rate=$((memu_fail_count * 100 / 3))
 echo "memu-fail-count=$memu_fail_count"
 echo "memu-fail-delta=$delta_memu_fails"
 echo "memu-fail-rate-percent=$memu_fail_rate"
+primary_incident="none"
+[ "$pairing_errs" -gt 50 ] && primary_incident="gateway_pairing"
+if [ "$memu_fail_count" -ge 3 ]; then primary_incident="memu_auth"; fi
+echo "primary-incident=$primary_incident"
 echo "ready=$(curl -sS https://api-production-86f5.up.railway.app/ready)"
 
 if [ "$pairing_errs" -gt 50 ] && [ "$delta_pairing" -ge 0 ]; then
