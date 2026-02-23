@@ -1,4 +1,4 @@
-# Combined Pulse Report — 2026-02-23 03:02
+# Combined Pulse Report — 2026-02-23 04:02
 
 ---
 ## pulse_check
@@ -6,11 +6,12 @@
 ## Disk
 ✅ Root disk at 5%
 ## Memory
-Free pages: 34165
-Memory delta vs last run: 24321 pages
+Free pages: 17942
+Memory delta vs last run: -16223 pages
+⚠️  Rapid memory decline (>5000 pages since last run, free<30000)
 ## Git
-Total uncommitted: 139 (agent-owned: 3)
-ℹ️  139 total changes (mostly non-agent files, likely Mike's WIP)
+Total uncommitted: 140 (agent-owned: 4)
+ℹ️  140 total changes (mostly non-agent files, likely Mike's WIP)
 ## EDrive
 ✅ EDrive mounted
 ## Railway
@@ -27,15 +28,15 @@ Total uncommitted: 139 (agent-owned: 3)
 ## Summary
 - jobs_total: 24
 - jobs_with_issues: 0
-- avg_last_duration_ms: 49062
+- avg_last_duration_ms: 50074
 - p95_last_duration_ms: 133777
 - slow_jobs_over_60s: 9
 ## Slow Jobs
 - 4f221ef9-2e3d-41a6-9b1b-d1222f5691f8 | Macklemore Hourly Self-Improvement | lastDurationMs=76107 | timeoutMs=900000 | timeoutUtilizationPct=8.5
-- 947b5fa8-7cf3-46bb-8eba-b38b1e619c8d | Winnie Hourly Self-Improvement | lastDurationMs=162359 | timeoutMs=900000 | timeoutUtilizationPct=18.0
-- 9fea161a-d61d-4a1a-aa64-1ba7edd3f3c7 | Rosie Hourly Self-Improvement | lastDurationMs=79430 | timeoutMs=900000 | timeoutUtilizationPct=8.8
-- df142ef6-dba0-4829-b44d-ecb11eb7697a | Lenny Hourly Self-Improvement | lastDurationMs=64964 | timeoutMs=900000 | timeoutUtilizationPct=7.2
 - 4d33dfc4-d5db-4447-9afe-4afd169038db | Macklemore Continuous Improvement (1,4,7...) | lastDurationMs=71756 | timeoutMs=900000 | timeoutUtilizationPct=8.0
+- 947b5fa8-7cf3-46bb-8eba-b38b1e619c8d | Winnie Hourly Self-Improvement | lastDurationMs=97784 | timeoutMs=900000 | timeoutUtilizationPct=10.9
+- 9fea161a-d61d-4a1a-aa64-1ba7edd3f3c7 | Rosie Hourly Self-Improvement | lastDurationMs=160301 | timeoutMs=900000 | timeoutUtilizationPct=17.8
+- df142ef6-dba0-4829-b44d-ecb11eb7697a | Lenny Hourly Self-Improvement | lastDurationMs=70391 | timeoutMs=900000 | timeoutUtilizationPct=7.8
 - 241887d8-6b43-44f2-bbea-e8bb6736ee1f | Morning Trading Plan (Pre-Market) | lastDurationMs=73532 | timeoutMs=600000 | timeoutUtilizationPct=12.3
 - db9015c8-5d2a-462f-b4b4-545d41d9da79 | Daily JiraFlow Outreach (9 AM) | lastDurationMs=84995 | timeoutMs=600000 | timeoutUtilizationPct=14.2
 - f9e9cf05-6f92-4f21-8de0-239119b3fea3 | JiraFlow Outreach Safety Net (3 PM Catch-Up) | lastDurationMs=133777 | timeoutMs=600000 | timeoutUtilizationPct=22.3
@@ -51,13 +52,13 @@ Total uncommitted: 139 (agent-owned: 3)
 
 ## Endpoint
 - Base: https://api-production-86f5.up.railway.app/api/v1/memu
-✅ Health endpoint OK (http=200, latency=189ms)
-- Latency samples(ms): 176 189 200
-✅ memU latency within target (<250ms): 189ms
+✅ Health endpoint OK (http=200, latency=168ms)
+- Latency samples(ms): 150 175 168
+✅ memU latency within target (<250ms): 168ms
 ## Auth Contract
-⚠️  Search endpoint probe returned unexpected status (http=500)
+✅ Search endpoint enforces auth (http=401)
 ⚠️  Search-text endpoint probe returned unexpected status (http=500)
-⚠️  Add endpoint probe returned unexpected status (http=500)
+✅ Add endpoint enforces auth (http=401)
 ## Authenticated Roundtrip
 ℹ️  Skipped authenticated roundtrip (MEMU_SHARED_SECRET/MEMU_API_KEY not set in env)
 
