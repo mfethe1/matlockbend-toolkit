@@ -1,4 +1,4 @@
-# Combined Pulse Report — 2026-02-23 07:11
+# Combined Pulse Report — 2026-02-23 07:19
 
 ---
 ## pulse_check
@@ -6,20 +6,19 @@
 ## Disk
 ✅ Root disk at 5%
 ## Memory
-Free pages: 5538
-Memory delta vs last run: -27123 pages
-⚠️  Rapid memory decline (>5000 pages since last run, free<30000)
+Free pages: 5005
+Memory delta vs last run: -533 pages
 ⚠️  Low free pages (<10000) — memory pressure risk
 ### Top Memory Processes
--  2186 /Users/mfethe/.o 20.8 5227120
--  3922 openclaw-gateway  2.4 606688
--  1755 opencode          1.8 459216
--  4163 openclaw          1.2 309840
--  4222 /opt/homebrew/Ce  0.9 220848
--   638 /Applications/Go  0.5 133568
+-  2186 /Users/mfethe/.o 21.5 5399808
+-  3922 openclaw-gateway  2.0 505728
+-  4705 (node)            1.4 347440
+-  4739 openclaw-node     1.2 310160
+-  4694 (node)            1.2 296240
+-  1755 opencode          0.5 118448
 ## Git
-Total uncommitted: 154 (agent-owned: 8)
-⚠️  8 agent-owned files uncommitted — auto-commit candidate
+Total uncommitted: 151 (agent-owned: 5)
+ℹ️  151 total changes (mostly non-agent files, likely Mike's WIP)
 ## EDrive
 ✅ EDrive mounted
 ## Railway
@@ -33,17 +32,21 @@ Total uncommitted: 154 (agent-owned: 8)
 ---
 ## cron_health_check
 
-⚠️ openclaw cron list failed/timed out (20s)
-
+## Summary
+- parser_mode: jobs.json
+- jobs_enabled: 24
+- jobs_running_now: 3
+- jobs_with_issues: 0
+✅ No cron failures/stale jobs detected
 
 ---
 ## memu_health_check
 
 ## Endpoint
 - Base: https://api-production-86f5.up.railway.app/api/v1/memu
-✅ Health endpoint OK (http=200, latency=182ms)
-- Latency samples(ms): 197 143 182
-✅ memU latency within target (<250ms): 182ms
+✅ Health endpoint OK (http=200, latency=180ms)
+- Latency samples(ms): 164 222 180
+✅ memU latency within target (<250ms): 180ms
 ## Auth Contract
 ✅ Search endpoint enforces auth (http=401)
 ✅ Search-text endpoint enforces auth (http=401)
