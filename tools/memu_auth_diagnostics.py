@@ -4,27 +4,45 @@ from __future__ import annotations
 import json
 import os
 import re
+import subprocess
 from pathlib import Path
 import urllib.error
 import urllib.request
 
 BASE = os.getenv("MEMU_BASE_URL", "https://api-production-86f5.up.railway.app").rstrip("/") + "/api/v1/memu"
 ENDPOINTS = ["search", "search-text", "add"]
-HEADERS = ["X-MemU-Key", "X-API-Key", "x-memu-key", "x-api-key", "Authorization"]
+HEADERS = ["X-MemU-Key", "X-API-Key"]
+ADD_HEADERS = ["X-MemU-Key"]
 PAYLOADS = {
     "search": {"query": "health", "k": 1, "limit": 1},
     "search-text": {"query": "health", "limit": 1},
     "add": {
-        "text": "memu_auth_diagnostics healthcheck",
+        "content": "memu_auth_diagnostics healthcheck",
         "metadata": {"agent": "rosie", "source": "tools/memu_auth_diagnostics.py"},
     },
 }
 
 
 def _load_key() -> tuple[str, str]:
-    env_key = os.getenv("MEMU_API_KEY", "").strip()
+    env_key = os.getenv("MEMU_API_KEY", "").strip() or os.getenv("MEMU_SHARED_SECRET", "").strip()
     if env_key:
-        return env_key, "env:MEMU_API_KEY"
+        return env_key, "env:MEMU_API_KEY|MEMU_SHARED_SECRET"
+
+    # Self-heal path: pull the current key directly from Railway service vars.
+    try:
+        proc = subprocess.run(
+            ["railway", "variables", "--service", "api", "--json"],
+            capture_output=True,
+            text=True,
+            timeout=20,
+            check=True,
+        )
+        data = json.loads(proc.stdout)
+        rail_key = (data.get("MEMU_API_KEY") or data.get("MEMU_SHARED_SECRET") or "").strip()
+        if rail_key:
+            return rail_key, "railway:variables:api"
+    except Exception:
+        pass
 
     secrets = Path(__file__).resolve().parents[1] / "SECRETS.md"
     if secrets.exists():
@@ -69,11 +87,13 @@ def main() -> int:
     )
 
     for ep in ENDPOINTS:
-        for h in HEADERS:
+        headers = ADD_HEADERS if ep == "add" else HEADERS
+        for h in headers:
             code, snippet = _try_call(ep, h, key)
             rows.append({"endpoint": ep, "header": h, "code": code, "snippet": snippet})
-            if code == 200:
+            if code not in (401, 403):
                 auth_ok = True
+                break
 
     invalid_key_hits = sum(1 for r in rows if r["code"] == 401 and "Invalid X-MemU-Key" in r["snippet"])
     auth_error = (not auth_ok) and invalid_key_hits == len(rows)

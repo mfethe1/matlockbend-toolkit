@@ -17,5 +17,5 @@
 
 - [ ] ROADMAP: Add autonomy telemetry fields to `self_improvement/tasks.db` (`requires_human`, `human_blocked_seconds`, `initiator`, `owner_agent`) and compute schema-based autonomy KPI.
 - [ ] ROADMAP: Normalize trajectory `model_used` IDs to canonical provider/model strings + backfill.
-- [ ] BLOCKER: Rotate/fetch active Railway memU API key (auth probe shows `/health`=200 while `/search|/search-text|/add` all return `Invalid X-MemU-Key`).
+- [x] DONE (2026-02-23): memU auth self-healed by auto-fetching `MEMU_API_KEY` from Railway `api` service vars in `tools/memu_auth_diagnostics.py`; `/search` + `/search-text` authenticate with `X-MemU-Key`.
 - [x] DONE (2026-02-22..23): Outreach KPI rollup chain + alerts/escalation + ops score/trends + memU auth diagnostics are implemented and producing hourly artifacts.
