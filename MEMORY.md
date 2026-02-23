@@ -43,3 +43,7 @@
   [CONFIDENCE: high]
   [SUPERSEDES: previous unbounded MEMORY.md content prior to 2026-02-23]
   [EXPIRES: null]
+- 2026-02-23: User-directed memory hardening enabled: WAL-first logging in SESSION-STATE.md, startup read requirement added in AGENTS.md, and explicit plan to wire memU as active cross-agent recall/write path.
+  [CONFIDENCE: high]
+  [SUPERSEDES: null]
+  [EXPIRES: null]

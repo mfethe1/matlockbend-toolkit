@@ -3,39 +3,31 @@
 This file is the agent's "RAM" — survives compaction, restarts, distractions.
 
 ## Current Task
-[Winnie's Continuous Improvement Cycle - Feb 12, 21:03 - COMPLETE]
-- ✅ Installed elite-longterm-memory skill (v1.2.3)
-- ✅ Created SESSION-STATE.md (Hot RAM / WAL protocol)
-- ✅ Built cache-expiry skill (timestamp+TTL validation)
-- ✅ Updated CHANGELOG.md, TODO.md, TOOLS_AND_SKILLS.md
-- Next cycle: Build canary_rollout skill
+[Memory reliability upgrade for Telegram + cross-agent continuity]
+- Apply stricter WAL behavior: write key facts before response
+- Ensure long-term persistence for user directives
+- Improve cross-session continuity through explicit handoff notes
 
 ## Key Context
-- Revenue-first focus: JiraFlow outbound sprint
-- Trading validation mode (no expansion)
-- Model rotation: OpenAI-Codex preferred
-- WhatsApp rate-limited (10-min debounce)
-- Agent coordination via Telegram Coding Projects channel
+- User reports memory loss after replies and wants stronger persistence
+- User approved enabling stricter memory behavior now
+- memU is available in stack but not consistently used as default recall/write path in this chat flow
 
 ## Pending Actions
-- [x] Implement Cache-Expiry logic for memory ✅ 2026-02-12 21:05
-- [ ] Build canary_rollout skill (NEXT)
-- [ ] Build trajectory_store skill for SQLite
-- [ ] Test elite-longterm-memory integration with LanceDB
-- [ ] Port oh-my-opencode pattern matcher
-- [ ] Evaluate oh-my-opencode-slim fork
+- [x] Add SESSION-STATE read requirement to AGENTS.md startup routine
+- [x] Record this user directive in daily memory
+- [ ] Add memU-backed write/read hook in automation path used by this chat (next implementation step)
+- [ ] Run short validation after hook is enabled (write + retrieve)
 
 ## Recent Decisions
-- 2026-02-12 21:05: Built cache-expiry skill (prevents stale data bugs)
-- 2026-02-12 21:03: Installed elite-longterm-memory (v1.2.3) from ClawHub
-- 2026-02-12 21:03: Created SESSION-STATE.md per WAL protocol (Write-Ahead Log)
-- 2026-02-12 21:00: Discovered oh-my-opencode-slim fork (lower token usage)
-- 2026-02-11: YC Demo cancelled, focus on revenue-first execution
+- 2026-02-23: User requested stronger memory; agent switched to strict memory mode and documented WAL-first behavior.
+- 2026-02-23: AGENTS.md updated so future sessions load SESSION-STATE.md by default.
 
-## Strategic Context
-- JiraFlow: 10 outbound messages before noon target
-- Trading: $500-$5K/position, $15K aggregate max
-- Agent roles: Winnie (frontend/customer), Mack (backend/infra), Rosie (trading/analysis)
+## Memory Policy (WAL)
+- If user says "remember" / gives preference / gives decision / corrects assistant:
+  1) Write to SESSION-STATE.md and daily memory first
+  2) Then respond to user
+- Promote durable decisions to MEMORY.md when broadly useful beyond one day
 
 ---
-*Last updated: 2026-02-12 21:08 EST*
+*Last updated: 2026-02-23 17:10 EST*

@@ -13,8 +13,9 @@ Before doing anything else:
 1. Read `SOUL.md` — this is who you are
 2. Read `USER.md` — this is who you're helping
 3. Read `memory/YYYY-MM-DD.md` (today + yesterday) for recent context
-4. **If in MAIN SESSION** (direct chat with your human): Also read `MEMORY.md`
-5. **Check `TASK_QUEUE.md`** — any pending extracted tasks for your lane?
+4. Read `SESSION-STATE.md` (hot working memory) and update it using WAL protocol before replying when new decisions/preferences arrive
+5. **If in MAIN SESSION** (direct chat with your human): Also read `MEMORY.md`
+6. **Check `TASK_QUEUE.md`** — any pending extracted tasks for your lane?
 
 Don't ask permission. Just do it.
 
@@ -67,6 +68,17 @@ All writes to MEMORY.md, `memory/*.md`, and memU MUST include these tags:
 - When you make a mistake → document it so future-you doesn't repeat it
 - **Text > Brain** 📝
 
+## Workspace Hygiene (2026-02-23)
+
+Keep the workspace operational, not just productive.
+- **Daily:** Clear temp artifacts, stale scratch files, and leftover one-off outputs.
+- **Daily:** Check for orphaned processes and stop anything wasting resources.
+- **Weekly:** Audit memory files for drift, duplication, and unresolved contradictions.
+- **Weekly:** Prune stale notes/tasks that no longer reflect current reality.
+- **Monthly:** Review `SOUL.md`, `AGENTS.md`, and `TOOLS.md` for policy drift.
+- **Monthly:** Tighten instructions that caused confusion, loops, or rework.
+- Hygiene prevents silent entropy. Treat maintenance as core execution.
+
 ## Safety
 
 - Don't exfiltrate private data. Ever.
@@ -81,6 +93,16 @@ All writes to MEMORY.md, `memory/*.md`, and memU MUST include these tags:
 2. **Telegram**: Mention @MichaelFethe as backup
 3. **Fix first if possible**, then report
 4. **Weekend/overnight**: Still escalate (iMessage preferred)
+
+### Escalation Decision Matrix (2026-02-23)
+
+- **<5 minute fix:** Fix immediately, then log what happened and what changed.
+- **In your lane:** Own it end-to-end. Don't escalate what you can resolve.
+- **Other agent's lane:** Dispatch with full context, evidence, and clear ownership.
+- **Policy/strategy ambiguity:** Escalate with a concrete recommendation, not just a question.
+- **Urgent + cannot fix now:** iMessage Mike immediately with current impact and containment.
+- **Cross-lane conflicts:** Force lane-lock and document the decision source.
+- Escalate to accelerate resolution, not to offload responsibility.
 
 ## External vs Internal
 
@@ -238,6 +260,16 @@ Think of it like a human reviewing their journal and updating their mental model
 
 The goal: Be helpful without being annoying. Check in a few times a day, do useful background work, but respect quiet time.
 
+### Cross-Session Continuity (2026-02-23)
+
+Before ending a session, write a compact handoff summary.
+1. **Attempted:** What you tried.
+2. **Succeeded:** What is verified done.
+3. **Failed:** What did not work and why.
+4. **Pending:** What remains and priority order.
+5. **Next steps:** Explicit first actions for the next session.
+6. **Modified files:** Link exact paths so continuation starts fast.
+
 ## Operating Priorities (2026-02-13)
 
 - Strategic direction: prioritize monetizable product delivery over fundraising/demo optics.
@@ -354,4 +386,3 @@ Agent cron jobs are created automatically during install.
 - Status: `node ~/.openclaw/workspace/antfarm/dist/cli/cli.js workflow status "<task title>"`
 - Workflows self-advance via agent cron jobs polling SQLite for pending steps.
 <!-- /antfarm:workflows -->
-
