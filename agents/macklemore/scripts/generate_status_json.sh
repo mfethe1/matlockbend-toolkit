@@ -32,6 +32,8 @@ CRON_SLOW_JOBS=$(grep -oE 'slow_jobs_over_60s: [0-9]+' "$WORKSPACE/agents/mackle
 CRON_PERF_DEGRADED=$( [ "${CRON_SLOW_JOBS:-0}" != "null" ] && [ "${CRON_SLOW_JOBS:-0}" -ge 3 ] && echo "true" || echo "false")
 CRON_MAX_SLOW_JOB_MS=$(grep -oE 'lastDurationMs=[0-9]+' "$WORKSPACE/agents/macklemore/cron_health_report.md" 2>/dev/null | sed -E 's/.*=([0-9]+)/\1/' | sort -nr | head -n1 || true)
 [ -z "$CRON_MAX_SLOW_JOB_MS" ] && CRON_MAX_SLOW_JOB_MS="null"
+PREV_CRON_SLOW=$(grep -oE '"cron_slow_jobs_over_60s": [0-9]+' "$JSON_OUT" 2>/dev/null | head -n1 | sed -E 's/.*: *([0-9]+).*/\1/' || echo "-1")
+CRON_SLOW_JOBS_INCREASING=$( [ "${CRON_SLOW_JOBS:-0}" != "null" ] && [ "$PREV_CRON_SLOW" -ge 0 ] && [ "${CRON_SLOW_JOBS:-0}" -gt "$PREV_CRON_SLOW" ] && echo "true" || echo "false")
 
 cat <<EOF > "$JSON_OUT"
 {
@@ -53,6 +55,7 @@ cat <<EOF > "$JSON_OUT"
   "cron_p95_last_duration_ms": ${CRON_P95_DURATION_MS:-null},
   "cron_slow_jobs_over_60s": ${CRON_SLOW_JOBS:-null},
   "cron_max_slow_job_ms": ${CRON_MAX_SLOW_JOB_MS:-null},
+  "cron_slow_jobs_increasing": ${CRON_SLOW_JOBS_INCREASING},
   "cron_performance_degraded": ${CRON_PERF_DEGRADED}
 }
 EOF
