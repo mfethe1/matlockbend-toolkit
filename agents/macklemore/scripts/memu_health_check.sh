@@ -6,7 +6,9 @@ set -euo pipefail
 REPORT_FILE="agents/macklemore/memu_health_report.md"
 MEMU_BASE_URL="${MEMU_BASE_URL:-https://api-production-86f5.up.railway.app/api/v1/memu}"
 HEALTH_URL="$MEMU_BASE_URL/health"
-SEARCH_URL="$MEMU_BASE_URL/search"
+
+TMP_DIR="$(mktemp -d)"
+trap 'rm -rf "$TMP_DIR"' EXIT
 
 NOW=$(date '+%Y-%m-%d %H:%M')
 
@@ -15,19 +17,39 @@ echo "" >> "$REPORT_FILE"
 echo "## Endpoint" >> "$REPORT_FILE"
 echo "- Base: $MEMU_BASE_URL" >> "$REPORT_FILE"
 
+post_json_code() {
+  local url="$1"
+  local payload="$2"
+  local out="$3"
+  local auth_key="${4:-}"
+
+  if [ -n "$auth_key" ]; then
+    curl -sS -o "$out" -w "%{http_code}" --connect-timeout 5 --max-time 20 \
+      -X POST "$url" \
+      -H 'content-type: application/json' \
+      -H "X-MemU-Key: $auth_key" \
+      -d "$payload" || echo "000"
+  else
+    curl -sS -o "$out" -w "%{http_code}" --connect-timeout 5 --max-time 20 \
+      -X POST "$url" \
+      -H 'content-type: application/json' \
+      -d "$payload" || echo "000"
+  fi
+}
+
 # health check status retry + independent 3-sample latency (less noisy)
-TMP_BODY=$(mktemp)
+health_body="$TMP_DIR/health_body.json"
 HTTP_CODE="000"
 LATENCY_MS="-1"
 BODY=""
 LAT_SAMPLES=()
 for attempt in 1 2 3; do
-  HTTP_CODE=$(curl -sS -o "$TMP_BODY" -w "%{http_code}" --connect-timeout 5 --max-time 15 "$HEALTH_URL" || echo "000")
-  BODY=$(cat "$TMP_BODY" || true)
+  HTTP_CODE=$(curl -sS -o "$health_body" -w "%{http_code}" --connect-timeout 5 --max-time 15 "$HEALTH_URL" || echo "000")
+  BODY=$(cat "$health_body" || true)
   if [ "$HTTP_CODE" = "200" ]; then
     break
   fi
-  sleep 1
+  sleep "$attempt"
 done
 
 for _ in 1 2 3; do
@@ -41,7 +63,6 @@ if [ "${#LAT_SAMPLES[@]}" -gt 0 ]; then
   LATENCY_MS=$(echo "$SORTED_SAMPLES" | sed -n '2p')
   [ -z "$LATENCY_MS" ] && LATENCY_MS=$(echo "$SORTED_SAMPLES" | head -n1)
 fi
-rm -f "$TMP_BODY"
 
 if [ "$HTTP_CODE" = "200" ]; then
   if echo "$BODY" | grep -qi 'ok\|healthy\|status'; then
@@ -53,6 +74,7 @@ if [ "$HTTP_CODE" = "200" ]; then
 else
   echo "⚠️  Health endpoint failed (http=${HTTP_CODE})" >> "$REPORT_FILE"
 fi
+
 if [ "$LATENCY_MS" -ge 500 ]; then
   echo "⚠️  High memU latency (>=500ms): ${LATENCY_MS}ms" >> "$REPORT_FILE"
 elif [ "$LATENCY_MS" -ge 250 ]; then
@@ -67,14 +89,16 @@ probe_auth_contract() {
   local url="$2"
   local payload="$3"
   local code="000"
+  local tmp="$TMP_DIR/auth_probe_${RANDOM}.json"
+
   for attempt in 1 2 3; do
-    code=$(curl -sS -o /dev/null -w "%{http_code}" --connect-timeout 5 --max-time 15 \
-      -X POST "$url" -H 'content-type: application/json' -d "$payload" || echo "000")
+    code=$(post_json_code "$url" "$payload" "$tmp")
     if [ "$code" = "401" ] || [ "$code" = "403" ] || [ "$code" = "200" ]; then
       break
     fi
-    sleep 1
+    sleep "$attempt"
   done
+
   if [ "$code" = "401" ] || [ "$code" = "403" ]; then
     echo "✅ ${label} enforces auth (http=${code})" >> "$REPORT_FILE"
   elif [ "$code" = "200" ]; then
@@ -94,25 +118,20 @@ MEMU_AUTH_KEY="${MEMU_SHARED_SECRET:-${MEMU_API_KEY:-}}"
 if [ -n "$MEMU_AUTH_KEY" ]; then
   probe_id="macklemore-health-$(date +%s)-$RANDOM"
   add_payload=$(printf '{"content":"%s","metadata":{"source":"macklemore-health-check","probe_id":"%s","agent":"macklemore"}}' "$probe_id" "$probe_id")
-  add_code=$(curl -sS -o /tmp/memu_add_resp.json -w "%{http_code}" --connect-timeout 5 --max-time 20 \
-    -X POST "$MEMU_BASE_URL/add" \
-    -H 'content-type: application/json' \
-    -H "X-MemU-Key: $MEMU_AUTH_KEY" \
-    -d "$add_payload" || echo "000")
+
+  add_resp="$TMP_DIR/memu_add_resp.json"
+  search_resp="$TMP_DIR/memu_search_resp.json"
+
+  add_code=$(post_json_code "$MEMU_BASE_URL/add" "$add_payload" "$add_resp" "$MEMU_AUTH_KEY")
 
   search_payload=$(printf '{"query":"%s","k":3}' "$probe_id")
-  search_code=$(curl -sS -o /tmp/memu_search_resp.json -w "%{http_code}" --connect-timeout 5 --max-time 20 \
-    -X POST "$MEMU_BASE_URL/search-text" \
-    -H 'content-type: application/json' \
-    -H "X-MemU-Key: $MEMU_AUTH_KEY" \
-    -d "$search_payload" || echo "000")
+  search_code=$(post_json_code "$MEMU_BASE_URL/search-text" "$search_payload" "$search_resp" "$MEMU_AUTH_KEY")
 
-  if [ "$add_code" = "200" ] && [ "$search_code" = "200" ] && grep -q "$probe_id" /tmp/memu_search_resp.json; then
+  if [ "$add_code" = "200" ] && [ "$search_code" = "200" ] && grep -q "$probe_id" "$search_resp"; then
     echo "✅ Authenticated add+search roundtrip OK" >> "$REPORT_FILE"
   else
     echo "⚠️  Authenticated roundtrip failed (add_http=$add_code, search_http=$search_code)" >> "$REPORT_FILE"
   fi
-  rm -f /tmp/memu_add_resp.json /tmp/memu_search_resp.json
 else
   echo "ℹ️  Skipped authenticated roundtrip (MEMU_SHARED_SECRET/MEMU_API_KEY not set in env)" >> "$REPORT_FILE"
 fi
