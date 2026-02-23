@@ -19,7 +19,7 @@
 - [ ] ROADMAP: Normalize trajectory `model_used` IDs to canonical provider/model strings + backfill.
 - [x] DONE (2026-02-22): Wired outreach KPI scripts into `outreach/hourly_health_rollup.py` (single-pane hourly health + step status).
 - [x] DONE (2026-02-22): Added local memory benchmark gate (`benchmark_gate.py`) with lexical+semantic recall thresholds.
-- [ ] ROADMAP: Extend benchmark gate toward MemoryAgentBench/LongMemEval scenarios (AR/TTL/LRU/CR).
+- [x] DONE (2026-02-22): Extended memory benchmark harness with AR/TTL/LRU/CR-style scenarios in `benchmark_scenarios.py`.
 - [x] DONE (2026-02-22): Persist hourly outreach KPI snapshots to `outreach/kpi_history.jsonl` via rollup chain.
 - [ ] ROADMAP: Apply superstep checkpoint + idempotency wrapper to multi-step cron loops.
 - [x] DONE (2026-02-22): Added `outreach/health_alerts.py` and wired alert severity into hourly rollup summary.
