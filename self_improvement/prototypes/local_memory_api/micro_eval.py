@@ -53,6 +53,17 @@ def main() -> None:
         hit = any(i in expected for i in got_ids)
         print(f"sem query={q!r} hit={hit} got={got_ids}")
 
+    hybrid_queries = [
+        ("verified contacts legal review tomorrow", {"e2", "e5", "e6"}),
+        ("heartbeat ready endpoint healthy", {"e3"}),
+    ]
+    print("== micro-eval: hybrid (RRF lexical+semantic) ==")
+    for q, expected in hybrid_queries:
+        got = store.search_hybrid(q, limit=5)
+        got_ids = [r.id for r in got]
+        hit = any(i in expected for i in got_ids)
+        print(f"hyb query={q!r} hit={hit} got={got_ids}")
+
     print("== embedding telemetry ==")
     print(store.get_embedding_stats())
 

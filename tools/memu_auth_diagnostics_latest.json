@@ -5,36 +5,44 @@
   "health": {
     "public": {
       "code": 200,
-      "snippet": "{\"ok\":true,\"db\":\"ok\",\"schema\":\"ok\",\"vector\":\"ok\",\"total_memories\":50}"
+      "snippet": "{\"ok\":true,\"db\":\"ok\",\"schema\":\"ok\",\"vector\":\"ok\",\"total_memories\":59}"
     },
     "with_key": {
       "code": 200,
-      "snippet": "{\"ok\":true,\"db\":\"ok\",\"schema\":\"ok\",\"vector\":\"ok\",\"total_memories\":50}"
+      "snippet": "{\"ok\":true,\"db\":\"ok\",\"schema\":\"ok\",\"vector\":\"ok\",\"total_memories\":59}"
     }
   },
   "ok": true,
   "auth_error": false,
-  "rate_limited_hits": 1,
+  "rate_limited_hits": 0,
   "results": [
     {
       "endpoint": "search",
       "header": "X-MemU-Key",
       "mode": "json",
-      "attempts": 2,
-      "code": 429,
-      "snippet": "{\"error\":{\"code\":\"rate_limit_exceeded\",\"message\":\"Rate limit exceeded. Please try again later.\",\"details\":{},\"request_id\":\"483e78f5-10b5-4241-aa55-941346bca547\",\"timestamp\":\"2026-02-23T15:30:59.418385+00:00\",\"help_url\":\"https://docs.jiraflo",
-      "rate_limited": true
+      "attempts": 1,
+      "code": 200,
+      "snippet": "{\"ok\":true,\"results\":[{\"id\":43,\"content\":\"Winnie memU health rotation heartbeat - Monday 2026-02-23 06:03 AM ET. Health check passed: db=ok, schema=ok, vector=ok, total_memories=42. All endpoints nominal.\",\"metadata\":{\"rotation\":\"winnie-hea",
+      "rate_limited": false
     },
     {
       "endpoint": "search-text",
-      "skipped": true,
-      "reason": "degraded_after_rate_limit"
+      "header": "X-MemU-Key",
+      "mode": "json",
+      "attempts": 1,
+      "code": 200,
+      "snippet": "{\"ok\":true,\"results\":[{\"id\":59,\"content\":\"Winnie heartbeat - memU health rotation smoke test. All systems nominal. memU health: ok, db: ok, schema: ok, vector: ok, total_memories: 58. Timestamp: 2026-02-23T17:03 UTC.\",\"metadata\":{\"cron\":\"9d",
+      "rate_limited": false
     },
     {
       "endpoint": "add",
-      "skipped": true,
-      "reason": "degraded_after_rate_limit"
+      "header": "X-MemU-Key",
+      "mode": "json",
+      "attempts": 1,
+      "code": 200,
+      "snippet": "{\"ok\":true,\"id\":60}",
+      "rate_limited": false
     }
   ],
-  "recommendation": "Auth accepted; endpoint probing hit upstream rate limits\u2014use retries/backoff or investigate embedding provider quotas"
+  "recommendation": "Auth accepted by at least one endpoint/header permutation"
 }

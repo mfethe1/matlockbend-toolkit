@@ -368,3 +368,26 @@ class MemoryStore:
             )
             for r in top
         ]
+
+    def search_hybrid(self, query: str, limit: int = 20, rrf_k: int = 60) -> list[MemoryRecord]:
+        """Hybrid retrieval via Reciprocal Rank Fusion (RRF).
+
+        Fuses lexical (FTS/LIKE) and semantic rankings, inspired by production
+        memory systems that combine sparse+dense recall for better robustness.
+        """
+        lexical = self.search_fts(query, limit=max(limit * 3, 20))
+        semantic = self.search_semantic(query, limit=max(limit * 3, 20))
+
+        scores: dict[str, float] = {}
+        row_by_id: dict[str, MemoryRecord] = {}
+
+        for rank, rec in enumerate(lexical, start=1):
+            scores[rec.id] = scores.get(rec.id, 0.0) + (1.0 / (rrf_k + rank))
+            row_by_id[rec.id] = rec
+
+        for rank, rec in enumerate(semantic, start=1):
+            scores[rec.id] = scores.get(rec.id, 0.0) + (1.0 / (rrf_k + rank))
+            row_by_id[rec.id] = rec
+
+        ranked_ids = sorted(scores.keys(), key=lambda rid: scores[rid], reverse=True)[:limit]
+        return [row_by_id[rid] for rid in ranked_ids]

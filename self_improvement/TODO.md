@@ -1,7 +1,7 @@
 - [ ] CANDIDATE: **SimpleMem** (aiming-lab/SimpleMem) — decide local-only prototype vs adopting service.
 - [ ] CANDIDATE: **AgeMem / Agentic Memory** (arXiv:2601.01885) — copy STM+LTM action-space ideas.
 - [ ] CANDIDATE: **MemoryAgentBench / LongMemEval** — adopt benchmark harness for AR/TTL/LRU/CR.
-- [ ] CANDIDATE: **Microsoft Agent Framework Checkpoints** — steal durable checkpoint/resume pattern.
+- [x] 2026-02-23: Removed stale Microsoft checkpoint candidate from active queue (non-memory-core, defer until memory quality backlog clears).
 
 - [ ] NEXT: Prototype local-only mem0-style API (SQLite + embeddings + optional FTS5/BM25), plus SimpleMem-style write normalization (absolute time + coref best-effort).
   - Progress (2026-02-15): scaffold + CRUD + naive search at `self_improvement/prototypes/local_memory_api/`.
