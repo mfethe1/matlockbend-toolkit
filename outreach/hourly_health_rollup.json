@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-02-23T03:30:44.145596+00:00",
+  "generated_at": "2026-02-23T04:30:45.300899+00:00",
   "ok": false,
   "core_ok": true,
   "steps": [
@@ -34,7 +34,7 @@
     {
       "cmd": "python3 outreach/append_kpi_history.py",
       "code": 0,
-      "stdout": "wrote=outreach/kpi_history.jsonl\nhealth=AT_RISK followups_due=5 x_slot=morning",
+      "stdout": "skipped=outreach/kpi_history.jsonl reason=already_logged_this_hour",
       "stderr": "",
       "ok": true
     },
@@ -76,7 +76,7 @@
     {
       "cmd": "python3 outreach/append_ops_score_history.py",
       "code": 0,
-      "stdout": "wrote=outreach/ops_score_history.jsonl\nscore=0 band=RED",
+      "stdout": "skipped=outreach/ops_score_history.jsonl reason=already_logged_this_hour",
       "stderr": "",
       "ok": true
     },

@@ -1,5 +1,5 @@
 # Ops Score Trend
-- Samples: 4
+- Samples: 5
 - Latest score: 0.0
 - Average score: 0.0
 - Delta: 0.0 (flat)

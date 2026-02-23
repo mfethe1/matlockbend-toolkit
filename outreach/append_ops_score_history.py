@@ -9,17 +9,37 @@ SRC = Path('outreach/ops_scorecard.json')
 OUT = Path('outreach/ops_score_history.jsonl')
 
 
+def _hour_bucket(ts: str) -> str:
+    return ts[:13]  # YYYY-MM-DDTHH
+
+
+def _last_row(path: Path) -> dict | None:
+    if not path.exists():
+        return None
+    lines = [l for l in path.read_text().splitlines() if l.strip()]
+    if not lines:
+        return None
+    return json.loads(lines[-1])
+
+
 def main() -> None:
     if not SRC.exists():
         print('missing_ops_scorecard')
         return
     s = json.loads(SRC.read_text())
+    now = datetime.now(timezone.utc).isoformat()
     row = {
-        'ts': datetime.now(timezone.utc).isoformat(),
+        'ts': now,
         'score': s.get('score'),
         'band': s.get('band'),
         'inputs': s.get('inputs', {}),
     }
+
+    last = _last_row(OUT)
+    if last and _hour_bucket(str(last.get('ts', ''))) == _hour_bucket(now):
+        print(f'skipped={OUT} reason=already_logged_this_hour')
+        return
+
     with OUT.open('a') as f:
         f.write(json.dumps(row) + '\n')
     print(f'wrote={OUT}')
