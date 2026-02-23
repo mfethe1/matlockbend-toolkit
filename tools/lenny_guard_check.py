@@ -1,0 +1,124 @@
+#!/usr/bin/env python3
+"""Guardian health check for cron + memU + backend + gateway logs.
+
+Fails fast (non-zero exit) when critical checks fail.
+"""
+from __future__ import annotations
+
+import json
+import subprocess
+import sys
+import time
+from datetime import datetime, timezone
+from pathlib import Path
+from urllib.request import urlopen
+
+ROOT = Path(__file__).resolve().parents[1]
+GATEWAY_ERR_LOG = Path.home() / ".openclaw" / "logs" / "gateway.err.log"
+READY_URL = "https://api-production-86f5.up.railway.app/ready"
+
+
+def run_json(cmd: list[str], cwd: Path | None = None) -> dict:
+    proc = subprocess.run(cmd, cwd=cwd, capture_output=True, text=True)
+    if proc.returncode != 0:
+        raise RuntimeError(f"Command failed: {' '.join(cmd)}\n{proc.stderr.strip()}")
+    out = proc.stdout
+    start = out.find("{")
+    if start < 0:
+        raise RuntimeError(f"No JSON output from {' '.join(cmd)}")
+    return json.loads(out[start:])
+
+
+def check_cron(overdue_grace_minutes: int = 20) -> list[str]:
+    data = run_json(["cron", "list", "--json"])
+    now_ms = int(time.time() * 1000)
+    failures: list[str] = []
+    for job in data.get("jobs", []):
+        state = job.get("state", {})
+        name = job.get("name", job.get("id", "unknown"))
+        errors = int(state.get("consecutiveErrors", 0) or 0)
+        if errors > 0:
+            failures.append(f"cron:{name}:consecutiveErrors={errors}")
+
+        if not job.get("enabled", True):
+            continue
+
+        # Stale means scheduler expected this job to run already and it is overdue,
+        # not simply that the last run was hours/days ago for low-frequency jobs.
+        next_run = state.get("nextRunAtMs")
+        running_at = state.get("runningAtMs")
+        if isinstance(next_run, int) and not isinstance(running_at, int):
+            overdue_min = (now_ms - next_run) / 60000
+            if overdue_min > overdue_grace_minutes:
+                failures.append(f"cron:{name}:overdue={overdue_min:.0f}m")
+    return failures
+
+
+def check_ready() -> list[str]:
+    with urlopen(READY_URL, timeout=15) as resp:
+        body = resp.read().decode("utf-8", errors="replace")
+    data = json.loads(body)
+    failures: list[str] = []
+    if data.get("status") != "ready":
+        failures.append("ready:status_not_ready")
+    checks = data.get("checks", {})
+    for dep in ("database", "redis"):
+        if checks.get(dep) != "healthy":
+            failures.append(f"ready:{dep}={checks.get(dep)}")
+    return failures
+
+
+def check_memu() -> list[str]:
+    env = dict(**subprocess.os.environ)
+    env["MEMU_DIAG_SKIP_ADD"] = "0"
+    proc = subprocess.run(
+        [sys.executable, str(ROOT / "tools" / "memu_auth_diagnostics.py")],
+        capture_output=True,
+        text=True,
+        env=env,
+        cwd=str(ROOT),
+    )
+    if proc.returncode != 0:
+        return ["memu:diag_failed"]
+    data = json.loads(proc.stdout)
+    failures: list[str] = []
+    if not data.get("ok"):
+        failures.append("memu:ok_false")
+    codes = {r.get("endpoint"): r.get("code") for r in data.get("results", []) if not r.get("skipped")}
+    for endpoint in ("search", "search-text", "add"):
+        if codes.get(endpoint) != 200:
+            failures.append(f"memu:{endpoint}={codes.get(endpoint)}")
+    return failures
+
+
+def scan_gateway_errors(lines: int = 120) -> list[str]:
+    if not GATEWAY_ERR_LOG.exists():
+        return []
+    text = "\n".join(GATEWAY_ERR_LOG.read_text(errors="ignore").splitlines()[-lines:])
+    interesting = []
+    markers = ["chat not found", "group chat was upgraded", "insufficient_quota"]
+    for marker in markers:
+        if marker in text:
+            interesting.append(f"gateway:{marker}")
+    return interesting
+
+
+def main() -> int:
+    failures = []
+    failures += check_cron()
+    failures += check_ready()
+    failures += check_memu()
+    warnings = scan_gateway_errors()
+
+    payload = {
+        "ts": datetime.now(timezone.utc).isoformat(),
+        "ok": len(failures) == 0,
+        "failures": failures,
+        "warnings": warnings,
+    }
+    print(json.dumps(payload, indent=2))
+    return 0 if not failures else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
