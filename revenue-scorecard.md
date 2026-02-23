@@ -55,12 +55,13 @@ _Updated: 2026-02-20 | Owner: Lenny | Cadence: Weekly_
 - **Scorecard health update:** No new invoice-ready revenue added today; signal-engine quality improved but not yet monetized.
 - **Blocker to add next:** Verified P&L + outreach-conversion data.
 
-### 2026-02-22 Morning QA/Health addendum
-- **Revenue delta today:** No new revenue posted. Outreach Batch 3 OVERDUE.
-- **memU status:** Authentication remains BLOCKED. I've confirmed that the key in `~/.openclaw/secrets/memu_api_key` is invalid and the current `RAILWAY_TOKEN` is expired. I cannot rotate keys or redeploy without Michael's updated credentials.
-- **Hard blockers to close for next update:**
-  1. Updated JIRAFLOW_API_KEY and RAILWAY_TOKEN from Michael.
-  2. JiraFlow outreach conversion data.
+### 2026-02-22 Evening QA/Health addendum
+- **Revenue delta today:** $0.
+- **Outreach Batch 3:** Michael confirmed sends; moved to MONITORING. Waiting for Rosie to audit/verify.
+- **memU status:** ✅ RESTORED. Winnie rotated the key (`memu_YTwYX33NfIWYU33B1ixyOGA_JajxPohd3ftPWH4pcCc`). Health and search-text confirmed 200 OK.
+- **Hard blockers remaining:**
+  1. Rosie host recovery (stale >48h).
+  2. JiraFlow outreach conversion data (waiting on Rosie).
   3. Trading P&L from Rosie.
 
-_This scorecard tracks all income streams. Updated weekly by Lenny (T7)._
+_This scorecard tracks all income streams. Updated daily/weekly by Lenny (T7)._
