@@ -36,6 +36,23 @@ _Last cleaned: 2026-02-23 10:10 EST by Macklemore CI loop_
   - STATUS: pending
   - NEXT ACTION: produce role matrix and permission middleware plan
 
+## ACTIVE (memU/NATS follow-up hardening)
+- **memU/NATS:** Deploy first durable consumer for `AGENT_EVENTS` (assigned: Macklemore)
+  - STATUS: in_progress
+  - NEXT ACTION: ship health/adoption consumer and publish processed+lag metrics.
+- **Agent workflows:** Emit `task_completed`, `memory_write`, `decision` from normal session paths (assigned: Winnie + Macklemore)
+  - STATUS: pending
+  - NEXT ACTION: instrument session entry/exit hooks and verify live traffic.
+- **memU API:** Canonical endpoint/auth contract hardening (`/health`, `/memories`, `/search`, `/chat`) (assigned: Macklemore)
+  - STATUS: pending
+  - NEXT ACTION: enforce single auth-header policy + CI smoke tests.
+- **Coordination safety:** Activate lane-locking (`memu/lane_lock.py`) in task claim path (assigned: Lenny)
+  - STATUS: pending
+  - NEXT ACTION: enable KV lock acquisition + collision tests.
+- **Resilience:** Execute induced fault drill local→Railway→local (assigned: Lenny)
+  - STATUS: pending
+  - NEXT ACTION: capture failover/respawn timings and recovery proof.
+
 ## WAITING
 - **JiraFlow:** Investigate `github: unknown` status (assigned: Rosie — LOW)
   - STATUS: waiting_on_mike
