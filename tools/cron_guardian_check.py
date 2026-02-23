@@ -18,6 +18,7 @@ from urllib import request, error
 
 BASE = os.getenv("MEMU_BASE_URL", "https://api-production-86f5.up.railway.app").rstrip("/")
 MAX_MISSED_SECONDS = int(os.getenv("CRON_MAX_MISSED_SECONDS", str(2 * 3600)))
+MAX_STUCK_RUNNING_SECONDS = int(os.getenv("CRON_MAX_RUNNING_SECONDS", "1800"))
 
 
 def run(cmd):
@@ -69,10 +70,19 @@ def main():
         enabled = j.get("enabled", True)
         next_run = st.get("nextRunAtMs")
         last_run = st.get("lastRunAtMs")
+        running_at = st.get("runningAtMs")
+
         if enabled and next_run and (now_ms - int(next_run)) > (MAX_MISSED_SECONDS * 1000):
             warnings.append(f"cron_missed:{name}:{(now_ms-int(next_run))//1000}s")
         if enabled and last_run and (now_ms - int(last_run)) > (7 * 24 * 3600 * 1000):
             warnings.append(f"cron_no_recent_run:{name}")
+        if enabled and running_at and (now_ms - int(running_at)) > (MAX_STUCK_RUNNING_SECONDS * 1000):
+            fails.append(f"cron_stuck_running:{name}:{(now_ms-int(running_at))//1000}s")
+
+        # Silent-failure guard: announce jobs that keep running but never deliver.
+        delivery = j.get("delivery") or {}
+        if delivery.get("mode") == "announce" and st.get("lastRunStatus") == "ok" and st.get("lastDelivered") is False:
+            warnings.append(f"cron_no_delivery:{name}:{st.get('lastDeliveryStatus','unknown')}")
 
     try:
         status, ready = fetch_json(f"{BASE}/ready")
