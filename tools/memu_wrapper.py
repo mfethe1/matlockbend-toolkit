@@ -43,7 +43,11 @@ def _cache_path() -> Path:
     return Path(__file__).with_name("memu_search_cache.json")
 
 
-def _load_cache(query: str, k: int, ttl_seconds: int = 21600) -> List[Dict[str, Any]]:
+def _cache_key(query: str, *, user_id: str, agent_id: Optional[str]) -> str:
+    return f"{user_id}::{agent_id or '*'}::{query.lower()}"
+
+
+def _load_cache(query: str, k: int, *, user_id: str, agent_id: Optional[str], ttl_seconds: int = 21600) -> List[Dict[str, Any]]:
     p = _cache_path()
     if not p.exists():
         return []
@@ -51,7 +55,7 @@ def _load_cache(query: str, k: int, ttl_seconds: int = 21600) -> List[Dict[str, 
         data = json.loads(p.read_text())
     except Exception:
         return []
-    rec = data.get(query.lower())
+    rec = data.get(_cache_key(query, user_id=user_id, agent_id=agent_id))
     if not rec:
         return []
     if time.time() - float(rec.get("ts", 0)) > ttl_seconds:
@@ -59,13 +63,13 @@ def _load_cache(query: str, k: int, ttl_seconds: int = 21600) -> List[Dict[str, 
     return list(rec.get("results", []))[:k]
 
 
-def _save_cache(query: str, results: List[Dict[str, Any]]) -> None:
+def _save_cache(query: str, results: List[Dict[str, Any]], *, user_id: str, agent_id: Optional[str]) -> None:
     p = _cache_path()
     try:
         data = json.loads(p.read_text()) if p.exists() else {}
     except Exception:
         data = {}
-    data[query.lower()] = {"ts": time.time(), "results": results[:25]}
+    data[_cache_key(query, user_id=user_id, agent_id=agent_id)] = {"ts": time.time(), "results": results[:25]}
     p.write_text(json.dumps(data))
 
 
@@ -125,7 +129,7 @@ async def retrieve(*, user_id: str, query: str, k: int = 8, agent_id: str = None
 
     key = get_api_key()
     headers = {"x-memu-key": key, "x-api-key": key}
-    payload: Dict[str, Any] = {"query": query, "k": k, "limit": k}
+    payload: Dict[str, Any] = {"query": query, "k": k, "limit": k, "user_id": user_id}
     if agent_id:
         payload["agent_id"] = agent_id
 
@@ -136,7 +140,7 @@ async def retrieve(*, user_id: str, query: str, k: int = 8, agent_id: str = None
             if r.status_code == 200:
                 results = r.json().get("results", [])
                 if results:
-                    _save_cache(query, results)
+                    _save_cache(query, results, user_id=user_id, agent_id=agent_id)
                 return results
             if r.status_code in {429, 500, 502, 503, 504}:
                 await asyncio.sleep(0.8 * (attempt + 1))
@@ -148,7 +152,7 @@ async def retrieve(*, user_id: str, query: str, k: int = 8, agent_id: str = None
         if r2.status_code == 200:
             results = r2.json().get("results", [])
             if results:
-                _save_cache(query, results)
+                _save_cache(query, results, user_id=user_id, agent_id=agent_id)
             return results
         if r2.status_code not in {429, 500, 502, 503, 504}:
             r2.raise_for_status()
@@ -159,12 +163,12 @@ async def retrieve(*, user_id: str, query: str, k: int = 8, agent_id: str = None
             params["agent"] = agent_id
         r3 = await client.get(f"{get_base_url()}/api/v1/memu/recent", params=params, headers=headers)
         if r3.status_code != 200:
-            return _load_cache(query, k)
+            return _load_cache(query, k, user_id=user_id, agent_id=agent_id)
 
         items = r3.json().get("results", [])
         q = query.lower()
         out = [m for m in items if q in f"{m.get('content', '')}".lower()]
         if out:
-            _save_cache(query, out)
+            _save_cache(query, out, user_id=user_id, agent_id=agent_id)
             return out[:k]
-        return _load_cache(query, k)
+        return _load_cache(query, k, user_id=user_id, agent_id=agent_id)
