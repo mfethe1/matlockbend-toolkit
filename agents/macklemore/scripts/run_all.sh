@@ -31,7 +31,19 @@ run_script() {
     elif command -v gtimeout >/dev/null 2>&1; then
       gtimeout "$timeout_sec" bash "$script"
     else
-      bash "$script"
+      # Portable timeout fallback for macOS hosts without coreutils timeout.
+      python3 - "$timeout_sec" "$script" <<'PY'
+import subprocess, sys
+
+timeout = int(sys.argv[1])
+script = sys.argv[2]
+try:
+    result = subprocess.run(["bash", script], timeout=timeout)
+    sys.exit(result.returncode)
+except subprocess.TimeoutExpired:
+    sys.stderr.write(f"timeout after {timeout}s: {script}\n")
+    sys.exit(124)
+PY
     fi
   }
 
