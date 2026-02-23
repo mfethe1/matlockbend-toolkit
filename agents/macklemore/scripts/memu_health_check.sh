@@ -105,10 +105,17 @@ else
 fi
 
 # auth contract probes: unauthenticated mutating/search endpoints should be denied
+MEMU_GLOBAL_RATE_LIMITED=0
+
 probe_auth_contract() {
   local label="$1"
   local url="$2"
   local payload="$3"
+
+  if [ "$MEMU_GLOBAL_RATE_LIMITED" = "1" ]; then
+    echo "⚠️  ${label} skipped: global memU rate limit active; auth contract deferred" >> "$REPORT_FILE"
+    return
+  fi
   local code="000"
   local tmp="$TMP_DIR/auth_probe_${RANDOM}.json"
   local body=""
@@ -154,10 +161,16 @@ probe_auth_contract() {
     echo "⚠️  ${label} allowed unauthenticated access (http=200)" >> "$REPORT_FILE"
   elif [ "$code" = "429" ] && { [ "$invalid_code" = "401" ] || [ "$invalid_code" = "403" ] || { [ "$invalid_code" = "500" ] && echo "$invalid_body" | grep -qi 'invalid x-memu-key\|invalid memu api key\|invalid token\|unauthorized'; }; }; then
     echo "✅ ${label} enforces auth (rate-limited unauth probe; invalid-key probe denied http=${invalid_code})" >> "$REPORT_FILE"
+  elif [ "$code" = "429" ] && [ "$invalid_code" = "429" ]; then
+    MEMU_GLOBAL_RATE_LIMITED=1
+    echo "⚠️  ${label} blocked by global rate limit (unauth+invalid probes both 429); auth contract deferred" >> "$REPORT_FILE"
   elif [ "$code" = "429" ]; then
     echo "⚠️  ${label} probe rate-limited (http=429); auth contract inconclusive" >> "$REPORT_FILE"
   elif [ "$code" = "500" ] && echo "$body" | grep -qi 'rate limit exceeded' && { [ "$invalid_code" = "401" ] || [ "$invalid_code" = "403" ] || { [ "$invalid_code" = "500" ] && echo "$invalid_body" | grep -qi 'invalid x-memu-key\|invalid memu api key\|invalid token\|unauthorized'; }; }; then
     echo "✅ ${label} enforces auth (wrapped 500/429 on unauth probe; invalid-key probe denied http=${invalid_code})" >> "$REPORT_FILE"
+  elif [ "$code" = "500" ] && echo "$body" | grep -qi 'rate limit exceeded' && [ "$invalid_code" = "429" ]; then
+    MEMU_GLOBAL_RATE_LIMITED=1
+    echo "⚠️  ${label} blocked by global rate limit (wrapped 500/429 + invalid probe 429); auth contract deferred" >> "$REPORT_FILE"
   elif [ "$code" = "500" ] && echo "$body" | grep -qi 'rate limit exceeded'; then
     echo "⚠️  ${label} probe hit upstream rate limit (wrapped http=500/429); auth contract inconclusive" >> "$REPORT_FILE"
   elif [ "$code" = "500" ] && echo "$body" | grep -qi 'invalid x-memu-key\|invalid memu api key'; then

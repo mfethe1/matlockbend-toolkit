@@ -1,13 +1,13 @@
-# memU Health Check — 2026-02-23 10:03
+# memU Health Check — 2026-02-23 10:04
 
 ## Endpoint
 - Base: https://api-production-86f5.up.railway.app/api/v1/memu
-✅ Health endpoint OK (http=200, latency=182ms)
-- Latency samples(ms): 182 182 174
-✅ memU latency within target (<250ms): 182ms
+✅ Health endpoint OK (http=200, latency=186ms)
+- Latency samples(ms): 178 196 186
+✅ memU latency within target (<250ms): 186ms
 ## Auth Contract
-⚠️  Search endpoint probe rate-limited (http=429); auth contract inconclusive
-⚠️  Search-text endpoint probe rate-limited (http=429); auth contract inconclusive
-⚠️  Add endpoint probe rate-limited (http=429); auth contract inconclusive
+⚠️  Search endpoint blocked by global rate limit (unauth+invalid probes both 429); auth contract deferred
+⚠️  Search-text endpoint skipped: global memU rate limit active; auth contract deferred
+⚠️  Add endpoint skipped: global memU rate limit active; auth contract deferred
 ## Authenticated Roundtrip
 ℹ️  Skipped authenticated roundtrip (MEMU_SHARED_SECRET/MEMU_API_KEY not set in env)
