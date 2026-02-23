@@ -15,12 +15,17 @@ if [ ! -f "$CRON_FILE" ]; then
   exit 0
 fi
 
-python3 - "$CRON_FILE" "$REPORT_FILE" <<'PY'
+DELIVERY_BUDGET_THRESHOLD="${DELIVERY_BUDGET_THRESHOLD:-20}"
+CHAT_NOT_FOUND_THRESHOLD="${CHAT_NOT_FOUND_THRESHOLD:-10}"
+
+python3 - "$CRON_FILE" "$REPORT_FILE" "$DELIVERY_BUDGET_THRESHOLD" "$CHAT_NOT_FOUND_THRESHOLD" <<'PY'
 import json, re, sys, time
 from collections import Counter
 from pathlib import Path
 
 cron_file, report = sys.argv[1], sys.argv[2]
+delivery_budget_threshold = int(sys.argv[3])
+chat_not_found_threshold = int(sys.argv[4])
 now = int(time.time() * 1000)
 gateway_log = Path.home() / ".openclaw" / "logs" / "gateway.err.log"
 
@@ -122,6 +127,16 @@ if gateway_log.exists():
     except Exception:
         pass
 
+platform_signal_issues = []
+if delivery_budget_hits > delivery_budget_threshold:
+    platform_signal_issues.append(
+        f"delivery recovery budget exceeded {delivery_budget_hits} times (> {delivery_budget_threshold})"
+    )
+if telegram_chat_not_found_hits > chat_not_found_threshold:
+    platform_signal_issues.append(
+        f"telegram chat_not_found {telegram_chat_not_found_hits} times (> {chat_not_found_threshold})"
+    )
+
 with open(report, "a") as out:
     out.write("## Summary\n")
     out.write("- parser_mode: jobs.json\n")
@@ -133,6 +148,7 @@ with open(report, "a") as out:
     out.write(f"- gateway_embeddings_quota_errors(last2k): {mem_quota_hits}\n")
     out.write(f"- gateway_delivery_recovery_budget_exceeded(last2k): {delivery_budget_hits}\n")
     out.write(f"- gateway_telegram_chat_not_found(last2k): {telegram_chat_not_found_hits}\n")
+    out.write(f"- platform_signal_issues: {len(platform_signal_issues)}\n")
 
     if chat_not_found_targets:
         out.write("## Top chat_not_found targets\n")
@@ -150,6 +166,11 @@ with open(report, "a") as out:
             out.write(f"- {jid} | {name} | status={status} | consecutiveErrors={ce} | stale={str(stale).lower()} | neverRan={str(never_ran).lower()}\n")
     else:
         out.write("✅ No cron failures/stale jobs detected\n")
+
+    if platform_signal_issues:
+        out.write("## Platform Signals Requiring Attention\n")
+        for issue in platform_signal_issues:
+            out.write(f"- ⚠️ {issue}\n")
 
     if model_issues:
         out.write("## Invalid Model Refs\n")

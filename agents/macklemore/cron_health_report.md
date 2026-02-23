@@ -1,4 +1,4 @@
-# Cron Health Check — 2026-02-23 17:02
+# Cron Health Check — 2026-02-23 17:03
 
 ## Summary
 - parser_mode: jobs.json
@@ -10,7 +10,11 @@
 - gateway_embeddings_quota_errors(last2k): 0
 - gateway_delivery_recovery_budget_exceeded(last2k): 28
 - gateway_telegram_chat_not_found(last2k): 14
+- platform_signal_issues: 2
 ## Top chat_not_found targets
 - -1005257540090: 5
 - @heartbeat: 2
 ✅ No cron failures/stale jobs detected
+## Platform Signals Requiring Attention
+- ⚠️ delivery recovery budget exceeded 28 times (> 20)
+- ⚠️ telegram chat_not_found 14 times (> 10)
