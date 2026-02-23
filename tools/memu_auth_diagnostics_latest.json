@@ -14,52 +14,30 @@
   },
   "ok": true,
   "auth_error": false,
-  "rate_limited_hits": 5,
+  "rate_limited_hits": 2,
   "results": [
     {
       "endpoint": "search",
       "header": "X-MemU-Key",
       "mode": "json",
-      "attempts": 5,
+      "attempts": 2,
       "code": 429,
-      "snippet": "{\"error\":{\"code\":\"rate_limit_exceeded\",\"message\":\"Rate limit exceeded. Please try again later.\",\"details\":{},\"request_id\":\"c19b8877-fed4-4892-9fa0-cc94359eba06\",\"timestamp\":\"2026-02-23T14:31:33.908416+00:00\",\"help_url\":\"https://docs.jiraflo",
-      "rate_limited": true
-    },
-    {
-      "endpoint": "search",
-      "header": "X-API-Key",
-      "mode": "json",
-      "attempts": 5,
-      "code": 429,
-      "snippet": "{\"error\":{\"code\":\"rate_limit_exceeded\",\"message\":\"Rate limit exceeded. Please try again later.\",\"details\":{},\"request_id\":\"058684f4-44d4-4d56-ac96-ae9b6f62278c\",\"timestamp\":\"2026-02-23T14:31:50.101415+00:00\",\"help_url\":\"https://docs.jiraflo",
+      "snippet": "{\"error\":{\"code\":\"rate_limit_exceeded\",\"message\":\"Rate limit exceeded. Please try again later.\",\"details\":{},\"request_id\":\"91239724-6fbe-4611-96cf-e0b60217e982\",\"timestamp\":\"2026-02-23T14:33:05.948766+00:00\",\"help_url\":\"https://docs.jiraflo",
       "rate_limited": true
     },
     {
       "endpoint": "search-text",
       "header": "X-MemU-Key",
       "mode": "json",
-      "attempts": 5,
+      "attempts": 2,
       "code": 429,
-      "snippet": "{\"error\":{\"code\":\"rate_limit_exceeded\",\"message\":\"Rate limit exceeded. Please try again later.\",\"details\":{},\"request_id\":\"fbecb6f1-0ad5-4ffc-8c94-eacc7a77fed6\",\"timestamp\":\"2026-02-23T14:32:06.334886+00:00\",\"help_url\":\"https://docs.jiraflo",
-      "rate_limited": true
-    },
-    {
-      "endpoint": "search-text",
-      "header": "X-API-Key",
-      "mode": "json",
-      "attempts": 5,
-      "code": 429,
-      "snippet": "{\"error\":{\"code\":\"rate_limit_exceeded\",\"message\":\"Rate limit exceeded. Please try again later.\",\"details\":{},\"request_id\":\"c7da6db4-5dbc-45d3-a97a-c1f851d65091\",\"timestamp\":\"2026-02-23T14:32:22.447391+00:00\",\"help_url\":\"https://docs.jiraflo",
+      "snippet": "{\"error\":{\"code\":\"rate_limit_exceeded\",\"message\":\"Rate limit exceeded. Please try again later.\",\"details\":{},\"request_id\":\"7bb785ab-1e5a-4488-b3a6-036486e3cc47\",\"timestamp\":\"2026-02-23T14:33:07.902450+00:00\",\"help_url\":\"https://docs.jiraflo",
       "rate_limited": true
     },
     {
       "endpoint": "add",
-      "header": "X-MemU-Key",
-      "mode": "json",
-      "attempts": 5,
-      "code": 429,
-      "snippet": "{\"error\":{\"code\":\"rate_limit_exceeded\",\"message\":\"Rate limit exceeded. Please try again later.\",\"details\":{},\"request_id\":\"e7ccf25c-c791-46a5-b38e-5268c91dcd4c\",\"timestamp\":\"2026-02-23T14:32:38.610913+00:00\",\"help_url\":\"https://docs.jiraflo",
-      "rate_limited": true
+      "skipped": true,
+      "reason": "MEMU_DIAG_SKIP_ADD=1"
     }
   ],
   "recommendation": "Auth accepted; endpoint probing hit upstream rate limits\u2014use retries/backoff or investigate embedding provider quotas"

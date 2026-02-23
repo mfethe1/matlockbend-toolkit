@@ -12,9 +12,10 @@ import urllib.request
 
 BASE = os.getenv("MEMU_BASE_URL", "https://api-production-86f5.up.railway.app").rstrip("/") + "/api/v1/memu"
 ENDPOINTS = ["search", "search-text", "add"]
-HEADERS = ["X-MemU-Key", "X-API-Key"]
+# Prefer canonical auth header to avoid doubling probe traffic and triggering rate limits.
+HEADERS = ["X-MemU-Key"]
 ADD_HEADERS = ["X-MemU-Key"]
-MAX_RETRIES = int(os.getenv("MEMU_DIAG_MAX_RETRIES", "3"))
+MAX_RETRIES = int(os.getenv("MEMU_DIAG_MAX_RETRIES", "2"))
 RETRY_DELAY_SECONDS = float(os.getenv("MEMU_DIAG_RETRY_DELAY_SECONDS", "1.5"))
 SKIP_ADD = os.getenv("MEMU_DIAG_SKIP_ADD", "1").strip().lower() in {"1", "true", "yes"}
 PAYLOADS = {
