@@ -9,6 +9,7 @@ import urllib.request
 from pathlib import Path
 
 BASE = "https://api-production-86f5.up.railway.app/api/v1/memu"
+ROOT = Path(__file__).resolve().parent
 
 
 def req(path: str, method: str = "GET", body: dict | None = None, headers: dict | None = None):
@@ -54,13 +55,53 @@ def cron_health() -> dict:
     return {"ok": not broken and not stale, "broken": broken, "stale": stale, "total": len(data.get("jobs", []))}
 
 
+def _resolve_memu_key() -> tuple[str, str]:
+    key = (os.getenv("MEMU_API_KEY", "") or os.getenv("MEMU_SHARED_SECRET", "")).strip()
+    if key:
+        return key, "env"
+
+    try:
+        from memu_auth_diagnostics import _load_key as diag_load_key  # type: ignore
+
+        dk, source = diag_load_key()
+        if dk:
+            return dk, source
+    except Exception:
+        pass
+
+    latest = ROOT / "memu_auth_diagnostics_latest.json"
+    if latest.exists():
+        try:
+            j = json.loads(latest.read_text())
+            preview = str(j.get("key_preview", "")).strip()
+            if preview:
+                return "", f"diag:{preview}"
+        except Exception:
+            pass
+    return "", "none"
+
+
+def _post_with_header_fallback(path: str, payload: dict, key: str) -> tuple[int, str, str]:
+    if not key:
+        code, body = req(path, method="POST", body=payload)
+        return code, body, "none"
+    for header in ("X-MemU-Key", "X-API-Key"):
+        code, body = req(path, method="POST", body=payload, headers={header: key})
+        if code == 200:
+            return code, body, header
+        low = (body or "").lower()
+        if "invalid x-memu-key" in low or "invalid memu api key" in low:
+            continue
+        return code, body, header
+    return code, body, "X-API-Key"
+
+
 def memu_contract() -> dict:
-    key = os.getenv("MEMU_API_KEY", "") or os.getenv("MEMU_SHARED_SECRET", "")
-    headers = {"X-MemU-Key": key} if key else {}
+    key, key_source = _resolve_memu_key()
 
     health_code, health_body = req("/health")
-    search_code, search_body = req("/search", method="POST", body={"query": "health", "k": 1}, headers=headers)
-    search_text_code, search_text_body = req("/search-text", method="POST", body={"query": "health", "k": 1}, headers=headers)
+    search_code, search_body, search_header = _post_with_header_fallback("/search", {"query": "health", "k": 1}, key)
+    search_text_code, search_text_body, search_text_header = _post_with_header_fallback("/search-text", {"query": "health", "k": 1}, key)
 
     def wrapped_429(code: int, body: str) -> bool:
         b = (body or "").lower()
@@ -68,17 +109,23 @@ def memu_contract() -> dict:
 
     add_code = None
     add_body = ""
-    if os.getenv("MEMU_GUARDIAN_TEST_ADD", "0") in {"1", "true", "yes"}:
-        add_code, add_body = req(
+    add_header = "none"
+    if os.getenv("MEMU_GUARDIAN_TEST_ADD", "1") in {"1", "true", "yes"}:
+        add_code, add_body, add_header = _post_with_header_fallback(
             "/add",
-            method="POST",
-            body={"content": "guardian health check", "metadata": {"agent": "lenny", "source": "guardian_healthcheck"}},
-            headers=headers,
+            {"content": "guardian health check", "metadata": {"agent": "lenny", "source": "guardian_healthcheck"}},
+            key,
         )
 
     problems = []
     if health_code != 200:
         problems.append(f"health={health_code}")
+    if search_code != 200:
+        problems.append(f"search={search_code}")
+    if search_text_code != 200:
+        problems.append(f"search-text={search_text_code}")
+    if add_code is not None and add_code != 200:
+        problems.append(f"add={add_code}")
     if wrapped_429(search_code, search_body):
         problems.append("search wraps 429 as 500")
     if wrapped_429(search_text_code, search_text_body):
@@ -89,11 +136,17 @@ def memu_contract() -> dict:
     return {
         "ok": len(problems) == 0,
         "problems": problems,
+        "key_source": key_source,
         "codes": {
             "health": health_code,
             "search": search_code,
             "search_text": search_text_code,
             "add": add_code,
+        },
+        "headers": {
+            "search": search_header,
+            "search_text": search_text_header,
+            "add": add_header,
         },
     }
 
