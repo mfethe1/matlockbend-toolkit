@@ -30,6 +30,7 @@ durations = []
 slow_jobs = []
 for j in jobs:
     s = j.get('state', {}) or {}
+    payload = j.get('payload', {}) or {}
     name = j.get('name', j.get('id', 'unknown'))
     cid = j.get('id', 'unknown')
     ce = int(s.get('consecutiveErrors') or 0)
@@ -38,10 +39,20 @@ for j in jobs:
     overdue = bool(nxt and now > (nxt + 15 * 60 * 1000))
     stale = bool(last and now - last > 6 * 60 * 60 * 1000 and overdue)
     dur = s.get('lastDurationMs')
+    timeout_s = payload.get('timeoutSeconds')
+    timeout_ms = None
+    if isinstance(timeout_s, (int, float)) and timeout_s > 0:
+        timeout_ms = int(timeout_s * 1000)
+
     if isinstance(dur, (int, float)) and dur >= 0:
-        durations.append(int(dur))
+        dur = int(dur)
+        durations.append(dur)
         if dur > 60000:
-            slow_jobs.append((cid, name, int(dur)))
+            utilization = None
+            if timeout_ms:
+                utilization = round((dur / timeout_ms) * 100, 1)
+            slow_jobs.append((cid, name, dur, timeout_ms, utilization))
+
     if ce > 0 or stale:
         issues.append((cid, name, ce, stale, s.get('lastStatus', 'unknown'), s.get('lastError', '')))
 
@@ -58,10 +69,29 @@ with open(report, 'a') as f:
     f.write(f"- avg_last_duration_ms: {avg_duration}\n")
     f.write(f"- p95_last_duration_ms: {p95_duration}\n")
     f.write(f"- slow_jobs_over_60s: {len(slow_jobs)}\n")
+
     if slow_jobs:
         f.write('## Slow Jobs\n')
-        for cid, name, dur in slow_jobs[:10]:
-            f.write(f"- {cid} | {name} | lastDurationMs={dur}\n")
+        for cid, name, dur, timeout_ms, util in slow_jobs[:10]:
+            line = f"- {cid} | {name} | lastDurationMs={dur}"
+            if timeout_ms:
+                line += f" | timeoutMs={timeout_ms}"
+            if util is not None:
+                line += f" | timeoutUtilizationPct={util}"
+            f.write(line + '\n')
+
+        high_util = [x for x in slow_jobs if x[4] is not None and x[4] >= 80]
+        chronic_slow = [x for x in slow_jobs if x[2] >= max(90000, p95_duration)]
+        f.write('## Slow-Path Triage\n')
+        f.write(f"- high_timeout_utilization_jobs(>=80%): {len(high_util)}\n")
+        f.write(f"- chronic_slow_jobs(>=max(90s,p95)): {len(chronic_slow)}\n")
+        if high_util:
+            f.write('- recommendation: increase timeoutSeconds and reduce prompt size for these jobs.\n')
+        elif chronic_slow:
+            f.write('- recommendation: move heavy work to spawned sub-agent and keep cron payload minimal.\n')
+        else:
+            f.write('- recommendation: monitor only; no immediate mitigation needed.\n')
+
     if issues:
         f.write('## Issues\n')
         for cid, name, ce, stale, status, err in issues[:15]:
