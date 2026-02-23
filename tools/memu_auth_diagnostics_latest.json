@@ -5,34 +5,58 @@
   "health": {
     "public": {
       "code": 200,
-      "snippet": "{\"ok\":true,\"db\":\"ok\",\"schema\":\"ok\",\"vector\":\"ok\",\"total_memories\":28}"
+      "snippet": "{\"ok\":true,\"db\":\"ok\",\"schema\":\"ok\",\"vector\":\"ok\",\"total_memories\":33}"
     },
     "with_key": {
       "code": 200,
-      "snippet": "{\"ok\":true,\"db\":\"ok\",\"schema\":\"ok\",\"vector\":\"ok\",\"total_memories\":28}"
+      "snippet": "{\"ok\":true,\"db\":\"ok\",\"schema\":\"ok\",\"vector\":\"ok\",\"total_memories\":33}"
     }
   },
   "ok": true,
   "auth_error": false,
+  "rate_limited_hits": 4,
   "results": [
     {
       "endpoint": "search",
       "header": "X-MemU-Key",
-      "code": 200,
-      "snippet": "{\"ok\":true,\"results\":[{\"id\":8,\"content\":\"Winnie heartbeat 2026-02-22T12:03 EST \u2014 memU rotation smoke test passed. Health OK, search functional, cross-agent visibility confirmed.\",\"metadata\":{\"source\":\"cron-rotation\",\"timestamp\":\"2026-02-22T"
+      "mode": "json",
+      "attempts": 3,
+      "code": 500,
+      "snippet": "{\"error\":{\"code\":\"internal_error\",\"message\":\"An unexpected error occurred. Our team has been notified.\",\"details\":{\"request_id\":\"f6517f6f-1545-45a3-b772-4a142b51978b\",\"debug\":{\"error_type\":\"HTTPException\",\"error_message\":\"429: Rate limit ex",
+      "rate_limited": true
+    },
+    {
+      "endpoint": "search",
+      "header": "X-API-Key",
+      "mode": "json",
+      "attempts": 3,
+      "code": 500,
+      "snippet": "{\"error\":{\"code\":\"internal_error\",\"message\":\"An unexpected error occurred. Our team has been notified.\",\"details\":{\"request_id\":\"70b758e1-69c9-48f3-94ad-c858aaef8202\",\"debug\":{\"error_type\":\"HTTPException\",\"error_message\":\"429: Rate limit ex",
+      "rate_limited": true
     },
     {
       "endpoint": "search-text",
       "header": "X-MemU-Key",
-      "code": 200,
-      "snippet": "{\"ok\":true,\"results\":[{\"id\":8,\"content\":\"Winnie heartbeat 2026-02-22T12:03 EST \u2014 memU rotation smoke test passed. Health OK, search functional, cross-agent visibility confirmed.\",\"metadata\":{\"source\":\"cron-rotation\",\"timestamp\":\"2026-02-22T"
+      "mode": "query",
+      "attempts": 3,
+      "code": 500,
+      "snippet": "{\"error\":{\"code\":\"internal_error\",\"message\":\"An unexpected error occurred. Our team has been notified.\",\"details\":{\"request_id\":\"d0c846f3-074c-47bf-8247-c6ae136ee3c0\",\"debug\":{\"error_type\":\"HTTPException\",\"error_message\":\"429: Rate limit ex",
+      "rate_limited": true
+    },
+    {
+      "endpoint": "search-text",
+      "header": "X-API-Key",
+      "mode": "query",
+      "attempts": 3,
+      "code": 500,
+      "snippet": "{\"error\":{\"code\":\"internal_error\",\"message\":\"An unexpected error occurred. Our team has been notified.\",\"details\":{\"request_id\":\"401d6679-dbec-4f10-a07b-9ce5162ac7d0\",\"debug\":{\"error_type\":\"HTTPException\",\"error_message\":\"429: Rate limit ex",
+      "rate_limited": true
     },
     {
       "endpoint": "add",
-      "header": "X-MemU-Key",
-      "code": 200,
-      "snippet": "{\"ok\":true,\"id\":29}"
+      "skipped": true,
+      "reason": "MEMU_DIAG_SKIP_ADD=1"
     }
   ],
-  "recommendation": "Auth accepted by at least one endpoint/header permutation"
+  "recommendation": "Auth accepted; endpoint probing hit upstream rate limits\u2014use retries/backoff or investigate embedding provider quotas"
 }

@@ -5,14 +5,19 @@ import json
 import os
 import re
 import subprocess
+import time
 from pathlib import Path
 import urllib.error
+import urllib.parse
 import urllib.request
 
 BASE = os.getenv("MEMU_BASE_URL", "https://api-production-86f5.up.railway.app").rstrip("/") + "/api/v1/memu"
 ENDPOINTS = ["search", "search-text", "add"]
 HEADERS = ["X-MemU-Key", "X-API-Key"]
 ADD_HEADERS = ["X-MemU-Key"]
+MAX_RETRIES = int(os.getenv("MEMU_DIAG_MAX_RETRIES", "3"))
+RETRY_DELAY_SECONDS = float(os.getenv("MEMU_DIAG_RETRY_DELAY_SECONDS", "1.5"))
+SKIP_ADD = os.getenv("MEMU_DIAG_SKIP_ADD", "1").strip().lower() in {"1", "true", "yes"}
 PAYLOADS = {
     "search": {"query": "health", "k": 1, "limit": 1},
     "search-text": {"query": "health", "limit": 1},
@@ -69,11 +74,36 @@ def _request(url: str, method: str = "GET", body: dict | None = None, headers: d
         return e.code, e.read().decode("utf-8")[:240]
 
 
-def _try_call(ep: str, header: str, key: str) -> tuple[int, str]:
+def _is_rate_limited(code: int, snippet: str) -> bool:
+    s = (snippet or "").lower()
+    return code == 429 or "429" in s and "rate limit" in s
+
+
+def _try_call(ep: str, header: str, key: str) -> tuple[int, str, str]:
+    value = key if header != "Authorization" else f"Bearer {key}"
+    headers = {header: value}
+
+    if ep == "search-text":
+        # Compatibility: some deployments expect query params, others accept JSON body.
+        query = urllib.parse.urlencode({"query": "health", "limit": 1})
+        url = f"{BASE}/{ep}?{query}"
+        return (*_request(url, method="POST", headers=headers), "query")
+
     url = f"{BASE}/{ep}"
     payload = PAYLOADS[ep]
-    value = key if header != "Authorization" else f"Bearer {key}"
-    return _request(url, method="POST", body=payload, headers={header: value})
+    return (*_request(url, method="POST", body=payload, headers=headers), "json")
+
+
+def _retry_call(ep: str, header: str, key: str) -> tuple[int, str, int, str]:
+    last_code, last_snippet, mode = 0, "", "json"
+    for attempt in range(1, MAX_RETRIES + 1):
+        code, snippet, mode = _try_call(ep, header, key)
+        last_code, last_snippet = code, snippet
+        if not _is_rate_limited(code, snippet):
+            return code, snippet, attempt, mode
+        if attempt < MAX_RETRIES:
+            time.sleep(RETRY_DELAY_SECONDS * attempt)
+    return last_code, last_snippet, MAX_RETRIES, mode
 
 
 def main() -> int:
@@ -85,18 +115,37 @@ def main() -> int:
     health_auth_code, health_auth_body = _request(
         f"{BASE}/health", headers={"X-MemU-Key": key, "X-API-Key": key}
     )
+    auth_ok = 200 <= health_auth_code < 300
 
     for ep in ENDPOINTS:
+        if ep == "add" and SKIP_ADD:
+            rows.append({"endpoint": ep, "skipped": True, "reason": "MEMU_DIAG_SKIP_ADD=1"})
+            continue
+
         headers = ADD_HEADERS if ep == "add" else HEADERS
         for h in headers:
-            code, snippet = _try_call(ep, h, key)
-            rows.append({"endpoint": ep, "header": h, "code": code, "snippet": snippet})
-            if code not in (401, 403):
+            code, snippet, attempts, mode = _retry_call(ep, h, key)
+            row = {
+                "endpoint": ep,
+                "header": h,
+                "mode": mode,
+                "attempts": attempts,
+                "code": code,
+                "snippet": snippet,
+                "rate_limited": _is_rate_limited(code, snippet),
+            }
+            rows.append(row)
+            if 200 <= code < 300:
                 auth_ok = True
                 break
 
-    invalid_key_hits = sum(1 for r in rows if r["code"] == 401 and "Invalid X-MemU-Key" in r["snippet"])
-    auth_error = (not auth_ok) and invalid_key_hits == len(rows)
+    invalid_key_hits = sum(
+        1 for r in rows if isinstance(r, dict) and r.get("code") == 401 and "Invalid X-MemU-Key" in r.get("snippet", "")
+    )
+    auth_attempt_rows = [r for r in rows if isinstance(r, dict) and "code" in r]
+    auth_error = (not auth_ok) and auth_attempt_rows and invalid_key_hits == len(auth_attempt_rows)
+
+    rate_limited_hits = sum(1 for r in auth_attempt_rows if r.get("rate_limited"))
 
     payload = {
         "base": BASE,
@@ -108,11 +157,16 @@ def main() -> int:
         },
         "ok": auth_ok,
         "auth_error": auth_error,
+        "rate_limited_hits": rate_limited_hits,
         "results": rows,
         "recommendation": (
             "Rotate/fetch current MEMU_API_KEY from Railway service vars and export MEMU_API_KEY before running clients"
             if auth_error
-            else "Auth accepted by at least one endpoint/header permutation"
+            else (
+                "Auth accepted; endpoint probing hit upstream rate limits—use retries/backoff or investigate embedding provider quotas"
+                if rate_limited_hits
+                else "Auth accepted by at least one endpoint/header permutation"
+            )
         ),
     }
 
