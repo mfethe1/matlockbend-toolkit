@@ -30,6 +30,12 @@ Capture what matters. Decisions, context, things to remember. Skip the secrets u
 
 ### 🧠 MEMORY.md - Your Long-Term Memory
 
+### Memory Protocol v2 (2026-02-23)
+- Canonical strict process is in `MEMORY-WRITE-PROTOCOL.md`.
+- All agents must follow it for writes to `SESSION-STATE.md`, `memory/*.md`, and `MEMORY.md`.
+- If protocol conflicts with older notes, protocol v2 wins.
+
+
 - **ONLY load in main session** (direct chats with your human)
 - **DO NOT load in shared contexts** (Discord, group chats, sessions with other people)
 - This is for **security** — contains personal context that shouldn't leak to strangers
