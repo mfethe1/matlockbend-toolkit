@@ -112,12 +112,54 @@ class MemoryStore:
         norm = math.sqrt(sum(v * v for v in out))
         return out if norm == 0 else [v / norm for v in out]
 
+    def _remote_embed_voyage(self, text: str) -> list[float]:
+        """Optional remote Voyage embedding adapter.
+
+        Env:
+        - MEMORY_VOYAGE_API_KEY (required)
+        - MEMORY_VOYAGE_EMBED_MODEL (optional, default voyage-3-lite)
+        - MEMORY_VOYAGE_BASE_URL (optional, default https://api.voyageai.com/v1)
+        """
+        api_key = os.getenv("MEMORY_VOYAGE_API_KEY", "").strip()
+        if not api_key:
+            raise ValueError("MEMORY_VOYAGE_API_KEY is required for embedding_provider=voyage")
+
+        model = os.getenv("MEMORY_VOYAGE_EMBED_MODEL", "voyage-3-lite").strip()
+        base = os.getenv("MEMORY_VOYAGE_BASE_URL", "https://api.voyageai.com/v1").rstrip("/")
+        url = f"{base}/embeddings"
+        payload = json.dumps({"model": model, "input": [text]}).encode("utf-8")
+
+        req = urllib.request.Request(url, data=payload, method="POST")
+        req.add_header("Content-Type", "application/json")
+        req.add_header("Authorization", f"Bearer {api_key}")
+        try:
+            with urllib.request.urlopen(req, timeout=20) as resp:
+                body = json.loads(resp.read().decode("utf-8"))
+        except urllib.error.HTTPError as e:
+            detail = e.read().decode("utf-8")[:300]
+            raise ValueError(f"voyage embedding request failed: {e.code} {detail}") from e
+
+        data = body.get("data") or []
+        if not data:
+            raise ValueError("voyage embedding response missing data")
+        vec = data[0].get("embedding")
+        if not isinstance(vec, list) or not vec:
+            raise ValueError("voyage embedding response missing embedding vector")
+
+        if len(vec) >= self.EMBED_DIM:
+            out = [float(v) for v in vec[: self.EMBED_DIM]]
+        else:
+            out = [float(v) for v in vec] + [0.0] * (self.EMBED_DIM - len(vec))
+        norm = math.sqrt(sum(v * v for v in out))
+        return out if norm == 0 else [v / norm for v in out]
+
     def _resolve_embedding(self, text: str) -> list[float]:
         """Feature-flagged embedding path.
 
         Providers:
         - local (default): deterministic hash embedding
         - openai: remote embedding API adapter (projected to EMBED_DIM)
+        - voyage: remote embedding API adapter (projected to EMBED_DIM)
         - none: disable semantic embeddings (stores empty vector)
         - custom: provide embedding_fn callable in constructor
 
@@ -138,6 +180,9 @@ class MemoryStore:
             if self.embedding_provider == "openai":
                 source = "openai"
                 return self._remote_embed_openai(text)
+            if self.embedding_provider == "voyage":
+                source = "voyage"
+                return self._remote_embed_voyage(text)
             source = "local"
             return self._embed_text(text)
         finally:
