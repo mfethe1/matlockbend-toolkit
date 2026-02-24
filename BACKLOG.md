@@ -107,6 +107,9 @@ NOTE: Stale auto-generated Feb 13 block archived to BACKLOG_STALE_2026-02-13.md
   - NEXT ACTION: map failure signature -> deterministic action (retry/backoff/reindex/replay/escalate).
 
 ### 2026-02-24 Red-Team Follow-ups (Actionable)
+- **Task:** Stop duplicate known-issue spam in self-improvement updates (OWNER: Lenny + Rosie)
+  - STATUS: pending
+  - NEXT ACTION: only post memU/search-text issue when state changes (new regression, fix deployed, or verification pass/fail delta); otherwise suppress repeat notices.
 - **Task:** Fix `/api/v1/memu/search-text` internal error (`IndeterminateDatatypeError`) and ship regression tests (OWNER: Macklemore)
   - STATUS: pending
   - NEXT ACTION: add endpoint test matrix (auth/no-auth/valid payload/invalid payload) and block deploy on any non-200 for valid authenticated search-text calls.
