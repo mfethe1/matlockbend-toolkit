@@ -1,0 +1,32 @@
+{
+  "timestamp_utc": "2026-02-24T03:31:17.432992+00:00",
+  "k": 5,
+  "embedding_provider": "local",
+  "semantic_enabled": true,
+  "metrics": {
+    "lexical_recall": 1.0,
+    "semantic_recall": 1.0,
+    "hybrid_recall": 1.0,
+    "lexical_mrr": 0.8888888888888888,
+    "semantic_mrr": 0.5277777777777778,
+    "hybrid_mrr": 1.0
+  },
+  "thresholds": {
+    "lexical": {
+      "recall_min": 1.0,
+      "mrr_min": 0.8
+    },
+    "semantic": {
+      "recall_min": 1.0,
+      "mrr_min": 0.5
+    },
+    "hybrid": {
+      "recall_min": 1.0,
+      "mrr_min": 0.8
+    }
+  },
+  "trend_regressions": [],
+  "trend_tolerance": 1e-06,
+  "trend_provider_pair": "local->local",
+  "gate": "PASS"
+}

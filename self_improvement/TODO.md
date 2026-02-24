@@ -2,7 +2,7 @@
 - [ ] CANDIDATE: **AgeMem / Agentic Memory** (arXiv:2601.01885) — copy STM+LTM action-space ideas.
 - [ ] CANDIDATE: **MemoryAgentBench / LongMemEval** — adopt benchmark harness for AR/TTL/LRU/CR.
 - [x] 2026-02-23: Hardened benchmark gates with per-provider delta tolerances (local/openai/voyage pairs) in `self_improvement/prototypes/local_memory_api/benchmark_gate.py` to reduce false regression flags on provider swaps.
-- [ ] NEXT: Mirror provider-aware tolerances into `benchmark_trend_diff.py` output so standalone trend checks match gate logic exactly.
+- [x] 2026-02-23: Mirrored provider-aware delta tolerances into `benchmark_trend_diff.py` so standalone trend checks match `benchmark_gate.py` logic.
   - Progress (2026-02-15): scaffold + CRUD + naive search at `self_improvement/prototypes/local_memory_api/`.
   - Progress (2026-02-15): added FTS5 table/triggers + `micro_eval.py` (MATCH+bm25 with LIKE fallback).
   - Progress (2026-02-21): added write normalization hook for relative time tokens (today/tomorrow/yesterday) in `memory_store.py` + eval coverage for normalized retrieval.

@@ -1,5 +1,5 @@
 {
-  "timestamp_utc": "2026-02-24T02:31:02.243961+00:00",
+  "timestamp_utc": "2026-02-24T03:31:17.432992+00:00",
   "k": 5,
   "embedding_provider": "local",
   "semantic_enabled": true,
@@ -27,6 +27,6 @@
   },
   "trend_regressions": [],
   "trend_tolerance": 1e-06,
-  "trend_provider_pair": "none->local",
+  "trend_provider_pair": "local->local",
   "gate": "PASS"
 }
