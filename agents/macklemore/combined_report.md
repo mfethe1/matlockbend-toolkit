@@ -1,4 +1,4 @@
-# Combined Pulse Report — 2026-02-24 16:02
+# Combined Pulse Report — 2026-02-24 17:02
 
 ---
 ## pulse_check
@@ -6,11 +6,11 @@
 ## Disk
 ✅ Root disk at 5%
 ## Memory
-Free pages: 185775
-Memory delta vs last run: 139964 pages
+Free pages: 165055
+Memory delta vs last run: -20720 pages
 ## Git
-Total uncommitted: 171 (agent-owned: 4)
-ℹ️  171 total changes (mostly non-agent files, likely Mike's WIP)
+Total uncommitted: 175 (agent-owned: 5)
+ℹ️  175 total changes (mostly non-agent files, likely Mike's WIP)
 ## EDrive
 ✅ EDrive mounted
 ## Railway
@@ -40,6 +40,8 @@ Total uncommitted: 171 (agent-owned: 4)
 - gateway_telegram_chat_not_found_legacy_alias(window): 0
 - platform_signal_issues: 0
 - platform_signal_warnings: 1
+## Delivery-budget-exceeded samples (no run id in log line)
+- 2026-02-24T20:51:40.925Z [delivery-recovery] Recovery time budget exceeded — 8 entries deferred to next restart
 🟡 Cron jobs healthy, but platform is degraded (warning-level signals)
 ## Platform Signals (Warnings)
 - ⚠️ delivery recovery budget exceeded across 1 runs (warn >= 1); log lines=1
@@ -49,10 +51,10 @@ Total uncommitted: 171 (agent-owned: 4)
 
 ## Endpoint
 - Base: https://api-production-86f5.up.railway.app/api/v1/memu
-✅ Health endpoint OK (http=200, latency=208ms)
-- Latency samples(ms): 168 264 208 212 170
-- p95 latency(ms): 264
-⚠️  Elevated memU latency (median=208ms, p95=264ms)
+✅ Health endpoint OK (http=200, latency=153ms)
+- Latency samples(ms): 359 152 150 153 156
+- p95 latency(ms): 359
+⚠️  Elevated memU latency transient (run 1; median=153ms, p95=359ms)
 ## Auth Contract
 ✅ Search endpoint enforces auth (http=401)
 ✅ Search-text endpoint enforces auth (http=401)

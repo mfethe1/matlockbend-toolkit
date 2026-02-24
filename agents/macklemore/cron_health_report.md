@@ -1,4 +1,4 @@
-# Cron Health Check — 2026-02-24 16:02
+# Cron Health Check — 2026-02-24 17:02
 
 ## Summary
 - parser_mode: jobs.json
@@ -16,6 +16,8 @@
 - gateway_telegram_chat_not_found_legacy_alias(window): 0
 - platform_signal_issues: 0
 - platform_signal_warnings: 1
+## Delivery-budget-exceeded samples (no run id in log line)
+- 2026-02-24T20:51:40.925Z [delivery-recovery] Recovery time budget exceeded — 8 entries deferred to next restart
 🟡 Cron jobs healthy, but platform is degraded (warning-level signals)
 ## Platform Signals (Warnings)
 - ⚠️ delivery recovery budget exceeded across 1 runs (warn >= 1); log lines=1

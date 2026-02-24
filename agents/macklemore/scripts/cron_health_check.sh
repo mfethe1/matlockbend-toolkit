@@ -130,6 +130,7 @@ legacy_chat_not_found_hits = 0
 chat_not_found_targets = Counter()
 delivery_budget_jobs = Counter()
 delivery_budget_unique_runs = set()
+delivery_budget_samples = []
 
 chat_id_re = re.compile(r"chat_id=([^\)\s]+)")
 input_re = re.compile(r'Input was: "([^"]+)"')
@@ -159,6 +160,8 @@ if gateway_log.exists():
                 mem_quota_hits += 1
             if "recovery time budget exceeded" in low:
                 delivery_budget_hits += 1
+                if len(delivery_budget_samples) < 3:
+                    delivery_budget_samples.append(line.strip())
                 mrun = run_re.search(line)
                 if mrun:
                     run_id = mrun.group(1)
@@ -239,6 +242,10 @@ with open(report, "a") as out:
         out.write("## Top delivery-budget-exceeded runs\n")
         for run_id, count in delivery_budget_jobs.most_common(5):
             out.write(f"- run {run_id}: {count}\n")
+    elif delivery_budget_hits > 0:
+        out.write("## Delivery-budget-exceeded samples (no run id in log line)\n")
+        for sample in delivery_budget_samples:
+            out.write(f"- {sample}\n")
 
     if issues:
         out.write("## Issues\n")
