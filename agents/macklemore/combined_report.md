@@ -1,4 +1,4 @@
-# Combined Pulse Report — 2026-02-23 18:02
+# Combined Pulse Report — 2026-02-23 19:02
 
 ---
 ## pulse_check
@@ -6,11 +6,19 @@
 ## Disk
 ✅ Root disk at 5%
 ## Memory
-Free pages: 158067
-Memory delta vs last run: 71875 pages
+Free pages: 31487
+Memory delta vs last run: -126580 pages
+⚠️  Severe memory drop (>100000 pages since last run)
+### Top Memory Processes
+- 71031 openclaw-gateway  8.2 2073920
+-   780 /System/Library/  2.2 551776
+- 74048 openclaw-node     1.6 401584
+-  1755 opencode          1.6 392400
+- 73104 /System/Library/  1.0 243216
+-   868 /System/Library/  1.0 241552
 ## Git
-Total uncommitted: 151 (agent-owned: 3)
-ℹ️  151 total changes (mostly non-agent files, likely Mike's WIP)
+Total uncommitted: 163 (agent-owned: 5)
+ℹ️  163 total changes (mostly non-agent files, likely Mike's WIP)
 ## EDrive
 ✅ EDrive mounted
 ## Railway
@@ -32,7 +40,7 @@ Total uncommitted: 151 (agent-owned: 3)
 - jobs_with_invalid_model_refs: 0
 - model_autofixes_applied: 0
 - gateway_embeddings_quota_errors(last2k): 0
-- gateway_delivery_recovery_budget_exceeded(last2k): 29
+- gateway_delivery_recovery_budget_exceeded(last2k): 31
 - gateway_telegram_chat_not_found(last2k): 14
 - platform_signal_issues: 2
 ## Top chat_not_found targets
@@ -40,7 +48,7 @@ Total uncommitted: 151 (agent-owned: 3)
 - @heartbeat: 2
 ✅ No cron failures/stale jobs detected
 ## Platform Signals Requiring Attention
-- ⚠️ delivery recovery budget exceeded 29 times (> 20)
+- ⚠️ delivery recovery budget exceeded 31 times (> 20)
 - ⚠️ telegram chat_not_found 14 times (> 10)
 
 ---
@@ -48,9 +56,9 @@ Total uncommitted: 151 (agent-owned: 3)
 
 ## Endpoint
 - Base: https://api-production-86f5.up.railway.app/api/v1/memu
-✅ Health endpoint OK (http=200, latency=181ms)
-- Latency samples(ms): 190 162 181
-✅ memU latency within target (<250ms): 181ms
+✅ Health endpoint OK (http=200, latency=219ms)
+- Latency samples(ms): 219 235 186
+✅ memU latency within target (<250ms): 219ms
 ## Auth Contract
 ✅ Search endpoint enforces auth (http=401)
 ✅ Search-text endpoint enforces auth (http=401)
