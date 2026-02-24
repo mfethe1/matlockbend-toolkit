@@ -17,26 +17,55 @@ http_call() {
   local header_cmd=("$@")
   local out=/tmp/memu_probe.json
   local headers=/tmp/memu_probe.headers
-  local code request_id payload_hash
+  local code request_id payload_hash response_time_ms
   local payload=""
+  local attempts=0
+  local max_retries="${MEMU_429_RETRIES:-1}"
+  local base_delay=2
 
   if [ "${header_cmd[0]:-}" = "--no-body" ]; then
-    code=$(curl -sS -D "$headers" -o "$out" -w "%{http_code}" -m 20 "${header_cmd[@]:1}" "$url" || true)
+    payload=""
+    while :; do
+      attempts=$((attempts + 1))
+      local http_meta
+      http_meta="$(curl -sS -D "$headers" -o "$out" -w "%{http_code} %{time_total}" -m 20 "${header_cmd[@]:1}" "$url" || true)"
+      code="$(awk '{print $1}' <<<"$http_meta")"
+      response_time_ms="$(awk '{print $2}' <<<"$http_meta")"
+      if [ "$code" != "429" ] || [ $attempts -gt $max_retries ]; then
+        break
+      fi
+      echo "[retry] $method $url returned 429 (attempt $attempts/$max_retries), retrying after ${base_delay}s"
+      sleep $base_delay
+      base_delay=$((base_delay * 2))
+    done
   else
     payload="${header_cmd[0]}"
-    code=$(curl -sS -D "$headers" -o "$out" -w "%{http_code}" -m 20 -H 'Content-Type: application/json' -d "$payload" "${header_cmd[@]:1}" "$url" || true)
+    while :; do
+      attempts=$((attempts + 1))
+      local http_meta
+      http_meta="$(curl -sS -D "$headers" -o "$out" -w "%{http_code} %{time_total}" -m 20 -H 'Content-Type: application/json' -d "$payload" "${header_cmd[@]:1}" "$url" || true)"
+      code="$(awk '{print $1}' <<<"$http_meta")"
+      response_time_ms="$(awk '{print $2}' <<<"$http_meta")"
+      if [ "$code" != "429" ] || [ $attempts -gt $max_retries ]; then
+        break
+      fi
+      echo "[retry] $method $url returned 429 (attempt $attempts/$max_retries), retrying after ${base_delay}s"
+      sleep $base_delay
+      base_delay=$((base_delay * 2))
+    done
   fi
 
   request_id="$(tr -d '\r' < "$headers" | grep -i '^x-request-id:' | head -1 | sed 's/^x-request-id:[[:space:]]*//I' || true)"
-  payload_hash="${payload:-none}"
   if [ "$payload" != "" ]; then
     payload_hash=$(printf '%s' "$payload" | sha256sum | awk '{print $1}')
   else
     payload_hash=""
   fi
-  printf "%s %s => status=%s request_id=%s payload_hash=%s\n" "$method" "$url" "$code" "${request_id:-unknown}" "${payload_hash:-none}"
+  response_time_ms=$(awk "BEGIN{printf \"%.0f\", ($response_time_ms*1000)}")
+  printf "%s %s => status=%s time_ms=%s request_id=%s payload_hash=%s\n" "$method" "$url" "$code" "${response_time_ms:-0}" "${request_id:-unknown}" "${payload_hash:-none}"
   sed -n '1,3p' "$out" || true
   echo
+  printf '%s' "$code"
 }
 
 probe_unauthed() {
@@ -51,16 +80,27 @@ probe_authed() {
     return
   fi
 
+  local primary_header="X-API-Key: $API_KEY"
+  local fallback_header="X-MemU-Key: $API_KEY"
   if [[ "$path" == *"/memu/"* ]]; then
-    local auth_header="X-MemU-Key: $API_KEY"
-  else
-    local auth_header="X-API-Key: $API_KEY"
+    primary_header="$fallback_header"
+    fallback_header="X-API-Key: $API_KEY"
   fi
 
+  local code
   if [ -z "$body" ]; then
-    http_call "$method" "$BASE_URL$path" --no-body -H "$auth_header"
+    code=$(http_call "$method" "$BASE_URL$path" --no-body -H "$primary_header")
   else
-    http_call "$method" "$BASE_URL$path" "$body" -H "$auth_header"
+    code=$(http_call "$method" "$BASE_URL$path" "$body" -H "$primary_header")
+  fi
+
+  if [ "$code" = "401" ]; then
+    echo "[retry-auth] $method $path with secondary auth header to disambiguate header mismatch vs key failure"
+    if [ -z "$body" ]; then
+      code=$(http_call "$method" "$BASE_URL$path" --no-body -H "$fallback_header")
+    else
+      code=$(http_call "$method" "$BASE_URL$path" "$body" -H "$fallback_header")
+    fi
   fi
 }
 
@@ -82,6 +122,7 @@ probe_authed "/api/v1/memu/recent" "GET" ""
 
 probe_authed "/api/v1/memu/search" "POST" '{"query":"smoke test","k":5}'
 probe_authed "/api/v1/memu/search-text" "POST" '{"query":"smoke test","k":5}'
+probe_authed "/api/v1/memu/store/search" "POST" '{"query":"smoke test","k":5}'
 probe_authed "/api/v1/memu/recent" "GET" ""
 probe_authed "/api/v1/memu/add" "POST" '{"content":"memu smoke test placeholder","metadata":{"agent_id":"smoke_test"}}'
 

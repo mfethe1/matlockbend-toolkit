@@ -12,6 +12,10 @@
     "supermemory": {
       "version": "1.0.0",
       "installedAt": 1771178044543
+    },
+    "firecrawl-skills": {
+      "version": "1.0.0",
+      "installedAt": 1771905935585
     }
   }
 }
