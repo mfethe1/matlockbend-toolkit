@@ -115,12 +115,23 @@ def memu_contract() -> dict:
     add_code = None
     add_body = ""
     add_header = "none"
+    add_probe_code = None
+    add_probe_header = "none"
+    add_probe_found = None
+    marker = f"guardian health check {int(time.time())}"
     if os.getenv("MEMU_GUARDIAN_TEST_ADD", "1") in {"1", "true", "yes"}:
         add_code, add_body, add_header = _post_with_header_fallback(
             "/add",
-            {"content": "guardian health check", "metadata": {"agent": "lenny", "source": "guardian_healthcheck"}},
+            {"content": marker, "metadata": {"agent": "lenny", "source": "guardian_healthcheck", "kind": "write_read_probe"}},
             key,
         )
+        if add_code in {200, 201}:
+            add_probe_code, add_probe_body, add_probe_header = _post_with_header_fallback(
+                "/search-text",
+                {"query": marker, "k": 1},
+                key,
+            )
+            add_probe_found = add_probe_code == 200 and marker in (add_probe_body or "")
 
     degraded = []
     problems = []
@@ -135,6 +146,10 @@ def memu_contract() -> dict:
             problems.append(f"search-text={search_text_code}")
     if add_code is not None and add_code not in {200, 201}:
         problems.append(f"add={add_code}")
+    if add_probe_code is not None and add_probe_code != 200:
+        problems.append(f"add_probe_search={add_probe_code}")
+    if add_probe_found is False:
+        problems.append("add_probe_not_found")
     if wrapped_429(search_code, search_body):
         problems.append("search wraps 429 as 500")
     if wrapped_429(search_text_code, search_text_body):
@@ -158,7 +173,10 @@ def memu_contract() -> dict:
             "search": search_header,
             "search_text": search_text_header,
             "add": add_header,
+            "add_probe_search": add_probe_header,
         },
+        "add_probe_found": add_probe_found,
+        "marker": marker if add_probe_found else None,
     }
 
 

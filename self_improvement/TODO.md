@@ -1,6 +1,5 @@
 - [ ] CANDIDATE: **SimpleMem** (aiming-lab/SimpleMem) — decide local-only prototype vs adopting service.
 - [ ] CANDIDATE: **AgeMem / Agentic Memory** (arXiv:2601.01885) — copy STM+LTM action-space ideas.
-- [ ] CANDIDATE: **MemoryAgentBench / LongMemEval** — adopt benchmark harness for AR/TTL/LRU/CR.
 - [x] 2026-02-23: Hardened benchmark gates with per-provider delta tolerances (local/openai/voyage pairs) in `self_improvement/prototypes/local_memory_api/benchmark_gate.py` to reduce false regression flags on provider swaps.
 - [x] 2026-02-23: Mirrored provider-aware delta tolerances into `benchmark_trend_diff.py` so standalone trend checks match `benchmark_gate.py` logic.
   - Progress (2026-02-15): scaffold + CRUD + naive search at `self_improvement/prototypes/local_memory_api/`.
@@ -29,3 +28,4 @@
 - [x] 2026-02-23: removed stale deferred Agno TODO item from active queue; kept focus on shippable memory upgrades.
 - [x] 2026-02-22..23: Outreach KPI rollup + alerts/escalation + ops score/trends + memU auth diagnostics shipped.
 - [x] 2026-02-24: Verified memU `/search-text` production fix (200 OK with auth via `X-MemU-Key`) using `tools/memu_auth_diagnostics.py` + `tools/guardian_healthcheck.py`; removed degraded assumption and closed tracking item.
+- [x] 2026-02-24: Removed stale MemoryAgentBench/LongMemEval candidate from active TODO (benchmark harness already operational).
