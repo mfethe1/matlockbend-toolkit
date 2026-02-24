@@ -1,4 +1,4 @@
-# Combined Pulse Report — 2026-02-23 23:02
+# Combined Pulse Report — 2026-02-24 01:02
 
 ---
 ## pulse_check
@@ -6,11 +6,27 @@
 ## Disk
 ✅ Root disk at 5%
 ## Memory
-Free pages: 126429
-Memory delta vs last run: 106953 pages
+Free pages: 5735
+Memory delta vs last run: -120694 pages
+⚠️  Severe memory drop (>100000 pages since last run)
+### Top Memory Processes
+- 86166 /Users/mfethe/.o  9.1 2291552
+- 11721 openclaw-gateway  4.0 1018576
+-  1755 opencode          2.4 609440
+-   638 /Applications/Go  1.8 452736
+- 14741 openclaw-node     1.6 395856
+- 74824 /Applications/Go  1.5 377440
+⚠️  Low free pages (<10000) — memory pressure risk
+### Top Memory Processes
+- 86166 /Users/mfethe/.o  9.1 2291552
+- 11721 openclaw-gateway  4.0 1018576
+-  1755 opencode          2.4 609440
+-   638 /Applications/Go  1.8 452736
+- 14741 openclaw-node     1.6 395856
+- 74824 /Applications/Go  1.5 377440
 ## Git
-Total uncommitted: 153 (agent-owned: 5)
-ℹ️  153 total changes (mostly non-agent files, likely Mike's WIP)
+Total uncommitted: 155 (agent-owned: 6)
+⚠️  6 agent-owned files uncommitted — auto-commit candidate
 ## EDrive
 ✅ EDrive mounted
 ## Railway
@@ -34,20 +50,22 @@ Total uncommitted: 153 (agent-owned: 5)
 - delivery_target_autofixes_applied: 0
 - log_window_minutes: 180
 - gateway_embeddings_quota_errors(window): 0
-- gateway_delivery_recovery_budget_exceeded(window): 0
+- gateway_delivery_recovery_budget_exceeded(window): 8
 - gateway_telegram_chat_not_found(window): 0
 - platform_signal_issues: 0
-- platform_signal_warnings: 0
-✅ No cron failures/stale jobs detected
+- platform_signal_warnings: 1
+🟡 Cron jobs healthy, but platform is degraded (warning-level signals)
+## Platform Signals (Warnings)
+- ⚠️ delivery recovery budget exceeded 8 times (warn >= 1)
 
 ---
 ## memu_health_check
 
 ## Endpoint
 - Base: https://api-production-86f5.up.railway.app/api/v1/memu
-✅ Health endpoint OK (http=200, latency=248ms)
-- Latency samples(ms): 331 235 248
-✅ memU latency within target (<250ms): 248ms
+✅ Health endpoint OK (http=200, latency=180ms)
+- Latency samples(ms): 170 181 180
+✅ memU latency within target (<250ms): 180ms
 ## Auth Contract
 ✅ Search endpoint enforces auth (http=401)
 ✅ Search-text endpoint enforces auth (http=401)
