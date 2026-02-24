@@ -1,0 +1,15 @@
+{
+  "brave_queries": [
+    "agent memory systems benchmark 2026 mem0 Letta MemGPT Memobase",
+    "vector database memory retrieval stale contradiction mitigation",
+    "LLM long-term memory poisoning defenses retrieval filtering",
+    "pgvector hybrid retrieval bm25 rerank memory system"
+  ],
+  "firecrawl_urls": [
+    "https://docs.mem0.ai",
+    "https://docs.letta.com",
+    "https://memgpt.ai",
+    "https://github.com/mem0ai/mem0",
+    "https://github.com/letta-ai/letta"
+  ]
+}

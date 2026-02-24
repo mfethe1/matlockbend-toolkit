@@ -71,6 +71,9 @@ NOTE: Stale auto-generated Feb 13 block archived to BACKLOG_STALE_2026-02-13.md
 - **Task:** Bi-hourly creative synthesis + experiment loop (combine disparate ideas into testable improvements) (OWNER: Team)
   - STATUS: active
   - NEXT ACTION: each 2-hour cycle propose 1 combined pattern, ship test behind guardrail, record result (win/loss/rollback) in memory and backlog.
+- **Task:** Bi-hourly FuMemory operational check-in + research pulse (OWNER: Macklemore)
+  - STATUS: active
+  - NEXT ACTION: run `scripts/fumemory_ops_check.sh` (guardian, QA gate, MD sync dry-run, Brave+Firecrawl pulse), write evidence to `memu-dashboard/reports/ops-check/` and `memu-dashboard/reports/research-pulse/`.
 
 ## memU Backlog + MD Offload Program (2026-02-24)
 
