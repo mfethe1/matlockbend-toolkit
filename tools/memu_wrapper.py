@@ -120,10 +120,11 @@ async def memorize_text(*, user_id: str, text: str, metadata: Optional[Dict[str,
 
 
 async def retrieve(*, user_id: str, query: str, k: int = 8, agent_id: str = None) -> List[Dict[str, Any]]:
-    """Retrieve memories with rate-limit resilience.
+    """Retrieve memories with resilience to partial endpoint failures.
 
-    Primary path: /search-text (text rank)
-    Fallback path: /search (vector+hybrid where available)
+    Primary path: /search (currently healthiest endpoint in production)
+    Fallback path: /search-text (when available)
+    Last resort: /recent + local substring ranking, then cache
     """
     import httpx
 
@@ -134,9 +135,9 @@ async def retrieve(*, user_id: str, query: str, k: int = 8, agent_id: str = None
         payload["agent_id"] = agent_id
 
     async with httpx.AsyncClient(timeout=15) as client:
-        # Retry /search-text on transient failures & rate limits.
+        # Primary: /search (vector/hybrid) with retries.
         for attempt in range(3):
-            r = await client.post(f"{get_base_url()}/api/v1/memu/search-text", json=payload, headers=headers)
+            r = await client.post(f"{get_base_url()}/api/v1/memu/search", json=payload, headers=headers)
             if r.status_code == 200:
                 results = r.json().get("results", [])
                 if results:
@@ -147,8 +148,8 @@ async def retrieve(*, user_id: str, query: str, k: int = 8, agent_id: str = None
                 continue
             r.raise_for_status()
 
-        # Fallback 1: /search if /search-text remains unavailable.
-        r2 = await client.post(f"{get_base_url()}/api/v1/memu/search", json=payload, headers=headers)
+        # Fallback 1: /search-text for deployments where text rank is healthy.
+        r2 = await client.post(f"{get_base_url()}/api/v1/memu/search-text", json=payload, headers=headers)
         if r2.status_code == 200:
             results = r2.json().get("results", [])
             if results:
