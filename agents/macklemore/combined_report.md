@@ -1,4 +1,4 @@
-# Combined Pulse Report — 2026-02-24 10:02
+# Combined Pulse Report — 2026-02-24 11:02
 
 ---
 ## pulse_check
@@ -6,11 +6,11 @@
 ## Disk
 ✅ Root disk at 5%
 ## Memory
-Free pages: 65504
-Memory delta vs last run: 28428 pages
+Free pages: 39854
+Memory delta vs last run: -25650 pages
 ## Git
-Total uncommitted: 183 (agent-owned: 4)
-ℹ️  183 total changes (mostly non-agent files, likely Mike's WIP)
+Total uncommitted: 185 (agent-owned: 6)
+⚠️  6 agent-owned files uncommitted — auto-commit candidate
 ## EDrive
 ✅ EDrive mounted
 ## Railway
@@ -34,25 +34,21 @@ Total uncommitted: 183 (agent-owned: 4)
 - delivery_target_autofixes_applied: 0
 - log_window_minutes: 180
 - gateway_embeddings_quota_errors(window): 0
-- gateway_delivery_recovery_budget_exceeded(window): 2
-- gateway_telegram_chat_not_found(window): 5
+- gateway_delivery_recovery_budget_exceeded(window): 0
+- gateway_telegram_chat_not_found(window): 0
+- gateway_telegram_chat_not_found_legacy_alias(window): 0
 - platform_signal_issues: 0
-- platform_signal_warnings: 2
-## Top chat_not_found targets
-- -1005257540090: 2
-🟡 Cron jobs healthy, but platform is degraded (warning-level signals)
-## Platform Signals (Warnings)
-- ⚠️ delivery recovery budget exceeded 2 times (warn >= 1)
-- ⚠️ telegram chat_not_found 5 times (warn >= 1)
+- platform_signal_warnings: 0
+✅ No cron failures/stale jobs detected
 
 ---
 ## memu_health_check
 
 ## Endpoint
 - Base: https://api-production-86f5.up.railway.app/api/v1/memu
-✅ Health endpoint OK (http=200, latency=126ms)
-- Latency samples(ms): 125 136 126
-✅ memU latency within target (<250ms): 126ms
+✅ Health endpoint OK (http=200, latency=151ms)
+- Latency samples(ms): 151 151 139
+✅ memU latency within target (<250ms): 151ms
 ## Auth Contract
 ✅ Search endpoint enforces auth (http=401)
 ✅ Search-text endpoint enforces auth (http=401)
@@ -67,6 +63,7 @@ Total uncommitted: 183 (agent-owned: 4)
 - files_scanned: 38
 - expired_tags: 0
 - expiring_soon(<=3d): 0
+- invalid_expires_tags: 0
 - low_confidence_entries: 0
 - missing_confidence_candidates: 0
 - missing_supersedes_candidates: 0
@@ -75,6 +72,9 @@ Total uncommitted: 183 (agent-owned: 4)
 - none
 
 ## Expiring Soon (<=3 days)
+- none
+
+## Invalid [EXPIRES] Tags
 - none
 
 ## Low Confidence Entries

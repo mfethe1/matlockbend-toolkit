@@ -126,6 +126,7 @@ if changed:
 mem_quota_hits = 0
 delivery_budget_hits = 0
 telegram_chat_not_found_hits = 0
+legacy_chat_not_found_hits = 0
 chat_not_found_targets = Counter()
 delivery_budget_jobs = Counter()
 
@@ -161,18 +162,27 @@ if gateway_log.exists():
                 if mrun:
                     delivery_budget_jobs[mrun.group(1)] += 1
             if "chat not found" in low:
-                telegram_chat_not_found_hits += 1
                 cid = chat_id_re.search(line)
                 inp = input_re.search(line)
+                raw_target = None
                 if cid:
-                    chat_not_found_targets[cid.group(1)] += 1
+                    raw_target = cid.group(1)
                 elif inp:
-                    chat_not_found_targets[inp.group(1)] += 1
+                    raw_target = inp.group(1)
                 else:
                     for token in ["@heartbeat", "heartbeat"]:
                         if token in low:
-                            chat_not_found_targets[token] += 1
+                            raw_target = token
                             break
+
+                normalized_target = normalize_telegram_target(raw_target or "")
+                # Suppress stale-noise from known legacy aliases that are now auto-remapped.
+                if raw_target and normalized_target != raw_target:
+                    legacy_chat_not_found_hits += 1
+                else:
+                    telegram_chat_not_found_hits += 1
+                    if raw_target:
+                        chat_not_found_targets[raw_target] += 1
     except Exception:
         pass
 
@@ -208,6 +218,7 @@ with open(report, "a") as out:
     out.write(f"- gateway_embeddings_quota_errors(window): {mem_quota_hits}\n")
     out.write(f"- gateway_delivery_recovery_budget_exceeded(window): {delivery_budget_hits}\n")
     out.write(f"- gateway_telegram_chat_not_found(window): {telegram_chat_not_found_hits}\n")
+    out.write(f"- gateway_telegram_chat_not_found_legacy_alias(window): {legacy_chat_not_found_hits}\n")
     out.write(f"- platform_signal_issues: {len(platform_signal_issues)}\n")
     out.write(f"- platform_signal_warnings: {len(platform_signal_warnings)}\n")
 

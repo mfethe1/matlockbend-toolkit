@@ -1,4 +1,4 @@
-# Cron Health Check — 2026-02-24 10:02
+# Cron Health Check — 2026-02-24 11:02
 
 ## Summary
 - parser_mode: jobs.json
@@ -10,13 +10,9 @@
 - delivery_target_autofixes_applied: 0
 - log_window_minutes: 180
 - gateway_embeddings_quota_errors(window): 0
-- gateway_delivery_recovery_budget_exceeded(window): 2
-- gateway_telegram_chat_not_found(window): 5
+- gateway_delivery_recovery_budget_exceeded(window): 0
+- gateway_telegram_chat_not_found(window): 0
+- gateway_telegram_chat_not_found_legacy_alias(window): 0
 - platform_signal_issues: 0
-- platform_signal_warnings: 2
-## Top chat_not_found targets
-- -1005257540090: 2
-🟡 Cron jobs healthy, but platform is degraded (warning-level signals)
-## Platform Signals (Warnings)
-- ⚠️ delivery recovery budget exceeded 2 times (warn >= 1)
-- ⚠️ telegram chat_not_found 5 times (warn >= 1)
+- platform_signal_warnings: 0
+✅ No cron failures/stale jobs detected
