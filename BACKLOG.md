@@ -65,6 +65,9 @@ NOTE: Stale auto-generated Feb 13 block archived to BACKLOG_STALE_2026-02-13.md
 - **Task:** Weekly memU R&D sweep + prioritization refresh (OWNER: Team)
   - STATUS: active
   - NEXT ACTION: every Monday run literature/industry scan, re-rank backlog by impact/effort/risk, assign one P0 and one P1 ship target per agent.
+- **Task:** Weekly Reddit/Forum intelligence sweep for OpenClaw + NanoClaw + adjacent agent stacks (OWNER: Rosie + Macklemore)
+  - STATUS: active
+  - NEXT ACTION: run new `reddit-forum-intel` skill workflow, add top 3 actionable deltas to this backlog with links.
 
 ## memU Backlog + MD Offload Program (2026-02-24)
 
@@ -99,6 +102,23 @@ NOTE: Stale auto-generated Feb 13 block archived to BACKLOG_STALE_2026-02-13.md
 - **Task:** Auto-remediation playbooks for failed memU checks (OWNER: Lenny + Macklemore)
   - STATUS: pending
   - NEXT ACTION: map failure signature -> deterministic action (retry/backoff/reindex/replay/escalate).
+
+### 2026-02-24 Red-Team Follow-ups (Actionable)
+- **Task:** Fix `/api/v1/memu/search-text` internal error (`IndeterminateDatatypeError`) and ship regression tests (OWNER: Macklemore)
+  - STATUS: pending
+  - NEXT ACTION: add endpoint test matrix (auth/no-auth/valid payload/invalid payload) and block deploy on any non-200 for valid authenticated search-text calls.
+- **Task:** Enforce retrieval safety policy (downrank/exclude `confidence=low`, `source=untrusted`, superseded/expired memories by default) (OWNER: Rosie + Macklemore)
+  - STATUS: pending
+  - NEXT ACTION: implement policy + publish poison-hit-rate and stale-hit-rate before/after metrics.
+- **Task:** Canonicalize auth contract and docs (`X-MemU-Key` primary, `X-API-Key` compatibility explicit per endpoint) (OWNER: Macklemore + Lenny)
+  - STATUS: pending
+  - NEXT ACTION: update README + smoke/guard scripts to a single contract matrix and alert on drift.
+- **Task:** Add contradiction resolver (`supersedes`, `valid_at`, `expires`) for active-memory retrieval view (OWNER: Rosie)
+  - STATUS: pending
+  - NEXT ACTION: ship daily contradiction scan + hide superseded stale facts from default retrieval.
+- **Task:** Add adversarial CI gate for memU (poison/stale/retrieval-miss/auth-drift/rate-limit) (OWNER: Lenny)
+  - STATUS: pending
+  - NEXT ACTION: enforce release thresholds: `/search-text` pass=100%, poison-hit-rate <1%, stale-hit-rate <2%.
 
 ## BuildBid Hardening Sprint (4-hour cadence) — 2026-02-24
 
