@@ -110,13 +110,21 @@ def main() -> int:
     start = cron_raw.find("{")
     jobs = json.loads(cron_raw[start:])["jobs"]
     unhealthy = []
+    transient = []
     stale = []
     for j in jobs:
         st = j.get("state", {})
+        running_at = st.get("runningAtMs")
         if st.get("consecutiveErrors", 0) > 0:
-            unhealthy.append({"name": j.get("name"), "errors": st.get("consecutiveErrors")})
+            rec = {"name": j.get("name"), "errors": st.get("consecutiveErrors")}
+            if running_at:
+                transient.append({**rec, "reason": "job currently running; waiting for recovery"})
+            else:
+                unhealthy.append(rec)
         last = st.get("lastRunAtMs")
         iv = schedule_interval_seconds(j.get("schedule", {}))
+        if running_at:
+            continue
         if last and iv and now_ms - last > int(iv * 1000 * STALE_FACTOR):
             stale.append({"name": j.get("name"), "lagMin": round((now_ms - last) / 60000, 1)})
 
@@ -151,7 +159,7 @@ def main() -> int:
     ]
 
     report = {
-        "cron": {"jobs": len(jobs), "unhealthy": unhealthy, "stale": stale},
+        "cron": {"jobs": len(jobs), "unhealthy": unhealthy, "transient": transient, "stale": stale},
         "ready": {"code": ready_code, "body": ready_body[:220], "nonhealthy_checks": ready_nonhealthy},
         "memu": {k: {"code": v[0], "snippet": v[1], "auth_header": v[2]} for k, v in memu_checks.items()},
         "memu_degraded": memu_degraded,
