@@ -8,6 +8,7 @@ import json
 ROLLUP = Path('outreach/hourly_health_rollup.json')
 ALERTS = Path('outreach/health_alerts.json')
 TREND = Path('outreach/kpi_trend_report.json')
+FOLLOWUP = Path('outreach/followup_schedule_snapshot.json')
 OUT = Path('outreach/ops_scorecard.json')
 OUT_MD = Path('outreach/ops_scorecard.md')
 
@@ -20,12 +21,15 @@ def main() -> None:
     r = json.loads(ROLLUP.read_text()) if ROLLUP.exists() else {}
     a = json.loads(ALERTS.read_text()) if ALERTS.exists() else {}
     t = json.loads(TREND.read_text()) if TREND.exists() else {}
+    f = json.loads(FOLLOWUP.read_text()) if FOLLOWUP.exists() else {}
 
     s = r.get('summary', {})
     followups_due = float(s.get('followups_due') or 0)
     reply_rate = float(s.get('reply_rate') or 0.0)
     high_risk_ratio = float(s.get('high_risk_ratio') or 0.0)
     alert_count = float(a.get('count') or 0)
+    send_recency_hours = float(f.get('send_recency_hours') or 0.0)
+    required_followups_per_hour = float(f.get('required_followups_per_hour_24h_clear') or 0.0)
 
     # 0-100 score (higher is better)
     score = 100.0
@@ -33,6 +37,8 @@ def main() -> None:
     score -= clamp((1.0 - min(reply_rate, 0.1) / 0.1) * 20.0, 0, 20)  # reply rate penalty
     score -= clamp(high_risk_ratio * 25.0, 0, 25)   # sustained risk penalty
     score -= clamp(alert_count * 5.0, 0, 15)        # alert load penalty
+    score -= clamp(max(send_recency_hours - 24.0, 0.0) / 48.0 * 10.0, 0, 10)  # stale send cadence
+    score -= clamp(required_followups_per_hour * 6.0, 0, 10)  # follow-up clearance pressure
     if s.get('memu_auth_ok') is False:
         score -= 5.0                                 # memory system degraded
 
@@ -48,6 +54,8 @@ def main() -> None:
             'reply_rate': reply_rate,
             'high_risk_ratio': high_risk_ratio,
             'alert_count': alert_count,
+            'send_recency_hours': send_recency_hours,
+            'required_followups_per_hour_24h_clear': required_followups_per_hour,
             'memu_auth_ok': s.get('memu_auth_ok'),
             'trend': t.get('trend'),
         },
@@ -58,7 +66,7 @@ def main() -> None:
         '# Outreach Ops Scorecard',
         f"- Generated: {payload['generated_at']}",
         f"- Score: {score}/100 ({band})",
-        f"- Inputs: followups_due={followups_due}, reply_rate={reply_rate:.2%}, high_risk_ratio={high_risk_ratio:.2%}, alerts={int(alert_count)}, memu_auth_ok={s.get('memu_auth_ok')}",
+        f"- Inputs: followups_due={followups_due}, reply_rate={reply_rate:.2%}, high_risk_ratio={high_risk_ratio:.2%}, alerts={int(alert_count)}, send_recency_hours={send_recency_hours:.2f}, required_followups_per_hour={required_followups_per_hour:.2f}, memu_auth_ok={s.get('memu_auth_ok')}",
     ]
     OUT_MD.write_text('\n'.join(md) + '\n')
     print(f'wrote={OUT}')
