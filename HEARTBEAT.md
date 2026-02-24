@@ -31,6 +31,7 @@
 **Self-Improvement Loops (NEW):**
 - **Daily Skill distillation (SkillBank):** distill logs → reusable skills + failure lessons (SkillRL-Lite)
 - **Daily upstream watch:** track key repos/papers for code drops (e.g., SkillRL)
+- **Weekly memU memory R&D sweep (Mon):** run external scan, extract obvious/non-obvious upgrades, reprioritize memU backlog, and assign one concrete ship item per agent.
 
 **Mindset:** Continuous progress, team accountability, excellence
 

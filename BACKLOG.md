@@ -21,25 +21,47 @@ NOTE: Stale auto-generated Feb 13 block archived to BACKLOG_STALE_2026-02-13.md
   - STATUS: pending
   - NEXT ACTION: induced failure local→Railway→local recovery test.
 
-## Winnie NOW
-- **JiraFlow:** Execute outreach (assigned: Rosie)
-  - Notes: Outbound Batch 1 (10 msgs) marked **CRITICAL** in 2026-02-12 00:00 log.
-- **CloutCapital:** Setup Live Solana/Jupiter API (assigned: Rosie)
+## Lane-Lock Cleanup (2026-02-24)
+- Archived stale CloutCapital/Winnie sections from active backlog to maintain JiraFlow-first scope.
+- Keep active execution focused on MemU/NATS follow-up items above.
+- If any archived item is still needed, re-add it with OWNER/STATUS/NEXT ACTION/BLOCKER fields.
 
-## Winnie NEXT
-- **CloutCapital:** Build Python scrapers (assigned: Winnie)
-- **CloutCapital:** Integrate Vision Parser (assigned: Macklemore)
-- **CloutCapital:** Implement Sentiment Hedging (assigned: Rosie/Inbox)
-- **JiraFlow:** Deploy V3 monitoring (assigned: Rosie)
-- **JiraFlow:** Run Trading System Validation Checklist (assigned: Rosie)
-- **JiraFlow:** Create single-page command dashboard (assigned: Macklemore)
+## memU Memory System Upgrade Program (2026-02-24)
 
-## Winnie WAITING
-- **JiraFlow:** Investigate `github: unknown` status (likely missing credentials) (assigned: Rosie — LOW)
+### P0 — Reliability + Contract Hardening (this week)
+- **Task:** Standardize memU auth contract + fallback behavior (`X-MemU-Key` primary, `X-API-Key` compatibility) (OWNER: Macklemore)
+  - STATUS: in_progress
+  - NEXT ACTION: ship middleware contract test matrix (auth/no-auth/invalid-key/rate-limited) and publish in memU health report.
+- **Task:** Remove false-green health states under 429 pressure (OWNER: Winnie + Macklemore)
+  - STATUS: in_progress
+  - NEXT ACTION: unify 429 handling across `memu_client.sh`, smoke tests, and cron checks with explicit `rate_limited` state.
+- **Task:** Add write-read canary in every hourly guard (OWNER: Lenny)
+  - STATUS: pending
+  - NEXT ACTION: enforce authenticated `/add` + `/search-text` roundtrip proof and fail if missing.
 
-## Winnie DONE
-- **CloutCapital:** Risk Manager Implementation (assigned: Rosie)
-- **CloutCapital:** Short Engine Execution Logic (assigned: Rosie)
-- **Ops:** Setup communication protocol
-- **Ops:** Confirmed Hourly Task Extraction System is live (2026-02-12 01:40 EST)
-- **Admin:** Park FermWare, OptionsFlow, Sanger projects
+### P1 — Memory Quality (next)
+- **Task:** Implement staleness controls (`confidence`, `supersedes`, `expires`) at API validation layer (OWNER: Macklemore)
+  - STATUS: pending
+  - NEXT ACTION: add schema validation + warning on missing quality tags; reject malformed supersession references.
+- **Task:** Add contradiction/staleness detector pass for high-impact memories (OWNER: Rosie)
+  - STATUS: pending
+  - NEXT ACTION: run daily job that flags conflicting active directives and expired entries for review.
+- **Task:** Add hybrid retrieval scoring (semantic + recency + confidence) (OWNER: Rosie + Macklemore)
+  - STATUS: pending
+  - NEXT ACTION: create rerank prototype and compare against current retrieval on sample queries.
+
+### P2 — Non-obvious leverage (R&D)
+- **Task:** Memory compaction with reversible summaries (OWNER: Rosie)
+  - STATUS: pending
+  - NEXT ACTION: prototype summarize-with-citation blocks that preserve links to original memory IDs.
+- **Task:** Multi-store retrieval fallback (vector + keyword + structured filters) (OWNER: Macklemore)
+  - STATUS: pending
+  - NEXT ACTION: define retrieval cascade to prevent misses from embedding drift.
+- **Task:** Continuous memory benchmark gate (OWNER: Lenny)
+  - STATUS: in_progress
+  - NEXT ACTION: expand gate to track recall@k, stale-hit-rate, contradiction-rate, and latency p95.
+
+### Routine (habit)
+- **Task:** Weekly memU R&D sweep + prioritization refresh (OWNER: Team)
+  - STATUS: active
+  - NEXT ACTION: every Monday run literature/industry scan, re-rank backlog by impact/effort/risk, assign one P0 and one P1 ship target per agent.
