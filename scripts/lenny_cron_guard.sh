@@ -55,7 +55,7 @@ if [ -z "$MEMU_KEY" ] && [ -f "$ROOT_DIR/SECRETS.md" ]; then
 fi
 memu_fail=0
 memu_fail_count=0
-if [ -z "$MEMU_KEY" ] && [ -f "$ROOT_DIR/tools/memu_auth_diagnostics.py" ]; then
+if [ -f "$ROOT_DIR/tools/memu_auth_diagnostics.py" ]; then
   diag_tmp=$(mktemp)
   if MEMU_DIAG_SKIP_ADD=0 python3 "$ROOT_DIR/tools/memu_auth_diagnostics.py" > "$diag_tmp" 2>/dev/null; then
     if python3 - "$diag_tmp" <<'PY' >/dev/null 2>&1
@@ -74,8 +74,17 @@ for r in j.get('results',[]):
     code = r.get('code')
     state = 'ok' if code == 200 else f"http-{code}"
     print(f"- /api/v1/memu/{ep} post={state} code={code} header={r.get('header')}")
+compat = j.get('compatibility_probe') or {}
+if compat:
+    print(f"- compatibility-probe endpoint={compat.get('endpoint')} header={compat.get('header')} code={compat.get('code')} ok={compat.get('ok')} rate_limited={compat.get('rate_limited')}")
 print(f"memu-auth-diagnostics-ok={str(j.get('ok', False)).lower()}")
 PY
+      report_dir="$ROOT_DIR/memu-dashboard/reports"
+      mkdir -p "$report_dir"
+      report_ts=$(date +%Y-%m-%dT%H%M%z)
+      report_file="$report_dir/auth-contract-check-${report_ts}.json"
+      cp "$diag_tmp" "$report_file"
+      echo "memu-auth-contract-report=$report_file"
       diag_ok=$(python3 - "$diag_tmp" <<'PY'
 import json,sys
 try:

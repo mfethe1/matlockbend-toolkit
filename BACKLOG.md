@@ -31,8 +31,8 @@ NOTE: Stale auto-generated Feb 13 block archived to BACKLOG_STALE_2026-02-13.md
 ### P0 — Reliability + Contract Hardening (this week)
 - **Task:** Standardize memU auth contract + fallback behavior (`X-MemU-Key` primary, `X-API-Key` compatibility) (OWNER: Macklemore)
   - STATUS: in_progress
-  - NEXT ACTION: wire `tools/memu_auth_diagnostics.py` JSON matrix into hourly health report ingestion and add explicit `X-API-Key` compatibility probe output (currently canonical probe is `X-MemU-Key`).
-  - BLOCKER: none (matrix + authenticated add/search-text verify now passing; evidence: `memu-dashboard/reports/auth-contract-check-2026-02-24T1606-0500.json`).
+  - NEXT ACTION: propagate the auth-contract JSON report into `scripts/fumemory_ops_check.sh` artifact logging and update README contract matrix docs to match live probes.
+  - BLOCKER: none (hourly guard now emits compatibility probe + writes auth matrix report; evidence: `memu-dashboard/reports/auth-contract-check-2026-02-24T1706-0500.json`, `tools/memu_auth_diagnostics.py`, `scripts/lenny_cron_guard.sh`).
 - **Task:** Remove false-green health states under 429 pressure (OWNER: Winnie + Macklemore)
   - STATUS: in_progress
   - NEXT ACTION: unify 429 handling across `memu_client.sh`, smoke tests, and cron checks with explicit `rate_limited` state.
@@ -144,8 +144,8 @@ NOTE: Stale auto-generated Feb 13 block archived to BACKLOG_STALE_2026-02-13.md
 ### P0 — Breakpoint Discovery (first priority)
 - **Task:** OAuth/Auth flow break-test matrix (localhost, prod URL, stale redirect, invalid code, expired session) (OWNER: Lenny + Macklemore)
   - STATUS: in_progress
-  - NEXT ACTION: add browser-level Supabase sign-in smoke (localhost + prod) to complement new unit matrix coverage in `buildbid/tests/auth-redirect.test.ts` + `buildbid/tests/auth-callback-route.test.ts`.
-  - BLOCKER: none (unit matrix now green; needs live OAuth credentials for full roundtrip).
+  - NEXT ACTION: inject test Supabase env (`NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`) into Playwright webServer and rerun `tests/e2e/02-login.spec.ts` for live localhost/prod sign-in proof.
+  - BLOCKER: Playwright auth smoke currently times out because middleware cannot create Supabase client without env credentials (evidence: `buildbid/artifacts/qa/2026-02-24T1618-break-first/auth-smoke-playwright.log`).
 - **Task:** Upload→Estimate chaos test (large files, malformed plans, timeout, partial parse) (OWNER: Winnie)
   - STATUS: pending
   - NEXT ACTION: create deterministic fixtures and run stress batch to capture breakpoints.
@@ -155,15 +155,15 @@ NOTE: Stale auto-generated Feb 13 block archived to BACKLOG_STALE_2026-02-13.md
 
 ### P1 — Hardening Existing Flows (second priority)
 - **Task:** Fix and stabilize current failing test(s) in market-data confidence logic (OWNER: Macklemore)
-  - STATUS: in_progress
-  - NEXT ACTION: run full `buildbid/tests/market-data.test.ts` + API fuzz edge-cases for confidence defaults to confirm no hidden undefined path remains beyond current green matrix.
-  - BLOCKER: none (current targeted suite is green: 44/44 market-data tests passing in latest run).
+  - STATUS: done
+  - NEXT ACTION: keep in 4-hour smoke pack; no active failures after full suite run.
+  - BLOCKER: none (evidence: `buildbid/artifacts/qa/2026-02-24T1618-break-first/vitest-full-after-fix.log`, 44/44 market-data tests passing within 268 passed total).
 - **Task:** Standardize env/redirect config across local+prod (`NEXT_PUBLIC_APP_URL`, Supabase allowlist) (OWNER: Macklemore)
-  - STATUS: in_progress
-  - NEXT ACTION: publish config matrix + startup validation check.
+  - STATUS: done
+  - NEXT ACTION: completed with redirect hardening in `src/lib/site-url.ts`, callback origin canonicalization in `src/app/auth/callback/route.ts`, and config matrix tests in `tests/site-url.test.ts` (`npx vitest run tests/site-url.test.ts`).
 - **Task:** Reliability smoke pack every 4h (build, vitest, auth smoke) (OWNER: Team)
   - STATUS: active
-  - NEXT ACTION: run and log evidence each cycle with pass/fail trend.
+  - NEXT ACTION: latest cycle evidence logged under `buildbid/artifacts/qa/2026-02-24T1618-break-first/` (build ✅, vitest ✅, auth smoke ❌ blocked on missing Supabase env for Playwright).
 
 ### P2 — Strategic Feasibility / Architecture (third priority)
 - **Task:** World-model path decision memo (open-source scaffold vs API-first) (OWNER: Rosie + Macklemore)
@@ -227,8 +227,9 @@ NOTE: Stale auto-generated Feb 13 block archived to BACKLOG_STALE_2026-02-13.md
   - NEXT ACTION: intake docs -> scope matrix -> Bluebeam import -> Excel estimate draft -> QA packet.
 
 - **Task:** Build “CO Factory” orchestration flow (OWNER: Rosie)
-  - STATUS: pending
-  - NEXT ACTION: webhook/email intake -> change classification -> draft Procore CO + backup package.
+  - STATUS: in_progress
+  - NEXT ACTION: extend webhook + approval adapter from slice to production approval queue + outbound connector wiring.
+  - EVIDENCE: `buildbid/src/lib/co-factory-webhook.ts`, `buildbid/src/lib/co-factory-email-approval.ts`, `buildbid/src/lib/co-factory-procore-serializer.ts`, `buildbid/src/app/api/co-factory/webhook/route.ts`, `buildbid/tests/co-factory-webhook-flow.test.ts`, artifact `buildbid/artifacts/qa/2026-02-24T1641-co-factory-webhook/vitest-co-factory-webhook.log`, commit `015c552`. 
 
 - **Task:** Connector abstraction package for repeatable GC licensing (OWNER: Macklemore)
   - STATUS: pending
@@ -247,12 +248,14 @@ NOTE: Stale auto-generated Feb 13 block archived to BACKLOG_STALE_2026-02-13.md
 ### P0 (Break/Harden first)
 - **Task:** Lot-accurate geometry extraction hardening for messy PDFs/scans/mixed layers (OWNER: Winnie)
   - STATUS: in_progress
-  - NEXT ACTION: run top-10 real attachment corpus and publish pass/fail with failure reasons.
+  - NEXT ACTION: replay benchmark against true top-10 real attachment corpus once full fixture set is mounted; close skips to zero.
+  - EVIDENCE: commit `5ea7c39`; `buildbid/src/lib/lot-geometry.ts`, `buildbid/src/app/api/vision/extract-3d/route.ts`, `buildbid/tests/lot-geometry-harden.test.ts`, `buildbid/scripts/lot-geometry-hardening-benchmark.ts`; artifacts `buildbid/artifacts/qa/2026-02-24T21-39-26-lot-geometry/pass-fail-matrix.md` + `summary.json` (Pass 8 / Fail 0 / Skip 2, non-skip pass rate 100%).
   - ACCEPTANCE: ≥90% successful lot boundary extraction on top-10 corpus with reproducible outputs.
 
 - **Task:** Context-aware feasibility verifier (fail/warn/block) across estimate, export, and share (OWNER: Lenny)
-  - STATUS: pending
-  - NEXT ACTION: implement rules engine with UI surfacing + export guards.
+  - STATUS: in_progress
+  - NEXT ACTION: add UI surfacing + audit-entry persistence and run expanded route-level regression pack.
+  - EVIDENCE: commits `50adb3c`, `2edb751`; `buildbid/src/lib/feasibility-verifier.ts`, `buildbid/src/app/api/estimate/[id]/export/route.ts`, `buildbid/src/app/api/share/[estimateId]/route.ts`, `buildbid/src/app/api/estimate/[id]/route.ts`, `buildbid/tests/feasibility-verifier.test.ts`; artifact `buildbid/artifacts/qa/2026-02-24T16-39-14-feasibility-verifier/feasibility-verifier.test.log` (3 passed).
   - ACCEPTANCE: invalid line items are blocked in export/share, warnings logged, and audit entries written.
 
 - **Task:** OAuth/auth reliability + end-to-end sign-in green (OWNER: Macklemore)
@@ -268,13 +271,16 @@ NOTE: Stale auto-generated Feb 13 block archived to BACKLOG_STALE_2026-02-13.md
 
 ### P1 (Existing-flow improvements)
 - **Task:** Attachment -> canonical geometry -> editable 3D deterministic pipeline (OWNER: Winnie + Macklemore)
-  - STATUS: pending
-  - NEXT ACTION: lock deterministic transform stages and checksum each stage.
+  - STATUS: in_progress
+  - NEXT ACTION: ship deterministic CAD layer canonicalization stage and wire checksum propagation into upload transform.
+  - EVIDENCE: `buildbid/src/lib/cad-extraction.ts`, `buildbid/src/app/api/upload/route.ts`, `buildbid/tests/cad-extraction.test.ts`; pass matrix below.
+  - PASS: 2026-02-24: `npx vitest run` => 9 files / 82 passed (`tests/cad-extraction.test.ts` included), commit `cdbf368`.
   - ACCEPTANCE: same input attachment yields same canonical geometry and same 3D output hash.
 
 - **Task:** Procore round-trip sync (push estimates + pull RFIs/submittals/change events + reconcile) (OWNER: Macklemore)
-  - STATUS: pending
-  - NEXT ACTION: implement reconciliation job and mismatch report.
+  - STATUS: in_progress
+  - NEXT ACTION: wire Procore connector implementations into `ProcoreReconciliationJob` and replace stub push/pull adapters with authenticated Procore API calls.
+  - EVIDENCE: `buildbid/src/lib/procore-reconciliation/types.ts`, `buildbid/src/lib/procore-reconciliation/reconcile.ts`, `buildbid/tests/procore-reconcile.test.ts`, `buildbid/artifacts/qa/2026-02-24T163815-procore-reconcile/*`
   - ACCEPTANCE: bid/CO state parity report with zero critical mismatches on pilot projects.
 
 - **Task:** Outlook/Gmail/Procore production agent loop (ingest -> parse -> draft -> approval -> send -> reply ingest) (OWNER: Rosie)

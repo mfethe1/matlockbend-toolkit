@@ -161,6 +161,24 @@ def _verify_add_visible(key: str, nonce: str) -> tuple[int, str]:
     return code, snippet
 
 
+def _compatibility_probe(key: str) -> dict:
+    """Explicit legacy header probe for contract visibility.
+
+    This probe is informational and does not determine overall health.
+    """
+    code, snippet, attempts, mode = _retry_call("search-text", "X-API-Key", key)
+    return {
+        "endpoint": "search-text",
+        "header": "X-API-Key",
+        "mode": mode,
+        "attempts": attempts,
+        "code": code,
+        "ok": 200 <= code < 300,
+        "rate_limited": _is_rate_limited(code, snippet),
+        "snippet": snippet,
+    }
+
+
 def main() -> int:
     key, key_source = _load_key()
     rows = []
@@ -246,6 +264,7 @@ def main() -> int:
     )
     semantic_scores = _extract_scores(semantic_probe_snippet)
     semantic_score_stuck = bool(semantic_scores) and all(abs(s - 0.5) < 1e-9 for s in semantic_scores)
+    compatibility_probe = _compatibility_probe(key)
 
     payload = {
         "base": BASE,
@@ -257,6 +276,7 @@ def main() -> int:
         },
         "health_auth_ok": health_auth_ok,
         "endpoint_auth_ok": endpoint_auth_ok,
+        "compatibility_probe": compatibility_probe,
         "semantic_probe": {
             "code": semantic_probe_code,
             "scores": semantic_scores,
