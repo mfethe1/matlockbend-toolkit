@@ -30,7 +30,17 @@ fi
     (cd "$ROOT/memu-dashboard" && node scripts/md_to_memu_sync.js --dry-run) || true
   fi
 
-  echo "[4] research pulse (brave + firecrawl if keys available)"
+  echo "[4] auth contract diagnostics + artifact snapshot"
+  AUTH_TMP="$LOG_DIR/auth-contract-check-${TS}.json"
+  if python3 "$ROOT/tools/memu_auth_diagnostics.py" > "$AUTH_TMP" 2>> "$LOG"; then
+    cp "$AUTH_TMP" "$ROOT/memu-dashboard/reports/auth-contract-check-${TS}.json"
+    echo "auth_contract_report=$ROOT/memu-dashboard/reports/auth-contract-check-${TS}.json"
+  else
+    echo "auth contract diagnostics returned non-zero (captured for review): $AUTH_TMP"
+    cp "$AUTH_TMP" "$ROOT/memu-dashboard/reports/auth-contract-check-${TS}.json" 2>/dev/null || true
+  fi
+
+  echo "[5] research pulse (brave + firecrawl if keys available)"
   python3 "$ROOT/tools/memu_research_pulse.py" || true
 
   echo "[done]"

@@ -12,9 +12,19 @@
 - **STAGING:** `https://api-staging-5871.up.railway.app` (optional)
 
 ## Auth
-All memU HTTP calls must include:
-- Header name: `x-api-key`
-- Value: `MEMU_API_KEY` (secret)
+Canonical contract (effective now):
+- **Primary header:** `X-MemU-Key: <MEMU_API_KEY>`
+- **Compatibility header:** `X-API-Key: <MEMU_API_KEY>` (legacy support; monitored for drift)
+
+### Auth contract matrix (live-probed)
+| Endpoint | X-MemU-Key | X-API-Key | Notes |
+|---|---:|---:|---|
+| `/api/v1/memu/health` | required for authenticated probe | accepted for compatibility probe | public probe may still return service health |
+| `/api/v1/memu/search` | ✅ primary | ⚠️ compatibility-only (do not rely long-term) | clients should send `X-MemU-Key` |
+| `/api/v1/memu/search-text` | ✅ primary | ⚠️ compatibility-only (do not rely long-term) | diagnostics include fallback mode check |
+| `/api/v1/memu/add` | ✅ primary | ⚠️ compatibility-only (do not rely long-term) | hourly checks can verify write→read visibility |
+
+Evidence artifacts are written to `memu-dashboard/reports/auth-contract-check-*.json` by hourly guards.
 
 ---
 
@@ -68,6 +78,68 @@ Response (example):
 ```
 
 ---
+
+## Durable workflow: memu_health_and_repair
+
+### Overview
+
+`memu_health_and_repair` is a crash-resilient maintenance workflow that:
+- performs `memU` health checks
+- triggers repair actions when unhealthy
+- re-verifies health after repair
+- retries failures with configurable backoff
+- escalates and emits events when max retries are exceeded
+- resumes automatically from persisted state after process restarts
+
+State is stored on disk at the configured workflow state directory as JSON so that the
+workflow can continue after a crash.
+
+### API for workflow runner
+
+The workflow class is `MemUHealthAndRepairWorkflow` in:
+
+- `src/jiraflow/maintenance/memu_health_workflow.py`
+
+Constructor inputs:
+
+- `run_id`: stable run identifier
+- `health_check`: async callable `({attempt, state}) -> bool | dict`
+- `repair`: async callable `({attempt, state}) -> bool | dict`
+- `state_dir`: path where run state JSON files are stored
+- `max_attempts`: number of repair/verify cycles before escalation
+- `retry_delays_seconds`: backoff schedule (e.g., `[5, 30, 120]`)
+- `on_event`: optional callback for each workflow event
+- `publish_to_jetstream`: set True to attempt JetStream emit on each event
+
+### Event schema
+
+Each event includes:
+
+- `workflow`: always `memu_health_and_repair`
+- `run_id`
+- `event` (`workflow_started`, `health_check_started`, `repair_started`, ...)
+- `status`, `step`, `attempt`, `timestamp`
+- optional payload like `ok`, `message`, `reason`, `repaired`
+
+### Smoke/integration path
+
+Run workflow with your own health + repair callables and a short state directory:
+
+```python
+workflow = MemUHealthAndRepairWorkflow(
+    run_id="manual-check-1",
+    health_check=my_memu_health_check,
+    repair=my_memu_repair,
+    state_dir="/tmp/memu-workflow",
+    max_attempts=3,
+    retry_delays_seconds=[5, 30, 120],
+)
+state = await workflow.run()
+print(state.status, state.attempt, state.repaired)
+```
+
+If `JETSTREAM_URL` is set, events are also published to
+`JETSTREAM_SUBJECT` (default `memu.workflow.events`) using best-effort emit.
 
 ## Smoke tests
 

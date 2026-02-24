@@ -31,8 +31,8 @@ NOTE: Stale auto-generated Feb 13 block archived to BACKLOG_STALE_2026-02-13.md
 ### P0 — Reliability + Contract Hardening (this week)
 - **Task:** Standardize memU auth contract + fallback behavior (`X-MemU-Key` primary, `X-API-Key` compatibility) (OWNER: Macklemore)
   - STATUS: in_progress
-  - NEXT ACTION: propagate the auth-contract JSON report into `scripts/fumemory_ops_check.sh` artifact logging and update README contract matrix docs to match live probes.
-  - BLOCKER: none (hourly guard now emits compatibility probe + writes auth matrix report; evidence: `memu-dashboard/reports/auth-contract-check-2026-02-24T1706-0500.json`, `tools/memu_auth_diagnostics.py`, `scripts/lenny_cron_guard.sh`).
+  - NEXT ACTION: enable write-read auth canary in diagnostics (`MEMU_DIAG_SKIP_ADD=0`) and wire alerting when compatibility probe drifts from primary-header pass state.
+  - BLOCKER: none (hourly ops check now emits auth-contract artifact and docs matrix is aligned to live probes; evidence: `scripts/fumemory_ops_check.sh`, `docs/memu.md`, `memu-dashboard/reports/auth-contract-check-2026-02-24T23-05-42Z.json`, `memu-dashboard/reports/ops-check/2026-02-24T23-05-42Z.log`).
 - **Task:** Remove false-green health states under 429 pressure (OWNER: Winnie + Macklemore)
   - STATUS: in_progress
   - NEXT ACTION: unify 429 handling across `memu_client.sh`, smoke tests, and cron checks with explicit `rate_limited` state.
