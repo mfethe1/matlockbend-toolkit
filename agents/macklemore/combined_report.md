@@ -1,4 +1,4 @@
-# Combined Pulse Report — 2026-02-24 17:03
+# Combined Pulse Report — 2026-02-24 18:02
 
 ---
 ## pulse_check
@@ -6,11 +6,11 @@
 ## Disk
 ✅ Root disk at 5%
 ## Memory
-Free pages: 158816
-Memory delta vs last run: -4634 pages
+Free pages: 210652
+Memory delta vs last run: 51836 pages
 ## Git
-Total uncommitted: 174 (agent-owned: 4)
-ℹ️  174 total changes (mostly non-agent files, likely Mike's WIP)
+Total uncommitted: 184 (agent-owned: 3)
+ℹ️  184 total changes (mostly non-agent files, likely Mike's WIP)
 ## EDrive
 ✅ EDrive mounted
 ## Railway
@@ -34,7 +34,7 @@ Total uncommitted: 174 (agent-owned: 4)
 - delivery_target_autofixes_applied: 0
 - log_window_minutes: 180
 - gateway_embeddings_quota_errors(window): 0
-- gateway_delivery_recovery_budget_exceeded(window_lines): 1
+- gateway_delivery_recovery_budget_exceeded(window_lines): 2
 - gateway_delivery_recovery_budget_exceeded(window_unique_runs): 1
 - gateway_telegram_chat_not_found(window): 0
 - gateway_telegram_chat_not_found_legacy_alias(window): 0
@@ -42,19 +42,20 @@ Total uncommitted: 174 (agent-owned: 4)
 - platform_signal_warnings: 1
 ## Delivery-budget-exceeded samples (no run id in log line)
 - 2026-02-24T20:51:40.925Z [delivery-recovery] Recovery time budget exceeded — 8 entries deferred to next restart
+- 2026-02-24T22:44:01.503Z [delivery-recovery] Recovery time budget exceeded — 8 entries deferred to next restart
 🟡 Cron jobs healthy, but platform is degraded (warning-level signals)
 ## Platform Signals (Warnings)
-- ⚠️ delivery recovery budget exceeded across 1 runs (warn >= 1); log lines=1
+- ⚠️ delivery recovery budget exceeded across 1 runs (warn >= 1); log lines=2
 
 ---
 ## memu_health_check
 
 ## Endpoint
 - Base: https://api-production-86f5.up.railway.app/api/v1/memu
-✅ Health endpoint OK (http=200, latency=149ms)
-- Latency samples(ms): 141 153 143 153 149
-- p95 latency(ms): 153
-✅ memU latency within target (<250ms median+p95): median=149ms, p95=153ms
+✅ Health endpoint OK (http=200, latency=147ms)
+- Latency samples(ms): 147 153 140 146 363
+- p95 latency(ms): 363
+⚠️  Elevated memU latency transient (run 1; median=147ms, p95=363ms)
 ## Auth Contract
 ✅ Search endpoint enforces auth (http=401)
 ✅ Search-text endpoint enforces auth (http=401)
