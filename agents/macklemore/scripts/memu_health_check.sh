@@ -19,6 +19,15 @@ if [ -z "${MEMU_SHARED_SECRET:-}" ] && [ -z "${MEMU_API_KEY:-}" ]; then
   done
 fi
 
+# Fallback: extract memU key from local SECRETS.md (markdown) when env files are absent.
+# Expected token format: memu_xxx
+if [ -z "${MEMU_SHARED_SECRET:-}" ] && [ -z "${MEMU_API_KEY:-}" ] && [ -f "$PWD/SECRETS.md" ]; then
+  md_key=$(grep -Eo 'memu_[A-Za-z0-9_]+' "$PWD/SECRETS.md" | head -n1 || true)
+  if [ -n "$md_key" ]; then
+    export MEMU_API_KEY="$md_key"
+  fi
+fi
+
 TMP_DIR="$(mktemp -d)"
 trap 'rm -rf "$TMP_DIR"' EXIT
 
