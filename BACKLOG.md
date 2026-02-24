@@ -143,7 +143,8 @@ NOTE: Stale auto-generated Feb 13 block archived to BACKLOG_STALE_2026-02-13.md
 ### P0 — Breakpoint Discovery (first priority)
 - **Task:** OAuth/Auth flow break-test matrix (localhost, prod URL, stale redirect, invalid code, expired session) (OWNER: Lenny + Macklemore)
   - STATUS: in_progress
-  - NEXT ACTION: automate sign-in roundtrip checks + failure-mode assertions and publish failing cases.
+  - NEXT ACTION: add browser-level Supabase sign-in smoke (localhost + prod) to complement new unit matrix coverage in `buildbid/tests/auth-redirect.test.ts` + `buildbid/tests/auth-callback-route.test.ts`.
+  - BLOCKER: none (unit matrix now green; needs live OAuth credentials for full roundtrip).
 - **Task:** Upload→Estimate chaos test (large files, malformed plans, timeout, partial parse) (OWNER: Winnie)
   - STATUS: pending
   - NEXT ACTION: create deterministic fixtures and run stress batch to capture breakpoints.
@@ -254,7 +255,8 @@ NOTE: Stale auto-generated Feb 13 block archived to BACKLOG_STALE_2026-02-13.md
 
 - **Task:** OAuth/auth reliability + end-to-end sign-in green (OWNER: Macklemore)
   - STATUS: in_progress
-  - NEXT ACTION: complete Google OAuth smoke matrix (localhost/prod/stale redirect/expired session).
+  - NEXT ACTION: run live Google OAuth smoke matrix with real Supabase project creds; unit-level stale redirect + invalid/expired code assertions already enforced in `buildbid/tests/auth-callback-route.test.ts`.
+  - BLOCKER: missing test OAuth credentials in this cron environment.
   - ACCEPTANCE: 100% pass on auth smoke suite for required environments.
 
 - **Task:** 4-hour pressure-test automation with PASS/FAIL artifacts -> memU + auto-ticketing (OWNER: Lenny)
