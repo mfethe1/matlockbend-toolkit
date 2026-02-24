@@ -17,15 +17,18 @@ fi
 
 DELIVERY_BUDGET_THRESHOLD="${DELIVERY_BUDGET_THRESHOLD:-20}"
 CHAT_NOT_FOUND_THRESHOLD="${CHAT_NOT_FOUND_THRESHOLD:-10}"
+LOG_WINDOW_MINUTES="${LOG_WINDOW_MINUTES:-180}"
 
-python3 - "$CRON_FILE" "$REPORT_FILE" "$DELIVERY_BUDGET_THRESHOLD" "$CHAT_NOT_FOUND_THRESHOLD" <<'PY'
+python3 - "$CRON_FILE" "$REPORT_FILE" "$DELIVERY_BUDGET_THRESHOLD" "$CHAT_NOT_FOUND_THRESHOLD" "$LOG_WINDOW_MINUTES" <<'PY'
 import json, re, sys, time
 from collections import Counter
+from datetime import datetime, timezone
 from pathlib import Path
 
 cron_file, report = sys.argv[1], sys.argv[2]
 delivery_budget_threshold = int(sys.argv[3])
 chat_not_found_threshold = int(sys.argv[4])
+log_window_minutes = int(sys.argv[5])
 now = int(time.time() * 1000)
 gateway_log = Path.home() / ".openclaw" / "logs" / "gateway.err.log"
 
@@ -114,11 +117,26 @@ delivery_budget_jobs = Counter()
 chat_id_re = re.compile(r"chat_id=([^\)\s]+)")
 input_re = re.compile(r'Input was: "([^"]+)"')
 run_re = re.compile(r"run\s+([0-9a-f-]{36})")
+ts_re = re.compile(r"^(\d{4}-\d{2}-\d{2}T[^\s]+)")
+cutoff_s = time.time() - (log_window_minutes * 60)
+
+def in_window(line: str) -> bool:
+    m = ts_re.match(line)
+    if not m:
+        return True
+    raw = m.group(1)
+    try:
+        dt = datetime.fromisoformat(raw.replace("Z", "+00:00"))
+        return dt.timestamp() >= cutoff_s
+    except Exception:
+        return True
 
 if gateway_log.exists():
     try:
-        lines = gateway_log.read_text(errors="ignore").splitlines()[-2000:]
+        lines = gateway_log.read_text(errors="ignore").splitlines()[-4000:]
         for line in lines:
+            if not in_window(line):
+                continue
             low = line.lower()
             if "insufficient_quota" in low and "embeddings" in low:
                 mem_quota_hits += 1
@@ -136,7 +154,6 @@ if gateway_log.exists():
                 elif inp:
                     chat_not_found_targets[inp.group(1)] += 1
                 else:
-                    # fallback for lines with @heartbeat but no chat_id token
                     for token in ["@heartbeat", "heartbeat"]:
                         if token in low:
                             chat_not_found_targets[token] += 1
@@ -163,9 +180,10 @@ with open(report, "a") as out:
     out.write(f"- jobs_with_invalid_model_refs: {len(model_issues)}\n")
     out.write(f"- model_autofixes_applied: {len(model_fixes)}\n")
     out.write(f"- delivery_target_autofixes_applied: {len(delivery_target_fixes)}\n")
-    out.write(f"- gateway_embeddings_quota_errors(last2k): {mem_quota_hits}\n")
-    out.write(f"- gateway_delivery_recovery_budget_exceeded(last2k): {delivery_budget_hits}\n")
-    out.write(f"- gateway_telegram_chat_not_found(last2k): {telegram_chat_not_found_hits}\n")
+    out.write(f"- log_window_minutes: {log_window_minutes}\n")
+    out.write(f"- gateway_embeddings_quota_errors(window): {mem_quota_hits}\n")
+    out.write(f"- gateway_delivery_recovery_budget_exceeded(window): {delivery_budget_hits}\n")
+    out.write(f"- gateway_telegram_chat_not_found(window): {telegram_chat_not_found_hits}\n")
     out.write(f"- platform_signal_issues: {len(platform_signal_issues)}\n")
 
     if chat_not_found_targets:
