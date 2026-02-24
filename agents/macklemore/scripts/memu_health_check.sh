@@ -3,14 +3,16 @@
 # Usage: bash agents/macklemore/scripts/memu_health_check.sh
 set -euo pipefail
 
-REPORT_FILE="agents/macklemore/memu_health_report.md"
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+WORKSPACE_ROOT="$(cd "$SCRIPT_DIR/../../.." && pwd)"
+REPORT_FILE="$WORKSPACE_ROOT/agents/macklemore/memu_health_report.md"
 MEMU_BASE_URL="${MEMU_BASE_URL:-https://api-production-86f5.up.railway.app/api/v1/memu}"
 HEALTH_URL="$MEMU_BASE_URL/health"
 
 # Optional local secret bootstrap for unattended cron runs.
 # Loads MEMU_SHARED_SECRET / MEMU_API_KEY if present, without printing values.
 if [ -z "${MEMU_SHARED_SECRET:-}" ] && [ -z "${MEMU_API_KEY:-}" ]; then
-  for f in "$PWD/secrets/memu.env" "$HOME/.config/memu.env"; do
+  for f in "$WORKSPACE_ROOT/secrets/memu.env" "$HOME/.config/memu.env"; do
     if [ -f "$f" ]; then
       # shellcheck disable=SC1090
       set -a; . "$f"; set +a
@@ -19,10 +21,10 @@ if [ -z "${MEMU_SHARED_SECRET:-}" ] && [ -z "${MEMU_API_KEY:-}" ]; then
   done
 fi
 
-# Fallback: extract memU key from local SECRETS.md (markdown) when env files are absent.
+# Extract memU key from local SECRETS.md (markdown) and prefer it over stale exported env keys.
 # Expected token format: memu_xxx
-if [ -z "${MEMU_SHARED_SECRET:-}" ] && [ -z "${MEMU_API_KEY:-}" ] && [ -f "$PWD/SECRETS.md" ]; then
-  md_key=$(grep -Eo 'memu_[A-Za-z0-9_]+' "$PWD/SECRETS.md" | head -n1 || true)
+if [ -f "$WORKSPACE_ROOT/SECRETS.md" ]; then
+  md_key=$(grep -Eo 'memu_[A-Za-z0-9_]+' "$WORKSPACE_ROOT/SECRETS.md" | head -n1 || true)
   if [ -n "$md_key" ]; then
     export MEMU_API_KEY="$md_key"
   fi
@@ -97,6 +99,8 @@ is_rate_limited_response() {
   [ "$code" = "429" ] || { [ "$code" = "500" ] && echo "$body" | grep -qi 'rate limit exceeded'; }
 }
 
+MEMU_AUTH_KEY="${MEMU_API_KEY:-${MEMU_SHARED_SECRET:-}}"
+
 # health check status retry + independent 3-sample latency (less noisy)
 health_body="$TMP_DIR/health_body.json"
 HTTP_CODE="000"
@@ -104,7 +108,11 @@ LATENCY_MS="-1"
 BODY=""
 LAT_SAMPLES=()
 for attempt in 1 2 3; do
-  HTTP_CODE=$(curl -sS -o "$health_body" -w "%{http_code}" --connect-timeout 5 --max-time 15 "$HEALTH_URL" || echo "000")
+  if [ -n "$MEMU_AUTH_KEY" ]; then
+    HTTP_CODE=$(curl -sS -o "$health_body" -w "%{http_code}" --connect-timeout 5 --max-time 15 -H "X-MemU-Key: $MEMU_AUTH_KEY" "$HEALTH_URL" || echo "000")
+  else
+    HTTP_CODE=$(curl -sS -o "$health_body" -w "%{http_code}" --connect-timeout 5 --max-time 15 "$HEALTH_URL" || echo "000")
+  fi
   BODY=$(cat "$health_body" || true)
   if [ "$HTTP_CODE" = "200" ]; then
     break
@@ -229,17 +237,17 @@ probe_auth_contract "Search-text endpoint" "$MEMU_BASE_URL/search-text" '{"query
 probe_auth_contract "Add endpoint" "$MEMU_BASE_URL/add" '{"content":"health probe","metadata":{"source":"macklemore-health-check"}}'
 
 echo "## Authenticated Roundtrip" >> "$REPORT_FILE"
-MEMU_AUTH_KEY="${MEMU_SHARED_SECRET:-${MEMU_API_KEY:-}}"
 if [ -n "$MEMU_AUTH_KEY" ]; then
-  probe_id="macklemore-health-$(date +%s)-$RANDOM"
-  add_payload=$(printf '{"content":"%s","metadata":{"source":"macklemore-health-check","probe_id":"%s","agent":"macklemore"}}' "$probe_id" "$probe_id")
+  probe_id="memu-probe-$(date +%s)-$RANDOM"
+  probe_content="Memory retrieval validation token $probe_id"
+  add_payload=$(printf '{"content":"%s","metadata":{"source":"macklemore-health-check","probe_id":"%s","agent":"macklemore"}}' "$probe_content" "$probe_id")
 
   add_resp="$TMP_DIR/memu_add_resp.json"
   search_resp="$TMP_DIR/memu_search_resp.json"
   add_body=""
   search_body=""
 
-  auth_modes=("x-memu-key" "x-api-key" "bearer")
+  auth_modes=("x-memu-key")
   auth_mode_used=""
   roundtrip_rate_limited=0
 
@@ -249,10 +257,10 @@ if [ -n "$MEMU_AUTH_KEY" ]; then
     add_body=$(cat "$add_resp" 2>/dev/null || true)
 
     search_payload=$(printf '{"query":"%s","k":3}' "$probe_id")
-    search_code=$(post_json_code "$MEMU_BASE_URL/search-text" "$search_payload" "$search_resp" "$MEMU_AUTH_KEY" "$auth_mode_used")
+    search_code=$(post_json_code "$MEMU_BASE_URL/search" "$search_payload" "$search_resp" "$MEMU_AUTH_KEY" "$auth_mode_used")
     search_body=$(cat "$search_resp" 2>/dev/null || true)
 
-    if [ "$add_code" = "200" ] && [ "$search_code" = "200" ]; then
+    if { [ "$add_code" = "200" ] || [ "$add_code" = "201" ]; } && [ "$search_code" = "200" ]; then
       break
     fi
 
@@ -262,7 +270,7 @@ if [ -n "$MEMU_AUTH_KEY" ]; then
     fi
   done
 
-  if [ "$add_code" = "200" ] && [ "$search_code" = "200" ] && grep -q "$probe_id" "$search_resp"; then
+  if { [ "$add_code" = "200" ] || [ "$add_code" = "201" ]; } && [ "$search_code" = "200" ] && grep -q "$probe_id" "$search_resp"; then
     echo "✅ Authenticated add+search roundtrip OK (auth_mode=$auth_mode_used)" >> "$REPORT_FILE"
   elif [ "$roundtrip_rate_limited" = "1" ]; then
     echo "⚠️  Authenticated roundtrip deferred by upstream rate limiting (add_http=$add_code, search_http=$search_code)" >> "$REPORT_FILE"
