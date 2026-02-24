@@ -84,6 +84,15 @@ NOTE: Stale auto-generated Feb 13 block archived to BACKLOG_STALE_2026-02-13.md
 - **Task:** Mirror `BACKLOG.md` -> memU canonical projection with conflict-safe upserts (OWNER: Winnie + Macklemore)
   - STATUS: pending
   - NEXT ACTION: implement parser + upsert pipeline and generate md projection from memU for human-readable review.
+- **Task (C-01):** Initialize primary shared stream `STATE_EVENTS` + schemas + durable consumer `STATE_PROJECTOR` (OWNER: Macklemore)
+  - STATUS: in_progress
+  - NEXT ACTION: create stream subjects (`state.task.*`, `state.decision.*`, `state.memory.*`, `state.health.*`) and enforce `event_id` idempotency.
+- **Task (C-02):** NATS KV live whiteboard for locks/pulses/global flags (OWNER: Lenny)
+  - STATUS: in_progress
+  - NEXT ACTION: create `gateway_state` bucket and wire lane lock keys (`locks/<lane>/<task_id>`) + `agent/*/pulse` writers.
+- **Task (C-03):** Cross-gateway drift detector + replay checkpointing (OWNER: Winnie + Rosie)
+  - STATUS: pending
+  - NEXT ACTION: compare gateway applied sequence vs stream head every 2 min; alert + trigger replay on mismatch.
 
 ### P1 — MD Sync + Resilience
 - **Task:** Incremental MD sync engine (`memory/*.md`, `MEMORY.md`, `TASK_QUEUE.md`, `BACKLOG.md`) with checksum dedupe (OWNER: Winnie)
