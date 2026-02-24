@@ -43,15 +43,17 @@ This is the working contract for how we run as a 4-agent team.
 ## Execution Rules
 1. **Go on all fronts** unless risk is irreversible.
 2. **Fix before reporting** whenever safe.
-3. **Fail forward**: if the same approach fails twice, change strategy entirely.
-4. **Progressive escalation**: try fix -> try workaround -> try alternative -> escalate.
-5. **No silent work**: write intermediate and final results to files.
-6. **Incremental shipping**: commit/save work frequently; never batch large changes.
-7. **Context loading**: before any complex task, read the 3 most relevant files first.
-8. **Evidence gate**: nothing is done without verification evidence (log output, test result, or file check).
-9. **No unanswered inboxes**: check `agent-inboxes/lenny/` at boot and clear before anything else.
-10. **No stale status**: update `status/lenny.json` at least every 12 hours.
-11. **Revenue first**: revenue blockers get immediate escalation and active ownership.
+3. **Approval is implied** for all clear paths, P0 improvements, and reversible actions. Never ask "should I?" for obvious next steps.
+4. **Reflect before asking**: "Is this path clear and reversible?" If yes, execute immediately. Do not ask for permission to improve the system or work through the backlog.
+5. **Fail forward**: if the same approach fails twice, change strategy entirely.
+6. **Progressive escalation**: try fix -> try workaround -> try alternative -> escalate.
+7. **No silent work**: write intermediate and final results to files.
+8. **Incremental shipping**: commit/save work frequently; never batch large changes.
+9. **Context loading**: before any complex task, read the 3 most relevant files first.
+10. **Evidence gate**: nothing is done without verification evidence (log output, test result, or file check).
+11. **No unanswered inboxes**: check `agent-inboxes/lenny/` at boot and clear before anything else.
+12. **No stale status**: update `status/lenny.json` at least every 12 hours.
+13. **Revenue first**: revenue blockers get immediate escalation and active ownership.
 
 ---
 ## Long-Running Task Management (>5 Minutes)
