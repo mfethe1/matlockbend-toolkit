@@ -66,6 +66,40 @@ NOTE: Stale auto-generated Feb 13 block archived to BACKLOG_STALE_2026-02-13.md
   - STATUS: active
   - NEXT ACTION: every Monday run literature/industry scan, re-rank backlog by impact/effort/risk, assign one P0 and one P1 ship target per agent.
 
+## memU Backlog + MD Offload Program (2026-02-24)
+
+### P0 — Shared Task State in memU
+- **Task:** Create `backlog_items` + `backlog_events` schema (or equivalent memory namespaces) for lane-lock task state (OWNER: Macklemore)
+  - STATUS: pending
+  - NEXT ACTION: define fields: task_id, owner, lane, status, next_action, blocker, updated_at, source_file, idempotency_key.
+- **Task:** Mirror `BACKLOG.md` -> memU canonical projection with conflict-safe upserts (OWNER: Winnie + Macklemore)
+  - STATUS: pending
+  - NEXT ACTION: implement parser + upsert pipeline and generate md projection from memU for human-readable review.
+
+### P1 — MD Sync + Resilience
+- **Task:** Incremental MD sync engine (`memory/*.md`, `MEMORY.md`, `TASK_QUEUE.md`, `BACKLOG.md`) with checksum dedupe (OWNER: Winnie)
+  - STATUS: pending
+  - NEXT ACTION: sync only changed chunks; keep provenance metadata (file, lines, ts, agent).
+- **Task:** Gateway-down resilience mode (OWNER: Macklemore)
+  - STATUS: pending
+  - NEXT ACTION: add local write-ahead queue for memU writes + replay worker when API recovers.
+
+### P1 — Retrieval Optimization for Agents
+- **Task:** Agent-scoped retrieval views (`agent_id`, `lane`, `namespace`, `confidence`, `expires`) (OWNER: Rosie)
+  - STATUS: pending
+  - NEXT ACTION: define ranking policy by task-intent: backlog triage vs long-term recall.
+- **Task:** Hybrid retrieval cascade (keyword + semantic + structured filters) (OWNER: Macklemore + Rosie)
+  - STATUS: pending
+  - NEXT ACTION: ship fallback when semantic search returns empty; record miss telemetry.
+
+### P2 — Red-Team + Hardening
+- **Task:** Multi-round adversarial test battery against memU (OWNER: Lenny)
+  - STATUS: in_progress
+  - NEXT ACTION: test stale contradictions, poisoned memories, partial sync failures, auth header drift, and 429 storms.
+- **Task:** Auto-remediation playbooks for failed memU checks (OWNER: Lenny + Macklemore)
+  - STATUS: pending
+  - NEXT ACTION: map failure signature -> deterministic action (retry/backoff/reindex/replay/escalate).
+
 ## BuildBid Hardening Sprint (4-hour cadence) — 2026-02-24
 
 ### P0 — Breakpoint Discovery (first priority)
