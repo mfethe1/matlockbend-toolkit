@@ -129,6 +129,7 @@ telegram_chat_not_found_hits = 0
 legacy_chat_not_found_hits = 0
 chat_not_found_targets = Counter()
 delivery_budget_jobs = Counter()
+delivery_budget_unique_runs = set()
 
 chat_id_re = re.compile(r"chat_id=([^\)\s]+)")
 input_re = re.compile(r'Input was: "([^"]+)"')
@@ -160,7 +161,12 @@ if gateway_log.exists():
                 delivery_budget_hits += 1
                 mrun = run_re.search(line)
                 if mrun:
-                    delivery_budget_jobs[mrun.group(1)] += 1
+                    run_id = mrun.group(1)
+                    delivery_budget_jobs[run_id] += 1
+                    delivery_budget_unique_runs.add(run_id)
+                else:
+                    # Fallback when run-id is absent in log format: keep unique signal without overcounting repeats.
+                    delivery_budget_unique_runs.add("unknown-run")
             if "chat not found" in low:
                 cid = chat_id_re.search(line)
                 inp = input_re.search(line)
@@ -188,13 +194,14 @@ if gateway_log.exists():
 
 platform_signal_issues = []
 platform_signal_warnings = []
-if delivery_budget_hits > delivery_budget_threshold:
+delivery_budget_unique_count = len(delivery_budget_unique_runs)
+if delivery_budget_unique_count > delivery_budget_threshold:
     platform_signal_issues.append(
-        f"delivery recovery budget exceeded {delivery_budget_hits} times (> {delivery_budget_threshold})"
+        f"delivery recovery budget exceeded across {delivery_budget_unique_count} runs (> {delivery_budget_threshold}); log lines={delivery_budget_hits}"
     )
-elif delivery_budget_hits >= delivery_budget_warn_threshold:
+elif delivery_budget_unique_count >= delivery_budget_warn_threshold:
     platform_signal_warnings.append(
-        f"delivery recovery budget exceeded {delivery_budget_hits} times (warn >= {delivery_budget_warn_threshold})"
+        f"delivery recovery budget exceeded across {delivery_budget_unique_count} runs (warn >= {delivery_budget_warn_threshold}); log lines={delivery_budget_hits}"
     )
 if telegram_chat_not_found_hits > chat_not_found_threshold:
     platform_signal_issues.append(
@@ -216,7 +223,8 @@ with open(report, "a") as out:
     out.write(f"- delivery_target_autofixes_applied: {len(delivery_target_fixes)}\n")
     out.write(f"- log_window_minutes: {log_window_minutes}\n")
     out.write(f"- gateway_embeddings_quota_errors(window): {mem_quota_hits}\n")
-    out.write(f"- gateway_delivery_recovery_budget_exceeded(window): {delivery_budget_hits}\n")
+    out.write(f"- gateway_delivery_recovery_budget_exceeded(window_lines): {delivery_budget_hits}\n")
+    out.write(f"- gateway_delivery_recovery_budget_exceeded(window_unique_runs): {delivery_budget_unique_count}\n")
     out.write(f"- gateway_telegram_chat_not_found(window): {telegram_chat_not_found_hits}\n")
     out.write(f"- gateway_telegram_chat_not_found_legacy_alias(window): {legacy_chat_not_found_hits}\n")
     out.write(f"- platform_signal_issues: {len(platform_signal_issues)}\n")
