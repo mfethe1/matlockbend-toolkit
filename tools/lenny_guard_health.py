@@ -53,6 +53,27 @@ def http_post(url: str, body: dict, headers: dict | None = None) -> tuple[int, s
     return code, body_text[:220]
 
 
+def memu_post_with_fallback(url: str, body: dict, key: str) -> tuple[int, str, str]:
+    if not key:
+        code, snippet = http_post(url, body, {})
+        return code, snippet, "none"
+    header_variants = [
+        ("X-MemU-Key", {"X-MemU-Key": key}),
+        ("X-API-Key", {"X-API-Key": key}),
+        ("Authorization", {"Authorization": f"Bearer {key}"}),
+    ]
+    last_code, last_snippet, last_header = 599, "", "none"
+    for header_name, hdr in header_variants:
+        code, snippet = http_post(url, body, hdr)
+        last_code, last_snippet, last_header = code, snippet, header_name
+        if code in (200, 201):
+            return code, snippet, header_name
+        if code in (401, 403):
+            continue
+        return code, snippet, header_name
+    return last_code, last_snippet, last_header
+
+
 def http_get(url: str) -> tuple[int, str]:
     req = urllib.request.Request(url, method="GET")
     code, body_text = _request(req)
@@ -102,16 +123,15 @@ def main() -> int:
     ready_code, ready_body = http_get(READY_URL)
     ready_nonhealthy = parse_ready_nonhealthy(ready_body)
     memu_key = load_memu_key()
-    memu_headers = {"X-MemU-Key": memu_key} if memu_key else {}
-    memu_search = http_post(f"{MEMU_BASE}/search", {"query": "health", "limit": 1}, memu_headers)
-    memu_search_text = http_post(f"{MEMU_BASE}/search-text", {"query": "health", "limit": 1}, memu_headers)
-    memu_add = http_post(
+    memu_search = memu_post_with_fallback(f"{MEMU_BASE}/search", {"query": "health", "limit": 1}, memu_key)
+    memu_search_text = memu_post_with_fallback(f"{MEMU_BASE}/search-text", {"query": "health", "limit": 1}, memu_key)
+    memu_add = memu_post_with_fallback(
         f"{MEMU_BASE}/add",
         {
             "content": f"lenny_guard_health {int(time.time())}",
             "metadata": {"agent": "lenny", "source": "tools/lenny_guard_health.py"},
         },
-        memu_headers,
+        memu_key,
     )
 
     memu_degraded: list[str] = []
@@ -133,7 +153,7 @@ def main() -> int:
     report = {
         "cron": {"jobs": len(jobs), "unhealthy": unhealthy, "stale": stale},
         "ready": {"code": ready_code, "body": ready_body[:220], "nonhealthy_checks": ready_nonhealthy},
-        "memu": {k: {"code": v[0], "snippet": v[1]} for k, v in memu_checks.items()},
+        "memu": {k: {"code": v[0], "snippet": v[1], "auth_header": v[2]} for k, v in memu_checks.items()},
         "memu_degraded": memu_degraded,
         "gateway_warn_matches": len(new_gate_errs),
     }
