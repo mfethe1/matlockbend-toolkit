@@ -31,7 +31,8 @@ NOTE: Stale auto-generated Feb 13 block archived to BACKLOG_STALE_2026-02-13.md
 ### P0 — Reliability + Contract Hardening (this week)
 - **Task:** Standardize memU auth contract + fallback behavior (`X-MemU-Key` primary, `X-API-Key` compatibility) (OWNER: Macklemore)
   - STATUS: in_progress
-  - NEXT ACTION: ship middleware contract test matrix (auth/no-auth/invalid-key/rate-limited) and publish in memU health report.
+  - NEXT ACTION: wire `tools/memu_auth_diagnostics.py` JSON matrix into hourly health report ingestion and add explicit `X-API-Key` compatibility probe output (currently canonical probe is `X-MemU-Key`).
+  - BLOCKER: none (matrix + authenticated add/search-text verify now passing; evidence: `memu-dashboard/reports/auth-contract-check-2026-02-24T1606-0500.json`).
 - **Task:** Remove false-green health states under 429 pressure (OWNER: Winnie + Macklemore)
   - STATUS: in_progress
   - NEXT ACTION: unify 429 handling across `memu_client.sh`, smoke tests, and cron checks with explicit `rate_limited` state.
@@ -155,7 +156,8 @@ NOTE: Stale auto-generated Feb 13 block archived to BACKLOG_STALE_2026-02-13.md
 ### P1 — Hardening Existing Flows (second priority)
 - **Task:** Fix and stabilize current failing test(s) in market-data confidence logic (OWNER: Macklemore)
   - STATUS: in_progress
-  - NEXT ACTION: root-cause undefined confidence path and patch with regression test.
+  - NEXT ACTION: run full `buildbid/tests/market-data.test.ts` + API fuzz edge-cases for confidence defaults to confirm no hidden undefined path remains beyond current green matrix.
+  - BLOCKER: none (current targeted suite is green: 44/44 market-data tests passing in latest run).
 - **Task:** Standardize env/redirect config across local+prod (`NEXT_PUBLIC_APP_URL`, Supabase allowlist) (OWNER: Macklemore)
   - STATUS: in_progress
   - NEXT ACTION: publish config matrix + startup validation check.
