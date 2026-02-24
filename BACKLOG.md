@@ -197,3 +197,70 @@ NOTE: Stale auto-generated Feb 13 block archived to BACKLOG_STALE_2026-02-13.md
 - **Task:** Golden-set regression suite (golden bids + golden COs) with drift alarms (OWNER: Lenny)
   - STATUS: pending
   - NEXT ACTION: seed baseline fixtures and run nightly compare across key outputs.
+
+## Attachment-Driven Gap Matrix (Official) — 2026-02-24
+
+### P0 (Break/Harden first)
+- **Task:** Lot-accurate geometry extraction hardening for messy PDFs/scans/mixed layers (OWNER: Winnie)
+  - STATUS: in_progress
+  - NEXT ACTION: run top-10 real attachment corpus and publish pass/fail with failure reasons.
+  - ACCEPTANCE: ≥90% successful lot boundary extraction on top-10 corpus with reproducible outputs.
+
+- **Task:** Context-aware feasibility verifier (fail/warn/block) across estimate, export, and share (OWNER: Lenny)
+  - STATUS: pending
+  - NEXT ACTION: implement rules engine with UI surfacing + export guards.
+  - ACCEPTANCE: invalid line items are blocked in export/share, warnings logged, and audit entries written.
+
+- **Task:** OAuth/auth reliability + end-to-end sign-in green (OWNER: Macklemore)
+  - STATUS: in_progress
+  - NEXT ACTION: complete Google OAuth smoke matrix (localhost/prod/stale redirect/expired session).
+  - ACCEPTANCE: 100% pass on auth smoke suite for required environments.
+
+- **Task:** 4-hour pressure-test automation with PASS/FAIL artifacts -> memU + auto-ticketing (OWNER: Lenny)
+  - STATUS: pending
+  - NEXT ACTION: wire scheduled break-test runner to produce evidence and open backlog tickets on failures.
+  - ACCEPTANCE: every 4-hour run emits artifact + memU write + created/updated backlog items.
+
+### P1 (Existing-flow improvements)
+- **Task:** Attachment -> canonical geometry -> editable 3D deterministic pipeline (OWNER: Winnie + Macklemore)
+  - STATUS: pending
+  - NEXT ACTION: lock deterministic transform stages and checksum each stage.
+  - ACCEPTANCE: same input attachment yields same canonical geometry and same 3D output hash.
+
+- **Task:** Procore round-trip sync (push estimates + pull RFIs/submittals/change events + reconcile) (OWNER: Macklemore)
+  - STATUS: pending
+  - NEXT ACTION: implement reconciliation job and mismatch report.
+  - ACCEPTANCE: bid/CO state parity report with zero critical mismatches on pilot projects.
+
+- **Task:** Outlook/Gmail/Procore production agent loop (ingest -> parse -> draft -> approval -> send -> reply ingest) (OWNER: Rosie)
+  - STATUS: pending
+  - NEXT ACTION: ship webhook parser + approval queue + reply-to-leveling pipeline.
+  - ACCEPTANCE: end-to-end email loop closes with tracked state transitions and human approval gates.
+
+- **Task:** Change-order diff engine wired to revised drawing detection + pricing delta output (OWNER: Rosie + Winnie)
+  - STATUS: pending
+  - NEXT ACTION: implement drawing revision comparator and CO delta generator.
+  - ACCEPTANCE: revised drawings produce deterministic scope + pricing delta package.
+
+### P2 (Scale/licensing/security)
+- **Task:** Trade partitioning auto-bid package builder + outreach packet assembly v1 (OWNER: Rosie)
+  - STATUS: pending
+  - NEXT ACTION: generate trade-specific package artifacts from canonical geometry and estimate lines.
+  - ACCEPTANCE: one-click generation of trade package PDFs/CSVs/email drafts per trade.
+
+- **Task:** Secure agent dispensing controls (tenant-scoped creds, lane-locks, audit trail, kill-switch, TTL containers) (OWNER: Macklemore + Lenny)
+  - STATUS: pending
+  - NEXT ACTION: publish runtime policy and enforce container TTL + emergency stop.
+  - ACCEPTANCE: all agent runs are tenant-scoped, auditable, and kill-switch test passes.
+
+- **Task:** Critical-review gate automation (Gemini 3.1 pro custom-tools final review in CI/release) (OWNER: Lenny)
+  - STATUS: pending
+  - NEXT ACTION: enforce CI gate for critical change classes before merge/release.
+  - ACCEPTANCE: protected branches block merges without successful critical-review job.
+
+### 48-hour Execution Pack
+1. Feasibility verifier (block/warn/fail + UI + export guard)
+2. OAuth/auth reliability + E2E green
+3. Attachment extraction hardening pass (top 10 docs)
+4. Trade package auto-assembly v1
+5. Critical-review gate automation
