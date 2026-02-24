@@ -37,6 +37,7 @@ jobs = [j for j in data.get("jobs", []) if j.get("enabled", True)]
 issues = []
 model_issues = []
 model_fixes = []
+delivery_target_fixes = []
 running = 0
 model_pattern = re.compile(r"^[a-z0-9-]+/[A-Za-z0-9._-]+$")
 
@@ -48,6 +49,12 @@ MODEL_ALIASES = {
     "gemini-2.5-pro": "google/gemini-2.5-pro",
 }
 DEFAULT_MODEL = "openai-codex/gpt-5.3-codex"
+KNOWN_GOOD_CHAT = "-5176175603"
+DELIVERY_TARGET_ALIASES = {
+    "-5257540090": KNOWN_GOOD_CHAT,
+    "-1005257540090": KNOWN_GOOD_CHAT,
+    "telegram:-5198788775": "-5198788775",
+}
 changed = False
 
 for j in jobs:
@@ -76,6 +83,16 @@ for j in jobs:
         model_issues.append((jid, name, bad))
         model_fixes.append((jid, name, bad, fixed))
         changed = True
+
+    delivery = j.get("delivery", {}) or {}
+    if str(delivery.get("channel", "")).lower() == "telegram":
+        to = str(delivery.get("to", "")).strip()
+        fixed_to = DELIVERY_TARGET_ALIASES.get(to)
+        if fixed_to and fixed_to != to:
+            delivery["to"] = fixed_to
+            j["delivery"] = delivery
+            delivery_target_fixes.append((jid, name, to, fixed_to))
+            changed = True
 
     if failed or stale or never_ran:
         issues.append((jid, name, status, ce, stale, never_ran))
@@ -145,6 +162,7 @@ with open(report, "a") as out:
     out.write(f"- jobs_with_issues: {len(issues)}\n")
     out.write(f"- jobs_with_invalid_model_refs: {len(model_issues)}\n")
     out.write(f"- model_autofixes_applied: {len(model_fixes)}\n")
+    out.write(f"- delivery_target_autofixes_applied: {len(delivery_target_fixes)}\n")
     out.write(f"- gateway_embeddings_quota_errors(last2k): {mem_quota_hits}\n")
     out.write(f"- gateway_delivery_recovery_budget_exceeded(last2k): {delivery_budget_hits}\n")
     out.write(f"- gateway_telegram_chat_not_found(last2k): {telegram_chat_not_found_hits}\n")
@@ -177,10 +195,12 @@ with open(report, "a") as out:
         for jid, name, model in model_issues[:20]:
             out.write(f"- {jid} | {name} | model={model}\n")
 
-    if model_fixes:
+    if model_fixes or delivery_target_fixes:
         out.write("## Auto-Fixes Applied\n")
         for jid, name, before, after in model_fixes[:20]:
-            out.write(f"- {jid} | {name} | {before} -> {after}\n")
+            out.write(f"- model | {jid} | {name} | {before} -> {after}\n")
+        for jid, name, before, after in delivery_target_fixes[:20]:
+            out.write(f"- delivery.to | {jid} | {name} | {before} -> {after}\n")
 PY
 
 echo "Cron health check complete. Report: $REPORT_FILE"
