@@ -27,6 +27,22 @@ if [ -n "$API_KEY" ]; then
   headers+=( -H "X-API-Key: $API_KEY" -H "X-MemU-Key: $API_KEY" )
 fi
 
+curl_with_429_retry() {
+  local output_file="$1"
+  shift
+  local attempts=4
+  local code=""
+  for i in $(seq 1 "$attempts"); do
+    code=$(curl -s -o "$output_file" -w "%{http_code}" "$@" || true)
+    if [ "$code" != "429" ]; then
+      echo "$code"
+      return 0
+    fi
+    sleep $((i*2))
+  done
+  echo "$code"
+}
+
 case "${1:-}" in
   health)
     curl -s "$API_BASE/health"
@@ -110,7 +126,8 @@ PY
 )
     fi
 
-    if curl -s -f -X POST "${headers[@]}" -d "$payload" "$API_BASE/search" >/tmp/memu_search.out 2>/dev/null; then
+    search_code=$(curl_with_429_retry /tmp/memu_search.out -X POST "${headers[@]}" -d "$payload" "$API_BASE/search")
+    if [ "$search_code" = "200" ]; then
       cat /tmp/memu_search.out
       exit 0
     fi
@@ -127,6 +144,9 @@ try:
 except Exception:
     print(json.dumps({"error": "memu fallback list failed", "raw": raw[:300]}, indent=2))
     raise SystemExit(1)
+if isinstance(data, dict) and data.get('error', {}).get('code') == 'rate_limit_exceeded':
+    print(json.dumps({'error': 'memu_rate_limited', 'details': data.get('error', {})}, indent=2))
+    raise SystemExit(75)
 results = []
 for m in data.get('memories', []):
     content = (m.get('content','') + ' ' + m.get('key','')).lower()
