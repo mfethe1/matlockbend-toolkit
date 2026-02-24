@@ -1,5 +1,5 @@
-- [ ] CANDIDATE: **SimpleMem** (aiming-lab/SimpleMem) — decide local-only prototype vs adopting service.
-- [ ] CANDIDATE: **AgeMem / Agentic Memory** (arXiv:2601.01885) — copy STM+LTM action-space ideas.
+- [ ] CANDIDATE (reviewed 2026-02-24): **SimpleMem** (aiming-lab/SimpleMem) — decide local-only prototype vs adopting service.
+- [ ] CANDIDATE (reviewed 2026-02-24): **AgeMem / Agentic Memory** (arXiv:2601.01885) — copy STM+LTM action-space ideas.
 - [x] 2026-02-23: Hardened benchmark gates with per-provider delta tolerances (local/openai/voyage pairs) in `self_improvement/prototypes/local_memory_api/benchmark_gate.py` to reduce false regression flags on provider swaps.
 - [x] 2026-02-23: Mirrored provider-aware delta tolerances into `benchmark_trend_diff.py` so standalone trend checks match `benchmark_gate.py` logic.
   - Progress (2026-02-15): scaffold + CRUD + naive search at `self_improvement/prototypes/local_memory_api/`.

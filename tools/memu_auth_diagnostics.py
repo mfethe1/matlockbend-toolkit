@@ -58,7 +58,13 @@ def _load_key() -> tuple[str, str]:
     return fallback, "fallback:legacy"
 
 
-def _request(url: str, method: str = "GET", body: dict | None = None, headers: dict | None = None) -> tuple[int, str]:
+def _request(
+    url: str,
+    method: str = "GET",
+    body: dict | None = None,
+    headers: dict | None = None,
+    max_chars: int = 240,
+) -> tuple[int, str]:
     data = json.dumps(body).encode("utf-8") if body is not None else None
     req = urllib.request.Request(url, data=data, method=method)
     for k, v in (headers or {}).items():
@@ -67,14 +73,29 @@ def _request(url: str, method: str = "GET", body: dict | None = None, headers: d
         req.add_header("content-type", "application/json")
     try:
         with urllib.request.urlopen(req, timeout=20) as resp:
-            return resp.status, resp.read().decode("utf-8")[:240]
+            return resp.status, resp.read().decode("utf-8")[:max_chars]
     except urllib.error.HTTPError as e:
-        return e.code, e.read().decode("utf-8")[:240]
+        return e.code, e.read().decode("utf-8")[:max_chars]
 
 
 def _is_rate_limited(code: int, snippet: str) -> bool:
     s = (snippet or "").lower()
     return code == 429 or "429" in s and "rate limit" in s
+
+
+def _extract_scores(snippet: str) -> list[float]:
+    try:
+        parsed = json.loads(snippet or "{}")
+    except Exception:
+        return []
+    results = parsed.get("results") if isinstance(parsed, dict) else None
+    if not isinstance(results, list):
+        return []
+    scores: list[float] = []
+    for item in results:
+        if isinstance(item, dict) and isinstance(item.get("score"), (int, float)):
+            scores.append(float(item["score"]))
+    return scores
 
 
 def _try_call(ep: str, header: str, key: str) -> tuple[int, str, str]:
@@ -212,6 +233,16 @@ def main() -> int:
 
     rate_limited_hits = sum(1 for r in auth_attempt_rows if r.get("rate_limited"))
 
+    semantic_probe_code, semantic_probe_snippet = _request(
+        f"{BASE}/search",
+        method="POST",
+        body={"query": "JiraFlow", "limit": 5},
+        headers={"X-MemU-Key": key},
+        max_chars=4000,
+    )
+    semantic_scores = _extract_scores(semantic_probe_snippet)
+    semantic_score_stuck = bool(semantic_scores) and all(abs(s - 0.5) < 1e-9 for s in semantic_scores)
+
     payload = {
         "base": BASE,
         "key_source": key_source,
@@ -222,6 +253,11 @@ def main() -> int:
         },
         "health_auth_ok": health_auth_ok,
         "endpoint_auth_ok": endpoint_auth_ok,
+        "semantic_probe": {
+            "code": semantic_probe_code,
+            "scores": semantic_scores,
+            "score_stuck_at_half": semantic_score_stuck,
+        },
         "ok": auth_ok,
         "auth_error": auth_error,
         "rate_limited_hits": rate_limited_hits,
@@ -235,7 +271,11 @@ def main() -> int:
                 else (
                     "Auth accepted; endpoint probing hit upstream rate limits—use retries/backoff or investigate embedding provider quotas"
                     if rate_limited_hits
-                    else "Auth accepted by at least one endpoint/header permutation"
+                    else (
+                        "Semantic scores appear stuck at 0.5; embeddings likely null/degraded. Check embedding provider quota/config in production."
+                        if semantic_score_stuck
+                        else "Auth accepted by at least one endpoint/header permutation"
+                    )
                 )
             )
         ),
