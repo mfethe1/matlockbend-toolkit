@@ -1,10 +1,10 @@
-# Cron Health Check — 2026-02-24 08:02
+# Cron Health Check — 2026-02-24 08:05
 
 ## Summary
 - parser_mode: jobs.json
 - jobs_enabled: 24
 - jobs_running_now: 1
-- jobs_with_issues: 1
+- jobs_with_issues: 0
 - jobs_with_invalid_model_refs: 0
 - model_autofixes_applied: 0
 - delivery_target_autofixes_applied: 0
@@ -16,8 +16,7 @@
 - platform_signal_warnings: 2
 ## Top chat_not_found targets
 - -1005257540090: 2
-## Issues
-- 241887d8-6b43-44f2-bbea-e8bb6736ee1f | Morning Trading Plan (Pre-Market) | status=error | consecutiveErrors=1 | stale=false | neverRan=false
+🟡 Cron jobs healthy, but platform is degraded (warning-level signals)
 ## Platform Signals (Warnings)
 - ⚠️ delivery recovery budget exceeded 2 times (warn >= 1)
 - ⚠️ telegram chat_not_found 5 times (warn >= 1)

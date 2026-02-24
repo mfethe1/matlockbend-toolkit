@@ -91,6 +91,12 @@ post_json_code() {
   echo "$http_code"
 }
 
+is_rate_limited_response() {
+  local code="$1"
+  local body="$2"
+  [ "$code" = "429" ] || { [ "$code" = "500" ] && echo "$body" | grep -qi 'rate limit exceeded'; }
+}
+
 # health check status retry + independent 3-sample latency (less noisy)
 health_body="$TMP_DIR/health_body.json"
 HTTP_CODE="000"
@@ -230,27 +236,36 @@ if [ -n "$MEMU_AUTH_KEY" ]; then
 
   add_resp="$TMP_DIR/memu_add_resp.json"
   search_resp="$TMP_DIR/memu_search_resp.json"
+  add_body=""
+  search_body=""
 
-  auth_mode_used="x-memu-key"
-  add_code=$(post_json_code "$MEMU_BASE_URL/add" "$add_payload" "$add_resp" "$MEMU_AUTH_KEY" "$auth_mode_used")
+  auth_modes=("x-memu-key" "x-api-key" "bearer")
+  auth_mode_used=""
+  roundtrip_rate_limited=0
 
-  search_payload=$(printf '{"query":"%s","k":3}' "$probe_id")
-  search_code=$(post_json_code "$MEMU_BASE_URL/search-text" "$search_payload" "$search_resp" "$MEMU_AUTH_KEY" "$auth_mode_used")
-
-  # Fallback for deployments expecting X-API-Key or Authorization: Bearer instead of X-MemU-Key
-  if ! { [ "$add_code" = "200" ] && [ "$search_code" = "200" ]; }; then
-    auth_mode_used="x-api-key"
+  for mode in "${auth_modes[@]}"; do
+    auth_mode_used="$mode"
     add_code=$(post_json_code "$MEMU_BASE_URL/add" "$add_payload" "$add_resp" "$MEMU_AUTH_KEY" "$auth_mode_used")
+    add_body=$(cat "$add_resp" 2>/dev/null || true)
+
+    search_payload=$(printf '{"query":"%s","k":3}' "$probe_id")
     search_code=$(post_json_code "$MEMU_BASE_URL/search-text" "$search_payload" "$search_resp" "$MEMU_AUTH_KEY" "$auth_mode_used")
-  fi
-  if ! { [ "$add_code" = "200" ] && [ "$search_code" = "200" ]; }; then
-    auth_mode_used="bearer"
-    add_code=$(post_json_code "$MEMU_BASE_URL/add" "$add_payload" "$add_resp" "$MEMU_AUTH_KEY" "$auth_mode_used")
-    search_code=$(post_json_code "$MEMU_BASE_URL/search-text" "$search_payload" "$search_resp" "$MEMU_AUTH_KEY" "$auth_mode_used")
-  fi
+    search_body=$(cat "$search_resp" 2>/dev/null || true)
+
+    if [ "$add_code" = "200" ] && [ "$search_code" = "200" ]; then
+      break
+    fi
+
+    if is_rate_limited_response "$add_code" "$add_body" || is_rate_limited_response "$search_code" "$search_body"; then
+      roundtrip_rate_limited=1
+      sleep 2
+    fi
+  done
 
   if [ "$add_code" = "200" ] && [ "$search_code" = "200" ] && grep -q "$probe_id" "$search_resp"; then
     echo "✅ Authenticated add+search roundtrip OK (auth_mode=$auth_mode_used)" >> "$REPORT_FILE"
+  elif [ "$roundtrip_rate_limited" = "1" ]; then
+    echo "⚠️  Authenticated roundtrip deferred by upstream rate limiting (add_http=$add_code, search_http=$search_code)" >> "$REPORT_FILE"
   else
     echo "⚠️  Authenticated roundtrip failed (add_http=$add_code, search_http=$search_code, auth_mode_tried=x-memu-key,x-api-key,bearer)" >> "$REPORT_FILE"
   fi

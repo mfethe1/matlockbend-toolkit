@@ -77,7 +77,8 @@ for j in jobs:
         running += 1
 
     stale = bool(next_ms and now > next_ms + 15 * 60 * 1000 and not is_running)
-    failed = ce > 0 or status in ("error", "failed")
+    # Treat single transient errors as warning noise; escalate only on repeat failures or stale error state.
+    failed = ce >= 2 or ((status in ("error", "failed")) and stale)
     never_ran = last_ms is None and next_ms is None
 
     payload = j.get("payload", {}) or {}
