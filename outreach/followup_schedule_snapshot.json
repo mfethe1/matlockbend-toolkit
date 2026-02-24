@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-02-24T05:31:18.487753+00:00",
+  "generated_at": "2026-02-24T06:31:00.068789+00:00",
   "total_sent": 5,
   "followups_due": 5,
   "followups_due_next_24h": 0,
@@ -7,6 +7,11 @@
     "3-7d": 5
   },
   "severe_overdue": 5,
-  "median_overdue_days": 4.99,
-  "health": "at_risk"
+  "median_overdue_days": 5.03,
+  "oldest_due_at": "2026-02-19T05:42:03+00:00",
+  "oldest_overdue_days": 5.03,
+  "last_sent_at": "2026-02-16T05:42:37+00:00",
+  "send_recency_hours": 192.81,
+  "email_send_health": "stale",
+  "health": "critical"
 }
