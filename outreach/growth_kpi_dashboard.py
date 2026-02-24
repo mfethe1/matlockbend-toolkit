@@ -8,6 +8,7 @@ import math
 import os
 
 PIPE = Path('outreach/pipeline_health_snapshot.json')
+FOLLOWUP_SNAPSHOT = Path('outreach/followup_schedule_snapshot.json')
 CONV = Path('outreach/conversion_metrics.json')
 XREC = Path('marketing/x_slot_recommendation.json')
 OUT_JSON = Path('outreach/growth_kpi_dashboard.json')
@@ -25,11 +26,12 @@ def load(path: Path, default: dict) -> dict:
 
 def main() -> None:
     pipe = load(PIPE, {})
+    follow = load(FOLLOWUP_SNAPSHOT, {})
     conv = load(CONV, {})
     xrec = load(XREC, {})
 
-    total_sent = int(pipe.get('total_sent', conv.get('total', 0) or 0))
-    followups_due = int(pipe.get('followups_due', conv.get('followups_due', 0) or 0))
+    total_sent = int(follow.get('total_sent', pipe.get('total_sent', conv.get('total', 0) or 0) or 0))
+    followups_due = int(follow.get('followups_due', pipe.get('followups_due', conv.get('followups_due', 0) or 0) or 0))
     followup_ratio = (followups_due / total_sent) if total_sent else 0.0
 
     delivery_rate = float(conv.get('delivery_rate', 0.0) or 0.0)
@@ -58,6 +60,11 @@ def main() -> None:
     followups_per_hour = max(1, int(os.getenv('FOLLOWUPS_PER_HOUR', '6') or 6))
     backlog_clearance_hours = (followups_due / followups_per_hour) if followups_due else 0.0
     backlog_clearance_eta_buckets = math.ceil(backlog_clearance_hours) if followups_due else 0
+    target_clearance_hours = max(1, int(os.getenv('FOLLOWUP_CLEARANCE_TARGET_HOURS', '24') or 24))
+    followups_per_hour_required = (followups_due / target_clearance_hours) if followups_due else 0.0
+
+    send_recency_hours = float(follow.get('send_recency_hours', pipe.get('send_recency_hours', 0.0) or 0.0) or 0.0)
+    send_activity = 'STALE' if send_recency_hours >= 72 else ('WARMING' if send_recency_hours >= 24 else 'FRESH')
 
     pipeline_risk = 'HIGH' if followup_ratio >= 0.6 else ('MEDIUM' if followup_ratio >= 0.25 else 'LOW')
     outreach_health = 'AT_RISK' if (followups_due >= 5 or reply_rate < 0.02) else 'HEALTHY'
@@ -78,8 +85,11 @@ def main() -> None:
             'sla_breach_rate': round(sla_breach_rate, 4),
             'p1_due_count': p1_due_count,
             'followups_per_hour_assumed': followups_per_hour,
+            'followups_per_hour_required_24h': round(followups_per_hour_required, 2),
             'backlog_clearance_hours': round(backlog_clearance_hours, 2),
             'backlog_clearance_eta_hours_ceiling': backlog_clearance_eta_buckets,
+            'send_recency_hours': round(send_recency_hours, 2),
+            'send_activity': send_activity,
             'pipeline_risk': pipeline_risk,
             'health': outreach_health,
         },
@@ -90,7 +100,7 @@ def main() -> None:
         },
         'next_actions': [
             (
-                f"Clear P1 follow-up queue ({p1_due_count} due, avg overdue {avg_overdue_hours:.1f}h, max {max_overdue_hours:.1f}h); ETA {backlog_clearance_hours:.1f}h at {followups_per_hour}/h throughput."
+                f"Clear P1 follow-up queue ({p1_due_count} due, avg overdue {avg_overdue_hours:.1f}h, max {max_overdue_hours:.1f}h); ETA {backlog_clearance_hours:.1f}h at {followups_per_hour}/h throughput (min {followups_per_hour_required:.2f}/h needed for <={target_clearance_hours}h)."
                 if followups_due else 'No overdue follow-ups.'
             ),
             (
@@ -120,6 +130,8 @@ def main() -> None:
         f"- SLA breaches (>=72h): {sla_breach_count} ({sla_breach_rate:.2%})",
         f"- P1 follow-ups due: {p1_due_count}",
         f"- Backlog clearance ETA: {backlog_clearance_hours:.2f}h (assumes {followups_per_hour}/h)",
+        f"- Throughput needed for <={target_clearance_hours}h: {followups_per_hour_required:.2f}/h",
+        f"- Last-send recency: {send_recency_hours:.2f}h ({send_activity})",
         f"- X recommended slot: {payload['x_marketing']['recommended_next_slot']}",
         '',
         '## Next Actions',

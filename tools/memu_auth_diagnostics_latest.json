@@ -5,11 +5,11 @@
   "health": {
     "public": {
       "code": 200,
-      "snippet": "{\"ok\":true,\"db\":\"ok\",\"schema\":\"ok\",\"vector\":\"ok\",\"total_memories\":223}"
+      "snippet": "{\"ok\":true,\"db\":\"ok\",\"schema\":\"ok\",\"vector\":\"ok\",\"total_memories\":258}"
     },
     "with_key": {
       "code": 200,
-      "snippet": "{\"ok\":true,\"db\":\"ok\",\"schema\":\"ok\",\"vector\":\"ok\",\"total_memories\":223}"
+      "snippet": "{\"ok\":true,\"db\":\"ok\",\"schema\":\"ok\",\"vector\":\"ok\",\"total_memories\":258}"
     }
   },
   "health_auth_ok": true,
@@ -38,12 +38,8 @@
     },
     {
       "endpoint": "add",
-      "header": "X-MemU-Key",
-      "mode": "json",
-      "attempts": 1,
-      "code": 200,
-      "snippet": "{\"ok\":true,\"id\":224}",
-      "rate_limited": false
+      "skipped": true,
+      "reason": "MEMU_DIAG_SKIP_ADD=1"
     }
   ],
   "recommendation": "Auth accepted by at least one endpoint/header permutation"
