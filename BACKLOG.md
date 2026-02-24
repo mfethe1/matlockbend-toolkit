@@ -177,6 +177,38 @@ NOTE: Stale auto-generated Feb 13 block archived to BACKLOG_STALE_2026-02-13.md
 - Scope creep prevention: no new feature execution before a completed P0+P1 cycle each day.
 - Every task update must include evidence location (logs/tests/commit).
 
+## Research Intake — Fast Model Agentic Infrastructure Report (2026-02-24)
+
+### P0 — Robust Coordination Core
+- **Task:** Implement outbox/inbox event contract for `STATE_EVENTS` with strict idempotency (`event_id`, `causation_id`, `correlation_id`) (OWNER: Macklemore)
+  - STATUS: pending
+  - NEXT ACTION: define schema + add producer hooks in normal agent run paths; reject events missing IDs.
+- **Task:** Add durable workflow recovery pilot with Temporal for failure-prone triage flows (OWNER: Macklemore + Lenny)
+  - STATUS: pending
+  - NEXT ACTION: implement `MemURegressionTriageWorkflow` with retries/backoff, checkpointed progress, and escalation on terminal failure.
+
+### P1 — Performance + Safety Hardening
+- **Task:** Add semantic caching gateway for repeated model/tool requests (OWNER: Winnie + Rosie)
+  - STATUS: pending
+  - NEXT ACTION: prototype cache layer (embedding similarity threshold + TTL), measure latency/token reduction and false-hit rate.
+- **Task:** Implement least-privilege tool gateway policy checks (MCP + OPA-style rules) (OWNER: Lenny)
+  - STATUS: pending
+  - NEXT ACTION: route high-risk tool actions through policy evaluator; block/allow with auditable reason codes.
+- **Task:** Add ephemeral execution runner path for high-risk actions (OWNER: Macklemore)
+  - STATUS: pending
+  - NEXT ACTION: run designated risky tool invocations in short-lived sandbox containers; enforce cleanup + artifact capture.
+
+### P2 — Advanced Shared-State Evolution
+- **Task:** Evaluate CRDT blackboard for high-velocity collaborative state (OWNER: Rosie)
+  - STATUS: pending
+  - NEXT ACTION: pilot one collaborative object (task board doc) with CRDT merge + semantic conflict post-check.
+- **Task:** Implement semantic telemetry + end-state evaluation harness (OWNER: Lenny + Winnie)
+  - STATUS: pending
+  - NEXT ACTION: log reasoning traces/tool sequences and score final state correctness vs intent, not step-order compliance.
+- **Task:** Prototype workload identity for agents (SPIFFE/SVID-style) (OWNER: Macklemore)
+  - STATUS: pending
+  - NEXT ACTION: design non-human identity issuance/rotation model for gateway-to-gateway and agent-to-tool auth.
+
 ## BuildBid Integration Gaps (from Dialogica attachments) — 2026-02-24
 
 - **Task:** Implement strict action policy engine (read vs draft-write vs approved-write) across all external tools (OWNER: Lenny)
