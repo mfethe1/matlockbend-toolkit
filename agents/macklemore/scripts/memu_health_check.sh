@@ -36,26 +36,44 @@ post_json_code() {
   local auth_key="${4:-}"
   local auth_mode="${5:-x-memu-key}"
 
-  if [ -n "$auth_key" ]; then
-    if [ "$auth_mode" = "bearer" ]; then
-      curl -sS -o "$out" -w "%{http_code}" --connect-timeout 5 --max-time 20 \
-        -X POST "$url" \
-        -H 'content-type: application/json' \
-        -H "Authorization: Bearer $auth_key" \
-        -d "$payload" || echo "000"
+  local headers_file="$TMP_DIR/headers_${RANDOM}.txt"
+  local http_code="000"
+
+  for attempt in 1 2 3; do
+    if [ -n "$auth_key" ]; then
+      if [ "$auth_mode" = "bearer" ]; then
+        http_code=$(curl -sS -D "$headers_file" -o "$out" -w "%{http_code}" --connect-timeout 5 --max-time 20 \
+          -X POST "$url" \
+          -H 'content-type: application/json' \
+          -H "Authorization: Bearer $auth_key" \
+          -d "$payload" || echo "000")
+      else
+        http_code=$(curl -sS -D "$headers_file" -o "$out" -w "%{http_code}" --connect-timeout 5 --max-time 20 \
+          -X POST "$url" \
+          -H 'content-type: application/json' \
+          -H "X-MemU-Key: $auth_key" \
+          -d "$payload" || echo "000")
+      fi
     else
-      curl -sS -o "$out" -w "%{http_code}" --connect-timeout 5 --max-time 20 \
+      http_code=$(curl -sS -D "$headers_file" -o "$out" -w "%{http_code}" --connect-timeout 5 --max-time 20 \
         -X POST "$url" \
         -H 'content-type: application/json' \
-        -H "X-MemU-Key: $auth_key" \
-        -d "$payload" || echo "000"
+        -d "$payload" || echo "000")
     fi
-  else
-    curl -sS -o "$out" -w "%{http_code}" --connect-timeout 5 --max-time 20 \
-      -X POST "$url" \
-      -H 'content-type: application/json' \
-      -d "$payload" || echo "000"
-  fi
+
+    if [ "$http_code" != "429" ]; then
+      break
+    fi
+
+    retry_after=$(awk 'BEGIN{IGNORECASE=1} /^retry-after:/ {gsub("\r", "", $2); print $2; exit}' "$headers_file")
+    if [ -z "${retry_after:-}" ] || ! [[ "$retry_after" =~ ^[0-9]+$ ]]; then
+      retry_after=$attempt
+    fi
+    [ "$retry_after" -gt 5 ] && retry_after=5
+    sleep "$retry_after"
+  done
+
+  echo "$http_code"
 }
 
 # health check status retry + independent 3-sample latency (less noisy)
