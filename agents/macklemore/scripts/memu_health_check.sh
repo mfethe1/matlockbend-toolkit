@@ -47,6 +47,12 @@ post_json_code() {
           -H 'content-type: application/json' \
           -H "Authorization: Bearer $auth_key" \
           -d "$payload" || echo "000")
+      elif [ "$auth_mode" = "x-api-key" ]; then
+        http_code=$(curl -sS -D "$headers_file" -o "$out" -w "%{http_code}" --connect-timeout 5 --max-time 20 \
+          -X POST "$url" \
+          -H 'content-type: application/json' \
+          -H "X-API-Key: $auth_key" \
+          -d "$payload" || echo "000")
       else
         http_code=$(curl -sS -D "$headers_file" -o "$out" -w "%{http_code}" --connect-timeout 5 --max-time 20 \
           -X POST "$url" \
@@ -166,7 +172,11 @@ probe_auth_contract() {
     invalid_code=$(post_json_code "$url" "$payload" "$invalid_tmp" "invalid-health-probe-key" "x-memu-key")
     invalid_body=$(cat "$invalid_tmp" 2>/dev/null || true)
 
-    # Some deployments expect Authorization bearer instead of X-MemU-Key.
+    # Some deployments expect X-API-Key or Authorization bearer instead of X-MemU-Key.
+    if ! { [ "$invalid_code" = "401" ] || [ "$invalid_code" = "403" ] || { [ "$invalid_code" = "500" ] && echo "$invalid_body" | grep -qi 'invalid x-memu-key\|invalid memu api key\|invalid token\|unauthorized'; }; }; then
+      invalid_code=$(post_json_code "$url" "$payload" "$invalid_tmp" "invalid-health-probe-key" "x-api-key")
+      invalid_body=$(cat "$invalid_tmp" 2>/dev/null || true)
+    fi
     if ! { [ "$invalid_code" = "401" ] || [ "$invalid_code" = "403" ] || { [ "$invalid_code" = "500" ] && echo "$invalid_body" | grep -qi 'invalid x-memu-key\|invalid memu api key\|invalid token\|unauthorized'; }; }; then
       invalid_code=$(post_json_code "$url" "$payload" "$invalid_tmp" "invalid-health-probe-key" "bearer")
       invalid_body=$(cat "$invalid_tmp" 2>/dev/null || true)
@@ -218,7 +228,12 @@ if [ -n "$MEMU_AUTH_KEY" ]; then
   search_payload=$(printf '{"query":"%s","k":3}' "$probe_id")
   search_code=$(post_json_code "$MEMU_BASE_URL/search-text" "$search_payload" "$search_resp" "$MEMU_AUTH_KEY" "$auth_mode_used")
 
-  # Fallback for deployments expecting Authorization: Bearer instead of X-MemU-Key
+  # Fallback for deployments expecting X-API-Key or Authorization: Bearer instead of X-MemU-Key
+  if ! { [ "$add_code" = "200" ] && [ "$search_code" = "200" ]; }; then
+    auth_mode_used="x-api-key"
+    add_code=$(post_json_code "$MEMU_BASE_URL/add" "$add_payload" "$add_resp" "$MEMU_AUTH_KEY" "$auth_mode_used")
+    search_code=$(post_json_code "$MEMU_BASE_URL/search-text" "$search_payload" "$search_resp" "$MEMU_AUTH_KEY" "$auth_mode_used")
+  fi
   if ! { [ "$add_code" = "200" ] && [ "$search_code" = "200" ]; }; then
     auth_mode_used="bearer"
     add_code=$(post_json_code "$MEMU_BASE_URL/add" "$add_payload" "$add_resp" "$MEMU_AUTH_KEY" "$auth_mode_used")
@@ -228,7 +243,7 @@ if [ -n "$MEMU_AUTH_KEY" ]; then
   if [ "$add_code" = "200" ] && [ "$search_code" = "200" ] && grep -q "$probe_id" "$search_resp"; then
     echo "✅ Authenticated add+search roundtrip OK (auth_mode=$auth_mode_used)" >> "$REPORT_FILE"
   else
-    echo "⚠️  Authenticated roundtrip failed (add_http=$add_code, search_http=$search_code, auth_mode_tried=x-memu-key,bearer)" >> "$REPORT_FILE"
+    echo "⚠️  Authenticated roundtrip failed (add_http=$add_code, search_http=$search_code, auth_mode_tried=x-memu-key,x-api-key,bearer)" >> "$REPORT_FILE"
   fi
 else
   echo "ℹ️  Skipped authenticated roundtrip (MEMU_SHARED_SECRET/MEMU_API_KEY not set in env)" >> "$REPORT_FILE"
