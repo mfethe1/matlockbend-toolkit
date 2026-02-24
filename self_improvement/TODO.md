@@ -19,6 +19,8 @@
 - [ ] ROADMAP: Add autonomy telemetry fields to `self_improvement/tasks.db` (`requires_human`, `human_blocked_seconds`, `initiator`, `owner_agent`) and compute schema-based autonomy KPI.
 - [ ] ROADMAP: Normalize trajectory `model_used` IDs to canonical provider/model strings + backfill.
 
+- [x] 2026-02-24: Reduced cron false-positive noise by splitting unresolved Telegram `chat_not_found` vs remapped legacy-alias hits in `agents/macklemore/scripts/cron_health_check.sh`.
+
 ## Completed (archived)
 - [x] 2026-02-23: cron health check hardened with 20s timeout + graceful fallback in `agents/macklemore/scripts/cron_health_check.sh` to prevent loop hangs.
 - [x] 2026-02-23: memU auth self-healed via Railway var auto-fetch in `tools/memu_auth_diagnostics.py` (X-MemU-Key verified).
@@ -26,4 +28,4 @@
 - [x] 2026-02-23: removed stale MemOS candidate TODO (already assessed in prior discovery docs) to reduce redundant queue noise.
 - [x] 2026-02-23: removed stale deferred Agno TODO item from active queue; kept focus on shippable memory upgrades.
 - [x] 2026-02-22..23: Outreach KPI rollup + alerts/escalation + ops score/trends + memU auth diagnostics shipped.
-- [x] 2026-02-24: fixed stale TODO hygiene + memU `/search-text` SQL type-cast hotfix in `jira_agent_local/src/jiraflow/api/routes/memu.py` to prevent `IndeterminateDatatypeError` on parameterized tsquery.
+- [ ] 2026-02-24: memU `/search-text` still returning `IndeterminateDatatypeError` in production; keep local cast hotfix and track deploy propagation while treating endpoint as degraded (not hard-fail) in `tools/guardian_healthcheck.py`.

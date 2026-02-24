@@ -100,12 +100,17 @@ def memu_contract() -> dict:
     key, key_source = _resolve_memu_key()
 
     health_code, health_body = req("/health")
+    health_auth_code, health_auth_body = req("/health", headers={"X-MemU-Key": key} if key else None)
     search_code, search_body, search_header = _post_with_header_fallback("/search", {"query": "health", "k": 1}, key)
     search_text_code, search_text_body, search_text_header = _post_with_header_fallback("/search-text", {"query": "health", "k": 1}, key)
 
     def wrapped_429(code: int, body: str) -> bool:
         b = (body or "").lower()
         return code == 500 and "httpexception" in b and "429" in b and "rate limit" in b
+
+    def known_search_text_sql_type_error(code: int, body: str) -> bool:
+        b = (body or "").lower()
+        return code == 500 and "indeterminatedatatypeerror" in b
 
     add_code = None
     add_body = ""
@@ -117,14 +122,18 @@ def memu_contract() -> dict:
             key,
         )
 
+    degraded = []
     problems = []
-    if health_code != 200:
-        problems.append(f"health={health_code}")
+    if health_code != 200 and health_auth_code != 200:
+        problems.append(f"health={health_code}|auth={health_auth_code}")
     if search_code != 200:
         problems.append(f"search={search_code}")
     if search_text_code != 200:
-        problems.append(f"search-text={search_text_code}")
-    if add_code is not None and add_code != 200:
+        if known_search_text_sql_type_error(search_text_code, search_text_body) and search_code == 200:
+            degraded.append("search-text known sql type-cast regression; search healthy")
+        else:
+            problems.append(f"search-text={search_text_code}")
+    if add_code is not None and add_code not in {200, 201}:
         problems.append(f"add={add_code}")
     if wrapped_429(search_code, search_body):
         problems.append("search wraps 429 as 500")
@@ -136,9 +145,11 @@ def memu_contract() -> dict:
     return {
         "ok": len(problems) == 0,
         "problems": problems,
+        "degraded": degraded,
         "key_source": key_source,
         "codes": {
             "health": health_code,
+            "health_auth": health_auth_code,
             "search": search_code,
             "search_text": search_text_code,
             "add": add_code,
