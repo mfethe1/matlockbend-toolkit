@@ -88,8 +88,9 @@ def _try_call(ep: str, header: str, key: str) -> tuple[int, str, str]:
     payload = PAYLOADS[ep]
     code, snippet = _request(url, method="POST", body=payload, headers=headers)
 
-    # Backward compatibility: some older deployments may require query params for /search-text.
-    if ep == "search-text" and code == 422:
+    # Backward compatibility + self-heal: some deployments reject JSON body binding
+    # for /search-text (422 schema mismatch or 500 asyncpg type inference error).
+    if ep == "search-text" and code in {422, 500}:
         fallback_url = f"{BASE}/{ep}?query=health&limit=1"
         fallback_code, fallback_snippet = _request(fallback_url, method="POST", headers=headers)
         if 200 <= fallback_code < 300:
