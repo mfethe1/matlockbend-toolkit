@@ -4,12 +4,12 @@
   "key_preview": "memu...pcCc",
   "health": {
     "public": {
-      "code": 401,
-      "snippet": "{\"detail\":\"Missing authentication credentials\"}"
+      "code": 200,
+      "snippet": "{\"ok\":true,\"db\":\"ok\",\"schema\":\"ok\",\"vector\":\"ok\",\"total_memories\":223}"
     },
     "with_key": {
       "code": 200,
-      "snippet": "{\"ok\":true,\"db\":\"ok\",\"schema\":\"ok\",\"vector\":\"ok\",\"total_memories\":11}"
+      "snippet": "{\"ok\":true,\"db\":\"ok\",\"schema\":\"ok\",\"vector\":\"ok\",\"total_memories\":223}"
     }
   },
   "health_auth_ok": true,
@@ -24,7 +24,7 @@
       "mode": "json",
       "attempts": 1,
       "code": 200,
-      "snippet": "{\"ok\":true,\"results\":[{\"id\":6,\"content\":\"macklemore-health-1771938925-6733\",\"metadata\":{\"agent\":\"macklemore\",\"org_id\":\"agent-pool\",\"source\":\"macklemore-health-check\",\"user_id\":\"agent\",\"probe_id\":\"macklemore-health-1771938925-6733\"},\"score\":",
+      "snippet": "{\"ok\":true,\"results\":[{\"id\":43,\"content\":\"Winnie memU health rotation heartbeat - Monday 2026-02-23 06:03 AM ET. Health check passed: db=ok, schema=ok, vector=ok, total_memories=42. All endpoints nominal.\",\"metadata\":{\"rotation\":\"winnie-hea",
       "rate_limited": false
     },
     {
@@ -32,8 +32,8 @@
       "header": "X-MemU-Key",
       "mode": "json",
       "attempts": 1,
-      "code": 500,
-      "snippet": "{\"error\":{\"code\":\"internal_error\",\"message\":\"An unexpected error occurred. Our team has been notified.\",\"details\":{\"request_id\":\"641157a7-aae4-4db4-b6c8-fc1e94c35061\",\"debug\":{\"error_type\":\"IndeterminateDatatypeError\",\"error_message\":\"could",
+      "code": 200,
+      "snippet": "{\"ok\":true,\"results\":[{\"id\":43,\"content\":\"Winnie memU health rotation heartbeat - Monday 2026-02-23 06:03 AM ET. Health check passed: db=ok, schema=ok, vector=ok, total_memories=42. All endpoints nominal.\",\"metadata\":{\"rotation\":\"winnie-hea",
       "rate_limited": false
     },
     {
@@ -41,8 +41,8 @@
       "header": "X-MemU-Key",
       "mode": "json",
       "attempts": 1,
-      "code": 201,
-      "snippet": "{\"ok\":true,\"id\":12,\"content\":\"memu_auth_diagnostics healthcheck\",\"metadata\":{\"agent\":\"rosie\",\"org_id\":\"agent-pool\",\"source\":\"tools/memu_auth_diagnostics.py\",\"user_id\":\"agent\"},\"created_at\":\"2026-02-24T13:30:20.100170+00:00\"}",
+      "code": 200,
+      "snippet": "{\"ok\":true,\"id\":224}",
       "rate_limited": false
     }
   ],

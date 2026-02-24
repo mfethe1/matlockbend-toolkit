@@ -28,4 +28,4 @@
 - [x] 2026-02-23: removed stale MemOS candidate TODO (already assessed in prior discovery docs) to reduce redundant queue noise.
 - [x] 2026-02-23: removed stale deferred Agno TODO item from active queue; kept focus on shippable memory upgrades.
 - [x] 2026-02-22..23: Outreach KPI rollup + alerts/escalation + ops score/trends + memU auth diagnostics shipped.
-- [ ] 2026-02-24: memU `/search-text` still returning `IndeterminateDatatypeError` in production; keep local cast hotfix and track deploy propagation while treating endpoint as degraded (not hard-fail) in `tools/guardian_healthcheck.py`.
+- [x] 2026-02-24: Verified memU `/search-text` production fix (200 OK with auth via `X-MemU-Key`) using `tools/memu_auth_diagnostics.py` + `tools/guardian_healthcheck.py`; removed degraded assumption and closed tracking item.
