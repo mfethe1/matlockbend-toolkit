@@ -65,9 +65,12 @@ NOTE: Stale auto-generated Feb 13 block archived to BACKLOG_STALE_2026-02-13.md
 - **Task:** Weekly memU R&D sweep + prioritization refresh (OWNER: Team)
   - STATUS: active
   - NEXT ACTION: every Monday run literature/industry scan, re-rank backlog by impact/effort/risk, assign one P0 and one P1 ship target per agent.
-- **Task:** Weekly Reddit/Forum intelligence sweep for OpenClaw + NanoClaw + adjacent agent stacks (OWNER: Rosie + Macklemore)
+- **Task:** Bi-hourly Reddit/Forum intelligence sweep for OpenClaw + NanoClaw + adjacent agent stacks (OWNER: Rosie + Macklemore)
   - STATUS: active
-  - NEXT ACTION: run new `reddit-forum-intel` skill workflow, add top 3 actionable deltas to this backlog with links.
+  - NEXT ACTION: every 2 hours run `reddit-forum-intel` workflow, add top 3 actionable deltas with links, and mark one reversible experiment candidate for implementation.
+- **Task:** Bi-hourly creative synthesis + experiment loop (combine disparate ideas into testable improvements) (OWNER: Team)
+  - STATUS: active
+  - NEXT ACTION: each 2-hour cycle propose 1 combined pattern, ship test behind guardrail, record result (win/loss/rollback) in memory and backlog.
 
 ## memU Backlog + MD Offload Program (2026-02-24)
 

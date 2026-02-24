@@ -32,6 +32,7 @@
 - **Daily Skill distillation (SkillBank):** distill logs → reusable skills + failure lessons (SkillRL-Lite)
 - **Daily upstream watch:** track key repos/papers for code drops (e.g., SkillRL)
 - **Weekly memU memory R&D sweep (Mon):** run external scan, extract obvious/non-obvious upgrades, reprioritize memU backlog, and assign one concrete ship item per agent.
+- **Every 2 hours (team routine):** run forum-intel sweep (Reddit/HN/Discord mirrors/dev forums), critically score ideas, combine disparate patterns into one creative experiment candidate, and ship/test at least one reversible improvement.
 
 **Mindset:** Continuous progress, team accountability, excellence
 
