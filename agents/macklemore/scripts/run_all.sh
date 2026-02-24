@@ -22,6 +22,9 @@ run_script() {
   local attempts=0
   local max_attempts=3
   local timeout_sec=45
+  local log_file
+  log_file=$(mktemp -t "${name}.XXXX.log")
+  trap 'rm -f "$log_file"' RETURN
 
   echo "---" >> "$REPORT"
   echo "## $name" >> "$REPORT"
@@ -49,10 +52,17 @@ PY
     fi
   }
 
-  until run_with_timeout 2>&1; do
+  until run_with_timeout 2>&1 | tee "$log_file"; do
     attempts=$((attempts + 1))
     if [ "$attempts" -ge "$max_attempts" ]; then
       echo "⚠️  $name failed after $max_attempts attempts (timeout=${timeout_sec}s)" >> "$REPORT"
+      if [ -s "$log_file" ]; then
+        echo "" >> "$REPORT"
+        echo "Failure tail:" >> "$REPORT"
+        echo '```' >> "$REPORT"
+        tail -n 40 "$log_file" >> "$REPORT"
+        echo '```' >> "$REPORT"
+      fi
       echo "" >> "$REPORT"
       FAILED_COUNT=$((FAILED_COUNT + 1))
       FAILED_SCRIPTS+=("$name")
