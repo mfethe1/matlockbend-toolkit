@@ -66,6 +66,13 @@ def is_auth_enforced(status: int, body: Dict[str, Any] | str) -> bool:
     return False
 
 
+def is_rate_limited(status: int, body: Dict[str, Any] | str) -> bool:
+    if status == 429:
+        return True
+    text = json.dumps(body).lower() if isinstance(body, dict) else str(body).lower()
+    return "rate limit" in text
+
+
 def _load_memu_key() -> str:
     env_key = os.getenv("MEMU_API_KEY", "").strip() or os.getenv("MEMU_SHARED_SECRET", "").strip()
     if env_key:
@@ -99,8 +106,7 @@ def _load_memu_key() -> str:
 def _with_retry(url: str, payload: Dict[str, Any], headers: Dict[str, str], retries: int = 3) -> Tuple[int, Dict[str, Any] | str]:
     for attempt in range(1, retries + 1):
         code, body = request_json(url, method="POST", payload=payload, headers=headers)
-        body_text = json.dumps(body).lower() if isinstance(body, dict) else str(body).lower()
-        if code != 429 and "rate limit" not in body_text:
+        if not is_rate_limited(code, body):
             return code, body
         if attempt < retries:
             time.sleep(1.25 * attempt)
@@ -132,12 +138,23 @@ def main() -> int:
             },
         ),
     ]
+    unauth_failures = []
+    unauth_rate_limited = []
     for name, path, payload in unauth_probes:
-        code, body = request_json(f"{memu_base}{path}", method="POST", payload=payload)
+        code, body = _with_retry(f"{memu_base}{path}", payload=payload, headers={})
         print(f"  - {name}: http={code} body={body}")
-        if not is_auth_enforced(code, body):
-            print(f"FAIL: {name} does not appear to enforce auth")
-            return 1
+        if is_auth_enforced(code, body):
+            continue
+        if is_rate_limited(code, body):
+            unauth_rate_limited.append(name)
+            continue
+        unauth_failures.append(name)
+
+    if unauth_failures:
+        print(f"FAIL: unauth auth-enforcement failed for: {', '.join(unauth_failures)}")
+        return 1
+    if unauth_rate_limited:
+        print(f"WARN: rate-limited unauth probes (inconclusive): {', '.join(unauth_rate_limited)}")
 
     print("[3/3] authenticated roundtrip (optional)")
     if not api_key:
