@@ -1,4 +1,4 @@
-# Combined Pulse Report — 2026-02-24 08:02
+# Combined Pulse Report — 2026-02-24 09:05
 
 ---
 ## pulse_check
@@ -6,11 +6,11 @@
 ## Disk
 ✅ Root disk at 5%
 ## Memory
-Free pages: 88615
-Memory delta vs last run: 71576 pages
+Free pages: 37076
+Memory delta vs last run: -51539 pages
 ## Git
-Total uncommitted: 167 (agent-owned: 4)
-ℹ️  167 total changes (mostly non-agent files, likely Mike's WIP)
+Total uncommitted: 174 (agent-owned: 4)
+ℹ️  174 total changes (mostly non-agent files, likely Mike's WIP)
 ## EDrive
 ✅ EDrive mounted
 ## Railway
@@ -27,8 +27,8 @@ Total uncommitted: 167 (agent-owned: 4)
 ## Summary
 - parser_mode: jobs.json
 - jobs_enabled: 24
-- jobs_running_now: 1
-- jobs_with_issues: 1
+- jobs_running_now: 2
+- jobs_with_issues: 0
 - jobs_with_invalid_model_refs: 0
 - model_autofixes_applied: 0
 - delivery_target_autofixes_applied: 0
@@ -40,8 +40,7 @@ Total uncommitted: 167 (agent-owned: 4)
 - platform_signal_warnings: 2
 ## Top chat_not_found targets
 - -1005257540090: 2
-## Issues
-- 241887d8-6b43-44f2-bbea-e8bb6736ee1f | Morning Trading Plan (Pre-Market) | status=error | consecutiveErrors=1 | stale=false | neverRan=false
+🟡 Cron jobs healthy, but platform is degraded (warning-level signals)
 ## Platform Signals (Warnings)
 - ⚠️ delivery recovery budget exceeded 2 times (warn >= 1)
 - ⚠️ telegram chat_not_found 5 times (warn >= 1)
@@ -51,14 +50,15 @@ Total uncommitted: 167 (agent-owned: 4)
 
 ## Endpoint
 - Base: https://api-production-86f5.up.railway.app/api/v1/memu
-⚠️  Health endpoint failed (http=401)
-✅ memU latency within target (<250ms): 188ms
+✅ Health endpoint OK (http=200, latency=133ms)
+- Latency samples(ms): 126 133 143
+✅ memU latency within target (<250ms): 133ms
 ## Auth Contract
 ✅ Search endpoint enforces auth (http=401)
 ✅ Search-text endpoint enforces auth (http=401)
 ✅ Add endpoint enforces auth (http=401)
 ## Authenticated Roundtrip
-⚠️  Authenticated roundtrip failed (add_http=500, search_http=500, auth_mode_tried=x-memu-key,x-api-key,bearer)
+✅ Authenticated add+search roundtrip OK (auth_mode=x-memu-key)
 
 ---
 ## memory_audit
