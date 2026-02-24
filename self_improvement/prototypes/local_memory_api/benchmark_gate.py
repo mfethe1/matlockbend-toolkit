@@ -15,6 +15,22 @@ from memory_store import MemoryStore
 
 DELTA_EPS = 1e-6
 
+# Provider-aware regression tolerances reduce noisy fails when embeddings come from
+# different models/providers (local deterministic vs remote APIs).
+PROVIDER_PAIR_DELTA_TOLERANCE = {
+    # same provider: essentially no drop allowed (floating-point noise only)
+    ("local", "local"): 1e-6,
+    ("openai", "openai"): 1e-6,
+    ("voyage", "voyage"): 1e-6,
+    # provider swaps: allow small expected drift
+    ("local", "openai"): 0.08,
+    ("openai", "local"): 0.08,
+    ("local", "voyage"): 0.08,
+    ("voyage", "local"): 0.08,
+    ("openai", "voyage"): 0.05,
+    ("voyage", "openai"): 0.05,
+}
+
 
 LEXICAL_QUERIES = [
     ("LinkedIn", {"e1"}),
@@ -90,22 +106,26 @@ def _write_snapshot(payload: dict) -> Path:
     return snap_path
 
 
-def _compute_regressions_for_latest() -> list[str]:
+def _compute_regressions_for_latest() -> tuple[list[str], float, str, str]:
     snap_dir = Path(__file__).resolve().parent / "benchmark_snapshots"
     snaps = sorted(snap_dir.glob("benchmark_gate_*.json"))
     if len(snaps) < 2:
-        return []
+        return [], DELTA_EPS, "unknown", "unknown"
     prev = json.loads(snaps[-2].read_text())
     curr = json.loads(snaps[-1].read_text())
+    prev_provider = str(prev.get("embedding_provider", "unknown"))
+    curr_provider = str(curr.get("embedding_provider", "unknown"))
+    tolerance = PROVIDER_PAIR_DELTA_TOLERANCE.get((prev_provider, curr_provider), DELTA_EPS)
+
     prev_m = prev.get("metrics", {})
     curr_m = curr.get("metrics", {})
     regressions: list[str] = []
     for key in ["lexical_recall", "semantic_recall", "hybrid_recall", "lexical_mrr", "semantic_mrr", "hybrid_mrr"]:
         p = float(prev_m.get(key, 0.0))
         c = float(curr_m.get(key, 0.0))
-        if (c - p) < -DELTA_EPS:
+        if (c - p) < -tolerance:
             regressions.append(key)
-    return regressions
+    return regressions, tolerance, prev_provider, curr_provider
 
 
 def main() -> int:
@@ -148,10 +168,12 @@ def main() -> int:
         },
     }
     snapshot = _write_snapshot(payload)
-    regressions = _compute_regressions_for_latest()
+    regressions, trend_tolerance, prev_provider, curr_provider = _compute_regressions_for_latest()
     trend_ok = len(regressions) == 0
     gate_ok = ok and trend_ok
     payload["trend_regressions"] = regressions
+    payload["trend_tolerance"] = trend_tolerance
+    payload["trend_provider_pair"] = f"{prev_provider}->{curr_provider}"
     payload["gate"] = "PASS" if gate_ok else "FAIL"
     snapshot.write_text(json.dumps(payload, indent=2) + "\n")
     (snapshot.parent / "latest.json").write_text(json.dumps(payload, indent=2) + "\n")
@@ -162,6 +184,7 @@ def main() -> int:
     print(f"lexical_mrr@5={lexical_mrr:.2f} semantic_mrr@5={semantic_mrr:.2f} hybrid_mrr@5={hybrid_mrr:.2f}")
     print(f"provider={embed_provider} semantic_enabled={semantic_enabled}")
     print(f"trend_regressions={','.join(regressions) if regressions else 'none'}")
+    print(f"trend_tolerance={trend_tolerance:.6f} pair={prev_provider}->{curr_provider}")
     print(f"snapshot={snapshot}")
     print(f"gate={'PASS' if gate_ok else 'FAIL'}")
     return 0 if gate_ok else 1

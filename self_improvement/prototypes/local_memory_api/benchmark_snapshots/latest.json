@@ -1,6 +1,8 @@
 {
-  "timestamp_utc": "2026-02-23T20:30:51.365757+00:00",
+  "timestamp_utc": "2026-02-24T02:31:02.243961+00:00",
   "k": 5,
+  "embedding_provider": "local",
+  "semantic_enabled": true,
   "metrics": {
     "lexical_recall": 1.0,
     "semantic_recall": 1.0,
@@ -23,5 +25,8 @@
       "mrr_min": 0.8
     }
   },
+  "trend_regressions": [],
+  "trend_tolerance": 1e-06,
+  "trend_provider_pair": "none->local",
   "gate": "PASS"
 }
