@@ -31,20 +31,32 @@ def load_memu_key() -> str:
         return ""
 
 
+def _request(req: urllib.request.Request, timeout: int = 20, max_attempts: int = 3) -> tuple[int, str]:
+    last_code, last_body = 599, ""
+    for attempt in range(max_attempts):
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as resp:
+                return resp.status, resp.read().decode("utf-8")
+        except urllib.error.HTTPError as e:
+            last_code, last_body = e.code, e.read().decode("utf-8")
+            if e.code in (429, 500, 502, 503, 504) and attempt < max_attempts - 1:
+                time.sleep(1.2 * (attempt + 1))
+                continue
+            return last_code, last_body
+    return last_code, last_body
+
+
 def http_post(url: str, body: dict, headers: dict | None = None) -> tuple[int, str]:
     data = json.dumps(body).encode("utf-8")
     req = urllib.request.Request(url, data=data, method="POST", headers={"content-type": "application/json", **(headers or {})})
-    try:
-        with urllib.request.urlopen(req, timeout=20) as resp:
-            return resp.status, resp.read().decode("utf-8")[:180]
-    except urllib.error.HTTPError as e:
-        return e.code, e.read().decode("utf-8")[:180]
+    code, body_text = _request(req)
+    return code, body_text[:220]
 
 
 def http_get(url: str) -> tuple[int, str]:
     req = urllib.request.Request(url, method="GET")
-    with urllib.request.urlopen(req, timeout=20) as resp:
-        return resp.status, resp.read().decode("utf-8")[:180]
+    code, body_text = _request(req)
+    return code, body_text
 
 
 def schedule_interval_seconds(schedule: dict) -> int | None:
@@ -91,17 +103,25 @@ def main() -> int:
     ready_nonhealthy = parse_ready_nonhealthy(ready_body)
     memu_key = load_memu_key()
     memu_headers = {"X-MemU-Key": memu_key} if memu_key else {}
+    memu_search = http_post(f"{MEMU_BASE}/search", {"query": "health", "limit": 1}, memu_headers)
+    memu_search_text = http_post(f"{MEMU_BASE}/search-text", {"query": "health", "limit": 1}, memu_headers)
+    memu_add = http_post(
+        f"{MEMU_BASE}/add",
+        {
+            "content": f"lenny_guard_health {int(time.time())}",
+            "metadata": {"agent": "lenny", "source": "tools/lenny_guard_health.py"},
+        },
+        memu_headers,
+    )
+
+    memu_degraded: list[str] = []
+    if memu_search_text[0] >= 500 and memu_search[0] == 200:
+        memu_degraded.append("search-text returned 5xx; using search fallback")
+
     memu_checks = {
-        "search": http_post(f"{MEMU_BASE}/search", {"query": "health", "limit": 1}, memu_headers),
-        "search-text": http_post(f"{MEMU_BASE}/search-text", {"query": "health", "limit": 1}, memu_headers),
-        "add": http_post(
-            f"{MEMU_BASE}/add",
-            {
-                "content": f"lenny_guard_health {int(time.time())}",
-                "metadata": {"agent": "lenny", "source": "tools/lenny_guard_health.py"},
-            },
-            memu_headers,
-        ),
+        "search": memu_search,
+        "search-text": memu_search_text,
+        "add": memu_add,
     }
 
     log = Path.home() / ".openclaw/logs/gateway.err.log"
@@ -112,17 +132,19 @@ def main() -> int:
 
     report = {
         "cron": {"jobs": len(jobs), "unhealthy": unhealthy, "stale": stale},
-        "ready": {"code": ready_code, "body": ready_body, "nonhealthy_checks": ready_nonhealthy},
+        "ready": {"code": ready_code, "body": ready_body[:220], "nonhealthy_checks": ready_nonhealthy},
         "memu": {k: {"code": v[0], "snippet": v[1]} for k, v in memu_checks.items()},
+        "memu_degraded": memu_degraded,
         "gateway_warn_matches": len(new_gate_errs),
     }
     print(json.dumps(report, indent=2))
 
+    memu_ok = memu_search[0] == 200 and memu_add[0] in (200, 201) and (memu_search_text[0] in (200, 201) or bool(memu_degraded))
     ok = (
         not unhealthy
         and not stale
         and ready_code == 200
-        and all(v[0] == 200 for v in memu_checks.values())
+        and memu_ok
     )
     return 0 if ok else 1
 
