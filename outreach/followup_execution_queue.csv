@@ -1,6 +1,6 @@
-rank,priority,urgency_score,overdue_hours,age_days_overdue,due_at,company,recipient,recommended_action
-1,P1,100.0,99.82,4,2026-02-19T05:42:03+00:00,MorelandConnect,jeff.kavlick@morelandconnect.com,Send follow-up now
-2,P1,100.0,99.82,4,2026-02-19T05:42:11+00:00,MorelandConnect,contact@markmurphy.io,Send follow-up now
-3,P1,100.0,99.81,4,2026-02-19T05:42:19+00:00,Kingsmen Digital Ventures,hello@kingsmendv.com,Send follow-up now
-4,P1,100.0,99.81,4,2026-02-19T05:42:28+00:00,ClearObject,iot@clearobject.com,Send follow-up now
-5,P1,100.0,99.81,4,2026-02-19T05:42:37+00:00,Appfire,solutions@appfire.com,Send follow-up now
+rank,priority,urgency_score,overdue_hours,age_days_overdue,sla_breach_level,due_at,company,recipient,recommended_action
+1,P1,100.0,114.82,4,SEV-1,2026-02-19T05:42:03+00:00,MorelandConnect,jeff.kavlick@morelandconnect.com,Send follow-up now
+2,P1,100.0,114.82,4,SEV-1,2026-02-19T05:42:11+00:00,MorelandConnect,contact@markmurphy.io,Send follow-up now
+3,P1,100.0,114.81,4,SEV-1,2026-02-19T05:42:19+00:00,Kingsmen Digital Ventures,hello@kingsmendv.com,Send follow-up now
+4,P1,100.0,114.81,4,SEV-1,2026-02-19T05:42:28+00:00,ClearObject,iot@clearobject.com,Send follow-up now
+5,P1,100.0,114.81,4,SEV-1,2026-02-19T05:42:37+00:00,Appfire,solutions@appfire.com,Send follow-up now
