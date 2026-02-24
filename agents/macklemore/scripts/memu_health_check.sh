@@ -33,6 +33,7 @@ fi
 TMP_DIR="$(mktemp -d)"
 trap 'rm -rf "$TMP_DIR"' EXIT
 
+STATE_FILE="$WORKSPACE_ROOT/agents/macklemore/memu_health_state.env"
 NOW=$(date '+%Y-%m-%d %H:%M')
 
 echo "# memU Health Check — $NOW" > "$REPORT_FILE"
@@ -158,13 +159,45 @@ else
   echo "⚠️  Health endpoint failed (http=${HTTP_CODE})" >> "$REPORT_FILE"
 fi
 
+# latency trend state (persist streaks to avoid one-off false alarms)
+LAST_MEDIAN_MS="-1"
+LAST_P95_MS="-1"
+ELEVATED_STREAK="0"
+HIGH_STREAK="0"
+if [ -f "$STATE_FILE" ]; then
+  # shellcheck disable=SC1090
+  . "$STATE_FILE" || true
+fi
+
 if [ "$LATENCY_MS" -ge 500 ] || [ "$P95_LATENCY_MS" -ge 500 ]; then
-  echo "⚠️  High memU latency (median=${LATENCY_MS}ms, p95=${P95_LATENCY_MS}ms)" >> "$REPORT_FILE"
+  HIGH_STREAK=$((HIGH_STREAK + 1))
+  ELEVATED_STREAK=$((ELEVATED_STREAK + 1))
+  if [ "$HIGH_STREAK" -ge 2 ]; then
+    echo "⚠️  High memU latency sustained ${HIGH_STREAK} runs (median=${LATENCY_MS}ms, p95=${P95_LATENCY_MS}ms)" >> "$REPORT_FILE"
+  else
+    echo "⚠️  High memU latency spike (median=${LATENCY_MS}ms, p95=${P95_LATENCY_MS}ms)" >> "$REPORT_FILE"
+  fi
 elif [ "$LATENCY_MS" -ge 250 ] || [ "$P95_LATENCY_MS" -ge 250 ]; then
-  echo "⚠️  Elevated memU latency (median=${LATENCY_MS}ms, p95=${P95_LATENCY_MS}ms)" >> "$REPORT_FILE"
+  HIGH_STREAK="0"
+  ELEVATED_STREAK=$((ELEVATED_STREAK + 1))
+  if [ "$ELEVATED_STREAK" -ge 3 ]; then
+    echo "⚠️  Elevated memU latency sustained ${ELEVATED_STREAK} runs (median=${LATENCY_MS}ms, p95=${P95_LATENCY_MS}ms)" >> "$REPORT_FILE"
+  else
+    echo "⚠️  Elevated memU latency transient (run ${ELEVATED_STREAK}; median=${LATENCY_MS}ms, p95=${P95_LATENCY_MS}ms)" >> "$REPORT_FILE"
+  fi
 else
+  HIGH_STREAK="0"
+  ELEVATED_STREAK="0"
   echo "✅ memU latency within target (<250ms median+p95): median=${LATENCY_MS}ms, p95=${P95_LATENCY_MS}ms" >> "$REPORT_FILE"
 fi
+
+cat > "$STATE_FILE" <<EOF
+LAST_MEDIAN_MS=$LATENCY_MS
+LAST_P95_MS=$P95_LATENCY_MS
+ELEVATED_STREAK=$ELEVATED_STREAK
+HIGH_STREAK=$HIGH_STREAK
+LAST_RUN_AT="$NOW"
+EOF
 
 # auth contract probes: unauthenticated mutating/search endpoints should be denied
 MEMU_GLOBAL_RATE_LIMITED=0
