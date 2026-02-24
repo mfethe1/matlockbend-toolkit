@@ -4,3 +4,15 @@
 {"ts": "2026-02-23T03:30:44.125071+00:00", "score": 0, "band": "RED", "inputs": {"followups_due": 5.0, "reply_rate": 0.0, "high_risk_ratio": 1.0, "alert_count": 3.0, "memu_auth_ok": false, "trend": "flat"}}
 {"ts": "2026-02-23T04:30:14.789200+00:00", "score": 0, "band": "RED", "inputs": {"followups_due": 5.0, "reply_rate": 0.0, "high_risk_ratio": 1.0, "alert_count": 3.0, "memu_auth_ok": false, "trend": "flat"}}
 {"ts": "2026-02-23T05:30:44.240292+00:00", "score": 0, "band": "RED", "inputs": {"followups_due": 5.0, "reply_rate": 0.0, "high_risk_ratio": 1.0, "alert_count": 3.0, "memu_auth_ok": false, "trend": "flat"}}
+{"ts": "2026-02-23T06:31:57.368602+00:00", "score": 0, "band": "RED", "inputs": {"followups_due": 5.0, "reply_rate": 0.0, "high_risk_ratio": 1.0, "alert_count": 3.0, "memu_auth_ok": false, "trend": "flat"}}
+{"ts": "2026-02-23T14:31:06.404207+00:00", "score": 0, "band": "RED", "inputs": {"followups_due": 5.0, "reply_rate": 0.0, "high_risk_ratio": 1.0, "alert_count": 3.0, "memu_auth_ok": true, "trend": "flat"}}
+{"ts": "2026-02-23T15:30:36.896100+00:00", "score": 0, "band": "RED", "inputs": {"followups_due": 5.0, "reply_rate": 0.0, "high_risk_ratio": 1.0, "alert_count": 3.0, "memu_auth_ok": true, "trend": "flat"}}
+{"ts": "2026-02-23T16:30:30.422784+00:00", "score": 0, "band": "RED", "inputs": {"followups_due": 5.0, "reply_rate": 0.0, "high_risk_ratio": 1.0, "alert_count": 3.0, "memu_auth_ok": true, "trend": "flat"}}
+{"ts": "2026-02-23T20:30:17.501062+00:00", "score": 0, "band": "RED", "inputs": {"followups_due": 5.0, "reply_rate": 0.0, "high_risk_ratio": 1.0, "alert_count": 3.0, "memu_auth_ok": true, "trend": "flat"}}
+{"ts": "2026-02-23T22:30:38.653163+00:00", "score": 0, "band": "RED", "inputs": {"followups_due": 5.0, "reply_rate": 0.0, "high_risk_ratio": 1.0, "alert_count": 3.0, "memu_auth_ok": true, "trend": "flat"}}
+{"ts": "2026-02-23T23:30:24.223089+00:00", "score": 0, "band": "RED", "inputs": {"followups_due": 5.0, "reply_rate": 0.0, "high_risk_ratio": 1.0, "alert_count": 3.0, "memu_auth_ok": true, "trend": "flat"}}
+{"ts": "2026-02-24T00:30:33.481028+00:00", "score": 0, "band": "RED", "inputs": {"followups_due": 5.0, "reply_rate": 0.0, "high_risk_ratio": 1.0, "alert_count": 3.0, "memu_auth_ok": true, "trend": "flat"}}
+{"ts": "2026-02-24T01:30:31.101892+00:00", "score": 0, "band": "RED", "inputs": {"followups_due": 5.0, "reply_rate": 0.0, "high_risk_ratio": 1.0, "alert_count": 3.0, "memu_auth_ok": true, "trend": "flat"}}
+{"ts": "2026-02-24T07:30:27.090694+00:00", "score": 0, "band": "RED", "inputs": {"followups_due": 5.0, "reply_rate": 0.0, "high_risk_ratio": 1.0, "alert_count": 3.0, "memu_auth_ok": true, "trend": "flat"}}
+{"ts": "2026-02-24T17:47:29.229754+00:00", "score": 0, "band": "RED", "inputs": {"followups_due": 5.0, "reply_rate": 0.0, "high_risk_ratio": 1.0, "alert_count": 3.0, "memu_auth_ok": true, "trend": "flat"}}
+{"ts": "2026-02-24T19:30:20.955225+00:00", "score": 0, "band": "RED", "inputs": {"followups_due": 5.0, "reply_rate": 0.0, "high_risk_ratio": 1.0, "alert_count": 3.0, "memu_auth_ok": true, "trend": "flat"}}

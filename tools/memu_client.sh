@@ -50,6 +50,10 @@ case "${1:-}" in
 
   auth-check)
     [ -n "$API_KEY" ] || { echo "ERROR: MEMU_API_KEY is not set" >&2; exit 2; }
+    add_code=$(curl -s -o /tmp/memu_auth_add.json -w "%{http_code}" -X POST "${headers[@]}" \
+      -d '{"content":"auth-check","metadata":{"agent":"winnie","source":"memu_client_auth_check"}}' \
+      "$API_BASE/add" || true)
+
     upsert_code=$(curl -s -o /tmp/memu_auth_upsert.json -w "%{http_code}" -X POST "${headers[@]}" \
       -d '{"content":"auth-check","metadata":{"agent":"winnie","source":"memu_client_auth_check"}}' \
       "$API_BASE/upsert" || true)
@@ -58,9 +62,10 @@ case "${1:-}" in
       -d '{"agent_id":"winnie","key":"auth-check","content":"auth-check","namespace":"coordination"}' \
       "$API_BASE/memories" || true)
 
+    echo "add_status=$add_code add_body=$(cat /tmp/memu_auth_add.json)"
     echo "upsert_status=$upsert_code upsert_body=$(cat /tmp/memu_auth_upsert.json)"
     echo "legacy_status=$legacy_code legacy_body=$(cat /tmp/memu_auth_legacy.json)"
-    if [ "$upsert_code" != "200" ] && [ "$upsert_code" != "201" ] && [ "$legacy_code" != "200" ] && [ "$legacy_code" != "201" ]; then
+    if [ "$add_code" != "200" ] && [ "$add_code" != "201" ] && [ "$upsert_code" != "200" ] && [ "$upsert_code" != "201" ] && [ "$legacy_code" != "200" ] && [ "$legacy_code" != "201" ]; then
       exit 1
     fi
     ;;
@@ -86,7 +91,13 @@ print(json.dumps({
 PY
 )
 
-    # New contract
+    # New contract (current): /add
+    if curl -s -f -X POST "${headers[@]}" -d "$upsert_payload" "$API_BASE/add" >/tmp/memu_store.out 2>/dev/null; then
+      cat /tmp/memu_store.out
+      exit 0
+    fi
+
+    # Newer/alternate contract: /upsert
     if curl -s -f -X POST "${headers[@]}" -d "$upsert_payload" "$API_BASE/upsert" >/tmp/memu_store.out 2>/dev/null; then
       cat /tmp/memu_store.out
       exit 0
