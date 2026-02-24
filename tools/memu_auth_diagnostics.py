@@ -119,7 +119,7 @@ def main() -> int:
     health_auth_code, health_auth_body = _request(
         f"{BASE}/health", headers={"X-MemU-Key": key, "X-API-Key": key}
     )
-    auth_ok = 200 <= health_auth_code < 300
+    health_auth_ok = 200 <= health_auth_code < 300
 
     degraded_mode = False
     for ep in ENDPOINTS:
@@ -152,10 +152,12 @@ def main() -> int:
                 break
 
     invalid_key_hits = sum(
-        1 for r in rows if isinstance(r, dict) and r.get("code") == 401 and "Invalid X-MemU-Key" in r.get("snippet", "")
+        1 for r in rows if isinstance(r, dict) and r.get("code") == 401 and "Invalid memU API key" in r.get("snippet", "")
     )
     auth_attempt_rows = [r for r in rows if isinstance(r, dict) and "code" in r]
-    auth_error = (not auth_ok) and auth_attempt_rows and invalid_key_hits == len(auth_attempt_rows)
+    endpoint_auth_ok = any(200 <= r.get("code", 0) < 300 for r in auth_attempt_rows)
+    auth_ok = endpoint_auth_ok
+    auth_error = (not endpoint_auth_ok) and bool(auth_attempt_rows) and invalid_key_hits == len(auth_attempt_rows)
 
     rate_limited_hits = sum(1 for r in auth_attempt_rows if r.get("rate_limited"))
 
@@ -167,17 +169,23 @@ def main() -> int:
             "public": {"code": health_public_code, "snippet": health_public_body},
             "with_key": {"code": health_auth_code, "snippet": health_auth_body},
         },
+        "health_auth_ok": health_auth_ok,
+        "endpoint_auth_ok": endpoint_auth_ok,
         "ok": auth_ok,
         "auth_error": auth_error,
         "rate_limited_hits": rate_limited_hits,
         "results": rows,
         "recommendation": (
-            "Rotate/fetch current MEMU_API_KEY from Railway service vars and export MEMU_API_KEY before running clients"
-            if auth_error
+            "memU /health is reachable but endpoint auth failed; refresh MEMU_API_KEY from Railway service vars (local key is stale)"
+            if auth_error and health_auth_ok
             else (
-                "Auth accepted; endpoint probing hit upstream rate limits—use retries/backoff or investigate embedding provider quotas"
-                if rate_limited_hits
-                else "Auth accepted by at least one endpoint/header permutation"
+                "Rotate/fetch current MEMU_API_KEY from Railway service vars and export MEMU_API_KEY before running clients"
+                if auth_error
+                else (
+                    "Auth accepted; endpoint probing hit upstream rate limits—use retries/backoff or investigate embedding provider quotas"
+                    if rate_limited_hits
+                    else "Auth accepted by at least one endpoint/header permutation"
+                )
             )
         ),
     }

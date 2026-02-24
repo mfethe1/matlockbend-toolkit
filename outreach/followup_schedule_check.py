@@ -1,12 +1,14 @@
 #!/usr/bin/env python3
 from __future__ import annotations
 
+from collections import Counter
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 import re
 
 LOG = Path('outreach/send_log_2026-02-16.txt')
 FOLLOWUP_DAYS = 3
+UPCOMING_WINDOW_HOURS = 24
 
 
 def parse_line(line: str):
@@ -23,21 +25,44 @@ def parse_line(line: str):
     }
 
 
+def overdue_bucket(days_overdue: float) -> str:
+    if days_overdue < 1:
+        return '<1d'
+    if days_overdue < 3:
+        return '1-3d'
+    if days_overdue < 7:
+        return '3-7d'
+    return '7d+'
+
+
 def main() -> None:
     if not LOG.exists():
         print('missing_log')
         return
+
     now = datetime.now(timezone.utc)
     rows = [parse_line(l) for l in LOG.read_text().splitlines() if l.strip()]
     rows = [r for r in rows if r]
+
     overdue = []
+    upcoming = []
     for r in rows:
         due = r['sent_at'] + timedelta(days=FOLLOWUP_DAYS)
         if now >= due:
-            overdue.append((r, due))
+            overdue_days = (now - due).total_seconds() / 86400
+            overdue.append((r, due, overdue_days))
+        elif due <= now + timedelta(hours=UPCOMING_WINDOW_HOURS):
+            upcoming.append((r, due))
+
+    buckets = Counter(overdue_bucket(days) for _, _, days in overdue)
+
     print(f'total_sent={len(rows)}')
     print(f'followups_due={len(overdue)}')
-    for r, due in overdue[:10]:
+    print(f'followups_due_next_24h={len(upcoming)}')
+    if overdue:
+        print('overdue_buckets=' + ','.join(f'{k}:{buckets[k]}' for k in ['<1d', '1-3d', '3-7d', '7d+'] if buckets.get(k, 0)))
+
+    for r, due, _days in overdue[:10]:
         print(f"DUE {r['recipient']} | {r['company']} | due_at={due.isoformat()}")
 
 
