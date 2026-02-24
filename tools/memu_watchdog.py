@@ -15,7 +15,7 @@ import sys
 import time
 from dataclasses import dataclass, asdict
 from pathlib import Path
-from typing import Any
+from typing import Any, Callable
 
 import requests
 
@@ -47,12 +47,21 @@ def _find_key() -> str | None:
     return None
 
 
-def _post(path: str, payload: dict[str, Any], headers: dict[str, str]) -> CheckResult:
+def _post(
+    path: str,
+    payload: dict[str, Any],
+    headers: dict[str, str],
+    validator: Callable[[requests.Response], tuple[bool, str]] | None = None,
+) -> CheckResult:
     url = BASE + path
     try:
         r = requests.post(url, json=payload, headers=headers, timeout=TIMEOUT)
         ok = 200 <= r.status_code < 300
         detail = r.text[:240].replace("\n", " ")
+        if ok and validator:
+            ok, vdetail = validator(r)
+            if not ok:
+                detail = f"validation_failed: {vdetail}; body={detail}"
         return CheckResult(path, r.status_code, ok, detail)
     except Exception as e:  # noqa: BLE001
         return CheckResult(path, None, False, str(e))
@@ -74,11 +83,43 @@ def main() -> int:
     headers = {"X-MemU-Key": key} if key else {}
     probe = f"watchdog-probe-{int(time.time())}"
 
+    def _validate_add(resp: requests.Response) -> tuple[bool, str]:
+        try:
+            data = resp.json()
+        except Exception as e:  # noqa: BLE001
+            return False, f"invalid_json: {e}"
+        if not data.get("ok"):
+            return False, "missing ok=true"
+        if not data.get("id"):
+            return False, "missing id"
+        return True, "ok"
+
+    def _validate_search_contains_probe(resp: requests.Response) -> tuple[bool, str]:
+        try:
+            data = resp.json()
+        except Exception as e:  # noqa: BLE001
+            return False, f"invalid_json: {e}"
+        results = data.get("results") or []
+        found = any((r.get("content") == probe) for r in results if isinstance(r, dict))
+        if not found:
+            return False, f"probe_not_found_in_results count={len(results)}"
+        return True, "ok"
+
     checks = [
         _get("/health", headers),
         _post("/search", {"query": "watchdog", "limit": 1}, headers),
-        _post("/add", {"content": probe, "metadata": {"source": "watchdog"}}, headers),
-        _post("/search-text", {"query": probe, "limit": 1}, headers),
+        _post(
+            "/add",
+            {"content": probe, "metadata": {"source": "watchdog"}},
+            headers,
+            validator=_validate_add,
+        ),
+        _post(
+            "/search-text",
+            {"query": probe, "limit": 1},
+            headers,
+            validator=_validate_search_contains_probe,
+        ),
     ]
 
     failures = [c for c in checks if not c.ok]
