@@ -9,6 +9,13 @@ NOW=$(date '+%Y-%m-%d %H:%M')
 echo "# Pulse Check — $NOW" > "$REPORT_FILE"
 echo "" >> "$REPORT_FILE"
 
+print_top_memory_processes() {
+  echo "### Top Memory Processes" >> "$REPORT_FILE"
+  ps -axo pid,comm,%mem,rss | sort -k3 -nr | head -n 6 | awk 'NR==1{print "- "$0; next} {printf("- %s\n", $0)}' >> "$REPORT_FILE"
+}
+
+TOP_MEM_PRINTED=0
+
 # 1. Disk usage (alert if >85%)
 echo "## Disk" >> "$REPORT_FILE"
 DISK_PCT=$(df -h / | awk 'NR==2{print $5}' | tr -d '%')
@@ -31,8 +38,8 @@ if command -v vm_stat &>/dev/null; then
       echo "Memory delta vs last run: $DELTA pages" >> "$REPORT_FILE"
       if [ "$DELTA" -lt -100000 ]; then
         echo "⚠️  Severe memory drop (>100000 pages since last run)" >> "$REPORT_FILE"
-        echo "### Top Memory Processes" >> "$REPORT_FILE"
-        ps -axo pid,comm,%mem,rss | sort -k3 -nr | head -n 6 | awk 'NR==1{print "- "$0; next} {printf("- %s\n", $0)}' >> "$REPORT_FILE"
+        print_top_memory_processes
+        TOP_MEM_PRINTED=1
       elif [ "$DELTA" -lt -5000 ] && [ "$FREE_PAGES" -lt 30000 ]; then
         echo "⚠️  Rapid memory decline (>5000 pages since last run, free<30000)" >> "$REPORT_FILE"
       fi
@@ -40,8 +47,10 @@ if command -v vm_stat &>/dev/null; then
   fi
   if [ "$FREE_PAGES" -lt 10000 ]; then
     echo "⚠️  Low free pages (<10000) — memory pressure risk" >> "$REPORT_FILE"
-    echo "### Top Memory Processes" >> "$REPORT_FILE"
-    ps -axo pid,comm,%mem,rss | sort -k3 -nr | head -n 6 | awk 'NR==1{print "- "$0; next} {printf("- %s\n", $0)}' >> "$REPORT_FILE"
+    if [ "$TOP_MEM_PRINTED" -eq 0 ]; then
+      print_top_memory_processes
+      TOP_MEM_PRINTED=1
+    fi
   fi
 else
   FREE_MEM=$(free -m 2>/dev/null | awk '/Mem:/{print $4}' || echo "N/A")
