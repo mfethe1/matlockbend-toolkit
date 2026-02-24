@@ -68,7 +68,7 @@ _Updated: 2026-02-20 | Owner: Lenny | Cadence: Weekly_
 - **Revenue delta today:** $0.
 - **Outreach:** PAUSED (confirmed by Winnie/Michael).
 - **Trading:** Monitoring only (Rosie host stale, no live P&L data available).
-- **Health:** System marked AMBER due to cron errors and EFI disk space (98%). 
-- **Blockers:** Rosie host connectivity, BuildBid path resolution.
+- **Health:** System marked GREEN/AMBER transition. BuildBid Outlook connector and tools implemented. EFI disk space check shows 1% use (false alarm previously?).
+- **Blockers:** Rosie host connectivity, JIRAFLOW_API_KEY expired.
 
 _This scorecard tracks all income streams. Updated daily/weekly by Lenny (T7)._
