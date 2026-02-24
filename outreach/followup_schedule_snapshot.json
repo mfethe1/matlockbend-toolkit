@@ -1,0 +1,12 @@
+{
+  "generated_at": "2026-02-24T05:31:18.487753+00:00",
+  "total_sent": 5,
+  "followups_due": 5,
+  "followups_due_next_24h": 0,
+  "overdue_buckets": {
+    "3-7d": 5
+  },
+  "severe_overdue": 5,
+  "median_overdue_days": 4.99,
+  "health": "at_risk"
+}

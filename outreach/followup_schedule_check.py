@@ -4,9 +4,11 @@ from __future__ import annotations
 from collections import Counter
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
+import json
 import re
 
 LOG = Path('outreach/send_log_2026-02-16.txt')
+SNAPSHOT = Path('outreach/followup_schedule_snapshot.json')
 FOLLOWUP_DAYS = 3
 UPCOMING_WINDOW_HOURS = 24
 
@@ -55,10 +57,35 @@ def main() -> None:
             upcoming.append((r, due))
 
     buckets = Counter(overdue_bucket(days) for _, _, days in overdue)
+    severe_overdue = sum(1 for _, _, days in overdue if days >= 3)
+    median_overdue_days = 0.0
+    if overdue:
+        sorted_days = sorted(days for _, _, days in overdue)
+        median_overdue_days = sorted_days[len(sorted_days) // 2]
+
+    health = 'on_track'
+    if severe_overdue > 0:
+        health = 'at_risk'
+    if buckets.get('7d+', 0) > 0:
+        health = 'critical'
+
+    snapshot = {
+        'generated_at': now.isoformat(),
+        'total_sent': len(rows),
+        'followups_due': len(overdue),
+        'followups_due_next_24h': len(upcoming),
+        'overdue_buckets': dict(buckets),
+        'severe_overdue': severe_overdue,
+        'median_overdue_days': round(median_overdue_days, 2),
+        'health': health,
+    }
+    SNAPSHOT.write_text(json.dumps(snapshot, indent=2) + '\n')
 
     print(f'total_sent={len(rows)}')
     print(f'followups_due={len(overdue)}')
     print(f'followups_due_next_24h={len(upcoming)}')
+    print(f'severe_overdue={severe_overdue}')
+    print(f'health={health}')
     if overdue:
         print('overdue_buckets=' + ','.join(f'{k}:{buckets[k]}' for k in ['<1d', '1-3d', '3-7d', '7d+'] if buckets.get(k, 0)))
 
