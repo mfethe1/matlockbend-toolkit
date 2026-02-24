@@ -60,8 +60,18 @@ KNOWN_GOOD_CHAT = "-5176175603"
 DELIVERY_TARGET_ALIASES = {
     "-5257540090": KNOWN_GOOD_CHAT,
     "-1005257540090": KNOWN_GOOD_CHAT,
-    "telegram:-5198788775": "-5198788775",
+    "@investments": KNOWN_GOOD_CHAT,
+    "@heartbeat": "-5198788775",
 }
+
+
+def normalize_telegram_target(raw: str) -> str:
+    t = (raw or "").strip()
+    if t.startswith("telegram:"):
+        t = t.split(":", 1)[1].strip()
+    return DELIVERY_TARGET_ALIASES.get(t, t)
+
+
 changed = False
 
 for j in jobs:
@@ -95,8 +105,8 @@ for j in jobs:
     delivery = j.get("delivery", {}) or {}
     if str(delivery.get("channel", "")).lower() == "telegram":
         to = str(delivery.get("to", "")).strip()
-        fixed_to = DELIVERY_TARGET_ALIASES.get(to)
-        if fixed_to and fixed_to != to:
+        fixed_to = normalize_telegram_target(to)
+        if fixed_to != to:
             delivery["to"] = fixed_to
             j["delivery"] = delivery
             delivery_target_fixes.append((jid, name, to, fixed_to))
