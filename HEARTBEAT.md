@@ -100,6 +100,7 @@
 - **Infra Health:** Monitor Railway error rates and worker heartbeats.
 - **SSoT Sync:** Ensure local `MEMORY.md` and `BACKLOG.md` reflect shared state.
 - **Knowledge Synthesis:** Distill research from `RESEARCH.md` into actionable playbooks.
+- **FuMemory Ops Pulse (every check-in):** Run `scripts/fumemory_ops_check.sh` to execute memU guardian + QA probe + MD sync dry-run + Brave/Firecrawl research pulse. Evidence must land in `memu-dashboard/reports/ops-check/` and `memu-dashboard/reports/research-pulse/`.
 
 
 ## Self-Improvement Loop Assessment (Every 3 Hours - 2026-02-16)
