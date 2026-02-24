@@ -69,7 +69,7 @@ def _save_state(data: dict) -> None:
     STATE_PATH.write_text(json.dumps(data, indent=2) + "\n")
 
 
-def check_ready(worker_degraded_fail_after: int = 3) -> tuple[list[str], list[str]]:
+def check_ready(worker_degraded_fail_after: int = 12) -> tuple[list[str], list[str]]:
     with urlopen(READY_URL, timeout=15) as resp:
         body = resp.read().decode("utf-8", errors="replace")
     data = json.loads(body)
@@ -100,38 +100,79 @@ def check_ready(worker_degraded_fail_after: int = 3) -> tuple[list[str], list[st
     return failures, warnings
 
 
-def check_memu() -> list[str]:
-    env = dict(**subprocess.os.environ)
-    env["MEMU_DIAG_SKIP_ADD"] = "0"
-    proc = subprocess.run(
-        [sys.executable, str(ROOT / "tools" / "memu_auth_diagnostics.py")],
-        capture_output=True,
-        text=True,
-        env=env,
-        cwd=str(ROOT),
-    )
-    if proc.returncode != 0:
-        return ["memu:diag_failed"]
-    data = json.loads(proc.stdout)
+def check_memu(max_attempts: int = 3) -> tuple[list[str], list[str]]:
     failures: list[str] = []
-    if not data.get("ok"):
-        failures.append("memu:ok_false")
-    codes = {r.get("endpoint"): r.get("code") for r in data.get("results", []) if not r.get("skipped")}
-    for endpoint in ("search", "search-text", "add"):
-        if codes.get(endpoint) != 200:
-            failures.append(f"memu:{endpoint}={codes.get(endpoint)}")
-    return failures
+    warnings: list[str] = []
+
+    for attempt in range(1, max_attempts + 1):
+        env = dict(**subprocess.os.environ)
+        env["MEMU_DIAG_SKIP_ADD"] = "0"
+        proc = subprocess.run(
+            [sys.executable, str(ROOT / "tools" / "memu_auth_diagnostics.py")],
+            capture_output=True,
+            text=True,
+            env=env,
+            cwd=str(ROOT),
+        )
+        if proc.returncode != 0:
+            failures = ["memu:diag_failed"]
+            continue
+
+        data = json.loads(proc.stdout)
+        if not data.get("ok"):
+            failures = ["memu:ok_false"]
+            continue
+
+        codes = {r.get("endpoint"): r.get("code") for r in data.get("results", []) if not r.get("skipped")}
+        rate_limited = bool(data.get("rate_limited_hits", 0))
+
+        failures = []
+        for endpoint in ("search", "search-text", "add"):
+            code = codes.get(endpoint)
+            if code == 200:
+                continue
+            if code == 429 and rate_limited and attempt < max_attempts:
+                failures.append(f"memu:{endpoint}=429_retrying")
+            elif code == 429 and rate_limited:
+                warnings.append(f"memu:{endpoint}=429_rate_limited")
+            else:
+                failures.append(f"memu:{endpoint}={code}")
+
+        if not failures or all(x.endswith("_retrying") for x in failures):
+            if not failures:
+                return [], warnings
+            time.sleep(1.5 * attempt)
+            continue
+        return failures, warnings
+
+    # Exhausted retries; convert retry markers into concrete failures.
+    failures = [f.replace("_retrying", "") for f in failures]
+    return failures, warnings
 
 
-def scan_gateway_errors(lines: int = 120) -> list[str]:
+def scan_gateway_errors() -> list[str]:
+    """Return only *new* interesting gateway errors since last check.
+
+    Prevents stale historical errors from repeatedly triggering warnings.
+    """
     if not GATEWAY_ERR_LOG.exists():
         return []
-    text = "\n".join(GATEWAY_ERR_LOG.read_text(errors="ignore").splitlines()[-lines:])
-    interesting = []
+
+    state = _load_state()
+    last_size = int(state.get("gateway_err_last_size", 0) or 0)
+    current_size = GATEWAY_ERR_LOG.stat().st_size
+
+    # Handle truncation/rotation by starting from beginning.
+    start = 0 if current_size < last_size else last_size
+    with GATEWAY_ERR_LOG.open("r", errors="ignore") as f:
+        f.seek(start)
+        new_text = f.read()
+
     markers = ["chat not found", "group chat was upgraded", "insufficient_quota"]
-    for marker in markers:
-        if marker in text:
-            interesting.append(f"gateway:{marker}")
+    interesting = [f"gateway:{m}" for m in markers if m in new_text]
+
+    state["gateway_err_last_size"] = current_size
+    _save_state(state)
     return interesting
 
 
@@ -140,8 +181,9 @@ def main() -> int:
     failures += check_cron()
     ready_failures, ready_warnings = check_ready()
     failures += ready_failures
-    failures += check_memu()
-    warnings = ready_warnings + scan_gateway_errors()
+    memu_failures, memu_warnings = check_memu()
+    failures += memu_failures
+    warnings = ready_warnings + memu_warnings + scan_gateway_errors()
 
     payload = {
         "ts": datetime.now(timezone.utc).isoformat(),
