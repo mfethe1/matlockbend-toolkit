@@ -101,10 +101,11 @@ is_rate_limited_response() {
 
 MEMU_AUTH_KEY="${MEMU_API_KEY:-${MEMU_SHARED_SECRET:-}}"
 
-# health check status retry + independent 3-sample latency (less noisy)
+# health check status retry + independent auth-aware latency sampling (less noisy)
 health_body="$TMP_DIR/health_body.json"
 HTTP_CODE="000"
 LATENCY_MS="-1"
+P95_LATENCY_MS="-1"
 BODY=""
 LAT_SAMPLES=()
 for attempt in 1 2 3; do
@@ -120,22 +121,36 @@ for attempt in 1 2 3; do
   sleep "$attempt"
 done
 
-for _ in 1 2 3; do
-  sample_ms=$(curl -sS -o /dev/null -w "%{time_total}" --connect-timeout 5 --max-time 15 "$HEALTH_URL" 2>/dev/null | awk '{printf("%d", $1*1000)}' || echo "-1")
+for _ in 1 2 3 4 5; do
+  if [ -n "$MEMU_AUTH_KEY" ]; then
+    sample_ms=$(curl -sS -o /dev/null -w "%{time_total}" --connect-timeout 5 --max-time 15 -H "X-MemU-Key: $MEMU_AUTH_KEY" "$HEALTH_URL" 2>/dev/null | awk '{printf("%d", $1*1000)}' || echo "-1")
+  else
+    sample_ms=$(curl -sS -o /dev/null -w "%{time_total}" --connect-timeout 5 --max-time 15 "$HEALTH_URL" 2>/dev/null | awk '{printf("%d", $1*1000)}' || echo "-1")
+  fi
   [ "$sample_ms" -ge 0 ] && LAT_SAMPLES+=("$sample_ms")
-  sleep 1
+  sleep 0.5
 done
 
 if [ "${#LAT_SAMPLES[@]}" -gt 0 ]; then
-  SORTED_SAMPLES=$(printf "%s\n" "${LAT_SAMPLES[@]}" | sort -n)
-  LATENCY_MS=$(echo "$SORTED_SAMPLES" | sed -n '2p')
-  [ -z "$LATENCY_MS" ] && LATENCY_MS=$(echo "$SORTED_SAMPLES" | head -n1)
+  stats=$(printf "%s\n" "${LAT_SAMPLES[@]}" | sort -n | awk '
+    {a[NR]=$1}
+    END {
+      if (NR==0) { print "-1 -1"; exit }
+      mid=int(NR/2)+1
+      p95=int((NR*95 + 99)/100)
+      if (p95 < 1) p95=1
+      if (p95 > NR) p95=NR
+      print a[mid], a[p95]
+    }')
+  LATENCY_MS="$(echo "$stats" | awk '{print $1}')"
+  P95_LATENCY_MS="$(echo "$stats" | awk '{print $2}')"
 fi
 
 if [ "$HTTP_CODE" = "200" ]; then
   if echo "$BODY" | grep -qi 'ok\|healthy\|status'; then
     echo "✅ Health endpoint OK (http=200, latency=${LATENCY_MS}ms)" >> "$REPORT_FILE"
     echo "- Latency samples(ms): ${LAT_SAMPLES[*]:-none}" >> "$REPORT_FILE"
+    echo "- p95 latency(ms): ${P95_LATENCY_MS}" >> "$REPORT_FILE"
   else
     echo "⚠️  Health endpoint responded 200 but body unexpected (latency=${LATENCY_MS}ms)" >> "$REPORT_FILE"
   fi
@@ -143,12 +158,12 @@ else
   echo "⚠️  Health endpoint failed (http=${HTTP_CODE})" >> "$REPORT_FILE"
 fi
 
-if [ "$LATENCY_MS" -ge 500 ]; then
-  echo "⚠️  High memU latency (>=500ms): ${LATENCY_MS}ms" >> "$REPORT_FILE"
-elif [ "$LATENCY_MS" -ge 250 ]; then
-  echo "⚠️  Elevated memU latency (>=250ms): ${LATENCY_MS}ms" >> "$REPORT_FILE"
+if [ "$LATENCY_MS" -ge 500 ] || [ "$P95_LATENCY_MS" -ge 500 ]; then
+  echo "⚠️  High memU latency (median=${LATENCY_MS}ms, p95=${P95_LATENCY_MS}ms)" >> "$REPORT_FILE"
+elif [ "$LATENCY_MS" -ge 250 ] || [ "$P95_LATENCY_MS" -ge 250 ]; then
+  echo "⚠️  Elevated memU latency (median=${LATENCY_MS}ms, p95=${P95_LATENCY_MS}ms)" >> "$REPORT_FILE"
 else
-  echo "✅ memU latency within target (<250ms): ${LATENCY_MS}ms" >> "$REPORT_FILE"
+  echo "✅ memU latency within target (<250ms median+p95): median=${LATENCY_MS}ms, p95=${P95_LATENCY_MS}ms" >> "$REPORT_FILE"
 fi
 
 # auth contract probes: unauthenticated mutating/search endpoints should be denied
