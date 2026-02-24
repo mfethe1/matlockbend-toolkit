@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-02-23T23:31:06.612262+00:00",
+  "generated_at": "2026-02-24T01:31:08.872211+00:00",
   "outreach": {
     "total_sent": 5,
     "delivery_rate": 1.0,
@@ -7,12 +7,15 @@
     "bounce_rate": 0.0,
     "followups_due": 5,
     "followup_ratio": 1.0,
-    "avg_overdue_hours": 113.8,
-    "p95_overdue_hours": 113.8,
-    "max_overdue_hours": 113.81,
+    "avg_overdue_hours": 115.8,
+    "p95_overdue_hours": 115.8,
+    "max_overdue_hours": 115.81,
     "sla_breach_count": 5,
     "sla_breach_rate": 1.0,
     "p1_due_count": 5,
+    "followups_per_hour_assumed": 6,
+    "backlog_clearance_hours": 0.83,
+    "backlog_clearance_eta_hours_ceiling": 1,
     "pipeline_risk": "HIGH",
     "health": "AT_RISK"
   },
@@ -27,8 +30,8 @@
     "why": "Highest smoothed engagement score (0.333) with current sparse data"
   },
   "next_actions": [
-    "Clear P1 follow-up queue (5 due, avg overdue 113.8h, max 113.8h) before sending new cold emails.",
-    "Escalate outreach owner now: 5/5 follow-ups breached 72h SLA (p95=113.8h, max=113.8h).",
+    "Clear P1 follow-up queue (5 due, avg overdue 115.8h, max 115.8h); ETA 0.8h at 6/h throughput.",
+    "Escalate outreach owner now: 5/5 follow-ups breached 72h SLA (p95=115.8h, max=115.8h).",
     "Run X auto-poster in recommended slot and log metrics in x_engagement_log.json.",
     "memU auth is healthy; keep diagnostics in hourly rollup to catch future key drift."
   ]

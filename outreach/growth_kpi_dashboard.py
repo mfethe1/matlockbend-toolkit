@@ -4,6 +4,8 @@ from __future__ import annotations
 from datetime import datetime, timezone
 from pathlib import Path
 import json
+import math
+import os
 
 PIPE = Path('outreach/pipeline_health_snapshot.json')
 CONV = Path('outreach/conversion_metrics.json')
@@ -53,6 +55,10 @@ def main() -> None:
     sla_breach_rate = (sla_breach_count / len(overdue_hours)) if overdue_hours else 0.0
     p1_due_count = sum(1 for r in queue if str(r.get('priority', '')).upper() == 'P1')
 
+    followups_per_hour = max(1, int(os.getenv('FOLLOWUPS_PER_HOUR', '6') or 6))
+    backlog_clearance_hours = (followups_due / followups_per_hour) if followups_due else 0.0
+    backlog_clearance_eta_buckets = math.ceil(backlog_clearance_hours) if followups_due else 0
+
     pipeline_risk = 'HIGH' if followup_ratio >= 0.6 else ('MEDIUM' if followup_ratio >= 0.25 else 'LOW')
     outreach_health = 'AT_RISK' if (followups_due >= 5 or reply_rate < 0.02) else 'HEALTHY'
 
@@ -71,6 +77,9 @@ def main() -> None:
             'sla_breach_count': sla_breach_count,
             'sla_breach_rate': round(sla_breach_rate, 4),
             'p1_due_count': p1_due_count,
+            'followups_per_hour_assumed': followups_per_hour,
+            'backlog_clearance_hours': round(backlog_clearance_hours, 2),
+            'backlog_clearance_eta_hours_ceiling': backlog_clearance_eta_buckets,
             'pipeline_risk': pipeline_risk,
             'health': outreach_health,
         },
@@ -81,7 +90,7 @@ def main() -> None:
         },
         'next_actions': [
             (
-                f"Clear P1 follow-up queue ({p1_due_count} due, avg overdue {avg_overdue_hours:.1f}h, max {max_overdue_hours:.1f}h) before sending new cold emails."
+                f"Clear P1 follow-up queue ({p1_due_count} due, avg overdue {avg_overdue_hours:.1f}h, max {max_overdue_hours:.1f}h); ETA {backlog_clearance_hours:.1f}h at {followups_per_hour}/h throughput."
                 if followups_due else 'No overdue follow-ups.'
             ),
             (
@@ -110,6 +119,7 @@ def main() -> None:
         f"- Max follow-up overdue: {max_overdue_hours:.2f}h",
         f"- SLA breaches (>=72h): {sla_breach_count} ({sla_breach_rate:.2%})",
         f"- P1 follow-ups due: {p1_due_count}",
+        f"- Backlog clearance ETA: {backlog_clearance_hours:.2f}h (assumes {followups_per_hour}/h)",
         f"- X recommended slot: {payload['x_marketing']['recommended_next_slot']}",
         '',
         '## Next Actions',

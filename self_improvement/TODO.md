@@ -1,7 +1,7 @@
 - [ ] CANDIDATE: **SimpleMem** (aiming-lab/SimpleMem) — decide local-only prototype vs adopting service.
 - [ ] CANDIDATE: **AgeMem / Agentic Memory** (arXiv:2601.01885) — copy STM+LTM action-space ideas.
 - [ ] CANDIDATE: **MemoryAgentBench / LongMemEval** — adopt benchmark harness for AR/TTL/LRU/CR.
-- [ ] NEXT: Prototype local-only mem0-style API (SQLite + embeddings + optional FTS5/BM25), plus SimpleMem-style write normalization (absolute time + coref best-effort).
+- [ ] NEXT: Harden benchmark gates with per-provider delta tolerances (local vs remote embeddings) to reduce false regression flags.
   - Progress (2026-02-15): scaffold + CRUD + naive search at `self_improvement/prototypes/local_memory_api/`.
   - Progress (2026-02-15): added FTS5 table/triggers + `micro_eval.py` (MATCH+bm25 with LIKE fallback).
   - Progress (2026-02-21): added write normalization hook for relative time tokens (today/tomorrow/yesterday) in `memory_store.py` + eval coverage for normalized retrieval.
