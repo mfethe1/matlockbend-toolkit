@@ -26,3 +26,4 @@
 - [x] 2026-02-23: removed stale MemOS candidate TODO (already assessed in prior discovery docs) to reduce redundant queue noise.
 - [x] 2026-02-23: removed stale deferred Agno TODO item from active queue; kept focus on shippable memory upgrades.
 - [x] 2026-02-22..23: Outreach KPI rollup + alerts/escalation + ops score/trends + memU auth diagnostics shipped.
+- [x] 2026-02-24: fixed stale TODO hygiene + memU `/search-text` SQL type-cast hotfix in `jira_agent_local/src/jiraflow/api/routes/memu.py` to prevent `IndeterminateDatatypeError` on parameterized tsquery.
