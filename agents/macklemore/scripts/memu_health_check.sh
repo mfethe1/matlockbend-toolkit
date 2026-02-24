@@ -147,6 +147,13 @@ if [ "${#LAT_SAMPLES[@]}" -gt 0 ]; then
   P95_LATENCY_MS="$(echo "$stats" | awk '{print $2}')"
 fi
 
+BREACH_250_COUNT=0
+for s in "${LAT_SAMPLES[@]:-}"; do
+  if [ -n "$s" ] && [ "$s" -ge 250 ]; then
+    BREACH_250_COUNT=$((BREACH_250_COUNT + 1))
+  fi
+done
+
 if [ "$HTTP_CODE" = "200" ]; then
   if echo "$BODY" | grep -qi 'ok\|healthy\|status'; then
     echo "✅ Health endpoint OK (http=200, latency=${LATENCY_MS}ms)" >> "$REPORT_FILE"
@@ -177,14 +184,18 @@ if [ "$LATENCY_MS" -ge 500 ] || [ "$P95_LATENCY_MS" -ge 500 ]; then
   else
     echo "⚠️  High memU latency spike (median=${LATENCY_MS}ms, p95=${P95_LATENCY_MS}ms)" >> "$REPORT_FILE"
   fi
-elif [ "$LATENCY_MS" -ge 250 ] || [ "$P95_LATENCY_MS" -ge 250 ]; then
+elif [ "$LATENCY_MS" -ge 250 ] || { [ "$P95_LATENCY_MS" -ge 250 ] && [ "$BREACH_250_COUNT" -ge 3 ]; }; then
   HIGH_STREAK="0"
   ELEVATED_STREAK=$((ELEVATED_STREAK + 1))
   if [ "$ELEVATED_STREAK" -ge 3 ]; then
-    echo "⚠️  Elevated memU latency sustained ${ELEVATED_STREAK} runs (median=${LATENCY_MS}ms, p95=${P95_LATENCY_MS}ms)" >> "$REPORT_FILE"
+    echo "⚠️  Elevated memU latency sustained ${ELEVATED_STREAK} runs (median=${LATENCY_MS}ms, p95=${P95_LATENCY_MS}ms, samples>=250ms=${BREACH_250_COUNT}/5)" >> "$REPORT_FILE"
   else
-    echo "⚠️  Elevated memU latency transient (run ${ELEVATED_STREAK}; median=${LATENCY_MS}ms, p95=${P95_LATENCY_MS}ms)" >> "$REPORT_FILE"
+    echo "⚠️  Elevated memU latency transient (run ${ELEVATED_STREAK}; median=${LATENCY_MS}ms, p95=${P95_LATENCY_MS}ms, samples>=250ms=${BREACH_250_COUNT}/5)" >> "$REPORT_FILE"
   fi
+elif [ "$P95_LATENCY_MS" -ge 250 ]; then
+  HIGH_STREAK="0"
+  ELEVATED_STREAK="0"
+  echo "ℹ️  Isolated tail-latency spike (median=${LATENCY_MS}ms, p95=${P95_LATENCY_MS}ms, samples>=250ms=${BREACH_250_COUNT}/5); not paging" >> "$REPORT_FILE"
 else
   HIGH_STREAK="0"
   ELEVATED_STREAK="0"
