@@ -6,6 +6,7 @@ import os
 import re
 import subprocess
 import time
+import uuid
 from pathlib import Path
 import urllib.error
 import urllib.request
@@ -22,10 +23,6 @@ DEGRADED_ON_RATE_LIMIT = os.getenv("MEMU_DIAG_DEGRADED_ON_RATE_LIMIT", "1").stri
 PAYLOADS = {
     "search": {"query": "health", "k": 1, "limit": 1},
     "search-text": {"query": "health", "limit": 1},
-    "add": {
-        "content": "memu_auth_diagnostics healthcheck",
-        "metadata": {"agent": "rosie", "source": "tools/memu_auth_diagnostics.py"},
-    },
 }
 
 
@@ -85,7 +82,9 @@ def _try_call(ep: str, header: str, key: str) -> tuple[int, str, str]:
     headers = {header: value}
 
     url = f"{BASE}/{ep}"
-    payload = PAYLOADS[ep]
+    payload = PAYLOADS.get(ep)
+    if ep == "add":
+        payload, _ = _build_add_payload()
     code, snippet = _request(url, method="POST", body=payload, headers=headers)
 
     # Backward compatibility + self-heal: some deployments reject JSON body binding
@@ -111,6 +110,32 @@ def _retry_call(ep: str, header: str, key: str) -> tuple[int, str, int, str]:
     return last_code, last_snippet, MAX_RETRIES, mode
 
 
+def _build_add_payload() -> tuple[dict, str]:
+    nonce = f"diag-{uuid.uuid4().hex[:10]}"
+    payload = {
+        "content": f"memu_auth_diagnostics healthcheck {nonce}",
+        "metadata": {
+            "agent": "winnie",
+            "source": "tools/memu_auth_diagnostics.py",
+            "diag_nonce": nonce,
+            "confidence": "high",
+            "supersedes": None,
+            "expires": None,
+        },
+    }
+    return payload, nonce
+
+
+def _verify_add_visible(key: str, nonce: str) -> tuple[int, str]:
+    code, snippet = _request(
+        f"{BASE}/search-text",
+        method="POST",
+        body={"query": nonce, "limit": 1},
+        headers={"X-MemU-Key": key},
+    )
+    return code, snippet
+
+
 def main() -> int:
     key, key_source = _load_key()
     rows = []
@@ -133,7 +158,15 @@ def main() -> int:
 
         headers = ADD_HEADERS if ep == "add" else HEADERS
         for h in headers:
-            code, snippet, attempts, mode = _retry_call(ep, h, key)
+            if ep == "add":
+                payload, nonce = _build_add_payload()
+                value = key if h != "Authorization" else f"Bearer {key}"
+                code, snippet = _request(f"{BASE}/add", method="POST", body=payload, headers={h: value})
+                attempts, mode = 1, "json"
+            else:
+                code, snippet, attempts, mode = _retry_call(ep, h, key)
+                nonce = ""
+
             is_rl = _is_rate_limited(code, snippet)
             row = {
                 "endpoint": ep,
@@ -145,6 +178,23 @@ def main() -> int:
                 "rate_limited": is_rl,
             }
             rows.append(row)
+
+            if ep == "add" and 200 <= code < 300 and nonce:
+                v_code, v_snippet = _verify_add_visible(key, nonce)
+                rows.append(
+                    {
+                        "endpoint": "add-verify",
+                        "header": "X-MemU-Key",
+                        "mode": "json",
+                        "attempts": 1,
+                        "code": v_code,
+                        "snippet": v_snippet,
+                        "rate_limited": _is_rate_limited(v_code, v_snippet),
+                    }
+                )
+                if not (200 <= v_code < 300 and nonce in v_snippet):
+                    code = 500
+
             if 200 <= code < 300:
                 auth_ok = True
                 break

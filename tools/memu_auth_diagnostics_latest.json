@@ -5,11 +5,11 @@
   "health": {
     "public": {
       "code": 200,
-      "snippet": "{\"ok\":true,\"db\":\"ok\",\"schema\":\"ok\",\"vector\":\"ok\",\"total_memories\":285}"
+      "snippet": "{\"ok\":true,\"db\":\"ok\",\"schema\":\"ok\",\"vector\":\"ok\",\"total_memories\":301}"
     },
     "with_key": {
       "code": 200,
-      "snippet": "{\"ok\":true,\"db\":\"ok\",\"schema\":\"ok\",\"vector\":\"ok\",\"total_memories\":285}"
+      "snippet": "{\"ok\":true,\"db\":\"ok\",\"schema\":\"ok\",\"vector\":\"ok\",\"total_memories\":301}"
     }
   },
   "health_auth_ok": true,
@@ -42,7 +42,16 @@
       "mode": "json",
       "attempts": 1,
       "code": 200,
-      "snippet": "{\"ok\":true,\"id\":286}",
+      "snippet": "{\"ok\":true,\"id\":302}",
+      "rate_limited": false
+    },
+    {
+      "endpoint": "add-verify",
+      "header": "X-MemU-Key",
+      "mode": "json",
+      "attempts": 1,
+      "code": 200,
+      "snippet": "{\"ok\":true,\"results\":[{\"id\":302,\"content\":\"memu_auth_diagnostics healthcheck diag-aed407ff21\",\"metadata\":{\"agent\":\"winnie\",\"source\":\"tools/memu_auth_diagnostics.py\",\"expires\":null,\"confidence\":\"high\",\"diag_nonce\":\"diag-aed407ff21\",\"supersed",
       "rate_limited": false
     }
   ],
