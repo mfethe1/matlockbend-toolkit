@@ -1,4 +1,4 @@
-# Combined Pulse Report — 2026-02-24 12:02
+# Combined Pulse Report — 2026-02-24 12:42
 
 ---
 ## pulse_check
@@ -6,8 +6,8 @@
 ## Disk
 ✅ Root disk at 5%
 ## Memory
-Free pages: 62073
-Memory delta vs last run: 22219 pages
+Free pages: 135643
+Memory delta vs last run: 73570 pages
 ## Git
 Total uncommitted: 181 (agent-owned: 3)
 ℹ️  181 total changes (mostly non-agent files, likely Mike's WIP)
@@ -28,27 +28,32 @@ Total uncommitted: 181 (agent-owned: 3)
 - parser_mode: jobs.json
 - jobs_enabled: 25
 - jobs_running_now: 1
-- jobs_with_issues: 0
+- jobs_with_issues: 3
 - jobs_with_invalid_model_refs: 0
 - model_autofixes_applied: 0
 - delivery_target_autofixes_applied: 0
 - log_window_minutes: 180
 - gateway_embeddings_quota_errors(window): 0
-- gateway_delivery_recovery_budget_exceeded(window): 0
+- gateway_delivery_recovery_budget_exceeded(window): 2
 - gateway_telegram_chat_not_found(window): 0
 - gateway_telegram_chat_not_found_legacy_alias(window): 0
 - platform_signal_issues: 0
-- platform_signal_warnings: 0
-✅ No cron failures/stale jobs detected
+- platform_signal_warnings: 1
+## Issues
+- 947b5fa8-7cf3-46bb-8eba-b38b1e619c8d | Winnie Hourly Self-Improvement | status=ok | consecutiveErrors=0 | stale=true | neverRan=false
+- 18f800b5-c950-41e9-9f4f-53a3537d098d | memu-adoption-monitor | status=ok | consecutiveErrors=0 | stale=true | neverRan=false
+- 345e7c39-f313-4698-b0f6-b25c4eeb0edb | memu watchdog | status=ok | consecutiveErrors=0 | stale=true | neverRan=false
+## Platform Signals (Warnings)
+- ⚠️ delivery recovery budget exceeded 2 times (warn >= 1)
 
 ---
 ## memu_health_check
 
 ## Endpoint
 - Base: https://api-production-86f5.up.railway.app/api/v1/memu
-✅ Health endpoint OK (http=200, latency=156ms)
-- Latency samples(ms): 139 156 174
-✅ memU latency within target (<250ms): 156ms
+✅ Health endpoint OK (http=200, latency=254ms)
+- Latency samples(ms): 254 260 180
+⚠️  Elevated memU latency (>=250ms): 254ms
 ## Auth Contract
 ✅ Search endpoint enforces auth (http=401)
 ✅ Search-text endpoint enforces auth (http=401)
