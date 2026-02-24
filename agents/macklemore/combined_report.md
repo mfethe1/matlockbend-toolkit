@@ -1,4 +1,4 @@
-# Combined Pulse Report — 2026-02-23 20:02
+# Combined Pulse Report — 2026-02-23 21:02
 
 ---
 ## pulse_check
@@ -6,11 +6,12 @@
 ## Disk
 ✅ Root disk at 5%
 ## Memory
-Free pages: 37593
-Memory delta vs last run: 6106 pages
+Free pages: 21112
+Memory delta vs last run: -16481 pages
+⚠️  Rapid memory decline (>5000 pages since last run, free<30000)
 ## Git
-Total uncommitted: 160 (agent-owned: 6)
-⚠️  6 agent-owned files uncommitted — auto-commit candidate
+Total uncommitted: 162 (agent-owned: 4)
+ℹ️  162 total changes (mostly non-agent files, likely Mike's WIP)
 ## EDrive
 ✅ EDrive mounted
 ## Railway
@@ -32,26 +33,21 @@ Total uncommitted: 160 (agent-owned: 6)
 - jobs_with_invalid_model_refs: 0
 - model_autofixes_applied: 0
 - delivery_target_autofixes_applied: 0
-- gateway_embeddings_quota_errors(last2k): 0
-- gateway_delivery_recovery_budget_exceeded(last2k): 31
-- gateway_telegram_chat_not_found(last2k): 14
-- platform_signal_issues: 2
-## Top chat_not_found targets
-- -1005257540090: 5
-- @heartbeat: 2
+- log_window_minutes: 180
+- gateway_embeddings_quota_errors(window): 0
+- gateway_delivery_recovery_budget_exceeded(window): 2
+- gateway_telegram_chat_not_found(window): 0
+- platform_signal_issues: 0
 ✅ No cron failures/stale jobs detected
-## Platform Signals Requiring Attention
-- ⚠️ delivery recovery budget exceeded 31 times (> 20)
-- ⚠️ telegram chat_not_found 14 times (> 10)
 
 ---
 ## memu_health_check
 
 ## Endpoint
 - Base: https://api-production-86f5.up.railway.app/api/v1/memu
-✅ Health endpoint OK (http=200, latency=191ms)
-- Latency samples(ms): 175 206 191
-✅ memU latency within target (<250ms): 191ms
+✅ Health endpoint OK (http=200, latency=206ms)
+- Latency samples(ms): 249 184 206
+✅ memU latency within target (<250ms): 206ms
 ## Auth Contract
 ✅ Search endpoint enforces auth (http=401)
 ✅ Search-text endpoint enforces auth (http=401)
