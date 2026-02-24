@@ -50,17 +50,20 @@ PY
 
 echo "memu endpoint contract probes"
 MEMU_KEY="${MEMU_API_KEY:-${MEMU_SHARED_SECRET:-}}"
+if [ -z "$MEMU_KEY" ] && [ -f "$ROOT_DIR/SECRETS.md" ]; then
+  MEMU_KEY=$(python3 -c 'import re,sys; text=open(sys.argv[1],encoding="utf-8",errors="ignore").read(); m=re.search(r"(?im)^\s*[-*]\s*\*\*memu[^\n:]*key[^\n:]*:\*\*\s*`([^`]+)`", text); print((m.group(1).strip() if m else ""))' "$ROOT_DIR/SECRETS.md")
+fi
 memu_fail=0
 memu_fail_count=0
 if [ -z "$MEMU_KEY" ] && [ -f "$ROOT_DIR/tools/memu_auth_diagnostics.py" ]; then
   diag_tmp=$(mktemp)
   if MEMU_DIAG_SKIP_ADD=0 python3 "$ROOT_DIR/tools/memu_auth_diagnostics.py" > "$diag_tmp" 2>/dev/null; then
-    if python3 - <<'PY' "$diag_tmp" >/dev/null 2>&1
+    if python3 - "$diag_tmp" <<'PY' >/dev/null 2>&1
 import json,sys
 json.load(open(sys.argv[1]))
 PY
     then
-      python3 - <<'PY' "$diag_tmp"
+      python3 - "$diag_tmp" <<'PY'
 import json,sys
 j=json.load(open(sys.argv[1]))
 for r in j.get('results',[]):
@@ -73,7 +76,7 @@ for r in j.get('results',[]):
     print(f"- /api/v1/memu/{ep} post={state} code={code} header={r.get('header')}")
 print(f"memu-auth-diagnostics-ok={str(j.get('ok', False)).lower()}")
 PY
-      diag_ok=$(python3 - <<'PY' "$diag_tmp"
+      diag_ok=$(python3 - "$diag_tmp" <<'PY'
 import json,sys
 try:
     print('1' if json.load(open(sys.argv[1])).get('ok') else '0')
@@ -150,7 +153,7 @@ embed_quota_errs=$(tail -n 400 ~/.openclaw/logs/gateway.err.log 2>/dev/null | gr
 state_file="$ROOT_DIR/memory/guard-state.json"
 prev_pairing=$pairing_errs
 if [ -f "$state_file" ]; then
-  prev_pairing=$(python3 - <<'PY' "$state_file"
+  prev_pairing=$(python3 - "$state_file" <<'PY'
 import json,sys
 try:
     print(json.load(open(sys.argv[1])).get('pairing_errs',0))
@@ -162,7 +165,7 @@ fi
 delta_pairing=$((pairing_errs - prev_pairing))
 prev_mem_truncs=$mem_truncs
 if [ -f "$state_file" ]; then
-  prev_mem_truncs=$(python3 - <<'PY' "$state_file"
+  prev_mem_truncs=$(python3 - "$state_file" <<'PY'
 import json,sys
 try:
     print(json.load(open(sys.argv[1])).get('mem_truncs',0))
@@ -174,7 +177,7 @@ fi
 delta_mem_truncs=$((mem_truncs - prev_mem_truncs))
 prev_memu_fails=$memu_fail_count
 if [ -f "$state_file" ]; then
-  prev_memu_fails=$(python3 - <<'PY' "$state_file"
+  prev_memu_fails=$(python3 - "$state_file" <<'PY'
 import json,sys
 try:
     print(json.load(open(sys.argv[1])).get('memu_fail_count',0))
@@ -188,7 +191,7 @@ now_epoch=$(date +%s)
 prev_epoch=$now_epoch
 has_prev_ts=0
 if [ -f "$state_file" ]; then
-  prev_epoch=$(python3 - <<'PY' "$state_file"
+  prev_epoch=$(python3 - "$state_file" <<'PY'
 import json,sys,time
 try:
     d=json.load(open(sys.argv[1]))
@@ -197,7 +200,7 @@ except Exception:
     print(int(time.time()))
 PY
 )
-  has_prev_ts=$(python3 - <<'PY' "$state_file"
+  has_prev_ts=$(python3 - "$state_file" <<'PY'
 import json,sys
 try:
     d=json.load(open(sys.argv[1]))
@@ -213,7 +216,7 @@ pairing_rate_per_hr=$((pairing_errs * 3600 / elapsed))
 pairing_delta_rate_per_hr=$((delta_pairing * 3600 / elapsed))
 prev_embed_quota_errs=$embed_quota_errs
 if [ -f "$state_file" ]; then
-  prev_embed_quota_errs=$(python3 - <<'PY' "$state_file"
+  prev_embed_quota_errs=$(python3 - "$state_file" <<'PY'
 import json,sys
 try:
     print(json.load(open(sys.argv[1])).get('embed_quota_errs',0))
@@ -256,7 +259,7 @@ for i in 1 2 3; do
 done
 ready_json=$(tail -n 1 "$ready_tmp")
 echo "ready=$ready_json"
-readiness_eval=$(python3 - <<'PY' "$ready_tmp"
+readiness_eval=$(python3 - "$ready_tmp" <<'PY'
 import json,sys
 critical={"database","redis","jira"}
 states=[]
