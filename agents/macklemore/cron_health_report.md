@@ -1,4 +1,4 @@
-# Cron Health Check — 2026-02-23 21:02
+# Cron Health Check — 2026-02-23 21:03
 
 ## Summary
 - parser_mode: jobs.json
@@ -10,7 +10,10 @@
 - delivery_target_autofixes_applied: 0
 - log_window_minutes: 180
 - gateway_embeddings_quota_errors(window): 0
-- gateway_delivery_recovery_budget_exceeded(window): 2
+- gateway_delivery_recovery_budget_exceeded(window): 1
 - gateway_telegram_chat_not_found(window): 0
 - platform_signal_issues: 0
-✅ No cron failures/stale jobs detected
+- platform_signal_warnings: 1
+🟡 Cron jobs healthy, but platform is degraded (warning-level signals)
+## Platform Signals (Warnings)
+- ⚠️ delivery recovery budget exceeded 1 times (warn >= 1)

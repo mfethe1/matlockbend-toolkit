@@ -17,9 +17,11 @@ fi
 
 DELIVERY_BUDGET_THRESHOLD="${DELIVERY_BUDGET_THRESHOLD:-20}"
 CHAT_NOT_FOUND_THRESHOLD="${CHAT_NOT_FOUND_THRESHOLD:-10}"
+DELIVERY_BUDGET_WARN_THRESHOLD="${DELIVERY_BUDGET_WARN_THRESHOLD:-1}"
+CHAT_NOT_FOUND_WARN_THRESHOLD="${CHAT_NOT_FOUND_WARN_THRESHOLD:-1}"
 LOG_WINDOW_MINUTES="${LOG_WINDOW_MINUTES:-180}"
 
-python3 - "$CRON_FILE" "$REPORT_FILE" "$DELIVERY_BUDGET_THRESHOLD" "$CHAT_NOT_FOUND_THRESHOLD" "$LOG_WINDOW_MINUTES" <<'PY'
+python3 - "$CRON_FILE" "$REPORT_FILE" "$DELIVERY_BUDGET_THRESHOLD" "$CHAT_NOT_FOUND_THRESHOLD" "$DELIVERY_BUDGET_WARN_THRESHOLD" "$CHAT_NOT_FOUND_WARN_THRESHOLD" "$LOG_WINDOW_MINUTES" <<'PY'
 import json, re, sys, time
 from collections import Counter
 from datetime import datetime, timezone
@@ -28,7 +30,9 @@ from pathlib import Path
 cron_file, report = sys.argv[1], sys.argv[2]
 delivery_budget_threshold = int(sys.argv[3])
 chat_not_found_threshold = int(sys.argv[4])
-log_window_minutes = int(sys.argv[5])
+delivery_budget_warn_threshold = int(sys.argv[5])
+chat_not_found_warn_threshold = int(sys.argv[6])
+log_window_minutes = int(sys.argv[7])
 now = int(time.time() * 1000)
 gateway_log = Path.home() / ".openclaw" / "logs" / "gateway.err.log"
 
@@ -162,13 +166,22 @@ if gateway_log.exists():
         pass
 
 platform_signal_issues = []
+platform_signal_warnings = []
 if delivery_budget_hits > delivery_budget_threshold:
     platform_signal_issues.append(
         f"delivery recovery budget exceeded {delivery_budget_hits} times (> {delivery_budget_threshold})"
     )
+elif delivery_budget_hits >= delivery_budget_warn_threshold:
+    platform_signal_warnings.append(
+        f"delivery recovery budget exceeded {delivery_budget_hits} times (warn >= {delivery_budget_warn_threshold})"
+    )
 if telegram_chat_not_found_hits > chat_not_found_threshold:
     platform_signal_issues.append(
         f"telegram chat_not_found {telegram_chat_not_found_hits} times (> {chat_not_found_threshold})"
+    )
+elif telegram_chat_not_found_hits >= chat_not_found_warn_threshold:
+    platform_signal_warnings.append(
+        f"telegram chat_not_found {telegram_chat_not_found_hits} times (warn >= {chat_not_found_warn_threshold})"
     )
 
 with open(report, "a") as out:
@@ -185,6 +198,7 @@ with open(report, "a") as out:
     out.write(f"- gateway_delivery_recovery_budget_exceeded(window): {delivery_budget_hits}\n")
     out.write(f"- gateway_telegram_chat_not_found(window): {telegram_chat_not_found_hits}\n")
     out.write(f"- platform_signal_issues: {len(platform_signal_issues)}\n")
+    out.write(f"- platform_signal_warnings: {len(platform_signal_warnings)}\n")
 
     if chat_not_found_targets:
         out.write("## Top chat_not_found targets\n")
@@ -200,6 +214,10 @@ with open(report, "a") as out:
         out.write("## Issues\n")
         for jid, name, status, ce, stale, never_ran in issues[:20]:
             out.write(f"- {jid} | {name} | status={status} | consecutiveErrors={ce} | stale={str(stale).lower()} | neverRan={str(never_ran).lower()}\n")
+    elif platform_signal_issues:
+        out.write("🛑 Cron jobs healthy, but platform signals show hard failures\n")
+    elif platform_signal_warnings:
+        out.write("🟡 Cron jobs healthy, but platform is degraded (warning-level signals)\n")
     else:
         out.write("✅ No cron failures/stale jobs detected\n")
 
@@ -207,6 +225,11 @@ with open(report, "a") as out:
         out.write("## Platform Signals Requiring Attention\n")
         for issue in platform_signal_issues:
             out.write(f"- ⚠️ {issue}\n")
+
+    if platform_signal_warnings:
+        out.write("## Platform Signals (Warnings)\n")
+        for warning in platform_signal_warnings:
+            out.write(f"- ⚠️ {warning}\n")
 
     if model_issues:
         out.write("## Invalid Model Refs\n")
