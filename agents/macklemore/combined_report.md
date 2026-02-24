@@ -1,4 +1,4 @@
-# Combined Pulse Report — 2026-02-23 22:02
+# Combined Pulse Report — 2026-02-23 23:02
 
 ---
 ## pulse_check
@@ -6,10 +6,10 @@
 ## Disk
 ✅ Root disk at 5%
 ## Memory
-Free pages: 19476
-Memory delta vs last run: -1636 pages
+Free pages: 126429
+Memory delta vs last run: 106953 pages
 ## Git
-Total uncommitted: 153 (agent-owned: 4)
+Total uncommitted: 153 (agent-owned: 5)
 ℹ️  153 total changes (mostly non-agent files, likely Mike's WIP)
 ## EDrive
 ✅ EDrive mounted
@@ -45,13 +45,13 @@ Total uncommitted: 153 (agent-owned: 4)
 
 ## Endpoint
 - Base: https://api-production-86f5.up.railway.app/api/v1/memu
-✅ Health endpoint OK (http=200, latency=196ms)
-- Latency samples(ms): 196 194 218
-✅ memU latency within target (<250ms): 196ms
+✅ Health endpoint OK (http=200, latency=248ms)
+- Latency samples(ms): 331 235 248
+✅ memU latency within target (<250ms): 248ms
 ## Auth Contract
-⚠️  Search endpoint blocked by global rate limit (unauth+invalid probes both 429); auth contract deferred
-⚠️  Search-text endpoint skipped: global memU rate limit active; auth contract deferred
-⚠️  Add endpoint skipped: global memU rate limit active; auth contract deferred
+✅ Search endpoint enforces auth (http=401)
+✅ Search-text endpoint enforces auth (http=401)
+✅ Add endpoint enforces auth (http=401)
 ## Authenticated Roundtrip
 ℹ️  Skipped authenticated roundtrip (MEMU_SHARED_SECRET/MEMU_API_KEY not set in env)
 
@@ -59,7 +59,7 @@ Total uncommitted: 153 (agent-owned: 4)
 ## memory_audit
 
 ## Summary
-- files_scanned: 37
+- files_scanned: 38
 - expired_tags: 0
 - expiring_soon(<=3d): 0
 - low_confidence_entries: 0
