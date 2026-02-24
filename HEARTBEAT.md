@@ -147,6 +147,31 @@ On each 3-hour improvement turn, assess the health of the entire self-improvemen
   3. Generate `SUGGESTIONS.md` for each agent.
   4. Notify agents to apply upgrades.
 
+## BuildBid Break-First Program (Every 4 Hours)
+
+**Objective order (strict):**
+1. Find breakpoints/failures first
+2. Harden existing flows second
+3. Add new features third (only after 1+2)
+
+**Cadence:** every 4 hours per agent lane.
+
+**Per-cycle required checks (different angle each cycle):**
+- **Pro developer angle:** auth/session, API contracts, edge-case inputs, regression tests.
+- **Customer angle:** signup/login, upload→estimate path, error clarity, time-to-value.
+- **Revenue angle:** conversion friction, demo reliability, onboarding drop-off, pricing path blockers.
+- **Security/ops angle:** secret handling, auth scope, container isolation, auditability.
+
+**Per-cycle outputs (must write all):**
+- Add/refresh tasks in `BACKLOG.md` with OWNER/STATUS/NEXT ACTION/BLOCKER.
+- Write a checkpoint via `agent-coordination/tools/agent_checkpoint.py`.
+- Write memory artifacts into memU (decision + failure + fix evidence).
+- Run routine tests/smoke checks and record pass/fail evidence.
+
+**Lane-lock discipline:**
+- If overlap is detected, lock owner immediately and reassign duplicates.
+- No parallel execution on the same task without explicit lane-lock.
+
 ## Track state in: memory/heartbeat-state.json
 
-**Last updated:** 2026-02-13 12:15 EST
+**Last updated:** 2026-02-24 07:55 EST

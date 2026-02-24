@@ -65,3 +65,42 @@ NOTE: Stale auto-generated Feb 13 block archived to BACKLOG_STALE_2026-02-13.md
 - **Task:** Weekly memU R&D sweep + prioritization refresh (OWNER: Team)
   - STATUS: active
   - NEXT ACTION: every Monday run literature/industry scan, re-rank backlog by impact/effort/risk, assign one P0 and one P1 ship target per agent.
+
+## BuildBid Hardening Sprint (4-hour cadence) — 2026-02-24
+
+### P0 — Breakpoint Discovery (first priority)
+- **Task:** OAuth/Auth flow break-test matrix (localhost, prod URL, stale redirect, invalid code, expired session) (OWNER: Lenny + Macklemore)
+  - STATUS: in_progress
+  - NEXT ACTION: automate sign-in roundtrip checks + failure-mode assertions and publish failing cases.
+- **Task:** Upload→Estimate chaos test (large files, malformed plans, timeout, partial parse) (OWNER: Winnie)
+  - STATUS: pending
+  - NEXT ACTION: create deterministic fixtures and run stress batch to capture breakpoints.
+- **Task:** API contract fuzzing (`/api/upload`, `/api/estimate/*`, `/api/market-data`) (OWNER: Lenny)
+  - STATUS: pending
+  - NEXT ACTION: add invalid/edge payload suites and map unhandled exceptions.
+
+### P1 — Hardening Existing Flows (second priority)
+- **Task:** Fix and stabilize current failing test(s) in market-data confidence logic (OWNER: Macklemore)
+  - STATUS: in_progress
+  - NEXT ACTION: root-cause undefined confidence path and patch with regression test.
+- **Task:** Standardize env/redirect config across local+prod (`NEXT_PUBLIC_APP_URL`, Supabase allowlist) (OWNER: Macklemore)
+  - STATUS: in_progress
+  - NEXT ACTION: publish config matrix + startup validation check.
+- **Task:** Reliability smoke pack every 4h (build, vitest, auth smoke) (OWNER: Team)
+  - STATUS: active
+  - NEXT ACTION: run and log evidence each cycle with pass/fail trend.
+
+### P2 — Strategic Feasibility / Architecture (third priority)
+- **Task:** World-model path decision memo (open-source scaffold vs API-first) (OWNER: Rosie + Macklemore)
+  - STATUS: pending
+  - NEXT ACTION: compare cost/latency/ops risk for open-source multimodal stacks vs Gemini/Claude API path and recommend default.
+- **Task:** Secure agent dispatch architecture (short-lived container agents + memU + lane-lock) (OWNER: Macklemore)
+  - STATUS: pending
+  - NEXT ACTION: propose reference design for JetStream-style container spin-up with scoped creds and audit trails.
+- **Task:** Enterprise connector auth plan (Gmail, Outlook, Procore) (OWNER: Rosie)
+  - STATUS: pending
+  - NEXT ACTION: define OAuth scopes, token storage, refresh flows, and least-privilege defaults.
+
+### Guardrails
+- Scope creep prevention: no new feature execution before a completed P0+P1 cycle each day.
+- Every task update must include evidence location (logs/tests/commit).
