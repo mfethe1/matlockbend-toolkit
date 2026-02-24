@@ -80,8 +80,16 @@ def main():
             fails.append(f"cron_stuck_running:{name}:{(now_ms-int(running_at))//1000}s")
 
         # Silent-failure guard: announce jobs that keep running but never deliver.
+        # Do NOT warn on expected no-output runs (e.g., NO_REPLY monitors) reported as "not-delivered".
         delivery = j.get("delivery") or {}
-        if delivery.get("mode") == "announce" and st.get("lastRunStatus") == "ok" and st.get("lastDelivered") is False:
+        last_delivery_status = str(st.get("lastDeliveryStatus", "unknown")).lower()
+        expected_no_delivery = {"not-delivered", "no_output", "empty"}
+        if (
+            delivery.get("mode") == "announce"
+            and st.get("lastRunStatus") == "ok"
+            and st.get("lastDelivered") is False
+            and last_delivery_status not in expected_no_delivery
+        ):
             warnings.append(f"cron_no_delivery:{name}:{st.get('lastDeliveryStatus','unknown')}")
 
     try:
