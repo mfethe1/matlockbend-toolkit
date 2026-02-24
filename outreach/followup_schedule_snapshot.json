@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-02-24T20:31:22.793505+00:00",
+  "generated_at": "2026-02-24T21:31:10.863319+00:00",
   "total_sent": 5,
   "followups_due": 5,
   "followups_due_next_24h": 0,
@@ -7,11 +7,13 @@
     "3-7d": 5
   },
   "severe_overdue": 5,
-  "median_overdue_days": 5.62,
+  "median_overdue_days": 5.66,
   "oldest_due_at": "2026-02-19T05:42:03+00:00",
-  "oldest_overdue_days": 5.62,
+  "oldest_overdue_days": 5.66,
   "last_sent_at": "2026-02-16T05:42:37+00:00",
-  "send_recency_hours": 206.81,
+  "send_recency_hours": 207.81,
   "email_send_health": "stale",
-  "health": "critical"
+  "health": "critical",
+  "followup_sla_breach_rate": 1.0,
+  "required_followups_per_hour_24h_clear": 0.21
 }

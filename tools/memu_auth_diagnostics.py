@@ -20,6 +20,8 @@ MAX_RETRIES = int(os.getenv("MEMU_DIAG_MAX_RETRIES", "2"))
 RETRY_DELAY_SECONDS = float(os.getenv("MEMU_DIAG_RETRY_DELAY_SECONDS", "1.5"))
 SKIP_ADD = os.getenv("MEMU_DIAG_SKIP_ADD", "1").strip().lower() in {"1", "true", "yes"}
 DEGRADED_ON_RATE_LIMIT = os.getenv("MEMU_DIAG_DEGRADED_ON_RATE_LIMIT", "1").strip().lower() in {"1", "true", "yes"}
+AGENT_ID = os.getenv("MEMU_DIAG_AGENT_ID", "rosie").strip() or "rosie"
+NAMESPACE = os.getenv("MEMU_DIAG_NAMESPACE", "system").strip() or "system"
 PAYLOADS = {
     "search": {"query": "health", "k": 1, "limit": 1},
     "search-text": {"query": "health", "limit": 1},
@@ -135,8 +137,10 @@ def _build_add_payload() -> tuple[dict, str]:
     nonce = f"diag-{uuid.uuid4().hex[:10]}"
     payload = {
         "content": f"memu_auth_diagnostics healthcheck {nonce}",
+        "agent_id": AGENT_ID,
+        "namespace": NAMESPACE,
         "metadata": {
-            "agent": "winnie",
+            "agent": AGENT_ID,
             "source": "tools/memu_auth_diagnostics.py",
             "diag_nonce": nonce,
             "confidence": "high",

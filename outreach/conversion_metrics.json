@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-02-24T19:30:19.045044+00:00",
+  "generated_at": "2026-02-24T21:30:30.351885+00:00",
   "total": 5,
   "status_counts": {
     "SENT": 5
@@ -15,7 +15,7 @@
       "company": "MorelandConnect",
       "due_at": "2026-02-19T05:42:03+00:00",
       "age_days_overdue": 5,
-      "overdue_hours": 133.8,
+      "overdue_hours": 135.81,
       "priority": "P1",
       "urgency_score": 100.0
     },
@@ -24,7 +24,7 @@
       "company": "MorelandConnect",
       "due_at": "2026-02-19T05:42:11+00:00",
       "age_days_overdue": 5,
-      "overdue_hours": 133.8,
+      "overdue_hours": 135.81,
       "priority": "P1",
       "urgency_score": 100.0
     },
@@ -33,7 +33,7 @@
       "company": "Kingsmen Digital Ventures",
       "due_at": "2026-02-19T05:42:19+00:00",
       "age_days_overdue": 5,
-      "overdue_hours": 133.8,
+      "overdue_hours": 135.8,
       "priority": "P1",
       "urgency_score": 100.0
     },
@@ -42,7 +42,7 @@
       "company": "ClearObject",
       "due_at": "2026-02-19T05:42:28+00:00",
       "age_days_overdue": 5,
-      "overdue_hours": 133.8,
+      "overdue_hours": 135.8,
       "priority": "P1",
       "urgency_score": 100.0
     },
@@ -51,7 +51,7 @@
       "company": "Appfire",
       "due_at": "2026-02-19T05:42:37+00:00",
       "age_days_overdue": 5,
-      "overdue_hours": 133.8,
+      "overdue_hours": 135.8,
       "priority": "P1",
       "urgency_score": 100.0
     }

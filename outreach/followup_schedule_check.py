@@ -81,6 +81,9 @@ def main() -> None:
 
     oldest_due_at = min((due for _, due, _ in overdue), default=None)
     oldest_overdue_days = max((days for _, _, days in overdue), default=0.0)
+    followup_sla_breach_rate = (len(overdue) / len(rows)) if rows else 0.0
+    hours_to_clear_24h_sla = 24.0
+    required_followups_per_hour = (len(overdue) / hours_to_clear_24h_sla) if overdue else 0.0
 
     snapshot = {
         'generated_at': now.isoformat(),
@@ -96,6 +99,8 @@ def main() -> None:
         'send_recency_hours': round(send_recency_hours, 2) if send_recency_hours is not None else None,
         'email_send_health': email_send_health,
         'health': health,
+        'followup_sla_breach_rate': round(followup_sla_breach_rate, 4),
+        'required_followups_per_hour_24h_clear': round(required_followups_per_hour, 2),
     }
     SNAPSHOT.write_text(json.dumps(snapshot, indent=2) + '\n')
 
@@ -107,6 +112,8 @@ def main() -> None:
     print(f'send_recency_hours={round(send_recency_hours, 2) if send_recency_hours is not None else "none"}')
     print(f'email_send_health={email_send_health}')
     print(f'health={health}')
+    print(f'followup_sla_breach_rate={followup_sla_breach_rate:.2%}')
+    print(f'required_followups_per_hour_24h_clear={required_followups_per_hour:.2f}')
     if overdue:
         print('overdue_buckets=' + ','.join(f'{k}:{buckets[k]}' for k in ['<1d', '1-3d', '3-7d', '7d+'] if buckets.get(k, 0)))
 
