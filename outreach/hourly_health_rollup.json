@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-02-24T00:30:33.502029+00:00",
+  "generated_at": "2026-02-24T07:30:49.299311+00:00",
   "ok": true,
   "core_ok": true,
   "steps": [
@@ -34,7 +34,7 @@
     {
       "cmd": "python3 outreach/append_kpi_history.py",
       "code": 0,
-      "stdout": "wrote=outreach/kpi_history.jsonl\nhealth=AT_RISK followups_due=5 x_slot=morning",
+      "stdout": "skipped=outreach/kpi_history.jsonl reason=already_logged_this_hour",
       "stderr": "",
       "ok": true
     },
@@ -62,7 +62,7 @@
     {
       "cmd": "python3 tools/memu_auth_diagnostics.py",
       "code": 0,
-      "stdout": "{\n  \"base\": \"https://api-production-86f5.up.railway.app/api/v1/memu\",\n  \"key_source\": \"railway:variables:api\",\n  \"key_preview\": \"memu...pcCc\",\n  \"health\": {\n    \"public\": {\n      \"code\": 200,\n      \"snippet\": \"{\\\"ok\\\":true,\\\"db\\\":\\\"ok\\\",\\\"schema\\\":\\\"ok\\\",\\\"vector\\\":\\\"ok\\\",\\\"total_memories\\\":145}\"\n    },\n    \"with_key\": {\n      \"code\": 200,\n      \"snippet\": \"{\\\"ok\\\":true,\\\"db\\\":\\\"ok\\\",\\\"schema\\\":\\\"ok\\\",\\\"vector\\\":\\\"ok\\\",\\\"total_memories\\\":145}\"\n    }\n  },\n  \"ok\": true,\n  \"auth_error\": false,\n  \"rate_limited_hits\": 0,\n  \"results\": [\n    {\n      \"endpoint\": \"search\",\n      \"header\": \"X-MemU-Key\",\n      \"mode\": \"json\",\n      \"attempts\": 1,\n      \"code\": 200,\n      \"snippet\": \"{\\\"ok\\\":true,\\\"results\\\":[{\\\"id\\\":43,\\\"content\\\":\\\"Winnie memU health rotation heartbeat - Monday 2026-02-23 06:03 AM ET. Health check passed: db=ok, schema=ok, vector=ok, total_memories=42. All endpoints nominal.\\\",\\\"metadata\\\":{\\\"rotation\\\":\\\"winnie-hea\",\n      \"rate_limited\": false\n    },\n    {\n      \"endpoint\": \"search-text\",\n      \"header\": \"X-MemU-Key\",\n      \"mode\": \"json\",\n      \"attempts\": 1,\n      \"code\": 200,\n      \"snippet\": \"{\\\"ok\\\":true,\\\"results\\\":[{\\\"id\\\":131,\\\"content\\\":\\\"Winnie heartbeat - memU health rotation smoke test completed at 2026-02-23T18:03 America/Indianapolis. All endpoints nominal: health OK, db OK, schema OK, vector OK. Total memories: 130.\\\",\\\"metadata\",\n      \"rate_limited\": false\n    },\n    {\n      \"endpoint\": \"add\",\n      \"skipped\": true,\n      \"reason\": \"MEMU_DIAG_SKIP_ADD=1\"\n    }\n  ],\n  \"recommendation\": \"Auth accepted by at least one endpoint/header permutation\"\n}",
+      "stdout": "{\n  \"base\": \"https://api-production-86f5.up.railway.app/api/v1/memu\",\n  \"key_source\": \"railway:variables:api\",\n  \"key_preview\": \"memu...pcCc\",\n  \"health\": {\n    \"public\": {\n      \"code\": 200,\n      \"snippet\": \"{\\\"ok\\\":true,\\\"db\\\":\\\"ok\\\",\\\"schema\\\":\\\"ok\\\",\\\"vector\\\":\\\"ok\\\",\\\"total_memories\\\":189}\"\n    },\n    \"with_key\": {\n      \"code\": 200,\n      \"snippet\": \"{\\\"ok\\\":true,\\\"db\\\":\\\"ok\\\",\\\"schema\\\":\\\"ok\\\",\\\"vector\\\":\\\"ok\\\",\\\"total_memories\\\":189}\"\n    }\n  },\n  \"health_auth_ok\": true,\n  \"endpoint_auth_ok\": true,\n  \"ok\": true,\n  \"auth_error\": false,\n  \"rate_limited_hits\": 0,\n  \"results\": [\n    {\n      \"endpoint\": \"search\",\n      \"header\": \"X-MemU-Key\",\n      \"mode\": \"json\",\n      \"attempts\": 1,\n      \"code\": 200,\n      \"snippet\": \"{\\\"ok\\\":true,\\\"results\\\":[{\\\"id\\\":43,\\\"content\\\":\\\"Winnie memU health rotation heartbeat - Monday 2026-02-23 06:03 AM ET. Health check passed: db=ok, schema=ok, vector=ok, total_memories=42. All endpoints nominal.\\\",\\\"metadata\\\":{\\\"rotation\\\":\\\"winnie-hea\",\n      \"rate_limited\": false\n    },\n    {\n      \"endpoint\": \"search-text\",\n      \"header\": \"X-MemU-Key\",\n      \"mode\": \"json\",\n      \"attempts\": 1,\n      \"code\": 200,\n      \"snippet\": \"{\\\"ok\\\":true,\\\"results\\\":[{\\\"id\\\":131,\\\"content\\\":\\\"Winnie heartbeat - memU health rotation smoke test completed at 2026-02-23T18:03 America/Indianapolis. All endpoints nominal: health OK, db OK, schema OK, vector OK. Total memories: 130.\\\",\\\"metadata\",\n      \"rate_limited\": false\n    },\n    {\n      \"endpoint\": \"add\",\n      \"skipped\": true,\n      \"reason\": \"MEMU_DIAG_SKIP_ADD=1\"\n    }\n  ],\n  \"recommendation\": \"Auth accepted by at least one endpoint/header permutation\"\n}",
       "stderr": "",
       "ok": true
     },
@@ -76,7 +76,7 @@
     {
       "cmd": "python3 outreach/append_ops_score_history.py",
       "code": 0,
-      "stdout": "wrote=outreach/ops_score_history.jsonl\nscore=0 band=RED",
+      "stdout": "skipped=outreach/ops_score_history.jsonl reason=already_logged_this_hour",
       "stderr": "",
       "ok": true
     },
@@ -92,6 +92,9 @@
     "health": "AT_RISK",
     "pipeline_risk": "HIGH",
     "followups_due": 5,
+    "severe_overdue": 5,
+    "send_recency_hours": 193.8,
+    "email_send_health": "stale",
     "reply_rate": 0.0,
     "trend": "flat",
     "high_risk_ratio": 1.0,

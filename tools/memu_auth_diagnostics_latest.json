@@ -1,22 +1,22 @@
 {
   "base": "https://api-production-86f5.up.railway.app/api/v1/memu",
-  "key_source": "env:MEMU_API_KEY|MEMU_SHARED_SECRET",
+  "key_source": "railway:variables:api",
   "key_preview": "memu...pcCc",
   "health": {
     "public": {
       "code": 200,
-      "snippet": "{\"ok\":true,\"db\":\"ok\",\"schema\":\"ok\",\"vector\":\"ok\",\"total_memories\":171}"
+      "snippet": "{\"ok\":true,\"db\":\"ok\",\"schema\":\"ok\",\"vector\":\"ok\",\"total_memories\":189}"
     },
     "with_key": {
       "code": 200,
-      "snippet": "{\"ok\":true,\"db\":\"ok\",\"schema\":\"ok\",\"vector\":\"ok\",\"total_memories\":171}"
+      "snippet": "{\"ok\":true,\"db\":\"ok\",\"schema\":\"ok\",\"vector\":\"ok\",\"total_memories\":189}"
     }
   },
   "health_auth_ok": true,
   "endpoint_auth_ok": true,
   "ok": true,
   "auth_error": false,
-  "rate_limited_hits": 1,
+  "rate_limited_hits": 0,
   "results": [
     {
       "endpoint": "search",
@@ -31,16 +31,16 @@
       "endpoint": "search-text",
       "header": "X-MemU-Key",
       "mode": "json",
-      "attempts": 2,
-      "code": 429,
-      "snippet": "{\"error\":{\"code\":\"rate_limit_exceeded\",\"message\":\"Rate limit exceeded. Please try again later.\",\"details\":{},\"request_id\":\"75b01c18-e0c0-47d6-bbad-694eb971caef\",\"timestamp\":\"2026-02-24T04:33:09.444280+00:00\",\"help_url\":\"https://docs.jiraflo",
-      "rate_limited": true
+      "attempts": 1,
+      "code": 200,
+      "snippet": "{\"ok\":true,\"results\":[{\"id\":131,\"content\":\"Winnie heartbeat - memU health rotation smoke test completed at 2026-02-23T18:03 America/Indianapolis. All endpoints nominal: health OK, db OK, schema OK, vector OK. Total memories: 130.\",\"metadata",
+      "rate_limited": false
     },
     {
       "endpoint": "add",
       "skipped": true,
-      "reason": "degraded_after_rate_limit"
+      "reason": "MEMU_DIAG_SKIP_ADD=1"
     }
   ],
-  "recommendation": "Auth accepted; endpoint probing hit upstream rate limits\u2014use retries/backoff or investigate embedding provider quotas"
+  "recommendation": "Auth accepted by at least one endpoint/header permutation"
 }

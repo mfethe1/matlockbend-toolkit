@@ -1,10 +1,13 @@
 # Hourly Outreach Health Rollup
-- Generated: 2026-02-24T00:30:33.502029+00:00
+- Generated: 2026-02-24T07:30:49.299311+00:00
 - Status: OK
 - Core pipeline ok: True
 - Outreach health: AT_RISK
 - Pipeline risk: HIGH
 - Follow-ups due: 5
+- Severe overdue follow-ups: 5
+- Send recency hours: 193.8
+- Email send health: stale
 - Reply rate: 0.0
 - Trend: flat
 - High-risk ratio: 1.0

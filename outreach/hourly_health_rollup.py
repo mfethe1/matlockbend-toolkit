@@ -60,6 +60,8 @@ def main() -> None:
     ops = json.loads(ops_path.read_text()) if ops_path.exists() else {}
     ops_trend_path = ROOT / 'outreach' / 'ops_score_trend.json'
     ops_trend = json.loads(ops_trend_path.read_text()) if ops_trend_path.exists() else {}
+    followup_path = ROOT / 'outreach' / 'followup_schedule_snapshot.json'
+    followup = json.loads(followup_path.read_text()) if followup_path.exists() else {}
 
     payload = {
         'generated_at': datetime.now(timezone.utc).isoformat(),
@@ -70,6 +72,9 @@ def main() -> None:
             'health': outreach.get('health', 'unknown'),
             'pipeline_risk': outreach.get('pipeline_risk', 'unknown'),
             'followups_due': outreach.get('followups_due', None),
+            'severe_overdue': followup.get('severe_overdue', None),
+            'send_recency_hours': followup.get('send_recency_hours', None),
+            'email_send_health': followup.get('email_send_health', 'unknown'),
             'reply_rate': outreach.get('reply_rate', None),
             'trend': trend.get('trend', 'unknown'),
             'high_risk_ratio': trend.get('high_risk_ratio', None),
@@ -95,6 +100,9 @@ def main() -> None:
         f"- Outreach health: {payload['summary']['health']}",
         f"- Pipeline risk: {payload['summary']['pipeline_risk']}",
         f"- Follow-ups due: {payload['summary']['followups_due']}",
+        f"- Severe overdue follow-ups: {payload['summary']['severe_overdue']}",
+        f"- Send recency hours: {payload['summary']['send_recency_hours']}",
+        f"- Email send health: {payload['summary']['email_send_health']}",
         f"- Reply rate: {payload['summary']['reply_rate']}",
         f"- Trend: {payload['summary']['trend']}",
         f"- High-risk ratio: {payload['summary']['high_risk_ratio']}",
