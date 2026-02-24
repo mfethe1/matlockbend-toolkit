@@ -247,7 +247,7 @@ if [ -n "$MEMU_AUTH_KEY" ]; then
   add_body=""
   search_body=""
 
-  auth_modes=("x-memu-key")
+  auth_modes=("x-memu-key" "x-api-key" "bearer")
   auth_mode_used=""
   roundtrip_rate_limited=0
 
@@ -275,7 +275,7 @@ if [ -n "$MEMU_AUTH_KEY" ]; then
   elif [ "$roundtrip_rate_limited" = "1" ]; then
     echo "⚠️  Authenticated roundtrip deferred by upstream rate limiting (add_http=$add_code, search_http=$search_code)" >> "$REPORT_FILE"
   else
-    echo "⚠️  Authenticated roundtrip failed (add_http=$add_code, search_http=$search_code, auth_mode_tried=x-memu-key,x-api-key,bearer)" >> "$REPORT_FILE"
+    echo "⚠️  Authenticated roundtrip failed (add_http=$add_code, search_http=$search_code, auth_modes_tried=${auth_modes[*]})" >> "$REPORT_FILE"
   fi
 else
   echo "ℹ️  Skipped authenticated roundtrip (MEMU_SHARED_SECRET/MEMU_API_KEY not set in env)" >> "$REPORT_FILE"
