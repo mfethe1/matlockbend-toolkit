@@ -288,6 +288,129 @@
       "count": 1,
       "expiresAt": "2026-03-02T15:28:00-05:00",
       "notes": "ConsecutiveErrors=3 at 15:28 EDT from cron list; lastError=cron job execution timed out."
+    },
+    {
+      "id": "gateway-node-mismatch-nvm",
+      "title": "Gateway running via NVM Node; openclaw doctor --repair recommended",
+      "severity": "critical",
+      "status": "open",
+      "firstSeen": "2026-02-24T08:00:00-05:00",
+      "lastSeen": "2026-02-24T08:00:00-05:00",
+      "count": 1,
+      "expiresAt": "2026-03-03T08:00:00-05:00",
+      "notes": "Causing ERR_MODULE_NOT_FOUND in cron jobs. Michael needs to run repair."
+    },
+    {
+      "id": "critical-cron-disabled-timeout",
+      "title": "4 critical crons disabled (Evening Commit, Memory Sweepers)",
+      "severity": "critical",
+      "status": "open",
+      "firstSeen": "2026-02-24T08:00:00-05:00",
+      "lastSeen": "2026-02-24T08:00:00-05:00",
+      "count": 1,
+      "expiresAt": "2026-03-03T08:00:00-05:00",
+      "notes": "Evening Commit, Macklemore/Winnie/Lenny sweepers disabled due to timeout/module errors."
+    },
+    {
+      "id": "buildbid-share-token-migration-pending",
+      "fingerprint": "676772bc3cb2aa42",
+      "title": "BuildBid share_token DB migration still not applied",
+      "severity": "high",
+      "firstSeen": "2026-02-24T10:30:00-05:00",
+      "lastSeen": "2026-02-24T10:30:00-05:00",
+      "count": 1,
+      "expiresAt": "2026-03-03T10:30:00-05:00",
+      "description": "Open items list says Supabase migration for share_token column is still not applied and app is using ID-based fallback."
+    },
+    {
+      "id": "buildbid-3d-viewer-deploy-verification-pending",
+      "fingerprint": "f5d691bb84e65bef",
+      "title": "BuildBid 3D viewer deployment verification pending",
+      "severity": "medium",
+      "firstSeen": "2026-02-24T10:30:00-05:00",
+      "lastSeen": "2026-02-24T10:30:00-05:00",
+      "count": 1,
+      "expiresAt": "2026-03-03T10:30:00-05:00",
+      "description": "3D viewer deploy was in progress with explicit note that verification is still needed after Railway build."
+    },
+    {
+      "id": "buildbid-client-email-pending-approval",
+      "fingerprint": "e3d698c406e9255f",
+      "title": "Client delivery email to Justin still pending approval",
+      "severity": "medium",
+      "firstSeen": "2026-02-24T10:30:00-05:00",
+      "lastSeen": "2026-02-24T10:30:00-05:00",
+      "count": 1,
+      "expiresAt": "2026-03-03T10:30:00-05:00",
+      "description": "Session notes indicate email to Justin is blocked pending Michael approval, with no completion evidence in later logs."
+    },
+    {
+      "id": "nats-session-publish-integration-pending",
+      "fingerprint": "9e6d86d90694e23f",
+      "title": "memU/NATS normal agent sessions still not publishing events",
+      "severity": "high",
+      "firstSeen": "2026-02-24T10:30:00-05:00",
+      "lastSeen": "2026-02-24T10:30:00-05:00",
+      "count": 1,
+      "expiresAt": "2026-03-03T10:30:00-05:00",
+      "description": "Multiple entries mark session publishing integration as highest-priority pending item; only test-path publishing is confirmed."
+    },
+    {
+      "id": "nats-lane-lock-prod-path-pending",
+      "fingerprint": "ff4ee09611115bc7",
+      "title": "Lane-lock wrappers not yet activated in production task path",
+      "severity": "high",
+      "firstSeen": "2026-02-24T10:30:00-05:00",
+      "lastSeen": "2026-02-24T10:30:00-05:00",
+      "count": 1,
+      "expiresAt": "2026-03-03T10:30:00-05:00",
+      "description": "Lane locks exist in smoke path but are explicitly noted as not adopted in regular production execution path."
+    },
+    {
+      "id": "nats-cross-node-replication-pending",
+      "fingerprint": "582d12f412317302",
+      "title": "Cross-node NATS stream replication not configured",
+      "severity": "high",
+      "firstSeen": "2026-02-24T10:30:00-05:00",
+      "lastSeen": "2026-02-24T10:30:00-05:00",
+      "count": 1,
+      "expiresAt": "2026-03-03T10:30:00-05:00",
+      "description": "Notes state local and Railway JetStream instances are still independent with no native replication configured."
+    },
+    {
+      "id": "edrive-canonical-docs-mismatch",
+      "fingerprint": "a7b8c9d0e1f2g3h4",
+      "title": "Edrive canonical documentation mismatch (Winnie-specific copies)",
+      "severity": "medium",
+      "firstSeen": "2026-02-24T12:35:00-05:00",
+      "lastSeen": "2026-02-24T13:45:00-05:00",
+      "count": 2,
+      "expiresAt": "2026-03-03T12:35:00-05:00",
+      "description": "Shared SOUL.md and HEARTBEAT.md on Edrive were Winnie-specific copies. Lenny established AGENTS.md and SOUL-<agent>.md naming today.",
+      "status": "resolved",
+      "resolution": "Created AGENTS.md on Edrive as canonical contract and established SOUL-<agent>.md convention."
+    },
+    {
+      "id": "efi-partition-space-low",
+      "fingerprint": "i5j6k7l8m9n0o1p2",
+      "title": "EFI partition space low (98% full)",
+      "severity": "low",
+      "firstSeen": "2026-02-24T12:35:00-05:00",
+      "lastSeen": "2026-02-24T12:35:00-05:00",
+      "count": 1,
+      "expiresAt": "2026-03-03T12:35:00-05:00",
+      "description": "EFI partition (efivarfs) is at 98% (160K total, 4K free). Known condition but needs monitoring."
+    },
+    {
+      "id": "vitest-husky-dev-server-dependency",
+      "fingerprint": "q3r4s5t6u7v8w9x0",
+      "title": "Vitest Husky hook requires live dev server",
+      "severity": "low",
+      "firstSeen": "2026-02-24T12:35:00-05:00",
+      "lastSeen": "2026-02-24T12:35:00-05:00",
+      "count": 1,
+      "expiresAt": "2026-03-03T12:35:00-05:00",
+      "description": "Pre-commit Husky hook needs a live dev server for vitest related --run, causing integration test failures when offline."
     }
   ]
 }

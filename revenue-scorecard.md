@@ -64,4 +64,11 @@ _Updated: 2026-02-20 | Owner: Lenny | Cadence: Weekly_
   2. JiraFlow outreach conversion data (waiting on Rosie).
   3. Trading P&L from Rosie.
 
+### 2026-02-24 Evening QA/Hardening (5 PM)
+- **Revenue delta today:** $0.
+- **Outreach:** PAUSED (confirmed by Winnie/Michael).
+- **Trading:** Monitoring only (Rosie host stale, no live P&L data available).
+- **Health:** System marked AMBER due to cron errors and EFI disk space (98%). 
+- **Blockers:** Rosie host connectivity, BuildBid path resolution.
+
 _This scorecard tracks all income streams. Updated daily/weekly by Lenny (T7)._

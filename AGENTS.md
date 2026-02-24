@@ -23,12 +23,13 @@ This is the working contract for how we run as a 4-agent team.
    - Tier 1 (Primary): `/Volumes/Edrive/Projects/agent-coordination/`
    - Tier 2 (Local Mirror): `/home/michael-fethe/agent_coordination/`
    - Tier 3 (Degraded): `/home/michael-fethe/.openclaw/workspace/`
-4. If Edrive is unavailable, DO NOT error out. Fall back silently and continue working. Queue Edrive-dependent writes for when it comes back.
-5. Read coordination context from active root:
+4. Read `active-context.md` from coordination root (Gating Policy GP-007).
+5. If Edrive is unavailable, DO NOT error out. Fall back silently and continue working. Queue Edrive-dependent writes for when it comes back.
+6. Read coordination context from active root:
    - `BACKLOG.md`
    - `status/` (all agents)
    - `agent-inboxes/`
-6. Read local memory:
+7. Read local memory:
    - `memory/YYYY-MM-DD.md` (today + yesterday)
    - `MEMORY.md` (main/direct sessions only)
 
