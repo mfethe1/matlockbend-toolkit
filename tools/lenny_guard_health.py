@@ -21,9 +21,20 @@ def sh(cmd: list[str]) -> str:
 
 
 def load_memu_key() -> str:
-    env_key = (os.getenv("MEMU_API_KEY") or "").strip()
+    env_key = (os.getenv("MEMU_API_KEY") or os.getenv("MEMU_SHARED_SECRET") or "").strip()
     if env_key:
         return env_key
+    for candidate in (WORKDIR / "secrets" / "memu.env", Path.home() / ".config" / "memu.env"):
+        try:
+            if candidate.exists():
+                for line in candidate.read_text().splitlines():
+                    if line.startswith("MEMU_API_KEY=") or line.startswith("MEMU_SHARED_SECRET="):
+                        _, value = line.split("=", 1)
+                        value = value.strip().strip('"').strip("'")
+                        if value:
+                            return value
+        except Exception:
+            pass
     try:
         data = json.loads(sh(["railway", "variables", "--service", "api", "--json"]))
         return (data.get("MEMU_API_KEY") or data.get("MEMU_SHARED_SECRET") or "").strip()
