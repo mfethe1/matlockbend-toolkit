@@ -19,6 +19,9 @@ from urllib import request, error
 BASE = os.getenv("MEMU_BASE_URL", "https://api-production-86f5.up.railway.app").rstrip("/")
 MAX_MISSED_SECONDS = int(os.getenv("CRON_MAX_MISSED_SECONDS", str(2 * 3600)))
 MAX_STUCK_RUNNING_SECONDS = int(os.getenv("CRON_MAX_RUNNING_SECONDS", "1800"))
+NONCRITICAL_DEGRADED = {
+    x.strip() for x in os.getenv("BACKEND_NONCRITICAL_DEGRADED", "worker").split(",") if x.strip()
+}
 
 
 def run(cmd):
@@ -99,7 +102,11 @@ def main():
         checks = ready.get("checks", {})
         for service, svc_status in checks.items():
             if svc_status == "degraded":
+                if service in NONCRITICAL_DEGRADED:
+                    continue
                 warnings.append(f"backend_degraded:{service}")
+            elif svc_status not in ("healthy", "unknown"):
+                warnings.append(f"backend_status:{service}:{svc_status}")
     except Exception as e:
         fails.append(f"backend_error:{e}")
 
