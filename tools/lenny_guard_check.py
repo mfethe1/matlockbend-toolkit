@@ -150,13 +150,14 @@ def check_memu(max_attempts: int = 3) -> tuple[list[str], list[str]]:
     return failures, warnings
 
 
-def scan_gateway_errors() -> list[str]:
-    """Return only *new* interesting gateway errors since last check.
+def scan_gateway_errors() -> tuple[list[str], list[str]]:
+    """Return only *new* gateway signals since last check.
 
-    Prevents stale historical errors from repeatedly triggering warnings.
+    - warnings: noisy/transient issues to watch
+    - failures: actionable config/runtime breakages to fix now
     """
     if not GATEWAY_ERR_LOG.exists():
-        return []
+        return [], []
 
     state = _load_state()
     last_size = int(state.get("gateway_err_last_size", 0) or 0)
@@ -166,14 +167,17 @@ def scan_gateway_errors() -> list[str]:
     start = 0 if current_size < last_size else last_size
     with GATEWAY_ERR_LOG.open("r", errors="ignore") as f:
         f.seek(start)
-        new_text = f.read()
+        new_text = f.read().lower()
 
-    markers = ["chat not found", "group chat was upgraded", "insufficient_quota"]
-    interesting = [f"gateway:{m}" for m in markers if m in new_text]
+    warning_markers = ["chat not found", "group chat was upgraded", "insufficient_quota"]
+    failure_markers = ["config invalid", "invalid config at", "config reload skipped (invalid config)"]
+
+    warnings = [f"gateway:{m}" for m in warning_markers if m in new_text]
+    failures = [f"gateway:{m}" for m in failure_markers if m in new_text]
 
     state["gateway_err_last_size"] = current_size
     _save_state(state)
-    return interesting
+    return failures, warnings
 
 
 def main() -> int:
@@ -183,7 +187,9 @@ def main() -> int:
     failures += ready_failures
     memu_failures, memu_warnings = check_memu()
     failures += memu_failures
-    warnings = ready_warnings + memu_warnings + scan_gateway_errors()
+    gateway_failures, gateway_warnings = scan_gateway_errors()
+    failures += gateway_failures
+    warnings = ready_warnings + memu_warnings + gateway_warnings
 
     payload = {
         "ts": datetime.now(timezone.utc).isoformat(),
