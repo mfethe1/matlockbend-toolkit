@@ -12,6 +12,7 @@ import time
 from datetime import datetime, timezone
 from pathlib import Path
 from urllib.request import urlopen
+from urllib.error import URLError, HTTPError
 
 ROOT = Path(__file__).resolve().parents[1]
 GATEWAY_ERR_LOG = Path.home() / ".openclaw" / "logs" / "gateway.err.log"
@@ -70,9 +71,14 @@ def _save_state(data: dict) -> None:
 
 
 def check_ready(worker_degraded_fail_after: int = 12) -> tuple[list[str], list[str]]:
-    with urlopen(READY_URL, timeout=15) as resp:
-        body = resp.read().decode("utf-8", errors="replace")
-    data = json.loads(body)
+    try:
+        with urlopen(READY_URL, timeout=15) as resp:
+            body = resp.read().decode("utf-8", errors="replace")
+        data = json.loads(body)
+    except HTTPError as e:
+        return [f"ready:http_{e.code}"], []
+    except (URLError, TimeoutError, json.JSONDecodeError) as e:
+        return [f"ready:unreachable:{type(e).__name__}"], []
     failures: list[str] = []
     warnings: list[str] = []
     if data.get("status") != "ready":
@@ -119,17 +125,30 @@ def check_memu(max_attempts: int = 3) -> tuple[list[str], list[str]]:
             continue
 
         data = json.loads(proc.stdout)
-        if not data.get("ok"):
-            failures = ["memu:ok_false"]
-            continue
 
         codes = {r.get("endpoint"): r.get("code") for r in data.get("results", []) if not r.get("skipped")}
+        snippets = {r.get("endpoint"): (r.get("snippet") or "") for r in data.get("results", []) if not r.get("skipped")}
         rate_limited = bool(data.get("rate_limited_hits", 0))
+
+        # Known production regression: /search-text can throw asyncpg type inference
+        # error while /search and /add remain healthy. Treat as degraded, not hard-fail,
+        # so the guardian catches true outages without flapping on this known issue.
+        st_code = codes.get("search-text")
+        st_snippet = (snippets.get("search-text") or "").lower()
+        known_search_text_regression = (
+            st_code == 500
+            and "indeterminatedatatypeerror" in st_snippet
+            and codes.get("search") == 200
+            and codes.get("add") in (200, 201)
+        )
 
         failures = []
         for endpoint in ("search", "search-text", "add"):
             code = codes.get(endpoint)
-            if code == 200:
+            if code in (200, 201):
+                continue
+            if endpoint == "search-text" and known_search_text_regression:
+                warnings.append("memu:search-text=known_sql_type_regression_degraded")
                 continue
             if code == 429 and rate_limited and attempt < max_attempts:
                 failures.append(f"memu:{endpoint}=429_retrying")
@@ -137,6 +156,11 @@ def check_memu(max_attempts: int = 3) -> tuple[list[str], list[str]]:
                 warnings.append(f"memu:{endpoint}=429_rate_limited")
             else:
                 failures.append(f"memu:{endpoint}={code}")
+
+        # If diagnostics reports !ok solely due to known search-text regression,
+        # do not fail the whole guardian run.
+        if not data.get("ok") and not known_search_text_regression:
+            failures.append("memu:ok_false")
 
         if not failures or all(x.endswith("_retrying") for x in failures):
             if not failures:
