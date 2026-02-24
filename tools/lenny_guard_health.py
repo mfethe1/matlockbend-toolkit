@@ -57,6 +57,19 @@ def schedule_interval_seconds(schedule: dict) -> int | None:
     return None
 
 
+def parse_ready_nonhealthy(body: str) -> list[dict]:
+    findings: list[dict] = []
+    try:
+        payload = json.loads(body)
+        checks = payload.get("checks", {}) if isinstance(payload, dict) else {}
+        for name, status in checks.items():
+            if status != "healthy":
+                findings.append({"service": name, "status": status})
+    except Exception:
+        findings.append({"service": "ready_payload", "status": "unparseable"})
+    return findings
+
+
 def main() -> int:
     now_ms = int(time.time() * 1000)
 
@@ -75,6 +88,7 @@ def main() -> int:
             stale.append({"name": j.get("name"), "lagMin": round((now_ms - last) / 60000, 1)})
 
     ready_code, ready_body = http_get(READY_URL)
+    ready_nonhealthy = parse_ready_nonhealthy(ready_body)
     memu_key = load_memu_key()
     memu_headers = {"X-MemU-Key": memu_key} if memu_key else {}
     memu_checks = {
@@ -98,7 +112,7 @@ def main() -> int:
 
     report = {
         "cron": {"jobs": len(jobs), "unhealthy": unhealthy, "stale": stale},
-        "ready": {"code": ready_code, "body": ready_body},
+        "ready": {"code": ready_code, "body": ready_body, "nonhealthy_checks": ready_nonhealthy},
         "memu": {k: {"code": v[0], "snippet": v[1]} for k, v in memu_checks.items()},
         "gateway_warn_matches": len(new_gate_errs),
     }
