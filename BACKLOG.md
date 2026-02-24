@@ -167,3 +167,33 @@ NOTE: Stale auto-generated Feb 13 block archived to BACKLOG_STALE_2026-02-13.md
 ### Guardrails
 - Scope creep prevention: no new feature execution before a completed P0+P1 cycle each day.
 - Every task update must include evidence location (logs/tests/commit).
+
+## BuildBid Integration Gaps (from Dialogica attachments) — 2026-02-24
+
+- **Task:** Implement strict action policy engine (read vs draft-write vs approved-write) across all external tools (OWNER: Lenny)
+  - STATUS: pending
+  - NEXT ACTION: enforce “draft-only by default” + step-up approvals for email/financial/system writes.
+
+- **Task:** Canonical construction data model v1 (Project/BidPackage/WBS/CostCode/EstimateVersion/CO) (OWNER: Macklemore)
+  - STATUS: pending
+  - NEXT ACTION: publish schema + mapping rules for Procore/Excel/Sage/Bluebeam.
+
+- **Task:** Build “Estimate Factory” orchestration flow (OWNER: Winnie)
+  - STATUS: pending
+  - NEXT ACTION: intake docs -> scope matrix -> Bluebeam import -> Excel estimate draft -> QA packet.
+
+- **Task:** Build “CO Factory” orchestration flow (OWNER: Rosie)
+  - STATUS: pending
+  - NEXT ACTION: webhook/email intake -> change classification -> draft Procore CO + backup package.
+
+- **Task:** Connector abstraction package for repeatable GC licensing (OWNER: Macklemore)
+  - STATUS: pending
+  - NEXT ACTION: define MCP-style tool contracts for Outlook/SharePoint/Excel/Procore/Sage/Bluebeam.
+
+- **Task:** Cost/usage metering + token markup billing hooks per tenant (OWNER: Rosie + Macklemore)
+  - STATUS: pending
+  - NEXT ACTION: add usage ledger and pricing policy (pass-through + configurable markup).
+
+- **Task:** Golden-set regression suite (golden bids + golden COs) with drift alarms (OWNER: Lenny)
+  - STATUS: pending
+  - NEXT ACTION: seed baseline fixtures and run nightly compare across key outputs.
