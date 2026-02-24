@@ -1,15 +1,14 @@
 {
-  "worker_degraded_streak": 0,
+  "worker_degraded_streak": 2,
   "last_ready_checks": {
     "database": "healthy",
     "redis": "healthy",
+    "worker": "degraded",
     "jira": "healthy",
     "github": "unknown",
     "anthropic": "healthy",
-    "stripe": "healthy",
-    "worker": "healthy",
-    "memu": "unhealthy"
+    "stripe": "healthy"
   },
-  "last_checked_at": "2026-02-24T15:46:11.949870+00:00",
-  "gateway_err_last_size": 3459106
+  "last_checked_at": "2026-02-24T20:46:04.633148+00:00",
+  "gateway_err_last_size": 3760501
 }

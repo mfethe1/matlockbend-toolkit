@@ -1,4 +1,4 @@
-# Combined Pulse Report — 2026-02-24 15:05
+# Combined Pulse Report — 2026-02-24 16:02
 
 ---
 ## pulse_check
@@ -6,8 +6,8 @@
 ## Disk
 ✅ Root disk at 5%
 ## Memory
-Free pages: 45811
-Memory delta vs last run: 5405 pages
+Free pages: 185775
+Memory delta vs last run: 139964 pages
 ## Git
 Total uncommitted: 171 (agent-owned: 4)
 ℹ️  171 total changes (mostly non-agent files, likely Mike's WIP)
@@ -26,15 +26,15 @@ Total uncommitted: 171 (agent-owned: 4)
 
 ## Summary
 - parser_mode: jobs.json
-- jobs_enabled: 27
-- jobs_running_now: 2
+- jobs_enabled: 29
+- jobs_running_now: 1
 - jobs_with_issues: 0
 - jobs_with_invalid_model_refs: 0
 - model_autofixes_applied: 0
 - delivery_target_autofixes_applied: 0
 - log_window_minutes: 180
 - gateway_embeddings_quota_errors(window): 0
-- gateway_delivery_recovery_budget_exceeded(window_lines): 3
+- gateway_delivery_recovery_budget_exceeded(window_lines): 1
 - gateway_delivery_recovery_budget_exceeded(window_unique_runs): 1
 - gateway_telegram_chat_not_found(window): 0
 - gateway_telegram_chat_not_found_legacy_alias(window): 0
@@ -42,17 +42,17 @@ Total uncommitted: 171 (agent-owned: 4)
 - platform_signal_warnings: 1
 🟡 Cron jobs healthy, but platform is degraded (warning-level signals)
 ## Platform Signals (Warnings)
-- ⚠️ delivery recovery budget exceeded across 1 runs (warn >= 1); log lines=3
+- ⚠️ delivery recovery budget exceeded across 1 runs (warn >= 1); log lines=1
 
 ---
 ## memu_health_check
 
 ## Endpoint
 - Base: https://api-production-86f5.up.railway.app/api/v1/memu
-✅ Health endpoint OK (http=200, latency=178ms)
-- Latency samples(ms): 203 148 206 178 153
-- p95 latency(ms): 206
-✅ memU latency within target (<250ms median+p95): median=178ms, p95=206ms
+✅ Health endpoint OK (http=200, latency=208ms)
+- Latency samples(ms): 168 264 208 212 170
+- p95 latency(ms): 264
+⚠️  Elevated memU latency (median=208ms, p95=264ms)
 ## Auth Contract
 ✅ Search endpoint enforces auth (http=401)
 ✅ Search-text endpoint enforces auth (http=401)
