@@ -1,4 +1,4 @@
-# Combined Pulse Report — 2026-02-24 01:02
+# Combined Pulse Report — 2026-02-24 02:02
 
 ---
 ## pulse_check
@@ -6,27 +6,11 @@
 ## Disk
 ✅ Root disk at 5%
 ## Memory
-Free pages: 5735
-Memory delta vs last run: -120694 pages
-⚠️  Severe memory drop (>100000 pages since last run)
-### Top Memory Processes
-- 86166 /Users/mfethe/.o  9.1 2291552
-- 11721 openclaw-gateway  4.0 1018576
--  1755 opencode          2.4 609440
--   638 /Applications/Go  1.8 452736
-- 14741 openclaw-node     1.6 395856
-- 74824 /Applications/Go  1.5 377440
-⚠️  Low free pages (<10000) — memory pressure risk
-### Top Memory Processes
-- 86166 /Users/mfethe/.o  9.1 2291552
-- 11721 openclaw-gateway  4.0 1018576
--  1755 opencode          2.4 609440
--   638 /Applications/Go  1.8 452736
-- 14741 openclaw-node     1.6 395856
-- 74824 /Applications/Go  1.5 377440
+Free pages: 17039
+Memory delta vs last run: 11304 pages
 ## Git
-Total uncommitted: 155 (agent-owned: 6)
-⚠️  6 agent-owned files uncommitted — auto-commit candidate
+Total uncommitted: 153 (agent-owned: 3)
+ℹ️  153 total changes (mostly non-agent files, likely Mike's WIP)
 ## EDrive
 ✅ EDrive mounted
 ## Railway
@@ -63,9 +47,9 @@ Total uncommitted: 155 (agent-owned: 6)
 
 ## Endpoint
 - Base: https://api-production-86f5.up.railway.app/api/v1/memu
-✅ Health endpoint OK (http=200, latency=180ms)
-- Latency samples(ms): 170 181 180
-✅ memU latency within target (<250ms): 180ms
+✅ Health endpoint OK (http=200, latency=200ms)
+- Latency samples(ms): 200 203 139
+✅ memU latency within target (<250ms): 200ms
 ## Auth Contract
 ✅ Search endpoint enforces auth (http=401)
 ✅ Search-text endpoint enforces auth (http=401)
