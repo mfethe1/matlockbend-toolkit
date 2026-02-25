@@ -60,9 +60,9 @@ NOTE: Stale auto-generated Feb 13 block archived to BACKLOG_STALE_2026-02-13.md
 ### P1 — Memory Quality (next)
 - **Task:** Implement staleness controls (`confidence`, `supersedes`, `expires`) at API validation layer (OWNER: Macklemore)
   - STATUS: in_progress
-  - NEXT ACTION: wire retrieval-side policy to downrank/skip expired + superseded records and extend API contract docs to include `metadata.quality` schema examples.
+  - NEXT ACTION: extend API contract docs/README with retrieval safety semantics (`source=untrusted` exclusion + `metadata.quality` examples) and publish before/after stale-hit-rate sample from auth guard traces.
   - BLOCKER: none
-  - EVIDENCE: commit `65c1bb7` (`memu/models.py`, `memu/api.py`, `tests/test_memory_quality_tags_validation.py`); validation proof `PYTHONPATH=. pytest -q tests/test_memory_quality_tags_validation.py tests/test_search_text_contract.py` => 6 passed.
+  - EVIDENCE: commit `65c1bb7` (`memu/models.py`, `memu/api.py`, `tests/test_memory_quality_tags_validation.py`) added write-time validation; commit `511937c` (`memu/api.py`, `tests/test_retrieval_safety_policy.py`) enforces retrieval-side filtering for untrusted/expired/superseded rows + low-confidence downrank in `/search` and `/search-text`; validation proof `pytest -q tests/test_retrieval_safety_policy.py tests/test_memory_quality_tags_validation.py tests/test_search_text_contract.py` => 8 passed.
 - **Task:** Add contradiction/staleness detector pass for high-impact memories (OWNER: Rosie)
   - STATUS: pending
   - NEXT ACTION: run daily job that flags conflicting active directives and expired entries for review.
@@ -620,9 +620,11 @@ Execution rule: no task moves to done without commit + test output + evidence ar
   - EVIDENCE BASIS: recurring blockers in active lanes show missing `TEST_SESSION_COOKIE` and `BACKUP_PASSPHRASE` failures.
 
 - **Task:** BuildBid callback loopback redirect hard gate (OWNER: Macklemore)
-  - STATUS: pending
-  - NEXT ACTION: add deterministic redirect-host assertion script and fail cron/CI when prod callback returns loopback hosts.
-  - EVIDENCE BASIS: latest callback probe still reports `Location: https://0.0.0.0:3000/dashboard`.
+  - STATUS: done
+  - NEXT ACTION: keep `qa:oauth-loopback-gate` wired in auth smoke/cron and block promotion until callback probe passes non-loopback host.
+  - BLOCKER: none for gate implementation (production callback redirect remains loopback and is tracked under OAuth/auth reliability incident).
+  - EVIDENCE BASIS: latest callback probe still reports `Location: https://0.0.0.0:3000/dashboard`; hard gate now enforces this as a deterministic failure.
+  - EVIDENCE: commit `93831dd` (`buildbid/scripts/oauth-callback-loopback-gate.ts`, `buildbid/scripts/oauth-auth-smoke.ts`, `buildbid/tests/oauth-callback-loopback-gate.test.ts`, `buildbid/package.json`); `npm run qa:oauth-loopback-gate` detects loopback redirect; `npx vitest run tests/oauth-callback-loopback-gate.test.ts --reporter=verbose` => 3 passed; artifact `buildbid/artifacts/qa/2026-02-25T18-07-07Z-oauth-loopback-hard-gate-implementation/`.
 
 - **Task:** BACKLOG fanout rollup automation to reduce duplicate status blocks (OWNER: Winnie)
   - STATUS: pending
@@ -674,3 +676,19 @@ Execution rule maintained: no task moves to done without commit + test output + 
     - `buildbid/artifacts/qa/2026-02-25T16-05-33-oauth-live-matrix-unblock/`
   - NEXT ACTION: deploy callback-host canonicalization fix to production, then rerun `npm run qa:oauth-auth-smoke` with `E2E_ENABLE_LIVE_AUTH=1` and valid `TEST_SESSION_COOKIE` to close P0 auth lane.
   - BLOCKER: production callback redirect remains loopback (`0.0.0.0`) and cron runner still lacks live OAuth test credentials.
+
+## BuildBid backlog hourly dispatcher update (2026-02-25 13:06 ET)
+- **Macklemore lane (infra/backend, P0):** BuildBid callback loopback redirect hard gate (highest-leverage unblocked slice) executed directly.
+  - STATUS: done
+  - COMMIT: `93831dd`
+  - COMMANDS:
+    - `npm run qa:oauth-loopback-gate`
+    - `npx vitest run tests/oauth-callback-loopback-gate.test.ts --reporter=verbose`
+  - TEST OUTPUT:
+    - loopback gate probe: FAIL as expected when prod callback redirects to `https://0.0.0.0:3000/dashboard`.
+    - vitest: 1 file / 3 tests passed.
+  - EVIDENCE:
+    - `buildbid/artifacts/qa/2026-02-25T18-07-07Z-oauth-loopback-hard-gate-implementation/01-loopback-gate.log`
+    - `buildbid/artifacts/qa/2026-02-25T18-07-07Z-oauth-loopback-hard-gate-implementation/02-vitest-loopback-gate.log`
+  - NEXT ACTION: deploy callback-host canonicalization in production, rerun `npm run qa:oauth-auth-smoke` with live auth credentials, and close OAuth/auth reliability P0 when callback probe passes and live matrix is green.
+  - BLOCKER: production callback still emits loopback redirect; live OAuth matrix still requires `TEST_SESSION_COOKIE` in runner env.
