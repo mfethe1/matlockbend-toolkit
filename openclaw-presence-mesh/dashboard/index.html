@@ -5,139 +5,226 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>OpenClaw Presence Mesh</title>
     <style>
-      body { font-family: Inter, system-ui, sans-serif; margin: 20px; background:#0b0f17; color:#e6edf3; }
-      .row { display:flex; gap:12px; flex-wrap:wrap; }
-      .card { background:#121826; border:1px solid #22304a; border-radius:10px; padding:12px; min-width:200px; }
-      .kpi { font-size:28px; font-weight:700; }
-      table { width:100%; border-collapse:collapse; margin-top:12px; }
-      th,td { border-bottom:1px solid #24324a; padding:8px; text-align:left; }
-      .active{ color:#30d158; }
-      .idle{ color:#ffd60a; }
-      .offline{ color:#ff453a; }
-      .ok { color:#30d158; }
-      .warn { color:#ffd60a; }
-      .down { color:#ff453a; }
+      * { box-sizing: border-box; }
+      body { font-family: Inter, system-ui, sans-serif; margin: 0; background:#0b0f17; color:#e6edf3; }
+      header { padding:16px 20px 0; display:flex; align-items:center; gap:12px; }
+      header h1 { margin:0; font-size:22px; }
+      .ts { color:#6b7a90; font-size:12px; margin-left:auto; }
+      .tabs { display:flex; gap:0; border-bottom:1px solid #22304a; padding:0 20px; margin-top:12px; }
+      .tab { padding:10px 18px; cursor:pointer; color:#8899aa; font-weight:600; font-size:14px; border-bottom:2px solid transparent; transition:.15s; }
+      .tab:hover { color:#c8d6e5; }
+      .tab.active { color:#4da3ff; border-bottom-color:#4da3ff; }
+      .pane { display:none; padding:16px 20px; }
+      .pane.active { display:block; }
+      .row { display:flex; gap:12px; flex-wrap:wrap; margin-bottom:16px; }
+      .card { background:#121826; border:1px solid #22304a; border-radius:10px; padding:14px; min-width:160px; flex:1; }
+      .card label { color:#8899aa; font-size:12px; text-transform:uppercase; }
+      .kpi { font-size:28px; font-weight:700; margin-top:2px; }
+      .active { color:#30d158; } .idle { color:#ffd60a; } .offline { color:#ff453a; }
+      .healthy { color:#30d158; } .degraded { color:#ffd60a; } .down, .unreachable { color:#ff453a; }
+      table { width:100%; border-collapse:collapse; margin-top:8px; }
+      th, td { border-bottom:1px solid #1c2840; padding:8px 10px; text-align:left; font-size:13px; }
+      th { color:#6b7a90; font-weight:600; }
+      canvas { background:#121826; border:1px solid #22304a; border-radius:10px; width:100%; max-width:700px; height:180px; margin-top:8px; }
+      .msg-form { background:#121826; border:1px solid #22304a; border-radius:10px; padding:14px; margin-bottom:16px; display:flex; gap:8px; flex-wrap:wrap; align-items:end; }
+      .msg-form label { font-size:12px; color:#6b7a90; display:block; margin-bottom:2px; }
+      .msg-form select, .msg-form input, .msg-form textarea { background:#0b0f17; color:#e6edf3; border:1px solid #22304a; border-radius:6px; padding:6px 8px; font-size:13px; }
+      .msg-form textarea { width:100%; min-height:40px; resize:vertical; }
+      .msg-form button { background:#4da3ff; color:#fff; border:none; border-radius:6px; padding:8px 16px; cursor:pointer; font-weight:600; }
+      .msg-form button:hover { background:#3b8de0; }
+      .feed-item { background:#121826; border-left:3px solid #22304a; padding:8px 12px; margin-bottom:6px; border-radius:0 6px 6px 0; font-size:13px; }
+      .feed-item .meta { color:#6b7a90; font-size:11px; }
+      .feed-item.topic-incident { border-left-color:#ff453a; }
+      .feed-item.topic-deploy { border-left-color:#30d158; }
+      .feed-item.topic-research { border-left-color:#bf5af2; }
+      .feed-item.topic-handoff { border-left-color:#ffd60a; }
+      .feed-item.topic-general { border-left-color:#4da3ff; }
       .mono { font-family: ui-monospace, Menlo, monospace; font-size:12px; }
-      canvas { background:#121826; border:1px solid #22304a; border-radius:10px; width:100%; max-width:700px; height:180px; }
-      input,button { background:#111827; color:#e6edf3; border:1px solid #2a3a57; border-radius:8px; padding:8px; }
-      button { cursor:pointer; }
+      .infra-dot { display:inline-block; width:12px; height:12px; border-radius:50%; margin-right:6px; vertical-align:middle; }
+      .infra-dot.healthy { background:#30d158; } .infra-dot.degraded { background:#ffd60a; }
+      .infra-dot.down, .infra-dot.unreachable { background:#ff453a; }
+      .cols { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+      @media (max-width:900px) { .cols { grid-template-columns:1fr; } }
     </style>
   </head>
   <body>
-    <h1>OpenClaw Presence Mesh</h1>
-    <p class="mono" id="build"></p>
-    <div class="row" id="kpis"></div>
+    <header>
+      <h1>&#x1f43b; OpenClaw Presence Mesh</h1>
+      <span class="ts" id="updated">loading…</span>
+    </header>
 
-    <h3>Agent Presence</h3>
-    <table>
-      <thead><tr><th>Agent</th><th>Status</th><th>Gateway</th><th>Sessions</th><th>Last Activity (s)</th></tr></thead>
-      <tbody id="presenceBody"></tbody>
-    </table>
-
-    <h3>Systems (memU / Temporal / NATS)</h3>
-    <table>
-      <thead><tr><th>System</th><th>Status</th><th>Detail</th></tr></thead>
-      <tbody id="systemsBody"></tbody>
-    </table>
-
-    <h3>Tasks</h3>
-    <table>
-      <thead><tr><th>ID</th><th>Title</th><th>Status</th><th>Owner</th></tr></thead>
-      <tbody id="tasksBody"></tbody>
-    </table>
-
-    <h3>Coordinator (behind the scenes)</h3>
-    <div class="row">
-      <input id="topic" placeholder="topic (e.g. deploy)" value="general" />
-      <input id="from" placeholder="from" value="mike" />
-      <input id="msg" placeholder="message" style="min-width:320px" />
-      <button onclick="sendCoord()">Send</button>
+    <div class="tabs">
+      <div class="tab active" data-pane="presence">Presence</div>
+      <div class="tab" data-pane="coordination">Coordination</div>
+      <div class="tab" data-pane="infra">Infra</div>
+      <div class="tab" data-pane="tasks">Tasks</div>
     </div>
-    <table>
-      <thead><tr><th>Time</th><th>Topic</th><th>From</th><th>Message</th></tr></thead>
-      <tbody id="coordBody"></tbody>
-    </table>
 
-    <h3>Usage Overlay (messages/min)</h3>
-    <canvas id="chart" width="700" height="180"></canvas>
+    <!-- PRESENCE -->
+    <div class="pane active" id="pane-presence">
+      <div class="row" id="kpis"></div>
+      <h3>Agent Status</h3>
+      <table>
+        <thead><tr><th>Agent</th><th>Status</th><th>Gateway</th><th>Sessions</th><th>Last Activity (s)</th></tr></thead>
+        <tbody id="presenceBody"></tbody>
+      </table>
+      <h3 style="margin-top:20px;">Usage Overlay</h3>
+      <div class="cols">
+        <div><label class="mono">Messages / min</label><canvas id="chartMsg" width="700" height="180"></canvas></div>
+        <div><label class="mono">Active agents over time</label><canvas id="chartAgents" width="700" height="180"></canvas></div>
+      </div>
+    </div>
 
-    <p class="mono" id="ts"></p>
+    <!-- COORDINATION -->
+    <div class="pane" id="pane-coordination">
+      <h3>Send Message</h3>
+      <div class="msg-form">
+        <div><label>From</label><select id="msgFrom"><option value="operator">operator</option><option value="winnie">winnie</option><option value="macklemore">macklemore</option><option value="rosie">rosie</option><option value="lenny">lenny</option></select></div>
+        <div><label>To</label><select id="msgTo"><option value="broadcast">broadcast (all)</option><option value="winnie">winnie</option><option value="macklemore">macklemore</option><option value="rosie">rosie</option><option value="lenny">lenny</option></select></div>
+        <div><label>Topic</label><select id="msgTopic"><option value="general">general</option><option value="deploy">deploy</option><option value="incident">incident</option><option value="research">research</option><option value="handoff">handoff</option></select></div>
+        <div style="flex:1;min-width:200px;"><label>Message</label><textarea id="msgBody" placeholder="Type a message…"></textarea></div>
+        <button id="sendBtn">Send</button>
+      </div>
+      <h3>Coordination Feed</h3>
+      <div id="feedList"></div>
+    </div>
+
+    <!-- INFRA -->
+    <div class="pane" id="pane-infra">
+      <h3>Infrastructure Health</h3>
+      <div class="row" id="infraCards"></div>
+      <h3>Probe History (last 20)</h3>
+      <table>
+        <thead><tr><th>Time</th><th>memU</th><th>NATS</th><th>Temporal</th></tr></thead>
+        <tbody id="infraHistory"></tbody>
+      </table>
+    </div>
+
+    <!-- TASKS -->
+    <div class="pane" id="pane-tasks">
+      <h3>Task Board</h3>
+      <table>
+        <thead><tr><th>ID</th><th>Title</th><th>Status</th><th>Owner</th></tr></thead>
+        <tbody id="tasksBody"></tbody>
+      </table>
+      <h3 style="margin-top:20px;">Recent Events</h3>
+      <table>
+        <thead><tr><th>Time</th><th>Type</th><th>Message</th></tr></thead>
+        <tbody id="eventsBody"></tbody>
+      </table>
+    </div>
 
     <script>
-      async function get(url){ const r = await fetch(url); return r.json(); }
-      async function post(url, body){
-        const r = await fetch(url, { method:'POST', headers:{'content-type':'application/json'}, body: JSON.stringify(body)});
-        return r.json();
-      }
-      function drawLine(canvas, series){
+      document.querySelectorAll('.tab').forEach(t => {
+        t.addEventListener('click', () => {
+          document.querySelectorAll('.tab').forEach(x => x.classList.remove('active'));
+          document.querySelectorAll('.pane').forEach(x => x.classList.remove('active'));
+          t.classList.add('active');
+          document.getElementById('pane-' + t.dataset.pane).classList.add('active');
+        });
+      });
+
+      const get = async (u) => { const r = await fetch(u); return r.json(); };
+      const fmt = (d) => d ? new Date(d).toLocaleTimeString() : '—';
+
+      function drawLine(canvas, series, color) {
+        color = color || '#4da3ff';
         const ctx = canvas.getContext('2d');
         const W = canvas.width, H = canvas.height;
         ctx.clearRect(0,0,W,H);
-        ctx.strokeStyle = '#2e3f5f';
+        ctx.strokeStyle = '#1c2840';
         ctx.beginPath(); ctx.moveTo(30,10); ctx.lineTo(30,H-20); ctx.lineTo(W-10,H-20); ctx.stroke();
-        if(!series?.length) return;
-        const max = Math.max(...series.map(x=>x.v),1);
-        const minT = Math.min(...series.map(x=>x.t));
-        const maxT = Math.max(...series.map(x=>x.t));
-        ctx.strokeStyle = '#4da3ff';
+        if (!series || !series.length) return;
+        const max = Math.max.apply(null, series.map(function(x){return x.v}).concat([1]));
+        const minT = Math.min.apply(null, series.map(function(x){return x.t}));
+        const maxT = Math.max.apply(null, series.map(function(x){return x.t}));
+        ctx.fillStyle = color + '18';
         ctx.beginPath();
-        series.forEach((p,i)=>{
-          const x = 35 + ((p.t-minT)/(maxT-minT||1))*(W-50);
-          const y = (H-25) - (p.v/max)*(H-40);
+        series.forEach(function(p,i){
+          var x = 35 + ((p.t-minT)/(maxT-minT||1))*(W-50);
+          var y = (H-25) - (p.v/max)*(H-40);
+          if (i===0) { ctx.moveTo(x,H-20); ctx.lineTo(x,y); } else ctx.lineTo(x,y);
+        });
+        var lastX = 35 + ((series[series.length-1].t-minT)/(maxT-minT||1))*(W-50);
+        ctx.lineTo(lastX, H-20); ctx.closePath(); ctx.fill();
+        ctx.strokeStyle = color; ctx.lineWidth = 2; ctx.beginPath();
+        series.forEach(function(p,i){
+          var x = 35 + ((p.t-minT)/(maxT-minT||1))*(W-50);
+          var y = (H-25) - (p.v/max)*(H-40);
           if(i===0) ctx.moveTo(x,y); else ctx.lineTo(x,y);
         });
-        ctx.stroke();
+        ctx.stroke(); ctx.lineWidth = 1;
       }
 
-      async function sendCoord(){
-        const topic = document.getElementById('topic').value || 'general';
-        const from = document.getElementById('from').value || 'operator';
-        const text = document.getElementById('msg').value || '';
-        if(!text.trim()) return;
-        await post('/coord/message', { topic, from, text, targets:['all'] });
-        document.getElementById('msg').value = '';
-        await refresh();
-      }
-
-      async function refresh(){
-        const [presence,tasks,metrics,systems,coord,build] = await Promise.all([
-          get('/presence'), get('/tasks'), get('/metrics'), get('/systems'), get('/coord/messages'), get('/build')
+      async function refresh() {
+        var results = await Promise.all([
+          get('/presence'), get('/tasks'), get('/metrics'), get('/events'),
+          get('/infra/health'), get('/coordination/feed'),
         ]);
+        var presence=results[0], tasks=results[1], metrics=results[2], events=results[3], infra=results[4], feed=results[5];
 
-        const k = document.getElementById('kpis');
-        k.innerHTML = `
-          <div class='card'><div>Active</div><div class='kpi active'>${presence.summary?.active ?? 0}</div></div>
-          <div class='card'><div>Idle</div><div class='kpi idle'>${presence.summary?.idle ?? 0}</div></div>
-          <div class='card'><div>Offline</div><div class='kpi offline'>${presence.summary?.offline ?? 0}</div></div>
-          <div class='card'><div>Total Agents</div><div class='kpi'>${(presence.agents||[]).length}</div></div>`;
+        document.getElementById('updated').textContent = 'updated ' + new Date().toLocaleTimeString();
 
-        document.getElementById('presenceBody').innerHTML = (presence.agents||[]).map(a =>
-          `<tr><td>${a.agent_id}</td><td class='${a.status}'>${a.status}</td><td>${a.gateway_id}</td><td>${a.session_count}</td><td>${a.seconds_since_activity}</td></tr>`
-        ).join('');
+        document.getElementById('kpis').innerHTML =
+          "<div class='card'><label>Active</label><div class='kpi active'>"+(presence.summary?presence.summary.active:0)+"</div></div>"+
+          "<div class='card'><label>Idle</label><div class='kpi idle'>"+(presence.summary?presence.summary.idle:0)+"</div></div>"+
+          "<div class='card'><label>Offline</label><div class='kpi offline'>"+(presence.summary?presence.summary.offline:0)+"</div></div>"+
+          "<div class='card'><label>Agents</label><div class='kpi'>"+(presence.agents||[]).length+"</div></div>"+
+          "<div class='card'><label>Messages</label><div class='kpi'>"+(feed.total||0)+"</div></div>";
 
-        const s = systems.systems || {};
-        const rows = Object.entries(s).map(([name,val])=>{
-          const status = val.status || 'unknown';
-          const cls = status==='ok' ? 'ok' : status==='warn' ? 'warn' : 'down';
-          const detail = Object.entries(val).filter(([k])=>k!=='status').map(([k,v])=>`${k}: ${v}`).join(', ');
-          return `<tr><td>${name}</td><td class='${cls}'>${status}</td><td>${detail}</td></tr>`;
-        });
-        document.getElementById('systemsBody').innerHTML = rows.join('');
+        document.getElementById('presenceBody').innerHTML = (presence.agents||[]).map(function(a){
+          return '<tr><td>'+a.agent_id+'</td><td class="'+a.status+'">'+a.status+'</td><td>'+a.gateway_id+'</td><td>'+a.session_count+'</td><td>'+a.seconds_since_activity+'s</td></tr>';
+        }).join('');
 
-        document.getElementById('tasksBody').innerHTML = (tasks.tasks||[]).map(t =>
-          `<tr><td>${t.id}</td><td>${t.title}</td><td>${t.status}</td><td>${t.owner_agent||''}</td></tr>`
-        ).join('');
+        drawLine(document.getElementById('chartMsg'), (metrics.series||{}).messagesPerMinSeries||[], '#4da3ff');
+        drawLine(document.getElementById('chartAgents'), (metrics.series||{}).activeAgentsSeries||[], '#30d158');
 
-        document.getElementById('coordBody').innerHTML = (coord.messages||[]).slice(-12).reverse().map(m =>
-          `<tr><td>${m.ts}</td><td>${m.topic}</td><td>${m.from}</td><td>${m.text}</td></tr>`
-        ).join('');
+        document.getElementById('tasksBody').innerHTML = (tasks.tasks||[]).map(function(t){
+          return '<tr><td>'+t.id+'</td><td>'+t.title+'</td><td>'+t.status+'</td><td>'+(t.owner_agent||'')+'</td></tr>';
+        }).join('');
 
-        document.getElementById('build').textContent = `Build: ${build.build_sha || 'unknown'}`;
-        drawLine(document.getElementById('chart'), metrics.series?.messagesPerMinSeries || []);
-        document.getElementById('ts').textContent = 'Updated: ' + new Date().toISOString();
+        document.getElementById('eventsBody').innerHTML = (events.events||[]).map(function(e){
+          return '<tr><td>'+fmt(e.ts)+'</td><td>'+e.type+'</td><td>'+(e.message||'')+'</td></tr>';
+        }).join('');
+
+        document.getElementById('infraCards').innerHTML = (infra.services||[]).map(function(s){
+          return '<div class="card"><span class="infra-dot '+s.status+'"></span><label>'+s.service+'</label><div class="'+s.status+'" style="font-weight:700">'+s.status.toUpperCase()+'</div><div class="mono">'+(s.error||('code '+(s.code||'')))+'</div></div>';
+        }).join('');
+
+        document.getElementById('feedList').innerHTML = (feed.messages||[]).slice(0,30).map(function(m){
+          return '<div class="feed-item topic-'+m.topic+'"><div><strong>'+m.from+'</strong> → '+m.to+' <span class="mono">['+m.topic+']</span></div><div>'+m.message+'</div><div class="meta">'+fmt(m.ts)+' · '+m.id.slice(0,8)+'</div></div>';
+        }).join('') || '<div class="mono" style="color:#6b7a90">No messages yet. Send one above.</div>';
       }
+
+      document.getElementById('sendBtn').addEventListener('click', async function(){
+        var body = {
+          from: document.getElementById('msgFrom').value,
+          to: document.getElementById('msgTo').value,
+          topic: document.getElementById('msgTopic').value,
+          message: document.getElementById('msgBody').value,
+        };
+        if (!body.message) return;
+        await fetch('/coordination/send', { method:'POST', headers:{'content-type':'application/json'}, body:JSON.stringify(body) });
+        document.getElementById('msgBody').value = '';
+        refresh();
+      });
+
+      async function refreshInfraHistory(){
+        var d = await get('/infra/history');
+        document.getElementById('infraHistory').innerHTML = (d.snapshots||[]).slice(0,20).map(function(s){
+          var byName = {};
+          (s.services||[]).forEach(function(sv){ byName[sv.service] = sv; });
+          return '<tr><td>'+fmt(s.ts)+'</td>'+
+            '<td class="'+(byName.memU?byName.memU.status:'')+'">'+(byName.memU?(byName.memU.status||'—').toUpperCase():'—')+'</td>'+
+            '<td class="'+(byName.NATS?byName.NATS.status:'')+'">'+(byName.NATS?(byName.NATS.status||'—').toUpperCase():'—')+'</td>'+
+            '<td class="'+(byName.Temporal?byName.Temporal.status:'')+'">'+(byName.Temporal?(byName.Temporal.status||'—').toUpperCase():'—')+'</td></tr>';
+        }).join('');
+      }
+
       refresh();
+      refreshInfraHistory();
       setInterval(refresh, 5000);
+      setInterval(refreshInfraHistory, 15000);
     </script>
   </body>
 </html>
