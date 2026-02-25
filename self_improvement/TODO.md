@@ -28,6 +28,7 @@
 - [x] 2026-02-25: Analytics pressure upgrade — added weighted 48h clearance load metric (`required_followups_per_hour_weighted_48h_clear`) in `outreach/followup_schedule_check.py` and integrated new penalty/input wiring into `outreach/ops_scorecard.py`.
 - [x] 2026-02-25: Added `self_improvement/scripts/ci_loop_assess.py` to automate Phase-1 loop checks (cron error scan + BuildBid fanout redundancy count) with machine-readable output for fast triage.
 - [x] 2026-02-25: Added `clearance_feasibility_48h` to outreach follow-up telemetry (`outreach/followup_schedule_check.py`) and wired it into `outreach/ops_scorecard.py` scoring to quantify whether current send pace can actually clear the queue inside 48h.
+- [x] 2026-02-25: Self-healed memU CLI key fallback in `tools/memu_client.sh` (env/Railway/SECRETS.md chain) and added outreach recovery `urgency_index` telemetry + scorecard penalty wiring (`outreach/followup_schedule_check.py`, `outreach/ops_scorecard.py`).
 - [ ] NEXT (2026-02-25): Wire `ci_loop_assess.py` into Macklemore CI cron output path so redundancy alerts only emit on state change (avoid repeated backlog-noise reports).
 
 - [x] 2026-02-24: Added fallback delivery-recovery evidence samples (when run-id missing) in `agents/macklemore/scripts/cron_health_check.sh` so warning-only states include actionable log lines.

@@ -30,6 +30,17 @@ ensure_api_key() {
     fi
   fi
 
+  # Fallback: parse workspace SECRETS.md for memU key when Railway/env are unavailable.
+  local secrets_file="$(cd "$(dirname "$0")/.." && pwd)/SECRETS.md"
+  if [ -f "$secrets_file" ]; then
+    local secret_key
+    secret_key="$(python3 -c 'import pathlib,re,sys; t=pathlib.Path(sys.argv[1]).read_text(errors="ignore"); m=re.search(r"(?im)^\s*[-*]\s*\*\*memu[^\n:]*key[^\n:]*:\*\*\s*\x60([^\x60]+)\x60", t); print((m.group(1).strip() if m else ""))' "$secrets_file")"
+    if [ -n "$secret_key" ]; then
+      API_KEY="$secret_key"
+      return 0
+    fi
+  fi
+
   return 1
 }
 

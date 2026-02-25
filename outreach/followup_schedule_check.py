@@ -116,6 +116,14 @@ def main() -> None:
     capacity_gap_sends_per_day = max(required_sends_per_day_7d_clear - avg_sends_per_day_7d, 0.0)
     capacity_gap_sends_per_day_48h = max(required_sends_per_day_48h_clear - avg_sends_per_day_7d, 0.0)
     clearance_feasibility_48h = 1.0 if required_sends_per_day_48h_clear <= 0 else (avg_sends_per_day_7d / required_sends_per_day_48h_clear)
+    # Composite urgency index (0-100): combines age, load, throughput gaps, and stale cadence.
+    urgency_index = min(
+        100.0,
+        (min(oldest_overdue_days, 14.0) / 14.0) * 30.0
+        + (min(overdue_load_days, 42.0) / 42.0) * 25.0
+        + min(capacity_gap_sends_per_day_48h * 8.0, 25.0)
+        + min(max(send_recency_hours or 0.0, 0.0) / 24.0 * 5.0, 20.0),
+    )
 
     clearance_scenarios = {}
     if overdue:
@@ -140,6 +148,8 @@ def main() -> None:
         next_action = 'resume_sending_now'
     elif len(overdue) > 0:
         next_action = 'process_followup_queue'
+    if urgency_index >= 85:
+        next_action = 'launch_recovery_sprint'
 
     snapshot = {
         'generated_at': now.isoformat(),
@@ -171,6 +181,7 @@ def main() -> None:
         'capacity_gap_sends_per_day': round(capacity_gap_sends_per_day, 2),
         'capacity_gap_sends_per_day_48h': round(capacity_gap_sends_per_day_48h, 2),
         'clearance_feasibility_48h': round(clearance_feasibility_48h, 3),
+        'urgency_index': round(urgency_index, 1),
         'projected_days_to_clear_at_current_rate': round(projected_days_to_clear_at_current_rate, 2) if projected_days_to_clear_at_current_rate is not None else None,
         'clearance_scenarios_days': clearance_scenarios,
         'next_action': next_action,
@@ -203,6 +214,7 @@ def main() -> None:
     print(f'capacity_gap_sends_per_day={capacity_gap_sends_per_day:.2f}')
     print(f'capacity_gap_sends_per_day_48h={capacity_gap_sends_per_day_48h:.2f}')
     print(f'clearance_feasibility_48h={clearance_feasibility_48h:.3f}')
+    print(f'urgency_index={urgency_index:.1f}')
     print('projected_days_to_clear_at_current_rate=' + (f"{projected_days_to_clear_at_current_rate:.2f}" if projected_days_to_clear_at_current_rate is not None else 'none'))
     if clearance_scenarios:
         print('clearance_scenarios_days=' + ','.join(f'{k}:{v}' for k, v in clearance_scenarios.items()))
