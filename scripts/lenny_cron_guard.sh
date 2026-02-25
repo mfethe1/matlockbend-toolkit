@@ -77,6 +77,7 @@ for r in j.get('results',[]):
 compat = j.get('compatibility_probe') or {}
 if compat:
     print(f"- compatibility-probe endpoint={compat.get('endpoint')} header={compat.get('header')} code={compat.get('code')} ok={compat.get('ok')} rate_limited={compat.get('rate_limited')}")
+print(f"memu-auth-diagnostics-state={j.get('state', 'unknown')}")
 print(f"memu-auth-diagnostics-ok={str(j.get('ok', False)).lower()}")
 PY
       report_dir="$ROOT_DIR/memu-dashboard/reports"
@@ -85,17 +86,22 @@ PY
       report_file="$report_dir/auth-contract-check-${report_ts}.json"
       cp "$diag_tmp" "$report_file"
       echo "memu-auth-contract-report=$report_file"
-      diag_ok=$(python3 - "$diag_tmp" <<'PY'
+      diag_state=$(python3 - "$diag_tmp" <<'PY'
 import json,sys
 try:
-    print('1' if json.load(open(sys.argv[1])).get('ok') else '0')
+    d=json.load(open(sys.argv[1]))
+    print(d.get('state') or ('ok' if d.get('ok') else 'error'))
 except Exception:
-    print('0')
+    print('error')
 PY
 )
-      if [ "$diag_ok" = "1" ]; then
+      if [ "$diag_state" = "ok" ]; then
         memu_fail=0
         memu_fail_count=0
+      elif [ "$diag_state" = "rate_limited" ]; then
+        memu_fail=1
+        memu_fail_count=2
+        echo "WARN: memu auth diagnostics returned rate_limited state" >&2
       else
         memu_fail=1
         memu_fail_count=3

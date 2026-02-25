@@ -266,6 +266,11 @@ def main() -> int:
     semantic_score_stuck = bool(semantic_scores) and all(abs(s - 0.5) < 1e-9 for s in semantic_scores)
     compatibility_probe = _compatibility_probe(key)
 
+    state = (
+        "rate_limited"
+        if rate_limited_hits > 0
+        else ("auth_error" if auth_error else ("ok" if auth_ok else "error"))
+    )
     payload = {
         "base": BASE,
         "key_source": key_source,
@@ -282,6 +287,7 @@ def main() -> int:
             "scores": semantic_scores,
             "score_stuck_at_half": semantic_score_stuck,
         },
+        "state": state,
         "ok": auth_ok,
         "auth_error": auth_error,
         "rate_limited_hits": rate_limited_hits,
@@ -308,7 +314,11 @@ def main() -> int:
     latest = Path(__file__).with_name("memu_auth_diagnostics_latest.json")
     latest.write_text(json.dumps(payload, indent=2))
     print(json.dumps(payload, indent=2))
-    return 0 if auth_ok else 1
+    if state == "ok":
+        return 0
+    if state == "rate_limited":
+        return 3
+    return 1
 
 
 if __name__ == "__main__":

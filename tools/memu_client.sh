@@ -65,6 +65,13 @@ curl_with_429_retry() {
   echo "$code"
 }
 
+print_rate_limited_state() {
+  local endpoint="$1"
+  cat <<JSON
+{"state":"rate_limited","endpoint":"$endpoint","code":429}
+JSON
+}
+
 case "${1:-}" in
   health)
     curl -s "$API_BASE/health"
@@ -88,6 +95,10 @@ case "${1:-}" in
     echo "add_status=$add_code add_body=$(cat /tmp/memu_auth_add.json)"
     echo "upsert_status=$upsert_code upsert_body=$(cat /tmp/memu_auth_upsert.json)"
     echo "legacy_status=$legacy_code legacy_body=$(cat /tmp/memu_auth_legacy.json)"
+    if [ "$add_code" = "429" ] || [ "$upsert_code" = "429" ] || [ "$legacy_code" = "429" ]; then
+      print_rate_limited_state "auth-check"
+      exit 75
+    fi
     if [ "$add_code" != "200" ] && [ "$add_code" != "201" ] && [ "$upsert_code" != "200" ] && [ "$upsert_code" != "201" ] && [ "$legacy_code" != "200" ] && [ "$legacy_code" != "201" ]; then
       exit 1
     fi
@@ -168,12 +179,20 @@ PY
       cat /tmp/memu_search.out
       exit 0
     fi
+    if [ "$search_code" = "429" ]; then
+      print_rate_limited_state "search-text"
+      exit 75
+    fi
 
     # Compatibility fallback: /search
     search_code=$(curl_with_429_retry /tmp/memu_search.out -X POST "${headers[@]}" -d "$payload" "$API_BASE/search")
     if [ "$search_code" = "200" ]; then
       cat /tmp/memu_search.out
       exit 0
+    fi
+    if [ "$search_code" = "429" ]; then
+      print_rate_limited_state "search"
+      exit 75
     fi
 
     # Legacy fallback: list + local grep

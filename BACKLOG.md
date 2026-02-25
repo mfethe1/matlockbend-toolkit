@@ -49,7 +49,9 @@ NOTE: Stale auto-generated Feb 13 block archived to BACKLOG_STALE_2026-02-13.md
   - BLOCKER: none (hourly ops check now emits auth-contract artifact and docs matrix is aligned to live probes; evidence: `scripts/fumemory_ops_check.sh`, `docs/memu.md`, `memu-dashboard/reports/auth-contract-check-2026-02-24T23-05-42Z.json`, `memu-dashboard/reports/ops-check/2026-02-24T23-05-42Z.log`).
 - **Task:** Remove false-green health states under 429 pressure (OWNER: Winnie + Macklemore)
   - STATUS: in_progress
-  - NEXT ACTION: unify 429 handling across `memu_client.sh`, smoke tests, and cron checks with explicit `rate_limited` state.
+  - NEXT ACTION: run a forced-429 canary (staging/proxy throttle) so cron emits `state=rate_limited` and verify alert path end-to-end before marking done.
+  - BLOCKER: no safe deterministic 429 injector in current cron environment; need staging throttle switch or replay fixture.
+  - EVIDENCE: `tools/memu_auth_diagnostics.py` now emits explicit `state` (`ok|rate_limited|auth_error|error`) and exits non-zero on non-ok; `scripts/lenny_cron_guard.sh` consumes the state and degrades on `rate_limited`; `tools/memu_client.sh` returns explicit JSON `{"state":"rate_limited"...}` + exit 75 for 429 in `auth-check` and `search-text` flows.
 - **Task:** Add write-read canary in every hourly guard (OWNER: Lenny)
   - STATUS: pending
   - NEXT ACTION: enforce authenticated `/add` + `/search-text` roundtrip proof and fail if missing.
