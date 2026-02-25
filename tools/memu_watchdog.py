@@ -78,47 +78,62 @@ def _request_with_retry(method: str, url: str, **kwargs: Any) -> requests.Respon
     raise RuntimeError("unreachable")
 
 
+def _auth_header_variants(key: str | None) -> list[dict[str, str]]:
+    if not key:
+        return [{}]
+    return [
+        {"X-MemU-Key": key},
+        {"X-API-Key": key},
+        {"Authorization": f"Bearer {key}"},
+    ]
+
+
 def _post(
     path: str,
     payload: dict[str, Any],
-    headers: dict[str, str],
+    auth_headers: list[dict[str, str]],
     validator: Callable[[requests.Response], tuple[bool, str]] | None = None,
 ) -> CheckResult:
     url = BASE + path
-    try:
-        r = _request_with_retry("POST", url, json=payload, headers=headers)
-        ok = 200 <= r.status_code < 300
-        detail = r.text[:240].replace("\n", " ")
-        if r.status_code in (401, 403):
-            detail = f"auth_failed: check MEMU_API_KEY/MEMU_SHARED_SECRET; body={detail}"
-        if ok and validator:
-            ok, vdetail = validator(r)
-            if not ok:
-                detail = f"validation_failed: {vdetail}; body={detail}"
-        return CheckResult(path, r.status_code, ok, detail)
-    except Exception as e:  # noqa: BLE001
-        return CheckResult(path, None, False, str(e))
+    last: CheckResult | None = None
+    for headers in auth_headers:
+        try:
+            r = _request_with_retry("POST", url, json=payload, headers=headers)
+            ok = 200 <= r.status_code < 300
+            detail = r.text[:240].replace("\n", " ")
+            if r.status_code in (401, 403):
+                last = CheckResult(path, r.status_code, False, f"auth_failed via {list(headers.keys()) or ['none']}: body={detail}")
+                continue
+            if ok and validator:
+                ok, vdetail = validator(r)
+                if not ok:
+                    detail = f"validation_failed: {vdetail}; body={detail}"
+            return CheckResult(path, r.status_code, ok, detail)
+        except Exception as e:  # noqa: BLE001
+            last = CheckResult(path, None, False, str(e))
+    return last or CheckResult(path, None, False, "request_failed")
 
 
-def _get(path: str, headers: dict[str, str]) -> CheckResult:
+def _get(path: str, auth_headers: list[dict[str, str]]) -> CheckResult:
     url = BASE + path
-    try:
-        r = _request_with_retry("GET", url, headers=headers)
-        ok = 200 <= r.status_code < 300
-        detail = r.text[:240].replace("\n", " ")
-        if r.status_code in (401, 403):
-            detail = f"auth_failed: check MEMU_API_KEY/MEMU_SHARED_SECRET; body={detail}"
-        return CheckResult(path, r.status_code, ok, detail)
-    except Exception as e:  # noqa: BLE001
-        return CheckResult(path, None, False, str(e))
+    last: CheckResult | None = None
+    for headers in auth_headers:
+        try:
+            r = _request_with_retry("GET", url, headers=headers)
+            ok = 200 <= r.status_code < 300
+            detail = r.text[:240].replace("\n", " ")
+            if r.status_code in (401, 403):
+                last = CheckResult(path, r.status_code, False, f"auth_failed via {list(headers.keys()) or ['none']}: body={detail}")
+                continue
+            return CheckResult(path, r.status_code, ok, detail)
+        except Exception as e:  # noqa: BLE001
+            last = CheckResult(path, None, False, str(e))
+    return last or CheckResult(path, None, False, "request_failed")
 
 
 def main() -> int:
     key = _find_key()
-    headers = {
-        "X-MemU-Key": key,
-        "Authorization": f"Bearer {key}",
-    } if key else {}
+    auth_headers = _auth_header_variants(key)
     probe = f"watchdog-probe-{int(time.time())}"
 
     def _validate_add(resp: requests.Response) -> tuple[bool, str]:
@@ -144,18 +159,18 @@ def main() -> int:
         return True, "ok"
 
     checks = [
-        _get("/health", headers),
-        _post("/search", {"query": "watchdog", "limit": 1}, headers),
+        _get("/health", auth_headers),
+        _post("/search", {"query": "watchdog", "limit": 1}, auth_headers),
         _post(
             "/add",
             {"content": probe, "metadata": {"source": "watchdog"}},
-            headers,
+            auth_headers,
             validator=_validate_add,
         ),
         _post(
             "/search-text",
             {"query": probe, "limit": 1},
-            headers,
+            auth_headers,
             validator=_validate_search_contains_probe,
         ),
     ]
