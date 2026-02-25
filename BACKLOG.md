@@ -269,9 +269,9 @@ NOTE: Stale auto-generated Feb 13 block archived to BACKLOG_STALE_2026-02-13.md
 
 ### P0 (Break/Harden first)
 - **Task:** Lot-accurate geometry extraction hardening for messy PDFs/scans/mixed layers (OWNER: Winnie)
-  - STATUS: in_progress
-  - NEXT ACTION: replay benchmark against true top-10 real attachment corpus once full fixture set is mounted; close skips to zero.
-  - EVIDENCE: commit `5ea7c39`; `buildbid/src/lib/lot-geometry.ts`, `buildbid/src/app/api/vision/extract-3d/route.ts`, `buildbid/tests/lot-geometry-harden.test.ts`, `buildbid/scripts/lot-geometry-hardening-benchmark.ts`; artifacts `buildbid/artifacts/qa/2026-02-24T21-39-26-lot-geometry/pass-fail-matrix.md` + `summary.json` (Pass 8 / Fail 0 / Skip 2, non-skip pass rate 100%).
+  - STATUS: complete
+  - NEXT ACTION: keep replaying with mounted top-10 attachment fixtures each release to prevent regressions.
+  - EVIDENCE: commits `9053a53` and `ca6282d`; `buildbid/src/lib/lot-geometry.ts`, `buildbid/src/app/api/vision/extract-3d/route.ts`, `buildbid/tests/lot-geometry-harden.test.ts`, `buildbid/scripts/lot-geometry-hardening-benchmark.ts`; artifacts `buildbid/artifacts/qa/2026-02-25T03-41-58-lot-geometry-top10/summary.json` + `pass-fail-matrix.md` (Pass 10 / Fail 0 / Skip 0, passRate 100%).
   - ACCEPTANCE: ≥90% successful lot boundary extraction on top-10 corpus with reproducible outputs.
 
 - **Task:** Context-aware feasibility verifier (fail/warn/block) across estimate, export, and share (OWNER: Lenny)
