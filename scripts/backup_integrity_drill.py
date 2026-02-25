@@ -30,6 +30,24 @@ def main() -> int:
     ap.add_argument("--passphrase-env", default="BACKUP_PASSPHRASE")
     args = ap.parse_args()
 
+    root = pathlib.Path(__file__).resolve().parent.parent
+    preflight = subprocess.run(
+        [
+            "python3",
+            str(root / "scripts" / "cron_preflight.py"),
+            "--manifest",
+            str(root / "scripts" / "cron_env_manifest.json"),
+            "--job",
+            "backup_integrity_drill",
+            "--json",
+        ],
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+        text=True,
+    )
+    if preflight.returncode != 0:
+        raise RuntimeError(preflight.stdout.strip() or preflight.stderr.strip() or "cron preflight failed")
+
     backup = latest_local(pathlib.Path(args.out_dir))
     if not backup:
         raise RuntimeError("No backup found")

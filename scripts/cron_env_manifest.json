@@ -1,0 +1,28 @@
+{
+  "jobs": {
+    "lenny_cron_guard": {
+      "required_any_of": [
+        {
+          "label": "memu_auth",
+          "names": ["MEMU_API_KEY", "MEMU_SHARED_SECRET"]
+        }
+      ]
+    },
+    "backup_integrity_drill": {
+      "required": ["BACKUP_PASSPHRASE"]
+    },
+    "buildbid_oauth_smoke": {
+      "required": [
+        "NEXT_PUBLIC_SUPABASE_URL",
+        "NEXT_PUBLIC_SUPABASE_ANON_KEY",
+        "TEST_SESSION_COOKIE"
+      ],
+      "required_equals": [
+        {
+          "name": "E2E_ENABLE_LIVE_AUTH",
+          "value": "1"
+        }
+      ]
+    }
+  }
+}

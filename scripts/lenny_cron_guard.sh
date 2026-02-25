@@ -2,6 +2,8 @@
 set -euo pipefail
 
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+python3 "$ROOT_DIR/scripts/cron_preflight.py" --manifest "$ROOT_DIR/scripts/cron_env_manifest.json" --job lenny_cron_guard
+
 tmp=$(mktemp)
 openclaw cron list --json | awk 'BEGIN{p=0} /^\{/ {p=1} p{print}' > "$tmp"
 

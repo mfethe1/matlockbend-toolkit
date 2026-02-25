@@ -188,9 +188,9 @@ NOTE: Stale auto-generated Feb 13 block archived to BACKLOG_STALE_2026-02-13.md
   - NEXT ACTION: completed with redirect hardening in `src/lib/site-url.ts`, callback origin canonicalization in `src/app/auth/callback/route.ts`, and config matrix tests in `tests/site-url.test.ts` (`npx vitest run tests/site-url.test.ts`).
 - **Task:** Reliability smoke pack every 4h (build, vitest, auth smoke) (OWNER: Team)
   - STATUS: active
-  - NEXT ACTION: keep the break-first cycle green on every cadence and immediately run live OAuth E2E matrix when cron credentials are available.
-  - BLOCKER: Playwright/live OAuth smoke still pending OAuth credential injection in test runtime.
-  - EVIDENCE: `buildbid/artifacts/qa/2026-02-25T09-16-57Z-break-first-cycle/` (`01-build.log` ✅ Next.js build; `02-vitest-full.log` ✅ 38 files/407 tests passed, 3 files/31 tests skipped; `03-auth-smoke-vitest.log` ✅ 5 files/14 tests passed; `04-upload-chaos.log` ✅ 60/60; `05-api-fuzz.log` ✅ 19/19; `06-attachment-extraction.log` ✅ 3 files/41 tests passed; `memu-summary.md` ✅ cycle summary + evidence pointers).
+  - NEXT ACTION: keep the break-first cycle green on every cadence; rerun live OAuth E2E matrix immediately after callback canonicalization deploy + test credential injection.
+  - BLOCKER: live OAuth still blocked by callback loopback redirect (`/auth/callback` -> `https://0.0.0.0:3000/dashboard`) and missing runner creds (`TEST_SESSION_COOKIE`, `E2E_ENABLE_LIVE_AUTH=1`).
+  - EVIDENCE: `buildbid/artifacts/qa/2026-02-25T13-17-32Z-break-first-cycle/` (`01-build.log` ❌ initial TS failure; `01-build-rerun.log` ✅ build pass after hardening in `next.config.ts` + `src/lib/project-management/filters.ts`; `02-vitest-full.log` ✅ 39 files/412 tests passed, 3 files/31 tests skipped; `03-auth-smoke.log` + `buildbid/artifacts/qa/2026-02-25T13-17-42-oauth-live-matrix-unblock/pass-fail-matrix.md` = offline auth PASS (13/13), callback header probe FAIL (loopback redirect), live matrix SKIP (missing creds); `04-upload-chaos.log` ✅ 60/60; `05-api-fuzz.log` ✅ 19/19; `06-attachment-extraction.log` ✅ 3 files/41 tests passed; `memu-summary.md` ✅ cycle summary + evidence pointers).
 
 ### P1 — BuildBid Incident: OAuth Redirect + R2 Upload Regression (Recovery)
 - **Incident:** `https://buildbid.app/auth/callback` currently returns `Location: https://0.0.0.0:3000/dashboard` in prod while large-file upload flow still needs explicit fallback validation under real-auth conditions.
@@ -261,6 +261,20 @@ NOTE: Stale auto-generated Feb 13 block archived to BACKLOG_STALE_2026-02-13.md
 - **Task:** Daily security review council (OWNER: Lenny)
   - STATUS: active
   - NEXT ACTION: run offensive/defensive/privacy/operational review and publish findings + mitigation actions.
+- **Task:** Quarantine high-risk skills flagged by deep audit (`mission-control`, `x-twitter`) until code review closes env-harvesting findings (OWNER: Lenny + Macklemore)
+  - STATUS: in_progress
+  - NEXT ACTION: disable/remove flagged skills from active runtime, then ship static guardrail to block env-read + network-send pattern at ingest.
+- **Task:** BuildBid OAuth callback canonicalization release gate (OWNER: Rosie + Macklemore)
+  - STATUS: in_progress
+  - NEXT ACTION: block promotion until external callback probe returns non-loopback host and live OAuth matrix passes with credentials.
+- **Task:** Cron secret preflight hardening (`TEST_SESSION_COOKIE`, `BACKUP_PASSPHRASE`, required env manifest) (OWNER: Macklemore)
+  - STATUS: done
+  - NEXT ACTION: monitor next 3 cron cycles; if failures persist, add per-job remediation hints and pager routing based on missing env name.
+  - BLOCKER: none
+  - EVIDENCE: new shared validator `scripts/cron_preflight.py` + manifest `scripts/cron_env_manifest.json`; wired into `scripts/lenny_cron_guard.sh`, `scripts/backup_integrity_drill.py`, and `buildbid/scripts/oauth-auth-smoke.ts`; command proof: `python3 scripts/cron_preflight.py --job buildbid_oauth_smoke` (fails fast on missing env), `NEXT_PUBLIC_SUPABASE_URL=... NEXT_PUBLIC_SUPABASE_ANON_KEY=... TEST_SESSION_COOKIE=... E2E_ENABLE_LIVE_AUTH=1 npm run qa:oauth-auth-smoke` (preflight passes and emits artifact `buildbid/artifacts/qa/2026-02-25T17-07-08-oauth-live-matrix-unblock/`).
+- **Task:** NATS dependency gate + publish replay queue for state sync jobs (OWNER: Winnie + Macklemore)
+  - STATUS: pending
+  - NEXT ACTION: require NATS health before publish, queue failed publishes, and replay on recovery.
 - **Task:** Daily innovation scout council (OWNER: Rosie + Winnie)
   - STATUS: active
   - NEXT ACTION: scan codebase/workflows for automation opportunities; propose accept/reject with rationale.
@@ -352,9 +366,9 @@ NOTE: Stale auto-generated Feb 13 block archived to BACKLOG_STALE_2026-02-13.md
 
 - **Task:** OAuth/auth reliability + end-to-end sign-in green (OWNER: Macklemore)
   - STATUS: in_progress
-  - NEXT ACTION: deploy callback host canonicalization fix, then rerun `npm run qa:oauth-auth-smoke` and live Google OAuth matrix immediately after test creds/session cookie are injected.
+  - NEXT ACTION: ship/deploy callback host canonicalization in prod, then rerun `npm run qa:oauth-auth-smoke` with live gate enabled (`E2E_ENABLE_LIVE_AUTH=1`) and valid `TEST_SESSION_COOKIE`.
   - BLOCKER: prod callback still redirects to loopback host (`https://0.0.0.0:3000/dashboard`) and cron runner still lacks live OAuth creds (`TEST_SESSION_COOKIE`, auth secrets) for end-to-end sign-in completion.
-  - EVIDENCE: selector drift closed via commit `0da9e03`; unauthenticated login smoke now green (`npx playwright test tests/e2e/02-login.spec.ts` => 4 passed) with artifact `buildbid/artifacts/qa/2026-02-25T09-06-49Z-auth-selector-fix/01-playwright-login-spec.log`; route/url auth tests remain green (`npx vitest run tests/site-url.test.ts tests/auth-callback-route.test.ts` => 6 passed) in `buildbid/artifacts/qa/2026-02-25T09-06-58Z-auth-selector-fix/02-vitest-auth-route-site-url.log`; new deterministic header-probe smoke commit `a203500` + artifact `buildbid/artifacts/qa/2026-02-25T10-06-19-oauth-live-matrix-unblock/pass-fail-matrix.md` confirms callback loopback regression persists while offline auth checks stay green.
+  - EVIDENCE: selector drift closed via commit `0da9e03`; unauthenticated login smoke green (`npx playwright test tests/e2e/02-login.spec.ts` => 4 passed) in `buildbid/artifacts/qa/2026-02-25T09-06-49Z-auth-selector-fix/01-playwright-login-spec.log`; route/url auth tests green (`npx vitest run tests/site-url.test.ts tests/auth-callback-route.test.ts` => 6 passed) in `buildbid/artifacts/qa/2026-02-25T09-06-58Z-auth-selector-fix/02-vitest-auth-route-site-url.log`; latest smoke `buildbid/artifacts/qa/2026-02-25T13-17-42-oauth-live-matrix-unblock/` shows header probes PASS=2 FAIL=1 (callback loopback fail), offline matrix PASS 13/13, live matrix SKIP 1 due missing creds (`pass-fail-matrix.md`, `summary.json`).
   - ACCEPTANCE: 100% pass on auth smoke suite for required environments.
 
 - **Task:** 4-hour pressure-test automation with PASS/FAIL artifacts -> memU + auto-ticketing (OWNER: Lenny)
@@ -553,3 +567,110 @@ Execution rule maintained: done only with commit + test output + artifact eviden
   - REQUIRED RETURN: commit hash + scheduler/tests + memU/ticket evidence + artifact path `buildbid/artifacts/qa/<timestamp>-pressure-pack-cycle5/`.
 
 Execution rule: no task moves to done without commit + test output + evidence artifact paths; lane ownership remains unique.
+
+## BuildBid 2h Backlog Pull + Fanout (2026-02-25 08:35 ET)
+- **Macklemore lane (infra/backend, P0):** OAuth/auth reliability + E2E sign-in green (pass4 deterministic smoke + callback probe + blocker narrowing).
+  - STATUS: in_progress
+  - FANOUT: `buildbid-mack-oauth-pass4-2026-02-25-0835` (model `openai-codex/gpt-5.3-codex-spark`), runId `25bcd840-86f7-4ded-acc9-26700b821d8c`.
+  - REQUIRED RETURN: commit/no-code-change + auth probes/tests + artifact path `buildbid/artifacts/qa/<timestamp>-oauth-pass4/` + explicit blocker state.
+
+## BuildBid 2h Backlog Pull + Fanout — Result Snapshot (2026-02-25 09:12 ET)
+- **Macklemore lane (infra/backend, P0):** OAuth/auth reliability + end-to-end sign-in green (pass5 deterministic smoke + callback probe rerun).
+  - STATUS: in_progress
+  - RETURN: no code changes in this slice; baseline commit `a203500`.
+  - COMMANDS:
+    - `npm run qa:oauth-auth-smoke`
+    - `npx vitest run tests/site-url.test.ts tests/auth-callback-route.test.ts --reporter=verbose`
+    - `curl -sS -D <artifact>/03-callback-headers.txt -o /dev/null https://buildbid.app/auth/callback`
+  - TEST OUTPUT:
+    - oauth smoke summary: offline matrix PASS 13/13, live matrix SKIP (missing `TEST_SESSION_COOKIE`), header probes PASS=2 FAIL=1.
+    - vitest auth-route pack: 2 files / 6 tests passed.
+    - callback probe: `HTTP/2 307` with `Location: https://0.0.0.0:3000/dashboard` (loopback regression still present).
+  - EVIDENCE:
+    - `buildbid/artifacts/qa/2026-02-25T14-12-32Z-oauth-pass5/01-oauth-auth-smoke.log`
+    - `buildbid/artifacts/qa/2026-02-25T14-12-32Z-oauth-pass5/02-vitest-auth-route.log`
+    - `buildbid/artifacts/qa/2026-02-25T14-12-32Z-oauth-pass5/03-callback-headers.txt`
+    - `buildbid/artifacts/qa/2026-02-25T14-12-33-oauth-live-matrix-unblock/{summary.json,pass-fail-matrix.md}`
+  - NEXT ACTION: deploy callback host canonicalization fix to production, then rerun `npm run qa:oauth-auth-smoke` with `E2E_ENABLE_LIVE_AUTH=1` + valid `TEST_SESSION_COOKIE` to close live matrix.
+  - BLOCKER: production callback still emits loopback redirect (`0.0.0.0`) and cron runner still lacks live OAuth credentials.
+
+- **Winnie lane (product/frontend, P1):** Trade partitioning auto-bid package builder + outreach packet assembly v1 (pass2 vertical slice).
+  - STATUS: in_progress
+  - FANOUT: `buildbid-winnie-trade-package-v1-pass2-2026-02-25-0835` (model `openai-codex/gpt-5.3-codex-spark`), runId `2053951b-eee9-427f-a8fa-7a8fba1cd5cd`.
+  - REQUIRED RETURN: commit hash + focused tests + artifact path `buildbid/artifacts/qa/<timestamp>-trade-package-v1-pass2/`.
+
+- **Rosie lane (research/growth flows, P1):** OAuth callback recovery deploy-readiness evidence pack (pass2, non-duplicate of Mack ownership).
+  - STATUS: in_progress
+  - FANOUT: `buildbid-rosie-oauth-deploy-readiness-pass2-2026-02-25-0835` (model `openai-codex/gpt-5.3-codex-spark`), runId `3fa632f4-8528-4a8b-96e8-841187388b0a`.
+  - REQUIRED RETURN: commit/no-code-change proof + probes/checklist + artifact path `buildbid/artifacts/qa/<timestamp>-oauth-deploy-readiness-pass2/` + go/no-go.
+
+- **Lenny lane (QA/safety, P0):** 4-hour pressure-test automation -> memU + auto-ticketing (cycle6 hardening).
+  - STATUS: in_progress
+  - FANOUT: `buildbid-lenny-pressure-pack-cycle6-2026-02-25-0835` (model `openai-codex/gpt-5.3-codex-spark`), runId `f32113b3-9f1f-4f8b-a126-d6b580f0b5ae`.
+  - REQUIRED RETURN: commit hash + scheduler/tests + memU/ticket evidence + artifact path `buildbid/artifacts/qa/<timestamp>-pressure-pack-cycle6/`.
+
+Execution rule: no task moves to done without commit + test output + evidence artifact paths; lane ownership remains unique.
+
+## Daily Innovation Scout Council Updates (2026-02-25 09:46 ET)
+
+### Accepted automation opportunities
+- **Task:** Cron preflight manifest gate for required secrets/env by job (OWNER: Macklemore)
+  - STATUS: pending
+  - NEXT ACTION: add `scripts/cron_preflight.py` and wire into `scripts/lenny_cron_guard.sh`, backup integrity drill, and BuildBid OAuth smoke jobs.
+  - EVIDENCE BASIS: recurring blockers in active lanes show missing `TEST_SESSION_COOKIE` and `BACKUP_PASSPHRASE` failures.
+
+- **Task:** BuildBid callback loopback redirect hard gate (OWNER: Macklemore)
+  - STATUS: pending
+  - NEXT ACTION: add deterministic redirect-host assertion script and fail cron/CI when prod callback returns loopback hosts.
+  - EVIDENCE BASIS: latest callback probe still reports `Location: https://0.0.0.0:3000/dashboard`.
+
+- **Task:** BACKLOG fanout rollup automation to reduce duplicate status blocks (OWNER: Winnie)
+  - STATUS: pending
+  - NEXT ACTION: prototype `scripts/backlog_rollup.py` to collapse repeated fanout snapshots into latest-state summaries with evidence links.
+  - EVIDENCE BASIS: repeated 2-hour fanout blocks are inflating backlog and slowing manual triage.
+
+### Rejected opportunity (intentional)
+- **Proposal:** Inject synthetic OAuth credentials when missing so live matrix never skips.
+  - DECISION: rejected
+  - RATIONALE: high false-green risk and credential-policy violation potential; keep real-credential gate explicit.
+
+## BuildBid 2h Backlog Pull + Fanout (2026-02-25 10:35 ET)
+- **Macklemore lane (infra/backend, P0):** OAuth/auth reliability + E2E sign-in green (unblocked hard-gate slice: callback loopback redirect assertion wired into smoke/CI).
+  - STATUS: in_progress
+  - FANOUT: `buildbid-mack-oauth-loopback-hard-gate-2026-02-25-1035` (model `openai-codex/gpt-5.3-codex-spark`), runId `0b43f325-cdb8-4169-a33e-0f51fcd79750`.
+  - REQUIRED RETURN: commit/no-code-change + focused tests/probes + artifact path `buildbid/artifacts/qa/<timestamp>-oauth-loopback-hard-gate/` + updated blocker state.
+
+- **Winnie lane (product/frontend, P1):** Trade partitioning auto-bid package builder + outreach packet assembly v1 (pass3, smallest shippable UX/output slice).
+  - STATUS: in_progress
+  - FANOUT: `buildbid-winnie-trade-package-v1-pass3-2026-02-25-1035` (model `openai-codex/gpt-5.3-codex-spark`), runId `021f2ef7-0f70-4f4d-a478-7b0863fec1f1`.
+  - REQUIRED RETURN: commit hash + focused tests + artifact path `buildbid/artifacts/qa/<timestamp>-trade-package-v1-pass3/` + remaining gap list.
+
+- **Rosie lane (research/growth flows, P1):** OAuth callback recovery deploy-readiness evidence pack (pass3, non-duplicate of Mack code ownership).
+  - STATUS: in_progress
+  - FANOUT: `buildbid-rosie-oauth-deploy-readiness-pass3-2026-02-25-1035` (model `openai-codex/gpt-5.3-codex-spark`), runId `cc0b6475-bc56-46f9-9f4a-849d608bb023`.
+  - REQUIRED RETURN: commit/no-code-change proof + probes/checklist + artifact path `buildbid/artifacts/qa/<timestamp>-oauth-deploy-readiness-pass3/` + explicit go/no-go.
+
+- **Lenny lane (QA/safety, P0):** 4-hour pressure-test automation -> memU + auto-ticketing (cycle7 hardening).
+  - STATUS: in_progress
+  - FANOUT: `buildbid-lenny-pressure-pack-cycle7-2026-02-25-1035` (model `openai-codex/gpt-5.3-codex-spark`), runId `90833b40-24d6-49ca-8fbd-9e6694179753`.
+  - REQUIRED RETURN: commit hash + scheduler/tests + memU/ticket evidence + artifact path `buildbid/artifacts/qa/<timestamp>-pressure-pack-cycle7/`.
+
+Execution rule maintained: no task moves to done without commit + test output + evidence artifact paths; ownership remains lane-unique.
+
+## BuildBid 2h Backlog Pull + Fanout — Result Snapshot (2026-02-25 11:05 ET)
+- **Macklemore lane (infra/backend, P0):** OAuth/auth reliability + E2E sign-in green (loopback hard-gate rerun).
+  - STATUS: in_progress
+  - RETURN: no code changes in this slice; baseline commit `a203500` remains current for hard-gate logic.
+  - COMMANDS:
+    - `npm run qa:oauth-auth-smoke`
+    - `npx vitest run tests/site-url.test.ts tests/auth-callback-route.test.ts --reporter=verbose`
+    - `curl -sS -D buildbid/artifacts/qa/2026-02-25T16-05-32Z-oauth-loopback-hard-gate/03-callback-headers.txt -o /dev/null https://buildbid.app/auth/callback`
+  - TEST OUTPUT:
+    - oauth smoke summary (`buildbid/artifacts/qa/2026-02-25T16-05-33-oauth-live-matrix-unblock/summary.json`): offline matrix PASS 13/13; live matrix SKIP 1 (missing `TEST_SESSION_COOKIE`); header probes PASS=2 FAIL=1.
+    - vitest auth-route pack: 2 files / 6 tests passed (`buildbid/artifacts/qa/2026-02-25T16-05-32Z-oauth-loopback-hard-gate/02-vitest-auth-route.log`).
+    - callback probe still returns `Location: https://0.0.0.0:3000/dashboard` (`buildbid/artifacts/qa/2026-02-25T16-05-32Z-oauth-loopback-hard-gate/03-callback-headers.txt`).
+  - EVIDENCE:
+    - `buildbid/artifacts/qa/2026-02-25T16-05-32Z-oauth-loopback-hard-gate/`
+    - `buildbid/artifacts/qa/2026-02-25T16-05-33-oauth-live-matrix-unblock/`
+  - NEXT ACTION: deploy callback-host canonicalization fix to production, then rerun `npm run qa:oauth-auth-smoke` with `E2E_ENABLE_LIVE_AUTH=1` and valid `TEST_SESSION_COOKIE` to close P0 auth lane.
+  - BLOCKER: production callback redirect remains loopback (`0.0.0.0`) and cron runner still lacks live OAuth test credentials.
