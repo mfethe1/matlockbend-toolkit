@@ -95,6 +95,19 @@ except Exception:
     print('error')
 PY
 )
+      compat_state_file="$ROOT_DIR/memory/memu-compat-alert-state.json"
+      prev_compat_state="unknown"
+      if [ -f "$compat_state_file" ]; then
+        prev_compat_state=$(python3 - "$compat_state_file" <<'PY'
+import json,sys
+try:
+    print((json.load(open(sys.argv[1])).get("state") or "unknown").strip())
+except Exception:
+    print("unknown")
+PY
+)
+      fi
+
       if [ "$diag_state" = "ok" ]; then
         memu_fail=0
         memu_fail_count=0
@@ -106,10 +119,18 @@ PY
         memu_fail=1
         memu_fail_count=1
         echo "WARN: memu auth compatibility drift detected (X-MemU-Key passed while X-API-Key failed)" >&2
+        if [ "$prev_compat_state" != "compatibility_drift" ]; then
+          if command -v openclaw >/dev/null 2>&1; then
+            openclaw system event --mode now --text "[memU] compatibility_drift detected: X-MemU-Key succeeds while X-API-Key compatibility probe fails. Check auth contract drift before next release." >/dev/null 2>&1 || true
+          fi
+        fi
       else
         memu_fail=1
         memu_fail_count=3
       fi
+
+      mkdir -p "$ROOT_DIR/memory"
+      printf '{"ts":%s,"state":"%s"}\n' "$(date +%s)" "$diag_state" > "$compat_state_file"
     fi
   fi
   rm -f "$diag_tmp"

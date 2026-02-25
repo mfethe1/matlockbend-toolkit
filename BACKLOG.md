@@ -46,8 +46,8 @@ NOTE: Stale auto-generated Feb 13 block archived to BACKLOG_STALE_2026-02-13.md
 ### P0 — Reliability + Contract Hardening (this week)
 - **Task:** Standardize memU auth contract + fallback behavior (`X-MemU-Key` primary, `X-API-Key` compatibility) (OWNER: Macklemore)
   - STATUS: in_progress
-  - NEXT ACTION: route `compatibility_drift` warnings to paging/Telegram incident channel so contract drift creates a visible alert, then hold for 24h to confirm no false positives.
-  - BLOCKER: none (write-read canary now enforced with `MEMU_DIAG_SKIP_ADD=0`; compatibility drift state added in `tools/memu_auth_diagnostics.py` and consumed in `scripts/lenny_cron_guard.sh`; validation: `python3 -m py_compile tools/memu_auth_diagnostics.py`, `bash -n scripts/lenny_cron_guard.sh`, `MEMU_DIAG_SKIP_ADD=0 python3 tools/memu_auth_diagnostics.py | jq '{state, endpoint_auth_ok, compatibility_drift}'` => `state=ok`; runtime evidence: `./scripts/lenny_cron_guard.sh` emitted add/add-verify success + compatibility probe status and wrote `memu-dashboard/reports/auth-contract-check-2026-02-25T0606-0500.json`).
+  - NEXT ACTION: run hourly guard for a 24h soak and verify zero duplicate incidents while preserving first-seen `compatibility_drift` paging behavior (transition-only alert).
+  - BLOCKER: none (write-read canary enforced with `MEMU_DIAG_SKIP_ADD=0`; `compatibility_drift` state from `tools/memu_auth_diagnostics.py` is consumed in `scripts/lenny_cron_guard.sh`, now with transition-gated `openclaw system event --mode now` paging + persisted alert state in `memory/memu-compat-alert-state.json`; validation: `bash -n scripts/lenny_cron_guard.sh`; runtime evidence pending next drift transition event + hourly soak logs).
 - **Task:** Remove false-green health states under 429 pressure (OWNER: Winnie + Macklemore)
   - STATUS: in_progress
   - NEXT ACTION: run a forced-429 canary (staging/proxy throttle) so cron emits `state=rate_limited` and verify alert path end-to-end before marking done.
@@ -243,10 +243,10 @@ NOTE: Stale auto-generated Feb 13 block archived to BACKLOG_STALE_2026-02-13.md
 - **Task:** Integrity drill (non-destructive) every 6h (OWNER: Team)
   - STATUS: active
   - NEXT ACTION: validate decrypt + manifest parse + checksum match on first 2 scheduled runs.
-- **Task:** Remediate backup integrity drill failure (`No backup found`) (OWNER: Macklemore)
+- **Task:** Remediate backup integrity drill failure (`Missing env BACKUP_PASSPHRASE`) (OWNER: Macklemore)
   - STATUS: pending
-  - NEXT ACTION: verify backup job output path (`backups/workspace`), confirm backup generation/upload cron is healthy, run one manual backup, then rerun `scripts/backup_integrity_drill.py` and capture mismatch counts artifact.
-  - BLOCKER: latest drill run failed before manifest validation because no encrypted backup artifact was present.
+  - NEXT ACTION: restore/export `BACKUP_PASSPHRASE` in cron runtime (or set `--passphrase-env` to the correct secret env), rerun `scripts/backup_integrity_drill.py`, and capture mismatch counts artifact.
+  - BLOCKER: latest 2026-02-25 06:25 ET drill failed at startup with `RuntimeError: Missing env BACKUP_PASSPHRASE`, so decrypt/manifest/checksum validation did not execute.
 
 ## Self-Improvement Pipeline Expansion (2026-02-24)
 - **Task:** Maintain learnings directory (`LEARNINGS.md`, `ERRORS.md`, `FEATURE_REQUESTS.md`) with structured entries and supersession tags (OWNER: Team)
@@ -530,3 +530,26 @@ Execution rule: no task moves to done without commit + test output + evidence ar
   - EVIDENCE: `buildbid/artifacts/qa/2026-02-25T09-42-35-pressure-pack-cycle4/`, `buildbid/artifacts/qa/2026-02-25T09-42-56-pressure-pack-cycle4/`, `buildbid/artifacts/qa/pressure-pack-cycle4-history.jsonl`.
 
 Execution rule maintained: done only with commit + test output + artifact evidence.
+
+## BuildBid 2h Backlog Pull + Fanout (2026-02-25 06:35 ET)
+- **Macklemore lane (infra/backend, P0):** OAuth/auth reliability + end-to-end sign-in green (callback canonicalization pass 3, deterministic smoke + probe evidence).
+  - STATUS: in_progress
+  - FANOUT: `bb-mack-oauth-pass3-0635` (model `openai-codex/gpt-5.3-codex-spark`), runId `bcaa3ab0-ff8c-4483-ba95-2c718e7cfd19`.
+  - REQUIRED RETURN: commit/no-code-change, focused auth tests/probes, artifact path `buildbid/artifacts/qa/<timestamp>-oauth-canonicalization-pass3/`, explicit blocker state.
+
+- **Winnie lane (product/frontend, P1):** Trade partitioning auto-bid package builder + outreach packet assembly v1 (smallest unblocked product/frontend slice).
+  - STATUS: in_progress
+  - FANOUT: `buildbid-winnie-trade-package-v1-slice-2026-02-25-0635` (model `openai-codex/gpt-5.3-codex-spark`), runId `0d5432c2-d42e-4c7c-a976-8a539a42f64e`.
+  - REQUIRED RETURN: commit hash + tests + artifact path `buildbid/artifacts/qa/<timestamp>-trade-package-v1-slice/`.
+
+- **Rosie lane (research/growth flows, P1):** OAuth callback recovery deploy-readiness evidence pack (IR-2026-02-24-A handoff slice; non-duplicate of Mack code ownership).
+  - STATUS: in_progress
+  - FANOUT: `buildbid-rosie-oauth-deploy-readiness-pack-2026-02-25-0635` (model `openai-codex/gpt-5.3-codex-spark`), runId `e976ef3e-e69f-48c1-bc74-4529fc256068`.
+  - REQUIRED RETURN: commit/no-code-change + probes/checklist + artifact path `buildbid/artifacts/qa/<timestamp>-oauth-deploy-readiness-pack/` + go/no-go.
+
+- **Lenny lane (QA/safety, P0):** 4-hour pressure-test automation -> memU + auto-ticketing (cycle 5 hardening).
+  - STATUS: in_progress
+  - FANOUT: `buildbid-lenny-pressure-pack-cycle5-2026-02-25-0635` (model `openai-codex/gpt-5.3-codex-spark`), runId `ca009ffa-2189-4b96-92f3-4558e7e4546d`.
+  - REQUIRED RETURN: commit hash + scheduler/tests + memU/ticket evidence + artifact path `buildbid/artifacts/qa/<timestamp>-pressure-pack-cycle5/`.
+
+Execution rule: no task moves to done without commit + test output + evidence artifact paths; lane ownership remains unique.
