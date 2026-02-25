@@ -163,7 +163,15 @@ def main() -> int:
         _post("/search", {"query": "watchdog", "limit": 1}, auth_headers),
         _post(
             "/add",
-            {"content": probe, "metadata": {"source": "watchdog"}},
+            {
+                "content": probe,
+                "metadata": {
+                    "source": "watchdog",
+                    "namespace": "system",
+                    "agent": "winnie",
+                    "key": probe,
+                },
+            },
             auth_headers,
             validator=_validate_add,
         ),
