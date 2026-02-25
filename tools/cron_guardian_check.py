@@ -53,13 +53,17 @@ def main() -> int:
             findings.append(f"ERROR {name}: consecutiveErrors={cons}")
 
         last_ms = st.get("lastRunAtMs")
+        next_ms = st.get("nextRunAtMs")
         lower_name = name.lower()
         hourly_guard = ("hourly self-improvement" in lower_name) and ("market hours" not in lower_name)
-        if hourly_guard and last_ms and (now_ms - int(last_ms) > 2 * 3600 * 1000) and not st.get("runningAtMs"):
+        # Avoid stale false-positives for jobs already scheduled to run soon.
+        # If the next run is within 90 minutes, treat as healthy cadence even if
+        # the most recent successful run was older (e.g., after scheduler restarts).
+        next_soon = bool(next_ms and (int(next_ms) - now_ms) <= 90 * 60 * 1000)
+        if hourly_guard and last_ms and (now_ms - int(last_ms) > 2 * 3600 * 1000) and not st.get("runningAtMs") and not next_soon:
             checks["stale_hourly"] += 1
             findings.append(f"STALE {name}: lastRun={fmt_age(int(last_ms), now_ms)} ago")
 
-        next_ms = st.get("nextRunAtMs")
         running_ms = st.get("runningAtMs")
         if next_ms and (now_ms - int(next_ms) > 10 * 60 * 1000) and not running_ms:
             checks["overdue"] += 1
@@ -69,6 +73,7 @@ def main() -> int:
         payload_msg = (j.get("payload", {}) or {}).get("message", "")
         expected_no_reply = (
             ("NO_REPLY" in payload_msg)
+            or ("stay silent" in payload_msg.lower())
             or ("heartbeat-state-guard" in lower_name)
             or lower_name.startswith("logging:")
         )
