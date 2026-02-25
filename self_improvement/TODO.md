@@ -30,7 +30,8 @@
 - [x] 2026-02-25: Added `clearance_feasibility_48h` to outreach follow-up telemetry (`outreach/followup_schedule_check.py`) and wired it into `outreach/ops_scorecard.py` scoring to quantify whether current send pace can actually clear the queue inside 48h.
 - [x] 2026-02-25: Self-healed memU CLI key fallback in `tools/memu_client.sh` (env/Railway/SECRETS.md chain) and added outreach recovery `urgency_index` telemetry + scorecard penalty wiring (`outreach/followup_schedule_check.py`, `outreach/ops_scorecard.py`).
 - [x] 2026-02-25: Added send-cadence risk tiering (`send_stall_risk_tier`) to follow-up telemetry and wired tier penalty into `outreach/ops_scorecard.py`; also fixed `tools/memu_client.sh add <content>` shorthand to prevent key/arg failures during hourly automation.
-- [ ] NEXT (2026-02-25): Wire `ci_loop_assess.py` into Macklemore CI cron output path so redundancy alerts only emit on state change (avoid repeated backlog-noise reports).
+- [x] 2026-02-25: Added state-signature persistence to `self_improvement/scripts/ci_loop_assess.py` (`self_improvement/state/ci_loop_assess_state.json`) and `state_changed` output so redundancy/cron-error alerts can be suppressed when unchanged.
+- [ ] NEXT (2026-02-25): Consume `state_changed` in the Macklemore continuous-improvement cron formatter so unchanged loop signals return `NO_UPDATE` automatically.
 
 - [x] 2026-02-24: Added fallback delivery-recovery evidence samples (when run-id missing) in `agents/macklemore/scripts/cron_health_check.sh` so warning-only states include actionable log lines.
 - [x] 2026-02-24: Added embedded API rate-limit signal tracking + warn/error thresholds in `agents/macklemore/scripts/cron_health_check.sh` to surface provider saturation before cron hard-fails.

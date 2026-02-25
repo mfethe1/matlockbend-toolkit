@@ -759,3 +759,38 @@ Execution rule maintained: no task moves to done without commit + test output + 
   - COMMIT: no-code-change
   - NEXT ACTION: keep production callback canonicalization as release blocker; consume fanout outputs for deploy-readiness and closure criteria.
   - BLOCKER: production callback still loopback; live OAuth matrix still depends on `TEST_SESSION_COOKIE`.
+
+## BuildBid backlog hourly dispatcher immediate execution (2026-02-25 16:06 ET)
+- **Macklemore lane (infra/backend, P0):** Executed callback-canonicalization deploy-pack proof run (highest-leverage unblocked slice while fanout remains pending).
+  - STATUS: in_progress
+  - COMMIT: no-code-change (baseline `93831dd`)
+  - COMMANDS:
+    - `npm run qa:oauth-loopback-gate`
+    - `npx vitest run tests/oauth-callback-loopback-gate.test.ts --reporter=verbose`
+    - `curl -sS -D buildbid/artifacts/qa/2026-02-25T21-06-47Z-oauth-canonicalization-deploy-pack/03-callback-headers.txt -o /dev/null https://buildbid.app/auth/callback`
+  - TEST OUTPUT:
+    - loopback gate probe FAIL (expected blocker signal): status `307`, redirect `https://0.0.0.0:3000/dashboard`.
+    - vitest: 1 file / 3 tests passed.
+    - callback header probe confirms loopback redirect persists.
+  - EVIDENCE:
+    - `buildbid/artifacts/qa/2026-02-25T21-06-47Z-oauth-canonicalization-deploy-pack/01-loopback-gate.log`
+    - `buildbid/artifacts/qa/2026-02-25T21-06-47Z-oauth-canonicalization-deploy-pack/02-vitest-loopback-gate.log`
+    - `buildbid/artifacts/qa/2026-02-25T21-06-47Z-oauth-canonicalization-deploy-pack/03-callback-headers.txt`
+  - NEXT ACTION: complete production callback-host canonicalization deploy, then rerun `npm run qa:oauth-auth-smoke` with `E2E_ENABLE_LIVE_AUTH=1` and valid `TEST_SESSION_COOKIE` to close OAuth P0.
+  - BLOCKER: production `/auth/callback` still redirects to loopback host (`0.0.0.0`); live OAuth matrix remains blocked by missing runner credential `TEST_SESSION_COOKIE`.
+
+## BuildBid break-first cycle update (2026-02-25 16:18 ET)
+- **Task:** BuildBid 4h break-first QA + evidence (OWNER: Macklemore)
+  - STATUS: in_progress
+  - COMMAND PACK: `npm run build`; `npm run test`; `npm run qa:oauth-auth-smoke`; `npm run chaos:upload-estimate`; `npx vitest run tests/qa/api-contract-fuzz.test.ts`; `npx vitest run tests/photo-extraction.test.ts`; `npx vitest run tests/site-url.test.ts tests/auth-callback-route.test.ts tests/oauth-callback-loopback-gate.test.ts`
+  - RESULT SNAPSHOT:
+    - Build: PASS (`01-build.log`)
+    - Full vitest: PASS (`40 passed / 3 skipped`, `02-vitest-full.log`)
+    - Targeted auth smoke: FAIL fast (cron preflight) (`03-auth-smoke.log`)
+    - Upload chaos: PASS (`60/60`, `04-upload-chaos.log`)
+    - API fuzz: PASS (`19/19`, `05-api-fuzz.log`)
+    - Attachment extraction: PASS (`29/29`, `06-attachment-extraction.log`)
+    - Targeted auth vitest: PASS (`9/9`, `07-auth-targeted-vitest.log`)
+  - EVIDENCE: `buildbid/artifacts/qa/2026-02-25T21-17-25Z-break-first-cycle/`
+  - NEXT ACTION: rerun `npm run qa:oauth-auth-smoke` with required cron env (at minimum `TEST_SESSION_COOKIE`; keep `E2E_ENABLE_LIVE_AUTH=1`) and append refreshed auth-matrix artifact in next 4h cycle.
+  - BLOCKER: auth smoke job exits at cron preflight gate before live matrix (`Cron preflight failed for buildbid_oauth_smoke`), so live OAuth completion remains blocked by missing runtime secrets/credentials.

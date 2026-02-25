@@ -6,6 +6,7 @@ from pathlib import Path
 
 ROOT = Path('/Users/mfethe/openclaw-shared/workspace')
 BACKLOG = ROOT / 'BACKLOG.md'
+STATE_PATH = ROOT / 'self_improvement' / 'state' / 'ci_loop_assess_state.json'
 
 
 def run(cmd):
@@ -38,11 +39,42 @@ def backlog_redundancy():
     }
 
 
+def _signature(out):
+    return {
+        'error_jobs': out.get('cron', {}).get('error_jobs'),
+        'error_names': out.get('cron', {}).get('error_names', []),
+        'redundancy_flag': out.get('backlog', {}).get('redundancy_flag'),
+        'fanout_snapshot_headers': out.get('backlog', {}).get('fanout_snapshot_headers'),
+    }
+
+
+def _load_prev_signature():
+    if not STATE_PATH.exists():
+        return None
+    try:
+        prev = json.loads(STATE_PATH.read_text(encoding='utf-8'))
+        return prev.get('signature')
+    except Exception:
+        return None
+
+
+def _persist_signature(sig):
+    STATE_PATH.parent.mkdir(parents=True, exist_ok=True)
+    STATE_PATH.write_text(json.dumps({'signature': sig}, indent=2) + '\n', encoding='utf-8')
+
+
 def main():
     out = {
         'cron': cron_stats(),
         'backlog': backlog_redundancy(),
     }
+    sig = _signature(out)
+    prev_sig = _load_prev_signature()
+    state_changed = prev_sig != sig
+    out['state_changed'] = state_changed
+    out['state_signature'] = sig
+    if state_changed:
+        _persist_signature(sig)
     print(json.dumps(out, indent=2))
 
 
