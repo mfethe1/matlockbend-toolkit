@@ -25,7 +25,9 @@
 - [x] 2026-02-25: TODO hygiene pass — reviewed active items for stale/redundant entries; no additional stale items found.
 - [x] 2026-02-25: TODO hygiene pass — revalidated active queue after hourly self-heal; no stale/duplicate open items found.
 - [x] 2026-02-25: TODO hygiene pass — removed no items; active queue still only 2 candidates + roadmap with no stale duplicates.
+- [x] 2026-02-25: TODO hygiene pass — revalidated active queue this run; no stale/redundant open items found.
 - [x] 2026-02-25: Analytics accuracy fix — corrected even-count median overdue-day calculation in `outreach/followup_schedule_check.py` (previously picked upper-middle value).
+- [x] 2026-02-25: Analytics depth upgrade — added `overdue_load_days` and `required_followups_per_hour_weighted_24h_clear` in `outreach/followup_schedule_check.py`, then wired both into `outreach/ops_scorecard.py` scoring penalties for aging backlog pressure.
 
 - [x] 2026-02-24: Added fallback delivery-recovery evidence samples (when run-id missing) in `agents/macklemore/scripts/cron_health_check.sh` so warning-only states include actionable log lines.
 - [x] 2026-02-24: Added embedded API rate-limit signal tracking + warn/error thresholds in `agents/macklemore/scripts/cron_health_check.sh` to surface provider saturation before cron hard-fails.
