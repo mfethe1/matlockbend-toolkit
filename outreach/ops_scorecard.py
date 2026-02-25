@@ -35,6 +35,9 @@ def main() -> None:
     overdue_load_days = float(f.get('overdue_load_days') or 0.0)
     followup_sla_breach_rate = float(f.get('followup_sla_breach_rate') or 0.0)
     median_overdue_days = float(f.get('median_overdue_days') or 0.0)
+    sends_last_24h = float(f.get('sends_last_24h') or 0.0)
+    required_sends_next_24h_48h_clear = float(f.get('required_sends_next_24h_48h_clear') or 0.0)
+    capacity_gap_sends_next_24h = float(f.get('capacity_gap_sends_next_24h') or 0.0)
     capacity_gap_sends_per_day = float(f.get('capacity_gap_sends_per_day') or 0.0)
     capacity_gap_sends_per_day_48h = float(f.get('capacity_gap_sends_per_day_48h') or 0.0)
     clearance_feasibility_48h_raw = f.get('clearance_feasibility_48h')
@@ -59,6 +62,7 @@ def main() -> None:
     score -= clamp(min(median_overdue_days, 14.0) / 14.0 * 6.0, 0, 6)  # median overdue aging
     score -= clamp(capacity_gap_sends_per_day * 1.5, 0, 9)  # throughput deficit to clear queue within 7d
     score -= clamp(capacity_gap_sends_per_day_48h * 0.8, 0, 12)  # acute throughput deficit to clear queue within 48h
+    score -= clamp(capacity_gap_sends_next_24h * 2.0, 0, 10)  # immediate 24h execution gap versus 48h-clear plan
     score -= clamp((1.0 - min(clearance_feasibility_48h, 1.0)) * 10.0, 0, 10)  # feasibility penalty when current pace cannot clear 48h target
     score -= clamp(seven_day_breached * 2.0, 0, 12)  # hard SLA breach (7d from send)
     score -= clamp(seven_day_breach_within_24h * 1.0, 0, 6)  # imminent hard breach pressure
@@ -93,6 +97,9 @@ def main() -> None:
             'overdue_load_days': overdue_load_days,
             'followup_sla_breach_rate': followup_sla_breach_rate,
             'median_overdue_days': median_overdue_days,
+            'sends_last_24h': sends_last_24h,
+            'required_sends_next_24h_48h_clear': required_sends_next_24h_48h_clear,
+            'capacity_gap_sends_next_24h': capacity_gap_sends_next_24h,
             'capacity_gap_sends_per_day': capacity_gap_sends_per_day,
             'capacity_gap_sends_per_day_48h': capacity_gap_sends_per_day_48h,
             'clearance_feasibility_48h': clearance_feasibility_48h,
@@ -110,7 +117,7 @@ def main() -> None:
         '# Outreach Ops Scorecard',
         f"- Generated: {payload['generated_at']}",
         f"- Score: {score}/100 ({band})",
-        f"- Inputs: followups_due={followups_due}, reply_rate={reply_rate:.2%}, high_risk_ratio={high_risk_ratio:.2%}, alerts={int(alert_count)}, send_recency_hours={send_recency_hours:.2f}, required_followups_per_hour={required_followups_per_hour:.2f}, weighted_required_followups_per_hour={required_followups_per_hour_weighted:.2f}, weighted_required_followups_per_hour_48h={required_followups_per_hour_weighted_48h:.2f}, overdue_load_days={overdue_load_days:.2f}, followup_sla_breach_rate={followup_sla_breach_rate:.2%}, median_overdue_days={median_overdue_days:.2f}, capacity_gap_sends_per_day={capacity_gap_sends_per_day:.2f}, capacity_gap_sends_per_day_48h={capacity_gap_sends_per_day_48h:.2f}, clearance_feasibility_48h={clearance_feasibility_48h:.3f}, seven_day_breached={seven_day_breached:.0f}, seven_day_breach_within_24h={seven_day_breach_within_24h:.0f}, urgency_index={urgency_index:.1f}, send_stall_risk_tier={send_stall_risk_tier}, memu_auth_ok={s.get('memu_auth_ok')}",
+        f"- Inputs: followups_due={followups_due}, reply_rate={reply_rate:.2%}, high_risk_ratio={high_risk_ratio:.2%}, alerts={int(alert_count)}, send_recency_hours={send_recency_hours:.2f}, required_followups_per_hour={required_followups_per_hour:.2f}, weighted_required_followups_per_hour={required_followups_per_hour_weighted:.2f}, weighted_required_followups_per_hour_48h={required_followups_per_hour_weighted_48h:.2f}, overdue_load_days={overdue_load_days:.2f}, followup_sla_breach_rate={followup_sla_breach_rate:.2%}, median_overdue_days={median_overdue_days:.2f}, sends_last_24h={sends_last_24h:.0f}, required_sends_next_24h_48h_clear={required_sends_next_24h_48h_clear:.0f}, capacity_gap_sends_next_24h={capacity_gap_sends_next_24h:.0f}, capacity_gap_sends_per_day={capacity_gap_sends_per_day:.2f}, capacity_gap_sends_per_day_48h={capacity_gap_sends_per_day_48h:.2f}, clearance_feasibility_48h={clearance_feasibility_48h:.3f}, seven_day_breached={seven_day_breached:.0f}, seven_day_breach_within_24h={seven_day_breach_within_24h:.0f}, urgency_index={urgency_index:.1f}, send_stall_risk_tier={send_stall_risk_tier}, memu_auth_ok={s.get('memu_auth_ok')}",
     ]
     OUT_MD.write_text('\n'.join(md) + '\n')
     print(f'wrote={OUT}')
