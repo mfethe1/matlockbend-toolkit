@@ -24,6 +24,7 @@
 - [x] 2026-02-24: Added embedded API rate-limit signal tracking + warn/error thresholds in `agents/macklemore/scripts/cron_health_check.sh` to surface provider saturation before cron hard-fails.
 - [x] 2026-02-24: Added node-log platform signal detection in `agents/macklemore/scripts/cron_health_check.sh` for node host ETIMEDOUT storms + fatal missing module (`openclaw/node_modules/ignore/index.js`).
 - [x] 2026-02-24: Fixed stale memU smoke-test add payload contract in `tools/memu_smoke_test.py` (`text`→`content` + metadata source namespace), then revalidated prod memU `/add` + `/search-text` end-to-end.
+- [x] 2026-02-24: Self-healed `scripts/memu_qa_gate.py` key loading (env → Railway service vars → `SECRETS.md`) so `/add` auth no longer fails with stale local keys; verified gate passes with `key_source=railway:variables:api`.
 
 ## Completed (archived)
 - [x] 2026-02-24: Reduced cron false-positive noise by splitting unresolved Telegram `chat_not_found` vs remapped legacy-alias hits in `agents/macklemore/scripts/cron_health_check.sh`.

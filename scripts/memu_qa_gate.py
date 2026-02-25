@@ -1,13 +1,48 @@
 #!/usr/bin/env python3
 import json
 import os
+import re
+import subprocess
 import sys
 import urllib.error
 import urllib.request
 from datetime import datetime, timezone
+from pathlib import Path
 
 BASE = 'https://api-production-86f5.up.railway.app/api/v1/memu'
-KEY = (os.getenv('MEMU_API_KEY') or os.getenv('MEMU_SHARED_SECRET') or '').strip()
+
+
+def _load_key() -> tuple[str, str]:
+    env_key = (os.getenv('MEMU_API_KEY') or os.getenv('MEMU_SHARED_SECRET') or '').strip()
+    if env_key:
+        return env_key, 'env:MEMU_API_KEY|MEMU_SHARED_SECRET'
+
+    try:
+        proc = subprocess.run(
+            ['railway', 'variables', '--service', 'api', '--json'],
+            capture_output=True,
+            text=True,
+            timeout=20,
+            check=True,
+        )
+        data = json.loads(proc.stdout)
+        rail_key = (data.get('MEMU_API_KEY') or data.get('MEMU_SHARED_SECRET') or '').strip()
+        if rail_key:
+            return rail_key, 'railway:variables:api'
+    except Exception:
+        pass
+
+    secrets = Path(__file__).resolve().parents[1] / 'SECRETS.md'
+    if secrets.exists():
+        text = secrets.read_text(errors='ignore')
+        m = re.search(r"(?im)^\s*[-*]\s*\*\*memu[^\n:]*key[^\n:]*:\*\*\s*`([^`]+)`", text)
+        if m:
+            return m.group(1).strip(), 'SECRETS.md'
+
+    return '', 'missing'
+
+
+KEY, KEY_SOURCE = _load_key()
 
 
 def _headers(header_name='X-MemU-Key'):
@@ -64,6 +99,7 @@ def main():
         'ts': ts,
         'ok': True,
         'key_loaded': bool(KEY),
+        'key_source': KEY_SOURCE,
         'checks': [],
     }
 
