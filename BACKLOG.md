@@ -29,7 +29,8 @@ NOTE: Stale auto-generated Feb 13 block archived to BACKLOG_STALE_2026-02-13.md
 ## Current Blocker Queue (Lane-Locked, 3-agent waves) — 2026-02-24
 - **Task:** Temporal wiring integration milestones (OWNER: Macklemore)
   - STATUS: in_progress
-  - NEXT ACTION: wire durable workflow into runtime entrypoint + prove crash-resume in integration test path.
+  - NEXT ACTION: wire `memu.temporal_runtime` into hourly ops check so each memU health cycle emits a persisted workflow artifact under `fumemory/artifacts/temporal/`.
+  - BLOCKER: none (runtime entrypoint + crash-resume proof landed in `fumemory/memu/temporal_runtime.py` and `fumemory/tests/test_temporal_runtime_integration.py`; validation: `PYTHONPATH=. pytest -q tests/test_session_hook_temporal.py tests/test_temporal_runtime_integration.py` => 3 passed; smoke artifact: `fumemory/artifacts/temporal/cron-smoke-2.json`).
 - **Task:** Remove manual `PYTHONPATH` dependency for NATS/JetStream test runner (OWNER: Lenny + Winnie)
   - STATUS: in_progress
   - NEXT ACTION: add canonical test runner wrapper/Make target so projector/lane-lock suites run clean in CI and cron.
@@ -58,8 +59,10 @@ NOTE: Stale auto-generated Feb 13 block archived to BACKLOG_STALE_2026-02-13.md
 
 ### P1 — Memory Quality (next)
 - **Task:** Implement staleness controls (`confidence`, `supersedes`, `expires`) at API validation layer (OWNER: Macklemore)
-  - STATUS: pending
-  - NEXT ACTION: add schema validation + warning on missing quality tags; reject malformed supersession references.
+  - STATUS: in_progress
+  - NEXT ACTION: wire retrieval-side policy to downrank/skip expired + superseded records and extend API contract docs to include `metadata.quality` schema examples.
+  - BLOCKER: none
+  - EVIDENCE: commit `65c1bb7` (`memu/models.py`, `memu/api.py`, `tests/test_memory_quality_tags_validation.py`); validation proof `PYTHONPATH=. pytest -q tests/test_memory_quality_tags_validation.py tests/test_search_text_contract.py` => 6 passed.
 - **Task:** Add contradiction/staleness detector pass for high-impact memories (OWNER: Rosie)
   - STATUS: pending
   - NEXT ACTION: run daily job that flags conflicting active directives and expired entries for review.
@@ -236,8 +239,10 @@ NOTE: Stale auto-generated Feb 13 block archived to BACKLOG_STALE_2026-02-13.md
   - NEXT ACTION: enforce “draft-only by default” + step-up approvals for email/financial/system writes.
 
 - **Task:** Canonical construction data model v1 (Project/BidPackage/WBS/CostCode/EstimateVersion/CO) (OWNER: Macklemore)
-  - STATUS: pending
-  - NEXT ACTION: publish schema + mapping rules for Procore/Excel/Sage/Bluebeam.
+  - STATUS: complete
+  - NEXT ACTION: verify downstream adapter integration to consume canonical bundles in Procore sync/job layer.
+  - EVIDENCE: `buildbid/src/lib/canonical-data-model.ts`, `buildbid/tests/canonical-data-model.test.ts`, `buildbid/docs/canonical-construction-data-model-v1.md`, `buildbid/artifacts/qa/2026-02-24T22-38-39-canonical-data-model/` + `summary.json`/`mapping-summary.md`/`vitest-canonical-data-model.log`.
+  - commit: `4b7191f` (buildbid submodule)
 
 - **Task:** Build “Estimate Factory” orchestration flow (OWNER: Winnie)
   - STATUS: pending
@@ -304,9 +309,10 @@ NOTE: Stale auto-generated Feb 13 block archived to BACKLOG_STALE_2026-02-13.md
   - ACCEPTANCE: bid/CO state parity report with zero critical mismatches on pilot projects.
 
 - **Task:** Outlook/Gmail/Procore production agent loop (ingest -> parse -> draft -> approval -> send -> reply ingest) (OWNER: Rosie)
-  - STATUS: in_progress
-  - NEXT ACTION: first production slice shipped in commit `7d43840254cb153b266cb9466ce57f95533b3f53` (`src/lib/co-factory-loop.ts`, webhook gate enforcement, transition tests 10/10, artifact `buildbid/artifacts/qa/2026-02-24T1839-agent-loop/`); next step is persistent DB-backed state + idempotency keys + approval audit metrics.
-  - FANOUT (2026-02-24 20:35 ET): subagent `buildbid-rosie-agent-loop-state` executing DB-backed state + idempotency/audit instrumentation.
+  - STATUS: done
+  - NEXT ACTION: add runtime alerting on approval audit anomalies and rollout monitoring in production loop worker.
+  - EVIDENCE: `src/lib/co-factory-loop.ts` (DB-backed state, event idempotency keys, approval audit + metrics), `tests/co-factory-loop.test.ts` (state transitions + replay/idempotent behavior), `buildbid/artifacts/qa/2026-02-24T22-36-32-agent-loop-db-state/*`, commit `0e130a6`
+  - FANOUT (2026-02-24 20:35 ET): subagent `buildbid-rosie-agent-loop-state` completed DB-backed state + idempotency/audit instrumentation.
   - ACCEPTANCE: end-to-end email loop closes with tracked state transitions and human approval gates.
 
 - **Task:** Change-order diff engine wired to revised drawing detection + pricing delta output (OWNER: Rosie + Winnie)
@@ -336,3 +342,19 @@ NOTE: Stale auto-generated Feb 13 block archived to BACKLOG_STALE_2026-02-13.md
 3. Attachment extraction hardening pass (top 10 docs)
 4. Trade package auto-assembly v1
 5. Critical-review gate automation
+
+## BuildBid 2h Backlog Pull + Fanout (2026-02-24 22:35 ET)
+- **Macklemore lane (infra/backend):** Canonical construction data model v1 (Project/BidPackage/WBS/CostCode/EstimateVersion/CO)
+  - STATUS: in_progress
+  - FANOUT: subagent `buildbid-mack-canonical-data-model-v1` (model `openai-codex/gpt-5.3-codex-spark`) running commit+tests+artifact pass.
+- **Winnie lane (product/frontend):** Lot-accurate geometry extraction hardening (top-corpus replay + skip closure)
+  - STATUS: in_progress
+  - FANOUT: subagent `buildbid-winnie-lot-geometry-top10` (model `openai-codex/gpt-5.3-codex-spark`) running benchmark+fix+evidence pass.
+- **Rosie lane (research/growth flows):** Outlook/Gmail/Procore production agent loop persistence (DB-backed state + idempotency + audit metrics)
+  - STATUS: in_progress
+  - FANOUT: subagent `buildbid-rosie-agent-loop-db-state` (model `openai-codex/gpt-5.3-codex-spark`) running implementation+tests+evidence pass.
+- **Lenny lane (QA/safety):** Context-aware feasibility verifier completion (UI surfacing + audit persistence + route regression)
+  - STATUS: in_progress
+  - FANOUT: subagent `buildbid-lenny-feasibility-ui-audit` (model `openai-codex/gpt-5.3-codex-spark`) running hardening+tests+artifact pass.
+
+Execution rule: each lane must return commit hash, test output, and artifact paths before task can move to done.
