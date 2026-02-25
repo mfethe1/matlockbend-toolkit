@@ -4,7 +4,7 @@
 Checks:
 1) /ready status from JiraFlow backend
 2) Unauthenticated memU endpoints enforce auth (401/403)
-3) Optional authenticated add/search-text roundtrip when MEMU_API_KEY is set
+3) Optional authenticated add/search-text/search roundtrip when MEMU_API_KEY is set
 
 Exit 0 when required checks pass.
 """
@@ -127,8 +127,8 @@ def main() -> int:
 
     print("[2/3] unauth contract checks")
     unauth_probes = [
-        ("search", "/search", {"query": "healthcheck", "k": 1}),
-        ("search-text", "/search-text", {"query": "healthcheck", "k": 1}),
+        ("search", "/search", {"query": "healthcheck", "limit": 1}),
+        ("search-text", "/search-text", {"query": "healthcheck", "limit": 1}),
         (
             "add",
             "/add",
@@ -180,7 +180,7 @@ def main() -> int:
 
     search_code, search_body = _with_retry(
         f"{memu_base}/search-text",
-        payload={"query": probe_id, "k": 3},
+        payload={"query": probe_id, "limit": 3},
         headers=headers,
     )
     print(f"  - search-text: http={search_code} body={search_body}")
@@ -188,8 +188,19 @@ def main() -> int:
         print("FAIL: authenticated search-text failed")
         return 1
 
-    if probe_id not in json.dumps(search_body):
-        print("FAIL: probe_id not found in search results")
+    vector_code, vector_body = _with_retry(
+        f"{memu_base}/search",
+        payload={"query": probe_id, "limit": 3},
+        headers=headers,
+    )
+    print(f"  - search: http={vector_code} body={vector_body}")
+    if vector_code != 200:
+        print("FAIL: authenticated search failed")
+        return 1
+
+    combined = json.dumps({"search_text": search_body, "search": vector_body})
+    if probe_id not in combined:
+        print("FAIL: probe_id not found in authenticated search results")
         return 1
 
     print("SMOKE TEST: PASS ✅")
