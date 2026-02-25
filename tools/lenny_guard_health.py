@@ -174,6 +174,14 @@ def parse_ready_nonhealthy(body: str) -> list[dict]:
     return findings
 
 
+def split_ready_health(findings: list[dict]) -> tuple[list[dict], list[dict]]:
+    """Return (critical_nonhealthy, noncritical_nonhealthy)."""
+    critical_services = {"database", "redis", "jira"}
+    critical = [f for f in findings if f.get("service") in critical_services]
+    noncritical = [f for f in findings if f.get("service") not in critical_services]
+    return critical, noncritical
+
+
 def main() -> int:
     now_ms = int(time.time() * 1000)
 
@@ -204,6 +212,7 @@ def main() -> int:
 
     ready_code, ready_body = http_get(READY_URL)
     ready_nonhealthy = parse_ready_nonhealthy(ready_body)
+    ready_critical_nonhealthy, ready_noncritical_nonhealthy = split_ready_health(ready_nonhealthy)
     memu_key = load_memu_key()
     memu_search = memu_post_with_fallback(f"{MEMU_BASE}/search", {"query": "health", "limit": 1}, memu_key)
     memu_search_text = memu_post_with_fallback(f"{MEMU_BASE}/search-text", {"query": "health", "limit": 1}, memu_key)
@@ -234,7 +243,13 @@ def main() -> int:
 
     report = {
         "cron": {"jobs": len(jobs), "unhealthy": unhealthy, "transient": transient, "stale": stale},
-        "ready": {"code": ready_code, "body": ready_body[:220], "nonhealthy_checks": ready_nonhealthy},
+        "ready": {
+            "code": ready_code,
+            "body": ready_body[:220],
+            "nonhealthy_checks": ready_nonhealthy,
+            "critical_nonhealthy_checks": ready_critical_nonhealthy,
+            "noncritical_nonhealthy_checks": ready_noncritical_nonhealthy,
+        },
         "memu": {k: {"code": v[0], "snippet": v[1], "auth_header": v[2]} for k, v in memu_checks.items()},
         "memu_degraded": memu_degraded,
         "gateway_warn_matches": len(new_gate_errs),
@@ -246,6 +261,7 @@ def main() -> int:
         not unhealthy
         and not stale
         and ready_code == 200
+        and not ready_critical_nonhealthy
         and memu_ok
     )
     return 0 if ok else 1
