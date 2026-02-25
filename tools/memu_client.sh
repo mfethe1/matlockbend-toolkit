@@ -6,6 +6,7 @@
 #   memu_client.sh store <agent_id> <key> <content> [namespace]
 #   memu_client.sh add <agent_id> <key> <content> [namespace]
 #   memu_client.sh search-text <query> [agent_id] [limit]
+#   memu_client.sh search <query> [agent_id] [limit]   # alias
 #   memu_client.sh recent [agent] [limit]
 
 set -euo pipefail
@@ -81,11 +82,11 @@ case "${1:-}" in
     ensure_api_key || { echo "ERROR: MEMU_API_KEY is not set and Railway key lookup failed" >&2; exit 2; }
     build_headers
     add_code=$(curl -s -o /tmp/memu_auth_add.json -w "%{http_code}" -X POST "${headers[@]}" \
-      -d '{"content":"auth-check","metadata":{"agent":"winnie","source":"memu_client_auth_check"}}' \
+      -d '{"content":"auth-check","metadata":{"agent":"winnie","namespace":"coordination","source":"memu_client_auth_check"}}' \
       "$API_BASE/add" || true)
 
     upsert_code=$(curl -s -o /tmp/memu_auth_upsert.json -w "%{http_code}" -X POST "${headers[@]}" \
-      -d '{"content":"auth-check","metadata":{"agent":"winnie","source":"memu_client_auth_check"}}' \
+      -d '{"content":"auth-check","metadata":{"agent":"winnie","namespace":"coordination","source":"memu_client_auth_check"}}' \
       "$API_BASE/upsert" || true)
 
     legacy_code=$(curl -s -o /tmp/memu_auth_legacy.json -w "%{http_code}" -X PUT "${headers[@]}" \
@@ -152,7 +153,7 @@ PY
     curl -s -X PUT "${headers[@]}" -d "$legacy_payload" "$API_BASE/memories"
     ;;
 
-  search-text)
+  search-text|search)
     ensure_api_key || { echo "ERROR: MEMU_API_KEY is not set and Railway key lookup failed" >&2; exit 2; }
     build_headers
     query="${2:?query required}"
@@ -234,7 +235,7 @@ PY
     ;;
 
   *)
-    echo "Usage: $0 {health|auth-check|store|add|search-text|recent}" >&2
+    echo "Usage: $0 {health|auth-check|store|add|search-text|search|recent}" >&2
     exit 1
     ;;
 esac
