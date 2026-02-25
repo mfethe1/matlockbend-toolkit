@@ -2,15 +2,21 @@
 from __future__ import annotations
 
 import json
-import re
 import subprocess
-import sys
 import time
 from typing import Any
 
 
-def _cron_interval_seconds(expr: str) -> int:
-    parts = (expr or "").split()
+def _cron_interval_seconds(schedule: dict[str, Any]) -> int:
+    kind = schedule.get("kind")
+    if kind == "every":
+        every_ms = schedule.get("everyMs")
+        if isinstance(every_ms, (int, float)) and every_ms > 0:
+            return max(60, int(every_ms / 1000))
+        return 3600
+
+    expr = schedule.get("expr") or ""
+    parts = expr.split()
     if len(parts) < 5:
         return 24 * 3600
     minute, hour = parts[0], parts[1]
@@ -51,9 +57,25 @@ def main() -> int:
 
         last_run = state.get("lastRunAtMs")
         next_run = state.get("nextRunAtMs")
-        interval = _cron_interval_seconds(((j.get("schedule") or {}).get("expr") or ""))
+        schedule = j.get("schedule") or {}
+        interval = _cron_interval_seconds(schedule)
         stale_limit_ms = max(2 * interval * 1000, 30 * 60 * 1000)
-        # Avoid false positives for daily/weekly jobs that are simply waiting for their next window.
+
+        running_at = state.get("runningAtMs")
+        if isinstance(running_at, int):
+            running_ms = now_ms - running_at
+            run_stuck_limit_ms = max(3 * interval * 1000, 20 * 60 * 1000)
+            if running_ms > run_stuck_limit_ms:
+                issues.append(
+                    {
+                        "job": name,
+                        "type": "running_too_long",
+                        "minutes_running": round(running_ms / 60000, 1),
+                        "limit_minutes": round(run_stuck_limit_ms / 60000, 1),
+                    }
+                )
+
+        # Avoid false positives for jobs waiting for their next scheduled window.
         if isinstance(next_run, int) and next_run > now_ms:
             continue
         if isinstance(last_run, int) and (now_ms - last_run) > stale_limit_ms:
