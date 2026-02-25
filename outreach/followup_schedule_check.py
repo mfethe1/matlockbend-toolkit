@@ -115,6 +115,7 @@ def main() -> None:
     required_sends_per_day_48h_clear = (len(overdue) / 2.0) if overdue else 0.0
     capacity_gap_sends_per_day = max(required_sends_per_day_7d_clear - avg_sends_per_day_7d, 0.0)
     capacity_gap_sends_per_day_48h = max(required_sends_per_day_48h_clear - avg_sends_per_day_7d, 0.0)
+    clearance_feasibility_48h = 1.0 if required_sends_per_day_48h_clear <= 0 else (avg_sends_per_day_7d / required_sends_per_day_48h_clear)
 
     clearance_scenarios = {}
     if overdue:
@@ -169,6 +170,7 @@ def main() -> None:
         'required_sends_per_day_48h_clear': round(required_sends_per_day_48h_clear, 2),
         'capacity_gap_sends_per_day': round(capacity_gap_sends_per_day, 2),
         'capacity_gap_sends_per_day_48h': round(capacity_gap_sends_per_day_48h, 2),
+        'clearance_feasibility_48h': round(clearance_feasibility_48h, 3),
         'projected_days_to_clear_at_current_rate': round(projected_days_to_clear_at_current_rate, 2) if projected_days_to_clear_at_current_rate is not None else None,
         'clearance_scenarios_days': clearance_scenarios,
         'next_action': next_action,
@@ -200,6 +202,7 @@ def main() -> None:
     print(f'required_sends_per_day_48h_clear={required_sends_per_day_48h_clear:.2f}')
     print(f'capacity_gap_sends_per_day={capacity_gap_sends_per_day:.2f}')
     print(f'capacity_gap_sends_per_day_48h={capacity_gap_sends_per_day_48h:.2f}')
+    print(f'clearance_feasibility_48h={clearance_feasibility_48h:.3f}')
     print('projected_days_to_clear_at_current_rate=' + (f"{projected_days_to_clear_at_current_rate:.2f}" if projected_days_to_clear_at_current_rate is not None else 'none'))
     if clearance_scenarios:
         print('clearance_scenarios_days=' + ','.join(f'{k}:{v}' for k, v in clearance_scenarios.items()))

@@ -26,6 +26,9 @@
 - [x] 2026-02-25: Analytics depth upgrade — added `overdue_load_days` and `required_followups_per_hour_weighted_24h_clear` in `outreach/followup_schedule_check.py`, then wired both into `outreach/ops_scorecard.py` scoring penalties for aging backlog pressure.
 - [x] 2026-02-25: Analytics throughput urgency upgrade — added 48h-clear pacing metrics (`required_sends_per_day_48h_clear`, `capacity_gap_sends_per_day_48h`) in `outreach/followup_schedule_check.py` and integrated acute-gap penalty into `outreach/ops_scorecard.py`.
 - [x] 2026-02-25: Analytics pressure upgrade — added weighted 48h clearance load metric (`required_followups_per_hour_weighted_48h_clear`) in `outreach/followup_schedule_check.py` and integrated new penalty/input wiring into `outreach/ops_scorecard.py`.
+- [x] 2026-02-25: Added `self_improvement/scripts/ci_loop_assess.py` to automate Phase-1 loop checks (cron error scan + BuildBid fanout redundancy count) with machine-readable output for fast triage.
+- [x] 2026-02-25: Added `clearance_feasibility_48h` to outreach follow-up telemetry (`outreach/followup_schedule_check.py`) and wired it into `outreach/ops_scorecard.py` scoring to quantify whether current send pace can actually clear the queue inside 48h.
+- [ ] NEXT (2026-02-25): Wire `ci_loop_assess.py` into Macklemore CI cron output path so redundancy alerts only emit on state change (avoid repeated backlog-noise reports).
 
 - [x] 2026-02-24: Added fallback delivery-recovery evidence samples (when run-id missing) in `agents/macklemore/scripts/cron_health_check.sh` so warning-only states include actionable log lines.
 - [x] 2026-02-24: Added embedded API rate-limit signal tracking + warn/error thresholds in `agents/macklemore/scripts/cron_health_check.sh` to surface provider saturation before cron hard-fails.
