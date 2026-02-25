@@ -185,6 +185,28 @@ NOTE: Stale auto-generated Feb 13 block archived to BACKLOG_STALE_2026-02-13.md
   - STATUS: active
   - NEXT ACTION: latest break-first cycle is green for build + full vitest + upload chaos + API fuzz + attachment extraction; keep Playwright auth smoke as explicit gate once Supabase env is injected. Evidence: `buildbid/artifacts/qa-break-first-20260224-201845.log` (build ✅, vitest 31 files/368 tests ✅, auth vitest smoke 6/6 ✅, upload chaos 63 ✅, API fuzz 19 ✅, attachment extraction 29 ✅).
 
+### P1 — BuildBid Incident: OAuth Redirect + R2 Upload Regression (Recovery)
+- **Incident:** `https://buildbid.app/auth/callback` currently returns `Location: https://0.0.0.0:3000/dashboard` in prod while large-file upload flow still needs explicit fallback validation under real-auth conditions.
+- **Status:** in_progress
+- **Task (IR-2026-02-24-A): Restore production OAuth callback redirect host canonicalization (OWNER: Rosie)
+  - STATUS: in_progress
+  - ACCEPTANCE CRITERIA:
+    - `curl -sS -D - https://buildbid.app/auth/callback` returns 3xx redirect to same-site domain and never to `0.0.0.0`, `127.0.0.1`, or `localhost`.
+    - Google OAuth sign-in smoke passes end-to-end and lands on dashboard without malformed redirect loops.
+    - `tests/site-url.test.ts` includes explicit loopback-origin negative cases and remains green in CI.
+  - NEXT ACTION: deploy the latest callback-origin hardening fix, rerun header and auth smoke checks, and log updated artifact path for P1 closure.
+  - BLOCKER: deployment gate remains pending from BuildBid production rollout queue (requires smoke result + auth env on runner).
+  - EVIDENCE: `buildbid/BACKLOG.md` (P0-2), `src/lib/site-url.ts`, `src/app/auth/callback/route.ts`, `tests/site-url.test.ts`, current prod header probe (2026-02-24 22:52 EST).
+- **Task (IR-2026-02-24-B): Ship R2 upload regression recovery assertions + fallback evidence (OWNER: Rosie)
+  - STATUS: pending
+  - ACCEPTANCE CRITERIA:
+    - Presign endpoint behavior is explicit: when R2 is missing/misconfigured, `/api/upload/presign` must return 503 with a user-safe message and no 500.
+    - For authenticated large-file uploads, any presign failure triggers server-upload fallback without user-facing dead-end (no “upload failed” without retry path).
+    - An automated regression artifact records presign-fail and fallback-result outcomes for future 4h smoke-pack reviews.
+  - NEXT ACTION: add authenticated presign failure regression in Playwright/API stack with local/CI auth fixture and run once prod auth smoke passes.
+  - BLOCKER: reproducible auth-enabled presign call path requires valid session cookie + R2 fault-injection control in test environment.
+  - EVIDENCE: `buildbid/src/app/api/upload/presign/route.ts` (503/400/error handling), `buildbid/src/app/upload/page.tsx` (fallback flow), `buildbid/tests/e2e/05-pipeline-api.spec.ts`, `buildbid/tests/e2e/06-demo-readiness.spec.ts`.
+
 ### P2 — Strategic Feasibility / Architecture (third priority)
 - **Task:** World-model path decision memo (open-source scaffold vs API-first) (OWNER: Rosie + Macklemore)
   - STATUS: pending
