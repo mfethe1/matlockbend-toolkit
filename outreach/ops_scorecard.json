@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-02-25T19:31:27.690664+00:00",
+  "generated_at": "2026-02-25T20:31:33.894012+00:00",
   "score": 0,
   "band": "RED",
   "inputs": {
@@ -7,19 +7,20 @@
     "reply_rate": 0.0,
     "high_risk_ratio": 1.0,
     "alert_count": 3.0,
-    "send_recency_hours": 229.81,
+    "send_recency_hours": 230.82,
     "required_followups_per_hour_24h_clear": 0.21,
-    "required_followups_per_hour_weighted_24h_clear": 1.58,
+    "required_followups_per_hour_weighted_24h_clear": 1.59,
     "required_followups_per_hour_weighted_48h_clear": 0.79,
-    "overdue_load_days": 32.88,
+    "overdue_load_days": 33.09,
     "followup_sla_breach_rate": 1.0,
-    "median_overdue_days": 6.58,
+    "median_overdue_days": 6.62,
     "capacity_gap_sends_per_day": 0.71,
     "capacity_gap_sends_per_day_48h": 2.5,
     "clearance_feasibility_48h": 0.0,
     "seven_day_breached": 5.0,
     "seven_day_breach_within_24h": 0.0,
-    "urgency_index": 73.7,
+    "urgency_index": 73.9,
+    "send_stall_risk_tier": "critical",
     "memu_auth_ok": true,
     "trend": "flat"
   }

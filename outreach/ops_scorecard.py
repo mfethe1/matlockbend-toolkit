@@ -42,6 +42,7 @@ def main() -> None:
     seven_day_breached = float(f.get('seven_day_breached') or 0.0)
     seven_day_breach_within_24h = float(f.get('seven_day_breach_within_24h') or 0.0)
     urgency_index = float(f.get('urgency_index') or 0.0)
+    send_stall_risk_tier = str(f.get('send_stall_risk_tier') or 'low').lower()
 
     # 0-100 score (higher is better)
     score = 100.0
@@ -62,6 +63,14 @@ def main() -> None:
     score -= clamp(seven_day_breached * 2.0, 0, 12)  # hard SLA breach (7d from send)
     score -= clamp(seven_day_breach_within_24h * 1.0, 0, 6)  # imminent hard breach pressure
     score -= clamp(urgency_index / 10.0, 0, 10)  # composite recovery urgency pressure
+    stall_tier_penalty = {
+        'unknown': 1.0,
+        'low': 0.0,
+        'elevated': 2.0,
+        'high': 4.0,
+        'critical': 7.0,
+    }.get(send_stall_risk_tier, 0.0)
+    score -= stall_tier_penalty  # cadence deterioration tier penalty
     if s.get('memu_auth_ok') is False:
         score -= 5.0                                 # memory system degraded
 
@@ -90,6 +99,7 @@ def main() -> None:
             'seven_day_breached': seven_day_breached,
             'seven_day_breach_within_24h': seven_day_breach_within_24h,
             'urgency_index': urgency_index,
+            'send_stall_risk_tier': send_stall_risk_tier,
             'memu_auth_ok': s.get('memu_auth_ok'),
             'trend': t.get('trend'),
         },
@@ -100,7 +110,7 @@ def main() -> None:
         '# Outreach Ops Scorecard',
         f"- Generated: {payload['generated_at']}",
         f"- Score: {score}/100 ({band})",
-        f"- Inputs: followups_due={followups_due}, reply_rate={reply_rate:.2%}, high_risk_ratio={high_risk_ratio:.2%}, alerts={int(alert_count)}, send_recency_hours={send_recency_hours:.2f}, required_followups_per_hour={required_followups_per_hour:.2f}, weighted_required_followups_per_hour={required_followups_per_hour_weighted:.2f}, weighted_required_followups_per_hour_48h={required_followups_per_hour_weighted_48h:.2f}, overdue_load_days={overdue_load_days:.2f}, followup_sla_breach_rate={followup_sla_breach_rate:.2%}, median_overdue_days={median_overdue_days:.2f}, capacity_gap_sends_per_day={capacity_gap_sends_per_day:.2f}, capacity_gap_sends_per_day_48h={capacity_gap_sends_per_day_48h:.2f}, clearance_feasibility_48h={clearance_feasibility_48h:.3f}, seven_day_breached={seven_day_breached:.0f}, seven_day_breach_within_24h={seven_day_breach_within_24h:.0f}, urgency_index={urgency_index:.1f}, memu_auth_ok={s.get('memu_auth_ok')}",
+        f"- Inputs: followups_due={followups_due}, reply_rate={reply_rate:.2%}, high_risk_ratio={high_risk_ratio:.2%}, alerts={int(alert_count)}, send_recency_hours={send_recency_hours:.2f}, required_followups_per_hour={required_followups_per_hour:.2f}, weighted_required_followups_per_hour={required_followups_per_hour_weighted:.2f}, weighted_required_followups_per_hour_48h={required_followups_per_hour_weighted_48h:.2f}, overdue_load_days={overdue_load_days:.2f}, followup_sla_breach_rate={followup_sla_breach_rate:.2%}, median_overdue_days={median_overdue_days:.2f}, capacity_gap_sends_per_day={capacity_gap_sends_per_day:.2f}, capacity_gap_sends_per_day_48h={capacity_gap_sends_per_day_48h:.2f}, clearance_feasibility_48h={clearance_feasibility_48h:.3f}, seven_day_breached={seven_day_breached:.0f}, seven_day_breach_within_24h={seven_day_breach_within_24h:.0f}, urgency_index={urgency_index:.1f}, send_stall_risk_tier={send_stall_risk_tier}, memu_auth_ok={s.get('memu_auth_ok')}",
     ]
     OUT_MD.write_text('\n'.join(md) + '\n')
     print(f'wrote={OUT}')

@@ -5,6 +5,7 @@
 #   memu_client.sh auth-check
 #   memu_client.sh store <agent_id> <key> <content> [namespace]
 #   memu_client.sh add <agent_id> <key> <content> [namespace]
+#   memu_client.sh add <content>   # shorthand (auto agent/key/namespace)
 #   memu_client.sh search-text <query> [agent_id] [limit]
 #   memu_client.sh search <query> [agent_id] [limit]   # alias
 #   memu_client.sh recent [agent] [limit]
@@ -119,10 +120,18 @@ case "${1:-}" in
   store|add)
     ensure_api_key || { echo "ERROR: MEMU_API_KEY is not set and Railway key lookup failed" >&2; exit 2; }
     build_headers
-    agent_id="${2:?agent_id required}"
-    key="${3:?key required}"
-    content="${4:?content required}"
-    namespace="${5:-default}"
+    # Compatibility mode: allow shorthand `add <content>` for cron/ops calls.
+    if [ "$#" -eq 2 ]; then
+      agent_id="${MEMU_AGENT_ID:-rosie}"
+      key="auto-$(date -u +%Y%m%dT%H%M%SZ)-$$"
+      content="$2"
+      namespace="${MEMU_NAMESPACE:-self-improvement}"
+    else
+      agent_id="${2:?agent_id required}"
+      key="${3:?key required}"
+      content="${4:?content required}"
+      namespace="${5:-default}"
+    fi
 
     upsert_payload=$(python3 - <<'PY' "$agent_id" "$key" "$content" "$namespace"
 import json,sys

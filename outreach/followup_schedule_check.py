@@ -75,6 +75,16 @@ def main() -> None:
     sends_last_7d = sum(1 for r in rows if (now - r['sent_at']) <= timedelta(days=7))
     avg_sends_per_day_7d = sends_last_7d / 7
 
+    send_stall_risk_tier = 'low'
+    if send_recency_hours is None:
+        send_stall_risk_tier = 'unknown'
+    elif send_recency_hours >= 168:
+        send_stall_risk_tier = 'critical'
+    elif send_recency_hours >= 72:
+        send_stall_risk_tier = 'high'
+    elif send_recency_hours >= 36:
+        send_stall_risk_tier = 'elevated'
+
     buckets = Counter(overdue_bucket(days) for _, _, days in overdue)
     severe_overdue = sum(1 for _, _, days in overdue if days >= 3)
     seven_day_breached = sum(1 for _, _, days in overdue if days >= 4)
@@ -168,6 +178,7 @@ def main() -> None:
         'overdue_load_days': round(overdue_load_days, 2),
         'last_sent_at': newest_sent_at.isoformat() if newest_sent_at else None,
         'send_recency_hours': round(send_recency_hours, 2) if send_recency_hours is not None else None,
+        'send_stall_risk_tier': send_stall_risk_tier,
         'email_send_health': email_send_health,
         'health': health,
         'followup_sla_breach_rate': round(followup_sla_breach_rate, 4),
@@ -200,6 +211,7 @@ def main() -> None:
     print('hours_until_next_7d_breach=' + (f"{hours_until_next_7d_breach:.2f}" if hours_until_next_7d_breach is not None else 'none'))
     print(f'last_sent_at={newest_sent_at.isoformat() if newest_sent_at else "none"}')
     print(f'send_recency_hours={round(send_recency_hours, 2) if send_recency_hours is not None else "none"}')
+    print(f'send_stall_risk_tier={send_stall_risk_tier}')
     print(f'email_send_health={email_send_health}')
     print(f'health={health}')
     print(f'followup_sla_breach_rate={followup_sla_breach_rate:.2%}')
