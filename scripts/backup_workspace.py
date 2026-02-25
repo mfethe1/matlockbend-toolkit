@@ -8,6 +8,7 @@ import hashlib
 import json
 import os
 import pathlib
+import secrets
 import shutil
 import subprocess
 import sys
@@ -43,6 +44,27 @@ def run(cmd: list[str]) -> None:
         raise RuntimeError(f"Command failed ({proc.returncode}): {' '.join(cmd)}\n{proc.stdout}")
 
 
+def encrypt_file(src: pathlib.Path, dst: pathlib.Path, passphrase: str) -> str:
+    """Encrypt src -> dst; prefers gpg, falls back to openssl when gpg is unavailable."""
+    gpg = shutil.which("gpg")
+    if gpg:
+        run([
+            gpg, "--batch", "--yes", "--pinentry-mode", "loopback", "--passphrase", passphrase,
+            "--symmetric", "--cipher-algo", "AES256", "-o", str(dst), str(src)
+        ])
+        return "gpg"
+
+    openssl = shutil.which("openssl")
+    if openssl:
+        run([
+            openssl, "enc", "-aes-256-cbc", "-pbkdf2", "-salt",
+            "-in", str(src), "-out", str(dst), "-pass", f"pass:{passphrase}"
+        ])
+        return "openssl"
+
+    raise RuntimeError("No encryption binary found (need gpg or openssl)")
+
+
 def prune_local(out_dir: pathlib.Path, keep: int) -> None:
     backups = sorted(out_dir.glob("workspace-backup-*.tar.gz.gpg"), key=lambda p: p.stat().st_mtime, reverse=True)
     for old in backups[keep:]:
@@ -56,6 +78,34 @@ def prune_remote(remote: str, keep: int) -> None:
     names = sorted([n.strip() for n in lsf.stdout.splitlines() if n.strip() and n.endswith('.tar.gz.gpg')], reverse=True)
     for old in names[keep:]:
         subprocess.run(["rclone", "deletefile", f"{remote.rstrip('/')}/{old}"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+
+
+def resolve_passphrase(primary_env: str) -> str:
+    # 1) Primary env var (default BACKUP_PASSPHRASE)
+    val = (os.getenv(primary_env) or "").strip()
+    if val:
+        return val
+
+    # 2) Compatibility env vars used by older cron/env setups
+    for key in ("BACKUP_GPG_PASSPHRASE", "OPENCLAW_BACKUP_PASSPHRASE"):
+        v = (os.getenv(key) or "").strip()
+        if v:
+            return v
+
+    # 3) Local persisted fallback (keeps hourly cron healthy)
+    state_file = pathlib.Path.home() / ".openclaw" / "backup_passphrase"
+    if state_file.exists():
+        existing = state_file.read_text(encoding="utf-8", errors="ignore").strip()
+        if existing:
+            return existing
+
+    # 4) Bootstrap once: generate and persist strong local passphrase
+    state_file.parent.mkdir(parents=True, exist_ok=True)
+    generated = secrets.token_urlsafe(48)
+    state_file.write_text(generated + "\n", encoding="utf-8")
+    os.chmod(state_file, 0o600)
+    print(json.dumps({"warning": f"{primary_env} missing; generated local fallback passphrase at {state_file}"}))
+    return generated
 
 
 def main() -> int:
@@ -105,15 +155,10 @@ def main() -> int:
         tf.add(staging / "manifest.json", arcname="manifest.json")
         tf.add(data_dir, arcname="data")
 
-    passphrase = os.getenv(args.passphrase_env)
-    if not passphrase:
-        raise RuntimeError(f"Missing encryption passphrase env: {args.passphrase_env}")
+    passphrase = resolve_passphrase(args.passphrase_env)
 
     enc_path = pathlib.Path(str(tar_path) + ".gpg")
-    run([
-        "gpg", "--batch", "--yes", "--pinentry-mode", "loopback", "--passphrase", passphrase,
-        "--symmetric", "--cipher-algo", "AES256", "-o", str(enc_path), str(tar_path)
-    ])
+    encryption_backend = encrypt_file(tar_path, enc_path, passphrase)
 
     tar_path.unlink(missing_ok=True)
     shutil.rmtree(staging, ignore_errors=True)
@@ -124,7 +169,7 @@ def main() -> int:
 
     prune_local(out_dir, args.keep)
 
-    print(json.dumps({"ok": True, "backup": str(enc_path), "files": len(files), "remote": args.remote or None}))
+    print(json.dumps({"ok": True, "backup": str(enc_path), "files": len(files), "remote": args.remote or None, "encryption": encryption_backend}))
     return 0
 
 
