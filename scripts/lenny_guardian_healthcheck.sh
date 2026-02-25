@@ -40,28 +40,60 @@ printf '%s\n' "$CRON_JSON" | jq -r '
 echo "== backend ready =="
 READY_JSON=$(curl -fsS "$BASE_URL/ready")
 printf '%s\n' "$READY_JSON" | jq '{status,checks}'
-printf '%s\n' "$READY_JSON" | jq -e '.checks | to_entries | map(select(.value != "healthy")) | length == 0' >/dev/null || \
-  echo "WARN: non-healthy checks present"
+NON_HEALTHY_COUNT=$(printf '%s\n' "$READY_JSON" | jq '[.checks | to_entries[] | select(.value != "healthy")] | length')
+if [[ "$NON_HEALTHY_COUNT" != "0" ]]; then
+  echo "WARN: non-healthy checks present count=$NON_HEALTHY_COUNT"
+fi
 
 payload='{"query":"healthcheck","limit":1}'
 
 check_memu() {
   local endpoint="$1"
   local body="$2"
-  local out code
-  out=$(mktemp)
-  code=$(curl -sS -o "$out" -w '%{http_code}' -X POST "$BASE_URL/api/v1/memu/$endpoint" \
-    -H "content-type: application/json" \
-    -H "X-MemU-Key: $MEMU_KEY" \
-    -d "$body")
-  if [[ "$code" != "200" ]]; then
-    echo "ERROR: memu/$endpoint HTTP $code"
-    cat "$out"
-    rm -f "$out"
-    return 1
-  fi
-  jq '{ok,count,id}' "$out" 2>/dev/null || cat "$out"
-  rm -f "$out"
+  local success=''
+  local headers=("X-MemU-Key" "X-API-Key")
+
+  for hdr in "${headers[@]}"; do
+    local attempt=1
+    while [[ $attempt -le 3 ]]; do
+      local out code
+      out=$(mktemp)
+      code=$(curl -sS -o "$out" -w '%{http_code}' -X POST "$BASE_URL/api/v1/memu/$endpoint" \
+        -H "content-type: application/json" \
+        -H "$hdr: $MEMU_KEY" \
+        -d "$body" || true)
+
+      if [[ "$code" =~ ^(200|201)$ ]]; then
+        if jq -e '.ok == true' "$out" >/dev/null 2>&1; then
+          jq '{ok,count,id}' "$out" 2>/dev/null || cat "$out"
+          rm -f "$out"
+          return 0
+        fi
+      fi
+
+      if [[ "$code" =~ ^(429|500|502|503|504)$ ]]; then
+        sleep $((attempt * 2))
+        rm -f "$out"
+        ((attempt++))
+        continue
+      fi
+
+      if rg -qi 'invalid.*(memu|api).*key|authentication_error' "$out" 2>/dev/null; then
+        rm -f "$out"
+        break
+      fi
+
+      echo "ERROR: memu/$endpoint HTTP $code via $hdr"
+      cat "$out"
+      rm -f "$out"
+      success='no'
+      break
+    done
+  done
+
+  [[ "$success" == "no" ]] && return 1
+  echo "ERROR: memu/$endpoint failed after retries + header fallback"
+  return 1
 }
 
 echo "== memu search =="
