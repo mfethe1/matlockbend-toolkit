@@ -692,3 +692,70 @@ Execution rule maintained: no task moves to done without commit + test output + 
     - `buildbid/artifacts/qa/2026-02-25T18-07-07Z-oauth-loopback-hard-gate-implementation/02-vitest-loopback-gate.log`
   - NEXT ACTION: deploy callback-host canonicalization in production, rerun `npm run qa:oauth-auth-smoke` with live auth credentials, and close OAuth/auth reliability P0 when callback probe passes and live matrix is green.
   - BLOCKER: production callback still emits loopback redirect; live OAuth matrix still requires `TEST_SESSION_COOKIE` in runner env.
+
+## BuildBid 2h Backlog Pull + Fanout (2026-02-25 14:35 ET)
+- **Macklemore lane (infra/backend, P0):** OAuth/auth reliability + callback host canonicalization deploy pack (highest-value unblocked infra slice).
+  - STATUS: in_progress
+  - FANOUT: `buildbid-mack-oauth-canonicalization-deploy-pack-2026-02-25-1435` (model `openai-codex/gpt-5.3-codex-spark`), runId `fcac672a-0dc2-4f12-8498-2fa37cd316e1`.
+  - REQUIRED RETURN: commit/no-code-change + focused tests/probes + artifact path `buildbid/artifacts/qa/<timestamp>-oauth-canonicalization-deploy-pack/` + explicit blocker state.
+
+- **Winnie lane (product/frontend, P1):** Trade partitioning auto-bid package builder + outreach packet assembly v1 (pass4 smallest shippable UX/output slice).
+  - STATUS: in_progress
+  - FANOUT: `buildbid-winnie-trade-package-v1-pass4-2026-02-25-1435` (model `openai-codex/gpt-5.3-codex-spark`), runId `b1e7b50b-ad9c-4978-9d14-4ce2aa1d5270`.
+  - REQUIRED RETURN: commit hash + focused tests + artifact path `buildbid/artifacts/qa/<timestamp>-trade-package-v1-pass4/` + remaining gap list.
+
+- **Rosie lane (research/growth flows, P1):** OAuth callback recovery deploy-readiness evidence pack (pass4, non-duplicate of Mack code ownership).
+  - STATUS: in_progress
+  - FANOUT: `buildbid-rosie-oauth-deploy-readiness-pass4-2026-02-25-1435` (model `openai-codex/gpt-5.3-codex-spark`), runId `6f2ba197-7ad0-406f-b279-fdf402fc0393`.
+  - REQUIRED RETURN: commit/no-code-change proof + probes/checklist + artifact path `buildbid/artifacts/qa/<timestamp>-oauth-deploy-readiness-pass4/` + explicit go/no-go.
+
+- **Lenny lane (QA/safety, P0):** 4-hour pressure-test automation -> memU + auto-ticketing (cycle8 hardening).
+  - STATUS: in_progress
+  - FANOUT: `buildbid-lenny-pressure-pack-cycle8-2026-02-25-1435` (model `openai-codex/gpt-5.3-codex-spark`), runId `c83ac058-b147-4ed6-9eed-d8afa73d1d68`.
+  - REQUIRED RETURN: commit hash + scheduler/tests + memU/ticket evidence + artifact path `buildbid/artifacts/qa/<timestamp>-pressure-pack-cycle8/`.
+
+Execution rule maintained: no task moves to done without commit + test output + evidence artifact paths; lane ownership remains unique.
+
+## BuildBid backlog hourly dispatcher fanout (2026-02-25 15:05 ET)
+- **Macklemore lane (infra/backend, P0):** OAuth/auth reliability + callback host canonicalization deploy pack (pass5).
+  - STATUS: in_progress
+  - FANOUT: `buildbid-mack-oauth-canonicalization-deploy-pack-2026-02-25-1505` (model `openai-codex/gpt-5.3-codex-spark`), runId `919451f9-096c-4978-bd0f-7b0ffd9be661`.
+  - REQUIRED RETURN: commit/no-code-change + focused tests/probes + artifact path `buildbid/artifacts/qa/<timestamp>-oauth-canonicalization-deploy-pack/` + explicit blocker state.
+  - NEXT ACTION: await subagent evidence pack; merge commands/tests/artifacts into parent OAuth incident row.
+  - BLOCKER: pending subagent completion.
+
+- **Winnie lane (product/frontend, P1):** Trade partitioning auto-bid package builder + outreach packet assembly v1 (pass4).
+  - STATUS: in_progress
+  - FANOUT: `buildbid-winnie-trade-package-v1-pass4-2026-02-25-1505` (model `openai-codex/gpt-5.3-codex-spark`), runId `773e3c12-44be-4514-a844-57f7fd4c6560`.
+  - REQUIRED RETURN: commit hash + focused tests + artifact path `buildbid/artifacts/qa/<timestamp>-trade-package-v1-pass4/` + remaining gap list.
+  - NEXT ACTION: await pass4 implementation evidence and reconcile remaining gaps into P2 trade-package parent task.
+  - BLOCKER: pending subagent completion.
+
+- **Rosie lane (research/growth flows, P1):** OAuth callback recovery deploy-readiness evidence pack (pass4, non-duplicate of Mack code ownership).
+  - STATUS: in_progress
+  - FANOUT: `buildbid-rosie-oauth-deploy-readiness-pass4-2026-02-25-1505` (model `openai-codex/gpt-5.3-codex-spark`), runId `0799fccc-f322-4dc4-80d9-0f3b27e3caff`.
+  - REQUIRED RETURN: commit/no-code-change proof + probes/checklist + artifact path `buildbid/artifacts/qa/<timestamp>-oauth-deploy-readiness-pass4/` + explicit go/no-go.
+  - NEXT ACTION: integrate go/no-go handoff evidence into OAuth incident task.
+  - BLOCKER: pending subagent completion.
+
+- **Lenny lane (QA/safety, P0):** 4-hour pressure-test automation -> memU + auto-ticketing (cycle8 hardening).
+  - STATUS: in_progress
+  - FANOUT: `buildbid-lenny-pressure-pack-cycle8-2026-02-25-1505` (model `openai-codex/gpt-5.3-codex-spark`), runId `c9c79974-b78a-44f8-ab9c-74402a2ade35`.
+  - REQUIRED RETURN: commit hash + scheduler/tests + memU/ticket evidence + artifact path `buildbid/artifacts/qa/<timestamp>-pressure-pack-cycle8/`.
+  - NEXT ACTION: fold cycle8 proofs into pressure-pack parent acceptance criteria and close if thresholds met.
+  - BLOCKER: pending subagent completion.
+
+Execution rule maintained: no task moves to done without commit + test output + evidence artifact paths; ownership remains lane-unique.
+
+## BuildBid backlog hourly dispatcher immediate execution (2026-02-25 15:06 ET)
+- **Macklemore lane (infra/backend, P0):** Executed callback loopback hard-gate probe immediately while fanout runs.
+  - STATUS: in_progress
+  - COMMANDS:
+    - `npm run qa:oauth-loopback-gate` (exit 1 expected on loopback regression)
+    - `npx vitest run tests/oauth-callback-loopback-gate.test.ts --reporter=verbose`
+  - TEST OUTPUT:
+    - loopback gate probe FAIL: `Location: https://0.0.0.0:3000/dashboard` (status 307)
+    - vitest: 1 file / 3 tests passed.
+  - COMMIT: no-code-change
+  - NEXT ACTION: keep production callback canonicalization as release blocker; consume fanout outputs for deploy-readiness and closure criteria.
+  - BLOCKER: production callback still loopback; live OAuth matrix still depends on `TEST_SESSION_COOKIE`.

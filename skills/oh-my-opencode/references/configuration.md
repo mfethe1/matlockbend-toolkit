@@ -480,7 +480,7 @@ Features: multi-account load balancing (up to 10 accounts), variant-based thinki
 ### Available Antigravity Models
 
 **Antigravity quota:**
-- `google/antigravity-gemini-3-pro` — variants: `low`, `high`
+- `google/antigravity-gemini-3.1-pro` — variants: `low`, `high`
 - `google/antigravity-gemini-3-flash` — variants: `minimal`, `low`, `medium`, `high`
 - `google/antigravity-claude-sonnet-4-5` — no variants
 - `google/antigravity-claude-sonnet-4-5-thinking` — variants: `low`, `max`

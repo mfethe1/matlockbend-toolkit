@@ -1,0 +1,18 @@
+[
+  {
+    "meeting_id": "m-001",
+    "title": "Acme Intro Call",
+    "start_at": "2026-02-25T02:16:07.483300+00:00",
+    "end_at": "2026-02-25T02:46:07.483413+00:00",
+    "attendees": [
+      {
+        "name": "Mike",
+        "email": "michael.fethe@protelynx.ai"
+      },
+      {
+        "name": "Ava",
+        "email": "ava@acme.com"
+      }
+    ]
+  }
+]

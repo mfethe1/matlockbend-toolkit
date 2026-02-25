@@ -1,0 +1,19 @@
+{
+  "mentions": [
+    {
+      "id": "2024960215700185496",
+      "text": "@protelynx \"That sounds like a game changer, how does it handle complex workflows and custom fields?\"",
+      "created_at": "2026-02-20T21:31:52.000Z",
+      "metrics": {
+        "retweet_count": 0,
+        "reply_count": 0,
+        "like_count": 0,
+        "quote_count": 0,
+        "bookmark_count": 0,
+        "impression_count": 3
+      }
+    }
+  ],
+  "tweet_metrics": {},
+  "last_mention_id": "2024960215700185496"
+}

@@ -1,0 +1,1 @@
+{"name":"intentional-fail","command":"node -e process.exit(1)","args":["-e","process.exit(1)"],"startAt":"2026-02-25T01:38:42.515Z","endAt":"2026-02-25T01:38:42.552Z","durationMs":37,"exitCode":1,"stdout":"","stderr":"","status":"FAIL"}

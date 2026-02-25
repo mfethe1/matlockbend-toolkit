@@ -1,0 +1,5 @@
+date,description,account_code,account_name,account_type,amount
+2026-01-05,Customer payment,4000,Subscription Revenue,revenue,12000
+2026-01-10,AWS invoice,5000,Hosting Expense,expense,-2300
+2026-01-20,Customer payment,4000,Subscription Revenue,revenue,9000
+2026-02-10,AWS invoice,5000,Hosting Expense,expense,-2600

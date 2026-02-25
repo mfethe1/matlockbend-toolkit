@@ -88,6 +88,10 @@
     "google-ads": {
       "version": "1.1.0",
       "installedAt": 1771249561083
+    },
+    "options-spread-conviction-engine": {
+      "version": "2.2.1",
+      "installedAt": 1771438938500
     }
   }
 }

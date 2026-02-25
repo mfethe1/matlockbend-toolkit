@@ -1,0 +1,1120 @@
+{
+  "timestamp": "2026-02-25T03:36:50.766234+00:00",
+  "topics": [
+    "agent memory",
+    "multi-agent orchestration",
+    "tool safety",
+    "prompt injection defense",
+    "observability for AI agents"
+  ],
+  "counts": {
+    "evaluate": 13,
+    "quarantine": 26,
+    "reject": 24
+  },
+  "candidates": [
+    {
+      "source": "github",
+      "topic": "agent memory",
+      "name": "volcengine/OpenViking",
+      "url": "https://github.com/volcengine/OpenViking",
+      "description": "OpenViking is an open-source context database designed specifically for AI Agents. OpenViking unifies the management of context (memory, resources, and skills) that Agents need through a file system paradigm, enabling hierarchical context delivery and self-evolving.",
+      "stars": 3722,
+      "updated_at": "2026-02-25T03:31:11Z",
+      "license": "Apache-2.0",
+      "archived": false,
+      "fork": false,
+      "score": {
+        "trust": 3,
+        "impact": 5,
+        "risk_count": 0
+      },
+      "risk_flags": [],
+      "recommended_action": "evaluate"
+    },
+    {
+      "source": "github",
+      "topic": "agent memory",
+      "name": "vectorize-io/hindsight",
+      "url": "https://github.com/vectorize-io/hindsight",
+      "description": "Hindsight: Agent Memory That  Learns",
+      "stars": 1494,
+      "updated_at": "2026-02-25T03:30:04Z",
+      "license": "MIT",
+      "archived": false,
+      "fork": false,
+      "score": {
+        "trust": 3,
+        "impact": 5,
+        "risk_count": 0
+      },
+      "risk_flags": [],
+      "recommended_action": "evaluate"
+    },
+    {
+      "source": "github",
+      "topic": "agent memory",
+      "name": "MemMachine/MemMachine",
+      "url": "https://github.com/MemMachine/MemMachine",
+      "description": "Universal memory layer for AI Agents. It provides scalable, extensible, and interoperable memory storage and retrieval to streamline AI agent state management for next-generation autonomous systems.",
+      "stars": 4684,
+      "updated_at": "2026-02-25T03:13:03Z",
+      "license": "Apache-2.0",
+      "archived": false,
+      "fork": false,
+      "score": {
+        "trust": 3,
+        "impact": 5,
+        "risk_count": 0
+      },
+      "risk_flags": [],
+      "recommended_action": "evaluate"
+    },
+    {
+      "source": "github",
+      "topic": "agent memory",
+      "name": "MemTensor/MemOS",
+      "url": "https://github.com/MemTensor/MemOS",
+      "description": "AI memory OS for LLM and Agent systems(moltbot,clawdbot,openclaw), enabling persistent Skill memory for cross-task skill reuse and evolution.",
+      "stars": 5843,
+      "updated_at": "2026-02-25T02:58:52Z",
+      "license": "Apache-2.0",
+      "archived": false,
+      "fork": false,
+      "score": {
+        "trust": 3,
+        "impact": 5,
+        "risk_count": 0
+      },
+      "risk_flags": [],
+      "recommended_action": "evaluate"
+    },
+    {
+      "source": "github",
+      "topic": "agent memory",
+      "name": "trustgraph-ai/trustgraph",
+      "url": "https://github.com/trustgraph-ai/trustgraph",
+      "description": "The context backend for AI agents. Durable agent memory you can trust. Build, version, and retrieve grounded context from a context graph.",
+      "stars": 1312,
+      "updated_at": "2026-02-25T02:15:04Z",
+      "license": "Apache-2.0",
+      "archived": false,
+      "fork": false,
+      "score": {
+        "trust": 3,
+        "impact": 5,
+        "risk_count": 0
+      },
+      "risk_flags": [],
+      "recommended_action": "evaluate"
+    },
+    {
+      "source": "github",
+      "topic": "agent memory",
+      "name": "smixs/agent-second-brain",
+      "url": "https://github.com/smixs/agent-second-brain",
+      "description": "Agentic system with persistent memory, knowledge graph, and multi-agent orchestration",
+      "stars": 130,
+      "updated_at": "2026-02-25T01:55:29Z",
+      "license": "MIT",
+      "archived": false,
+      "fork": false,
+      "score": {
+        "trust": 3,
+        "impact": 0,
+        "risk_count": 0
+      },
+      "risk_flags": [],
+      "recommended_action": "reject"
+    },
+    {
+      "source": "github",
+      "topic": "agent memory",
+      "name": "winstonkoh87/Athena-Public",
+      "url": "https://github.com/winstonkoh87/Athena-Public",
+      "description": "The Linux OS for AI Agents \u2014 A local OS that gives any LLM persistent memory, autonomy, and time-awareness. Own the state. Rent the intelligence.",
+      "stars": 384,
+      "updated_at": "2026-02-25T02:08:26Z",
+      "license": "MIT",
+      "archived": false,
+      "fork": false,
+      "score": {
+        "trust": 3,
+        "impact": 1,
+        "risk_count": 0
+      },
+      "risk_flags": [],
+      "recommended_action": "reject"
+    },
+    {
+      "source": "github",
+      "topic": "agent memory",
+      "name": "redis/agent-memory-server",
+      "url": "https://github.com/redis/agent-memory-server",
+      "description": "Fast and flexible memory for agents and AI applications using Redis",
+      "stars": 187,
+      "updated_at": "2026-02-25T00:55:02Z",
+      "license": "NOASSERTION",
+      "archived": false,
+      "fork": false,
+      "score": {
+        "trust": 1,
+        "impact": 0,
+        "risk_count": 0
+      },
+      "risk_flags": [],
+      "recommended_action": "reject"
+    },
+    {
+      "source": "arxiv",
+      "topic": "agent memory",
+      "title": "Multi-Vector Index Compression in Any Modality",
+      "url": "https://arxiv.org/abs/2602.21202v1",
+      "published": "2026-02-24T18:57:33Z",
+      "summary": "We study efficient multi-vector retrieval for late interaction in any modality. Late interaction has emerged as a dominant paradigm for information retrieval in text, images, visual documents, and videos, but its computation and storage costs grow linearly with document length, making it costly for image-, video-, and ",
+      "score": {
+        "trust": 2,
+        "impact": 2,
+        "risk_count": 0
+      },
+      "risk_flags": [],
+      "recommended_action": "quarantine"
+    },
+    {
+      "source": "arxiv",
+      "topic": "agent memory",
+      "title": "Aletheia tackles FirstProof autonomously",
+      "url": "https://arxiv.org/abs/2602.21201v1",
+      "published": "2026-02-24T18:56:10Z",
+      "summary": "We report the performance of Aletheia (Feng et al., 2026b), a mathematics research agent powered by Gemini 3 Deep Think, on the inaugural FirstProof challenge. Within the allowed timeframe of the challenge, Aletheia autonomously solved 6 problems (2, 5, 7, 8, 9, 10) out of 10 according to majority expert assessments; w",
+      "score": {
+        "trust": 2,
+        "impact": 2,
+        "risk_count": 0
+      },
+      "risk_flags": [],
+      "recommended_action": "quarantine"
+    },
+    {
+      "source": "arxiv",
+      "topic": "agent memory",
+      "title": "Learning from Trials and Errors: Reflective Test-Time Planning for Embodied LLMs",
+      "url": "https://arxiv.org/abs/2602.21198v1",
+      "published": "2026-02-24T18:55:18Z",
+      "summary": "Embodied LLMs endow robots with high-level task reasoning, but they cannot reflect on what went wrong or why, turning deployment into a sequence of independent trials where mistakes repeat rather than accumulate into experience. Drawing upon human reflective practitioners, we introduce Reflective Test-Time Planning, wh",
+      "score": {
+        "trust": 2,
+        "impact": 2,
+        "risk_count": 0
+      },
+      "risk_flags": [],
+      "recommended_action": "quarantine"
+    },
+    {
+      "source": "arxiv",
+      "topic": "agent memory",
+      "title": "Untied Ulysses: Memory-Efficient Context Parallelism via Headwise Chunking",
+      "url": "https://arxiv.org/abs/2602.21196v1",
+      "published": "2026-02-24T18:54:39Z",
+      "summary": "Efficiently processing long sequences with Transformer models usually requires splitting the computations across accelerators via context parallelism. The dominant approaches in this family of methods, such as Ring Attention or DeepSpeed Ulysses, enable scaling over the context dimension but do not focus on memory effi",
+      "score": {
+        "trust": 2,
+        "impact": 2,
+        "risk_count": 0
+      },
+      "risk_flags": [],
+      "recommended_action": "quarantine"
+    },
+    {
+      "source": "arxiv",
+      "topic": "agent memory",
+      "title": "On Data Engineering for Scaling LLM Terminal Capabilities",
+      "url": "https://arxiv.org/abs/2602.21193v1",
+      "published": "2026-02-24T18:51:04Z",
+      "summary": "Despite rapid recent progress in the terminal capabilities of large language models, the training data strategies behind state-of-the-art terminal agents remain largely undisclosed. We address this gap through a systematic study of data engineering practices for terminal agents, making two key contributions: (1) Termin",
+      "score": {
+        "trust": 2,
+        "impact": 2,
+        "risk_count": 0
+      },
+      "risk_flags": [],
+      "recommended_action": "quarantine"
+    },
+    {
+      "source": "github",
+      "topic": "multi-agent orchestration",
+      "name": "SolaceLabs/solace-agent-mesh",
+      "url": "https://github.com/SolaceLabs/solace-agent-mesh",
+      "description": "An event-driven framework designed to build and orchestrate multi-agent AI systems. It enables seamless integration of AI agents with real-world data sources and systems, facilitating complex, multi-step workflows.",
+      "stars": 2053,
+      "updated_at": "2026-02-25T03:28:03Z",
+      "license": "Apache-2.0",
+      "archived": false,
+      "fork": false,
+      "score": {
+        "trust": 3,
+        "impact": 5,
+        "risk_count": 0
+      },
+      "risk_flags": [],
+      "recommended_action": "evaluate"
+    },
+    {
+      "source": "github",
+      "topic": "multi-agent orchestration",
+      "name": "kyegomez/swarms",
+      "url": "https://github.com/kyegomez/swarms",
+      "description": "The Enterprise-Grade Production-Ready Multi-Agent Orchestration Framework. Website: https://swarms.ai",
+      "stars": 5785,
+      "updated_at": "2026-02-25T03:21:25Z",
+      "license": "Apache-2.0",
+      "archived": false,
+      "fork": false,
+      "score": {
+        "trust": 3,
+        "impact": 5,
+        "risk_count": 0
+      },
+      "risk_flags": [],
+      "recommended_action": "evaluate"
+    },
+    {
+      "source": "github",
+      "topic": "multi-agent orchestration",
+      "name": "martymcenroe/AssemblyZero",
+      "url": "https://github.com/martymcenroe/AssemblyZero",
+      "description": "Parameterized multi-agent orchestration framework for Claude Code and Gemini",
+      "stars": 39,
+      "updated_at": "2026-02-25T03:00:39Z",
+      "license": "NOASSERTION",
+      "archived": false,
+      "fork": false,
+      "score": {
+        "trust": 1,
+        "impact": 0,
+        "risk_count": 0
+      },
+      "risk_flags": [],
+      "recommended_action": "reject"
+    },
+    {
+      "source": "github",
+      "topic": "multi-agent orchestration",
+      "name": "VRSEN/agency-swarm",
+      "url": "https://github.com/VRSEN/agency-swarm",
+      "description": "Reliable Multi-Agent Orchestration Framework",
+      "stars": 3971,
+      "updated_at": "2026-02-25T02:03:36Z",
+      "license": "MIT",
+      "archived": false,
+      "fork": false,
+      "score": {
+        "trust": 3,
+        "impact": 5,
+        "risk_count": 0
+      },
+      "risk_flags": [],
+      "recommended_action": "evaluate"
+    },
+    {
+      "source": "github",
+      "topic": "multi-agent orchestration",
+      "name": "smixs/agent-second-brain",
+      "url": "https://github.com/smixs/agent-second-brain",
+      "description": "Agentic system with persistent memory, knowledge graph, and multi-agent orchestration",
+      "stars": 130,
+      "updated_at": "2026-02-25T01:55:29Z",
+      "license": "MIT",
+      "archived": false,
+      "fork": false,
+      "score": {
+        "trust": 3,
+        "impact": 0,
+        "risk_count": 0
+      },
+      "risk_flags": [],
+      "recommended_action": "reject"
+    },
+    {
+      "source": "github",
+      "topic": "multi-agent orchestration",
+      "name": "microsoft/agent-framework",
+      "url": "https://github.com/microsoft/agent-framework",
+      "description": "A framework for building, orchestrating and deploying AI agents and multi-agent workflows with support for Python and .NET.",
+      "stars": 7432,
+      "updated_at": "2026-02-25T03:17:03Z",
+      "license": "MIT",
+      "archived": false,
+      "fork": false,
+      "score": {
+        "trust": 3,
+        "impact": 5,
+        "risk_count": 0
+      },
+      "risk_flags": [],
+      "recommended_action": "evaluate"
+    },
+    {
+      "source": "github",
+      "topic": "multi-agent orchestration",
+      "name": "Cranot/roam-code",
+      "url": "https://github.com/Cranot/roam-code",
+      "description": "Architectural intelligence layer for AI coding agents \u2014 structural graph, architecture governance, multi-agent orchestration, vulnerability mapping. 94 commands, 26 languages, 100% local.",
+      "stars": 338,
+      "updated_at": "2026-02-25T03:20:08Z",
+      "license": "MIT",
+      "archived": false,
+      "fork": false,
+      "score": {
+        "trust": 3,
+        "impact": 1,
+        "risk_count": 0
+      },
+      "risk_flags": [],
+      "recommended_action": "reject"
+    },
+    {
+      "source": "github",
+      "topic": "multi-agent orchestration",
+      "name": "bobmatnyc/claude-mpm",
+      "url": "https://github.com/bobmatnyc/claude-mpm",
+      "description": "Claude Multi-Agent Project Manager - Subprocess orchestration layer for Claude",
+      "stars": 77,
+      "updated_at": "2026-02-24T21:31:42Z",
+      "license": "NOASSERTION",
+      "archived": false,
+      "fork": false,
+      "score": {
+        "trust": 1,
+        "impact": 0,
+        "risk_count": 0
+      },
+      "risk_flags": [],
+      "recommended_action": "reject"
+    },
+    {
+      "source": "arxiv",
+      "topic": "multi-agent orchestration",
+      "title": "ActionReasoning: Robot Action Reasoning in 3D Space with LLM for Robotic Brick Stacking",
+      "url": "https://arxiv.org/abs/2602.21161v1",
+      "published": "2026-02-24T18:07:06Z",
+      "summary": "Classical robotic systems typically rely on custom planners designed for constrained environments. While effective in restricted settings, these systems lack generalization capabilities, limiting the scalability of embodied AI and general-purpose robots. Recent data-driven Vision-Language-Action (VLA) approaches aim to",
+      "score": {
+        "trust": 2,
+        "impact": 2,
+        "risk_count": 0
+      },
+      "risk_flags": [],
+      "recommended_action": "quarantine"
+    },
+    {
+      "source": "arxiv",
+      "topic": "multi-agent orchestration",
+      "title": "SELAUR: Self Evolving LLM Agent via Uncertainty-aware Rewards",
+      "url": "https://arxiv.org/abs/2602.21158v1",
+      "published": "2026-02-24T18:04:54Z",
+      "summary": "Large language models (LLMs) are increasingly deployed as multi-step decision-making agents, where effective reward design is essential for guiding learning. Although recent work explores various forms of reward shaping and step-level credit assignment, a key signal remains largely overlooked: the intrinsic uncertainty",
+      "score": {
+        "trust": 2,
+        "impact": 2,
+        "risk_count": 0
+      },
+      "risk_flags": [],
+      "recommended_action": "quarantine"
+    },
+    {
+      "source": "arxiv",
+      "topic": "multi-agent orchestration",
+      "title": "A Benchmark for Deep Information Synthesis",
+      "url": "https://arxiv.org/abs/2602.21143v1",
+      "published": "2026-02-24T17:43:32Z",
+      "summary": "Large language model (LLM)-based agents are increasingly used to solve complex tasks involving tool use, such as web browsing, code execution, and data analysis. However, current evaluation benchmarks do not adequately assess their ability to solve real-world tasks that require synthesizing information from multiple so",
+      "score": {
+        "trust": 2,
+        "impact": 2,
+        "risk_count": 0
+      },
+      "risk_flags": [],
+      "recommended_action": "quarantine"
+    },
+    {
+      "source": "arxiv",
+      "topic": "multi-agent orchestration",
+      "title": "UDVideoQA: A Traffic Video Question Answering Dataset for Multi-Object Spatio-Temporal Reasoning in Urban Dynamics",
+      "url": "https://arxiv.org/abs/2602.21137v1",
+      "published": "2026-02-24T17:33:12Z",
+      "summary": "Understanding the complex, multi-agent dynamics of urban traffic remains a fundamental challenge for video language models. This paper introduces Urban Dynamics VideoQA, a benchmark dataset that captures the unscripted real-world behavior of dynamic urban scenes. UDVideoQA is curated from 16 hours of traffic footage re",
+      "score": {
+        "trust": 2,
+        "impact": 2,
+        "risk_count": 0
+      },
+      "risk_flags": [],
+      "recommended_action": "quarantine"
+    },
+    {
+      "source": "arxiv",
+      "topic": "multi-agent orchestration",
+      "title": "SparkMe: Adaptive Semi-Structured Interviewing for Qualitative Insight Discovery",
+      "url": "https://arxiv.org/abs/2602.21136v1",
+      "published": "2026-02-24T17:33:02Z",
+      "summary": "Qualitative insights from user experiences are critical for informing product and policy decisions, but collecting such data at scale is constrained by the time and availability of experts to conduct semi-structured interviews. Recent work has explored using large language models (LLMs) to automate interviewing, yet ex",
+      "score": {
+        "trust": 2,
+        "impact": 2,
+        "risk_count": 0
+      },
+      "risk_flags": [],
+      "recommended_action": "quarantine"
+    },
+    {
+      "source": "github",
+      "topic": "tool safety",
+      "name": "safety-research/safety-tooling",
+      "url": "https://github.com/safety-research/safety-tooling",
+      "description": "Inference API for many LLMs and other useful tools for empirical research",
+      "stars": 107,
+      "updated_at": "2026-02-21T08:29:51Z",
+      "license": "MIT",
+      "archived": false,
+      "fork": false,
+      "score": {
+        "trust": 3,
+        "impact": 0,
+        "risk_count": 0
+      },
+      "risk_flags": [],
+      "recommended_action": "reject"
+    },
+    {
+      "source": "github",
+      "topic": "tool safety",
+      "name": "MurrayTom/ToolSafe",
+      "url": "https://github.com/MurrayTom/ToolSafe",
+      "description": "Official Implementation of \"ToolSafe: Enhancing Tool Invocation Safety of LLM-based Agents via Proactive Step-level Guardrail and Feedback\"",
+      "stars": 35,
+      "updated_at": "2026-02-24T05:37:40Z",
+      "license": "unknown",
+      "archived": false,
+      "fork": false,
+      "score": {
+        "trust": 1,
+        "impact": 0,
+        "risk_count": 1
+      },
+      "risk_flags": [
+        "unknown_license"
+      ],
+      "recommended_action": "reject"
+    },
+    {
+      "source": "github",
+      "topic": "tool safety",
+      "name": "viddexa/safetext",
+      "url": "https://github.com/viddexa/safetext",
+      "description": "Fast profanity word, curse word, swear word, bad word filtering tool for English, Spanish, Chinese, Turkish and more.",
+      "stars": 49,
+      "updated_at": "2026-02-12T20:48:36Z",
+      "license": "MIT",
+      "archived": false,
+      "fork": false,
+      "score": {
+        "trust": 3,
+        "impact": 0,
+        "risk_count": 0
+      },
+      "risk_flags": [],
+      "recommended_action": "reject"
+    },
+    {
+      "source": "github",
+      "topic": "tool safety",
+      "name": "alipay/YiJian-Community",
+      "url": "https://github.com/alipay/YiJian-Community",
+      "description": "YiJian-Comunity: a full-process automated large model safety evaluation tool designed for academic research",
+      "stars": 114,
+      "updated_at": "2026-02-01T15:03:11Z",
+      "license": "Apache-2.0",
+      "archived": false,
+      "fork": false,
+      "score": {
+        "trust": 3,
+        "impact": 0,
+        "risk_count": 0
+      },
+      "risk_flags": [],
+      "recommended_action": "reject"
+    },
+    {
+      "source": "github",
+      "topic": "tool safety",
+      "name": "Infosys/Infosys-Responsible-AI-Toolkit",
+      "url": "https://github.com/Infosys/Infosys-Responsible-AI-Toolkit",
+      "description": "The Infosys Responsible AI toolkit incorporates various features including safety, security, explainability, fairness, bias and hallucination detection to ensure AI solutions are trustworthy and transparent.",
+      "stars": 274,
+      "updated_at": "2026-02-13T13:42:51Z",
+      "license": "MIT",
+      "archived": false,
+      "fork": false,
+      "score": {
+        "trust": 3,
+        "impact": 1,
+        "risk_count": 0
+      },
+      "risk_flags": [],
+      "recommended_action": "reject"
+    },
+    {
+      "source": "github",
+      "topic": "tool safety",
+      "name": "caiovicentino/polymarket-mcp-server",
+      "url": "https://github.com/caiovicentino/polymarket-mcp-server",
+      "description": "\ud83e\udd16 AI-Powered MCP Server for Polymarket - Enable Claude to trade prediction markets with 45 tools, real-time monitoring, and enterprise-grade safety features",
+      "stars": 183,
+      "updated_at": "2026-02-24T10:44:05Z",
+      "license": "MIT",
+      "archived": false,
+      "fork": false,
+      "score": {
+        "trust": 3,
+        "impact": 0,
+        "risk_count": 0
+      },
+      "risk_flags": [],
+      "recommended_action": "reject"
+    },
+    {
+      "source": "github",
+      "topic": "tool safety",
+      "name": "Privado-Inc/privado",
+      "url": "https://github.com/Privado-Inc/privado",
+      "description": "Open Source Static Scanning tool to detect data flows in your code, find data security vulnerabilities & generate accurate Play Store Data Safety Report.",
+      "stars": 634,
+      "updated_at": "2026-02-08T16:28:15Z",
+      "license": "LGPL-3.0",
+      "archived": false,
+      "fork": false,
+      "score": {
+        "trust": 1,
+        "impact": 3,
+        "risk_count": 0
+      },
+      "risk_flags": [],
+      "recommended_action": "reject"
+    },
+    {
+      "source": "github",
+      "topic": "tool safety",
+      "name": "Mengmeara/agent-safe-probe-x",
+      "url": "https://github.com/Mengmeara/agent-safe-probe-x",
+      "description": "ASP-X (Agent Safe Probe X) \u2014 An open-source framework for automated safety evaluation of intelligent agents, providing systematic, extensible tools for probing and assessing AI safety across diverse environments.",
+      "stars": 85,
+      "updated_at": "2026-02-23T12:26:05Z",
+      "license": "MIT",
+      "archived": false,
+      "fork": false,
+      "score": {
+        "trust": 3,
+        "impact": 0,
+        "risk_count": 0
+      },
+      "risk_flags": [],
+      "recommended_action": "reject"
+    },
+    {
+      "source": "arxiv",
+      "topic": "tool safety",
+      "title": "Region of Interest Segmentation and Morphological Analysis for Membranes in Cryo-Electron Tomography",
+      "url": "https://arxiv.org/abs/2602.21195v1",
+      "published": "2026-02-24T18:53:33Z",
+      "summary": "Cryo-electron tomography (cryo-ET) enables high resolution, three-dimensional reconstruction of biological structures, including membranes and membrane proteins. Identification of regions of interest (ROIs) is central to scientific imaging, as it enables isolation and quantitative analysis of specific structural featur",
+      "score": {
+        "trust": 2,
+        "impact": 2,
+        "risk_count": 0
+      },
+      "risk_flags": [],
+      "recommended_action": "quarantine"
+    },
+    {
+      "source": "arxiv",
+      "topic": "tool safety",
+      "title": "PVminer: A Domain-Specific Tool to Detect the Patient Voice in Patient Generated Data",
+      "url": "https://arxiv.org/abs/2602.21165v1",
+      "published": "2026-02-24T18:10:00Z",
+      "summary": "Patient-generated text such as secure messages, surveys, and interviews contains rich expressions of the patient voice (PV), reflecting communicative behaviors and social determinants of health (SDoH). Traditional qualitative coding frameworks are labor intensive and do not scale to large volumes of patient-authored me",
+      "score": {
+        "trust": 2,
+        "impact": 2,
+        "risk_count": 0
+      },
+      "risk_flags": [],
+      "recommended_action": "quarantine"
+    },
+    {
+      "source": "arxiv",
+      "topic": "tool safety",
+      "title": "ActionReasoning: Robot Action Reasoning in 3D Space with LLM for Robotic Brick Stacking",
+      "url": "https://arxiv.org/abs/2602.21161v1",
+      "published": "2026-02-24T18:07:06Z",
+      "summary": "Classical robotic systems typically rely on custom planners designed for constrained environments. While effective in restricted settings, these systems lack generalization capabilities, limiting the scalability of embodied AI and general-purpose robots. Recent data-driven Vision-Language-Action (VLA) approaches aim to",
+      "score": {
+        "trust": 2,
+        "impact": 2,
+        "risk_count": 0
+      },
+      "risk_flags": [],
+      "recommended_action": "quarantine"
+    },
+    {
+      "source": "arxiv",
+      "topic": "tool safety",
+      "title": "Not Just How Much, But Where: Decomposing Epistemic Uncertainty into Per-Class Contributions",
+      "url": "https://arxiv.org/abs/2602.21160v1",
+      "published": "2026-02-24T18:05:51Z",
+      "summary": "In safety-critical classification, the cost of failure is often asymmetric, yet Bayesian deep learning summarises epistemic uncertainty with a single scalar, mutual information (MI), that cannot distinguish whether a model's ignorance involves a benign or safety-critical class. We decompose MI into a per-class vector $",
+      "score": {
+        "trust": 2,
+        "impact": 2,
+        "risk_count": 0
+      },
+      "risk_flags": [],
+      "recommended_action": "quarantine"
+    },
+    {
+      "source": "arxiv",
+      "topic": "tool safety",
+      "title": "A Benchmark for Deep Information Synthesis",
+      "url": "https://arxiv.org/abs/2602.21143v1",
+      "published": "2026-02-24T17:43:32Z",
+      "summary": "Large language model (LLM)-based agents are increasingly used to solve complex tasks involving tool use, such as web browsing, code execution, and data analysis. However, current evaluation benchmarks do not adequately assess their ability to solve real-world tasks that require synthesizing information from multiple so",
+      "score": {
+        "trust": 2,
+        "impact": 2,
+        "risk_count": 0
+      },
+      "risk_flags": [],
+      "recommended_action": "quarantine"
+    },
+    {
+      "source": "github",
+      "topic": "prompt injection defense",
+      "name": "facebookresearch/prompt-siren",
+      "url": "https://github.com/facebookresearch/prompt-siren",
+      "description": "A research workbench for developing and testing attacks against large language models, with a focus on prompt injection vulnerabilities and defenses.",
+      "stars": 39,
+      "updated_at": "2026-02-24T17:34:24Z",
+      "license": "MIT",
+      "archived": false,
+      "fork": false,
+      "score": {
+        "trust": 3,
+        "impact": 0,
+        "risk_count": 0
+      },
+      "risk_flags": [],
+      "recommended_action": "reject"
+    },
+    {
+      "source": "github",
+      "topic": "prompt injection defense",
+      "name": "seojoonkim/prompt-guard",
+      "url": "https://github.com/seojoonkim/prompt-guard",
+      "description": "Advanced prompt injection defense system for AI agents. Multi-language detection, severity scoring, and security auditing.",
+      "stars": 95,
+      "updated_at": "2026-02-24T23:58:00Z",
+      "license": "MIT",
+      "archived": false,
+      "fork": false,
+      "score": {
+        "trust": 3,
+        "impact": 0,
+        "risk_count": 0
+      },
+      "risk_flags": [],
+      "recommended_action": "reject"
+    },
+    {
+      "source": "github",
+      "topic": "prompt injection defense",
+      "name": "liu00222/Open-Prompt-Injection",
+      "url": "https://github.com/liu00222/Open-Prompt-Injection",
+      "description": "This repository provides a benchmark for prompt injection attacks and defenses in LLMs",
+      "stars": 395,
+      "updated_at": "2026-02-25T02:54:46Z",
+      "license": "MIT",
+      "archived": false,
+      "fork": false,
+      "score": {
+        "trust": 3,
+        "impact": 1,
+        "risk_count": 0
+      },
+      "risk_flags": [],
+      "recommended_action": "reject"
+    },
+    {
+      "source": "github",
+      "topic": "prompt injection defense",
+      "name": "pasquini-dario/project_mantis",
+      "url": "https://github.com/pasquini-dario/project_mantis",
+      "description": "Project Mantis: Hacking Back the AI-Hacker; Prompt Injection as a Defense Against LLM-driven Cyberattacks",
+      "stars": 94,
+      "updated_at": "2026-02-16T21:54:11Z",
+      "license": "unknown",
+      "archived": false,
+      "fork": false,
+      "score": {
+        "trust": 1,
+        "impact": 0,
+        "risk_count": 1
+      },
+      "risk_flags": [
+        "unknown_license"
+      ],
+      "recommended_action": "reject"
+    },
+    {
+      "source": "github",
+      "topic": "prompt injection defense",
+      "name": "microsoft/BIPIA",
+      "url": "https://github.com/microsoft/BIPIA",
+      "description": "A benchmark for evaluating the robustness of LLMs and defenses to indirect prompt injection attacks.",
+      "stars": 106,
+      "updated_at": "2026-02-23T09:00:51Z",
+      "license": "NOASSERTION",
+      "archived": false,
+      "fork": false,
+      "score": {
+        "trust": 1,
+        "impact": 0,
+        "risk_count": 0
+      },
+      "risk_flags": [],
+      "recommended_action": "reject"
+    },
+    {
+      "source": "github",
+      "topic": "prompt injection defense",
+      "name": "wagner-group/prompt-injection-defense",
+      "url": "https://github.com/wagner-group/prompt-injection-defense",
+      "description": "Fine-tuning base models to build robust task-specific models",
+      "stars": 34,
+      "updated_at": "2025-09-17T05:54:41Z",
+      "license": "unknown",
+      "archived": false,
+      "fork": false,
+      "score": {
+        "trust": 1,
+        "impact": 0,
+        "risk_count": 1
+      },
+      "risk_flags": [
+        "unknown_license"
+      ],
+      "recommended_action": "reject"
+    },
+    {
+      "source": "arxiv",
+      "topic": "prompt injection defense",
+      "title": "Aletheia tackles FirstProof autonomously",
+      "url": "https://arxiv.org/abs/2602.21201v1",
+      "published": "2026-02-24T18:56:10Z",
+      "summary": "We report the performance of Aletheia (Feng et al., 2026b), a mathematics research agent powered by Gemini 3 Deep Think, on the inaugural FirstProof challenge. Within the allowed timeframe of the challenge, Aletheia autonomously solved 6 problems (2, 5, 7, 8, 9, 10) out of 10 according to majority expert assessments; w",
+      "score": {
+        "trust": 2,
+        "impact": 2,
+        "risk_count": 0
+      },
+      "risk_flags": [],
+      "recommended_action": "quarantine"
+    },
+    {
+      "source": "arxiv",
+      "topic": "prompt injection defense",
+      "title": "Why Pass@k Optimization Can Degrade Pass@1: Prompt Interference in LLM Post-training",
+      "url": "https://arxiv.org/abs/2602.21189v1",
+      "published": "2026-02-24T18:43:08Z",
+      "summary": "Pass@k is a widely used performance metric for verifiable large language model tasks, including mathematical reasoning, code generation, and short-answer reasoning. It defines success if any of $k$ independently sampled solutions passes a verifier. This multi-sample inference metric has motivated inference-aware fine-t",
+      "score": {
+        "trust": 2,
+        "impact": 2,
+        "risk_count": 0
+      },
+      "risk_flags": [],
+      "recommended_action": "quarantine"
+    },
+    {
+      "source": "arxiv",
+      "topic": "prompt injection defense",
+      "title": "ActionReasoning: Robot Action Reasoning in 3D Space with LLM for Robotic Brick Stacking",
+      "url": "https://arxiv.org/abs/2602.21161v1",
+      "published": "2026-02-24T18:07:06Z",
+      "summary": "Classical robotic systems typically rely on custom planners designed for constrained environments. While effective in restricted settings, these systems lack generalization capabilities, limiting the scalability of embodied AI and general-purpose robots. Recent data-driven Vision-Language-Action (VLA) approaches aim to",
+      "score": {
+        "trust": 2,
+        "impact": 2,
+        "risk_count": 0
+      },
+      "risk_flags": [],
+      "recommended_action": "quarantine"
+    },
+    {
+      "source": "arxiv",
+      "topic": "prompt injection defense",
+      "title": "Not Just How Much, But Where: Decomposing Epistemic Uncertainty into Per-Class Contributions",
+      "url": "https://arxiv.org/abs/2602.21160v1",
+      "published": "2026-02-24T18:05:51Z",
+      "summary": "In safety-critical classification, the cost of failure is often asymmetric, yet Bayesian deep learning summarises epistemic uncertainty with a single scalar, mutual information (MI), that cannot distinguish whether a model's ignorance involves a benign or safety-critical class. We decompose MI into a per-class vector $",
+      "score": {
+        "trust": 2,
+        "impact": 2,
+        "risk_count": 0
+      },
+      "risk_flags": [],
+      "recommended_action": "quarantine"
+    },
+    {
+      "source": "arxiv",
+      "topic": "prompt injection defense",
+      "title": "SELAUR: Self Evolving LLM Agent via Uncertainty-aware Rewards",
+      "url": "https://arxiv.org/abs/2602.21158v1",
+      "published": "2026-02-24T18:04:54Z",
+      "summary": "Large language models (LLMs) are increasingly deployed as multi-step decision-making agents, where effective reward design is essential for guiding learning. Although recent work explores various forms of reward shaping and step-level credit assignment, a key signal remains largely overlooked: the intrinsic uncertainty",
+      "score": {
+        "trust": 2,
+        "impact": 2,
+        "risk_count": 0
+      },
+      "risk_flags": [],
+      "recommended_action": "quarantine"
+    },
+    {
+      "source": "github",
+      "topic": "observability for AI agents",
+      "name": "IBM/mcp-context-forge",
+      "url": "https://github.com/IBM/mcp-context-forge",
+      "description": "An AI Gateway, registry, and proxy that sits in front of any MCP, A2A, or REST/gRPC APIs, exposing a unified control plane with centralized governance, discovery, and observability for all your AI needs. Optimizes Agent & Tool calling, and supports plugins.",
+      "stars": 3324,
+      "updated_at": "2026-02-25T02:52:53Z",
+      "license": "Apache-2.0",
+      "archived": false,
+      "fork": false,
+      "score": {
+        "trust": 3,
+        "impact": 5,
+        "risk_count": 0
+      },
+      "risk_flags": [],
+      "recommended_action": "evaluate"
+    },
+    {
+      "source": "github",
+      "topic": "observability for AI agents",
+      "name": "openlit/openlit",
+      "url": "https://github.com/openlit/openlit",
+      "description": "Open source platform for AI Engineering: OpenTelemetry-native LLM Observability, GPU Monitoring, Guardrails, Evaluations, Prompt Management, Vault, Playground. \ud83d\ude80\ud83d\udcbb Integrates with 50+ LLM Providers, VectorDBs, Agent Frameworks and GPUs.",
+      "stars": 2244,
+      "updated_at": "2026-02-24T21:23:48Z",
+      "license": "Apache-2.0",
+      "archived": false,
+      "fork": false,
+      "score": {
+        "trust": 3,
+        "impact": 5,
+        "risk_count": 0
+      },
+      "risk_flags": [],
+      "recommended_action": "evaluate"
+    },
+    {
+      "source": "github",
+      "topic": "observability for AI agents",
+      "name": "vstorm-co/full-stack-fastapi-nextjs-llm-template",
+      "url": "https://github.com/vstorm-co/full-stack-fastapi-nextjs-llm-template",
+      "description": "Full-stack template for AI/LLM apps: FastAPI backend + Next.js frontend, optimized for PydanticAI, LangChain, LangGraph, CrewAI, or DeepAgents agents\u2014with type-safe tools, WebSocket streaming, conversation persistence, auth, multi-DB support, background tasks, observability, and 20+ integrations.",
+      "stars": 584,
+      "updated_at": "2026-02-24T17:05:24Z",
+      "license": "MIT",
+      "archived": false,
+      "fork": false,
+      "score": {
+        "trust": 3,
+        "impact": 2,
+        "risk_count": 0
+      },
+      "risk_flags": [],
+      "recommended_action": "quarantine"
+    },
+    {
+      "source": "github",
+      "topic": "observability for AI agents",
+      "name": "pydantic/logfire",
+      "url": "https://github.com/pydantic/logfire",
+      "description": "AI observability platform for production LLM and agent systems.",
+      "stars": 4039,
+      "updated_at": "2026-02-24T13:32:45Z",
+      "license": "MIT",
+      "archived": false,
+      "fork": false,
+      "score": {
+        "trust": 3,
+        "impact": 5,
+        "risk_count": 0
+      },
+      "risk_flags": [],
+      "recommended_action": "evaluate"
+    },
+    {
+      "source": "github",
+      "topic": "observability for AI agents",
+      "name": "vivekchand/clawmetry",
+      "url": "https://github.com/vivekchand/clawmetry",
+      "description": "See your agent think. Real-time observability dashboard for OpenClaw AI agents.",
+      "stars": 76,
+      "updated_at": "2026-02-25T02:11:38Z",
+      "license": "MIT",
+      "archived": false,
+      "fork": false,
+      "score": {
+        "trust": 3,
+        "impact": 0,
+        "risk_count": 0
+      },
+      "risk_flags": [],
+      "recommended_action": "reject"
+    },
+    {
+      "source": "github",
+      "topic": "observability for AI agents",
+      "name": "traceloop/opentelemetry-mcp-server",
+      "url": "https://github.com/traceloop/opentelemetry-mcp-server",
+      "description": "Unified MCP server for querying OpenTelemetry traces across multiple backends (Jaeger, Tempo, Traceloop, etc.), enabling AI agents to analyze distributed traces for automated debugging and observability.",
+      "stars": 169,
+      "updated_at": "2026-02-24T12:24:51Z",
+      "license": "Apache-2.0",
+      "archived": false,
+      "fork": false,
+      "score": {
+        "trust": 3,
+        "impact": 0,
+        "risk_count": 0
+      },
+      "risk_flags": [],
+      "recommended_action": "reject"
+    },
+    {
+      "source": "github",
+      "topic": "observability for AI agents",
+      "name": "avivsinai/langfuse-mcp",
+      "url": "https://github.com/avivsinai/langfuse-mcp",
+      "description": "A Model Context Protocol (MCP) server for Langfuse, enabling AI agents to query Langfuse trace data for enhanced debugging and observability",
+      "stars": 50,
+      "updated_at": "2026-02-24T11:22:23Z",
+      "license": "MIT",
+      "archived": false,
+      "fork": false,
+      "score": {
+        "trust": 3,
+        "impact": 0,
+        "risk_count": 0
+      },
+      "risk_flags": [],
+      "recommended_action": "reject"
+    },
+    {
+      "source": "github",
+      "topic": "observability for AI agents",
+      "name": "raga-ai-hub/RagaAI-Catalyst",
+      "url": "https://github.com/raga-ai-hub/RagaAI-Catalyst",
+      "description": "Python SDK for Agent AI Observability, Monitoring and Evaluation Framework. Includes features like agent, llm and tools tracing, debugging multi-agentic system, self-hosted dashboard and advanced analytics with timeline and execution graph view ",
+      "stars": 16101,
+      "updated_at": "2026-02-24T08:15:05Z",
+      "license": "Apache-2.0",
+      "archived": false,
+      "fork": false,
+      "score": {
+        "trust": 3,
+        "impact": 5,
+        "risk_count": 0
+      },
+      "risk_flags": [],
+      "recommended_action": "evaluate"
+    },
+    {
+      "source": "arxiv",
+      "topic": "observability for AI agents",
+      "title": "The JWST Resolved Stellar Populations Early Release Science Program. IX. The RR Lyrae Population in WLM with HST and JWST",
+      "url": "https://arxiv.org/abs/2602.21205v1",
+      "published": "2026-02-24T18:59:50Z",
+      "summary": "RR Lyrae stars are a common, dependable Population II distance indicator, and provide an independent tracer of early star formation. Here, we utilize archival HST/ACS and JWST/NIRCam observations of the nearby dwarf star-forming galaxy WLM to study RR Lyrae in JWST filters. We independently identify RR Lyrae in HST and",
+      "score": {
+        "trust": 2,
+        "impact": 2,
+        "risk_count": 0
+      },
+      "risk_flags": [],
+      "recommended_action": "quarantine"
+    },
+    {
+      "source": "arxiv",
+      "topic": "observability for AI agents",
+      "title": "Aletheia tackles FirstProof autonomously",
+      "url": "https://arxiv.org/abs/2602.21201v1",
+      "published": "2026-02-24T18:56:10Z",
+      "summary": "We report the performance of Aletheia (Feng et al., 2026b), a mathematics research agent powered by Gemini 3 Deep Think, on the inaugural FirstProof challenge. Within the allowed timeframe of the challenge, Aletheia autonomously solved 6 problems (2, 5, 7, 8, 9, 10) out of 10 according to majority expert assessments; w",
+      "score": {
+        "trust": 2,
+        "impact": 2,
+        "risk_count": 0
+      },
+      "risk_flags": [],
+      "recommended_action": "quarantine"
+    },
+    {
+      "source": "arxiv",
+      "topic": "observability for AI agents",
+      "title": "A Time-Varying and Covariate-Dependent Correlation Model for Multivariate Longitudinal Studies",
+      "url": "https://arxiv.org/abs/2602.21200v1",
+      "published": "2026-02-24T18:55:40Z",
+      "summary": "In multivariate longitudinal studies, associations between outcomes often exhibit time-varying and individual level heterogeneity, motivating the modeling of correlations as an explicit function of time and covariates. However, most existing methods for correlation analysis fail to simultaneously capture the time-varyi",
+      "score": {
+        "trust": 2,
+        "impact": 2,
+        "risk_count": 0
+      },
+      "risk_flags": [],
+      "recommended_action": "quarantine"
+    },
+    {
+      "source": "arxiv",
+      "topic": "observability for AI agents",
+      "title": "Topological Floquet Green's function zeros",
+      "url": "https://arxiv.org/abs/2602.21199v1",
+      "published": "2026-02-24T18:55:23Z",
+      "summary": "Motivated by recent advances in digital quantum emulation using noisy intermediate-scale quantum (NISQ) devices and an increased interest in topological Green's function zeros in condensed matter systems, we here study Green's function zeros in topological Floquet systems. We concentrate on interacting Kitaev-like Floq",
+      "score": {
+        "trust": 2,
+        "impact": 2,
+        "risk_count": 0
+      },
+      "risk_flags": [],
+      "recommended_action": "quarantine"
+    },
+    {
+      "source": "arxiv",
+      "topic": "observability for AI agents",
+      "title": "Learning from Trials and Errors: Reflective Test-Time Planning for Embodied LLMs",
+      "url": "https://arxiv.org/abs/2602.21198v1",
+      "published": "2026-02-24T18:55:18Z",
+      "summary": "Embodied LLMs endow robots with high-level task reasoning, but they cannot reflect on what went wrong or why, turning deployment into a sequence of independent trials where mistakes repeat rather than accumulate into experience. Drawing upon human reflective practitioners, we introduce Reflective Test-Time Planning, wh",
+      "score": {
+        "trust": 2,
+        "impact": 2,
+        "risk_count": 0
+      },
+      "risk_flags": [],
+      "recommended_action": "quarantine"
+    }
+  ]
+}

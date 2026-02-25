@@ -1,0 +1,27 @@
+{
+  "timestamp_utc": "2026-02-23T21:05:39.289431+00:00",
+  "k": 5,
+  "metrics": {
+    "lexical_recall": 1.0,
+    "semantic_recall": 0.3333333333333333,
+    "hybrid_recall": 1.0,
+    "lexical_mrr": 0.8888888888888888,
+    "semantic_mrr": 0.3333333333333333,
+    "hybrid_mrr": 1.0
+  },
+  "thresholds": {
+    "lexical": {
+      "recall_min": 1.0,
+      "mrr_min": 0.8
+    },
+    "semantic": {
+      "recall_min": 1.0,
+      "mrr_min": 0.5
+    },
+    "hybrid": {
+      "recall_min": 1.0,
+      "mrr_min": 0.8
+    }
+  },
+  "gate": "FAIL"
+}

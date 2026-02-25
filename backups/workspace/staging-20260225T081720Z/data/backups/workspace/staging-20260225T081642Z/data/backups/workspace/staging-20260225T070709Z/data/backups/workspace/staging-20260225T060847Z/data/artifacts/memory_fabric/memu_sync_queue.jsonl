@@ -1,0 +1,2 @@
+{"ts": "2026-02-25T04:17:58.524289+00:00", "kind": "daily_note", "path": "/Users/mfethe/openclaw-shared/workspace/memory/2026-02-24.md", "text": "Decision: keep daily notes append-only and private-context-only loading.", "source": "chat", "tags": "memory,decision"}
+{"ts": "2026-02-25T04:17:58.589642+00:00", "kind": "memory_synthesis", "path": "/Users/mfethe/openclaw-shared/workspace/MEMORY.md", "summary_count": 10, "window_days": 7}

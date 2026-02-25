@@ -1,0 +1,123 @@
+{
+  "posted_indices": [
+    16,
+    12,
+    15,
+    10,
+    17,
+    8,
+    9,
+    0,
+    11,
+    1,
+    6,
+    13,
+    14
+  ],
+  "last_post_date": "2026-02-25",
+  "total_posts": 13,
+  "log": [
+    {
+      "date": "2026-02-20T16:17:16.475174",
+      "slot": "morning",
+      "tweet_id": "2024956542986924053",
+      "tweet_preview": "What's the most annoying part of your dev workflow?\n1. Meetings\n2. Jira updates\n"
+    },
+    {
+      "date": "2026-02-20T16:28:22.628430",
+      "slot": "midday",
+      "tweet_id": "2024959336955416859",
+      "draft_preview": "Integrate GitHub & Jira in < 5 minutes. No credit card required. Just pure autom",
+      "final_preview": "GitHub + Jira synced in 5 mins. No card, no config hell. Just automation that ac",
+      "ai_improved": true
+    },
+    {
+      "date": "2026-02-20T17:00:17.021076",
+      "slot": "evening",
+      "tweet_id": "2024967366023454950",
+      "draft_preview": "Be honest: How accurate is your Jira board right now?\n A) 100% perfect (Liar)\n B",
+      "final_preview": "How accurate is your Jira board rn? A) 100% perfect (cap) B) Mostly accurate C) ",
+      "ai_improved": true
+    },
+    {
+      "date": "2026-02-21T22:47:05.057145",
+      "slot": "weekend",
+      "tweet_id": "2025417029835010159",
+      "draft_preview": "Stop being a Jira Janitor. Let IssueFlow handle the clean-up while you focus on ",
+      "final_preview": "Tired of manually syncing GitHub \u2192 Jira? Let IssueFlow do the janitorial work. Y",
+      "ai_improved": true
+    },
+    {
+      "date": "2026-02-22T12:00:09.018036",
+      "slot": "weekend",
+      "tweet_id": "2025616611374198922",
+      "draft_preview": "Tag a developer who always forgets to move their tickets to \"Done.\" We'll send t",
+      "final_preview": "Tagging that one dev who closes PRs but leaves tickets in \"In Progress\" forever.",
+      "ai_improved": true
+    },
+    {
+      "date": "2026-02-23T09:04:31.888841",
+      "slot": "morning",
+      "tweet_id": "2025934803187495335",
+      "draft_preview": "A healthy engineering culture values flow state above all else. Protect your mak",
+      "final_preview": "A healthy engineering culture values flow state above all else. Protect your mak",
+      "ai_improved": false
+    },
+    {
+      "date": "2026-02-23T13:00:39.297739",
+      "slot": "midday",
+      "tweet_id": "2025994225494421776",
+      "draft_preview": "GitHub Actions are powerful, but maintaining custom YAML just to sync status upd",
+      "final_preview": "GitHub Actions are powerful, but hand-rolling status sync logic in YAML is a Dev",
+      "ai_improved": true
+    },
+    {
+      "date": "2026-02-23T17:00:09.608666",
+      "slot": "evening",
+      "tweet_id": "2026054499110961483",
+      "draft_preview": "\"Hey, did you update the Jira ticket?\" is the sentence that kills productivity f",
+      "final_preview": "\"Did you update the Jira ticket?\" kills more dev productivity than a segfault. I",
+      "ai_improved": true
+    },
+    {
+      "date": "2026-02-24T09:05:14.218442",
+      "slot": "morning",
+      "tweet_id": "2026297368568590664",
+      "draft_preview": "We built IssueFlow because we hated updating tickets. Now, our board updates its",
+      "final_preview": "Your board updates itself the second a PR merges. No more \"forgot to close that ",
+      "ai_improved": true
+    },
+    {
+      "date": "2026-02-24T13:01:00.769118",
+      "slot": "midday",
+      "tweet_id": "2026356703617286590",
+      "draft_preview": "The unspoken rule of software engineering: If it's not in Jira, it didn't happen",
+      "final_preview": "The unspoken rule of software engineering: if it's not in Jira, it didn't happen",
+      "ai_improved": true
+    },
+    {
+      "date": "2026-02-24T17:00:11.555177",
+      "slot": "evening",
+      "tweet_id": "2026416895297999308",
+      "draft_preview": "If your definition of \"Done\" relies on a human remembering to click a button, yo",
+      "final_preview": "Your \"Done\" checklist is just a wishlist if someone has to remember to click a b",
+      "ai_improved": true
+    },
+    {
+      "date": "2026-02-25T09:10:29.446731",
+      "slot": "morning",
+      "tweet_id": "2026661078571102575",
+      "draft_preview": "Meet IssueFlow: The missing link between your code and your project management. ",
+      "final_preview": "Stop manually updating Jira when you push to GitHub. IssueFlow syncs them bi-dir",
+      "ai_improved": true
+    },
+    {
+      "date": "2026-02-25T13:01:03.198253",
+      "slot": "midday",
+      "tweet_id": "2026719101544976750",
+      "draft_preview": "\"IssueFlow saved our team 20 hours a week.\" Imagine what you could build with 20",
+      "final_preview": "Stop manually updating Jira. Get 20 hours back per week. Imagine what you'd actu",
+      "ai_improved": true
+    }
+  ]
+}

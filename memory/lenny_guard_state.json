@@ -1,5 +1,5 @@
 {
-  "worker_degraded_streak": 2,
+  "worker_degraded_streak": 3,
   "last_ready_checks": {
     "database": "healthy",
     "redis": "healthy",
@@ -9,6 +9,6 @@
     "anthropic": "healthy",
     "stripe": "healthy"
   },
-  "last_checked_at": "2026-02-24T20:46:04.633148+00:00",
-  "gateway_err_last_size": 3760501
+  "last_checked_at": "2026-02-25T07:45:27.082640+00:00",
+  "gateway_err_last_size": 3882073
 }

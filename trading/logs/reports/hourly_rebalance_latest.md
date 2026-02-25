@@ -1,36 +1,36 @@
 🚨 **HOURLY PORTFOLIO REBALANCE REPORT** 🚨
-**Time:** Tuesday, February 17, 2026 — 03:00 PM
+**Time:** Wednesday, February 25, 2026 — 03:00 PM
 
 ### 1. Position Audit & Price Action
-**GLD** ($462.62)
+**GLD** ($474.61)
 - Action: 🟡 **HOLD**
 - Whale Sentiment: NEUTRAL (Conf: 0.50)
 - Reason: Flow is mixed/neutral.
 
-**PLTR** ($131.41)
+**PLTR** ($128.84)
+- Action: 🔴 **TRIM / EXIT**
+- Whale Sentiment: BEARISH (Conf: 0.61)
+- Reason: Whale flow flipped BEARISH (Conf: 0.61). Net Prem: $-1,607,726
+
+**QQQ** ($607.87)
+- Action: 🔴 **TRIM / EXIT**
+- Whale Sentiment: BEARISH (Conf: 0.68)
+- Reason: Whale flow flipped BEARISH (Conf: 0.68). Net Prem: $1,375,823
+
+**COIN** ($162.03)
 - Action: 🟡 **HOLD**
 - Whale Sentiment: NEUTRAL (Conf: 0.50)
 - Reason: Flow is mixed/neutral.
 
-**QQQ** ($601.92)
-- Action: 🟡 **HOLD**
-- Whale Sentiment: NEUTRAL (Conf: 0.50)
-- Reason: Flow is mixed/neutral.
-
-**COIN** ($164.32)
-- Action: 🟡 **HOLD**
-- Whale Sentiment: NEUTRAL (Conf: 0.50)
-- Reason: Flow is mixed/neutral.
-
-**MU** ($411.66)
-- Action: 🟡 **HOLD**
-- Whale Sentiment: NEUTRAL (Conf: 0.50)
-- Reason: Flow is mixed/neutral.
+**MU** ($418.01)
+- Action: 🔴 **TRIM / EXIT**
+- Whale Sentiment: BEARISH (Conf: 0.69)
+- Reason: Whale flow flipped BEARISH (Conf: 0.69). Net Prem: $-4,985,482
 
 **VRT** ($0.00)
 - Action: 🟡 **HOLD**
-- Whale Sentiment: BULLISH (Conf: 0.63)
-- Reason: Whale flow aligns with position.
+- Whale Sentiment: NEUTRAL (Conf: 0.50)
+- Reason: Flow is mixed/neutral.
 
 **APP** ($0.00)
 - Action: 🟡 **HOLD**
@@ -39,12 +39,12 @@
 
 **SHOP** ($0.00)
 - Action: 🟡 **HOLD**
-- Whale Sentiment: NEUTRAL (Conf: 0.50)
-- Reason: Flow is mixed/neutral.
+- Whale Sentiment: BULLISH (Conf: 0.60)
+- Reason: Whale flow aligns with position.
 
 **LNG** ($0.00)
 - Action: 🟡 **HOLD**
-- Whale Sentiment: BULLISH (Conf: 0.65)
+- Whale Sentiment: BULLISH (Conf: 0.61)
 - Reason: Whale flow aligns with position.
 
 ### 4. Strategy Summary

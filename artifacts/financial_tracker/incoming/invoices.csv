@@ -1,0 +1,3 @@
+invoice_id,customer,status,issue_date,due_date,total,balance
+INV-1,Acme,open,2026-02-01,2026-03-01,5000,2000
+INV-2,Globex,paid,2026-02-02,2026-03-02,3000,0

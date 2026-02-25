@@ -90,6 +90,7 @@
 		E7EC9494BCFF9301A7C691DE /* StatusPill.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6AA19F38344E445F8427A7F5 /* StatusPill.swift */; };
 		E83D491383ED7FEBAD3A761F /* SettingsTab.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9319E51B244E51BB42F0740D /* SettingsTab.swift */; };
 		EF0EAC656B43DC265C8507C2 /* VoiceWakeManagerStateTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A446E94D9667EB12D82CAF3 /* VoiceWakeManagerStateTests.swift */; };
+		F26C5CD98416AD88455A20EC /* WatchMessagingService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 12AAD9200C7241289C2E186C /* WatchMessagingService.swift */; };
 		F2EF39D9140AF3F940FC0F83 /* DeepLinkParserTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = CCC99EB7E6AB0B741941CFCC /* DeepLinkParserTests.swift */; };
 		F3B6DE8068949831242F4EA6 /* NodeServiceProtocols.swift in Sources */ = {isa = PBXBuildFile; fileRef = 33F0F35F151823BF64ABA7BC /* NodeServiceProtocols.swift */; };
 		F4AC813E418DEFE01B01E3E6 /* NodeAppModel+Canvas.swift in Sources */ = {isa = PBXBuildFile; fileRef = CDD7C8983F430B24F23B2882 /* NodeAppModel+Canvas.swift */; };
@@ -97,9 +98,6 @@
 		F58D1D02DAF9EA0AD3C4A075 /* TCPProbe.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9E512242A9792897BDF078B1 /* TCPProbe.swift */; };
 		F92F906E1F04A7A1E3CA283E /* NotificationService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 88A99672F4F52C3344DDC47B /* NotificationService.swift */; };
 		FFE235A5FC310E25DF5F7464 /* GatewaySettingsStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6193E8EFC5F646166090C495 /* GatewaySettingsStore.swift */; };
-		31C5E35C18D57551C737F6BE /* SavedGatewayListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA5344DA7CE444059AEA844D /* SavedGatewayListView.swift */; };
-		8FBDC9E8B6A6A4F5B16E6CE8 /* GatewayListStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = D99752FB090E085E2A49400B /* GatewayListStore.swift */; };
-		3D86BB86E9E6257AA4175755 /* SavedGateway.swift in Sources */ = {isa = PBXBuildFile; fileRef = 098613E0C2230E5B731DF89B /* SavedGateway.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -142,6 +140,7 @@
 		08EB6AD572D5E6F2FB1BA5A5 /* GatewayQuickSetupSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GatewayQuickSetupSheet.swift; sourceTree = "<group>"; };
 		0D2E0A674CC8CCC7D24FBFE4 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		0D498ABE40CF53DDADDD7F0E /* VoiceWakeManagerExtractCommandTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VoiceWakeManagerExtractCommandTests.swift; sourceTree = "<group>"; };
+		12AAD9200C7241289C2E186C /* WatchMessagingService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchMessagingService.swift; sourceTree = "<group>"; };
 		1A49C1EA3F996B94A7D9C60A /* ScreenController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScreenController.swift; sourceTree = "<group>"; };
 		1C141C981AD82F5CE5BE3CAA /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		1D6463825EFC58845E99F9E6 /* Swabble */ = {isa = PBXFileReference; lastKnownFileType = folder; name = Swabble; path = Swabble; sourceTree = SOURCE_ROOT; };
@@ -169,13 +168,12 @@
 		5B15D68F3A35C242B1B83D8D /* CameraControllerErrorTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CameraControllerErrorTests.swift; sourceTree = "<group>"; };
 		5EBB20E93EC8C4DC1B3ADBA4 /* VoiceWakeGatewaySyncTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VoiceWakeGatewaySyncTests.swift; sourceTree = "<group>"; };
 		6193E8EFC5F646166090C495 /* GatewaySettingsStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GatewaySettingsStore.swift; sourceTree = "<group>"; };
-		D99752FB090E085E2A49400B /* GatewayListStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GatewayListStore.swift; sourceTree = "<group>"; };
-		098613E0C2230E5B731DF89B /* SavedGateway.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SavedGateway.swift; sourceTree = "<group>"; };
 		62112B40B00518D8A9EB3083 /* ContactsService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContactsService.swift; sourceTree = "<group>"; };
 		65D1B23433BE6FA1F51B1A30 /* NodeAppModelInvokeTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NodeAppModelInvokeTests.swift; sourceTree = "<group>"; };
 		65E1100549671FA580F05B3C /* GatewayConnectConfig.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GatewayConnectConfig.swift; sourceTree = "<group>"; };
 		67F740BAE82D7ACE78DA3871 /* SignificantLocationMonitor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SignificantLocationMonitor.swift; sourceTree = "<group>"; };
 		6AA19F38344E445F8427A7F5 /* StatusPill.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatusPill.swift; sourceTree = "<group>"; };
+		6ABA92398C6D8FC5B8A26E59 /* OpenClaw.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = OpenClaw.entitlements; sourceTree = "<group>"; };
 		6D71FEAE410966A25D9A0EB8 /* SwiftUIRenderSmokeTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SwiftUIRenderSmokeTests.swift; sourceTree = "<group>"; };
 		6F0E24A954AD54D6A0DAB369 /* GatewayConnectionControllerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GatewayConnectionControllerTests.swift; sourceTree = "<group>"; };
 		70DD837B0F3ED05D92F0D5F9 /* GatewayConnectionSecurityTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GatewayConnectionSecurityTests.swift; sourceTree = "<group>"; };
@@ -191,7 +189,6 @@
 		88B6A54E2DEADB6734491E46 /* GatewayConnectionIssue.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GatewayConnectionIssue.swift; sourceTree = "<group>"; };
 		927870270AF4ED456AFD3FC5 /* ScreenControllerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScreenControllerTests.swift; sourceTree = "<group>"; };
 		9319E51B244E51BB42F0740D /* SettingsTab.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsTab.swift; sourceTree = "<group>"; };
-		FA5344DA7CE444059AEA844D /* SavedGatewayListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SavedGatewayListView.swift; sourceTree = "<group>"; };
 		954422E83B97668E28110754 /* Signing.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Signing.xcconfig; sourceTree = "<group>"; };
 		96C02E3AFEA98DF872DB8C66 /* GatewayDiscoveryModelTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GatewayDiscoveryModelTests.swift; sourceTree = "<group>"; };
 		9B66A326AA0C83B6AC3C7F8A /* IOSGatewayChatTransport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IOSGatewayChatTransport.swift; sourceTree = "<group>"; };
@@ -276,7 +273,6 @@
 			children = (
 				CF346B469772FB2F61987F2F /* SettingsNetworkingHelpers.swift */,
 				9319E51B244E51BB42F0740D /* SettingsTab.swift */,
-				FA5344DA7CE444059AEA844D /* SavedGatewayListView.swift */,
 				025404E53008F76C5205B8D8 /* VoiceWakeWordsSettingsView.swift */,
 			);
 			path = Settings;
@@ -324,6 +320,7 @@
 			children = (
 				547F27FC8181C258F2A85AA9 /* Assets.xcassets */,
 				0D2E0A674CC8CCC7D24FBFE4 /* Info.plist */,
+				6ABA92398C6D8FC5B8A26E59 /* OpenClaw.entitlements */,
 				41BC0B94D911C736BE796B44 /* OpenClawApp.swift */,
 				E8955118FAD49429FA4EB8C3 /* RootCanvas.swift */,
 				06AE0EC31354C862EC59AE11 /* RootTabs.swift */,
@@ -397,6 +394,7 @@
 			children = (
 				33F0F35F151823BF64ABA7BC /* NodeServiceProtocols.swift */,
 				88A99672F4F52C3344DDC47B /* NotificationService.swift */,
+				12AAD9200C7241289C2E186C /* WatchMessagingService.swift */,
 			);
 			path = Services;
 			sourceTree = "<group>";
@@ -553,8 +551,6 @@
 				08EB6AD572D5E6F2FB1BA5A5 /* GatewayQuickSetupSheet.swift */,
 				45698A14CE12F7A5E5E1782A /* GatewayServiceResolver.swift */,
 				6193E8EFC5F646166090C495 /* GatewaySettingsStore.swift */,
-				D99752FB090E085E2A49400B /* GatewayListStore.swift */,
-				098613E0C2230E5B731DF89B /* SavedGateway.swift */,
 				9C82699477EE8A53EFE3E5AA /* GatewaySetupCode.swift */,
 				3A911687790B3E834DBEFA3C /* GatewayTrustPromptAlert.swift */,
 				3C3068E9C2619BB4DDC1351D /* KeychainStore.swift */,
@@ -753,9 +749,6 @@
 				4210780B295A9E918D82143F /* GatewayQuickSetupSheet.swift in Sources */,
 				D535AE1ACEA5B7E4644686C3 /* GatewayServiceResolver.swift in Sources */,
 				FFE235A5FC310E25DF5F7464 /* GatewaySettingsStore.swift in Sources */,
-				31C5E35C18D57551C737F6BE /* SavedGatewayListView.swift in Sources */,
-				8FBDC9E8B6A6A4F5B16E6CE8 /* GatewayListStore.swift in Sources */,
-				3D86BB86E9E6257AA4175755 /* SavedGateway.swift in Sources */,
 				D745460926DA32CCEDB50B3E /* GatewaySetupCode.swift in Sources */,
 				F4E2DE4EE362217D9C424D6C /* GatewayTrustPromptAlert.swift in Sources */,
 				1C16A2EFF2F3634294E76C95 /* IOSGatewayChatTransport.swift in Sources */,
@@ -796,6 +789,7 @@
 				32BF1DCF286CEEEABF48F6C2 /* VoiceWakePreferences.swift in Sources */,
 				3A84F2228D167D9DF3983748 /* VoiceWakeToast.swift in Sources */,
 				67FC54A6840556C2D36DE96E /* VoiceWakeWordsSettingsView.swift in Sources */,
+				F26C5CD98416AD88455A20EC /* WatchMessagingService.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

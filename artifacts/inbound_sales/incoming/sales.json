@@ -1,0 +1,4 @@
+[
+  {"message_id":"m100","thread_id":"t100","sender":"buyer@acme.com","subject":"Need DevOps JiraFlow rollout","body":"We need help this month. Budget is $12,000 and timeline is 2 weeks.","received_at":"2026-02-25T10:00:00Z"},
+  {"message_id":"m101","thread_id":"t101","sender":"news@random.io","subject":"Weekly newsletter","body":"unsubscribe any time"}
+]

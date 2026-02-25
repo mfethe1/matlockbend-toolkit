@@ -11,6 +11,7 @@
 | `elite-longterm-memory` | Memory | 6-layer memory architecture (WAL + LanceDB + Git-Notes + Cloud) | ✅ Active (installed 2026-02-12) |
 | `cache-expiry` (local) | Memory | Timestamp+TTL logic to distinguish truth from stale cache | ✅ Active (built 2026-02-12) |
 | `snapshot-manager` (local) | Resilience | DB+File snapshots of critical state (Audit Logs) | ✅ Active (built 2026-02-12) |
+| `skill-acquisition-scout` (local) | Research/Safety | Scouts GitHub + ClawHub + papers and gates promotions via quarantine/evaluate/reject | ✅ Active (built 2026-02-25) |
 
 ## Candidate Skills (To Scout)
 - `token-optimizer`: Reduce OpenClaw AI costs; could be useful once JiraFlow outbound scales.

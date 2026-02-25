@@ -75,6 +75,8 @@ def main():
                 quantity = p.get("longQuantity", 0) + p.get("shortQuantity", 0)
                 asset_type = instrument.get("assetType", "Unknown")
                 
+                print(f"    - {symbol} ({cusip}): {quantity} ({asset_type})")
+                
                 # Check for match
                 if cusip == target_cusip:
                     found_any = True

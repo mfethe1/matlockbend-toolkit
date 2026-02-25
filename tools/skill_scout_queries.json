@@ -1,0 +1,19 @@
+{
+  "topics": [
+    "agent memory",
+    "multi-agent orchestration",
+    "tool safety",
+    "prompt injection defense",
+    "observability for AI agents"
+  ],
+  "github": {
+    "per_topic": 8,
+    "min_stars": 30
+  },
+  "arxiv": {
+    "per_topic": 5
+  },
+  "clawhub": {
+    "per_topic": 5
+  }
+}

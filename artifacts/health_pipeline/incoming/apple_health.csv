@@ -1,0 +1,4 @@
+timestamp,metric,value,unit
+2026-02-24T20:00:00Z,steps,8200,count
+2026-02-25T20:00:00Z,steps,6900,count
+2026-02-24T18:00:00Z,heart_rate,64,bpm

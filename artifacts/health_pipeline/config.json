@@ -1,0 +1,7 @@
+{
+  "oura_json": "artifacts/health_pipeline/incoming/oura.json",
+  "apple_csv": "artifacts/health_pipeline/incoming/apple_health.csv",
+  "withings_json": "artifacts/health_pipeline/incoming/withings.json",
+  "lookback_days": 35,
+  "health_channel": ""
+}

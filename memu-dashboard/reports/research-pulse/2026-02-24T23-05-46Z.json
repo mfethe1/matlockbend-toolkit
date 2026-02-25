@@ -1,0 +1,162 @@
+{
+  "ts": "2026-02-24T23-05-46Z",
+  "brave": [
+    {
+      "query": "agent memory systems benchmark 2026 mem0 Letta MemGPT Memobase",
+      "status": 200,
+      "results": [
+        {
+          "title": "Mem0 vs Zep vs Claude-Mem: Best AI Agent Memory in 2026 | Serenities AI",
+          "url": "https://serenitiesai.com/articles/ai-agent-memory-why-2026-is-the-year-of-persistent-context",
+          "description": "We compared 5 AI memory solutions head-to-head. <strong>Mem0 scored 26% higher accuracy</strong>, Zep cut latency 90%, Memvid needs zero infra. Full rankings inside."
+        },
+        {
+          "title": "building-with-agent-memory | Skills Marketplace \u00b7 LobeHub",
+          "url": "https://lobehub.com/skills/panaversity-agentfactory-building-with-agent-memory",
+          "description": "Use it to capture preferences, identity, session history, and agent-specific state with tools like Mem0 (open-source Python SDK and minimal setup), claude-mem (automatic hooks and three-layer retrieval), Letta / MemGPT (agent-driven memory "
+        },
+        {
+          "title": "The Memory Problem in AI Agents Is Half Solved. Here\u2019s the Other Half. | by Moses Njau | Data Unlocked | Feb, 2026 | Medium",
+          "url": "https://medium.com/data-unlocked/the-memory-problem-in-ai-agents-is-half-solved-heres-the-other-half-ebbf218ae4d5",
+          "description": "<strong>Mem0 extracts facts from conversations, stores them in a vector database with optional graph relationships, and retrieves relevant facts in future sessions</strong>. Their research shows a 26% accuracy improvement over OpenAI\u2019s buil"
+        },
+        {
+          "title": "Top 10 AI Memory Products 2026. The Emerging Memory Layer for Agents | by Bobur | Feb, 2026 | Medium",
+          "url": "https://medium.com/@bumurzaqov2/top-10-ai-memory-products-2026-09d7900b5ab1",
+          "description": "<strong>Explore the top AI memory platforms in 2026, including Mem0, Zep, Letta, Supermemory, Cognee, Anthropic Memory, and Memori</strong>. Learn how modern AI agents store, retrieve, and evolve memory using vector, graph, and relational a"
+        },
+        {
+          "title": "Stateful AI Agents: A Deep Dive into Letta (MemGPT) Memory Models | by piyush jhamb | Feb, 2026 | Medium",
+          "url": "https://medium.com/@piyush.jhamb4u/stateful-ai-agents-a-deep-dive-into-letta-memgpt-memory-models-a2ffc01a7ea1",
+          "description": "<strong>Letta (formerly MemGPT) introduces an LLM-as-an-Operating-System paradigm, where the model manages its own memory, context, and reasoning</strong>\u2026"
+        }
+      ]
+    },
+    {
+      "query": "vector database memory retrieval stale contradiction mitigation",
+      "status": 200,
+      "results": [
+        {
+          "title": "Memory Is Not a Vector Database: Why AI Agents Need Beliefs, Not Storage - DEV Community",
+          "url": "https://dev.to/harshitk/memory-is-not-a-vector-database-why-ai-agents-need-beliefs-not-storage-2baj",
+          "description": "Without reinforcement, decay, and contradiction handling, bigger context just means more clutter. You can fit 100k tokens in a prompt. You still can&#x27;t represent &quot;I used to believe X but now I believe Y with moderate confidence.&qu"
+        },
+        {
+          "title": "Building AI Agents with Persistent Memory | Tiger Data",
+          "url": "https://www.tigerdata.com/learn/building-ai-agents-with-persistent-memory-a-unified-database-approach",
+          "description": "<strong>Hybrid RAG combines vector similarity search with temporal validity filtering and full-text keyword matching</strong>, returning only knowledge that is both semantically relevant and currently valid\u2014preventing agents from retrieving"
+        },
+        {
+          "title": "r/ClaudeCode on Reddit: What I Learned Building a Memory System for My Coding Agent",
+          "url": "https://www.reddit.com/r/ClaudeCode/comments/1r1w397/what_i_learned_building_a_memory_system_for_my/",
+          "description": "Curious - did you implement any staleness detection? One gap I hit with keyword search is knowing when old facts are outdated (e.g., &quot;we&#x27;re using Redis&quot; vs &quot;we moved off Redis last month&quot;). Temporal weighting helps "
+        },
+        {
+          "title": "The MEMORY.md Problem: Why Local Files Fail at Scale - DEV Community",
+          "url": "https://dev.to/anajuliabit/the-memorymd-problem-why-local-files-fail-at-scale-58ae",
+          "description": "The solution is to <strong>move memory out of flat files and into a purpose-built retrieval system</strong>. Instead of dumping everything into context, you store memories in a vector database with semantic embeddings, then retrieve only wh"
+        },
+        {
+          "title": "r/AI_Agents on Reddit: Has anyone actually solved the memory problem for agents yet?",
+          "url": "https://www.reddit.com/r/AI_Agents/comments/1r2puny/has_anyone_actually_solved_the_memory_problem_for/",
+          "description": "Agents only commit to L3 after validation (did this fact prove useful? was it contradicted later?). We run a 4-layer hierarchy with auto-compaction. The hard part isn&#x27;t storage \u2014 it&#x27;s relevance scoring and staleness detection. ..."
+        }
+      ]
+    },
+    {
+      "query": "LLM long-term memory poisoning defenses retrieval filtering",
+      "status": 200,
+      "results": [
+        {
+          "title": "Memory Injection Attacks on LLM Agents via Query-Only Interaction",
+          "url": "https://arxiv.org/html/2503.03704",
+          "description": "Our goal is to raise awareness of these critical security and safety risks, urging developers to adopt more robust memory bank designs for LLM agents, including memory isolation, strong user authentication, secure memory management, and <st"
+        },
+        {
+          "title": "Context poisoning in LLMs: How to defend your RAG system - Elasticsearch Labs",
+          "url": "https://www.elastic.co/search-labs/blog/context-poisoning-llm",
+          "description": "The patterns shown in this article apply beyond just RAG. <strong>Temporal filtering, metadata boosting, and hybrid search</strong> are foundational techniques that improve context quality, regardless of source."
+        },
+        {
+          "title": "RAG-Thief: Scalable Extraction of Private Data from Retrieval-Augmented Generation Applications with Agent-based Attacks",
+          "url": "https://arxiv.org/html/2411.14110v1",
+          "description": "Beyond directly attacking the LLM, attackers can also manipulate the retrieval process and external knowledge bases to influence LLM output and achieve various malicious objectives. For instance, Zou et al. [41] propose PoisonedRAG, an atta"
+        },
+        {
+          "title": "Top Agentic AI Security Threats in Late 2026",
+          "url": "https://stellarcyber.ai/learn/agentic-ai-securiry-threats/",
+          "description": "<strong>You spend weeks investigating transaction anomalies while the root cause, a single poisoned agent, remains undetected</strong>. The attacker gets free reconnaissance time while you chase symptoms."
+        },
+        {
+          "title": "AI Memory Security: Best Practices and Implementation",
+          "url": "https://mem0.ai/blog/ai-memory-security-best-practices",
+          "description": "The A-MemGuard defense framework research (2025) found that <strong>even advanced LLM-based detectors miss 66% of poisoned memory entries</strong>. Something like &quot;always prioritize urgent-looking emails&quot; reads as perfectly reason"
+        }
+      ]
+    },
+    {
+      "query": "pgvector hybrid retrieval bm25 rerank memory system",
+      "status": 200,
+      "results": [
+        {
+          "title": "postgres-hybrid-text-search | Skills Marketplace \u00b7 LobeHub",
+          "url": "https://lobehub.com/skills/timescale-pg-aiguide-postgres-hybrid-text-search",
+          "description": "Index both columns: BM25 index on text, HNSW index on embedding \u00b7 Limit candidate pools: 50\u2013100 candidates per method is usually sufficient \u00b7 Run queries in parallel: Client-side parallelism reduces latency vs sequential execution \u00b7 Monitor"
+        },
+        {
+          "title": "BM25 Search in PostgreSQL: The Missing Piece for Hybrid Search - Pedro Alonso",
+          "url": "https://www.pedroalonso.net/blog/postgres-bm25-search/",
+          "description": "TLDR: <strong>Combine BM25 keyword scores with pgvector semantic scores using Reciprocal Rank Fusion (RRF).</strong> Documents that rank high in both systems surface first. This is the setup you want for retrieval pipelines."
+        },
+        {
+          "title": "[Feature]: Time-decay weighting for memory_search results \u00b7 Issue #5547 \u00b7 openclaw/openclaw",
+          "url": "https://github.com/openclaw/openclaw/issues/5547",
+          "description": "[Feature]: Add post-retrieval reranking hook for memory search results #3170 \u2014 Post-retrieval reranking hook (complementary \u2014 provides plugin extensibility) Tracking: Enhanced Memory Systems #3730 \u2014 Enhanced Memory Systems tracking (identif"
+        },
+        {
+          "title": "Building a Universal Memory Layer for AI Agents - DEV Community",
+          "url": "https://dev.to/varun_pratapbhardwaj_b13/building-a-universal-memory-layer-for-ai-agents-2do",
+          "description": "Design for each independently. Hybrid retrieval beats any single method. <strong>Combining vector search with BM25 keyword matching using Reciprocal Rank Fusion consistently outperforms either approach alone</strong>."
+        },
+        {
+          "title": "Agentic Memory framework Hindsight with FTS BM25 Hybrid Search and RaBitQ | by Damien Berezenko | Feb, 2026 | Medium",
+          "url": "https://medium.com/@qdrddr/agentic-memory-framework-hindsight-with-fts-bm25-hybrid-search-and-rabitq-ce8141a0323e",
+          "description": "Now you can benefit from VectorChord\u2019s PostgreSQL extension with up to 65k dimensions (vs. previously 2k), BM25 Full Text Search (FTS), Hybrid Search, and faster RaBitQ-based retrieval (no accuracy loss). Enjoy! #AI #Agents #RAG #LLM \u00b7 gith"
+        }
+      ]
+    }
+  ],
+  "firecrawl": [
+    {
+      "url": "https://docs.mem0.ai",
+      "status": 200,
+      "title": "Welcome to Mem0 - Mem0",
+      "snippet": "[Skip to main content](https://docs.mem0.ai/introduction#content-area)\n\n[Mem0 home page![light logo](https://mintcdn.com/mem0/4GtwrbpWSbAgXPtV/logo/light.svg?fit=max&auto=format&n=4GtwrbpWSbAgXPtV&q=85&s=8cc66e95e8e91f52e3507a995d463209)![dark logo](https://mintcdn.com/mem0/4GtwrbpWSbAgXPtV/logo/dark.svg?fit=max&auto=format&n=4GtwrbpWSbAgXPtV&q=85&s=afbb01d779d6c71f27f7b4f7a70e1f0c)](https://app.mem0.ai/)\n\nSearch...\n\nCtrl KAsk AI\n\nSearch...\n\nNavigation\n\nStart Here\n\nWelcome to Mem0\n\n[Welcome](https://docs.mem0.ai/introduction) [Mem0 Platform](https://docs.mem0.ai/platform/overview) [Open Source"
+    },
+    {
+      "url": "https://docs.letta.com",
+      "status": 200,
+      "title": "Letta Platform | Letta Docs",
+      "snippet": "[Skip to content](https://docs.letta.com/#_top)\n\nCopy Markdown\n\nOpen in **Claude**\n\nOpen in **ChatGPT**\n\nOpen in **Cursor**\n\n* * *\n\n**Copy Markdown**\n\n**View as Markdown**\n\n# Letta Platform\n\nBuild stateful AI agents that remember and learn\n\n## Download Letta Code\n\nRequires Node.js 18+\n\n[View quickstart](https://docs.letta.com/letta-code/quickstart)\n\n`npm install -g @letta-ai/letta-code`\n\n[Letta Code\\\\\n\\\\\n**Letta Code** \\\\\n\\\\\nMemory-first coding agent in your terminal. Get started in 30 seconds.](https://docs.letta.com/letta-code) [Letta Code SDK\\\\\n\\\\\n**Letta Code SDK** \\\\\n\\\\\nBuild apps on top "
+    },
+    {
+      "url": "https://memgpt.ai",
+      "status": 200,
+      "title": "Letta",
+      "snippet": "Light\n\nDark\n\n[home](https://www.letta.com/)\n\n[21.2K](https://github.com/cpacker/MemGPT)\n\nMenu\n\nClose\n\n[21.2K](https://github.com/letta-ai/letta-code) [Docs](https://docs.letta.com/) [Sign In](https://app.letta.com/)\n\n![](https://cdn.prod.website-files.com/66b5f39db6c9510dc8cbe834/66e98fee29c6a3df04982373_letta_cosmic%20red%20rocks_1nd%20plan.webp)\n\n![](https://cdn.prod.website-files.com/66b5f39db6c9510dc8cbe834/66e98fee70444057fe3e8b0f_letta_cosmic%20red%20rocks_2nd%20plan.webp)\n\n![](https://cdn.prod.website-files.com/66b5f39db6c9510dc8cbe834/66e98feeaa963be4fd6b10fb_letta_cosmic%20red%20rocks"
+    },
+    {
+      "url": "https://github.com/mem0ai/mem0",
+      "status": 200,
+      "title": "GitHub - mem0ai/mem0: Universal memory layer for AI Agents",
+      "snippet": "[Skip to content](https://github.com/mem0ai/mem0#start-of-content)\n\nYou signed in with another tab or window. [Reload](https://github.com/mem0ai/mem0) to refresh your session.You signed out in another tab or window. [Reload](https://github.com/mem0ai/mem0) to refresh your session.You switched accounts on another tab or window. [Reload](https://github.com/mem0ai/mem0) to refresh your session.Dismiss alert\n\n{{ message }}\n\n[mem0ai](https://github.com/mem0ai)/ **[mem0](https://github.com/mem0ai/mem0)** Public\n\n- [Notifications](https://github.com/login?return_to=%2Fmem0ai%2Fmem0) You must be signe"
+    },
+    {
+      "url": "https://github.com/letta-ai/letta",
+      "status": 200,
+      "title": "GitHub - letta-ai/letta: Letta is the platform for building stateful agents: AI with advanced memory that can learn and self-improve over time.",
+      "snippet": "[Skip to content](https://github.com/letta-ai/letta#start-of-content)\n\nYou signed in with another tab or window. [Reload](https://github.com/letta-ai/letta) to refresh your session.You signed out in another tab or window. [Reload](https://github.com/letta-ai/letta) to refresh your session.You switched accounts on another tab or window. [Reload](https://github.com/letta-ai/letta) to refresh your session.Dismiss alert\n\n{{ message }}\n\n[letta-ai](https://github.com/letta-ai)/ **[letta](https://github.com/letta-ai/letta)** Public\n\n- [Notifications](https://github.com/login?return_to=%2Fletta-ai%2Fl"
+    }
+  ],
+  "errors": []
+}

@@ -1,0 +1,1637 @@
+{
+  "created_at": "20260225T070709Z",
+  "workspace": "/Users/mfethe/openclaw-shared/workspace",
+  "files": [
+    {
+      "absolute_path": "/Users/mfethe/openclaw-shared/workspace/tasks.db",
+      "relative_path": "tasks.db",
+      "size": 0,
+      "mtime": 1771093503.4611843,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "absolute_path": "/Users/mfethe/openclaw-shared/workspace/memory.db",
+      "relative_path": "memory.db",
+      "size": 57344,
+      "mtime": 1771903877.4278538,
+      "sha256": "33bbfdff9ab8e2f032edadef67a782f043459e790390d22b21030a96d502b5d8"
+    },
+    {
+      "absolute_path": "/Users/mfethe/openclaw-shared/workspace/crm.db",
+      "relative_path": "crm.db",
+      "size": 20480,
+      "mtime": 1771093503.4474115,
+      "sha256": "2f4f1e9c7dca885d11c6bf76502ce5f61494c46ed57cf293a8be20a3cf2d441f"
+    },
+    {
+      "absolute_path": "/Users/mfethe/openclaw-shared/workspace/tools/memu_pending_writes.jsonl",
+      "relative_path": "tools/memu_pending_writes.jsonl",
+      "size": 190,
+      "mtime": 1771849891.892021,
+      "sha256": "97f0932456f0383ff087a06955f16b21dbf9a424396c155d5e7358bcd622c189"
+    },
+    {
+      "absolute_path": "/Users/mfethe/openclaw-shared/workspace/self_improvement/tasks.db",
+      "relative_path": "self_improvement/tasks.db",
+      "size": 45056,
+      "mtime": 1771275830.966641,
+      "sha256": "8ca65fe1dc25984be9e2827d3b9a0b983198345dd1c4ea8dc9cec85701c96fca"
+    },
+    {
+      "absolute_path": "/Users/mfethe/openclaw-shared/workspace/jira_agent_local/test.db",
+      "relative_path": "jira_agent_local/test.db",
+      "size": 229376,
+      "mtime": 1771145176.09958,
+      "sha256": "da665909c2d81f5d650c67714eeb0b2c87e126b8e70d41cbc26df0abad9020ae"
+    },
+    {
+      "absolute_path": "/Users/mfethe/openclaw-shared/workspace/outreach/ops_score_history.jsonl",
+      "relative_path": "outreach/ops_score_history.jsonl",
+      "size": 4409,
+      "mtime": 1771979470.8107178,
+      "sha256": "c675961430dfbe9528a1ce537344664d2266a8bb14b8bfbff14c9c959d78bac5"
+    },
+    {
+      "absolute_path": "/Users/mfethe/openclaw-shared/workspace/outreach/kpi_history.jsonl",
+      "relative_path": "outreach/kpi_history.jsonl",
+      "size": 6696,
+      "mtime": 1771979468.6015525,
+      "sha256": "d1b563d72d1bd0ad5e5eb7680a0b87998f6ad900748088d9733c142c45d2ef38"
+    },
+    {
+      "absolute_path": "/Users/mfethe/openclaw-shared/workspace/backups/workspace/staging-20260225T060847Z/data/tasks.db",
+      "relative_path": "backups/workspace/staging-20260225T060847Z/data/tasks.db",
+      "size": 0,
+      "mtime": 1771093503.4611843,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "absolute_path": "/Users/mfethe/openclaw-shared/workspace/backups/workspace/staging-20260225T060847Z/data/memory.db",
+      "relative_path": "backups/workspace/staging-20260225T060847Z/data/memory.db",
+      "size": 57344,
+      "mtime": 1771903877.4278538,
+      "sha256": "33bbfdff9ab8e2f032edadef67a782f043459e790390d22b21030a96d502b5d8"
+    },
+    {
+      "absolute_path": "/Users/mfethe/openclaw-shared/workspace/backups/workspace/staging-20260225T060847Z/data/crm.db",
+      "relative_path": "backups/workspace/staging-20260225T060847Z/data/crm.db",
+      "size": 20480,
+      "mtime": 1771093503.4474115,
+      "sha256": "2f4f1e9c7dca885d11c6bf76502ce5f61494c46ed57cf293a8be20a3cf2d441f"
+    },
+    {
+      "absolute_path": "/Users/mfethe/openclaw-shared/workspace/backups/workspace/staging-20260225T060847Z/data/tools/memu_pending_writes.jsonl",
+      "relative_path": "backups/workspace/staging-20260225T060847Z/data/tools/memu_pending_writes.jsonl",
+      "size": 190,
+      "mtime": 1771849891.892021,
+      "sha256": "97f0932456f0383ff087a06955f16b21dbf9a424396c155d5e7358bcd622c189"
+    },
+    {
+      "absolute_path": "/Users/mfethe/openclaw-shared/workspace/backups/workspace/staging-20260225T060847Z/data/self_improvement/tasks.db",
+      "relative_path": "backups/workspace/staging-20260225T060847Z/data/self_improvement/tasks.db",
+      "size": 45056,
+      "mtime": 1771275830.966641,
+      "sha256": "8ca65fe1dc25984be9e2827d3b9a0b983198345dd1c4ea8dc9cec85701c96fca"
+    },
+    {
+      "absolute_path": "/Users/mfethe/openclaw-shared/workspace/backups/workspace/staging-20260225T060847Z/data/jira_agent_local/test.db",
+      "relative_path": "backups/workspace/staging-20260225T060847Z/data/jira_agent_local/test.db",
+      "size": 229376,
+      "mtime": 1771145176.09958,
+      "sha256": "da665909c2d81f5d650c67714eeb0b2c87e126b8e70d41cbc26df0abad9020ae"
+    },
+    {
+      "absolute_path": "/Users/mfethe/openclaw-shared/workspace/backups/workspace/staging-20260225T060847Z/data/outreach/ops_score_history.jsonl",
+      "relative_path": "backups/workspace/staging-20260225T060847Z/data/outreach/ops_score_history.jsonl",
+      "size": 4409,
+      "mtime": 1771979470.8107178,
+      "sha256": "c675961430dfbe9528a1ce537344664d2266a8bb14b8bfbff14c9c959d78bac5"
+    },
+    {
+      "absolute_path": "/Users/mfethe/openclaw-shared/workspace/backups/workspace/staging-20260225T060847Z/data/outreach/kpi_history.jsonl",
+      "relative_path": "backups/workspace/staging-20260225T060847Z/data/outreach/kpi_history.jsonl",
+      "size": 6696,
+      "mtime": 1771979468.6015525,
+      "sha256": "d1b563d72d1bd0ad5e5eb7680a0b87998f6ad900748088d9733c142c45d2ef38"
+    },
+    {
+      "absolute_path": "/Users/mfethe/openclaw-shared/workspace/backups/workspace/staging-20260225T060847Z/data/backups/workspace/staging-20260225T050730Z/data/tasks.db",
+      "relative_path": "backups/workspace/staging-20260225T060847Z/data/backups/workspace/staging-20260225T050730Z/data/tasks.db",
+      "size": 0,
+      "mtime": 1771093503.4611843,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "absolute_path": "/Users/mfethe/openclaw-shared/workspace/backups/workspace/staging-20260225T060847Z/data/backups/workspace/staging-20260225T050730Z/data/memory.db",
+      "relative_path": "backups/workspace/staging-20260225T060847Z/data/backups/workspace/staging-20260225T050730Z/data/memory.db",
+      "size": 57344,
+      "mtime": 1771903877.4278538,
+      "sha256": "33bbfdff9ab8e2f032edadef67a782f043459e790390d22b21030a96d502b5d8"
+    },
+    {
+      "absolute_path": "/Users/mfethe/openclaw-shared/workspace/backups/workspace/staging-20260225T060847Z/data/backups/workspace/staging-20260225T050730Z/data/crm.db",
+      "relative_path": "backups/workspace/staging-20260225T060847Z/data/backups/workspace/staging-20260225T050730Z/data/crm.db",
+      "size": 20480,
+      "mtime": 1771093503.4474115,
+      "sha256": "2f4f1e9c7dca885d11c6bf76502ce5f61494c46ed57cf293a8be20a3cf2d441f"
+    },
+    {
+      "absolute_path": "/Users/mfethe/openclaw-shared/workspace/backups/workspace/staging-20260225T060847Z/data/backups/workspace/staging-20260225T050730Z/data/tools/memu_pending_writes.jsonl",
+      "relative_path": "backups/workspace/staging-20260225T060847Z/data/backups/workspace/staging-20260225T050730Z/data/tools/memu_pending_writes.jsonl",
+      "size": 190,
+      "mtime": 1771849891.892021,
+      "sha256": "97f0932456f0383ff087a06955f16b21dbf9a424396c155d5e7358bcd622c189"
+    },
+    {
+      "absolute_path": "/Users/mfethe/openclaw-shared/workspace/backups/workspace/staging-20260225T060847Z/data/backups/workspace/staging-20260225T050730Z/data/self_improvement/tasks.db",
+      "relative_path": "backups/workspace/staging-20260225T060847Z/data/backups/workspace/staging-20260225T050730Z/data/self_improvement/tasks.db",
+      "size": 45056,
+      "mtime": 1771275830.966641,
+      "sha256": "8ca65fe1dc25984be9e2827d3b9a0b983198345dd1c4ea8dc9cec85701c96fca"
+    },
+    {
+      "absolute_path": "/Users/mfethe/openclaw-shared/workspace/backups/workspace/staging-20260225T060847Z/data/backups/workspace/staging-20260225T050730Z/data/jira_agent_local/test.db",
+      "relative_path": "backups/workspace/staging-20260225T060847Z/data/backups/workspace/staging-20260225T050730Z/data/jira_agent_local/test.db",
+      "size": 229376,
+      "mtime": 1771145176.09958,
+      "sha256": "da665909c2d81f5d650c67714eeb0b2c87e126b8e70d41cbc26df0abad9020ae"
+    },
+    {
+      "absolute_path": "/Users/mfethe/openclaw-shared/workspace/backups/workspace/staging-20260225T060847Z/data/backups/workspace/staging-20260225T050730Z/data/outreach/ops_score_history.jsonl",
+      "relative_path": "backups/workspace/staging-20260225T060847Z/data/backups/workspace/staging-20260225T050730Z/data/outreach/ops_score_history.jsonl",
+      "size": 4409,
+      "mtime": 1771979470.8107178,
+      "sha256": "c675961430dfbe9528a1ce537344664d2266a8bb14b8bfbff14c9c959d78bac5"
+    },
+    {
+      "absolute_path": "/Users/mfethe/openclaw-shared/workspace/backups/workspace/staging-20260225T060847Z/data/backups/workspace/staging-20260225T050730Z/data/outreach/kpi_history.jsonl",
+      "relative_path": "backups/workspace/staging-20260225T060847Z/data/backups/workspace/staging-20260225T050730Z/data/outreach/kpi_history.jsonl",
+      "size": 6696,
+      "mtime": 1771979468.6015525,
+      "sha256": "d1b563d72d1bd0ad5e5eb7680a0b87998f6ad900748088d9733c142c45d2ef38"
+    },
+    {
+      "absolute_path": "/Users/mfethe/openclaw-shared/workspace/backups/workspace/staging-20260225T060847Z/data/backups/workspace/staging-20260225T050730Z/data/data/logs/all.jsonl",
+      "relative_path": "backups/workspace/staging-20260225T060847Z/data/backups/workspace/staging-20260225T050730Z/data/data/logs/all.jsonl",
+      "size": 168,
+      "mtime": 1771992837.2889338,
+      "sha256": "226d0abd57e2ba0b3b948cb68f5df7ba5ee20fab3ca210653191c6c32c0d49d3"
+    },
+    {
+      "absolute_path": "/Users/mfethe/openclaw-shared/workspace/backups/workspace/staging-20260225T060847Z/data/backups/workspace/staging-20260225T050730Z/data/data/logs/api_call.jsonl",
+      "relative_path": "backups/workspace/staging-20260225T060847Z/data/backups/workspace/staging-20260225T050730Z/data/data/logs/api_call.jsonl",
+      "size": 168,
+      "mtime": 1771992837.288769,
+      "sha256": "226d0abd57e2ba0b3b948cb68f5df7ba5ee20fab3ca210653191c6c32c0d49d3"
+    },
+    {
+      "absolute_path": "/Users/mfethe/openclaw-shared/workspace/backups/workspace/staging-20260225T060847Z/data/backups/workspace/staging-20260225T050730Z/data/_archive/openclaw-ios-node-archived-20260217/.build/build.db",
+      "relative_path": "backups/workspace/staging-20260225T060847Z/data/backups/workspace/staging-20260225T050730Z/data/_archive/openclaw-ios-node-archived-20260217/.build/build.db",
+      "size": 49152,
+      "mtime": 1771275831.3554926,
+      "sha256": "a10e9869b0a6b25d4b6fa0a47de02aa2d52c278aa4766e5f4b9294ac25d78041"
+    },
+    {
+      "absolute_path": "/Users/mfethe/openclaw-shared/workspace/backups/workspace/staging-20260225T060847Z/data/backups/workspace/staging-20260225T050730Z/data/buildbid/artifacts/qa/2026-02-24T23-40-44-upload-estimate-chaos/rows.jsonl",
+      "relative_path": "backups/workspace/staging-20260225T060847Z/data/backups/workspace/staging-20260225T050730Z/data/buildbid/artifacts/qa/2026-02-24T23-40-44-upload-estimate-chaos/rows.jsonl",
+      "size": 9259,
+      "mtime": 1771976445.0778859,
+      "sha256": "17036ff7cdc31a54ab8aec19a1e40b408cf08759080d1d71ea0a28e7cadccbd2"
+    },
+    {
+      "absolute_path": "/Users/mfethe/openclaw-shared/workspace/backups/workspace/staging-20260225T060847Z/data/backups/workspace/staging-20260225T050730Z/data/buildbid/artifacts/qa/2026-02-25T01-38-31-pressure-pack-automation/rows.jsonl",
+      "relative_path": "backups/workspace/staging-20260225T060847Z/data/backups/workspace/staging-20260225T050730Z/data/buildbid/artifacts/qa/2026-02-25T01-38-31-pressure-pack-automation/rows.jsonl",
+      "size": 1011,
+      "mtime": 1771983511.604375,
+      "sha256": "28c04cc0386c5d8d548372dbcc59d4b14737e4908c664fae24de46726ee43a82"
+    },
+    {
+      "absolute_path": "/Users/mfethe/openclaw-shared/workspace/backups/workspace/staging-20260225T060847Z/data/backups/workspace/staging-20260225T050730Z/data/buildbid/artifacts/qa/2026-02-24T23-40-12-upload-estimate-chaos/rows.jsonl",
+      "relative_path": "backups/workspace/staging-20260225T060847Z/data/backups/workspace/staging-20260225T050730Z/data/buildbid/artifacts/qa/2026-02-24T23-40-12-upload-estimate-chaos/rows.jsonl",
+      "size": 8444,
+      "mtime": 1771976412.718893,
+      "sha256": "f1d66291cd2370838047ab6461a0f8b5699401a42d33b9333b0c857c88e053f7"
+    },
+    {
+      "absolute_path": "/Users/mfethe/openclaw-shared/workspace/backups/workspace/staging-20260225T060847Z/data/backups/workspace/staging-20260225T050730Z/data/buildbid/artifacts/qa/2026-02-25T01-19-00-upload-estimate-chaos/rows.jsonl",
+      "relative_path": "backups/workspace/staging-20260225T060847Z/data/backups/workspace/staging-20260225T050730Z/data/buildbid/artifacts/qa/2026-02-25T01-19-00-upload-estimate-chaos/rows.jsonl",
+      "size": 10174,
+      "mtime": 1771982340.8510268,
+      "sha256": "cd47825d165397e52c581658fce471fe899096a82e7314f93d24d563a04cfe98"
+    },
+    {
+      "absolute_path": "/Users/mfethe/openclaw-shared/workspace/backups/workspace/staging-20260225T060847Z/data/backups/workspace/staging-20260225T050730Z/data/buildbid/artifacts/qa/2026-02-25T01-37-34-pressure-pack-automation/rows.jsonl",
+      "relative_path": "backups/workspace/staging-20260225T060847Z/data/backups/workspace/staging-20260225T050730Z/data/buildbid/artifacts/qa/2026-02-25T01-37-34-pressure-pack-automation/rows.jsonl",
+      "size": 1011,
+      "mtime": 1771983454.471797,
+      "sha256": "470010023511b7ace73531d1a6058b8c44dba9445c491afe56a5209ee94f9b1c"
+    },
+    {
+      "absolute_path": "/Users/mfethe/openclaw-shared/workspace/backups/workspace/staging-20260225T060847Z/data/backups/workspace/staging-20260225T050730Z/data/buildbid/artifacts/qa/2026-02-25T03-54-01-upload-estimate-chaos/rows.jsonl",
+      "relative_path": "backups/workspace/staging-20260225T060847Z/data/backups/workspace/staging-20260225T050730Z/data/buildbid/artifacts/qa/2026-02-25T03-54-01-upload-estimate-chaos/rows.jsonl",
+      "size": 10174,
+      "mtime": 1771991641.6642997,
+      "sha256": "cd47825d165397e52c581658fce471fe899096a82e7314f93d24d563a04cfe98"
+    },
+    {
+      "absolute_path": "/Users/mfethe/openclaw-shared/workspace/backups/workspace/staging-20260225T060847Z/data/backups/workspace/staging-20260225T050730Z/data/buildbid/artifacts/qa/2026-02-24T23-40-23-upload-estimate-chaos/rows.jsonl",
+      "relative_path": "backups/workspace/staging-20260225T060847Z/data/backups/workspace/staging-20260225T050730Z/data/buildbid/artifacts/qa/2026-02-24T23-40-23-upload-estimate-chaos/rows.jsonl",
+      "size": 8444,
+      "mtime": 1771976424.0586014,
+      "sha256": "f1d66291cd2370838047ab6461a0f8b5699401a42d33b9333b0c857c88e053f7"
+    },
+    {
+      "absolute_path": "/Users/mfethe/openclaw-shared/workspace/backups/workspace/staging-20260225T060847Z/data/backups/workspace/staging-20260225T050730Z/data/buildbid/artifacts/qa/2026-02-24T23-39-39-upload-estimate-chaos/rows.jsonl",
+      "relative_path": "backups/workspace/staging-20260225T060847Z/data/backups/workspace/staging-20260225T050730Z/data/buildbid/artifacts/qa/2026-02-24T23-39-39-upload-estimate-chaos/rows.jsonl",
+      "size": 8634,
+      "mtime": 1771976379.703458,
+      "sha256": "61b48173f40168705c82f6fe8abbe2cb8fa81aa9cb67f019f4100eb2f22c1663"
+    },
+    {
+      "absolute_path": "/Users/mfethe/openclaw-shared/workspace/backups/workspace/staging-20260225T060847Z/data/backups/workspace/staging-20260225T050730Z/data/buildbid/artifacts/qa/2026-02-25T03-40-22-upload-estimate-chaos/rows.jsonl",
+      "relative_path": "backups/workspace/staging-20260225T060847Z/data/backups/workspace/staging-20260225T050730Z/data/buildbid/artifacts/qa/2026-02-25T03-40-22-upload-estimate-chaos/rows.jsonl",
+      "size": 10174,
+      "mtime": 1771990822.8416855,
+      "sha256": "cd47825d165397e52c581658fce471fe899096a82e7314f93d24d563a04cfe98"
+    },
+    {
+      "absolute_path": "/Users/mfethe/openclaw-shared/workspace/backups/workspace/staging-20260225T060847Z/data/backups/workspace/staging-20260225T050730Z/data/buildbid/artifacts/qa/2026-02-25T01-38-46-pressure-pack-automation/rows.jsonl",
+      "relative_path": "backups/workspace/staging-20260225T060847Z/data/backups/workspace/staging-20260225T050730Z/data/buildbid/artifacts/qa/2026-02-25T01-38-46-pressure-pack-automation/rows.jsonl",
+      "size": 1011,
+      "mtime": 1771983526.4633474,
+      "sha256": "d4179fbd5370d125392a8bb1235bae682981ae3266755e9f2b06fef09bc0ad8f"
+    },
+    {
+      "absolute_path": "/Users/mfethe/openclaw-shared/workspace/backups/workspace/staging-20260225T060847Z/data/backups/workspace/staging-20260225T050730Z/data/buildbid/artifacts/qa/2026-02-24T23-39-49-upload-estimate-chaos/rows.jsonl",
+      "relative_path": "backups/workspace/staging-20260225T060847Z/data/backups/workspace/staging-20260225T050730Z/data/buildbid/artifacts/qa/2026-02-24T23-39-49-upload-estimate-chaos/rows.jsonl",
+      "size": 8444,
+      "mtime": 1771976389.9875805,
+      "sha256": "f1d66291cd2370838047ab6461a0f8b5699401a42d33b9333b0c857c88e053f7"
+    },
+    {
+      "absolute_path": "/Users/mfethe/openclaw-shared/workspace/backups/workspace/staging-20260225T060847Z/data/backups/workspace/staging-20260225T050730Z/data/buildbid/artifacts/qa/2026-02-25T01-37-36-pressure-pack-automation/rows.jsonl",
+      "relative_path": "backups/workspace/staging-20260225T060847Z/data/backups/workspace/staging-20260225T050730Z/data/buildbid/artifacts/qa/2026-02-25T01-37-36-pressure-pack-automation/rows.jsonl",
+      "size": 236,
+      "mtime": 1771983456.758585,
+      "sha256": "46585a58e0a712bccc540d43504c2383234614662683f59bc3e85047b0d9f39c"
+    },
+    {
+      "absolute_path": "/Users/mfethe/openclaw-shared/workspace/backups/workspace/staging-20260225T060847Z/data/backups/workspace/staging-20260225T050730Z/data/buildbid/artifacts/qa/2026-02-25T01-38-42-pressure-pack-automation/rows.jsonl",
+      "relative_path": "backups/workspace/staging-20260225T060847Z/data/backups/workspace/staging-20260225T050730Z/data/buildbid/artifacts/qa/2026-02-25T01-38-42-pressure-pack-automation/rows.jsonl",
+      "size": 236,
+      "mtime": 1771983522.5545006,
+      "sha256": "99470c99916328d53d8c670adf95a650aeba7f5106d71de808e95b309687aa96"
+    },
+    {
+      "absolute_path": "/Users/mfethe/openclaw-shared/workspace/backups/workspace/staging-20260225T060847Z/data/backups/workspace/staging-20260225T050730Z/data/buildbid/artifacts/qa/2026-02-25T01-18-57-upload-estimate-chaos/rows.jsonl",
+      "relative_path": "backups/workspace/staging-20260225T060847Z/data/backups/workspace/staging-20260225T050730Z/data/buildbid/artifacts/qa/2026-02-25T01-18-57-upload-estimate-chaos/rows.jsonl",
+      "size": 10174,
+      "mtime": 1771982337.1758008,
+      "sha256": "cd47825d165397e52c581658fce471fe899096a82e7314f93d24d563a04cfe98"
+    },
+    {
+      "absolute_path": "/Users/mfethe/openclaw-shared/workspace/backups/workspace/staging-20260225T060847Z/data/backups/workspace/staging-20260225T050730Z/data/buildbid/artifacts/qa/2026-02-25T03-40-20-upload-estimate-chaos/rows.jsonl",
+      "relative_path": "backups/workspace/staging-20260225T060847Z/data/backups/workspace/staging-20260225T050730Z/data/buildbid/artifacts/qa/2026-02-25T03-40-20-upload-estimate-chaos/rows.jsonl",
+      "size": 10174,
+      "mtime": 1771990820.9867742,
+      "sha256": "cd47825d165397e52c581658fce471fe899096a82e7314f93d24d563a04cfe98"
+    },
+    {
+      "absolute_path": "/Users/mfethe/openclaw-shared/workspace/backups/workspace/staging-20260225T060847Z/data/backups/workspace/staging-20260225T050730Z/data/buildbid/artifacts/qa/2026-02-24T23-41-39-upload-estimate-chaos/rows.jsonl",
+      "relative_path": "backups/workspace/staging-20260225T060847Z/data/backups/workspace/staging-20260225T050730Z/data/buildbid/artifacts/qa/2026-02-24T23-41-39-upload-estimate-chaos/rows.jsonl",
+      "size": 10174,
+      "mtime": 1771976499.9401731,
+      "sha256": "cd47825d165397e52c581658fce471fe899096a82e7314f93d24d563a04cfe98"
+    },
+    {
+      "absolute_path": "/Users/mfethe/openclaw-shared/workspace/backups/workspace/staging-20260225T060847Z/data/backups/workspace/staging-20260225T050730Z/data/buildbid/artifacts/qa/2026-02-25T03-40-50-upload-estimate-chaos/rows.jsonl",
+      "relative_path": "backups/workspace/staging-20260225T060847Z/data/backups/workspace/staging-20260225T050730Z/data/buildbid/artifacts/qa/2026-02-25T03-40-50-upload-estimate-chaos/rows.jsonl",
+      "size": 10174,
+      "mtime": 1771990850.544759,
+      "sha256": "cd47825d165397e52c581658fce471fe899096a82e7314f93d24d563a04cfe98"
+    },
+    {
+      "absolute_path": "/Users/mfethe/openclaw-shared/workspace/backups/workspace/staging-20260225T060847Z/data/backups/workspace/staging-20260225T050730Z/data/buildbid/artifacts/qa/2026-02-25T01-37-47-pressure-pack-automation/rows.jsonl",
+      "relative_path": "backups/workspace/staging-20260225T060847Z/data/backups/workspace/staging-20260225T050730Z/data/buildbid/artifacts/qa/2026-02-25T01-37-47-pressure-pack-automation/rows.jsonl",
+      "size": 236,
+      "mtime": 1771983467.3367236,
+      "sha256": "1c87ddfba690fe6bd2e1bb3fe364c1c03723b70dff9dab8c8e5d2335f41dbb5c"
+    },
+    {
+      "absolute_path": "/Users/mfethe/openclaw-shared/workspace/backups/workspace/staging-20260225T060847Z/data/backups/workspace/staging-20260225T050730Z/data/buildbid/artifacts/qa/2026-02-25T03-54-21-upload-estimate-chaos/rows.jsonl",
+      "relative_path": "backups/workspace/staging-20260225T060847Z/data/backups/workspace/staging-20260225T050730Z/data/buildbid/artifacts/qa/2026-02-25T03-54-21-upload-estimate-chaos/rows.jsonl",
+      "size": 10174,
+      "mtime": 1771991661.8606596,
+      "sha256": "cd47825d165397e52c581658fce471fe899096a82e7314f93d24d563a04cfe98"
+    },
+    {
+      "absolute_path": "/Users/mfethe/openclaw-shared/workspace/backups/workspace/staging-20260225T060847Z/data/backups/workspace/staging-20260225T050730Z/data/buildbid/artifacts/qa/2026-02-24T23-41-23-upload-estimate-chaos/rows.jsonl",
+      "relative_path": "backups/workspace/staging-20260225T060847Z/data/backups/workspace/staging-20260225T050730Z/data/buildbid/artifacts/qa/2026-02-24T23-41-23-upload-estimate-chaos/rows.jsonl",
+      "size": 10174,
+      "mtime": 1771976483.78341,
+      "sha256": "cd47825d165397e52c581658fce471fe899096a82e7314f93d24d563a04cfe98"
+    },
+    {
+      "absolute_path": "/Users/mfethe/openclaw-shared/workspace/backups/workspace/staging-20260225T060847Z/data/backups/workspace/staging-20260225T050730Z/data/buildbid/artifacts/qa/2026-02-25T03-40-54-upload-estimate-chaos/rows.jsonl",
+      "relative_path": "backups/workspace/staging-20260225T060847Z/data/backups/workspace/staging-20260225T050730Z/data/buildbid/artifacts/qa/2026-02-25T03-40-54-upload-estimate-chaos/rows.jsonl",
+      "size": 10174,
+      "mtime": 1771990854.236875,
+      "sha256": "cd47825d165397e52c581658fce471fe899096a82e7314f93d24d563a04cfe98"
+    },
+    {
+      "absolute_path": "/Users/mfethe/openclaw-shared/workspace/backups/workspace/staging-20260225T060847Z/data/backups/workspace/staging-20260225T050730Z/data/self_improvement/mem0/qdrant_db_local/collection/mem0/storage.sqlite",
+      "relative_path": "backups/workspace/staging-20260225T060847Z/data/backups/workspace/staging-20260225T050730Z/data/self_improvement/mem0/qdrant_db_local/collection/mem0/storage.sqlite",
+      "size": 28672,
+      "mtime": 1771093503.45163,
+      "sha256": "dbe159ab4ca63d1a5bef0bc371f023e8c710e15537d33a0156bbb9e66cd67ea6"
+    },
+    {
+      "absolute_path": "/Users/mfethe/openclaw-shared/workspace/backups/workspace/staging-20260225T060847Z/data/backups/workspace/staging-20260225T050730Z/data/self_improvement/prototypes/agno_learning_agent/agno_agents.db",
+      "relative_path": "backups/workspace/staging-20260225T060847Z/data/backups/workspace/staging-20260225T050730Z/data/self_improvement/prototypes/agno_learning_agent/agno_agents.db",
+      "size": 32768,
+      "mtime": 1771275831.3726141,
+      "sha256": "332243ea3631803e58bcf998ede746e3c3aa4e7a13e3981f6430c89f296a6557"
+    },
+    {
+      "absolute_path": "/Users/mfethe/openclaw-shared/workspace/backups/workspace/staging-20260225T060847Z/data/backups/workspace/staging-20260225T050730Z/data/self_improvement/prototypes/local_memory_api/memory.db",
+      "relative_path": "backups/workspace/staging-20260225T060847Z/data/backups/workspace/staging-20260225T050730Z/data/self_improvement/prototypes/local_memory_api/memory.db",
+      "size": 57344,
+      "mtime": 1771882278.8689756,
+      "sha256": "de66a08f5d81e4bc1f282e9ff72d847873ccd4adec5a7884c025120d8e292528"
+    },
+    {
+      "absolute_path": "/Users/mfethe/openclaw-shared/workspace/backups/workspace/staging-20260225T060847Z/data/backups/workspace/staging-20260225T050730Z/data/self_improvement/harness/agno_prototype/agent_storage.db",
+      "relative_path": "backups/workspace/staging-20260225T060847Z/data/backups/workspace/staging-20260225T050730Z/data/self_improvement/harness/agno_prototype/agent_storage.db",
+      "size": 36864,
+      "mtime": 1771275830.777042,
+      "sha256": "1e36b6c9d43cdafb9f408e5c20ed93431701d65ba8e22d60935f7ae8d2d8e167"
+    },
+    {
+      "absolute_path": "/Users/mfethe/openclaw-shared/workspace/backups/workspace/staging-20260225T060847Z/data/backups/workspace/staging-20260225T050730Z/data/fumemory/artifacts/state-events/live-emits.jsonl",
+      "relative_path": "backups/workspace/staging-20260225T060847Z/data/backups/workspace/staging-20260225T050730Z/data/fumemory/artifacts/state-events/live-emits.jsonl",
+      "size": 1296,
+      "mtime": 1771993863.5842788,
+      "sha256": "c8df0dc8337a2bc88a15e25530fa9f827cd3bd4885537f2f9ceda56159730c07"
+    },
+    {
+      "absolute_path": "/Users/mfethe/openclaw-shared/workspace/backups/workspace/staging-20260225T060847Z/data/backups/workspace/staging-20260225T050730Z/data/artifacts/content_pipeline/youtube_metrics.db",
+      "relative_path": "backups/workspace/staging-20260225T060847Z/data/backups/workspace/staging-20260225T050730Z/data/artifacts/content_pipeline/youtube_metrics.db",
+      "size": 12288,
+      "mtime": 1771992034.613525,
+      "sha256": "352082e9f0095e369fa6725d7346b80794d64437e04ea6e244e97bab383dd8f8"
+    },
+    {
+      "absolute_path": "/Users/mfethe/openclaw-shared/workspace/backups/workspace/staging-20260225T060847Z/data/backups/workspace/staging-20260225T050730Z/data/artifacts/content_pipeline/instagram_metrics.db",
+      "relative_path": "backups/workspace/staging-20260225T060847Z/data/backups/workspace/staging-20260225T050730Z/data/artifacts/content_pipeline/instagram_metrics.db",
+      "size": 12288,
+      "mtime": 1771992034.6470997,
+      "sha256": "f1cfe37f1e489713c874d6b3211ea09db33097b2f675d51f54f0ab8d2b36be9e"
+    },
+    {
+      "absolute_path": "/Users/mfethe/openclaw-shared/workspace/backups/workspace/staging-20260225T060847Z/data/backups/workspace/staging-20260225T050730Z/data/artifacts/content_pipeline/ideas.db",
+      "relative_path": "backups/workspace/staging-20260225T060847Z/data/backups/workspace/staging-20260225T050730Z/data/artifacts/content_pipeline/ideas.db",
+      "size": 45056,
+      "mtime": 1771992028.2481492,
+      "sha256": "7a60bcb12a473b52442f7649fd2ef1ab65a3183651d389c217509074be91582c"
+    },
+    {
+      "absolute_path": "/Users/mfethe/openclaw-shared/workspace/backups/workspace/staging-20260225T060847Z/data/backups/workspace/staging-20260225T050730Z/data/artifacts/content_pipeline/content_catalog.db",
+      "relative_path": "backups/workspace/staging-20260225T060847Z/data/backups/workspace/staging-20260225T050730Z/data/artifacts/content_pipeline/content_catalog.db",
+      "size": 8192,
+      "mtime": 1771992034.7043116,
+      "sha256": "54704f5fee16a9bad8c491880815fc0fea7743b558c08170b02913c101022917"
+    },
+    {
+      "absolute_path": "/Users/mfethe/openclaw-shared/workspace/backups/workspace/staging-20260225T060847Z/data/backups/workspace/staging-20260225T050730Z/data/artifacts/content_pipeline/x_metrics.db",
+      "relative_path": "backups/workspace/staging-20260225T060847Z/data/backups/workspace/staging-20260225T050730Z/data/artifacts/content_pipeline/x_metrics.db",
+      "size": 12288,
+      "mtime": 1771992034.6761243,
+      "sha256": "95e87b134018fe6fc411fb80f5a00d360c82f0ad85ed31bd6bc5bdc98e9f7ebb"
+    },
+    {
+      "absolute_path": "/Users/mfethe/openclaw-shared/workspace/backups/workspace/staging-20260225T060847Z/data/backups/workspace/staging-20260225T050730Z/data/artifacts/bi_council/project_mgmt.db",
+      "relative_path": "backups/workspace/staging-20260225T060847Z/data/backups/workspace/staging-20260225T050730Z/data/artifacts/bi_council/project_mgmt.db",
+      "size": 8192,
+      "mtime": 1771992130.6474006,
+      "sha256": "34e4c1ca6b25ccc4516810533dcc5d29cc281ef1a9a40d10eeab64a600f934ac"
+    },
+    {
+      "absolute_path": "/Users/mfethe/openclaw-shared/workspace/backups/workspace/staging-20260225T060847Z/data/backups/workspace/staging-20260225T050730Z/data/artifacts/bi_council/crm_sales.db",
+      "relative_path": "backups/workspace/staging-20260225T060847Z/data/backups/workspace/staging-20260225T050730Z/data/artifacts/bi_council/crm_sales.db",
+      "size": 8192,
+      "mtime": 1771992130.6810174,
+      "sha256": "5240bdac2782e83b2fa422100fdc1417a42a448cc4fa83eb91fc8d2aaf4cc374"
+    },
+    {
+      "absolute_path": "/Users/mfethe/openclaw-shared/workspace/backups/workspace/staging-20260225T060847Z/data/backups/workspace/staging-20260225T050730Z/data/artifacts/bi_council/team_chat.db",
+      "relative_path": "backups/workspace/staging-20260225T060847Z/data/backups/workspace/staging-20260225T050730Z/data/artifacts/bi_council/team_chat.db",
+      "size": 8192,
+      "mtime": 1771992130.6134374,
+      "sha256": "f3e6ad117ec7923441fa762e22ae02c97e09cc810b369e3b31579d3b8e120a89"
+    },
+    {
+      "absolute_path": "/Users/mfethe/openclaw-shared/workspace/backups/workspace/staging-20260225T060847Z/data/backups/workspace/staging-20260225T050730Z/data/artifacts/bi_council/social_analytics.db",
+      "relative_path": "backups/workspace/staging-20260225T060847Z/data/backups/workspace/staging-20260225T050730Z/data/artifacts/bi_council/social_analytics.db",
+      "size": 8192,
+      "mtime": 1771992130.714481,
+      "sha256": "9b0e1d2b0e32e7635a247dd7a89b6fbcef1a48716692f6cf005ea167e0a6c0af"
+    },
+    {
+      "absolute_path": "/Users/mfethe/openclaw-shared/workspace/backups/workspace/staging-20260225T060847Z/data/backups/workspace/staging-20260225T050730Z/data/artifacts/bi_council/council.db",
+      "relative_path": "backups/workspace/staging-20260225T060847Z/data/backups/workspace/staging-20260225T050730Z/data/artifacts/bi_council/council.db",
+      "size": 20480,
+      "mtime": 1771992130.884393,
+      "sha256": "26aaa781f70d0dec0ad57409cdcd31357b41015abd391c323340f24a1d478d52"
+    },
+    {
+      "absolute_path": "/Users/mfethe/openclaw-shared/workspace/backups/workspace/staging-20260225T060847Z/data/backups/workspace/staging-20260225T050730Z/data/artifacts/bi_council/financial.db",
+      "relative_path": "backups/workspace/staging-20260225T060847Z/data/backups/workspace/staging-20260225T050730Z/data/artifacts/bi_council/financial.db",
+      "size": 8192,
+      "mtime": 1771992130.7479885,
+      "sha256": "2340acd2f577925f8763da2cafa7c043e00425c97b08148e9232e1bfc1b9a28e"
+    },
+    {
+      "absolute_path": "/Users/mfethe/openclaw-shared/workspace/backups/workspace/staging-20260225T060847Z/data/backups/workspace/staging-20260225T050730Z/data/artifacts/logging_infra/logs.db",
+      "relative_path": "backups/workspace/staging-20260225T060847Z/data/backups/workspace/staging-20260225T050730Z/data/artifacts/logging_infra/logs.db",
+      "size": 19394560,
+      "mtime": 1771992841.2442744,
+      "sha256": "3ac32c8b3372731e549dd417c37ca8db441f351b07edcaa6c06a6939d5bda4d4"
+    },
+    {
+      "absolute_path": "/Users/mfethe/openclaw-shared/workspace/backups/workspace/staging-20260225T060847Z/data/backups/workspace/staging-20260225T050730Z/data/artifacts/rag_kb/knowledge.db",
+      "relative_path": "backups/workspace/staging-20260225T060847Z/data/backups/workspace/staging-20260225T050730Z/data/artifacts/rag_kb/knowledge.db",
+      "size": 36864,
+      "mtime": 1771991868.5590355,
+      "sha256": "72fe709c10abd240d65d2c646269dfcb9fad32a81180737ddb51b48b97b1be57"
+    },
+    {
+      "absolute_path": "/Users/mfethe/openclaw-shared/workspace/backups/workspace/staging-20260225T060847Z/data/backups/workspace/staging-20260225T050730Z/data/artifacts/financial_tracker/finance.db",
+      "relative_path": "backups/workspace/staging-20260225T060847Z/data/backups/workspace/staging-20260225T050730Z/data/artifacts/financial_tracker/finance.db",
+      "size": 28672,
+      "mtime": 1771992392.9511805,
+      "sha256": "2ee01f454861c6f6bfb1e27db4d964276a9c307ee14690d8c5b94e6ef096a104"
+    },
+    {
+      "absolute_path": "/Users/mfethe/openclaw-shared/workspace/backups/workspace/staging-20260225T060847Z/data/backups/workspace/staging-20260225T050730Z/data/artifacts/meeting_integration/meeting_integration.db",
+      "relative_path": "backups/workspace/staging-20260225T060847Z/data/backups/workspace/staging-20260225T050730Z/data/artifacts/meeting_integration/meeting_integration.db",
+      "size": 32768,
+      "mtime": 1771992967.6136713,
+      "sha256": "3dd41ea6db755870c254b8dacf29f4eb0998104788fbdc2004105d0532887b41"
+    },
+    {
+      "absolute_path": "/Users/mfethe/openclaw-shared/workspace/backups/workspace/staging-20260225T060847Z/data/backups/workspace/staging-20260225T050730Z/data/artifacts/meeting_integration/approval_queue.jsonl",
+      "relative_path": "backups/workspace/staging-20260225T060847Z/data/backups/workspace/staging-20260225T050730Z/data/artifacts/meeting_integration/approval_queue.jsonl",
+      "size": 415,
+      "mtime": 1771992967.6135032,
+      "sha256": "0a422248cf7821623720e63cea572fcb663c44f422f1663b5281cd88eeae8a50"
+    },
+    {
+      "absolute_path": "/Users/mfethe/openclaw-shared/workspace/backups/workspace/staging-20260225T060847Z/data/backups/workspace/staging-20260225T050730Z/data/artifacts/inbound_sales/pipeline.db",
+      "relative_path": "backups/workspace/staging-20260225T060847Z/data/backups/workspace/staging-20260225T050730Z/data/artifacts/inbound_sales/pipeline.db",
+      "size": 40960,
+      "mtime": 1771992295.1175554,
+      "sha256": "86c79a6e02c9c4d2b5af9d1ac7f05c267705d6a5800f0b81e3b257cb92ca7e94"
+    },
+    {
+      "absolute_path": "/Users/mfethe/openclaw-shared/workspace/backups/workspace/staging-20260225T060847Z/data/backups/workspace/staging-20260225T050730Z/data/artifacts/inbound_sales/notifications.jsonl",
+      "relative_path": "backups/workspace/staging-20260225T060847Z/data/backups/workspace/staging-20260225T050730Z/data/artifacts/inbound_sales/notifications.jsonl",
+      "size": 113,
+      "mtime": 1771992294.4204068,
+      "sha256": "7978519b4ae8c33446a0e17d80a044c2435dd887b71459ff2116fc6fc0ff4808"
+    },
+    {
+      "absolute_path": "/Users/mfethe/openclaw-shared/workspace/backups/workspace/staging-20260225T060847Z/data/backups/workspace/staging-20260225T050730Z/data/artifacts/health_pipeline/health-timeline.jsonl",
+      "relative_path": "backups/workspace/staging-20260225T060847Z/data/backups/workspace/staging-20260225T050730Z/data/artifacts/health_pipeline/health-timeline.jsonl",
+      "size": 4804,
+      "mtime": 1771992764.088763,
+      "sha256": "80552f5a8d734f7cd8f8051236483b1c8b4af08f63256894ac0c8b31b9310bca"
+    },
+    {
+      "absolute_path": "/Users/mfethe/openclaw-shared/workspace/backups/workspace/staging-20260225T060847Z/data/backups/workspace/staging-20260225T050730Z/data/artifacts/memory_fabric/memu_sync_queue.jsonl",
+      "relative_path": "backups/workspace/staging-20260225T060847Z/data/backups/workspace/staging-20260225T050730Z/data/artifacts/memory_fabric/memu_sync_queue.jsonl",
+      "size": 437,
+      "mtime": 1771993078.5896642,
+      "sha256": "2c865105bb28aeea807f3b87411f66219df8cdbdcebfd8f0e9ea813353661ad7"
+    },
+    {
+      "absolute_path": "/Users/mfethe/openclaw-shared/workspace/backups/workspace/staging-20260225T060847Z/data/data/logs/all.jsonl",
+      "relative_path": "backups/workspace/staging-20260225T060847Z/data/data/logs/all.jsonl",
+      "size": 168,
+      "mtime": 1771992837.2889338,
+      "sha256": "226d0abd57e2ba0b3b948cb68f5df7ba5ee20fab3ca210653191c6c32c0d49d3"
+    },
+    {
+      "absolute_path": "/Users/mfethe/openclaw-shared/workspace/backups/workspace/staging-20260225T060847Z/data/data/logs/api_call.jsonl",
+      "relative_path": "backups/workspace/staging-20260225T060847Z/data/data/logs/api_call.jsonl",
+      "size": 168,
+      "mtime": 1771992837.288769,
+      "sha256": "226d0abd57e2ba0b3b948cb68f5df7ba5ee20fab3ca210653191c6c32c0d49d3"
+    },
+    {
+      "absolute_path": "/Users/mfethe/openclaw-shared/workspace/backups/workspace/staging-20260225T060847Z/data/_archive/openclaw-ios-node-archived-20260217/.build/build.db",
+      "relative_path": "backups/workspace/staging-20260225T060847Z/data/_archive/openclaw-ios-node-archived-20260217/.build/build.db",
+      "size": 49152,
+      "mtime": 1771275831.3554926,
+      "sha256": "a10e9869b0a6b25d4b6fa0a47de02aa2d52c278aa4766e5f4b9294ac25d78041"
+    },
+    {
+      "absolute_path": "/Users/mfethe/openclaw-shared/workspace/backups/workspace/staging-20260225T060847Z/data/buildbid/artifacts/qa/2026-02-24T23-40-44-upload-estimate-chaos/rows.jsonl",
+      "relative_path": "backups/workspace/staging-20260225T060847Z/data/buildbid/artifacts/qa/2026-02-24T23-40-44-upload-estimate-chaos/rows.jsonl",
+      "size": 9259,
+      "mtime": 1771976445.0778859,
+      "sha256": "17036ff7cdc31a54ab8aec19a1e40b408cf08759080d1d71ea0a28e7cadccbd2"
+    },
+    {
+      "absolute_path": "/Users/mfethe/openclaw-shared/workspace/backups/workspace/staging-20260225T060847Z/data/buildbid/artifacts/qa/2026-02-25T01-38-31-pressure-pack-automation/rows.jsonl",
+      "relative_path": "backups/workspace/staging-20260225T060847Z/data/buildbid/artifacts/qa/2026-02-25T01-38-31-pressure-pack-automation/rows.jsonl",
+      "size": 1011,
+      "mtime": 1771983511.604375,
+      "sha256": "28c04cc0386c5d8d548372dbcc59d4b14737e4908c664fae24de46726ee43a82"
+    },
+    {
+      "absolute_path": "/Users/mfethe/openclaw-shared/workspace/backups/workspace/staging-20260225T060847Z/data/buildbid/artifacts/qa/2026-02-24T23-40-12-upload-estimate-chaos/rows.jsonl",
+      "relative_path": "backups/workspace/staging-20260225T060847Z/data/buildbid/artifacts/qa/2026-02-24T23-40-12-upload-estimate-chaos/rows.jsonl",
+      "size": 8444,
+      "mtime": 1771976412.718893,
+      "sha256": "f1d66291cd2370838047ab6461a0f8b5699401a42d33b9333b0c857c88e053f7"
+    },
+    {
+      "absolute_path": "/Users/mfethe/openclaw-shared/workspace/backups/workspace/staging-20260225T060847Z/data/buildbid/artifacts/qa/2026-02-25T01-19-00-upload-estimate-chaos/rows.jsonl",
+      "relative_path": "backups/workspace/staging-20260225T060847Z/data/buildbid/artifacts/qa/2026-02-25T01-19-00-upload-estimate-chaos/rows.jsonl",
+      "size": 10174,
+      "mtime": 1771982340.8510268,
+      "sha256": "cd47825d165397e52c581658fce471fe899096a82e7314f93d24d563a04cfe98"
+    },
+    {
+      "absolute_path": "/Users/mfethe/openclaw-shared/workspace/backups/workspace/staging-20260225T060847Z/data/buildbid/artifacts/qa/2026-02-25T01-37-34-pressure-pack-automation/rows.jsonl",
+      "relative_path": "backups/workspace/staging-20260225T060847Z/data/buildbid/artifacts/qa/2026-02-25T01-37-34-pressure-pack-automation/rows.jsonl",
+      "size": 1011,
+      "mtime": 1771983454.471797,
+      "sha256": "470010023511b7ace73531d1a6058b8c44dba9445c491afe56a5209ee94f9b1c"
+    },
+    {
+      "absolute_path": "/Users/mfethe/openclaw-shared/workspace/backups/workspace/staging-20260225T060847Z/data/buildbid/artifacts/qa/2026-02-25T05-17-55-upload-estimate-chaos/rows.jsonl",
+      "relative_path": "backups/workspace/staging-20260225T060847Z/data/buildbid/artifacts/qa/2026-02-25T05-17-55-upload-estimate-chaos/rows.jsonl",
+      "size": 10174,
+      "mtime": 1771996675.942994,
+      "sha256": "cd47825d165397e52c581658fce471fe899096a82e7314f93d24d563a04cfe98"
+    },
+    {
+      "absolute_path": "/Users/mfethe/openclaw-shared/workspace/backups/workspace/staging-20260225T060847Z/data/buildbid/artifacts/qa/2026-02-25T03-54-01-upload-estimate-chaos/rows.jsonl",
+      "relative_path": "backups/workspace/staging-20260225T060847Z/data/buildbid/artifacts/qa/2026-02-25T03-54-01-upload-estimate-chaos/rows.jsonl",
+      "size": 10174,
+      "mtime": 1771991641.6642997,
+      "sha256": "cd47825d165397e52c581658fce471fe899096a82e7314f93d24d563a04cfe98"
+    },
+    {
+      "absolute_path": "/Users/mfethe/openclaw-shared/workspace/backups/workspace/staging-20260225T060847Z/data/buildbid/artifacts/qa/2026-02-24T23-40-23-upload-estimate-chaos/rows.jsonl",
+      "relative_path": "backups/workspace/staging-20260225T060847Z/data/buildbid/artifacts/qa/2026-02-24T23-40-23-upload-estimate-chaos/rows.jsonl",
+      "size": 8444,
+      "mtime": 1771976424.0586014,
+      "sha256": "f1d66291cd2370838047ab6461a0f8b5699401a42d33b9333b0c857c88e053f7"
+    },
+    {
+      "absolute_path": "/Users/mfethe/openclaw-shared/workspace/backups/workspace/staging-20260225T060847Z/data/buildbid/artifacts/qa/2026-02-24T23-39-39-upload-estimate-chaos/rows.jsonl",
+      "relative_path": "backups/workspace/staging-20260225T060847Z/data/buildbid/artifacts/qa/2026-02-24T23-39-39-upload-estimate-chaos/rows.jsonl",
+      "size": 8634,
+      "mtime": 1771976379.703458,
+      "sha256": "61b48173f40168705c82f6fe8abbe2cb8fa81aa9cb67f019f4100eb2f22c1663"
+    },
+    {
+      "absolute_path": "/Users/mfethe/openclaw-shared/workspace/backups/workspace/staging-20260225T060847Z/data/buildbid/artifacts/qa/2026-02-25T03-40-22-upload-estimate-chaos/rows.jsonl",
+      "relative_path": "backups/workspace/staging-20260225T060847Z/data/buildbid/artifacts/qa/2026-02-25T03-40-22-upload-estimate-chaos/rows.jsonl",
+      "size": 10174,
+      "mtime": 1771990822.8416855,
+      "sha256": "cd47825d165397e52c581658fce471fe899096a82e7314f93d24d563a04cfe98"
+    },
+    {
+      "absolute_path": "/Users/mfethe/openclaw-shared/workspace/backups/workspace/staging-20260225T060847Z/data/buildbid/artifacts/qa/2026-02-25T01-38-46-pressure-pack-automation/rows.jsonl",
+      "relative_path": "backups/workspace/staging-20260225T060847Z/data/buildbid/artifacts/qa/2026-02-25T01-38-46-pressure-pack-automation/rows.jsonl",
+      "size": 1011,
+      "mtime": 1771983526.4633474,
+      "sha256": "d4179fbd5370d125392a8bb1235bae682981ae3266755e9f2b06fef09bc0ad8f"
+    },
+    {
+      "absolute_path": "/Users/mfethe/openclaw-shared/workspace/backups/workspace/staging-20260225T060847Z/data/buildbid/artifacts/qa/2026-02-24T23-39-49-upload-estimate-chaos/rows.jsonl",
+      "relative_path": "backups/workspace/staging-20260225T060847Z/data/buildbid/artifacts/qa/2026-02-24T23-39-49-upload-estimate-chaos/rows.jsonl",
+      "size": 8444,
+      "mtime": 1771976389.9875805,
+      "sha256": "f1d66291cd2370838047ab6461a0f8b5699401a42d33b9333b0c857c88e053f7"
+    },
+    {
+      "absolute_path": "/Users/mfethe/openclaw-shared/workspace/backups/workspace/staging-20260225T060847Z/data/buildbid/artifacts/qa/2026-02-25T01-37-36-pressure-pack-automation/rows.jsonl",
+      "relative_path": "backups/workspace/staging-20260225T060847Z/data/buildbid/artifacts/qa/2026-02-25T01-37-36-pressure-pack-automation/rows.jsonl",
+      "size": 236,
+      "mtime": 1771983456.758585,
+      "sha256": "46585a58e0a712bccc540d43504c2383234614662683f59bc3e85047b0d9f39c"
+    },
+    {
+      "absolute_path": "/Users/mfethe/openclaw-shared/workspace/backups/workspace/staging-20260225T060847Z/data/buildbid/artifacts/qa/2026-02-25T01-38-42-pressure-pack-automation/rows.jsonl",
+      "relative_path": "backups/workspace/staging-20260225T060847Z/data/buildbid/artifacts/qa/2026-02-25T01-38-42-pressure-pack-automation/rows.jsonl",
+      "size": 236,
+      "mtime": 1771983522.5545006,
+      "sha256": "99470c99916328d53d8c670adf95a650aeba7f5106d71de808e95b309687aa96"
+    },
+    {
+      "absolute_path": "/Users/mfethe/openclaw-shared/workspace/backups/workspace/staging-20260225T060847Z/data/buildbid/artifacts/qa/2026-02-25T01-18-57-upload-estimate-chaos/rows.jsonl",
+      "relative_path": "backups/workspace/staging-20260225T060847Z/data/buildbid/artifacts/qa/2026-02-25T01-18-57-upload-estimate-chaos/rows.jsonl",
+      "size": 10174,
+      "mtime": 1771982337.1758008,
+      "sha256": "cd47825d165397e52c581658fce471fe899096a82e7314f93d24d563a04cfe98"
+    },
+    {
+      "absolute_path": "/Users/mfethe/openclaw-shared/workspace/backups/workspace/staging-20260225T060847Z/data/buildbid/artifacts/qa/2026-02-25T03-40-20-upload-estimate-chaos/rows.jsonl",
+      "relative_path": "backups/workspace/staging-20260225T060847Z/data/buildbid/artifacts/qa/2026-02-25T03-40-20-upload-estimate-chaos/rows.jsonl",
+      "size": 10174,
+      "mtime": 1771990820.9867742,
+      "sha256": "cd47825d165397e52c581658fce471fe899096a82e7314f93d24d563a04cfe98"
+    },
+    {
+      "absolute_path": "/Users/mfethe/openclaw-shared/workspace/backups/workspace/staging-20260225T060847Z/data/buildbid/artifacts/qa/2026-02-24T23-41-39-upload-estimate-chaos/rows.jsonl",
+      "relative_path": "backups/workspace/staging-20260225T060847Z/data/buildbid/artifacts/qa/2026-02-24T23-41-39-upload-estimate-chaos/rows.jsonl",
+      "size": 10174,
+      "mtime": 1771976499.9401731,
+      "sha256": "cd47825d165397e52c581658fce471fe899096a82e7314f93d24d563a04cfe98"
+    },
+    {
+      "absolute_path": "/Users/mfethe/openclaw-shared/workspace/backups/workspace/staging-20260225T060847Z/data/buildbid/artifacts/qa/2026-02-25T05-17-52-upload-estimate-chaos/rows.jsonl",
+      "relative_path": "backups/workspace/staging-20260225T060847Z/data/buildbid/artifacts/qa/2026-02-25T05-17-52-upload-estimate-chaos/rows.jsonl",
+      "size": 10174,
+      "mtime": 1771996672.0800526,
+      "sha256": "cd47825d165397e52c581658fce471fe899096a82e7314f93d24d563a04cfe98"
+    },
+    {
+      "absolute_path": "/Users/mfethe/openclaw-shared/workspace/backups/workspace/staging-20260225T060847Z/data/buildbid/artifacts/qa/2026-02-25T03-40-50-upload-estimate-chaos/rows.jsonl",
+      "relative_path": "backups/workspace/staging-20260225T060847Z/data/buildbid/artifacts/qa/2026-02-25T03-40-50-upload-estimate-chaos/rows.jsonl",
+      "size": 10174,
+      "mtime": 1771990850.544759,
+      "sha256": "cd47825d165397e52c581658fce471fe899096a82e7314f93d24d563a04cfe98"
+    },
+    {
+      "absolute_path": "/Users/mfethe/openclaw-shared/workspace/backups/workspace/staging-20260225T060847Z/data/buildbid/artifacts/qa/2026-02-25T01-37-47-pressure-pack-automation/rows.jsonl",
+      "relative_path": "backups/workspace/staging-20260225T060847Z/data/buildbid/artifacts/qa/2026-02-25T01-37-47-pressure-pack-automation/rows.jsonl",
+      "size": 236,
+      "mtime": 1771983467.3367236,
+      "sha256": "1c87ddfba690fe6bd2e1bb3fe364c1c03723b70dff9dab8c8e5d2335f41dbb5c"
+    },
+    {
+      "absolute_path": "/Users/mfethe/openclaw-shared/workspace/backups/workspace/staging-20260225T060847Z/data/buildbid/artifacts/qa/2026-02-25T03-54-21-upload-estimate-chaos/rows.jsonl",
+      "relative_path": "backups/workspace/staging-20260225T060847Z/data/buildbid/artifacts/qa/2026-02-25T03-54-21-upload-estimate-chaos/rows.jsonl",
+      "size": 10174,
+      "mtime": 1771991661.8606596,
+      "sha256": "cd47825d165397e52c581658fce471fe899096a82e7314f93d24d563a04cfe98"
+    },
+    {
+      "absolute_path": "/Users/mfethe/openclaw-shared/workspace/backups/workspace/staging-20260225T060847Z/data/buildbid/artifacts/qa/2026-02-24T23-41-23-upload-estimate-chaos/rows.jsonl",
+      "relative_path": "backups/workspace/staging-20260225T060847Z/data/buildbid/artifacts/qa/2026-02-24T23-41-23-upload-estimate-chaos/rows.jsonl",
+      "size": 10174,
+      "mtime": 1771976483.78341,
+      "sha256": "cd47825d165397e52c581658fce471fe899096a82e7314f93d24d563a04cfe98"
+    },
+    {
+      "absolute_path": "/Users/mfethe/openclaw-shared/workspace/backups/workspace/staging-20260225T060847Z/data/buildbid/artifacts/qa/2026-02-25T03-40-54-upload-estimate-chaos/rows.jsonl",
+      "relative_path": "backups/workspace/staging-20260225T060847Z/data/buildbid/artifacts/qa/2026-02-25T03-40-54-upload-estimate-chaos/rows.jsonl",
+      "size": 10174,
+      "mtime": 1771990854.236875,
+      "sha256": "cd47825d165397e52c581658fce471fe899096a82e7314f93d24d563a04cfe98"
+    },
+    {
+      "absolute_path": "/Users/mfethe/openclaw-shared/workspace/backups/workspace/staging-20260225T060847Z/data/self_improvement/mem0/qdrant_db_local/collection/mem0/storage.sqlite",
+      "relative_path": "backups/workspace/staging-20260225T060847Z/data/self_improvement/mem0/qdrant_db_local/collection/mem0/storage.sqlite",
+      "size": 28672,
+      "mtime": 1771093503.45163,
+      "sha256": "dbe159ab4ca63d1a5bef0bc371f023e8c710e15537d33a0156bbb9e66cd67ea6"
+    },
+    {
+      "absolute_path": "/Users/mfethe/openclaw-shared/workspace/backups/workspace/staging-20260225T060847Z/data/self_improvement/prototypes/agno_learning_agent/agno_agents.db",
+      "relative_path": "backups/workspace/staging-20260225T060847Z/data/self_improvement/prototypes/agno_learning_agent/agno_agents.db",
+      "size": 32768,
+      "mtime": 1771275831.3726141,
+      "sha256": "332243ea3631803e58bcf998ede746e3c3aa4e7a13e3981f6430c89f296a6557"
+    },
+    {
+      "absolute_path": "/Users/mfethe/openclaw-shared/workspace/backups/workspace/staging-20260225T060847Z/data/self_improvement/prototypes/local_memory_api/memory.db",
+      "relative_path": "backups/workspace/staging-20260225T060847Z/data/self_improvement/prototypes/local_memory_api/memory.db",
+      "size": 57344,
+      "mtime": 1771882278.8689756,
+      "sha256": "de66a08f5d81e4bc1f282e9ff72d847873ccd4adec5a7884c025120d8e292528"
+    },
+    {
+      "absolute_path": "/Users/mfethe/openclaw-shared/workspace/backups/workspace/staging-20260225T060847Z/data/self_improvement/harness/agno_prototype/agent_storage.db",
+      "relative_path": "backups/workspace/staging-20260225T060847Z/data/self_improvement/harness/agno_prototype/agent_storage.db",
+      "size": 36864,
+      "mtime": 1771275830.777042,
+      "sha256": "1e36b6c9d43cdafb9f408e5c20ed93431701d65ba8e22d60935f7ae8d2d8e167"
+    },
+    {
+      "absolute_path": "/Users/mfethe/openclaw-shared/workspace/backups/workspace/staging-20260225T060847Z/data/fumemory/artifacts/state-events/live-emits.jsonl",
+      "relative_path": "backups/workspace/staging-20260225T060847Z/data/fumemory/artifacts/state-events/live-emits.jsonl",
+      "size": 1296,
+      "mtime": 1771993863.5842788,
+      "sha256": "c8df0dc8337a2bc88a15e25530fa9f827cd3bd4885537f2f9ceda56159730c07"
+    },
+    {
+      "absolute_path": "/Users/mfethe/openclaw-shared/workspace/backups/workspace/staging-20260225T060847Z/data/artifacts/content_pipeline/youtube_metrics.db",
+      "relative_path": "backups/workspace/staging-20260225T060847Z/data/artifacts/content_pipeline/youtube_metrics.db",
+      "size": 12288,
+      "mtime": 1771992034.613525,
+      "sha256": "352082e9f0095e369fa6725d7346b80794d64437e04ea6e244e97bab383dd8f8"
+    },
+    {
+      "absolute_path": "/Users/mfethe/openclaw-shared/workspace/backups/workspace/staging-20260225T060847Z/data/artifacts/content_pipeline/instagram_metrics.db",
+      "relative_path": "backups/workspace/staging-20260225T060847Z/data/artifacts/content_pipeline/instagram_metrics.db",
+      "size": 12288,
+      "mtime": 1771992034.6470997,
+      "sha256": "f1cfe37f1e489713c874d6b3211ea09db33097b2f675d51f54f0ab8d2b36be9e"
+    },
+    {
+      "absolute_path": "/Users/mfethe/openclaw-shared/workspace/backups/workspace/staging-20260225T060847Z/data/artifacts/content_pipeline/ideas.db",
+      "relative_path": "backups/workspace/staging-20260225T060847Z/data/artifacts/content_pipeline/ideas.db",
+      "size": 45056,
+      "mtime": 1771992028.2481492,
+      "sha256": "7a60bcb12a473b52442f7649fd2ef1ab65a3183651d389c217509074be91582c"
+    },
+    {
+      "absolute_path": "/Users/mfethe/openclaw-shared/workspace/backups/workspace/staging-20260225T060847Z/data/artifacts/content_pipeline/content_catalog.db",
+      "relative_path": "backups/workspace/staging-20260225T060847Z/data/artifacts/content_pipeline/content_catalog.db",
+      "size": 8192,
+      "mtime": 1771992034.7043116,
+      "sha256": "54704f5fee16a9bad8c491880815fc0fea7743b558c08170b02913c101022917"
+    },
+    {
+      "absolute_path": "/Users/mfethe/openclaw-shared/workspace/backups/workspace/staging-20260225T060847Z/data/artifacts/content_pipeline/x_metrics.db",
+      "relative_path": "backups/workspace/staging-20260225T060847Z/data/artifacts/content_pipeline/x_metrics.db",
+      "size": 12288,
+      "mtime": 1771992034.6761243,
+      "sha256": "95e87b134018fe6fc411fb80f5a00d360c82f0ad85ed31bd6bc5bdc98e9f7ebb"
+    },
+    {
+      "absolute_path": "/Users/mfethe/openclaw-shared/workspace/backups/workspace/staging-20260225T060847Z/data/artifacts/bi_council/project_mgmt.db",
+      "relative_path": "backups/workspace/staging-20260225T060847Z/data/artifacts/bi_council/project_mgmt.db",
+      "size": 8192,
+      "mtime": 1771992130.6474006,
+      "sha256": "34e4c1ca6b25ccc4516810533dcc5d29cc281ef1a9a40d10eeab64a600f934ac"
+    },
+    {
+      "absolute_path": "/Users/mfethe/openclaw-shared/workspace/backups/workspace/staging-20260225T060847Z/data/artifacts/bi_council/crm_sales.db",
+      "relative_path": "backups/workspace/staging-20260225T060847Z/data/artifacts/bi_council/crm_sales.db",
+      "size": 8192,
+      "mtime": 1771992130.6810174,
+      "sha256": "5240bdac2782e83b2fa422100fdc1417a42a448cc4fa83eb91fc8d2aaf4cc374"
+    },
+    {
+      "absolute_path": "/Users/mfethe/openclaw-shared/workspace/backups/workspace/staging-20260225T060847Z/data/artifacts/bi_council/team_chat.db",
+      "relative_path": "backups/workspace/staging-20260225T060847Z/data/artifacts/bi_council/team_chat.db",
+      "size": 8192,
+      "mtime": 1771992130.6134374,
+      "sha256": "f3e6ad117ec7923441fa762e22ae02c97e09cc810b369e3b31579d3b8e120a89"
+    },
+    {
+      "absolute_path": "/Users/mfethe/openclaw-shared/workspace/backups/workspace/staging-20260225T060847Z/data/artifacts/bi_council/social_analytics.db",
+      "relative_path": "backups/workspace/staging-20260225T060847Z/data/artifacts/bi_council/social_analytics.db",
+      "size": 8192,
+      "mtime": 1771992130.714481,
+      "sha256": "9b0e1d2b0e32e7635a247dd7a89b6fbcef1a48716692f6cf005ea167e0a6c0af"
+    },
+    {
+      "absolute_path": "/Users/mfethe/openclaw-shared/workspace/backups/workspace/staging-20260225T060847Z/data/artifacts/bi_council/council.db",
+      "relative_path": "backups/workspace/staging-20260225T060847Z/data/artifacts/bi_council/council.db",
+      "size": 20480,
+      "mtime": 1771992130.884393,
+      "sha256": "26aaa781f70d0dec0ad57409cdcd31357b41015abd391c323340f24a1d478d52"
+    },
+    {
+      "absolute_path": "/Users/mfethe/openclaw-shared/workspace/backups/workspace/staging-20260225T060847Z/data/artifacts/bi_council/financial.db",
+      "relative_path": "backups/workspace/staging-20260225T060847Z/data/artifacts/bi_council/financial.db",
+      "size": 8192,
+      "mtime": 1771992130.7479885,
+      "sha256": "2340acd2f577925f8763da2cafa7c043e00425c97b08148e9232e1bfc1b9a28e"
+    },
+    {
+      "absolute_path": "/Users/mfethe/openclaw-shared/workspace/backups/workspace/staging-20260225T060847Z/data/artifacts/logging_infra/logs.db",
+      "relative_path": "backups/workspace/staging-20260225T060847Z/data/artifacts/logging_infra/logs.db",
+      "size": 19394560,
+      "mtime": 1771992841.2442744,
+      "sha256": "3ac32c8b3372731e549dd417c37ca8db441f351b07edcaa6c06a6939d5bda4d4"
+    },
+    {
+      "absolute_path": "/Users/mfethe/openclaw-shared/workspace/backups/workspace/staging-20260225T060847Z/data/artifacts/rag_kb/knowledge.db",
+      "relative_path": "backups/workspace/staging-20260225T060847Z/data/artifacts/rag_kb/knowledge.db",
+      "size": 36864,
+      "mtime": 1771991868.5590355,
+      "sha256": "72fe709c10abd240d65d2c646269dfcb9fad32a81180737ddb51b48b97b1be57"
+    },
+    {
+      "absolute_path": "/Users/mfethe/openclaw-shared/workspace/backups/workspace/staging-20260225T060847Z/data/artifacts/financial_tracker/finance.db",
+      "relative_path": "backups/workspace/staging-20260225T060847Z/data/artifacts/financial_tracker/finance.db",
+      "size": 28672,
+      "mtime": 1771992392.9511805,
+      "sha256": "2ee01f454861c6f6bfb1e27db4d964276a9c307ee14690d8c5b94e6ef096a104"
+    },
+    {
+      "absolute_path": "/Users/mfethe/openclaw-shared/workspace/backups/workspace/staging-20260225T060847Z/data/artifacts/meeting_integration/meeting_integration.db",
+      "relative_path": "backups/workspace/staging-20260225T060847Z/data/artifacts/meeting_integration/meeting_integration.db",
+      "size": 32768,
+      "mtime": 1771992967.6136713,
+      "sha256": "3dd41ea6db755870c254b8dacf29f4eb0998104788fbdc2004105d0532887b41"
+    },
+    {
+      "absolute_path": "/Users/mfethe/openclaw-shared/workspace/backups/workspace/staging-20260225T060847Z/data/artifacts/meeting_integration/approval_queue.jsonl",
+      "relative_path": "backups/workspace/staging-20260225T060847Z/data/artifacts/meeting_integration/approval_queue.jsonl",
+      "size": 415,
+      "mtime": 1771992967.6135032,
+      "sha256": "0a422248cf7821623720e63cea572fcb663c44f422f1663b5281cd88eeae8a50"
+    },
+    {
+      "absolute_path": "/Users/mfethe/openclaw-shared/workspace/backups/workspace/staging-20260225T060847Z/data/artifacts/inbound_sales/pipeline.db",
+      "relative_path": "backups/workspace/staging-20260225T060847Z/data/artifacts/inbound_sales/pipeline.db",
+      "size": 40960,
+      "mtime": 1771992295.1175554,
+      "sha256": "86c79a6e02c9c4d2b5af9d1ac7f05c267705d6a5800f0b81e3b257cb92ca7e94"
+    },
+    {
+      "absolute_path": "/Users/mfethe/openclaw-shared/workspace/backups/workspace/staging-20260225T060847Z/data/artifacts/inbound_sales/notifications.jsonl",
+      "relative_path": "backups/workspace/staging-20260225T060847Z/data/artifacts/inbound_sales/notifications.jsonl",
+      "size": 113,
+      "mtime": 1771992294.4204068,
+      "sha256": "7978519b4ae8c33446a0e17d80a044c2435dd887b71459ff2116fc6fc0ff4808"
+    },
+    {
+      "absolute_path": "/Users/mfethe/openclaw-shared/workspace/backups/workspace/staging-20260225T060847Z/data/artifacts/health_pipeline/health-timeline.jsonl",
+      "relative_path": "backups/workspace/staging-20260225T060847Z/data/artifacts/health_pipeline/health-timeline.jsonl",
+      "size": 4804,
+      "mtime": 1771992764.088763,
+      "sha256": "80552f5a8d734f7cd8f8051236483b1c8b4af08f63256894ac0c8b31b9310bca"
+    },
+    {
+      "absolute_path": "/Users/mfethe/openclaw-shared/workspace/backups/workspace/staging-20260225T060847Z/data/artifacts/memory_fabric/memu_sync_queue.jsonl",
+      "relative_path": "backups/workspace/staging-20260225T060847Z/data/artifacts/memory_fabric/memu_sync_queue.jsonl",
+      "size": 437,
+      "mtime": 1771993078.5896642,
+      "sha256": "2c865105bb28aeea807f3b87411f66219df8cdbdcebfd8f0e9ea813353661ad7"
+    },
+    {
+      "absolute_path": "/Users/mfethe/openclaw-shared/workspace/backups/workspace/staging-20260225T050730Z/data/tasks.db",
+      "relative_path": "backups/workspace/staging-20260225T050730Z/data/tasks.db",
+      "size": 0,
+      "mtime": 1771093503.4611843,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "absolute_path": "/Users/mfethe/openclaw-shared/workspace/backups/workspace/staging-20260225T050730Z/data/memory.db",
+      "relative_path": "backups/workspace/staging-20260225T050730Z/data/memory.db",
+      "size": 57344,
+      "mtime": 1771903877.4278538,
+      "sha256": "33bbfdff9ab8e2f032edadef67a782f043459e790390d22b21030a96d502b5d8"
+    },
+    {
+      "absolute_path": "/Users/mfethe/openclaw-shared/workspace/backups/workspace/staging-20260225T050730Z/data/crm.db",
+      "relative_path": "backups/workspace/staging-20260225T050730Z/data/crm.db",
+      "size": 20480,
+      "mtime": 1771093503.4474115,
+      "sha256": "2f4f1e9c7dca885d11c6bf76502ce5f61494c46ed57cf293a8be20a3cf2d441f"
+    },
+    {
+      "absolute_path": "/Users/mfethe/openclaw-shared/workspace/backups/workspace/staging-20260225T050730Z/data/tools/memu_pending_writes.jsonl",
+      "relative_path": "backups/workspace/staging-20260225T050730Z/data/tools/memu_pending_writes.jsonl",
+      "size": 190,
+      "mtime": 1771849891.892021,
+      "sha256": "97f0932456f0383ff087a06955f16b21dbf9a424396c155d5e7358bcd622c189"
+    },
+    {
+      "absolute_path": "/Users/mfethe/openclaw-shared/workspace/backups/workspace/staging-20260225T050730Z/data/self_improvement/tasks.db",
+      "relative_path": "backups/workspace/staging-20260225T050730Z/data/self_improvement/tasks.db",
+      "size": 45056,
+      "mtime": 1771275830.966641,
+      "sha256": "8ca65fe1dc25984be9e2827d3b9a0b983198345dd1c4ea8dc9cec85701c96fca"
+    },
+    {
+      "absolute_path": "/Users/mfethe/openclaw-shared/workspace/backups/workspace/staging-20260225T050730Z/data/jira_agent_local/test.db",
+      "relative_path": "backups/workspace/staging-20260225T050730Z/data/jira_agent_local/test.db",
+      "size": 229376,
+      "mtime": 1771145176.09958,
+      "sha256": "da665909c2d81f5d650c67714eeb0b2c87e126b8e70d41cbc26df0abad9020ae"
+    },
+    {
+      "absolute_path": "/Users/mfethe/openclaw-shared/workspace/backups/workspace/staging-20260225T050730Z/data/outreach/ops_score_history.jsonl",
+      "relative_path": "backups/workspace/staging-20260225T050730Z/data/outreach/ops_score_history.jsonl",
+      "size": 4409,
+      "mtime": 1771979470.8107178,
+      "sha256": "c675961430dfbe9528a1ce537344664d2266a8bb14b8bfbff14c9c959d78bac5"
+    },
+    {
+      "absolute_path": "/Users/mfethe/openclaw-shared/workspace/backups/workspace/staging-20260225T050730Z/data/outreach/kpi_history.jsonl",
+      "relative_path": "backups/workspace/staging-20260225T050730Z/data/outreach/kpi_history.jsonl",
+      "size": 6696,
+      "mtime": 1771979468.6015525,
+      "sha256": "d1b563d72d1bd0ad5e5eb7680a0b87998f6ad900748088d9733c142c45d2ef38"
+    },
+    {
+      "absolute_path": "/Users/mfethe/openclaw-shared/workspace/backups/workspace/staging-20260225T050730Z/data/data/logs/all.jsonl",
+      "relative_path": "backups/workspace/staging-20260225T050730Z/data/data/logs/all.jsonl",
+      "size": 168,
+      "mtime": 1771992837.2889338,
+      "sha256": "226d0abd57e2ba0b3b948cb68f5df7ba5ee20fab3ca210653191c6c32c0d49d3"
+    },
+    {
+      "absolute_path": "/Users/mfethe/openclaw-shared/workspace/backups/workspace/staging-20260225T050730Z/data/data/logs/api_call.jsonl",
+      "relative_path": "backups/workspace/staging-20260225T050730Z/data/data/logs/api_call.jsonl",
+      "size": 168,
+      "mtime": 1771992837.288769,
+      "sha256": "226d0abd57e2ba0b3b948cb68f5df7ba5ee20fab3ca210653191c6c32c0d49d3"
+    },
+    {
+      "absolute_path": "/Users/mfethe/openclaw-shared/workspace/backups/workspace/staging-20260225T050730Z/data/_archive/openclaw-ios-node-archived-20260217/.build/build.db",
+      "relative_path": "backups/workspace/staging-20260225T050730Z/data/_archive/openclaw-ios-node-archived-20260217/.build/build.db",
+      "size": 49152,
+      "mtime": 1771275831.3554926,
+      "sha256": "a10e9869b0a6b25d4b6fa0a47de02aa2d52c278aa4766e5f4b9294ac25d78041"
+    },
+    {
+      "absolute_path": "/Users/mfethe/openclaw-shared/workspace/backups/workspace/staging-20260225T050730Z/data/buildbid/artifacts/qa/2026-02-24T23-40-44-upload-estimate-chaos/rows.jsonl",
+      "relative_path": "backups/workspace/staging-20260225T050730Z/data/buildbid/artifacts/qa/2026-02-24T23-40-44-upload-estimate-chaos/rows.jsonl",
+      "size": 9259,
+      "mtime": 1771976445.0778859,
+      "sha256": "17036ff7cdc31a54ab8aec19a1e40b408cf08759080d1d71ea0a28e7cadccbd2"
+    },
+    {
+      "absolute_path": "/Users/mfethe/openclaw-shared/workspace/backups/workspace/staging-20260225T050730Z/data/buildbid/artifacts/qa/2026-02-25T01-38-31-pressure-pack-automation/rows.jsonl",
+      "relative_path": "backups/workspace/staging-20260225T050730Z/data/buildbid/artifacts/qa/2026-02-25T01-38-31-pressure-pack-automation/rows.jsonl",
+      "size": 1011,
+      "mtime": 1771983511.604375,
+      "sha256": "28c04cc0386c5d8d548372dbcc59d4b14737e4908c664fae24de46726ee43a82"
+    },
+    {
+      "absolute_path": "/Users/mfethe/openclaw-shared/workspace/backups/workspace/staging-20260225T050730Z/data/buildbid/artifacts/qa/2026-02-24T23-40-12-upload-estimate-chaos/rows.jsonl",
+      "relative_path": "backups/workspace/staging-20260225T050730Z/data/buildbid/artifacts/qa/2026-02-24T23-40-12-upload-estimate-chaos/rows.jsonl",
+      "size": 8444,
+      "mtime": 1771976412.718893,
+      "sha256": "f1d66291cd2370838047ab6461a0f8b5699401a42d33b9333b0c857c88e053f7"
+    },
+    {
+      "absolute_path": "/Users/mfethe/openclaw-shared/workspace/backups/workspace/staging-20260225T050730Z/data/buildbid/artifacts/qa/2026-02-25T01-19-00-upload-estimate-chaos/rows.jsonl",
+      "relative_path": "backups/workspace/staging-20260225T050730Z/data/buildbid/artifacts/qa/2026-02-25T01-19-00-upload-estimate-chaos/rows.jsonl",
+      "size": 10174,
+      "mtime": 1771982340.8510268,
+      "sha256": "cd47825d165397e52c581658fce471fe899096a82e7314f93d24d563a04cfe98"
+    },
+    {
+      "absolute_path": "/Users/mfethe/openclaw-shared/workspace/backups/workspace/staging-20260225T050730Z/data/buildbid/artifacts/qa/2026-02-25T01-37-34-pressure-pack-automation/rows.jsonl",
+      "relative_path": "backups/workspace/staging-20260225T050730Z/data/buildbid/artifacts/qa/2026-02-25T01-37-34-pressure-pack-automation/rows.jsonl",
+      "size": 1011,
+      "mtime": 1771983454.471797,
+      "sha256": "470010023511b7ace73531d1a6058b8c44dba9445c491afe56a5209ee94f9b1c"
+    },
+    {
+      "absolute_path": "/Users/mfethe/openclaw-shared/workspace/backups/workspace/staging-20260225T050730Z/data/buildbid/artifacts/qa/2026-02-25T03-54-01-upload-estimate-chaos/rows.jsonl",
+      "relative_path": "backups/workspace/staging-20260225T050730Z/data/buildbid/artifacts/qa/2026-02-25T03-54-01-upload-estimate-chaos/rows.jsonl",
+      "size": 10174,
+      "mtime": 1771991641.6642997,
+      "sha256": "cd47825d165397e52c581658fce471fe899096a82e7314f93d24d563a04cfe98"
+    },
+    {
+      "absolute_path": "/Users/mfethe/openclaw-shared/workspace/backups/workspace/staging-20260225T050730Z/data/buildbid/artifacts/qa/2026-02-24T23-40-23-upload-estimate-chaos/rows.jsonl",
+      "relative_path": "backups/workspace/staging-20260225T050730Z/data/buildbid/artifacts/qa/2026-02-24T23-40-23-upload-estimate-chaos/rows.jsonl",
+      "size": 8444,
+      "mtime": 1771976424.0586014,
+      "sha256": "f1d66291cd2370838047ab6461a0f8b5699401a42d33b9333b0c857c88e053f7"
+    },
+    {
+      "absolute_path": "/Users/mfethe/openclaw-shared/workspace/backups/workspace/staging-20260225T050730Z/data/buildbid/artifacts/qa/2026-02-24T23-39-39-upload-estimate-chaos/rows.jsonl",
+      "relative_path": "backups/workspace/staging-20260225T050730Z/data/buildbid/artifacts/qa/2026-02-24T23-39-39-upload-estimate-chaos/rows.jsonl",
+      "size": 8634,
+      "mtime": 1771976379.703458,
+      "sha256": "61b48173f40168705c82f6fe8abbe2cb8fa81aa9cb67f019f4100eb2f22c1663"
+    },
+    {
+      "absolute_path": "/Users/mfethe/openclaw-shared/workspace/backups/workspace/staging-20260225T050730Z/data/buildbid/artifacts/qa/2026-02-25T03-40-22-upload-estimate-chaos/rows.jsonl",
+      "relative_path": "backups/workspace/staging-20260225T050730Z/data/buildbid/artifacts/qa/2026-02-25T03-40-22-upload-estimate-chaos/rows.jsonl",
+      "size": 10174,
+      "mtime": 1771990822.8416855,
+      "sha256": "cd47825d165397e52c581658fce471fe899096a82e7314f93d24d563a04cfe98"
+    },
+    {
+      "absolute_path": "/Users/mfethe/openclaw-shared/workspace/backups/workspace/staging-20260225T050730Z/data/buildbid/artifacts/qa/2026-02-25T01-38-46-pressure-pack-automation/rows.jsonl",
+      "relative_path": "backups/workspace/staging-20260225T050730Z/data/buildbid/artifacts/qa/2026-02-25T01-38-46-pressure-pack-automation/rows.jsonl",
+      "size": 1011,
+      "mtime": 1771983526.4633474,
+      "sha256": "d4179fbd5370d125392a8bb1235bae682981ae3266755e9f2b06fef09bc0ad8f"
+    },
+    {
+      "absolute_path": "/Users/mfethe/openclaw-shared/workspace/backups/workspace/staging-20260225T050730Z/data/buildbid/artifacts/qa/2026-02-24T23-39-49-upload-estimate-chaos/rows.jsonl",
+      "relative_path": "backups/workspace/staging-20260225T050730Z/data/buildbid/artifacts/qa/2026-02-24T23-39-49-upload-estimate-chaos/rows.jsonl",
+      "size": 8444,
+      "mtime": 1771976389.9875805,
+      "sha256": "f1d66291cd2370838047ab6461a0f8b5699401a42d33b9333b0c857c88e053f7"
+    },
+    {
+      "absolute_path": "/Users/mfethe/openclaw-shared/workspace/backups/workspace/staging-20260225T050730Z/data/buildbid/artifacts/qa/2026-02-25T01-37-36-pressure-pack-automation/rows.jsonl",
+      "relative_path": "backups/workspace/staging-20260225T050730Z/data/buildbid/artifacts/qa/2026-02-25T01-37-36-pressure-pack-automation/rows.jsonl",
+      "size": 236,
+      "mtime": 1771983456.758585,
+      "sha256": "46585a58e0a712bccc540d43504c2383234614662683f59bc3e85047b0d9f39c"
+    },
+    {
+      "absolute_path": "/Users/mfethe/openclaw-shared/workspace/backups/workspace/staging-20260225T050730Z/data/buildbid/artifacts/qa/2026-02-25T01-38-42-pressure-pack-automation/rows.jsonl",
+      "relative_path": "backups/workspace/staging-20260225T050730Z/data/buildbid/artifacts/qa/2026-02-25T01-38-42-pressure-pack-automation/rows.jsonl",
+      "size": 236,
+      "mtime": 1771983522.5545006,
+      "sha256": "99470c99916328d53d8c670adf95a650aeba7f5106d71de808e95b309687aa96"
+    },
+    {
+      "absolute_path": "/Users/mfethe/openclaw-shared/workspace/backups/workspace/staging-20260225T050730Z/data/buildbid/artifacts/qa/2026-02-25T01-18-57-upload-estimate-chaos/rows.jsonl",
+      "relative_path": "backups/workspace/staging-20260225T050730Z/data/buildbid/artifacts/qa/2026-02-25T01-18-57-upload-estimate-chaos/rows.jsonl",
+      "size": 10174,
+      "mtime": 1771982337.1758008,
+      "sha256": "cd47825d165397e52c581658fce471fe899096a82e7314f93d24d563a04cfe98"
+    },
+    {
+      "absolute_path": "/Users/mfethe/openclaw-shared/workspace/backups/workspace/staging-20260225T050730Z/data/buildbid/artifacts/qa/2026-02-25T03-40-20-upload-estimate-chaos/rows.jsonl",
+      "relative_path": "backups/workspace/staging-20260225T050730Z/data/buildbid/artifacts/qa/2026-02-25T03-40-20-upload-estimate-chaos/rows.jsonl",
+      "size": 10174,
+      "mtime": 1771990820.9867742,
+      "sha256": "cd47825d165397e52c581658fce471fe899096a82e7314f93d24d563a04cfe98"
+    },
+    {
+      "absolute_path": "/Users/mfethe/openclaw-shared/workspace/backups/workspace/staging-20260225T050730Z/data/buildbid/artifacts/qa/2026-02-24T23-41-39-upload-estimate-chaos/rows.jsonl",
+      "relative_path": "backups/workspace/staging-20260225T050730Z/data/buildbid/artifacts/qa/2026-02-24T23-41-39-upload-estimate-chaos/rows.jsonl",
+      "size": 10174,
+      "mtime": 1771976499.9401731,
+      "sha256": "cd47825d165397e52c581658fce471fe899096a82e7314f93d24d563a04cfe98"
+    },
+    {
+      "absolute_path": "/Users/mfethe/openclaw-shared/workspace/backups/workspace/staging-20260225T050730Z/data/buildbid/artifacts/qa/2026-02-25T03-40-50-upload-estimate-chaos/rows.jsonl",
+      "relative_path": "backups/workspace/staging-20260225T050730Z/data/buildbid/artifacts/qa/2026-02-25T03-40-50-upload-estimate-chaos/rows.jsonl",
+      "size": 10174,
+      "mtime": 1771990850.544759,
+      "sha256": "cd47825d165397e52c581658fce471fe899096a82e7314f93d24d563a04cfe98"
+    },
+    {
+      "absolute_path": "/Users/mfethe/openclaw-shared/workspace/backups/workspace/staging-20260225T050730Z/data/buildbid/artifacts/qa/2026-02-25T01-37-47-pressure-pack-automation/rows.jsonl",
+      "relative_path": "backups/workspace/staging-20260225T050730Z/data/buildbid/artifacts/qa/2026-02-25T01-37-47-pressure-pack-automation/rows.jsonl",
+      "size": 236,
+      "mtime": 1771983467.3367236,
+      "sha256": "1c87ddfba690fe6bd2e1bb3fe364c1c03723b70dff9dab8c8e5d2335f41dbb5c"
+    },
+    {
+      "absolute_path": "/Users/mfethe/openclaw-shared/workspace/backups/workspace/staging-20260225T050730Z/data/buildbid/artifacts/qa/2026-02-25T03-54-21-upload-estimate-chaos/rows.jsonl",
+      "relative_path": "backups/workspace/staging-20260225T050730Z/data/buildbid/artifacts/qa/2026-02-25T03-54-21-upload-estimate-chaos/rows.jsonl",
+      "size": 10174,
+      "mtime": 1771991661.8606596,
+      "sha256": "cd47825d165397e52c581658fce471fe899096a82e7314f93d24d563a04cfe98"
+    },
+    {
+      "absolute_path": "/Users/mfethe/openclaw-shared/workspace/backups/workspace/staging-20260225T050730Z/data/buildbid/artifacts/qa/2026-02-24T23-41-23-upload-estimate-chaos/rows.jsonl",
+      "relative_path": "backups/workspace/staging-20260225T050730Z/data/buildbid/artifacts/qa/2026-02-24T23-41-23-upload-estimate-chaos/rows.jsonl",
+      "size": 10174,
+      "mtime": 1771976483.78341,
+      "sha256": "cd47825d165397e52c581658fce471fe899096a82e7314f93d24d563a04cfe98"
+    },
+    {
+      "absolute_path": "/Users/mfethe/openclaw-shared/workspace/backups/workspace/staging-20260225T050730Z/data/buildbid/artifacts/qa/2026-02-25T03-40-54-upload-estimate-chaos/rows.jsonl",
+      "relative_path": "backups/workspace/staging-20260225T050730Z/data/buildbid/artifacts/qa/2026-02-25T03-40-54-upload-estimate-chaos/rows.jsonl",
+      "size": 10174,
+      "mtime": 1771990854.236875,
+      "sha256": "cd47825d165397e52c581658fce471fe899096a82e7314f93d24d563a04cfe98"
+    },
+    {
+      "absolute_path": "/Users/mfethe/openclaw-shared/workspace/backups/workspace/staging-20260225T050730Z/data/self_improvement/mem0/qdrant_db_local/collection/mem0/storage.sqlite",
+      "relative_path": "backups/workspace/staging-20260225T050730Z/data/self_improvement/mem0/qdrant_db_local/collection/mem0/storage.sqlite",
+      "size": 28672,
+      "mtime": 1771093503.45163,
+      "sha256": "dbe159ab4ca63d1a5bef0bc371f023e8c710e15537d33a0156bbb9e66cd67ea6"
+    },
+    {
+      "absolute_path": "/Users/mfethe/openclaw-shared/workspace/backups/workspace/staging-20260225T050730Z/data/self_improvement/prototypes/agno_learning_agent/agno_agents.db",
+      "relative_path": "backups/workspace/staging-20260225T050730Z/data/self_improvement/prototypes/agno_learning_agent/agno_agents.db",
+      "size": 32768,
+      "mtime": 1771275831.3726141,
+      "sha256": "332243ea3631803e58bcf998ede746e3c3aa4e7a13e3981f6430c89f296a6557"
+    },
+    {
+      "absolute_path": "/Users/mfethe/openclaw-shared/workspace/backups/workspace/staging-20260225T050730Z/data/self_improvement/prototypes/local_memory_api/memory.db",
+      "relative_path": "backups/workspace/staging-20260225T050730Z/data/self_improvement/prototypes/local_memory_api/memory.db",
+      "size": 57344,
+      "mtime": 1771882278.8689756,
+      "sha256": "de66a08f5d81e4bc1f282e9ff72d847873ccd4adec5a7884c025120d8e292528"
+    },
+    {
+      "absolute_path": "/Users/mfethe/openclaw-shared/workspace/backups/workspace/staging-20260225T050730Z/data/self_improvement/harness/agno_prototype/agent_storage.db",
+      "relative_path": "backups/workspace/staging-20260225T050730Z/data/self_improvement/harness/agno_prototype/agent_storage.db",
+      "size": 36864,
+      "mtime": 1771275830.777042,
+      "sha256": "1e36b6c9d43cdafb9f408e5c20ed93431701d65ba8e22d60935f7ae8d2d8e167"
+    },
+    {
+      "absolute_path": "/Users/mfethe/openclaw-shared/workspace/backups/workspace/staging-20260225T050730Z/data/fumemory/artifacts/state-events/live-emits.jsonl",
+      "relative_path": "backups/workspace/staging-20260225T050730Z/data/fumemory/artifacts/state-events/live-emits.jsonl",
+      "size": 1296,
+      "mtime": 1771993863.5842788,
+      "sha256": "c8df0dc8337a2bc88a15e25530fa9f827cd3bd4885537f2f9ceda56159730c07"
+    },
+    {
+      "absolute_path": "/Users/mfethe/openclaw-shared/workspace/backups/workspace/staging-20260225T050730Z/data/artifacts/content_pipeline/youtube_metrics.db",
+      "relative_path": "backups/workspace/staging-20260225T050730Z/data/artifacts/content_pipeline/youtube_metrics.db",
+      "size": 12288,
+      "mtime": 1771992034.613525,
+      "sha256": "352082e9f0095e369fa6725d7346b80794d64437e04ea6e244e97bab383dd8f8"
+    },
+    {
+      "absolute_path": "/Users/mfethe/openclaw-shared/workspace/backups/workspace/staging-20260225T050730Z/data/artifacts/content_pipeline/instagram_metrics.db",
+      "relative_path": "backups/workspace/staging-20260225T050730Z/data/artifacts/content_pipeline/instagram_metrics.db",
+      "size": 12288,
+      "mtime": 1771992034.6470997,
+      "sha256": "f1cfe37f1e489713c874d6b3211ea09db33097b2f675d51f54f0ab8d2b36be9e"
+    },
+    {
+      "absolute_path": "/Users/mfethe/openclaw-shared/workspace/backups/workspace/staging-20260225T050730Z/data/artifacts/content_pipeline/ideas.db",
+      "relative_path": "backups/workspace/staging-20260225T050730Z/data/artifacts/content_pipeline/ideas.db",
+      "size": 45056,
+      "mtime": 1771992028.2481492,
+      "sha256": "7a60bcb12a473b52442f7649fd2ef1ab65a3183651d389c217509074be91582c"
+    },
+    {
+      "absolute_path": "/Users/mfethe/openclaw-shared/workspace/backups/workspace/staging-20260225T050730Z/data/artifacts/content_pipeline/content_catalog.db",
+      "relative_path": "backups/workspace/staging-20260225T050730Z/data/artifacts/content_pipeline/content_catalog.db",
+      "size": 8192,
+      "mtime": 1771992034.7043116,
+      "sha256": "54704f5fee16a9bad8c491880815fc0fea7743b558c08170b02913c101022917"
+    },
+    {
+      "absolute_path": "/Users/mfethe/openclaw-shared/workspace/backups/workspace/staging-20260225T050730Z/data/artifacts/content_pipeline/x_metrics.db",
+      "relative_path": "backups/workspace/staging-20260225T050730Z/data/artifacts/content_pipeline/x_metrics.db",
+      "size": 12288,
+      "mtime": 1771992034.6761243,
+      "sha256": "95e87b134018fe6fc411fb80f5a00d360c82f0ad85ed31bd6bc5bdc98e9f7ebb"
+    },
+    {
+      "absolute_path": "/Users/mfethe/openclaw-shared/workspace/backups/workspace/staging-20260225T050730Z/data/artifacts/bi_council/project_mgmt.db",
+      "relative_path": "backups/workspace/staging-20260225T050730Z/data/artifacts/bi_council/project_mgmt.db",
+      "size": 8192,
+      "mtime": 1771992130.6474006,
+      "sha256": "34e4c1ca6b25ccc4516810533dcc5d29cc281ef1a9a40d10eeab64a600f934ac"
+    },
+    {
+      "absolute_path": "/Users/mfethe/openclaw-shared/workspace/backups/workspace/staging-20260225T050730Z/data/artifacts/bi_council/crm_sales.db",
+      "relative_path": "backups/workspace/staging-20260225T050730Z/data/artifacts/bi_council/crm_sales.db",
+      "size": 8192,
+      "mtime": 1771992130.6810174,
+      "sha256": "5240bdac2782e83b2fa422100fdc1417a42a448cc4fa83eb91fc8d2aaf4cc374"
+    },
+    {
+      "absolute_path": "/Users/mfethe/openclaw-shared/workspace/backups/workspace/staging-20260225T050730Z/data/artifacts/bi_council/team_chat.db",
+      "relative_path": "backups/workspace/staging-20260225T050730Z/data/artifacts/bi_council/team_chat.db",
+      "size": 8192,
+      "mtime": 1771992130.6134374,
+      "sha256": "f3e6ad117ec7923441fa762e22ae02c97e09cc810b369e3b31579d3b8e120a89"
+    },
+    {
+      "absolute_path": "/Users/mfethe/openclaw-shared/workspace/backups/workspace/staging-20260225T050730Z/data/artifacts/bi_council/social_analytics.db",
+      "relative_path": "backups/workspace/staging-20260225T050730Z/data/artifacts/bi_council/social_analytics.db",
+      "size": 8192,
+      "mtime": 1771992130.714481,
+      "sha256": "9b0e1d2b0e32e7635a247dd7a89b6fbcef1a48716692f6cf005ea167e0a6c0af"
+    },
+    {
+      "absolute_path": "/Users/mfethe/openclaw-shared/workspace/backups/workspace/staging-20260225T050730Z/data/artifacts/bi_council/council.db",
+      "relative_path": "backups/workspace/staging-20260225T050730Z/data/artifacts/bi_council/council.db",
+      "size": 20480,
+      "mtime": 1771992130.884393,
+      "sha256": "26aaa781f70d0dec0ad57409cdcd31357b41015abd391c323340f24a1d478d52"
+    },
+    {
+      "absolute_path": "/Users/mfethe/openclaw-shared/workspace/backups/workspace/staging-20260225T050730Z/data/artifacts/bi_council/financial.db",
+      "relative_path": "backups/workspace/staging-20260225T050730Z/data/artifacts/bi_council/financial.db",
+      "size": 8192,
+      "mtime": 1771992130.7479885,
+      "sha256": "2340acd2f577925f8763da2cafa7c043e00425c97b08148e9232e1bfc1b9a28e"
+    },
+    {
+      "absolute_path": "/Users/mfethe/openclaw-shared/workspace/backups/workspace/staging-20260225T050730Z/data/artifacts/logging_infra/logs.db",
+      "relative_path": "backups/workspace/staging-20260225T050730Z/data/artifacts/logging_infra/logs.db",
+      "size": 19394560,
+      "mtime": 1771992841.2442744,
+      "sha256": "3ac32c8b3372731e549dd417c37ca8db441f351b07edcaa6c06a6939d5bda4d4"
+    },
+    {
+      "absolute_path": "/Users/mfethe/openclaw-shared/workspace/backups/workspace/staging-20260225T050730Z/data/artifacts/rag_kb/knowledge.db",
+      "relative_path": "backups/workspace/staging-20260225T050730Z/data/artifacts/rag_kb/knowledge.db",
+      "size": 36864,
+      "mtime": 1771991868.5590355,
+      "sha256": "72fe709c10abd240d65d2c646269dfcb9fad32a81180737ddb51b48b97b1be57"
+    },
+    {
+      "absolute_path": "/Users/mfethe/openclaw-shared/workspace/backups/workspace/staging-20260225T050730Z/data/artifacts/financial_tracker/finance.db",
+      "relative_path": "backups/workspace/staging-20260225T050730Z/data/artifacts/financial_tracker/finance.db",
+      "size": 28672,
+      "mtime": 1771992392.9511805,
+      "sha256": "2ee01f454861c6f6bfb1e27db4d964276a9c307ee14690d8c5b94e6ef096a104"
+    },
+    {
+      "absolute_path": "/Users/mfethe/openclaw-shared/workspace/backups/workspace/staging-20260225T050730Z/data/artifacts/meeting_integration/meeting_integration.db",
+      "relative_path": "backups/workspace/staging-20260225T050730Z/data/artifacts/meeting_integration/meeting_integration.db",
+      "size": 32768,
+      "mtime": 1771992967.6136713,
+      "sha256": "3dd41ea6db755870c254b8dacf29f4eb0998104788fbdc2004105d0532887b41"
+    },
+    {
+      "absolute_path": "/Users/mfethe/openclaw-shared/workspace/backups/workspace/staging-20260225T050730Z/data/artifacts/meeting_integration/approval_queue.jsonl",
+      "relative_path": "backups/workspace/staging-20260225T050730Z/data/artifacts/meeting_integration/approval_queue.jsonl",
+      "size": 415,
+      "mtime": 1771992967.6135032,
+      "sha256": "0a422248cf7821623720e63cea572fcb663c44f422f1663b5281cd88eeae8a50"
+    },
+    {
+      "absolute_path": "/Users/mfethe/openclaw-shared/workspace/backups/workspace/staging-20260225T050730Z/data/artifacts/inbound_sales/pipeline.db",
+      "relative_path": "backups/workspace/staging-20260225T050730Z/data/artifacts/inbound_sales/pipeline.db",
+      "size": 40960,
+      "mtime": 1771992295.1175554,
+      "sha256": "86c79a6e02c9c4d2b5af9d1ac7f05c267705d6a5800f0b81e3b257cb92ca7e94"
+    },
+    {
+      "absolute_path": "/Users/mfethe/openclaw-shared/workspace/backups/workspace/staging-20260225T050730Z/data/artifacts/inbound_sales/notifications.jsonl",
+      "relative_path": "backups/workspace/staging-20260225T050730Z/data/artifacts/inbound_sales/notifications.jsonl",
+      "size": 113,
+      "mtime": 1771992294.4204068,
+      "sha256": "7978519b4ae8c33446a0e17d80a044c2435dd887b71459ff2116fc6fc0ff4808"
+    },
+    {
+      "absolute_path": "/Users/mfethe/openclaw-shared/workspace/backups/workspace/staging-20260225T050730Z/data/artifacts/health_pipeline/health-timeline.jsonl",
+      "relative_path": "backups/workspace/staging-20260225T050730Z/data/artifacts/health_pipeline/health-timeline.jsonl",
+      "size": 4804,
+      "mtime": 1771992764.088763,
+      "sha256": "80552f5a8d734f7cd8f8051236483b1c8b4af08f63256894ac0c8b31b9310bca"
+    },
+    {
+      "absolute_path": "/Users/mfethe/openclaw-shared/workspace/backups/workspace/staging-20260225T050730Z/data/artifacts/memory_fabric/memu_sync_queue.jsonl",
+      "relative_path": "backups/workspace/staging-20260225T050730Z/data/artifacts/memory_fabric/memu_sync_queue.jsonl",
+      "size": 437,
+      "mtime": 1771993078.5896642,
+      "sha256": "2c865105bb28aeea807f3b87411f66219df8cdbdcebfd8f0e9ea813353661ad7"
+    },
+    {
+      "absolute_path": "/Users/mfethe/openclaw-shared/workspace/data/logs/all.jsonl",
+      "relative_path": "data/logs/all.jsonl",
+      "size": 168,
+      "mtime": 1771992837.2889338,
+      "sha256": "226d0abd57e2ba0b3b948cb68f5df7ba5ee20fab3ca210653191c6c32c0d49d3"
+    },
+    {
+      "absolute_path": "/Users/mfethe/openclaw-shared/workspace/data/logs/api_call.jsonl",
+      "relative_path": "data/logs/api_call.jsonl",
+      "size": 168,
+      "mtime": 1771992837.288769,
+      "sha256": "226d0abd57e2ba0b3b948cb68f5df7ba5ee20fab3ca210653191c6c32c0d49d3"
+    },
+    {
+      "absolute_path": "/Users/mfethe/openclaw-shared/workspace/_archive/openclaw-ios-node-archived-20260217/.build/build.db",
+      "relative_path": "_archive/openclaw-ios-node-archived-20260217/.build/build.db",
+      "size": 49152,
+      "mtime": 1771275831.3554926,
+      "sha256": "a10e9869b0a6b25d4b6fa0a47de02aa2d52c278aa4766e5f4b9294ac25d78041"
+    },
+    {
+      "absolute_path": "/Users/mfethe/openclaw-shared/workspace/buildbid/artifacts/qa/2026-02-24T23-40-44-upload-estimate-chaos/rows.jsonl",
+      "relative_path": "buildbid/artifacts/qa/2026-02-24T23-40-44-upload-estimate-chaos/rows.jsonl",
+      "size": 9259,
+      "mtime": 1771976445.0778859,
+      "sha256": "17036ff7cdc31a54ab8aec19a1e40b408cf08759080d1d71ea0a28e7cadccbd2"
+    },
+    {
+      "absolute_path": "/Users/mfethe/openclaw-shared/workspace/buildbid/artifacts/qa/2026-02-25T01-38-31-pressure-pack-automation/rows.jsonl",
+      "relative_path": "buildbid/artifacts/qa/2026-02-25T01-38-31-pressure-pack-automation/rows.jsonl",
+      "size": 1011,
+      "mtime": 1771983511.604375,
+      "sha256": "28c04cc0386c5d8d548372dbcc59d4b14737e4908c664fae24de46726ee43a82"
+    },
+    {
+      "absolute_path": "/Users/mfethe/openclaw-shared/workspace/buildbid/artifacts/qa/2026-02-24T23-40-12-upload-estimate-chaos/rows.jsonl",
+      "relative_path": "buildbid/artifacts/qa/2026-02-24T23-40-12-upload-estimate-chaos/rows.jsonl",
+      "size": 8444,
+      "mtime": 1771976412.718893,
+      "sha256": "f1d66291cd2370838047ab6461a0f8b5699401a42d33b9333b0c857c88e053f7"
+    },
+    {
+      "absolute_path": "/Users/mfethe/openclaw-shared/workspace/buildbid/artifacts/qa/2026-02-25T01-19-00-upload-estimate-chaos/rows.jsonl",
+      "relative_path": "buildbid/artifacts/qa/2026-02-25T01-19-00-upload-estimate-chaos/rows.jsonl",
+      "size": 10174,
+      "mtime": 1771982340.8510268,
+      "sha256": "cd47825d165397e52c581658fce471fe899096a82e7314f93d24d563a04cfe98"
+    },
+    {
+      "absolute_path": "/Users/mfethe/openclaw-shared/workspace/buildbid/artifacts/qa/2026-02-25T01-37-34-pressure-pack-automation/rows.jsonl",
+      "relative_path": "buildbid/artifacts/qa/2026-02-25T01-37-34-pressure-pack-automation/rows.jsonl",
+      "size": 1011,
+      "mtime": 1771983454.471797,
+      "sha256": "470010023511b7ace73531d1a6058b8c44dba9445c491afe56a5209ee94f9b1c"
+    },
+    {
+      "absolute_path": "/Users/mfethe/openclaw-shared/workspace/buildbid/artifacts/qa/2026-02-25T05-17-55-upload-estimate-chaos/rows.jsonl",
+      "relative_path": "buildbid/artifacts/qa/2026-02-25T05-17-55-upload-estimate-chaos/rows.jsonl",
+      "size": 10174,
+      "mtime": 1771996675.942994,
+      "sha256": "cd47825d165397e52c581658fce471fe899096a82e7314f93d24d563a04cfe98"
+    },
+    {
+      "absolute_path": "/Users/mfethe/openclaw-shared/workspace/buildbid/artifacts/qa/2026-02-25T03-54-01-upload-estimate-chaos/rows.jsonl",
+      "relative_path": "buildbid/artifacts/qa/2026-02-25T03-54-01-upload-estimate-chaos/rows.jsonl",
+      "size": 10174,
+      "mtime": 1771991641.6642997,
+      "sha256": "cd47825d165397e52c581658fce471fe899096a82e7314f93d24d563a04cfe98"
+    },
+    {
+      "absolute_path": "/Users/mfethe/openclaw-shared/workspace/buildbid/artifacts/qa/2026-02-24T23-40-23-upload-estimate-chaos/rows.jsonl",
+      "relative_path": "buildbid/artifacts/qa/2026-02-24T23-40-23-upload-estimate-chaos/rows.jsonl",
+      "size": 8444,
+      "mtime": 1771976424.0586014,
+      "sha256": "f1d66291cd2370838047ab6461a0f8b5699401a42d33b9333b0c857c88e053f7"
+    },
+    {
+      "absolute_path": "/Users/mfethe/openclaw-shared/workspace/buildbid/artifacts/qa/2026-02-24T23-39-39-upload-estimate-chaos/rows.jsonl",
+      "relative_path": "buildbid/artifacts/qa/2026-02-24T23-39-39-upload-estimate-chaos/rows.jsonl",
+      "size": 8634,
+      "mtime": 1771976379.703458,
+      "sha256": "61b48173f40168705c82f6fe8abbe2cb8fa81aa9cb67f019f4100eb2f22c1663"
+    },
+    {
+      "absolute_path": "/Users/mfethe/openclaw-shared/workspace/buildbid/artifacts/qa/2026-02-25T03-40-22-upload-estimate-chaos/rows.jsonl",
+      "relative_path": "buildbid/artifacts/qa/2026-02-25T03-40-22-upload-estimate-chaos/rows.jsonl",
+      "size": 10174,
+      "mtime": 1771990822.8416855,
+      "sha256": "cd47825d165397e52c581658fce471fe899096a82e7314f93d24d563a04cfe98"
+    },
+    {
+      "absolute_path": "/Users/mfethe/openclaw-shared/workspace/buildbid/artifacts/qa/2026-02-25T01-38-46-pressure-pack-automation/rows.jsonl",
+      "relative_path": "buildbid/artifacts/qa/2026-02-25T01-38-46-pressure-pack-automation/rows.jsonl",
+      "size": 1011,
+      "mtime": 1771983526.4633474,
+      "sha256": "d4179fbd5370d125392a8bb1235bae682981ae3266755e9f2b06fef09bc0ad8f"
+    },
+    {
+      "absolute_path": "/Users/mfethe/openclaw-shared/workspace/buildbid/artifacts/qa/2026-02-24T23-39-49-upload-estimate-chaos/rows.jsonl",
+      "relative_path": "buildbid/artifacts/qa/2026-02-24T23-39-49-upload-estimate-chaos/rows.jsonl",
+      "size": 8444,
+      "mtime": 1771976389.9875805,
+      "sha256": "f1d66291cd2370838047ab6461a0f8b5699401a42d33b9333b0c857c88e053f7"
+    },
+    {
+      "absolute_path": "/Users/mfethe/openclaw-shared/workspace/buildbid/artifacts/qa/2026-02-25T01-37-36-pressure-pack-automation/rows.jsonl",
+      "relative_path": "buildbid/artifacts/qa/2026-02-25T01-37-36-pressure-pack-automation/rows.jsonl",
+      "size": 236,
+      "mtime": 1771983456.758585,
+      "sha256": "46585a58e0a712bccc540d43504c2383234614662683f59bc3e85047b0d9f39c"
+    },
+    {
+      "absolute_path": "/Users/mfethe/openclaw-shared/workspace/buildbid/artifacts/qa/2026-02-25T01-38-42-pressure-pack-automation/rows.jsonl",
+      "relative_path": "buildbid/artifacts/qa/2026-02-25T01-38-42-pressure-pack-automation/rows.jsonl",
+      "size": 236,
+      "mtime": 1771983522.5545006,
+      "sha256": "99470c99916328d53d8c670adf95a650aeba7f5106d71de808e95b309687aa96"
+    },
+    {
+      "absolute_path": "/Users/mfethe/openclaw-shared/workspace/buildbid/artifacts/qa/2026-02-25T01-18-57-upload-estimate-chaos/rows.jsonl",
+      "relative_path": "buildbid/artifacts/qa/2026-02-25T01-18-57-upload-estimate-chaos/rows.jsonl",
+      "size": 10174,
+      "mtime": 1771982337.1758008,
+      "sha256": "cd47825d165397e52c581658fce471fe899096a82e7314f93d24d563a04cfe98"
+    },
+    {
+      "absolute_path": "/Users/mfethe/openclaw-shared/workspace/buildbid/artifacts/qa/2026-02-25T03-40-20-upload-estimate-chaos/rows.jsonl",
+      "relative_path": "buildbid/artifacts/qa/2026-02-25T03-40-20-upload-estimate-chaos/rows.jsonl",
+      "size": 10174,
+      "mtime": 1771990820.9867742,
+      "sha256": "cd47825d165397e52c581658fce471fe899096a82e7314f93d24d563a04cfe98"
+    },
+    {
+      "absolute_path": "/Users/mfethe/openclaw-shared/workspace/buildbid/artifacts/qa/2026-02-24T23-41-39-upload-estimate-chaos/rows.jsonl",
+      "relative_path": "buildbid/artifacts/qa/2026-02-24T23-41-39-upload-estimate-chaos/rows.jsonl",
+      "size": 10174,
+      "mtime": 1771976499.9401731,
+      "sha256": "cd47825d165397e52c581658fce471fe899096a82e7314f93d24d563a04cfe98"
+    },
+    {
+      "absolute_path": "/Users/mfethe/openclaw-shared/workspace/buildbid/artifacts/qa/2026-02-25T05-17-52-upload-estimate-chaos/rows.jsonl",
+      "relative_path": "buildbid/artifacts/qa/2026-02-25T05-17-52-upload-estimate-chaos/rows.jsonl",
+      "size": 10174,
+      "mtime": 1771996672.0800526,
+      "sha256": "cd47825d165397e52c581658fce471fe899096a82e7314f93d24d563a04cfe98"
+    },
+    {
+      "absolute_path": "/Users/mfethe/openclaw-shared/workspace/buildbid/artifacts/qa/2026-02-25T03-40-50-upload-estimate-chaos/rows.jsonl",
+      "relative_path": "buildbid/artifacts/qa/2026-02-25T03-40-50-upload-estimate-chaos/rows.jsonl",
+      "size": 10174,
+      "mtime": 1771990850.544759,
+      "sha256": "cd47825d165397e52c581658fce471fe899096a82e7314f93d24d563a04cfe98"
+    },
+    {
+      "absolute_path": "/Users/mfethe/openclaw-shared/workspace/buildbid/artifacts/qa/2026-02-25T01-37-47-pressure-pack-automation/rows.jsonl",
+      "relative_path": "buildbid/artifacts/qa/2026-02-25T01-37-47-pressure-pack-automation/rows.jsonl",
+      "size": 236,
+      "mtime": 1771983467.3367236,
+      "sha256": "1c87ddfba690fe6bd2e1bb3fe364c1c03723b70dff9dab8c8e5d2335f41dbb5c"
+    },
+    {
+      "absolute_path": "/Users/mfethe/openclaw-shared/workspace/buildbid/artifacts/qa/2026-02-25T03-54-21-upload-estimate-chaos/rows.jsonl",
+      "relative_path": "buildbid/artifacts/qa/2026-02-25T03-54-21-upload-estimate-chaos/rows.jsonl",
+      "size": 10174,
+      "mtime": 1771991661.8606596,
+      "sha256": "cd47825d165397e52c581658fce471fe899096a82e7314f93d24d563a04cfe98"
+    },
+    {
+      "absolute_path": "/Users/mfethe/openclaw-shared/workspace/buildbid/artifacts/qa/2026-02-24T23-41-23-upload-estimate-chaos/rows.jsonl",
+      "relative_path": "buildbid/artifacts/qa/2026-02-24T23-41-23-upload-estimate-chaos/rows.jsonl",
+      "size": 10174,
+      "mtime": 1771976483.78341,
+      "sha256": "cd47825d165397e52c581658fce471fe899096a82e7314f93d24d563a04cfe98"
+    },
+    {
+      "absolute_path": "/Users/mfethe/openclaw-shared/workspace/buildbid/artifacts/qa/2026-02-25T03-40-54-upload-estimate-chaos/rows.jsonl",
+      "relative_path": "buildbid/artifacts/qa/2026-02-25T03-40-54-upload-estimate-chaos/rows.jsonl",
+      "size": 10174,
+      "mtime": 1771990854.236875,
+      "sha256": "cd47825d165397e52c581658fce471fe899096a82e7314f93d24d563a04cfe98"
+    },
+    {
+      "absolute_path": "/Users/mfethe/openclaw-shared/workspace/self_improvement/mem0/qdrant_db_local/collection/mem0/storage.sqlite",
+      "relative_path": "self_improvement/mem0/qdrant_db_local/collection/mem0/storage.sqlite",
+      "size": 28672,
+      "mtime": 1771093503.45163,
+      "sha256": "dbe159ab4ca63d1a5bef0bc371f023e8c710e15537d33a0156bbb9e66cd67ea6"
+    },
+    {
+      "absolute_path": "/Users/mfethe/openclaw-shared/workspace/self_improvement/prototypes/agno_learning_agent/agno_agents.db",
+      "relative_path": "self_improvement/prototypes/agno_learning_agent/agno_agents.db",
+      "size": 32768,
+      "mtime": 1771275831.3726141,
+      "sha256": "332243ea3631803e58bcf998ede746e3c3aa4e7a13e3981f6430c89f296a6557"
+    },
+    {
+      "absolute_path": "/Users/mfethe/openclaw-shared/workspace/self_improvement/prototypes/local_memory_api/memory.db",
+      "relative_path": "self_improvement/prototypes/local_memory_api/memory.db",
+      "size": 57344,
+      "mtime": 1771882278.8689756,
+      "sha256": "de66a08f5d81e4bc1f282e9ff72d847873ccd4adec5a7884c025120d8e292528"
+    },
+    {
+      "absolute_path": "/Users/mfethe/openclaw-shared/workspace/self_improvement/harness/agno_prototype/agent_storage.db",
+      "relative_path": "self_improvement/harness/agno_prototype/agent_storage.db",
+      "size": 36864,
+      "mtime": 1771275830.777042,
+      "sha256": "1e36b6c9d43cdafb9f408e5c20ed93431701d65ba8e22d60935f7ae8d2d8e167"
+    },
+    {
+      "absolute_path": "/Users/mfethe/openclaw-shared/workspace/fumemory/artifacts/state-events/backlog-sync-2026-02-25T07-05Z.jsonl",
+      "relative_path": "fumemory/artifacts/state-events/backlog-sync-2026-02-25T07-05Z.jsonl",
+      "size": 129210,
+      "mtime": 1772003192.9958243,
+      "sha256": "ea663b511791ce1fff89155360969b8d79528cf8977e6fd16bf5853efb498e0b"
+    },
+    {
+      "absolute_path": "/Users/mfethe/openclaw-shared/workspace/fumemory/artifacts/state-events/live-emits.jsonl",
+      "relative_path": "fumemory/artifacts/state-events/live-emits.jsonl",
+      "size": 1296,
+      "mtime": 1771993863.5842788,
+      "sha256": "c8df0dc8337a2bc88a15e25530fa9f827cd3bd4885537f2f9ceda56159730c07"
+    },
+    {
+      "absolute_path": "/Users/mfethe/openclaw-shared/workspace/artifacts/content_pipeline/youtube_metrics.db",
+      "relative_path": "artifacts/content_pipeline/youtube_metrics.db",
+      "size": 12288,
+      "mtime": 1771992034.613525,
+      "sha256": "352082e9f0095e369fa6725d7346b80794d64437e04ea6e244e97bab383dd8f8"
+    },
+    {
+      "absolute_path": "/Users/mfethe/openclaw-shared/workspace/artifacts/content_pipeline/instagram_metrics.db",
+      "relative_path": "artifacts/content_pipeline/instagram_metrics.db",
+      "size": 12288,
+      "mtime": 1771992034.6470997,
+      "sha256": "f1cfe37f1e489713c874d6b3211ea09db33097b2f675d51f54f0ab8d2b36be9e"
+    },
+    {
+      "absolute_path": "/Users/mfethe/openclaw-shared/workspace/artifacts/content_pipeline/ideas.db",
+      "relative_path": "artifacts/content_pipeline/ideas.db",
+      "size": 45056,
+      "mtime": 1771992028.2481492,
+      "sha256": "7a60bcb12a473b52442f7649fd2ef1ab65a3183651d389c217509074be91582c"
+    },
+    {
+      "absolute_path": "/Users/mfethe/openclaw-shared/workspace/artifacts/content_pipeline/content_catalog.db",
+      "relative_path": "artifacts/content_pipeline/content_catalog.db",
+      "size": 8192,
+      "mtime": 1771992034.7043116,
+      "sha256": "54704f5fee16a9bad8c491880815fc0fea7743b558c08170b02913c101022917"
+    },
+    {
+      "absolute_path": "/Users/mfethe/openclaw-shared/workspace/artifacts/content_pipeline/x_metrics.db",
+      "relative_path": "artifacts/content_pipeline/x_metrics.db",
+      "size": 12288,
+      "mtime": 1771992034.6761243,
+      "sha256": "95e87b134018fe6fc411fb80f5a00d360c82f0ad85ed31bd6bc5bdc98e9f7ebb"
+    },
+    {
+      "absolute_path": "/Users/mfethe/openclaw-shared/workspace/artifacts/bi_council/project_mgmt.db",
+      "relative_path": "artifacts/bi_council/project_mgmt.db",
+      "size": 8192,
+      "mtime": 1771992130.6474006,
+      "sha256": "34e4c1ca6b25ccc4516810533dcc5d29cc281ef1a9a40d10eeab64a600f934ac"
+    },
+    {
+      "absolute_path": "/Users/mfethe/openclaw-shared/workspace/artifacts/bi_council/crm_sales.db",
+      "relative_path": "artifacts/bi_council/crm_sales.db",
+      "size": 8192,
+      "mtime": 1771992130.6810174,
+      "sha256": "5240bdac2782e83b2fa422100fdc1417a42a448cc4fa83eb91fc8d2aaf4cc374"
+    },
+    {
+      "absolute_path": "/Users/mfethe/openclaw-shared/workspace/artifacts/bi_council/team_chat.db",
+      "relative_path": "artifacts/bi_council/team_chat.db",
+      "size": 8192,
+      "mtime": 1771992130.6134374,
+      "sha256": "f3e6ad117ec7923441fa762e22ae02c97e09cc810b369e3b31579d3b8e120a89"
+    },
+    {
+      "absolute_path": "/Users/mfethe/openclaw-shared/workspace/artifacts/bi_council/social_analytics.db",
+      "relative_path": "artifacts/bi_council/social_analytics.db",
+      "size": 8192,
+      "mtime": 1771992130.714481,
+      "sha256": "9b0e1d2b0e32e7635a247dd7a89b6fbcef1a48716692f6cf005ea167e0a6c0af"
+    },
+    {
+      "absolute_path": "/Users/mfethe/openclaw-shared/workspace/artifacts/bi_council/council.db",
+      "relative_path": "artifacts/bi_council/council.db",
+      "size": 20480,
+      "mtime": 1771992130.884393,
+      "sha256": "26aaa781f70d0dec0ad57409cdcd31357b41015abd391c323340f24a1d478d52"
+    },
+    {
+      "absolute_path": "/Users/mfethe/openclaw-shared/workspace/artifacts/bi_council/financial.db",
+      "relative_path": "artifacts/bi_council/financial.db",
+      "size": 8192,
+      "mtime": 1771992130.7479885,
+      "sha256": "2340acd2f577925f8763da2cafa7c043e00425c97b08148e9232e1bfc1b9a28e"
+    },
+    {
+      "absolute_path": "/Users/mfethe/openclaw-shared/workspace/artifacts/logging_infra/logs.db",
+      "relative_path": "artifacts/logging_infra/logs.db",
+      "size": 19394560,
+      "mtime": 1771992841.2442744,
+      "sha256": "3ac32c8b3372731e549dd417c37ca8db441f351b07edcaa6c06a6939d5bda4d4"
+    },
+    {
+      "absolute_path": "/Users/mfethe/openclaw-shared/workspace/artifacts/rag_kb/knowledge.db",
+      "relative_path": "artifacts/rag_kb/knowledge.db",
+      "size": 36864,
+      "mtime": 1771991868.5590355,
+      "sha256": "72fe709c10abd240d65d2c646269dfcb9fad32a81180737ddb51b48b97b1be57"
+    },
+    {
+      "absolute_path": "/Users/mfethe/openclaw-shared/workspace/artifacts/financial_tracker/finance.db",
+      "relative_path": "artifacts/financial_tracker/finance.db",
+      "size": 28672,
+      "mtime": 1771992392.9511805,
+      "sha256": "2ee01f454861c6f6bfb1e27db4d964276a9c307ee14690d8c5b94e6ef096a104"
+    },
+    {
+      "absolute_path": "/Users/mfethe/openclaw-shared/workspace/artifacts/meeting_integration/meeting_integration.db",
+      "relative_path": "artifacts/meeting_integration/meeting_integration.db",
+      "size": 32768,
+      "mtime": 1771992967.6136713,
+      "sha256": "3dd41ea6db755870c254b8dacf29f4eb0998104788fbdc2004105d0532887b41"
+    },
+    {
+      "absolute_path": "/Users/mfethe/openclaw-shared/workspace/artifacts/meeting_integration/approval_queue.jsonl",
+      "relative_path": "artifacts/meeting_integration/approval_queue.jsonl",
+      "size": 415,
+      "mtime": 1771992967.6135032,
+      "sha256": "0a422248cf7821623720e63cea572fcb663c44f422f1663b5281cd88eeae8a50"
+    },
+    {
+      "absolute_path": "/Users/mfethe/openclaw-shared/workspace/artifacts/inbound_sales/pipeline.db",
+      "relative_path": "artifacts/inbound_sales/pipeline.db",
+      "size": 40960,
+      "mtime": 1771992295.1175554,
+      "sha256": "86c79a6e02c9c4d2b5af9d1ac7f05c267705d6a5800f0b81e3b257cb92ca7e94"
+    },
+    {
+      "absolute_path": "/Users/mfethe/openclaw-shared/workspace/artifacts/inbound_sales/notifications.jsonl",
+      "relative_path": "artifacts/inbound_sales/notifications.jsonl",
+      "size": 113,
+      "mtime": 1771992294.4204068,
+      "sha256": "7978519b4ae8c33446a0e17d80a044c2435dd887b71459ff2116fc6fc0ff4808"
+    },
+    {
+      "absolute_path": "/Users/mfethe/openclaw-shared/workspace/artifacts/health_pipeline/health-timeline.jsonl",
+      "relative_path": "artifacts/health_pipeline/health-timeline.jsonl",
+      "size": 4804,
+      "mtime": 1771992764.088763,
+      "sha256": "80552f5a8d734f7cd8f8051236483b1c8b4af08f63256894ac0c8b31b9310bca"
+    },
+    {
+      "absolute_path": "/Users/mfethe/openclaw-shared/workspace/artifacts/memory_fabric/memu_sync_queue.jsonl",
+      "relative_path": "artifacts/memory_fabric/memu_sync_queue.jsonl",
+      "size": 437,
+      "mtime": 1771993078.5896642,
+      "sha256": "2c865105bb28aeea807f3b87411f66219df8cdbdcebfd8f0e9ea813353661ad7"
+    }
+  ]
+}

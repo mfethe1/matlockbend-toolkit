@@ -98,7 +98,7 @@ workflow can continue after a crash.
 
 The workflow class is `MemUHealthAndRepairWorkflow` in:
 
-- `src/jiraflow/maintenance/memu_health_workflow.py`
+- `fumemory/memu/temporal_workflow.py`
 
 Constructor inputs:
 
@@ -140,6 +140,16 @@ print(state.status, state.attempt, state.repaired)
 
 If `JETSTREAM_URL` is set, events are also published to
 `JETSTREAM_SUBJECT` (default `memu.workflow.events`) using best-effort emit.
+
+### Session hook integration
+
+Use `fumemory/memu/session_hook.py` to write/read session memory through integrated API routes.
+
+- `SessionMemUHook.write_decision(...)` writes decision records with quality metadata.
+- `SessionMemUHook.write_memory(...)` writes memory events with idempotency keys.
+- `SessionMemUHook.search_text(...)` performs non-embedding retrieval for quick recall.
+
+The hook sends both `X-MemU-Key` and compatibility `X-API-Key`, and uses bounded retry/backoff for transient failures.
 
 ## Smoke tests
 

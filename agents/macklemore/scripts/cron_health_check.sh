@@ -342,52 +342,85 @@ with open(report, "a") as out:
             out.write(f"- delivery.to | {jid} | {name} | {before} -> {after}\n")
 PY
 
-REMEDIATION_STATE="agents/macklemore/.delivery_recovery_state"
-REMEDIATION_COOLDOWN_SEC="${DELIVERY_REMEDIATION_COOLDOWN_SEC:-3600}"
+DELIVERY_REMEDIATION_STATE="agents/macklemore/.delivery_recovery_state"
+DELIVERY_REMEDIATION_COOLDOWN_SEC="${DELIVERY_REMEDIATION_COOLDOWN_SEC:-3600}"
+NODE_TIMEOUT_REMEDIATION_STATE="agents/macklemore/.node_timeout_recovery_state"
+NODE_TIMEOUT_REMEDIATION_COOLDOWN_SEC="${NODE_TIMEOUT_REMEDIATION_COOLDOWN_SEC:-900}"
+NODE_TIMEOUT_RESTART_THRESHOLD="${NODE_TIMEOUT_RESTART_THRESHOLD:-300}"
 
-apply_delivery_recovery_remediation() {
-  local unique_runs
-  unique_runs=$(awk -F': ' '/gateway_delivery_recovery_budget_exceeded\(window_unique_runs\)/ {print $2}' "$REPORT_FILE" | tail -n1)
-  unique_runs="${unique_runs:-0}"
-  if ! [[ "$unique_runs" =~ ^[0-9]+$ ]]; then
-    unique_runs=0
+append_auto_remediation_header() {
+  if ! grep -q '^## Auto-Remediation$' "$REPORT_FILE"; then
+    {
+      echo ""
+      echo "## Auto-Remediation"
+    } >> "$REPORT_FILE"
   fi
+}
 
-  if [ "$unique_runs" -lt "$DELIVERY_BUDGET_WARN_THRESHOLD" ]; then
-    return 0
+read_report_metric() {
+  local key="$1"
+  local value
+  value=$(awk -F': ' -v k="$key" '$1=="- "k {print $2}' "$REPORT_FILE" | tail -n1)
+  value="${value:-0}"
+  if ! [[ "$value" =~ ^[0-9]+$ ]]; then
+    value=0
   fi
+  echo "$value"
+}
+
+maybe_restart_gateway() {
+  local reason="$1"
+  local state_file="$2"
+  local cooldown_sec="$3"
+  local signal_value="$4"
 
   local now_ts last_ts elapsed
   now_ts=$(date +%s)
   last_ts=0
-  if [ -f "$REMEDIATION_STATE" ]; then
-    last_ts=$(cat "$REMEDIATION_STATE" 2>/dev/null || echo 0)
+  if [ -f "$state_file" ]; then
+    last_ts=$(cat "$state_file" 2>/dev/null || echo 0)
   fi
   if ! [[ "$last_ts" =~ ^[0-9]+$ ]]; then
     last_ts=0
   fi
   elapsed=$((now_ts - last_ts))
 
-  {
-    echo ""
-    echo "## Auto-Remediation"
-    if [ "$elapsed" -lt "$REMEDIATION_COOLDOWN_SEC" ]; then
-      echo "- ℹ️ Skipped gateway restart (cooldown active, ${elapsed}s elapsed < ${REMEDIATION_COOLDOWN_SEC}s)"
-      return 0
-    fi
+  append_auto_remediation_header
 
-    if restart_out=$(openclaw gateway restart 2>&1); then
-      echo "$now_ts" > "$REMEDIATION_STATE"
-      echo "- ✅ Ran \`openclaw gateway restart\` due to delivery recovery budget signal (unique_runs=$unique_runs)"
-      echo "- Output: ${restart_out//$'\n'/ ; }"
-    else
-      echo "- ⚠️ Auto-remediation failed: openclaw gateway restart"
-      echo "- Output: ${restart_out//$'\n'/ ; }"
-    fi
-  } >> "$REPORT_FILE"
+  if [ "$elapsed" -lt "$cooldown_sec" ]; then
+    echo "- ℹ️ Skipped gateway restart for ${reason} (cooldown active, ${elapsed}s elapsed < ${cooldown_sec}s, signal=${signal_value})" >> "$REPORT_FILE"
+    return 0
+  fi
+
+  local restart_out
+  if restart_out=$(openclaw gateway restart 2>&1); then
+    echo "$now_ts" > "$state_file"
+    echo "- ✅ Ran \`openclaw gateway restart\` for ${reason} (signal=${signal_value})" >> "$REPORT_FILE"
+    echo "- Output: ${restart_out//$'\n'/ ; }" >> "$REPORT_FILE"
+  else
+    echo "- ⚠️ Auto-remediation failed: openclaw gateway restart for ${reason} (signal=${signal_value})" >> "$REPORT_FILE"
+    echo "- Output: ${restart_out//$'\n'/ ; }" >> "$REPORT_FILE"
+  fi
+}
+
+apply_delivery_recovery_remediation() {
+  local unique_runs
+  unique_runs=$(read_report_metric "gateway_delivery_recovery_budget_exceeded(window_unique_runs)")
+  if [ "$unique_runs" -ge "$DELIVERY_BUDGET_WARN_THRESHOLD" ]; then
+    maybe_restart_gateway "delivery recovery budget signal" "$DELIVERY_REMEDIATION_STATE" "$DELIVERY_REMEDIATION_COOLDOWN_SEC" "$unique_runs"
+  fi
+}
+
+apply_node_timeout_remediation() {
+  local timeout_hits
+  timeout_hits=$(read_report_metric "node_gateway_etimedout(window)")
+  if [ "$timeout_hits" -ge "$NODE_TIMEOUT_RESTART_THRESHOLD" ]; then
+    maybe_restart_gateway "node gateway ETIMEDOUT spike" "$NODE_TIMEOUT_REMEDIATION_STATE" "$NODE_TIMEOUT_REMEDIATION_COOLDOWN_SEC" "$timeout_hits"
+  fi
 }
 
 apply_delivery_recovery_remediation
+apply_node_timeout_remediation
 
 echo "Cron health check complete. Report: $REPORT_FILE"
 cat "$REPORT_FILE"

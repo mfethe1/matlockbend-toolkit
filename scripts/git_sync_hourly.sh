@@ -13,7 +13,12 @@ trap 'rmdir "$LOCKDIR" >/dev/null 2>&1 || true' EXIT
 cd "$WORKDIR"
 
 if ! git diff --quiet || ! git diff --cached --quiet; then
-  git add -A
+  # Exclude nested git repositories from parent-repo staging.
+  git add -A -- . \
+    ':(exclude)bidcraft/**' \
+    ':(exclude)buildbid/**' \
+    ':(exclude)fumemory/**' \
+    ':(exclude)projects/bidcraft/**'
   git commit -m "auto-sync: $(date -u +%Y-%m-%dT%H:%M:%SZ)" || true
 fi
 

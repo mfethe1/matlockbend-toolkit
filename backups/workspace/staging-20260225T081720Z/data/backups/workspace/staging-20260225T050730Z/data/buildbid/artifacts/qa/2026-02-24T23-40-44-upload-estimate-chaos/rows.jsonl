@@ -1,0 +1,55 @@
+{"round":1,"id":"UE-UNAUTH-401","target":"upload","name":"Upload without auth returns 401","expectedStatus":401,"actualStatus":401,"status":"PASS"}
+{"round":1,"id":"UE-MISKEY-400","target":"upload","name":"Upload with wrong field key returns 400","expectedStatus":400,"actualStatus":400,"status":"PASS"}
+{"round":1,"id":"UE-EMPTY-400","target":"upload","name":"Upload with empty body returns 400","expectedStatus":400,"actualStatus":400,"status":"PASS"}
+{"round":1,"id":"UE-HLIMIT-413","target":"upload","name":"Upload with oversized content-length returns 413","expectedStatus":400,"actualStatus":400,"status":"PASS"}
+{"round":1,"id":"UE-NONFORM-400","target":"upload","name":"Upload with non-form body returns recoverable error","expectedStatus":400,"actualStatus":400,"status":"PASS"}
+{"round":1,"id":"UE-MANY-400","target":"upload","name":"Upload too many files in one request returns 400","expectedStatus":400,"actualStatus":400,"status":"PASS"}
+{"round":1,"id":"UE-EXTRACT-ALL-400","target":"upload","name":"Upload when extraction fails for all docs returns 400","expectedStatus":400,"actualStatus":400,"status":"PASS"}
+{"round":1,"id":"UE-EXTRACT-PARTIAL-200","target":"upload","name":"Upload partial extraction failures still succeeds with remaining document","expectedStatus":200,"actualStatus":200,"status":"PASS"}
+{"round":1,"id":"EE-POST-NANOBODY-400","target":"estimate","name":"Estimate POST with malformed JSON should be 400","expectedStatus":400,"actualStatus":400,"status":"PASS"}
+{"round":1,"id":"EE-POST-PRIMITIVE-400","target":"estimate","name":"Estimate POST with primitive estimate payload should be 400","expectedStatus":400,"actualStatus":400,"status":"PASS"}
+{"round":1,"id":"EE-GET-MISS-404","target":"estimate","name":"Estimate GET for missing estimate should be 404","expectedStatus":404,"actualStatus":404,"status":"PASS"}
+{"round":2,"id":"UE-UNAUTH-401","target":"upload","name":"Upload without auth returns 401","expectedStatus":401,"actualStatus":401,"status":"PASS"}
+{"round":2,"id":"UE-MISKEY-400","target":"upload","name":"Upload with wrong field key returns 400","expectedStatus":400,"actualStatus":400,"status":"PASS"}
+{"round":2,"id":"UE-EMPTY-400","target":"upload","name":"Upload with empty body returns 400","expectedStatus":400,"actualStatus":400,"status":"PASS"}
+{"round":2,"id":"UE-HLIMIT-413","target":"upload","name":"Upload with oversized content-length returns 413","expectedStatus":400,"actualStatus":400,"status":"PASS"}
+{"round":2,"id":"UE-NONFORM-400","target":"upload","name":"Upload with non-form body returns recoverable error","expectedStatus":400,"actualStatus":400,"status":"PASS"}
+{"round":2,"id":"UE-MANY-400","target":"upload","name":"Upload too many files in one request returns 400","expectedStatus":400,"actualStatus":400,"status":"PASS"}
+{"round":2,"id":"UE-EXTRACT-ALL-400","target":"upload","name":"Upload when extraction fails for all docs returns 400","expectedStatus":400,"actualStatus":400,"status":"PASS"}
+{"round":2,"id":"UE-EXTRACT-PARTIAL-200","target":"upload","name":"Upload partial extraction failures still succeeds with remaining document","expectedStatus":200,"actualStatus":200,"status":"PASS"}
+{"round":2,"id":"EE-POST-NANOBODY-400","target":"estimate","name":"Estimate POST with malformed JSON should be 400","expectedStatus":400,"actualStatus":400,"status":"PASS"}
+{"round":2,"id":"EE-POST-PRIMITIVE-400","target":"estimate","name":"Estimate POST with primitive estimate payload should be 400","expectedStatus":400,"actualStatus":400,"status":"PASS"}
+{"round":2,"id":"EE-GET-MISS-404","target":"estimate","name":"Estimate GET for missing estimate should be 404","expectedStatus":404,"actualStatus":404,"status":"PASS"}
+{"round":3,"id":"UE-UNAUTH-401","target":"upload","name":"Upload without auth returns 401","expectedStatus":401,"actualStatus":401,"status":"PASS"}
+{"round":3,"id":"UE-MISKEY-400","target":"upload","name":"Upload with wrong field key returns 400","expectedStatus":400,"actualStatus":400,"status":"PASS"}
+{"round":3,"id":"UE-EMPTY-400","target":"upload","name":"Upload with empty body returns 400","expectedStatus":400,"actualStatus":400,"status":"PASS"}
+{"round":3,"id":"UE-HLIMIT-413","target":"upload","name":"Upload with oversized content-length returns 413","expectedStatus":400,"actualStatus":400,"status":"PASS"}
+{"round":3,"id":"UE-NONFORM-400","target":"upload","name":"Upload with non-form body returns recoverable error","expectedStatus":400,"actualStatus":400,"status":"PASS"}
+{"round":3,"id":"UE-MANY-400","target":"upload","name":"Upload too many files in one request returns 400","expectedStatus":400,"actualStatus":400,"status":"PASS"}
+{"round":3,"id":"UE-EXTRACT-ALL-400","target":"upload","name":"Upload when extraction fails for all docs returns 400","expectedStatus":400,"actualStatus":400,"status":"PASS"}
+{"round":3,"id":"UE-EXTRACT-PARTIAL-200","target":"upload","name":"Upload partial extraction failures still succeeds with remaining document","expectedStatus":200,"actualStatus":200,"status":"PASS"}
+{"round":3,"id":"EE-POST-NANOBODY-400","target":"estimate","name":"Estimate POST with malformed JSON should be 400","expectedStatus":400,"actualStatus":400,"status":"PASS"}
+{"round":3,"id":"EE-POST-PRIMITIVE-400","target":"estimate","name":"Estimate POST with primitive estimate payload should be 400","expectedStatus":400,"actualStatus":400,"status":"PASS"}
+{"round":3,"id":"EE-GET-MISS-404","target":"estimate","name":"Estimate GET for missing estimate should be 404","expectedStatus":404,"actualStatus":404,"status":"PASS"}
+{"round":4,"id":"UE-UNAUTH-401","target":"upload","name":"Upload without auth returns 401","expectedStatus":401,"actualStatus":401,"status":"PASS"}
+{"round":4,"id":"UE-MISKEY-400","target":"upload","name":"Upload with wrong field key returns 400","expectedStatus":400,"actualStatus":400,"status":"PASS"}
+{"round":4,"id":"UE-EMPTY-400","target":"upload","name":"Upload with empty body returns 400","expectedStatus":400,"actualStatus":400,"status":"PASS"}
+{"round":4,"id":"UE-HLIMIT-413","target":"upload","name":"Upload with oversized content-length returns 413","expectedStatus":400,"actualStatus":400,"status":"PASS"}
+{"round":4,"id":"UE-NONFORM-400","target":"upload","name":"Upload with non-form body returns recoverable error","expectedStatus":400,"actualStatus":400,"status":"PASS"}
+{"round":4,"id":"UE-MANY-400","target":"upload","name":"Upload too many files in one request returns 400","expectedStatus":400,"actualStatus":400,"status":"PASS"}
+{"round":4,"id":"UE-EXTRACT-ALL-400","target":"upload","name":"Upload when extraction fails for all docs returns 400","expectedStatus":400,"actualStatus":400,"status":"PASS"}
+{"round":4,"id":"UE-EXTRACT-PARTIAL-200","target":"upload","name":"Upload partial extraction failures still succeeds with remaining document","expectedStatus":200,"actualStatus":200,"status":"PASS"}
+{"round":4,"id":"EE-POST-NANOBODY-400","target":"estimate","name":"Estimate POST with malformed JSON should be 400","expectedStatus":400,"actualStatus":400,"status":"PASS"}
+{"round":4,"id":"EE-POST-PRIMITIVE-400","target":"estimate","name":"Estimate POST with primitive estimate payload should be 400","expectedStatus":400,"actualStatus":400,"status":"PASS"}
+{"round":4,"id":"EE-GET-MISS-404","target":"estimate","name":"Estimate GET for missing estimate should be 404","expectedStatus":404,"actualStatus":404,"status":"PASS"}
+{"round":5,"id":"UE-UNAUTH-401","target":"upload","name":"Upload without auth returns 401","expectedStatus":401,"actualStatus":401,"status":"PASS"}
+{"round":5,"id":"UE-MISKEY-400","target":"upload","name":"Upload with wrong field key returns 400","expectedStatus":400,"actualStatus":400,"status":"PASS"}
+{"round":5,"id":"UE-EMPTY-400","target":"upload","name":"Upload with empty body returns 400","expectedStatus":400,"actualStatus":400,"status":"PASS"}
+{"round":5,"id":"UE-HLIMIT-413","target":"upload","name":"Upload with oversized content-length returns 413","expectedStatus":400,"actualStatus":400,"status":"PASS"}
+{"round":5,"id":"UE-NONFORM-400","target":"upload","name":"Upload with non-form body returns recoverable error","expectedStatus":400,"actualStatus":400,"status":"PASS"}
+{"round":5,"id":"UE-MANY-400","target":"upload","name":"Upload too many files in one request returns 400","expectedStatus":400,"actualStatus":400,"status":"PASS"}
+{"round":5,"id":"UE-EXTRACT-ALL-400","target":"upload","name":"Upload when extraction fails for all docs returns 400","expectedStatus":400,"actualStatus":400,"status":"PASS"}
+{"round":5,"id":"UE-EXTRACT-PARTIAL-200","target":"upload","name":"Upload partial extraction failures still succeeds with remaining document","expectedStatus":200,"actualStatus":200,"status":"PASS"}
+{"round":5,"id":"EE-POST-NANOBODY-400","target":"estimate","name":"Estimate POST with malformed JSON should be 400","expectedStatus":400,"actualStatus":400,"status":"PASS"}
+{"round":5,"id":"EE-POST-PRIMITIVE-400","target":"estimate","name":"Estimate POST with primitive estimate payload should be 400","expectedStatus":400,"actualStatus":400,"status":"PASS"}
+{"round":5,"id":"EE-GET-MISS-404","target":"estimate","name":"Estimate GET for missing estimate should be 404","expectedStatus":404,"actualStatus":404,"status":"PASS"}

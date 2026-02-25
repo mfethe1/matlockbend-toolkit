@@ -1,0 +1,6 @@
+account_code,account_name,account_type,subtype,currency
+4000,Subscription Revenue,revenue,saas,USD
+5000,Hosting Expense,expense,infra,USD
+1000,Cash,asset,current,USD
+2000,Accounts Payable,liability,current,USD
+3000,Owner Equity,equity,capital,USD

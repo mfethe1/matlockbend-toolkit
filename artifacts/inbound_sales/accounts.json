@@ -1,0 +1,16 @@
+{
+  "poll_minutes": 10,
+  "accounts": {
+    "sales@company.com": {
+      "features": {
+        "labels": true,
+        "stage_tracking": true,
+        "draft_generation": true,
+        "escalation": true,
+        "auto_archive": true
+      },
+      "high_signal_threshold": 75,
+      "inbox_snapshot": "artifacts/inbound_sales/incoming/sales.json"
+    }
+  }
+}

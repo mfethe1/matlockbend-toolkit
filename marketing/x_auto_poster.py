@@ -57,6 +57,11 @@ TWEETS = [
     'Tag a developer who always forgets to move their tickets to "Done." We\'ll send them a link to IssueFlow. 😂 #DevLife',
     'If you could automate one part of your job (besides coding), what would it be? 👇',
     'Tabs or Spaces?\nVim or Emacs?\nJira or Trello?\n(Trick question: The answer is "Anything that automates itself.") 😉 #DevHumor',
+    'Your PR is merged. CI is green. Jira still says "In Progress."\nWhy are we doing manual status updates in 2026? 🤨 #DevOps',
+    'Real question: what wastes more dev time each week?\nA) Standups\nB) Jira busywork\nC) Flaky CI\nD) Context switching\nDrop your vote 👇',
+    'We don\'t need another dashboard. We need fewer manual clicks between GitHub and Jira. That\'s the whole thesis behind IssueFlow. ⚡ https://issueflow.ai',
+    'If your sprint board needs a weekly "cleanup day," it\'s not a process problem—it\'s an automation problem. 🧹 #EngineeringManagement',
+    'Hot take: The best Jira workflow is the one devs barely notice because updates happen automatically from code events. 🤖 #Productivity',
 ]
 
 # ── OAuth 1.0a ───────────────────────────────────────────────────────────────

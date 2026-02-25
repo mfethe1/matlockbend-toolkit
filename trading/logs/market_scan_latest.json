@@ -1,117 +1,122 @@
 {
-  "ts": "2026-02-14T08:05:53.758066",
+  "ts": "2026-02-24T16:00:42.313666",
   "prices": {
     "SPY": {
-      "price": 681.75,
-      "change_pct": 0.0,
-      "volume": 1000000
+      "price": 682.39,
+      "change_pct": -0.7908930985854141,
+      "volume": 90554464
     },
     "QQQ": {
-      "price": 600.5,
-      "change_pct": 0.0,
-      "volume": 1000000
+      "price": 601.41,
+      "change_pct": -0.8564057335498471,
+      "volume": 63850860
     },
     "RSP": {
-      "price": 202.87,
-      "change_pct": 0.0,
-      "volume": 1000000
+      "price": 201.85,
+      "change_pct": -0.7522863605074251,
+      "volume": 16435123
     },
     "XLE": {
-      "price": 54.35,
-      "change_pct": 0.0,
-      "volume": 1000000
+      "price": 55.15,
+      "change_pct": 0.20895793585900244,
+      "volume": 44011882
     },
     "XLK": {
-      "price": 139.56,
-      "change_pct": 0.0,
-      "volume": 1000000
+      "price": 138.52,
+      "change_pct": -1.184191753459835,
+      "volume": 22020094
     },
     "XLI": {
-      "price": 174.17,
+      "price": 0.0,
       "change_pct": 0.0,
-      "volume": 1000000
+      "volume": 0
     },
     "XOM": {
-      "price": 148.9,
+      "price": 0.0,
       "change_pct": 0.0,
-      "volume": 1000000
+      "volume": 0
     },
     "ORCL": {
-      "price": 160.3992,
+      "price": 0.0,
       "change_pct": 0.0,
-      "volume": 1000000
+      "volume": 0
     },
     "COIN": {
-      "price": 166.0,
+      "price": 0.0,
       "change_pct": 0.0,
-      "volume": 1000000
+      "volume": 0
     },
     "VIX": {
       "price": 0.0,
       "change_pct": 0.0,
-      "volume": 1000000
+      "volume": 0
     }
   },
   "ratios": {
-    "rsp_spy": 0.2975724239090576,
-    "xle_xlk": 0.3894382344511321
+    "rsp_spy": 0.29579859024897787,
+    "xle_xlk": 0.39813745307536813
   },
   "flow": {
     "SPY": {
       "ticker": "SPY",
-      "bullish_volume": 1093021.0,
-      "bearish_volume": 539883.0,
-      "net_premium": 720301.0,
+      "bullish_volume": 1578645.0,
+      "bearish_volume": 994884.0,
+      "net_premium": -1505568.0,
       "sentiment": "BULLISH",
-      "confidence": 0.6693724799498317,
+      "confidence": 0.6134164410037735,
       "total_trades": 100
     },
     "QQQ": {
       "ticker": "QQQ",
-      "bullish_volume": 608236.0,
-      "bearish_volume": 619560.0,
-      "net_premium": -8119657.0,
-      "sentiment": "NEUTRAL",
-      "confidence": 0.5,
+      "bullish_volume": 669906.0,
+      "bearish_volume": 445567.0,
+      "net_premium": -5509101.0,
+      "sentiment": "BULLISH",
+      "confidence": 0.6005577902826873,
       "total_trades": 100
     },
     "ORCL": {
       "ticker": "ORCL",
-      "bullish_volume": 154238.0,
-      "bearish_volume": 97036.0,
-      "net_premium": -469802.0,
-      "sentiment": "BULLISH",
-      "confidence": 0.613823953134825,
+      "bullish_volume": 57856.0,
+      "bearish_volume": 84345.0,
+      "net_premium": 4595232.0,
+      "sentiment": "NEUTRAL",
+      "confidence": 0.5,
       "total_trades": 100
     },
     "XOM": {
       "ticker": "XOM",
-      "bullish_volume": 46270.0,
-      "bearish_volume": 41196.0,
-      "net_premium": 3049205.0,
+      "bullish_volume": 72692.0,
+      "bearish_volume": 75130.0,
+      "net_premium": 1150141.0,
       "sentiment": "NEUTRAL",
       "confidence": 0.5,
-      "total_trades": 57
+      "total_trades": 100
     },
     "XLI": {
       "ticker": "XLI",
-      "bullish_volume": 71964.0,
-      "bearish_volume": 80641.0,
-      "net_premium": -327720.0,
+      "bullish_volume": 37503.0,
+      "bearish_volume": 56021.0,
+      "net_premium": -273157.0,
       "sentiment": "NEUTRAL",
       "confidence": 0.5,
       "total_trades": 100
     },
     "COIN": {
       "ticker": "COIN",
-      "bullish_volume": 189961.0,
-      "bearish_volume": 245365.0,
-      "net_premium": 1038536.0,
+      "bullish_volume": 44827.0,
+      "bearish_volume": 34038.0,
+      "net_premium": -3228552.0,
       "sentiment": "NEUTRAL",
       "confidence": 0.5,
       "total_trades": 100
     }
   },
-  "breakouts": [],
+  "breakouts": [
+    {
+      "ticker": "XLK",
+      "change_pct": -1.184191753459835
+    }
+  ],
   "alerts": []
 }

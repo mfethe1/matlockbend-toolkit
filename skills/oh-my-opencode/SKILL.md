@@ -159,10 +159,10 @@ Categories route tasks to Sisyphus-Junior with domain-optimized models via `dele
 
 | Category | Default Model | Variant | Provider Priority Chain | Best For |
 |----------|---------------|---------|------------------------|----------|
-| `visual-engineering` | `gemini-3-pro` | — | google → anthropic → zai-coding-plan | Frontend, UI/UX, design, styling, animation |
+| `visual-engineering` | `gemini-3.1-pro` | — | google → anthropic → zai-coding-plan | Frontend, UI/UX, design, styling, animation |
 | `ultrabrain` | `gpt-5.2-codex` | `xhigh` | openai → google → anthropic | Deep logical reasoning, complex architecture |
 | `deep` | `gpt-5.2-codex` | `medium` | openai → anthropic → google | Goal-oriented autonomous problem-solving (Hephaestus-style) |
-| `artistry` | `gemini-3-pro` | `max` | google → anthropic → openai | Creative/novel approaches, unconventional solutions |
+| `artistry` | `gemini-3.1-pro` | `max` | google → anthropic → openai | Creative/novel approaches, unconventional solutions |
 | `quick` | `claude-haiku-4-5` | — | anthropic → google → opencode | Trivial tasks, single file changes, typo fixes |
 | `unspecified-low` | `claude-sonnet-4-5` | — | anthropic → openai → google | General tasks, low effort |
 | `unspecified-high` | `claude-opus-4-5` | `max` | anthropic → openai → google | General tasks, high effort |

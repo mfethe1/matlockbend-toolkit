@@ -1,0 +1,11 @@
+{
+  "name": "memu-dashboard",
+  "version": "1.0.0",
+  "description": "memU Shared Memory Dashboard - Multi-agent monitoring",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "sync:md": "node scripts/md_to_memu_sync.js"
+  },
+  "dependencies": {}
+}

@@ -43,6 +43,9 @@ fi
   echo "[5] research pulse (brave + firecrawl if keys available)"
   python3 "$ROOT/tools/memu_research_pulse.py" || true
 
+  echo "[6] skill acquisition scout (github + clawhub + arxiv)"
+  python3 "$ROOT/tools/skill_scout.py" || true
+
   echo "[done]"
 } >> "$LOG" 2>&1
 

@@ -1,0 +1,76 @@
+{
+  "base": "https://api-production-86f5.up.railway.app/api/v1/memu",
+  "key_source": "railway:variables:api",
+  "key_preview": "memu...pcCc",
+  "health": {
+    "public": {
+      "code": 200,
+      "snippet": "{\"ok\":true,\"db\":\"ok\",\"schema\":\"ok\",\"vector\":\"ok\",\"total_memories\":381}"
+    },
+    "with_key": {
+      "code": 200,
+      "snippet": "{\"ok\":true,\"db\":\"ok\",\"schema\":\"ok\",\"vector\":\"ok\",\"total_memories\":381}"
+    }
+  },
+  "health_auth_ok": true,
+  "endpoint_auth_ok": true,
+  "compatibility_probe": {
+    "endpoint": "search-text",
+    "header": "X-API-Key",
+    "mode": "json",
+    "attempts": 1,
+    "code": 200,
+    "ok": true,
+    "rate_limited": false,
+    "snippet": "{\"ok\":true,\"results\":[{\"id\":43,\"content\":\"Winnie memU health rotation heartbeat - Monday 2026-02-23 06:03 AM ET. Health check passed: db=ok, schema=ok, vector=ok, total_memories=42. All endpoints nominal.\",\"metadata\":{\"rotation\":\"winnie-hea"
+  },
+  "semantic_probe": {
+    "code": 200,
+    "scores": [
+      0.10000000149011612
+    ],
+    "score_stuck_at_half": false
+  },
+  "ok": true,
+  "auth_error": false,
+  "rate_limited_hits": 0,
+  "results": [
+    {
+      "endpoint": "search",
+      "header": "X-MemU-Key",
+      "mode": "json",
+      "attempts": 1,
+      "code": 200,
+      "snippet": "{\"ok\":true,\"results\":[{\"id\":43,\"content\":\"Winnie memU health rotation heartbeat - Monday 2026-02-23 06:03 AM ET. Health check passed: db=ok, schema=ok, vector=ok, total_memories=42. All endpoints nominal.\",\"metadata\":{\"rotation\":\"winnie-hea",
+      "rate_limited": false
+    },
+    {
+      "endpoint": "search-text",
+      "header": "X-MemU-Key",
+      "mode": "json",
+      "attempts": 1,
+      "code": 200,
+      "snippet": "{\"ok\":true,\"results\":[{\"id\":43,\"content\":\"Winnie memU health rotation heartbeat - Monday 2026-02-23 06:03 AM ET. Health check passed: db=ok, schema=ok, vector=ok, total_memories=42. All endpoints nominal.\",\"metadata\":{\"rotation\":\"winnie-hea",
+      "rate_limited": false
+    },
+    {
+      "endpoint": "add",
+      "header": "X-MemU-Key",
+      "mode": "json",
+      "attempts": 1,
+      "code": 200,
+      "snippet": "{\"ok\":true,\"id\":382}",
+      "rate_limited": false
+    },
+    {
+      "endpoint": "add-verify",
+      "header": "X-MemU-Key",
+      "mode": "json",
+      "attempts": 1,
+      "code": 200,
+      "snippet": "{\"ok\":true,\"results\":[{\"id\":382,\"content\":\"memu_auth_diagnostics healthcheck diag-3173fb329a\",\"metadata\":{\"agent\":\"rosie\",\"source\":\"tools/memu_auth_diagnostics.py\",\"expires\":null,\"confidence\":\"high\",\"diag_nonce\":\"diag-3173fb329a\",\"supersede",
+      "rate_limited": false
+    }
+  ],
+  "recommendation": "Auth accepted by at least one endpoint/header permutation"
+}
