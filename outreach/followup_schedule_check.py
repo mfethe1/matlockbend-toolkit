@@ -105,6 +105,7 @@ def main() -> None:
     hours_to_clear_24h_sla = 24.0
     required_followups_per_hour = (len(overdue) / hours_to_clear_24h_sla) if overdue else 0.0
     required_followups_per_hour_weighted = ((len(overdue) + overdue_load_days) / hours_to_clear_24h_sla) if overdue else 0.0
+    required_followups_per_hour_weighted_48h_clear = ((len(overdue) + overdue_load_days) / 48.0) if overdue else 0.0
     projected_days_to_clear_at_current_rate = None
     if avg_sends_per_day_7d > 0 and overdue:
         projected_days_to_clear_at_current_rate = len(overdue) / avg_sends_per_day_7d
@@ -161,6 +162,7 @@ def main() -> None:
         'followup_sla_breach_rate': round(followup_sla_breach_rate, 4),
         'required_followups_per_hour_24h_clear': round(required_followups_per_hour, 2),
         'required_followups_per_hour_weighted_24h_clear': round(required_followups_per_hour_weighted, 2),
+        'required_followups_per_hour_weighted_48h_clear': round(required_followups_per_hour_weighted_48h_clear, 2),
         'sends_last_7d': sends_last_7d,
         'avg_sends_per_day_7d': round(avg_sends_per_day_7d, 2),
         'required_sends_per_day_7d_clear': round(required_sends_per_day_7d_clear, 2),
@@ -191,6 +193,7 @@ def main() -> None:
     print(f'overdue_load_days={overdue_load_days:.2f}')
     print(f'required_followups_per_hour_24h_clear={required_followups_per_hour:.2f}')
     print(f'required_followups_per_hour_weighted_24h_clear={required_followups_per_hour_weighted:.2f}')
+    print(f'required_followups_per_hour_weighted_48h_clear={required_followups_per_hour_weighted_48h_clear:.2f}')
     print(f'sends_last_7d={sends_last_7d}')
     print(f'avg_sends_per_day_7d={avg_sends_per_day_7d:.2f}')
     print(f'required_sends_per_day_7d_clear={required_sends_per_day_7d_clear:.2f}')

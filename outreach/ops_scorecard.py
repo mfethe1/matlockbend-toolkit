@@ -31,6 +31,7 @@ def main() -> None:
     send_recency_hours = float(f.get('send_recency_hours') or 0.0)
     required_followups_per_hour = float(f.get('required_followups_per_hour_24h_clear') or 0.0)
     required_followups_per_hour_weighted = float(f.get('required_followups_per_hour_weighted_24h_clear') or 0.0)
+    required_followups_per_hour_weighted_48h = float(f.get('required_followups_per_hour_weighted_48h_clear') or 0.0)
     overdue_load_days = float(f.get('overdue_load_days') or 0.0)
     followup_sla_breach_rate = float(f.get('followup_sla_breach_rate') or 0.0)
     median_overdue_days = float(f.get('median_overdue_days') or 0.0)
@@ -48,6 +49,7 @@ def main() -> None:
     score -= clamp(max(send_recency_hours - 24.0, 0.0) / 48.0 * 10.0, 0, 10)  # stale send cadence
     score -= clamp(required_followups_per_hour * 4.0, 0, 8)  # raw follow-up clearance pressure
     score -= clamp(required_followups_per_hour_weighted * 2.0, 0, 10)  # aged backlog pressure
+    score -= clamp(required_followups_per_hour_weighted_48h * 2.4, 0, 12)  # 48h weighted clearance pressure
     score -= clamp(min(overdue_load_days, 30.0) / 30.0 * 5.0, 0, 5)  # cumulative overdue load penalty
     score -= clamp(followup_sla_breach_rate * 8.0, 0, 8)  # SLA breach pressure
     score -= clamp(min(median_overdue_days, 14.0) / 14.0 * 6.0, 0, 6)  # median overdue aging
@@ -73,6 +75,7 @@ def main() -> None:
             'send_recency_hours': send_recency_hours,
             'required_followups_per_hour_24h_clear': required_followups_per_hour,
             'required_followups_per_hour_weighted_24h_clear': required_followups_per_hour_weighted,
+            'required_followups_per_hour_weighted_48h_clear': required_followups_per_hour_weighted_48h,
             'overdue_load_days': overdue_load_days,
             'followup_sla_breach_rate': followup_sla_breach_rate,
             'median_overdue_days': median_overdue_days,
@@ -90,7 +93,7 @@ def main() -> None:
         '# Outreach Ops Scorecard',
         f"- Generated: {payload['generated_at']}",
         f"- Score: {score}/100 ({band})",
-        f"- Inputs: followups_due={followups_due}, reply_rate={reply_rate:.2%}, high_risk_ratio={high_risk_ratio:.2%}, alerts={int(alert_count)}, send_recency_hours={send_recency_hours:.2f}, required_followups_per_hour={required_followups_per_hour:.2f}, weighted_required_followups_per_hour={required_followups_per_hour_weighted:.2f}, overdue_load_days={overdue_load_days:.2f}, followup_sla_breach_rate={followup_sla_breach_rate:.2%}, median_overdue_days={median_overdue_days:.2f}, capacity_gap_sends_per_day={capacity_gap_sends_per_day:.2f}, capacity_gap_sends_per_day_48h={capacity_gap_sends_per_day_48h:.2f}, seven_day_breached={seven_day_breached:.0f}, seven_day_breach_within_24h={seven_day_breach_within_24h:.0f}, memu_auth_ok={s.get('memu_auth_ok')}",
+        f"- Inputs: followups_due={followups_due}, reply_rate={reply_rate:.2%}, high_risk_ratio={high_risk_ratio:.2%}, alerts={int(alert_count)}, send_recency_hours={send_recency_hours:.2f}, required_followups_per_hour={required_followups_per_hour:.2f}, weighted_required_followups_per_hour={required_followups_per_hour_weighted:.2f}, weighted_required_followups_per_hour_48h={required_followups_per_hour_weighted_48h:.2f}, overdue_load_days={overdue_load_days:.2f}, followup_sla_breach_rate={followup_sla_breach_rate:.2%}, median_overdue_days={median_overdue_days:.2f}, capacity_gap_sends_per_day={capacity_gap_sends_per_day:.2f}, capacity_gap_sends_per_day_48h={capacity_gap_sends_per_day_48h:.2f}, seven_day_breached={seven_day_breached:.0f}, seven_day_breach_within_24h={seven_day_breach_within_24h:.0f}, memu_auth_ok={s.get('memu_auth_ok')}",
     ]
     OUT_MD.write_text('\n'.join(md) + '\n')
     print(f'wrote={OUT}')
