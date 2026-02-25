@@ -8,6 +8,35 @@ cd "$ROOT_DIR"
 
 fail=0
 
+# 0) Production availability checks (frontend + API + memU health)
+FRONTEND_URL="${FRONTEND_URL:-https://frontend-production-8e8c9.up.railway.app}"
+API_BASE_URL="${API_BASE_URL:-https://api-production-86f5.up.railway.app}"
+
+frontend_code=$(curl -sS -o /dev/null -w "%{http_code}" "$FRONTEND_URL" || true)
+if [[ "$frontend_code" != "200" ]]; then
+  echo "ERROR: Frontend unhealthy at $FRONTEND_URL (http=$frontend_code)" >&2
+  fail=1
+else
+  frontend_ttfb=$(curl -sS -o /dev/null -w "%{time_starttransfer}" "$FRONTEND_URL" || true)
+  echo "OK: Frontend healthy (http=200, ttfb=${frontend_ttfb}s)"
+fi
+
+api_health=$(curl -sS "$API_BASE_URL/health" || true)
+if ! echo "$api_health" | jq -e '.status == "healthy"' >/dev/null 2>&1; then
+  echo "ERROR: API health check failed at $API_BASE_URL/health (body=$api_health)" >&2
+  fail=1
+else
+  echo "OK: API healthy"
+fi
+
+memu_health_code=$(curl -sS -o /tmp/memu_health_body -w "%{http_code}" "$API_BASE_URL/api/v1/memu/health" || true)
+if [[ "$memu_health_code" != "200" ]] || ! jq -e '.ok == true and .db == "ok" and .schema == "ok" and .vector == "ok"' /tmp/memu_health_body >/dev/null 2>&1; then
+  echo "ERROR: memU health failed (http=$memu_health_code body=$(cat /tmp/memu_health_body 2>/dev/null || true))" >&2
+  fail=1
+else
+  echo "OK: memU health reports db/schema/vector ok"
+fi
+
 # 1) Local agent-facing code must not reference MEMU_DATABASE_URL directly.
 if rg -n "MEMU_DATABASE_URL" tools/ self_improvement/ agent-coordination/ scripts/ \
   --glob '!memory/**' \
@@ -40,7 +69,7 @@ if rg -n "\\.railway\\.internal" tools/ self_improvement/ agent-coordination/ sc
 fi
 
 # 3) Probe public memU endpoint contract with header fallback + endpoint-specific payloads.
-MEMU_BASE_URL="${MEMU_BASE_URL:-https://api-production-86f5.up.railway.app}"
+MEMU_BASE_URL="${MEMU_BASE_URL:-$API_BASE_URL}"
 MEMU_API_KEY="${MEMU_API_KEY:-${MEMU_SHARED_SECRET:-}}"
 if [[ -z "$MEMU_API_KEY" && -f "$ROOT_DIR/SECRETS.md" ]]; then
   MEMU_API_KEY=$(python3 - "$ROOT_DIR/SECRETS.md" <<'PY'
