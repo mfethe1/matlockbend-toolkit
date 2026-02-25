@@ -42,7 +42,18 @@ fi
 # 3) Probe public memU endpoint contract with header fallback + endpoint-specific payloads.
 MEMU_BASE_URL="${MEMU_BASE_URL:-https://api-production-86f5.up.railway.app}"
 MEMU_API_KEY="${MEMU_API_KEY:-${MEMU_SHARED_SECRET:-}}"
-[ -n "$MEMU_API_KEY" ] || { echo "ERROR: set MEMU_API_KEY or MEMU_SHARED_SECRET" >&2; exit 2; }
+if [[ -z "$MEMU_API_KEY" && -f "$ROOT_DIR/SECRETS.md" ]]; then
+  MEMU_API_KEY=$(python3 - "$ROOT_DIR/SECRETS.md" <<'PY'
+import re, sys
+text = open(sys.argv[1], encoding="utf-8", errors="ignore").read()
+bt = chr(96)
+pattern = rf"(?im)^\s*[-*]\s*\*\*memu[^\n:]*key[^\n:]*:\*\*\s*{bt}([^{bt}]+){bt}"
+m = re.search(pattern, text)
+print((m.group(1).strip() if m else ""))
+PY
+)
+fi
+[ -n "$MEMU_API_KEY" ] || { echo "ERROR: set MEMU_API_KEY or MEMU_SHARED_SECRET (or define memU key in SECRETS.md)" >&2; exit 2; }
 
 probe_ep() {
   local ep="$1" payload="$2"
@@ -70,8 +81,8 @@ probe_ep() {
   return 0
 }
 
-probe_ep "search" '{"query":"health","limit":1}' || fail=1
-probe_ep "search-text" '{"query":"health","limit":1}' || fail=1
-probe_ep "add" '{"content":"memu-contract-probe","metadata":{"source":"contract-check"}}' || fail=1
+probe_ep "search" '{"agent_id":"agent/main/winnie","query":"health","limit":1}' || fail=1
+probe_ep "search-text" '{"agent_id":"agent/main/winnie","query":"health","limit":1}' || fail=1
+probe_ep "add" '{"agent_id":"agent/main/winnie","content":"memu-contract-probe","memory_type":"episodic","metadata":{"source":"contract-check"}}' || fail=1
 
 exit $fail
