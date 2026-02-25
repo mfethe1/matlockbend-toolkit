@@ -1,12 +1,11 @@
-# memU Health Check — 2026-02-24 21:06
+# memU Health Check — 2026-02-24 23:48
 
 ## Endpoint
 - Base: https://api-production-86f5.up.railway.app/api/v1/memu
-✅ Health endpoint OK (http=200, latency=196ms)
-- Latency samples(ms): 213 196 1155 193 167
-- p95 latency(ms): 1155
-- Warmup applied: yes (prewarm samples(ms): 210 206 227 1271 571)
-⚠️  High memU latency spike (median=196ms, p95=1155ms)
+✅ Health endpoint OK (http=200, latency=164ms)
+- Latency samples(ms): 155 185 172 164 154
+- p95 latency(ms): 185
+✅ memU latency within target (<250ms median+p95): median=164ms, p95=185ms
 ## Auth Contract
 ✅ Search endpoint enforces auth (http=401)
 ✅ Search-text endpoint enforces auth (http=401)

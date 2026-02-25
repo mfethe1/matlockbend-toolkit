@@ -21,9 +21,11 @@ DELIVERY_BUDGET_WARN_THRESHOLD="${DELIVERY_BUDGET_WARN_THRESHOLD:-1}"
 CHAT_NOT_FOUND_WARN_THRESHOLD="${CHAT_NOT_FOUND_WARN_THRESHOLD:-1}"
 API_RATE_LIMIT_THRESHOLD="${API_RATE_LIMIT_THRESHOLD:-50}"
 API_RATE_LIMIT_WARN_THRESHOLD="${API_RATE_LIMIT_WARN_THRESHOLD:-10}"
+NODE_TIMEOUT_THRESHOLD="${NODE_TIMEOUT_THRESHOLD:-50}"
+NODE_TIMEOUT_WARN_THRESHOLD="${NODE_TIMEOUT_WARN_THRESHOLD:-10}"
 LOG_WINDOW_MINUTES="${LOG_WINDOW_MINUTES:-180}"
 
-python3 - "$CRON_FILE" "$REPORT_FILE" "$DELIVERY_BUDGET_THRESHOLD" "$CHAT_NOT_FOUND_THRESHOLD" "$DELIVERY_BUDGET_WARN_THRESHOLD" "$CHAT_NOT_FOUND_WARN_THRESHOLD" "$API_RATE_LIMIT_THRESHOLD" "$API_RATE_LIMIT_WARN_THRESHOLD" "$LOG_WINDOW_MINUTES" <<'PY'
+python3 - "$CRON_FILE" "$REPORT_FILE" "$DELIVERY_BUDGET_THRESHOLD" "$CHAT_NOT_FOUND_THRESHOLD" "$DELIVERY_BUDGET_WARN_THRESHOLD" "$CHAT_NOT_FOUND_WARN_THRESHOLD" "$API_RATE_LIMIT_THRESHOLD" "$API_RATE_LIMIT_WARN_THRESHOLD" "$NODE_TIMEOUT_THRESHOLD" "$NODE_TIMEOUT_WARN_THRESHOLD" "$LOG_WINDOW_MINUTES" <<'PY'
 import json, re, sys, time
 from collections import Counter
 from datetime import datetime, timezone
@@ -36,9 +38,12 @@ delivery_budget_warn_threshold = int(sys.argv[5])
 chat_not_found_warn_threshold = int(sys.argv[6])
 api_rate_limit_threshold = int(sys.argv[7])
 api_rate_limit_warn_threshold = int(sys.argv[8])
-log_window_minutes = int(sys.argv[9])
+node_timeout_threshold = int(sys.argv[9])
+node_timeout_warn_threshold = int(sys.argv[10])
+log_window_minutes = int(sys.argv[11])
 now = int(time.time() * 1000)
 gateway_log = Path.home() / ".openclaw" / "logs" / "gateway.err.log"
+node_log = Path.home() / ".openclaw" / "logs" / "node.err.log"
 
 with open(cron_file) as f:
     data = json.load(f)
@@ -130,6 +135,8 @@ if changed:
 mem_quota_hits = 0
 delivery_budget_hits = 0
 api_rate_limit_hits = 0
+node_gateway_timeout_hits = 0
+node_module_missing_hits = 0
 telegram_chat_not_found_hits = 0
 legacy_chat_not_found_hits = 0
 chat_not_found_targets = Counter()
@@ -202,6 +209,20 @@ if gateway_log.exists():
     except Exception:
         pass
 
+if node_log.exists():
+    try:
+        lines = node_log.read_text(errors="ignore").splitlines()[-4000:]
+        for line in lines:
+            if not in_window(line):
+                continue
+            low = line.lower()
+            if "node host gateway connect failed" in low and "etimedout" in low:
+                node_gateway_timeout_hits += 1
+            if "cannot find module" in low and "openclaw/node_modules/ignore/index.js" in low:
+                node_module_missing_hits += 1
+    except Exception:
+        pass
+
 platform_signal_issues = []
 platform_signal_warnings = []
 delivery_budget_unique_count = len(delivery_budget_unique_runs)
@@ -229,6 +250,18 @@ elif api_rate_limit_hits >= api_rate_limit_warn_threshold:
     platform_signal_warnings.append(
         f"embedded API rate-limit events {api_rate_limit_hits} (warn >= {api_rate_limit_warn_threshold})"
     )
+if node_gateway_timeout_hits > node_timeout_threshold:
+    platform_signal_issues.append(
+        f"node host gateway ETIMEDOUT events {node_gateway_timeout_hits} (> {node_timeout_threshold})"
+    )
+elif node_gateway_timeout_hits >= node_timeout_warn_threshold:
+    platform_signal_warnings.append(
+        f"node host gateway ETIMEDOUT events {node_gateway_timeout_hits} (warn >= {node_timeout_warn_threshold})"
+    )
+if node_module_missing_hits > 0:
+    platform_signal_issues.append(
+        f"node module missing events {node_module_missing_hits} (openclaw/node_modules/ignore/index.js)"
+    )
 
 with open(report, "a") as out:
     out.write("## Summary\n")
@@ -242,6 +275,8 @@ with open(report, "a") as out:
     out.write(f"- log_window_minutes: {log_window_minutes}\n")
     out.write(f"- gateway_embeddings_quota_errors(window): {mem_quota_hits}\n")
     out.write(f"- gateway_embedded_api_rate_limit(window): {api_rate_limit_hits}\n")
+    out.write(f"- node_gateway_etimedout(window): {node_gateway_timeout_hits}\n")
+    out.write(f"- node_module_missing_ignore(window): {node_module_missing_hits}\n")
     out.write(f"- gateway_delivery_recovery_budget_exceeded(window_lines): {delivery_budget_hits}\n")
     out.write(f"- gateway_delivery_recovery_budget_exceeded(window_unique_runs): {delivery_budget_unique_count}\n")
     out.write(f"- gateway_telegram_chat_not_found(window): {telegram_chat_not_found_hits}\n")
