@@ -6,6 +6,7 @@ import hashlib
 import json
 import os
 import pathlib
+import re
 import subprocess
 import tarfile
 import tempfile
@@ -22,6 +23,34 @@ def sha256_file(path: pathlib.Path) -> str:
 def latest_local(out_dir: pathlib.Path) -> pathlib.Path | None:
     files = sorted(out_dir.glob("workspace-backup-*.tar.gz.gpg"), key=lambda p: p.stat().st_mtime, reverse=True)
     return files[0] if files else None
+
+
+def resolve_passphrase(env_name: str) -> str | None:
+    # 1) direct env
+    v = os.getenv(env_name)
+    if v:
+        return v
+
+    # 2) workspace .env fallback
+    env_file = pathlib.Path("/Users/mfethe/openclaw-shared/workspace/.env")
+    if env_file.exists():
+        for line in env_file.read_text(encoding="utf-8", errors="ignore").splitlines():
+            line = line.strip()
+            if not line or line.startswith("#") or "=" not in line:
+                continue
+            k, val = line.split("=", 1)
+            if k.strip() == env_name and val.strip():
+                return val.strip().strip('"').strip("'")
+
+    # 3) SECRETS.md fallback (key: value or key=value)
+    secrets_file = pathlib.Path("/Users/mfethe/openclaw-shared/workspace/SECRETS.md")
+    if secrets_file.exists():
+        text = secrets_file.read_text(encoding="utf-8", errors="ignore")
+        m = re.search(rf"(?im)^\s*{re.escape(env_name)}\s*[:=]\s*(.+?)\s*$", text)
+        if m:
+            return m.group(1).strip().strip('"').strip("'")
+
+    return None
 
 
 def main() -> int:
@@ -52,9 +81,9 @@ def main() -> int:
     if not backup:
         raise RuntimeError("No backup found")
 
-    passphrase = os.getenv(args.passphrase_env)
+    passphrase = resolve_passphrase(args.passphrase_env)
     if not passphrase:
-        raise RuntimeError(f"Missing env {args.passphrase_env}")
+        raise RuntimeError(f"Missing env {args.passphrase_env} (and no fallback found in .env/SECRETS.md)")
 
     with tempfile.TemporaryDirectory(prefix="backup-drill-") as td:
         td_path = pathlib.Path(td)
