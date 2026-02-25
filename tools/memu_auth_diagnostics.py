@@ -265,11 +265,16 @@ def main() -> int:
     semantic_scores = _extract_scores(semantic_probe_snippet)
     semantic_score_stuck = bool(semantic_scores) and all(abs(s - 0.5) < 1e-9 for s in semantic_scores)
     compatibility_probe = _compatibility_probe(key)
+    compatibility_drift = bool(endpoint_auth_ok and not compatibility_probe.get("ok", False))
 
     state = (
         "rate_limited"
         if rate_limited_hits > 0
-        else ("auth_error" if auth_error else ("ok" if auth_ok else "error"))
+        else (
+            "compatibility_drift"
+            if compatibility_drift
+            else ("auth_error" if auth_error else ("ok" if auth_ok else "error"))
+        )
     )
     payload = {
         "base": BASE,
@@ -282,6 +287,7 @@ def main() -> int:
         "health_auth_ok": health_auth_ok,
         "endpoint_auth_ok": endpoint_auth_ok,
         "compatibility_probe": compatibility_probe,
+        "compatibility_drift": compatibility_drift,
         "semantic_probe": {
             "code": semantic_probe_code,
             "scores": semantic_scores,
@@ -304,7 +310,11 @@ def main() -> int:
                     else (
                         "Semantic scores appear stuck at 0.5; embeddings likely null/degraded. Check embedding provider quota/config in production."
                         if semantic_score_stuck
-                        else "Auth accepted by at least one endpoint/header permutation"
+                        else (
+                            "Primary auth header passed but compatibility probe failed; alert and investigate X-API-Key backward-compat drift"
+                            if compatibility_drift
+                            else "Auth accepted by at least one endpoint/header permutation"
+                        )
                     )
                 )
             )
@@ -316,6 +326,8 @@ def main() -> int:
     print(json.dumps(payload, indent=2))
     if state == "ok":
         return 0
+    if state == "compatibility_drift":
+        return 4
     if state == "rate_limited":
         return 3
     return 1

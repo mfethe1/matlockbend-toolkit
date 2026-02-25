@@ -102,6 +102,10 @@ PY
         memu_fail=1
         memu_fail_count=2
         echo "WARN: memu auth diagnostics returned rate_limited state" >&2
+      elif [ "$diag_state" = "compatibility_drift" ]; then
+        memu_fail=1
+        memu_fail_count=1
+        echo "WARN: memu auth compatibility drift detected (X-MemU-Key passed while X-API-Key failed)" >&2
       else
         memu_fail=1
         memu_fail_count=3

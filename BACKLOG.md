@@ -46,8 +46,8 @@ NOTE: Stale auto-generated Feb 13 block archived to BACKLOG_STALE_2026-02-13.md
 ### P0 — Reliability + Contract Hardening (this week)
 - **Task:** Standardize memU auth contract + fallback behavior (`X-MemU-Key` primary, `X-API-Key` compatibility) (OWNER: Macklemore)
   - STATUS: in_progress
-  - NEXT ACTION: enable write-read auth canary in diagnostics (`MEMU_DIAG_SKIP_ADD=0`) and wire alerting when compatibility probe drifts from primary-header pass state.
-  - BLOCKER: none (hourly ops check now emits auth-contract artifact and docs matrix is aligned to live probes; evidence: `scripts/fumemory_ops_check.sh`, `docs/memu.md`, `memu-dashboard/reports/auth-contract-check-2026-02-24T23-05-42Z.json`, `memu-dashboard/reports/ops-check/2026-02-24T23-05-42Z.log`).
+  - NEXT ACTION: route `compatibility_drift` warnings to paging/Telegram incident channel so contract drift creates a visible alert, then hold for 24h to confirm no false positives.
+  - BLOCKER: none (write-read canary now enforced with `MEMU_DIAG_SKIP_ADD=0`; compatibility drift state added in `tools/memu_auth_diagnostics.py` and consumed in `scripts/lenny_cron_guard.sh`; validation: `python3 -m py_compile tools/memu_auth_diagnostics.py`, `bash -n scripts/lenny_cron_guard.sh`, `MEMU_DIAG_SKIP_ADD=0 python3 tools/memu_auth_diagnostics.py | jq '{state, endpoint_auth_ok, compatibility_drift}'` => `state=ok`; runtime evidence: `./scripts/lenny_cron_guard.sh` emitted add/add-verify success + compatibility probe status and wrote `memu-dashboard/reports/auth-contract-check-2026-02-25T0606-0500.json`).
 - **Task:** Remove false-green health states under 429 pressure (OWNER: Winnie + Macklemore)
   - STATUS: in_progress
   - NEXT ACTION: run a forced-429 canary (staging/proxy throttle) so cron emits `state=rate_limited` and verify alert path end-to-end before marking done.
@@ -100,9 +100,10 @@ NOTE: Stale auto-generated Feb 13 block archived to BACKLOG_STALE_2026-02-13.md
 ### P0 — Shared Task State in memU
 - **Task:** Create `backlog_items` + `backlog_events` schema (or equivalent memory namespaces) for lane-lock task state (OWNER: Macklemore)
   - STATUS: in_progress
-  - NEXT ACTION: wire parser/upsert projector so `BACKLOG.md` updates emit `backlog_events` rows and conflict-safe upserts into `backlog_items`.
-  - BLOCKER: none
-  - EVIDENCE: `fumemory/memu/events_schema.sql` (new `backlog_items` + `backlog_events` DDL, indexes, `backlog_items_updated_at` trigger), `fumemory/tests/test_backlog_projection_schema.py`, `pytest -q tests/test_backlog_projection_schema.py` => 2 passed; regression sanity `PYTHONPATH=. pytest -q tests/test_state_projector_consumer.py` => 5 passed.
+  - NEXT ACTION: run publish + replay proof once NATS is reachable, then capture `STATE_PROJECTOR` evidence showing writes to both `state_events` and `backlog_*` tables from live stream traffic.
+  - BLOCKER: local NATS endpoint unavailable in this cron window (`nats://127.0.0.1:4222` connection refused), so `--publish` path cannot complete until gateway/NATS is up.
+  - EVIDENCE: `fumemory/memu/events_schema.sql` (new `backlog_items` + `backlog_events` DDL, indexes, `backlog_items_updated_at` trigger), `fumemory/memu/backlog_projection.py` (parser + lane inference helpers), `fumemory/memu/state_projector.py` (backlog upsert/event projection hooks), `fumemory/scripts/sync_backlog_state_events.py` (new mirror emitter), `fumemory/tests/test_backlog_projection_schema.py`, `fumemory/tests/test_backlog_projection_parser.py`, `fumemory/tests/test_state_projector_consumer.py`, `fumemory/tests/test_backlog_state_sync_script.py`; validation refresh: `pytest -q tests/test_backlog_state_sync_script.py tests/test_state_projector_consumer.py` => 8 passed; dry-run artifact: `fumemory/artifacts/state-events/backlog-sync-2026-02-25T08-06-28Z.jsonl`; publish-attempt log: repeated `Connect call failed ('127.0.0.1', 4222)` from `python3 scripts/sync_backlog_state_events.py --backlog ../BACKLOG.md --publish ...`; commits `6a2ecc7`, `5c8c69d`.
+
 - **Task:** Mirror `BACKLOG.md` -> memU canonical projection with conflict-safe upserts (OWNER: Winnie + Macklemore)
   - STATUS: pending
   - NEXT ACTION: implement parser + upsert pipeline and generate md projection from memU for human-readable review.
@@ -166,8 +167,10 @@ NOTE: Stale auto-generated Feb 13 block archived to BACKLOG_STALE_2026-02-13.md
 ### P0 — Breakpoint Discovery (first priority)
 - **Task:** OAuth/Auth flow break-test matrix (localhost, prod URL, stale redirect, invalid code, expired session) (OWNER: Lenny + Macklemore)
   - STATUS: in_progress
-  - NEXT ACTION: inject test Supabase env (`NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`) into Playwright webServer and rerun `tests/e2e/02-login.spec.ts` for live localhost/prod sign-in proof; vitest auth matrix/origin suite is currently green (6/6).
-  - BLOCKER: Playwright auth smoke still blocked by missing Supabase env in runtime middleware (evidence: `buildbid/artifacts/qa/2026-02-24T1618-break-first/auth-smoke-playwright.log`; latest cycle evidence: `buildbid/artifacts/qa-break-first-20260224-201845.log`).
+  - NEXT ACTION: rerun full live OAuth matrix immediately once test OAuth creds are available in cron/runner env; keep Playwright login UI spec in the auth smoke gate.
+  - FANOUT (2026-02-25 00:35 ET): subagent `buildbid-mack-auth-matrix-runtime-env` (model `openai-codex/gpt-5.3-codex-spark`) failed to start in this cron session due model usage-limit; lane resumed with direct patch commit `004d3f3`.
+  - BLOCKER: runtime Supabase env injection is resolved and login selector drift is fixed, but live OAuth E2E remains blocked by missing test OAuth credentials in cron environment.
+  - EVIDENCE: commit `0da9e03` (`buildbid/tests/e2e/02-login.spec.ts` selector fix); `npx playwright test tests/e2e/02-login.spec.ts --reporter=line` => 4 passed (`buildbid/artifacts/qa/2026-02-25T09-06-49Z-auth-selector-fix/01-playwright-login-spec.log`); `npx vitest run tests/site-url.test.ts tests/auth-callback-route.test.ts` => 6 passed (`buildbid/artifacts/qa/2026-02-25T09-06-58Z-auth-selector-fix/02-vitest-auth-route-site-url.log`).
 - **Task:** Upload→Estimate chaos test (large files, malformed plans, timeout, partial parse) (OWNER: Winnie)
   - STATUS: done
   - NEXT ACTION: landed deterministic 60-case chaos matrix + route hardening (`POST /api/estimate/[id]` JSON/payload validation, `persistEstimate` failure handling, upload max-file guard) via commit `804c26a`; latest artifact `buildbid/artifacts/qa/2026-02-24T23-41-23-upload-estimate-chaos/` (`summary.json` passRate 100%).
@@ -185,7 +188,9 @@ NOTE: Stale auto-generated Feb 13 block archived to BACKLOG_STALE_2026-02-13.md
   - NEXT ACTION: completed with redirect hardening in `src/lib/site-url.ts`, callback origin canonicalization in `src/app/auth/callback/route.ts`, and config matrix tests in `tests/site-url.test.ts` (`npx vitest run tests/site-url.test.ts`).
 - **Task:** Reliability smoke pack every 4h (build, vitest, auth smoke) (OWNER: Team)
   - STATUS: active
-  - NEXT ACTION: latest break-first cycle is green for build + full vitest + upload chaos + API fuzz + attachment extraction; keep Playwright auth smoke as explicit gate once Supabase env is injected. Evidence: `buildbid/artifacts/qa-break-first-20260224-201845.log` (build ✅, vitest 31 files/368 tests ✅, auth vitest smoke 6/6 ✅, upload chaos 63 ✅, API fuzz 19 ✅, attachment extraction 29 ✅).
+  - NEXT ACTION: keep the break-first cycle green on every cadence and immediately run live OAuth E2E matrix when cron credentials are available.
+  - BLOCKER: Playwright/live OAuth smoke still pending OAuth credential injection in test runtime.
+  - EVIDENCE: `buildbid/artifacts/qa/2026-02-25T09-16-57Z-break-first-cycle/` (`01-build.log` ✅ Next.js build; `02-vitest-full.log` ✅ 38 files/407 tests passed, 3 files/31 tests skipped; `03-auth-smoke-vitest.log` ✅ 5 files/14 tests passed; `04-upload-chaos.log` ✅ 60/60; `05-api-fuzz.log` ✅ 19/19; `06-attachment-extraction.log` ✅ 3 files/41 tests passed; `memu-summary.md` ✅ cycle summary + evidence pointers).
 
 ### P1 — BuildBid Incident: OAuth Redirect + R2 Upload Regression (Recovery)
 - **Incident:** `https://buildbid.app/auth/callback` currently returns `Location: https://0.0.0.0:3000/dashboard` in prod while large-file upload flow still needs explicit fallback validation under real-auth conditions.
@@ -197,6 +202,7 @@ NOTE: Stale auto-generated Feb 13 block archived to BACKLOG_STALE_2026-02-13.md
     - Google OAuth sign-in smoke passes end-to-end and lands on dashboard without malformed redirect loops.
     - `tests/site-url.test.ts` includes explicit loopback-origin negative cases and remains green in CI.
   - NEXT ACTION: deploy the latest callback-origin hardening fix, rerun header and auth smoke checks, and log updated artifact path for P1 closure.
+  - FANOUT (2026-02-25 00:35 ET): subagent `buildbid-rosie-oauth-callback-canonicalization` (model `openai-codex/gpt-5.3-codex-spark`) running deploy-readiness patch/tests/header-auth smoke evidence pack.
   - BLOCKER: deployment gate remains pending from BuildBid production rollout queue (requires smoke result + auth env on runner).
   - EVIDENCE: `buildbid/BACKLOG.md` (P0-2), `src/lib/site-url.ts`, `src/app/auth/callback/route.ts`, `tests/site-url.test.ts`, current prod header probe (2026-02-24 22:52 EST).
 - **Task (IR-2026-02-24-B): Ship R2 upload regression recovery assertions + fallback evidence (OWNER: Rosie)
@@ -237,6 +243,10 @@ NOTE: Stale auto-generated Feb 13 block archived to BACKLOG_STALE_2026-02-13.md
 - **Task:** Integrity drill (non-destructive) every 6h (OWNER: Team)
   - STATUS: active
   - NEXT ACTION: validate decrypt + manifest parse + checksum match on first 2 scheduled runs.
+- **Task:** Remediate backup integrity drill failure (`No backup found`) (OWNER: Macklemore)
+  - STATUS: pending
+  - NEXT ACTION: verify backup job output path (`backups/workspace`), confirm backup generation/upload cron is healthy, run one manual backup, then rerun `scripts/backup_integrity_drill.py` and capture mismatch counts artifact.
+  - BLOCKER: latest drill run failed before manifest validation because no encrypted backup artifact was present.
 
 ## Self-Improvement Pipeline Expansion (2026-02-24)
 - **Task:** Maintain learnings directory (`LEARNINGS.md`, `ERRORS.md`, `FEATURE_REQUESTS.md`) with structured entries and supersession tags (OWNER: Team)
@@ -342,14 +352,16 @@ NOTE: Stale auto-generated Feb 13 block archived to BACKLOG_STALE_2026-02-13.md
 
 - **Task:** OAuth/auth reliability + end-to-end sign-in green (OWNER: Macklemore)
   - STATUS: in_progress
-  - NEXT ACTION: run live Google OAuth smoke matrix with real Supabase project creds; unit-level stale redirect + invalid/expired code assertions already enforced in `buildbid/tests/auth-callback-route.test.ts`.
-  - BLOCKER: missing test OAuth credentials in this cron environment.
+  - NEXT ACTION: deploy callback host canonicalization fix, then rerun `npm run qa:oauth-auth-smoke` and live Google OAuth matrix immediately after test creds/session cookie are injected.
+  - BLOCKER: prod callback still redirects to loopback host (`https://0.0.0.0:3000/dashboard`) and cron runner still lacks live OAuth creds (`TEST_SESSION_COOKIE`, auth secrets) for end-to-end sign-in completion.
+  - EVIDENCE: selector drift closed via commit `0da9e03`; unauthenticated login smoke now green (`npx playwright test tests/e2e/02-login.spec.ts` => 4 passed) with artifact `buildbid/artifacts/qa/2026-02-25T09-06-49Z-auth-selector-fix/01-playwright-login-spec.log`; route/url auth tests remain green (`npx vitest run tests/site-url.test.ts tests/auth-callback-route.test.ts` => 6 passed) in `buildbid/artifacts/qa/2026-02-25T09-06-58Z-auth-selector-fix/02-vitest-auth-route-site-url.log`; new deterministic header-probe smoke commit `a203500` + artifact `buildbid/artifacts/qa/2026-02-25T10-06-19-oauth-live-matrix-unblock/pass-fail-matrix.md` confirms callback loopback regression persists while offline auth checks stay green.
   - ACCEPTANCE: 100% pass on auth smoke suite for required environments.
 
 - **Task:** 4-hour pressure-test automation with PASS/FAIL artifacts -> memU + auto-ticketing (OWNER: Lenny)
   - STATUS: in_progress
   - NEXT ACTION: wire scheduled break-test runner to produce evidence and open backlog tickets on failures.
   - FANOUT (2026-02-24 20:35 ET): subagent `buildbid-lenny-pressure-pack` executing implementation + proof run.
+  - FANOUT (2026-02-25 00:35 ET): subagent `buildbid-lenny-pressure-pack-cycle2` (model `openai-codex/gpt-5.3-codex-spark`) executing scheduler/memU/backlog-ticket integration refresh with commit/tests/artifact proof.
   - ACCEPTANCE: every 4-hour run emits artifact + memU write + created/updated backlog items.
 
 ### P1 (Existing-flow improvements)
@@ -376,8 +388,9 @@ NOTE: Stale auto-generated Feb 13 block archived to BACKLOG_STALE_2026-02-13.md
   - ACCEPTANCE: end-to-end email loop closes with tracked state transitions and human approval gates.
 
 - **Task:** Change-order diff engine wired to revised drawing detection + pricing delta output (OWNER: Rosie + Winnie)
-  - STATUS: pending
+  - STATUS: in_progress
   - NEXT ACTION: implement drawing revision comparator and CO delta generator.
+  - FANOUT (2026-02-25 00:35 ET): subagent `buildbid-winnie-co-diff-engine` (model `openai-codex/gpt-5.3-codex-spark`) running comparator + pricing delta implementation with commit/tests/artifact proof.
   - ACCEPTANCE: revised drawings produce deterministic scope + pricing delta package.
 
 ### P2 (Scale/licensing/security)
@@ -419,3 +432,101 @@ NOTE: Stale auto-generated Feb 13 block archived to BACKLOG_STALE_2026-02-13.md
   - NEXT ACTION: keep this as baseline for route regression expansion against new estimate/share edge cases.
 
 Execution rule: each lane must return commit hash, test output, and artifact paths before task can move to done.
+
+## BuildBid 2h Backlog Pull + Fanout (2026-02-25 00:35 ET)
+- **Macklemore lane (infra/backend):** OAuth/Auth flow break-test matrix runtime-env unblock (P0)
+  - STATUS: in_progress
+  - FANOUT: `buildbid-mack-auth-matrix-runtime-env` (model `openai-codex/gpt-5.3-codex-spark`), runId `e78f4148-53a7-45c7-83a3-f00e2367a699`.
+  - REQUIRED RETURN: commit hash + tests + artifact paths.
+- **Winnie lane (product/frontend):** Change-order diff engine (revised drawing detection + pricing delta) (P1)
+  - STATUS: in_progress
+  - FANOUT: `buildbid-winnie-co-diff-engine` (model `openai-codex/gpt-5.3-codex-spark`), runId `ebf587d7-2b91-4ba1-9cd0-848d951c0469`.
+  - REQUIRED RETURN: commit hash + tests + artifact paths.
+- **Rosie lane (research/growth flows):** OAuth callback host canonicalization recovery evidence pack (IR-2026-02-24-A, P1)
+  - STATUS: in_progress
+  - FANOUT: `buildbid-rosie-oauth-callback-canonicalization` (model `openai-codex/gpt-5.3-codex-spark`), runId `d4fb7e73-da4b-43a3-9ea7-8c49e5c2f71a`.
+  - REQUIRED RETURN: commit/no-code-change + probe/tests + artifact paths.
+- **Lenny lane (QA/safety):** 4-hour pressure-test automation -> memU + auto-ticketing (P0)
+  - STATUS: in_progress
+  - FANOUT: `buildbid-lenny-pressure-pack-cycle2` (model `openai-codex/gpt-5.3-codex-spark`), runId `4b2173e9-b82d-4d2c-b833-1d7d2795da49`.
+  - REQUIRED RETURN: commit hash + scheduler proof/tests + artifact paths.
+
+Execution rule: no task moves to done without commit + test output + evidence artifact paths.
+
+## BuildBid 2h Backlog Pull + Fanout (2026-02-25 02:35 ET)
+- **Macklemore lane (infra/backend, P0):** OAuth/auth reliability hardening — fix Playwright login smoke selector drift and keep auth gate deterministic without live creds.
+  - STATUS: done
+  - FANOUT: `buildbid-mack-auth-e2e-selector-fix-2026-02-25-0235` (model `openai-codex/gpt-5.3-codex-spark`), runId `4264ae4f-9f2e-423d-a86e-2bfcf3bfe9d7`.
+  - RETURN: commit `0da9e03`; `npx playwright test tests/e2e/02-login.spec.ts --reporter=line` => 4 passed; `npx vitest run tests/site-url.test.ts tests/auth-callback-route.test.ts` => 6 passed.
+  - EVIDENCE: `buildbid/artifacts/qa/2026-02-25T09-06-49Z-auth-selector-fix/01-playwright-login-spec.log`, `buildbid/artifacts/qa/2026-02-25T09-06-58Z-auth-selector-fix/02-vitest-auth-route-site-url.log`.
+  - NEXT ACTION: wait on OAuth test credential injection, then execute live OAuth matrix and promote parent task to done if green.
+  - BLOCKER: missing OAuth test credentials in runner env.
+- **Winnie lane (product/frontend, P1):** Change-order diff engine (revised drawing detection + deterministic pricing delta output).
+  - STATUS: in_progress
+  - FANOUT: `buildbid-winnie-co-diff-engine-pass-2026-02-25-0235` (model `openai-codex/gpt-5.3-codex-spark`), runId `ae2f97d9-32b9-48f1-a2c2-44087c8fd34f`.
+  - REQUIRED RETURN: commit hash + tests + artifact path `buildbid/artifacts/qa/<timestamp>-co-diff-engine/`.
+- **Rosie lane (research/growth flows, P1):** R2 upload regression recovery assertions + fallback evidence (IR-2026-02-24-B).
+  - STATUS: in_progress
+  - FANOUT: `buildbid-rosie-r2-regression-fallback-2026-02-25-0235` (model `openai-codex/gpt-5.3-codex-spark`), runId `a321a100-00e3-4067-85d9-39fd6469cf87`.
+  - REQUIRED RETURN: commit/no-code-change proof + tests + artifact path `buildbid/artifacts/qa/<timestamp>-r2-regression-recovery/`.
+- **Lenny lane (QA/safety, P0):** 4-hour pressure-test automation -> memU + auto-ticketing (cycle 3 hardening slice).
+  - STATUS: in_progress
+  - FANOUT: `buildbid-lenny-pressure-pack-cycle3-2026-02-25-0235` (model `openai-codex/gpt-5.3-codex-spark`), runId `c02fbc26-1810-4917-945d-106d9184d55b`.
+  - REQUIRED RETURN: commit hash + scheduler/tests proof + artifact path `buildbid/artifacts/qa/<timestamp>-pressure-pack-cycle3/`.
+
+Execution rule: ownership remains lane-unique; no duplicate ownership or done-state without commit + tests + evidence artifacts.
+
+## BuildBid 2h Backlog Pull + Fanout (2026-02-25 04:35 ET)
+- **Macklemore lane (infra/backend, P0):** OAuth/auth reliability + end-to-end sign-in green (credential-aware live matrix unblock slice).
+  - STATUS: in_progress
+  - FANOUT: `buildbid-mack-oauth-live-matrix-unblock-2026-02-25-0435` (model `openai-codex/gpt-5.3-codex-spark`), runId `78f8bea9-312f-42ed-ae87-44b778066961`.
+  - REQUIRED RETURN: commit hash (or explicit no-code-change), auth preflight/test commands + results, artifact path `buildbid/artifacts/qa/<timestamp>-oauth-live-matrix-unblock/`.
+  - BLOCKER: live OAuth completion still depends on test OAuth credential injection in runner env.
+
+- **Winnie lane (product/frontend, P1):** Change-order diff engine (revised drawing detection + deterministic pricing delta output).
+  - STATUS: in_progress
+  - FANOUT: `buildbid-winnie-co-diff-engine-pass2-2026-02-25-0435` (model `openai-codex/gpt-5.3-codex-spark`), runId `be7d2fcc-9574-438a-aed7-e4cd140eae68`.
+  - REQUIRED RETURN: commit hash + focused tests + artifact path `buildbid/artifacts/qa/<timestamp>-co-diff-engine-pass2/`.
+
+- **Rosie lane (research/growth flows, P1):** IR-2026-02-24-B R2 upload regression recovery assertions + fallback evidence.
+  - STATUS: in_progress
+  - FANOUT: `buildbid-rosie-r2-fallback-auth-regression-pass2-2026-02-25-0435` (model `openai-codex/gpt-5.3-codex-spark`), runId `1854d43d-a951-4356-b75f-367d0b75ac56`.
+  - REQUIRED RETURN: commit/no-code-change proof + tests/probes + artifact path `buildbid/artifacts/qa/<timestamp>-r2-regression-recovery-pass2/`.
+
+- **Lenny lane (QA/safety, P0):** 4-hour pressure-test automation -> memU + auto-ticketing (cycle 4 hardening).
+  - STATUS: in_progress
+  - FANOUT: `buildbid-lenny-pressure-pack-cycle4-2026-02-25-0435` (model `openai-codex/gpt-5.3-codex-spark`), runId `00841eb6-f0d1-49de-8735-3c52cf3a8a07`.
+  - REQUIRED RETURN: commit hash + scheduler/tests proof + artifact path `buildbid/artifacts/qa/<timestamp>-pressure-pack-cycle4/`.
+
+Execution rule: no task moves to done without commit + test output + evidence artifacts; lane ownership remains unique.
+- **Macklemore lane retry (2026-02-25 04:39 ET):** prior fanout run `78f8bea9-312f-42ed-ae87-44b778066961` failed due transport error (`fetch failed`); reran as `buildbid-mack-oauth-live-matrix-unblock-retry1-2026-02-25-0439` runId `98e5e228-f2f6-4779-b87d-af5b865ab815` with same evidence requirements.
+
+## BuildBid 2h Backlog Pull + Fanout — Result Snapshot (2026-02-25 04:43 ET)
+- **Macklemore lane (infra/backend, P0):** OAuth live-matrix unblock advanced with deterministic prod-header evidence.
+  - STATUS: in_progress
+  - ATTEMPTS:
+    - runId `78f8bea9-312f-42ed-ae87-44b778066961` failed (`fetch failed`).
+    - retry runId `98e5e228-f2f6-4779-b87d-af5b865ab815` failed (API rate limit).
+    - direct lane execution (2026-02-25 05:06 ET): commit `a203500` added deterministic header probes to `scripts/oauth-auth-smoke.ts`; latest smoke artifact `buildbid/artifacts/qa/2026-02-25T10-06-19-oauth-live-matrix-unblock/` captures prod callback loopback regression (`/auth/callback` -> `https://0.0.0.0:3000/dashboard`) while offline auth suite remains green.
+  - NEXT ACTION: deploy callback host canonicalization fix and rerun `npm run qa:oauth-auth-smoke`; task can only close when header probe passes (`/auth/callback` no loopback redirect) and live OAuth matrix runs with injected test creds.
+  - BLOCKER: production still returning loopback redirect on `/auth/callback`; live E2E remains gated by missing `TEST_SESSION_COOKIE`/live OAuth creds in cron runner.
+
+- **Winnie lane (product/frontend, P1):** Change-order diff engine deterministic pass completed.
+  - STATUS: done
+  - RETURN: commit `7a3619b6cdfb06a3d45cb78efc867e97fa1c8534`.
+  - TESTS: `npm run test -- tests/change-order-diff.test.ts` => 2/2 passed; `npx vitest run tests/change-order-diff.test.ts --reporter=json` => 2/2 passed.
+  - EVIDENCE: `buildbid/artifacts/qa/20260225T094034Z-co-diff-engine-pass2/{summary.md,run-metadata.json,test-output.log,test-results.json}`.
+
+- **Rosie lane (research/growth flows, P1):** IR-2026-02-24-B regression recovery coverage completed.
+  - STATUS: done
+  - RETURN: commit `f00763942ee223d39c10050e4cec861191dcb193`.
+  - TESTS: `npm test -- tests/qa/upload-r2-regression.test.ts` => 7 passed.
+  - EVIDENCE: `buildbid/artifacts/qa/20260225T093939Z-r2-regression-recovery-pass2/` (summary, commands, clean/raw test output, git metadata).
+
+- **Lenny lane (QA/safety, P0):** Pressure-pack cycle4 hardening completed.
+  - STATUS: done
+  - RETURN: commit `61b1f8f`.
+  - TESTS: scheduler one-shot fail/pass proofs captured; `npx vitest run tests/qa/pressure-pack-automation.test.ts` => 5/5 passed.
+  - EVIDENCE: `buildbid/artifacts/qa/2026-02-25T09-42-35-pressure-pack-cycle4/`, `buildbid/artifacts/qa/2026-02-25T09-42-56-pressure-pack-cycle4/`, `buildbid/artifacts/qa/pressure-pack-cycle4-history.jsonl`.
+
+Execution rule maintained: done only with commit + test output + artifact evidence.
