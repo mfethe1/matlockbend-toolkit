@@ -222,6 +222,26 @@ NOTE: Stale auto-generated Feb 13 block archived to BACKLOG_STALE_2026-02-13.md
 - Scope creep prevention: no new feature execution before a completed P0+P1 cycle each day.
 - Every task update must include evidence location (logs/tests/commit).
 
+## Self-Improvement Pipeline Expansion (2026-02-24)
+- **Task:** Maintain learnings directory (`LEARNINGS.md`, `ERRORS.md`, `FEATURE_REQUESTS.md`) with structured entries and supersession tags (OWNER: Team)
+  - STATUS: in_progress
+  - NEXT ACTION: append at least one validated entry/day from live runs and user feedback.
+- **Task:** Add post-tool-use error pattern scanner (OWNER: Lenny)
+  - STATUS: pending
+  - NEXT ACTION: parse recent tool outputs, detect recurring signatures, auto-log to `self_improvement/learnings/ERRORS.md`.
+- **Task:** Daily platform health review council (OWNER: Macklemore)
+  - STATUS: active
+  - NEXT ACTION: assess cron reliability, code quality, test coverage, prompt quality, storage and data integrity; write summary artifact + backlog deltas.
+- **Task:** Daily security review council (OWNER: Lenny)
+  - STATUS: active
+  - NEXT ACTION: run offensive/defensive/privacy/operational review and publish findings + mitigation actions.
+- **Task:** Daily innovation scout council (OWNER: Rosie + Winnie)
+  - STATUS: active
+  - NEXT ACTION: scan codebase/workflows for automation opportunities; propose accept/reject with rationale.
+- **Task:** Tiered testing rollout (OWNER: Team)
+  - STATUS: in_progress
+  - NEXT ACTION: Tier1 nightly no-LLM integration suite; Tier2 weekly live-LLM suite; Tier3 weekly end-to-end messaging roundtrip suite.
+
 ## Research Intake — Fast Model Agentic Infrastructure Report (2026-02-24)
 
 ### P0 — Robust Coordination Core

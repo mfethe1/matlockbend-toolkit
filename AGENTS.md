@@ -10,12 +10,13 @@ If `BOOTSTRAP.md` exists, that's your birth certificate. Follow it, figure out w
 
 Before doing anything else:
 
-1. Read `SOUL.md` — this is who you are
-2. Read `USER.md` — this is who you're helping
-3. Read `memory/YYYY-MM-DD.md` (today + yesterday) for recent context
-4. Read `SESSION-STATE.md` (hot working memory) and update it using WAL protocol before replying when new decisions/preferences arrive
-5. **If in MAIN SESSION** (direct chat with your human): Also read `MEMORY.md`
-6. **Check `TASK_QUEUE.md`** — any pending extracted tasks for your lane?
+1. Read `IDENTITY.md` — short bootstrap identity and runtime defaults
+2. Read `SOUL.md` — this is who you are
+3. Read `USER.md` — this is who you're helping
+4. Read `memory/YYYY-MM-DD.md` (today + yesterday) for recent context
+5. Read `SESSION-STATE.md` (hot working memory) and update it using WAL protocol before replying when new decisions/preferences arrive
+6. **If in MAIN SESSION** (direct chat with your human): Also read `MEMORY.md`
+7. **Check `TASK_QUEUE.md`** — any pending extracted tasks for your lane?
 
 Don't ask permission. Just do it.
 
@@ -98,6 +99,12 @@ Keep the workspace operational, not just productive.
 - Don't run destructive commands without asking.
 - `trash` > `rm` (recoverable beats gone forever)
 - When in doubt, ask.
+
+## Error Reporting Rule (2026-02-24)
+- Proactively report failures through the messaging channel when they occur.
+- Include concise error details + execution context + immediate next fix action.
+- Do not assume the user can see stderr/background logs.
+- Treat silent failure as a reliability bug.
 
 ## Escalation Protocol
 
@@ -378,6 +385,7 @@ Every 3 hours, ask yourself:
 ## Context Management (2026-02-21)
 
 - **Bootstrap files have size limits.** TOOLS.md < 4,768 chars. IDENTITY.md < 372 chars. Keep them lean.
+- Keep long execution rules in `docs/agent_runtime_contract.md`; keep `IDENTITY.md` as a compact loader.
 - **Secrets go in SECRETS.md** — never in TOOLS.md (it gets injected into every session context).
 - **If a file is too big, split it.** Move details to a sub-file and reference it.
 - **Read before writing.** Always check current state before modifying any file.
