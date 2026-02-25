@@ -20,20 +20,27 @@ DEFAULT_API_URL_PROD="https://api-production-86f5.up.railway.app"
 DEFAULT_FRONTEND_URL_PROD="https://frontend-production-8e8c9.up.railway.app"
 
 ENVIRONMENT="${ENVIRONMENT:-staging}"
+SMOKE_ONLY="false"
 
-case "${1:-}" in
-  --prod|--production)
-    ENVIRONMENT="production"
-    shift
-    ;;
-  --staging|"")
-    # default
-    ;;
-  *)
-    echo "Usage: $0 [--staging|--prod]" >&2
-    exit 2
-    ;;
-esac
+for arg in "$@"; do
+  case "$arg" in
+    --prod|--production)
+      ENVIRONMENT="production"
+      ;;
+    --staging)
+      ENVIRONMENT="staging"
+      ;;
+    --smoke)
+      SMOKE_ONLY="true"
+      ;;
+    "")
+      ;;
+    *)
+      echo "Usage: $0 [--staging|--prod] [--smoke]" >&2
+      exit 2
+      ;;
+  esac
+done
 
 if [ "$ENVIRONMENT" = "production" ]; then
   API_URL="${API_URL:-$DEFAULT_API_URL_PROD}"
@@ -43,22 +50,24 @@ else
   FRONTEND_URL="${FRONTEND_URL:-$DEFAULT_FRONTEND_URL_STAGING}"
 fi
 
-echo "🧪 JiraFlow ${ENVIRONMENT^} Test Suite"
-echo "==============================="
-echo "API:      $API_URL"
-echo "Frontend: $FRONTEND_URL"
-echo ""
-
-if [ "$ENVIRONMENT" = "production" ]; then
-  echo -e "${YELLOW}⚠️  Running against PRODUCTION. This script will create a new test user.${NC}"
-  echo ""
-fi
-
 # Colors
 RED='\033[0;31m'
 GREEN='\033[0;32m'
 YELLOW='\033[1;33m'
 NC='\033[0m' # No Color
+
+ENV_LABEL=$(printf "%s" "$ENVIRONMENT" | awk '{print toupper(substr($0,1,1)) tolower(substr($0,2))}')
+echo "🧪 JiraFlow ${ENV_LABEL} Test Suite"
+echo "==============================="
+echo "API:      $API_URL"
+echo "Frontend: $FRONTEND_URL"
+echo "Mode:     $( [ "$SMOKE_ONLY" = "true" ] && echo "smoke" || echo "full" )"
+echo ""
+
+if [ "$ENVIRONMENT" = "production" ] && [ "$SMOKE_ONLY" != "true" ]; then
+  echo -e "${YELLOW}⚠️  Running against PRODUCTION. This script will create a new test user.${NC}"
+  echo ""
+fi
 
 # Test counter
 PASS=0
@@ -74,10 +83,10 @@ test_endpoint() {
     
     if [ "$status" = "$expected_status" ]; then
         echo -e "${GREEN}✓${NC} ($status)"
-        ((PASS++))
+        PASS=$((PASS+1))
     else
         echo -e "${RED}✗${NC} (got $status, expected $expected_status)"
-        ((FAIL++))
+        FAIL=$((FAIL+1))
     fi
 }
 
@@ -92,10 +101,10 @@ test_json_field() {
     
     if [ "$actual" = "$expected" ]; then
         echo -e "${GREEN}✓${NC} ($actual)"
-        ((PASS++))
+        PASS=$((PASS+1))
     else
         echo -e "${RED}✗${NC} (got '$actual', expected '$expected')"
-        ((FAIL++))
+        FAIL=$((FAIL+1))
     fi
 }
 
@@ -103,8 +112,26 @@ echo "📡 1. Infrastructure Health Checks"
 echo "-----------------------------------"
 test_endpoint "Frontend" "$FRONTEND_URL" "200"
 test_json_field "API Health" "$API_URL/health" ".status" "healthy"
-test_json_field "API Environment" "$API_URL/health" ".environment" "staging"
+EXPECTED_ENV=$( [ "$ENVIRONMENT" = "production" ] && echo "production" || echo "staging" )
+test_json_field "API Environment" "$API_URL/health" ".environment" "$EXPECTED_ENV"
+
+echo -n "Frontend TTFB... "
+FRONTEND_TTFB=$(curl -s -o /dev/null -w "%{time_starttransfer}" "$FRONTEND_URL")
+if awk -v t="$FRONTEND_TTFB" 'BEGIN{exit (t <= 1.0 ? 0 : 1)}'; then
+    echo -e "${GREEN}✓${NC} (${FRONTEND_TTFB}s)"
+    PASS=$((PASS+1))
+else
+    echo -e "${YELLOW}⚠${NC} slow (${FRONTEND_TTFB}s > 1.0s)"
+fi
+
 echo ""
+
+if [ "$SMOKE_ONLY" = "true" ]; then
+    echo "⚡ Smoke mode: stopping after infrastructure checks."
+    echo -e "Passed: ${GREEN}$PASS${NC}"
+    echo -e "Failed: ${RED}$FAIL${NC}"
+    exit $([ $FAIL -eq 0 ] && echo 0 || echo 1)
+fi
 
 echo "💳 2. Billing Plans"
 echo "-------------------"
@@ -114,20 +141,20 @@ PLANS_COUNT=$(curl -s "$API_URL/api/v1/billing/plans" | jq 'length')
 echo -n "Plan count... "
 if [ "$PLANS_COUNT" = "5" ]; then
     echo -e "${GREEN}✓${NC} (5 plans)"
-    ((PASS++))
+    PASS=$((PASS+1))
 else
     echo -e "${RED}✗${NC} (got $PLANS_COUNT plans, expected 5)"
-    ((FAIL++))
+    FAIL=$((FAIL+1))
 fi
 
 echo -n "Starter plan pricing... "
 STARTER_PRICE=$(curl -s "$API_URL/api/v1/billing/plans" | jq -r '.[] | select(.id=="starter") | .price_monthly')
 if [ "$STARTER_PRICE" = "9900" ]; then
     echo -e "${GREEN}✓${NC} (\$99)"
-    ((PASS++))
+    PASS=$((PASS+1))
 else
     echo -e "${RED}✗${NC} (got \$$((STARTER_PRICE/100)), expected \$99)"
-    ((FAIL++))
+    FAIL=$((FAIL+1))
 fi
 echo ""
 
@@ -158,11 +185,11 @@ if [ -n "$TOKEN" ] && [ "$TOKEN" != "null" ]; then
     echo "  User ID: $USER_ID"
     echo "  Org ID: $ORG_ID"
     echo "  Token: ${TOKEN:0:30}..."
-    ((PASS++))
+    PASS=$((PASS+1))
 else
     echo -e "${RED}✗${NC} Registration failed"
     echo "$REGISTER_RESPONSE" | jq .
-    ((FAIL++))
+    FAIL=$((FAIL+1))
     echo ""
     echo "Cannot continue without valid token. Exiting."
     exit 1
@@ -192,7 +219,7 @@ if [ -n "$CHECKOUT_URL" ] && [ "$CHECKOUT_URL" != "null" ]; then
     echo "  $CHECKOUT_URL"
     echo ""
     echo "  🎉 System is fully operational!"
-    ((PASS++))
+    PASS=$((PASS+1))
 elif [ -n "$CHECKOUT_ERROR" ]; then
     echo -e "${RED}✗✗✗ BILLING STILL BROKEN${NC}"
     echo "  Error: $CHECKOUT_ERROR"
@@ -200,11 +227,11 @@ elif [ -n "$CHECKOUT_ERROR" ]; then
     if echo "$CHECKOUT_ERROR" | grep -q "No Stripe price configured"; then
         echo -e "${YELLOW}⚠️  apply_plan_overrides() fix not deployed yet${NC}"
     fi
-    ((FAIL++))
+    FAIL=$((FAIL+1))
 else
     echo -e "${RED}✗${NC} Unexpected response"
     echo "$CHECKOUT_RESPONSE" | jq .
-    ((FAIL++))
+    FAIL=$((FAIL+1))
 fi
 echo ""
 
@@ -227,12 +254,12 @@ for PLAN in "pro" "team"; do
     
     if [ -n "$PLAN_URL" ] && [ "$PLAN_URL" != "null" ]; then
         echo -e "${GREEN}✓${NC}"
-        ((PASS++))
+        PASS=$((PASS+1))
     else
         echo -e "${RED}✗${NC}"
         PLAN_ERROR=$(echo "$PLAN_RESPONSE" | jq -r '.error.details.debug.error_message')
         echo "  Error: $PLAN_ERROR"
-        ((FAIL++))
+        FAIL=$((FAIL+1))
     fi
 done
 echo ""
