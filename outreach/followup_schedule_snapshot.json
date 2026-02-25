@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-02-24T22:30:57.588518+00:00",
+  "generated_at": "2026-02-25T03:31:15.035004+00:00",
   "total_sent": 5,
   "followups_due": 5,
   "followups_due_next_24h": 0,
@@ -7,13 +7,51 @@
     "3-7d": 5
   },
   "severe_overdue": 5,
-  "median_overdue_days": 5.7,
+  "median_overdue_days": 5.91,
   "oldest_due_at": "2026-02-19T05:42:03+00:00",
-  "oldest_overdue_days": 5.7,
+  "oldest_overdue_days": 5.91,
   "last_sent_at": "2026-02-16T05:42:37+00:00",
-  "send_recency_hours": 208.81,
+  "send_recency_hours": 213.81,
   "email_send_health": "stale",
   "health": "critical",
   "followup_sla_breach_rate": 1.0,
-  "required_followups_per_hour_24h_clear": 0.21
+  "required_followups_per_hour_24h_clear": 0.21,
+  "recommended_batch_size_now": 5,
+  "priority_queue": [
+    {
+      "recipient": "jeff.kavlick@morelandconnect.com",
+      "company": "MorelandConnect",
+      "due_at": "2026-02-19T05:42:03+00:00",
+      "overdue_days": 5.91,
+      "priority": "P1"
+    },
+    {
+      "recipient": "contact@markmurphy.io",
+      "company": "MorelandConnect",
+      "due_at": "2026-02-19T05:42:11+00:00",
+      "overdue_days": 5.91,
+      "priority": "P1"
+    },
+    {
+      "recipient": "hello@kingsmendv.com",
+      "company": "Kingsmen Digital Ventures",
+      "due_at": "2026-02-19T05:42:19+00:00",
+      "overdue_days": 5.91,
+      "priority": "P1"
+    },
+    {
+      "recipient": "iot@clearobject.com",
+      "company": "ClearObject",
+      "due_at": "2026-02-19T05:42:28+00:00",
+      "overdue_days": 5.91,
+      "priority": "P1"
+    },
+    {
+      "recipient": "solutions@appfire.com",
+      "company": "Appfire",
+      "due_at": "2026-02-19T05:42:37+00:00",
+      "overdue_days": 5.91,
+      "priority": "P1"
+    }
+  ]
 }

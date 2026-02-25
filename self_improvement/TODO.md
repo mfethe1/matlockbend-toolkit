@@ -18,9 +18,11 @@
 
 - [ ] ROADMAP: Add autonomy telemetry fields to `self_improvement/tasks.db` (`requires_human`, `human_blocked_seconds`, `initiator`, `owner_agent`) and compute schema-based autonomy KPI.
 - [ ] ROADMAP: Normalize trajectory `model_used` IDs to canonical provider/model strings + backfill.
+- [x] 2026-02-24: TODO hygiene pass — verified active queue has no duplicate completed items; kept only two open memory candidates + roadmap items.
 
 - [x] 2026-02-24: Added fallback delivery-recovery evidence samples (when run-id missing) in `agents/macklemore/scripts/cron_health_check.sh` so warning-only states include actionable log lines.
 - [x] 2026-02-24: Added embedded API rate-limit signal tracking + warn/error thresholds in `agents/macklemore/scripts/cron_health_check.sh` to surface provider saturation before cron hard-fails.
+- [x] 2026-02-24: Added node-log platform signal detection in `agents/macklemore/scripts/cron_health_check.sh` for node host ETIMEDOUT storms + fatal missing module (`openclaw/node_modules/ignore/index.js`).
 - [x] 2026-02-24: Fixed stale memU smoke-test add payload contract in `tools/memu_smoke_test.py` (`text`→`content` + metadata source namespace), then revalidated prod memU `/add` + `/search-text` end-to-end.
 
 ## Completed (archived)

@@ -85,6 +85,19 @@ def main() -> None:
     hours_to_clear_24h_sla = 24.0
     required_followups_per_hour = (len(overdue) / hours_to_clear_24h_sla) if overdue else 0.0
 
+    prioritized_overdue = sorted(overdue, key=lambda item: item[2], reverse=True)
+    recommended_batch_size_now = min(25, len(prioritized_overdue))
+    priority_queue = [
+        {
+            'recipient': r['recipient'],
+            'company': r['company'],
+            'due_at': due.isoformat(),
+            'overdue_days': round(days, 2),
+            'priority': 'P0' if days >= 7 else ('P1' if days >= 3 else 'P2'),
+        }
+        for r, due, days in prioritized_overdue[:recommended_batch_size_now]
+    ]
+
     snapshot = {
         'generated_at': now.isoformat(),
         'total_sent': len(rows),
@@ -101,6 +114,8 @@ def main() -> None:
         'health': health,
         'followup_sla_breach_rate': round(followup_sla_breach_rate, 4),
         'required_followups_per_hour_24h_clear': round(required_followups_per_hour, 2),
+        'recommended_batch_size_now': recommended_batch_size_now,
+        'priority_queue': priority_queue,
     }
     SNAPSHOT.write_text(json.dumps(snapshot, indent=2) + '\n')
 
@@ -116,8 +131,9 @@ def main() -> None:
     print(f'required_followups_per_hour_24h_clear={required_followups_per_hour:.2f}')
     if overdue:
         print('overdue_buckets=' + ','.join(f'{k}:{buckets[k]}' for k in ['<1d', '1-3d', '3-7d', '7d+'] if buckets.get(k, 0)))
+        print(f'recommended_batch_size_now={recommended_batch_size_now}')
 
-    for r, due, _days in overdue[:10]:
+    for r, due, _days in prioritized_overdue[:10]:
         print(f"DUE {r['recipient']} | {r['company']} | due_at={due.isoformat()}")
 
 
