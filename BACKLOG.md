@@ -222,6 +222,20 @@ NOTE: Stale auto-generated Feb 13 block archived to BACKLOG_STALE_2026-02-13.md
 - Scope creep prevention: no new feature execution before a completed P0+P1 cycle each day.
 - Every task update must include evidence location (logs/tests/commit).
 
+## Backup & Recovery Pipeline (2026-02-24)
+- **Task:** Encrypted workspace DB/JSONL backups with manifest + retention (OWNER: Macklemore)
+  - STATUS: in_progress
+  - NEXT ACTION: verify BACKUP_PASSPHRASE + BACKUP_REMOTE envs, run first successful cloud upload, and validate retention pruning.
+- **Task:** Hourly git sync with pull-before-push + lock guard (OWNER: Lenny)
+  - STATUS: active
+  - NEXT ACTION: monitor first 3 runs and ensure failure alerts include remediation context.
+- **Task:** Restore tooling with preview/force modes (OWNER: Rosie)
+  - STATUS: in_progress
+  - NEXT ACTION: run preview restore against latest backup and capture restore map artifact.
+- **Task:** Integrity drill (non-destructive) every 6h (OWNER: Team)
+  - STATUS: active
+  - NEXT ACTION: validate decrypt + manifest parse + checksum match on first 2 scheduled runs.
+
 ## Self-Improvement Pipeline Expansion (2026-02-24)
 - **Task:** Maintain learnings directory (`LEARNINGS.md`, `ERRORS.md`, `FEATURE_REQUESTS.md`) with structured entries and supersession tags (OWNER: Team)
   - STATUS: in_progress
