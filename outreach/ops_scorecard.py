@@ -34,6 +34,7 @@ def main() -> None:
     overdue_load_days = float(f.get('overdue_load_days') or 0.0)
     followup_sla_breach_rate = float(f.get('followup_sla_breach_rate') or 0.0)
     median_overdue_days = float(f.get('median_overdue_days') or 0.0)
+    capacity_gap_sends_per_day = float(f.get('capacity_gap_sends_per_day') or 0.0)
 
     # 0-100 score (higher is better)
     score = 100.0
@@ -47,6 +48,7 @@ def main() -> None:
     score -= clamp(min(overdue_load_days, 30.0) / 30.0 * 5.0, 0, 5)  # cumulative overdue load penalty
     score -= clamp(followup_sla_breach_rate * 8.0, 0, 8)  # SLA breach pressure
     score -= clamp(min(median_overdue_days, 14.0) / 14.0 * 6.0, 0, 6)  # median overdue aging
+    score -= clamp(capacity_gap_sends_per_day * 1.5, 0, 9)  # throughput deficit to clear queue within 7d
     if s.get('memu_auth_ok') is False:
         score -= 5.0                                 # memory system degraded
 
@@ -68,6 +70,7 @@ def main() -> None:
             'overdue_load_days': overdue_load_days,
             'followup_sla_breach_rate': followup_sla_breach_rate,
             'median_overdue_days': median_overdue_days,
+            'capacity_gap_sends_per_day': capacity_gap_sends_per_day,
             'memu_auth_ok': s.get('memu_auth_ok'),
             'trend': t.get('trend'),
         },
@@ -78,7 +81,7 @@ def main() -> None:
         '# Outreach Ops Scorecard',
         f"- Generated: {payload['generated_at']}",
         f"- Score: {score}/100 ({band})",
-        f"- Inputs: followups_due={followups_due}, reply_rate={reply_rate:.2%}, high_risk_ratio={high_risk_ratio:.2%}, alerts={int(alert_count)}, send_recency_hours={send_recency_hours:.2f}, required_followups_per_hour={required_followups_per_hour:.2f}, weighted_required_followups_per_hour={required_followups_per_hour_weighted:.2f}, overdue_load_days={overdue_load_days:.2f}, followup_sla_breach_rate={followup_sla_breach_rate:.2%}, median_overdue_days={median_overdue_days:.2f}, memu_auth_ok={s.get('memu_auth_ok')}",
+        f"- Inputs: followups_due={followups_due}, reply_rate={reply_rate:.2%}, high_risk_ratio={high_risk_ratio:.2%}, alerts={int(alert_count)}, send_recency_hours={send_recency_hours:.2f}, required_followups_per_hour={required_followups_per_hour:.2f}, weighted_required_followups_per_hour={required_followups_per_hour_weighted:.2f}, overdue_load_days={overdue_load_days:.2f}, followup_sla_breach_rate={followup_sla_breach_rate:.2%}, median_overdue_days={median_overdue_days:.2f}, capacity_gap_sends_per_day={capacity_gap_sends_per_day:.2f}, memu_auth_ok={s.get('memu_auth_ok')}",
     ]
     OUT_MD.write_text('\n'.join(md) + '\n')
     print(f'wrote={OUT}')

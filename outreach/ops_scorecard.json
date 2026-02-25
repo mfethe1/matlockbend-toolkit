@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-02-25T13:31:19.709559+00:00",
+  "generated_at": "2026-02-25T14:31:34.445803+00:00",
   "score": 0,
   "band": "RED",
   "inputs": {
@@ -7,12 +7,13 @@
     "reply_rate": 0.0,
     "high_risk_ratio": 1.0,
     "alert_count": 3.0,
-    "send_recency_hours": 223.81,
+    "send_recency_hours": 224.82,
     "required_followups_per_hour_24h_clear": 0.21,
     "required_followups_per_hour_weighted_24h_clear": 1.53,
-    "overdue_load_days": 31.63,
+    "overdue_load_days": 31.84,
     "followup_sla_breach_rate": 1.0,
-    "median_overdue_days": 6.33,
+    "median_overdue_days": 6.37,
+    "capacity_gap_sends_per_day": 0.71,
     "memu_auth_ok": true,
     "trend": "flat"
   }
