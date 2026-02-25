@@ -60,6 +60,11 @@ def main() -> None:
                 "urgency_score": urgency_score,
             })
 
+    send_recency_hours = ((now - max(r["sent_at"] for r in rows)).total_seconds() / 3600) if rows else None
+    followup_pressure_index = round(min(100.0, ((len(overdue) / len(rows)) * 100.0) if rows else 0.0), 2)
+    recency_penalty = min(25.0, (send_recency_hours / 24.0) * 5.0) if send_recency_hours is not None else 25.0
+    funnel_health_score = round(max(0.0, min(100.0, (40.0 * ((replied / delivered) if delivered else 0.0)) + (40.0 * ((delivered / len(rows)) if rows else 0.0)) + (20.0 * (1.0 - ((bounced / len(rows)) if rows else 0.0)) - recency_penalty))), 2)
+
     payload = {
         "generated_at": now.isoformat(),
         "total": len(rows),
@@ -67,6 +72,9 @@ def main() -> None:
         "delivery_rate": round((delivered / len(rows)) if rows else 0.0, 4),
         "reply_rate": round((replied / delivered) if delivered else 0.0, 4),
         "bounce_rate": round((bounced / len(rows)) if rows else 0.0, 4),
+        "send_recency_hours": round(send_recency_hours, 2) if send_recency_hours is not None else None,
+        "followup_pressure_index": followup_pressure_index,
+        "funnel_health_score": funnel_health_score,
         "followups_due": len(overdue),
         "followups_p1": sum(1 for r in overdue if r["priority"] == "P1"),
         "followup_queue": sorted(overdue, key=lambda r: (r["priority"], -r.get("urgency_score", 0), -r["age_days_overdue"])),
@@ -76,7 +84,8 @@ def main() -> None:
     print(f"wrote={OUT}")
     print(
         f"delivery_rate={payload['delivery_rate']:.2%} reply_rate={payload['reply_rate']:.2%} "
-        f"bounce_rate={payload['bounce_rate']:.2%} followups_due={payload['followups_due']} p1={payload['followups_p1']}"
+        f"bounce_rate={payload['bounce_rate']:.2%} followups_due={payload['followups_due']} p1={payload['followups_p1']} "
+        f"pressure={payload['followup_pressure_index']:.2f} health_score={payload['funnel_health_score']:.2f}"
     )
 
 
