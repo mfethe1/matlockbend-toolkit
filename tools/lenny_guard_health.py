@@ -91,13 +91,73 @@ def http_get(url: str) -> tuple[int, str]:
     return code, body_text
 
 
-def schedule_interval_seconds(schedule: dict) -> int | None:
-    expr = (schedule or {}).get("expr", "")
-    if expr.startswith("*/") and expr.split()[1:] == ["*", "*", "*", "*"]:
+def _field_min_step(field: str, base: int) -> int | None:
+    field = (field or "").strip()
+    if not field:
+        return None
+    if field == "*":
+        return 1
+    if field.startswith("*/"):
         try:
-            return int(expr.split()[0][2:]) * 60
+            return max(1, int(field[2:]))
         except ValueError:
             return None
+    if "," in field:
+        vals = []
+        for part in field.split(","):
+            try:
+                vals.append(int(part))
+            except ValueError:
+                return None
+        if len(vals) >= 2:
+            vals = sorted(vals)
+            diffs = [vals[i + 1] - vals[i] for i in range(len(vals) - 1)]
+            diffs.append((vals[0] + base) - vals[-1])
+            return max(1, min(diffs))
+        return None
+    if "-" in field:
+        try:
+            start, end = [int(x) for x in field.split("-", 1)]
+            if end >= start:
+                return 1
+        except ValueError:
+            return None
+    try:
+        int(field)
+        return base
+    except ValueError:
+        return None
+
+
+def schedule_interval_seconds(schedule: dict) -> int | None:
+    schedule = schedule or {}
+    if schedule.get("kind") == "every":
+        every_ms = schedule.get("everyMs")
+        if isinstance(every_ms, int) and every_ms > 0:
+            return max(60, every_ms // 1000)
+
+    expr = (schedule.get("expr") or "").strip()
+    parts = expr.split()
+    if len(parts) != 5:
+        return None
+    minute, hour, dom, month, dow = parts
+
+    # Estimate the shortest plausible run interval from cron fields.
+    minute_step = _field_min_step(minute, 60)
+    hour_step = _field_min_step(hour, 24)
+    if minute_step and hour == "*" and dom == "*" and month == "*" and dow == "*":
+        return minute_step * 60
+    if minute_step and hour_step and dom == "*" and month == "*" and dow == "*":
+        return min(hour_step * 3600, minute_step * 60)
+    if minute_step and hour and dom == "*" and month == "*" and dow not in ("*", ""):
+        # Weekly/day-of-week schedules: use 1 day as stale baseline.
+        return 86400
+    if minute_step and hour and dom == "*" and month == "*" and dow == "*":
+        # Fixed minute/hour daily schedule.
+        return 86400
+    if minute_step and hour and dom != "*":
+        # Monthly-ish cadence (not precise): avoid false stale alarms.
+        return 86400
     return None
 
 
@@ -134,6 +194,9 @@ def main() -> int:
                 unhealthy.append(rec)
         last = st.get("lastRunAtMs")
         iv = schedule_interval_seconds(j.get("schedule", {}))
+        next_run = st.get("nextRunAtMs")
+        if isinstance(last, int) and isinstance(next_run, int) and next_run > last:
+            iv = max(60, int((next_run - last) / 1000))
         if running_at:
             continue
         if last and iv and now_ms - last > int(iv * 1000 * STALE_FACTOR):
