@@ -113,6 +113,22 @@ def _with_retry(url: str, payload: Dict[str, Any], headers: Dict[str, str], retr
     return code, body
 
 
+def _auth_post_with_fallback(url: str, payload: Dict[str, Any], api_key: str) -> Tuple[int, Dict[str, Any] | str, str]:
+    """Try canonical auth header first, then legacy header for compatibility."""
+    header_candidates = [
+        {"X-MemU-Key": api_key},
+        {"X-API-Key": api_key},
+    ]
+    last_code, last_body = 0, ""
+    for headers in header_candidates:
+        code, body = _with_retry(url, payload=payload, headers=headers)
+        header_name = next(iter(headers.keys()))
+        if code == 200:
+            return code, body, header_name
+        last_code, last_body = code, body
+    return last_code, last_body, "X-MemU-Key|X-API-Key"
+
+
 def main() -> int:
     base = os.getenv("MEMU_BASE_URL", DEFAULT_BASE).rstrip("/")
     memu_base = f"{base}/api/v1/memu"
@@ -163,37 +179,36 @@ def main() -> int:
         return 0
 
     probe_id = f"memu-smoke-{int(time.time())}"
-    headers = {"X-MemU-Key": api_key}
 
-    add_code, add_body = _with_retry(
+    add_code, add_body, add_header = _auth_post_with_fallback(
         f"{memu_base}/add",
         payload={
             "content": f"health probe {probe_id}",
             "metadata": {"probe_id": probe_id, "source": "tools/memu_smoke_test_http.py"},
         },
-        headers=headers,
+        api_key=api_key,
     )
-    print(f"  - add: http={add_code} body={add_body}")
+    print(f"  - add ({add_header}): http={add_code} body={add_body}")
     if add_code != 200:
         print("FAIL: authenticated add failed")
         return 1
 
-    search_code, search_body = _with_retry(
+    search_code, search_body, search_header = _auth_post_with_fallback(
         f"{memu_base}/search-text",
         payload={"query": probe_id, "limit": 3},
-        headers=headers,
+        api_key=api_key,
     )
-    print(f"  - search-text: http={search_code} body={search_body}")
+    print(f"  - search-text ({search_header}): http={search_code} body={search_body}")
     if search_code != 200:
         print("FAIL: authenticated search-text failed")
         return 1
 
-    vector_code, vector_body = _with_retry(
+    vector_code, vector_body, vector_header = _auth_post_with_fallback(
         f"{memu_base}/search",
         payload={"query": probe_id, "limit": 3},
-        headers=headers,
+        api_key=api_key,
     )
-    print(f"  - search: http={vector_code} body={vector_body}")
+    print(f"  - search ({vector_header}): http={vector_code} body={vector_body}")
     if vector_code != 200:
         print("FAIL: authenticated search failed")
         return 1
