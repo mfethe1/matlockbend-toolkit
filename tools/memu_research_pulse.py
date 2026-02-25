@@ -2,6 +2,23 @@
 import json, os, time, pathlib, requests
 from datetime import datetime, timezone
 
+RETRYABLE_STATUS = {429, 500, 502, 503, 504}
+
+def request_with_retry(method, url, *, attempts=3, backoff=1.2, **kwargs):
+    """Best-effort retry wrapper for transient API errors."""
+    last = None
+    for i in range(attempts):
+        try:
+            resp = requests.request(method, url, **kwargs)
+            if resp.status_code not in RETRYABLE_STATUS:
+                return resp, i
+            last = resp
+        except requests.RequestException as e:
+            last = e
+        if i < attempts - 1:
+            time.sleep(backoff * (i + 1))
+    return last, attempts - 1
+
 ROOT = pathlib.Path('/Users/mfethe/openclaw-shared/workspace')
 CFG = ROOT / 'tools' / 'memu_research_queries.json'
 OUT_DIR = ROOT / 'memu-dashboard' / 'reports' / 'research-pulse'
@@ -25,13 +42,16 @@ report = {
 if brave_key:
     for q in queries:
         try:
-            r = requests.get(
+            r, retries = request_with_retry(
+                'GET',
                 'https://api.search.brave.com/res/v1/web/search',
                 params={'q': q, 'count': 5, 'country': 'US', 'search_lang': 'en', 'freshness': 'pm'},
                 headers={'X-Subscription-Token': brave_key, 'Accept': 'application/json'},
                 timeout=20,
             )
-            row = {'query': q, 'status': r.status_code, 'results': []}
+            if isinstance(r, Exception):
+                raise r
+            row = {'query': q, 'status': r.status_code, 'retries': retries, 'results': []}
             if r.ok:
                 data = r.json()
                 items = (((data or {}).get('web') or {}).get('results') or [])[:5]
@@ -52,13 +72,16 @@ else:
 if firecrawl_key:
     for u in urls[:5]:
         try:
-            r = requests.post(
+            r, retries = request_with_retry(
+                'POST',
                 'https://api.firecrawl.dev/v1/scrape',
                 headers={'Authorization': f'Bearer {firecrawl_key}', 'Content-Type': 'application/json'},
                 json={'url': u, 'formats': ['markdown'], 'onlyMainContent': True},
                 timeout=30,
             )
-            row = {'url': u, 'status': r.status_code}
+            if isinstance(r, Exception):
+                raise r
+            row = {'url': u, 'status': r.status_code, 'retries': retries}
             if r.ok:
                 d = r.json().get('data', {})
                 md = d.get('markdown', '')
@@ -80,13 +103,13 @@ json_path.write_text(json.dumps(report, indent=2))
 lines = [f'# memU Research Pulse {stamp}', '']
 lines.append('## Brave Search')
 for b in report['brave']:
-    lines.append(f"- Query: {b['query']} (status={b['status']})")
+    lines.append(f"- Query: {b['query']} (status={b['status']}, retries={b.get('retries', 0)})")
     for it in b.get('results', [])[:3]:
         lines.append(f"  - {it.get('title')} — {it.get('url')}")
 lines.append('')
 lines.append('## Firecrawl Scrapes')
 for f in report['firecrawl']:
-    lines.append(f"- URL: {f['url']} (status={f['status']})")
+    lines.append(f"- URL: {f['url']} (status={f['status']}, retries={f.get('retries', 0)})")
     if f.get('title'):
         lines.append(f"  - Title: {f['title']}")
 lines.append('')
