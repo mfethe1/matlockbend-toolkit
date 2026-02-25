@@ -343,7 +343,7 @@ if [ "$embed_quota_errs" -gt 80 ] && [ "$delta_embed_quota_errs" -ge 0 ]; then
   echo "ERROR: embeddings quota failure storm detected ($embed_quota_errs/400 lines, delta=$delta_embed_quota_errs)" >&2
   exit 7
 fi
-if [ "$embed_quota_errs" -gt 20 ] && [ "$delta_embed_quota_errs" -ge 0 ]; then
+if [ "$embed_quota_errs" -gt 20 ] && [ "$delta_embed_quota_errs" -gt 0 ]; then
   echo "WARN: embeddings quota failures elevated ($embed_quota_errs/400 lines, delta=$delta_embed_quota_errs)" >&2
 fi
 
