@@ -44,6 +44,7 @@ log_window_minutes = int(sys.argv[11])
 now = int(time.time() * 1000)
 gateway_log = Path.home() / ".openclaw" / "logs" / "gateway.err.log"
 node_log = Path.home() / ".openclaw" / "logs" / "node.err.log"
+openclaw_ignore_path = Path("/opt/homebrew/lib/node_modules/openclaw/node_modules/ignore/index.js")
 
 with open(cron_file) as f:
     data = json.load(f)
@@ -137,6 +138,7 @@ delivery_budget_hits = 0
 api_rate_limit_hits = 0
 node_gateway_timeout_hits = 0
 node_module_missing_hits = 0
+node_module_missing_recovered = False
 telegram_chat_not_found_hits = 0
 legacy_chat_not_found_hits = 0
 chat_not_found_targets = Counter()
@@ -259,9 +261,15 @@ elif node_gateway_timeout_hits >= node_timeout_warn_threshold:
         f"node host gateway ETIMEDOUT events {node_gateway_timeout_hits} (warn >= {node_timeout_warn_threshold})"
     )
 if node_module_missing_hits > 0:
-    platform_signal_issues.append(
-        f"node module missing events {node_module_missing_hits} (openclaw/node_modules/ignore/index.js)"
-    )
+    node_module_missing_recovered = openclaw_ignore_path.exists()
+    if node_module_missing_recovered:
+        platform_signal_warnings.append(
+            f"node module missing events {node_module_missing_hits} seen in logs, but ignore/index.js is present now"
+        )
+    else:
+        platform_signal_issues.append(
+            f"node module missing events {node_module_missing_hits} (openclaw/node_modules/ignore/index.js)"
+        )
 
 with open(report, "a") as out:
     out.write("## Summary\n")
@@ -277,6 +285,7 @@ with open(report, "a") as out:
     out.write(f"- gateway_embedded_api_rate_limit(window): {api_rate_limit_hits}\n")
     out.write(f"- node_gateway_etimedout(window): {node_gateway_timeout_hits}\n")
     out.write(f"- node_module_missing_ignore(window): {node_module_missing_hits}\n")
+    out.write(f"- node_module_missing_ignore_recovered_now: {str(node_module_missing_recovered).lower()}\n")
     out.write(f"- gateway_delivery_recovery_budget_exceeded(window_lines): {delivery_budget_hits}\n")
     out.write(f"- gateway_delivery_recovery_budget_exceeded(window_unique_runs): {delivery_budget_unique_count}\n")
     out.write(f"- gateway_telegram_chat_not_found(window): {telegram_chat_not_found_hits}\n")
