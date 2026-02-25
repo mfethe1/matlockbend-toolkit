@@ -26,6 +26,20 @@ NOTE: Stale auto-generated Feb 13 block archived to BACKLOG_STALE_2026-02-13.md
 - Keep active execution focused on MemU/NATS follow-up items above.
 - If any archived item is still needed, re-add it with OWNER/STATUS/NEXT ACTION/BLOCKER fields.
 
+## Current Blocker Queue (Lane-Locked, 3-agent waves) — 2026-02-24
+- **Task:** Temporal wiring integration milestones (OWNER: Macklemore)
+  - STATUS: in_progress
+  - NEXT ACTION: wire durable workflow into runtime entrypoint + prove crash-resume in integration test path.
+- **Task:** Remove manual `PYTHONPATH` dependency for NATS/JetStream test runner (OWNER: Lenny + Winnie)
+  - STATUS: in_progress
+  - NEXT ACTION: add canonical test runner wrapper/Make target so projector/lane-lock suites run clean in CI and cron.
+- **Task:** memU contract hardening (metadata columns + key-prefix delete endpoint) (OWNER: Rosie + Macklemore)
+  - STATUS: in_progress
+  - NEXT ACTION: implement endpoint + validation tests + auth matrix artifact.
+- **Task:** Pressure-test loop (import fragility + auth permutations + write->verify) (OWNER: Team)
+  - STATUS: active
+  - NEXT ACTION: keep 20-minute break/fix cycles and publish pass/fail evidence.
+
 ## memU Memory System Upgrade Program (2026-02-24)
 
 ### P0 — Reliability + Contract Hardening (this week)
@@ -147,11 +161,11 @@ NOTE: Stale auto-generated Feb 13 block archived to BACKLOG_STALE_2026-02-13.md
   - NEXT ACTION: inject test Supabase env (`NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`) into Playwright webServer and rerun `tests/e2e/02-login.spec.ts` for live localhost/prod sign-in proof.
   - BLOCKER: Playwright auth smoke currently times out because middleware cannot create Supabase client without env credentials (evidence: `buildbid/artifacts/qa/2026-02-24T1618-break-first/auth-smoke-playwright.log`).
 - **Task:** Upload→Estimate chaos test (large files, malformed plans, timeout, partial parse) (OWNER: Winnie)
-  - STATUS: pending
-  - NEXT ACTION: create deterministic fixtures and run stress batch to capture breakpoints.
+  - STATUS: done
+  - NEXT ACTION: landed deterministic 60-case chaos matrix + route hardening (`POST /api/estimate/[id]` JSON/payload validation, `persistEstimate` failure handling, upload max-file guard) via commit `804c26a`; latest artifact `buildbid/artifacts/qa/2026-02-24T23-41-23-upload-estimate-chaos/` (`summary.json` passRate 100%).
 - **Task:** API contract fuzzing (`/api/upload`, `/api/estimate/*`, `/api/market-data`) (OWNER: Lenny)
-  - STATUS: pending
-  - NEXT ACTION: add invalid/edge payload suites and map unhandled exceptions.
+  - STATUS: done
+  - NEXT ACTION: shipped fuzz suite + exception map in commit `ecf915b`; evidence `buildbid/artifacts/qa/2026-02-24T183902-api-fuzz/` with `tests/qa/api-contract-fuzz.test.ts` passing 19/19 and prioritized contract gaps logged (`exception-map.md`, `exception-map.json`).
 
 ### P1 — Hardening Existing Flows (second priority)
 - **Task:** Fix and stabilize current failing test(s) in market-data confidence logic (OWNER: Macklemore)
@@ -279,13 +293,13 @@ NOTE: Stale auto-generated Feb 13 block archived to BACKLOG_STALE_2026-02-13.md
 
 - **Task:** Procore round-trip sync (push estimates + pull RFIs/submittals/change events + reconcile) (OWNER: Macklemore)
   - STATUS: in_progress
-  - NEXT ACTION: wire Procore connector implementations into `ProcoreReconciliationJob` and replace stub push/pull adapters with authenticated Procore API calls.
+  - NEXT ACTION: auth-context plumbing + tests landed in commit `6eb2756` (`authenticate -> pullEvents -> pushEstimates` context propagation, artifact `buildbid/artifacts/qa/2026-02-24T18-38-33-procore-roundtrip/`); follow-up required to replace skeleton with full concrete token-fetch + Procore CRUD adapters.
   - EVIDENCE: `buildbid/src/lib/procore-reconciliation/types.ts`, `buildbid/src/lib/procore-reconciliation/reconcile.ts`, `buildbid/tests/procore-reconcile.test.ts`, `buildbid/artifacts/qa/2026-02-24T163815-procore-reconcile/*`
   - ACCEPTANCE: bid/CO state parity report with zero critical mismatches on pilot projects.
 
 - **Task:** Outlook/Gmail/Procore production agent loop (ingest -> parse -> draft -> approval -> send -> reply ingest) (OWNER: Rosie)
-  - STATUS: pending
-  - NEXT ACTION: ship webhook parser + approval queue + reply-to-leveling pipeline.
+  - STATUS: in_progress
+  - NEXT ACTION: first production slice shipped in commit `7d43840254cb153b266cb9466ce57f95533b3f53` (`src/lib/co-factory-loop.ts`, webhook gate enforcement, transition tests 10/10, artifact `buildbid/artifacts/qa/2026-02-24T1839-agent-loop/`); next step is persistent DB-backed state + idempotency keys + approval audit metrics.
   - ACCEPTANCE: end-to-end email loop closes with tracked state transitions and human approval gates.
 
 - **Task:** Change-order diff engine wired to revised drawing detection + pricing delta output (OWNER: Rosie + Winnie)
