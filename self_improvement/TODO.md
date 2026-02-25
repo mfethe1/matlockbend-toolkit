@@ -21,6 +21,7 @@
 
 - [x] 2026-02-24: Added fallback delivery-recovery evidence samples (when run-id missing) in `agents/macklemore/scripts/cron_health_check.sh` so warning-only states include actionable log lines.
 - [x] 2026-02-24: Added embedded API rate-limit signal tracking + warn/error thresholds in `agents/macklemore/scripts/cron_health_check.sh` to surface provider saturation before cron hard-fails.
+- [x] 2026-02-24: Fixed stale memU smoke-test add payload contract in `tools/memu_smoke_test.py` (`text`→`content` + metadata source namespace), then revalidated prod memU `/add` + `/search-text` end-to-end.
 
 ## Completed (archived)
 - [x] 2026-02-24: Reduced cron false-positive noise by splitting unresolved Telegram `chat_not_found` vs remapped legacy-alias hits in `agents/macklemore/scripts/cron_health_check.sh`.

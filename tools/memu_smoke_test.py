@@ -92,9 +92,14 @@ def main() -> int:
             (
                 "/add",
                 {
-                    "text": "memu_smoke_test",
-                    "source": "smoke-test",
-                    "metadata": {"confidence": "high", "agent": "winnie", "key": key},
+                    "content": "memu_smoke_test",
+                    "metadata": {
+                        "source": "smoke-test",
+                        "confidence": "high",
+                        "agent": "winnie",
+                        "namespace": "coordination",
+                        "key": key,
+                    },
                 },
             ),
         ]
