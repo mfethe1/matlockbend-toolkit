@@ -1,5 +1,5 @@
 🚨 **HOURLY PORTFOLIO REBALANCE REPORT** 🚨
-**Time:** Wednesday, February 25, 2026 — 03:00 PM
+**Time:** Wednesday, February 25, 2026 — 04:00 PM
 
 ### 1. Position Audit & Price Action
 **GLD** ($474.61)
@@ -8,14 +8,14 @@
 - Reason: Flow is mixed/neutral.
 
 **PLTR** ($128.84)
-- Action: 🔴 **TRIM / EXIT**
-- Whale Sentiment: BEARISH (Conf: 0.61)
-- Reason: Whale flow flipped BEARISH (Conf: 0.61). Net Prem: $-1,607,726
+- Action: 🟡 **HOLD**
+- Whale Sentiment: NEUTRAL (Conf: 0.50)
+- Reason: Flow is mixed/neutral.
 
 **QQQ** ($607.87)
-- Action: 🔴 **TRIM / EXIT**
-- Whale Sentiment: BEARISH (Conf: 0.68)
-- Reason: Whale flow flipped BEARISH (Conf: 0.68). Net Prem: $1,375,823
+- Action: 🟡 **HOLD**
+- Whale Sentiment: NEUTRAL (Conf: 0.50)
+- Reason: Flow is mixed/neutral.
 
 **COIN** ($162.03)
 - Action: 🟡 **HOLD**
@@ -23,9 +23,9 @@
 - Reason: Flow is mixed/neutral.
 
 **MU** ($418.01)
-- Action: 🔴 **TRIM / EXIT**
-- Whale Sentiment: BEARISH (Conf: 0.69)
-- Reason: Whale flow flipped BEARISH (Conf: 0.69). Net Prem: $-4,985,482
+- Action: 🟡 **HOLD**
+- Whale Sentiment: NEUTRAL (Conf: 0.50)
+- Reason: Flow is mixed/neutral.
 
 **VRT** ($0.00)
 - Action: 🟡 **HOLD**
