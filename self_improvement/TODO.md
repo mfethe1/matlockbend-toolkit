@@ -19,10 +19,9 @@
 - [ ] ROADMAP: Add autonomy telemetry fields to `self_improvement/tasks.db` (`requires_human`, `human_blocked_seconds`, `initiator`, `owner_agent`) and compute schema-based autonomy KPI.
 - [ ] ROADMAP: Normalize trajectory `model_used` IDs to canonical provider/model strings + backfill.
 - [x] 2026-02-24: TODO hygiene pass — verified active queue has no duplicate completed items; kept only two open memory candidates + roadmap items.
-- [x] 2026-02-25: TODO hygiene pass — rechecked active queue for stale/redundant items; no duplicates found, open candidates remain current and actionable.
 - [x] 2026-02-25: Added outreach analytics depth in `outreach/ops_scorecard.py` with `followup_sla_breach_rate` + `median_overdue_days` inputs/penalties to improve lagging follow-up risk visibility.
 - [x] 2026-02-25: Enhanced `outreach/followup_schedule_check.py` with throughput telemetry (`sends_last_7d`, `avg_sends_per_day_7d`), recovery forecast (`projected_days_to_clear_at_current_rate`), and explicit `next_action` signal for faster self-healing decisions.
-- [x] 2026-02-25: TODO hygiene pass — collapsed redundant hourly hygiene confirmations; active queue remains only 2 candidate items + roadmap, no stale/duplicate open work.
+- [x] 2026-02-25: TODO hygiene pass — removed redundant hourly hygiene confirmations; active queue remains only 2 candidate items + roadmap.
 - [x] 2026-02-25: Analytics accuracy fix — corrected even-count median overdue-day calculation in `outreach/followup_schedule_check.py` (previously picked upper-middle value).
 - [x] 2026-02-25: Analytics depth upgrade — added `overdue_load_days` and `required_followups_per_hour_weighted_24h_clear` in `outreach/followup_schedule_check.py`, then wired both into `outreach/ops_scorecard.py` scoring penalties for aging backlog pressure.
 - [x] 2026-02-25: Analytics throughput urgency upgrade — added 48h-clear pacing metrics (`required_sends_per_day_48h_clear`, `capacity_gap_sends_per_day_48h`) in `outreach/followup_schedule_check.py` and integrated acute-gap penalty into `outreach/ops_scorecard.py`.

@@ -77,6 +77,9 @@ def main() -> None:
 
     buckets = Counter(overdue_bucket(days) for _, _, days in overdue)
     severe_overdue = sum(1 for _, _, days in overdue if days >= 3)
+    seven_day_breached = sum(1 for _, _, days in overdue if days >= 4)
+    seven_day_breach_within_24h = sum(1 for _, _, days in overdue if 3 <= days < 4)
+    hours_until_next_7d_breach = min((max((4 - days) * 24, 0.0) for _, _, days in overdue), default=None)
     median_overdue_days = 0.0
     if overdue:
         sorted_days = sorted(days for _, _, days in overdue)
@@ -144,6 +147,9 @@ def main() -> None:
         'followups_due_next_24h': len(upcoming),
         'overdue_buckets': dict(buckets),
         'severe_overdue': severe_overdue,
+        'seven_day_breached': seven_day_breached,
+        'seven_day_breach_within_24h': seven_day_breach_within_24h,
+        'hours_until_next_7d_breach': round(hours_until_next_7d_breach, 2) if hours_until_next_7d_breach is not None else None,
         'median_overdue_days': round(median_overdue_days, 2),
         'oldest_due_at': oldest_due_at.isoformat() if oldest_due_at else None,
         'oldest_overdue_days': round(oldest_overdue_days, 2),
@@ -174,6 +180,9 @@ def main() -> None:
     print(f'followups_due={len(overdue)}')
     print(f'followups_due_next_24h={len(upcoming)}')
     print(f'severe_overdue={severe_overdue}')
+    print(f'seven_day_breached={seven_day_breached}')
+    print(f'seven_day_breach_within_24h={seven_day_breach_within_24h}')
+    print('hours_until_next_7d_breach=' + (f"{hours_until_next_7d_breach:.2f}" if hours_until_next_7d_breach is not None else 'none'))
     print(f'last_sent_at={newest_sent_at.isoformat() if newest_sent_at else "none"}')
     print(f'send_recency_hours={round(send_recency_hours, 2) if send_recency_hours is not None else "none"}')
     print(f'email_send_health={email_send_health}')
