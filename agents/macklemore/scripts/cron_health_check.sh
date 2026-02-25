@@ -19,9 +19,11 @@ DELIVERY_BUDGET_THRESHOLD="${DELIVERY_BUDGET_THRESHOLD:-20}"
 CHAT_NOT_FOUND_THRESHOLD="${CHAT_NOT_FOUND_THRESHOLD:-10}"
 DELIVERY_BUDGET_WARN_THRESHOLD="${DELIVERY_BUDGET_WARN_THRESHOLD:-1}"
 CHAT_NOT_FOUND_WARN_THRESHOLD="${CHAT_NOT_FOUND_WARN_THRESHOLD:-1}"
+API_RATE_LIMIT_THRESHOLD="${API_RATE_LIMIT_THRESHOLD:-50}"
+API_RATE_LIMIT_WARN_THRESHOLD="${API_RATE_LIMIT_WARN_THRESHOLD:-10}"
 LOG_WINDOW_MINUTES="${LOG_WINDOW_MINUTES:-180}"
 
-python3 - "$CRON_FILE" "$REPORT_FILE" "$DELIVERY_BUDGET_THRESHOLD" "$CHAT_NOT_FOUND_THRESHOLD" "$DELIVERY_BUDGET_WARN_THRESHOLD" "$CHAT_NOT_FOUND_WARN_THRESHOLD" "$LOG_WINDOW_MINUTES" <<'PY'
+python3 - "$CRON_FILE" "$REPORT_FILE" "$DELIVERY_BUDGET_THRESHOLD" "$CHAT_NOT_FOUND_THRESHOLD" "$DELIVERY_BUDGET_WARN_THRESHOLD" "$CHAT_NOT_FOUND_WARN_THRESHOLD" "$API_RATE_LIMIT_THRESHOLD" "$API_RATE_LIMIT_WARN_THRESHOLD" "$LOG_WINDOW_MINUTES" <<'PY'
 import json, re, sys, time
 from collections import Counter
 from datetime import datetime, timezone
@@ -32,7 +34,9 @@ delivery_budget_threshold = int(sys.argv[3])
 chat_not_found_threshold = int(sys.argv[4])
 delivery_budget_warn_threshold = int(sys.argv[5])
 chat_not_found_warn_threshold = int(sys.argv[6])
-log_window_minutes = int(sys.argv[7])
+api_rate_limit_threshold = int(sys.argv[7])
+api_rate_limit_warn_threshold = int(sys.argv[8])
+log_window_minutes = int(sys.argv[9])
 now = int(time.time() * 1000)
 gateway_log = Path.home() / ".openclaw" / "logs" / "gateway.err.log"
 
@@ -125,6 +129,7 @@ if changed:
 # Light log-signal scan so cron can be green while platform errors are still visible.
 mem_quota_hits = 0
 delivery_budget_hits = 0
+api_rate_limit_hits = 0
 telegram_chat_not_found_hits = 0
 legacy_chat_not_found_hits = 0
 chat_not_found_targets = Counter()
@@ -158,6 +163,8 @@ if gateway_log.exists():
             low = line.lower()
             if "insufficient_quota" in low and "embeddings" in low:
                 mem_quota_hits += 1
+            if "api rate limit reached" in low:
+                api_rate_limit_hits += 1
             if "recovery time budget exceeded" in low:
                 delivery_budget_hits += 1
                 if len(delivery_budget_samples) < 3:
@@ -214,6 +221,14 @@ elif telegram_chat_not_found_hits >= chat_not_found_warn_threshold:
     platform_signal_warnings.append(
         f"telegram chat_not_found {telegram_chat_not_found_hits} times (warn >= {chat_not_found_warn_threshold})"
     )
+if api_rate_limit_hits > api_rate_limit_threshold:
+    platform_signal_issues.append(
+        f"embedded API rate-limit events {api_rate_limit_hits} (> {api_rate_limit_threshold})"
+    )
+elif api_rate_limit_hits >= api_rate_limit_warn_threshold:
+    platform_signal_warnings.append(
+        f"embedded API rate-limit events {api_rate_limit_hits} (warn >= {api_rate_limit_warn_threshold})"
+    )
 
 with open(report, "a") as out:
     out.write("## Summary\n")
@@ -226,6 +241,7 @@ with open(report, "a") as out:
     out.write(f"- delivery_target_autofixes_applied: {len(delivery_target_fixes)}\n")
     out.write(f"- log_window_minutes: {log_window_minutes}\n")
     out.write(f"- gateway_embeddings_quota_errors(window): {mem_quota_hits}\n")
+    out.write(f"- gateway_embedded_api_rate_limit(window): {api_rate_limit_hits}\n")
     out.write(f"- gateway_delivery_recovery_budget_exceeded(window_lines): {delivery_budget_hits}\n")
     out.write(f"- gateway_delivery_recovery_budget_exceeded(window_unique_runs): {delivery_budget_unique_count}\n")
     out.write(f"- gateway_telegram_chat_not_found(window): {telegram_chat_not_found_hits}\n")
@@ -280,6 +296,53 @@ with open(report, "a") as out:
         for jid, name, before, after in delivery_target_fixes[:20]:
             out.write(f"- delivery.to | {jid} | {name} | {before} -> {after}\n")
 PY
+
+REMEDIATION_STATE="agents/macklemore/.delivery_recovery_state"
+REMEDIATION_COOLDOWN_SEC="${DELIVERY_REMEDIATION_COOLDOWN_SEC:-3600}"
+
+apply_delivery_recovery_remediation() {
+  local unique_runs
+  unique_runs=$(awk -F': ' '/gateway_delivery_recovery_budget_exceeded\(window_unique_runs\)/ {print $2}' "$REPORT_FILE" | tail -n1)
+  unique_runs="${unique_runs:-0}"
+  if ! [[ "$unique_runs" =~ ^[0-9]+$ ]]; then
+    unique_runs=0
+  fi
+
+  if [ "$unique_runs" -lt "$DELIVERY_BUDGET_WARN_THRESHOLD" ]; then
+    return 0
+  fi
+
+  local now_ts last_ts elapsed
+  now_ts=$(date +%s)
+  last_ts=0
+  if [ -f "$REMEDIATION_STATE" ]; then
+    last_ts=$(cat "$REMEDIATION_STATE" 2>/dev/null || echo 0)
+  fi
+  if ! [[ "$last_ts" =~ ^[0-9]+$ ]]; then
+    last_ts=0
+  fi
+  elapsed=$((now_ts - last_ts))
+
+  {
+    echo ""
+    echo "## Auto-Remediation"
+    if [ "$elapsed" -lt "$REMEDIATION_COOLDOWN_SEC" ]; then
+      echo "- ℹ️ Skipped gateway restart (cooldown active, ${elapsed}s elapsed < ${REMEDIATION_COOLDOWN_SEC}s)"
+      return 0
+    fi
+
+    if restart_out=$(openclaw gateway restart 2>&1); then
+      echo "$now_ts" > "$REMEDIATION_STATE"
+      echo "- ✅ Ran \`openclaw gateway restart\` due to delivery recovery budget signal (unique_runs=$unique_runs)"
+      echo "- Output: ${restart_out//$'\n'/ ; }"
+    else
+      echo "- ⚠️ Auto-remediation failed: openclaw gateway restart"
+      echo "- Output: ${restart_out//$'\n'/ ; }"
+    fi
+  } >> "$REPORT_FILE"
+}
+
+apply_delivery_recovery_remediation
 
 echo "Cron health check complete. Report: $REPORT_FILE"
 cat "$REPORT_FILE"

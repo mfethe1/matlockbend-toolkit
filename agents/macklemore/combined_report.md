@@ -1,4 +1,4 @@
-# Combined Pulse Report — 2026-02-24 19:02
+# Combined Pulse Report — 2026-02-24 20:02
 
 ---
 ## pulse_check
@@ -6,11 +6,11 @@
 ## Disk
 ✅ Root disk at 5%
 ## Memory
-Free pages: 179401
-Memory delta vs last run: -31251 pages
+Free pages: 117449
+Memory delta vs last run: -61952 pages
 ## Git
-Total uncommitted: 190 (agent-owned: 4)
-ℹ️  190 total changes (mostly non-agent files, likely Mike's WIP)
+Total uncommitted: 195 (agent-owned: 6)
+⚠️  6 agent-owned files uncommitted — auto-commit candidate
 ## EDrive
 ✅ EDrive mounted
 ## Railway
@@ -34,27 +34,33 @@ Total uncommitted: 190 (agent-owned: 4)
 - delivery_target_autofixes_applied: 0
 - log_window_minutes: 180
 - gateway_embeddings_quota_errors(window): 0
-- gateway_delivery_recovery_budget_exceeded(window_lines): 1
+- gateway_embedded_api_rate_limit(window): 32
+- gateway_delivery_recovery_budget_exceeded(window_lines): 2
 - gateway_delivery_recovery_budget_exceeded(window_unique_runs): 1
 - gateway_telegram_chat_not_found(window): 0
 - gateway_telegram_chat_not_found_legacy_alias(window): 0
 - platform_signal_issues: 0
-- platform_signal_warnings: 1
+- platform_signal_warnings: 2
 ## Delivery-budget-exceeded samples (no run id in log line)
 - 2026-02-24T22:44:01.503Z [delivery-recovery] Recovery time budget exceeded — 8 entries deferred to next restart
+- 2026-02-25T00:03:26.272Z [delivery-recovery] Recovery time budget exceeded — 8 entries deferred to next restart
 🟡 Cron jobs healthy, but platform is degraded (warning-level signals)
 ## Platform Signals (Warnings)
-- ⚠️ delivery recovery budget exceeded across 1 runs (warn >= 1); log lines=1
+- ⚠️ delivery recovery budget exceeded across 1 runs (warn >= 1); log lines=2
+- ⚠️ embedded API rate-limit events 32 (warn >= 10)
+
+## Auto-Remediation
+- ℹ️ Skipped gateway restart (cooldown active, 3570s elapsed < 3600s)
 
 ---
 ## memu_health_check
 
 ## Endpoint
 - Base: https://api-production-86f5.up.railway.app/api/v1/memu
-✅ Health endpoint OK (http=200, latency=225ms)
-- Latency samples(ms): 241 225 352 178 192
-- p95 latency(ms): 352
-ℹ️  Isolated tail-latency spike (median=225ms, p95=352ms, samples>=250ms=1/5); not paging
+✅ Health endpoint OK (http=200, latency=196ms)
+- Latency samples(ms): 227 196 190 196 559
+- p95 latency(ms): 559
+⚠️  High memU latency spike (median=196ms, p95=559ms)
 ## Auth Contract
 ✅ Search endpoint enforces auth (http=401)
 ✅ Search-text endpoint enforces auth (http=401)

@@ -1,7 +1,7 @@
 {
-  "timestamp": "2026-02-25T00:02:56Z",
+  "timestamp": "2026-02-25T01:02:56Z",
   "disk_percent": 5,
-  "memory_free_pages": 179401,
+  "memory_free_pages": 117449,
   "gateway_running": true,
   "edrive_mounted": true,
   "memu_health_ok": true,
@@ -9,7 +9,7 @@
   "memu_auth_ok_endpoints": 3,
   "memu_auth_expected_endpoints": 3,
   "memu_auth_partial_degraded": false,
-  "memu_latency_ms": 225,
+  "memu_latency_ms": 196,
   "memu_latency_degraded": false,
   "cron_jobs_total": 29,
   "cron_jobs_with_issues": 0,
