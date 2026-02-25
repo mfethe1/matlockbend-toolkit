@@ -99,8 +99,10 @@ NOTE: Stale auto-generated Feb 13 block archived to BACKLOG_STALE_2026-02-13.md
 
 ### P0 — Shared Task State in memU
 - **Task:** Create `backlog_items` + `backlog_events` schema (or equivalent memory namespaces) for lane-lock task state (OWNER: Macklemore)
-  - STATUS: pending
-  - NEXT ACTION: define fields: task_id, owner, lane, status, next_action, blocker, updated_at, source_file, idempotency_key.
+  - STATUS: in_progress
+  - NEXT ACTION: wire parser/upsert projector so `BACKLOG.md` updates emit `backlog_events` rows and conflict-safe upserts into `backlog_items`.
+  - BLOCKER: none
+  - EVIDENCE: `fumemory/memu/events_schema.sql` (new `backlog_items` + `backlog_events` DDL, indexes, `backlog_items_updated_at` trigger), `fumemory/tests/test_backlog_projection_schema.py`, `pytest -q tests/test_backlog_projection_schema.py` => 2 passed; regression sanity `PYTHONPATH=. pytest -q tests/test_state_projector_consumer.py` => 5 passed.
 - **Task:** Mirror `BACKLOG.md` -> memU canonical projection with conflict-safe upserts (OWNER: Winnie + Macklemore)
   - STATUS: pending
   - NEXT ACTION: implement parser + upsert pipeline and generate md projection from memU for human-readable review.
