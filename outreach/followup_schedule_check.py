@@ -80,7 +80,12 @@ def main() -> None:
     median_overdue_days = 0.0
     if overdue:
         sorted_days = sorted(days for _, _, days in overdue)
-        median_overdue_days = sorted_days[len(sorted_days) // 2]
+        n_days = len(sorted_days)
+        mid = n_days // 2
+        if n_days % 2 == 1:
+            median_overdue_days = sorted_days[mid]
+        else:
+            median_overdue_days = (sorted_days[mid - 1] + sorted_days[mid]) / 2
 
     health = 'on_track'
     if severe_overdue > 0:

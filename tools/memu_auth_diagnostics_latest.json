@@ -5,11 +5,11 @@
   "health": {
     "public": {
       "code": 200,
-      "snippet": "{\"ok\":true,\"db\":\"ok\",\"schema\":\"ok\",\"vector\":\"ok\",\"total_memories\":574}"
+      "snippet": "{\"ok\":true,\"db\":\"ok\",\"schema\":\"ok\",\"vector\":\"ok\",\"total_memories\":663}"
     },
     "with_key": {
       "code": 200,
-      "snippet": "{\"ok\":true,\"db\":\"ok\",\"schema\":\"ok\",\"vector\":\"ok\",\"total_memories\":574}"
+      "snippet": "{\"ok\":true,\"db\":\"ok\",\"schema\":\"ok\",\"vector\":\"ok\",\"total_memories\":663}"
     }
   },
   "health_auth_ok": true,
@@ -24,6 +24,7 @@
     "rate_limited": false,
     "snippet": "{\"ok\":true,\"results\":[{\"id\":43,\"content\":\"Winnie memU health rotation heartbeat - Monday 2026-02-23 06:03 AM ET. Health check passed: db=ok, schema=ok, vector=ok, total_memories=42. All endpoints nominal.\",\"metadata\":{\"rotation\":\"winnie-hea"
   },
+  "compatibility_drift": false,
   "semantic_probe": {
     "code": 200,
     "scores": [],
@@ -58,7 +59,7 @@
       "mode": "json",
       "attempts": 1,
       "code": 200,
-      "snippet": "{\"ok\":true,\"id\":575}",
+      "snippet": "{\"ok\":true,\"id\":664}",
       "rate_limited": false
     },
     {
@@ -67,7 +68,7 @@
       "mode": "json",
       "attempts": 1,
       "code": 200,
-      "snippet": "{\"ok\":true,\"results\":[{\"id\":575,\"content\":\"memu_auth_diagnostics healthcheck diag-4f4f63c452\",\"metadata\":{\"agent\":\"rosie\",\"source\":\"tools/memu_auth_diagnostics.py\",\"expires\":null,\"confidence\":\"high\",\"diag_nonce\":\"diag-4f4f63c452\",\"supersede",
+      "snippet": "{\"ok\":true,\"results\":[{\"id\":664,\"content\":\"memu_auth_diagnostics healthcheck diag-efa6aa5e63\",\"metadata\":{\"agent\":\"rosie\",\"source\":\"tools/memu_auth_diagnostics.py\",\"expires\":null,\"confidence\":\"high\",\"diag_nonce\":\"diag-efa6aa5e63\",\"supersede",
       "rate_limited": false
     }
   ],

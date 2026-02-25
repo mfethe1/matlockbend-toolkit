@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-02-25T08:30:58.220446+00:00",
+  "generated_at": "2026-02-25T12:30:31.073343+00:00",
   "ok": true,
   "core_ok": true,
   "steps": [
     {
       "cmd": "python3 outreach/pipeline_health_snapshot.py",
       "code": 0,
-      "stdout": "wrote=outreach/pipeline_health_snapshot.json\ntotal_sent=5 followups_due=5 sent_rate=100.00%",
+      "stdout": "wrote=outreach/pipeline_health_snapshot.json\nlog_files=1\ntotal_sent=5 followups_due=5 sent_rate=100.00%",
       "stderr": "",
       "ok": true
     },
@@ -34,7 +34,7 @@
     {
       "cmd": "python3 outreach/append_kpi_history.py",
       "code": 0,
-      "stdout": "skipped=outreach/kpi_history.jsonl reason=already_logged_this_hour",
+      "stdout": "wrote=outreach/kpi_history.jsonl\nhealth=AT_RISK followups_due=5 x_slot=morning",
       "stderr": "",
       "ok": true
     },
@@ -62,7 +62,7 @@
     {
       "cmd": "python3 tools/memu_auth_diagnostics.py",
       "code": 0,
-      "stdout": "{\n  \"base\": \"https://api-production-86f5.up.railway.app/api/v1/memu\",\n  \"key_source\": \"railway:variables:api\",\n  \"key_preview\": \"memu...pcCc\",\n  \"health\": {\n    \"public\": {\n      \"code\": 200,\n      \"snippet\": \"{\\\"ok\\\":true,\\\"db\\\":\\\"ok\\\",\\\"schema\\\":\\\"ok\\\",\\\"vector\\\":\\\"ok\\\",\\\"total_memories\\\":574}\"\n    },\n    \"with_key\": {\n      \"code\": 200,\n      \"snippet\": \"{\\\"ok\\\":true,\\\"db\\\":\\\"ok\\\",\\\"schema\\\":\\\"ok\\\",\\\"vector\\\":\\\"ok\\\",\\\"total_memories\\\":574}\"\n    }\n  },\n  \"health_auth_ok\": true,\n  \"endpoint_auth_ok\": true,\n  \"compatibility_probe\": {\n    \"endpoint\": \"search-text\",\n    \"header\": \"X-API-Key\",\n    \"mode\": \"json\",\n    \"attempts\": 1,\n    \"code\": 200,\n    \"ok\": true,\n    \"rate_limited\": false,\n    \"snippet\": \"{\\\"ok\\\":true,\\\"results\\\":[{\\\"id\\\":43,\\\"content\\\":\\\"Winnie memU health rotation heartbeat - Monday 2026-02-23 06:03 AM ET. Health check passed: db=ok, schema=ok, vector=ok, total_memories=42. All endpoints nominal.\\\",\\\"metadata\\\":{\\\"rotation\\\":\\\"winnie-hea\"\n  },\n  \"semantic_probe\": {\n    \"code\": 200,\n    \"scores\": [],\n    \"score_stuck_at_half\": false\n  },\n  \"state\": \"ok\",\n  \"ok\": true,\n  \"auth_error\": false,\n  \"rate_limited_hits\": 0,\n  \"results\": [\n    {\n      \"endpoint\": \"search\",\n      \"header\": \"X-MemU-Key\",\n      \"mode\": \"json\",\n      \"attempts\": 1,\n      \"code\": 200,\n      \"snippet\": \"{\\\"ok\\\":true,\\\"results\\\":[{\\\"id\\\":43,\\\"content\\\":\\\"Winnie memU health rotation heartbeat - Monday 2026-02-23 06:03 AM ET. Health check passed: db=ok, schema=ok, vector=ok, total_memories=42. All endpoints nominal.\\\",\\\"metadata\\\":{\\\"rotation\\\":\\\"winnie-hea\",\n      \"rate_limited\": false\n    },\n    {\n      \"endpoint\": \"search-text\",\n      \"header\": \"X-MemU-Key\",\n      \"mode\": \"json\",\n      \"attempts\": 1,\n      \"code\": 200,\n      \"snippet\": \"{\\\"ok\\\":true,\\\"results\\\":[{\\\"id\\\":43,\\\"content\\\":\\\"Winnie memU health rotation heartbeat - Monday 2026-02-23 06:03 AM ET. Health check passed: db=ok, schema=ok, vector=ok, total_memories=42. All endpoints nominal.\\\",\\\"metadata\\\":{\\\"rotation\\\":\\\"winnie-hea\",\n      \"rate_limited\": false\n    },\n    {\n      \"endpoint\": \"add\",\n      \"header\": \"X-MemU-Key\",\n      \"mode\": \"json\",\n      \"attempts\": 1,\n      \"code\": 200,\n      \"snippet\": \"{\\\"ok\\\":true,\\\"id\\\":575}\",\n      \"rate_limited\": false\n    },\n    {\n      \"endpoint\": \"add-verify\",\n      \"header\": \"X-MemU-Key\",\n      \"mode\": \"json\",\n      \"attempts\": 1,\n      \"code\": 200,\n      \"snippet\": \"{\\\"ok\\\":true,\\\"results\\\":[{\\\"id\\\":575,\\\"content\\\":\\\"memu_auth_diagnostics healthcheck diag-4f4f63c452\\\",\\\"metadata\\\":{\\\"agent\\\":\\\"rosie\\\",\\\"source\\\":\\\"tools/memu_auth_diagnostics.py\\\",\\\"expires\\\":null,\\\"confidence\\\":\\\"high\\\",\\\"diag_nonce\\\":\\\"diag-4f4f63c452\\\",\\\"supersede\",\n      \"rate_limited\": false\n    }\n  ],\n  \"recommendation\": \"Auth accepted by at least one endpoint/header permutation\"\n}",
+      "stdout": "{\n  \"base\": \"https://api-production-86f5.up.railway.app/api/v1/memu\",\n  \"key_source\": \"railway:variables:api\",\n  \"key_preview\": \"memu...pcCc\",\n  \"health\": {\n    \"public\": {\n      \"code\": 200,\n      \"snippet\": \"{\\\"ok\\\":true,\\\"db\\\":\\\"ok\\\",\\\"schema\\\":\\\"ok\\\",\\\"vector\\\":\\\"ok\\\",\\\"total_memories\\\":662}\"\n    },\n    \"with_key\": {\n      \"code\": 200,\n      \"snippet\": \"{\\\"ok\\\":true,\\\"db\\\":\\\"ok\\\",\\\"schema\\\":\\\"ok\\\",\\\"vector\\\":\\\"ok\\\",\\\"total_memories\\\":662}\"\n    }\n  },\n  \"health_auth_ok\": true,\n  \"endpoint_auth_ok\": true,\n  \"compatibility_probe\": {\n    \"endpoint\": \"search-text\",\n    \"header\": \"X-API-Key\",\n    \"mode\": \"json\",\n    \"attempts\": 1,\n    \"code\": 200,\n    \"ok\": true,\n    \"rate_limited\": false,\n    \"snippet\": \"{\\\"ok\\\":true,\\\"results\\\":[{\\\"id\\\":43,\\\"content\\\":\\\"Winnie memU health rotation heartbeat - Monday 2026-02-23 06:03 AM ET. Health check passed: db=ok, schema=ok, vector=ok, total_memories=42. All endpoints nominal.\\\",\\\"metadata\\\":{\\\"rotation\\\":\\\"winnie-hea\"\n  },\n  \"compatibility_drift\": false,\n  \"semantic_probe\": {\n    \"code\": 200,\n    \"scores\": [],\n    \"score_stuck_at_half\": false\n  },\n  \"state\": \"ok\",\n  \"ok\": true,\n  \"auth_error\": false,\n  \"rate_limited_hits\": 0,\n  \"results\": [\n    {\n      \"endpoint\": \"search\",\n      \"header\": \"X-MemU-Key\",\n      \"mode\": \"json\",\n      \"attempts\": 1,\n      \"code\": 200,\n      \"snippet\": \"{\\\"ok\\\":true,\\\"results\\\":[{\\\"id\\\":43,\\\"content\\\":\\\"Winnie memU health rotation heartbeat - Monday 2026-02-23 06:03 AM ET. Health check passed: db=ok, schema=ok, vector=ok, total_memories=42. All endpoints nominal.\\\",\\\"metadata\\\":{\\\"rotation\\\":\\\"winnie-hea\",\n      \"rate_limited\": false\n    },\n    {\n      \"endpoint\": \"search-text\",\n      \"header\": \"X-MemU-Key\",\n      \"mode\": \"json\",\n      \"attempts\": 1,\n      \"code\": 200,\n      \"snippet\": \"{\\\"ok\\\":true,\\\"results\\\":[{\\\"id\\\":43,\\\"content\\\":\\\"Winnie memU health rotation heartbeat - Monday 2026-02-23 06:03 AM ET. Health check passed: db=ok, schema=ok, vector=ok, total_memories=42. All endpoints nominal.\\\",\\\"metadata\\\":{\\\"rotation\\\":\\\"winnie-hea\",\n      \"rate_limited\": false\n    },\n    {\n      \"endpoint\": \"add\",\n      \"header\": \"X-MemU-Key\",\n      \"mode\": \"json\",\n      \"attempts\": 1,\n      \"code\": 200,\n      \"snippet\": \"{\\\"ok\\\":true,\\\"id\\\":663}\",\n      \"rate_limited\": false\n    },\n    {\n      \"endpoint\": \"add-verify\",\n      \"header\": \"X-MemU-Key\",\n      \"mode\": \"json\",\n      \"attempts\": 1,\n      \"code\": 200,\n      \"snippet\": \"{\\\"ok\\\":true,\\\"results\\\":[{\\\"id\\\":663,\\\"content\\\":\\\"memu_auth_diagnostics healthcheck diag-75c2c78477\\\",\\\"metadata\\\":{\\\"agent\\\":\\\"rosie\\\",\\\"source\\\":\\\"tools/memu_auth_diagnostics.py\\\",\\\"expires\\\":null,\\\"confidence\\\":\\\"high\\\",\\\"diag_nonce\\\":\\\"diag-75c2c78477\\\",\\\"supersede\",\n      \"rate_limited\": false\n    }\n  ],\n  \"recommendation\": \"Auth accepted by at least one endpoint/header permutation\"\n}",
       "stderr": "",
       "ok": true
     },
@@ -76,7 +76,7 @@
     {
       "cmd": "python3 outreach/append_ops_score_history.py",
       "code": 0,
-      "stdout": "skipped=outreach/ops_score_history.jsonl reason=already_logged_this_hour",
+      "stdout": "wrote=outreach/ops_score_history.jsonl\nscore=0 band=RED",
       "stderr": "",
       "ok": true
     },
@@ -93,7 +93,7 @@
     "pipeline_risk": "HIGH",
     "followups_due": 5,
     "severe_overdue": 5,
-    "send_recency_hours": 217.81,
+    "send_recency_hours": 221.81,
     "email_send_health": "stale",
     "reply_rate": 0.0,
     "trend": "flat",
