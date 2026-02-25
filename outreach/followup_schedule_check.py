@@ -91,6 +91,11 @@ def main() -> None:
     if avg_sends_per_day_7d > 0 and overdue:
         projected_days_to_clear_at_current_rate = len(overdue) / avg_sends_per_day_7d
 
+    clearance_scenarios = {}
+    if overdue:
+        for sends_per_day in (2, 5, 10):
+            clearance_scenarios[f'{sends_per_day}_per_day'] = round(len(overdue) / sends_per_day, 2)
+
     prioritized_overdue = sorted(overdue, key=lambda item: item[2], reverse=True)
     recommended_batch_size_now = min(25, len(prioritized_overdue))
     priority_queue = [
@@ -129,6 +134,7 @@ def main() -> None:
         'sends_last_7d': sends_last_7d,
         'avg_sends_per_day_7d': round(avg_sends_per_day_7d, 2),
         'projected_days_to_clear_at_current_rate': round(projected_days_to_clear_at_current_rate, 2) if projected_days_to_clear_at_current_rate is not None else None,
+        'clearance_scenarios_days': clearance_scenarios,
         'next_action': next_action,
         'recommended_batch_size_now': recommended_batch_size_now,
         'priority_queue': priority_queue,
@@ -148,6 +154,8 @@ def main() -> None:
     print(f'sends_last_7d={sends_last_7d}')
     print(f'avg_sends_per_day_7d={avg_sends_per_day_7d:.2f}')
     print('projected_days_to_clear_at_current_rate=' + (f"{projected_days_to_clear_at_current_rate:.2f}" if projected_days_to_clear_at_current_rate is not None else 'none'))
+    if clearance_scenarios:
+        print('clearance_scenarios_days=' + ','.join(f'{k}:{v}' for k, v in clearance_scenarios.items()))
     print(f'next_action={next_action}')
     if overdue:
         print('overdue_buckets=' + ','.join(f'{k}:{buckets[k]}' for k in ['<1d', '1-3d', '3-7d', '7d+'] if buckets.get(k, 0)))
