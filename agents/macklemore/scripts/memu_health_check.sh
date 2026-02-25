@@ -102,6 +102,33 @@ is_rate_limited_response() {
 
 MEMU_AUTH_KEY="${MEMU_API_KEY:-${MEMU_SHARED_SECRET:-}}"
 
+sample_health_latency_ms() {
+  local ms="-1"
+  if [ -n "$MEMU_AUTH_KEY" ]; then
+    ms=$(curl -sS -o /dev/null -w "%{time_total}" --connect-timeout 5 --max-time 15 -H "X-MemU-Key: $MEMU_AUTH_KEY" "$HEALTH_URL" 2>/dev/null | awk '{printf("%d", $1*1000)}' || echo "-1")
+  else
+    ms=$(curl -sS -o /dev/null -w "%{time_total}" --connect-timeout 5 --max-time 15 "$HEALTH_URL" 2>/dev/null | awk '{printf("%d", $1*1000)}' || echo "-1")
+  fi
+  echo "$ms"
+}
+
+compute_latency_stats() {
+  if [ "$#" -eq 0 ]; then
+    echo "-1 -1"
+    return
+  fi
+  printf "%s\n" "$@" | sort -n | awk '
+    {a[NR]=$1}
+    END {
+      if (NR==0) { print "-1 -1"; exit }
+      mid=int(NR/2)+1
+      p95=int((NR*95 + 99)/100)
+      if (p95 < 1) p95=1
+      if (p95 > NR) p95=NR
+      print a[mid], a[p95]
+    }'
+}
+
 # health check status retry + independent auth-aware latency sampling (less noisy)
 health_body="$TMP_DIR/health_body.json"
 HTTP_CODE="000"
@@ -109,6 +136,8 @@ LATENCY_MS="-1"
 P95_LATENCY_MS="-1"
 BODY=""
 LAT_SAMPLES=()
+LAT_SAMPLES_PREWARM=()
+WARMUP_APPLIED=0
 for attempt in 1 2 3; do
   if [ -n "$MEMU_AUTH_KEY" ]; then
     HTTP_CODE=$(curl -sS -o "$health_body" -w "%{http_code}" --connect-timeout 5 --max-time 15 -H "X-MemU-Key: $MEMU_AUTH_KEY" "$HEALTH_URL" || echo "000")
@@ -123,26 +152,34 @@ for attempt in 1 2 3; do
 done
 
 for _ in 1 2 3 4 5; do
-  if [ -n "$MEMU_AUTH_KEY" ]; then
-    sample_ms=$(curl -sS -o /dev/null -w "%{time_total}" --connect-timeout 5 --max-time 15 -H "X-MemU-Key: $MEMU_AUTH_KEY" "$HEALTH_URL" 2>/dev/null | awk '{printf("%d", $1*1000)}' || echo "-1")
-  else
-    sample_ms=$(curl -sS -o /dev/null -w "%{time_total}" --connect-timeout 5 --max-time 15 "$HEALTH_URL" 2>/dev/null | awk '{printf("%d", $1*1000)}' || echo "-1")
-  fi
+  sample_ms=$(sample_health_latency_ms)
   [ "$sample_ms" -ge 0 ] && LAT_SAMPLES+=("$sample_ms")
   sleep 0.5
 done
 
+LAT_SAMPLES_PREWARM=("${LAT_SAMPLES[@]}")
+if [ "${#LAT_SAMPLES_PREWARM[@]}" -gt 0 ]; then
+  prewarm_stats=$(compute_latency_stats "${LAT_SAMPLES_PREWARM[@]}")
+  prewarm_median=$(echo "$prewarm_stats" | awk '{print $1}')
+  prewarm_p95=$(echo "$prewarm_stats" | awk '{print $2}')
+  # If we see a cold-start style spike, warm and re-sample to avoid noisy false paging.
+  if [ "$prewarm_p95" -ge 500 ] || [ "$prewarm_median" -ge 350 ]; then
+    WARMUP_APPLIED=1
+    for _ in 1 2 3; do
+      sample_health_latency_ms >/dev/null || true
+      sleep 0.2
+    done
+    LAT_SAMPLES=()
+    for _ in 1 2 3 4 5; do
+      sample_ms=$(sample_health_latency_ms)
+      [ "$sample_ms" -ge 0 ] && LAT_SAMPLES+=("$sample_ms")
+      sleep 0.5
+    done
+  fi
+fi
+
 if [ "${#LAT_SAMPLES[@]}" -gt 0 ]; then
-  stats=$(printf "%s\n" "${LAT_SAMPLES[@]}" | sort -n | awk '
-    {a[NR]=$1}
-    END {
-      if (NR==0) { print "-1 -1"; exit }
-      mid=int(NR/2)+1
-      p95=int((NR*95 + 99)/100)
-      if (p95 < 1) p95=1
-      if (p95 > NR) p95=NR
-      print a[mid], a[p95]
-    }')
+  stats=$(compute_latency_stats "${LAT_SAMPLES[@]}")
   LATENCY_MS="$(echo "$stats" | awk '{print $1}')"
   P95_LATENCY_MS="$(echo "$stats" | awk '{print $2}')"
 fi
@@ -159,6 +196,9 @@ if [ "$HTTP_CODE" = "200" ]; then
     echo "✅ Health endpoint OK (http=200, latency=${LATENCY_MS}ms)" >> "$REPORT_FILE"
     echo "- Latency samples(ms): ${LAT_SAMPLES[*]:-none}" >> "$REPORT_FILE"
     echo "- p95 latency(ms): ${P95_LATENCY_MS}" >> "$REPORT_FILE"
+    if [ "$WARMUP_APPLIED" = "1" ]; then
+      echo "- Warmup applied: yes (prewarm samples(ms): ${LAT_SAMPLES_PREWARM[*]:-none})" >> "$REPORT_FILE"
+    fi
   else
     echo "⚠️  Health endpoint responded 200 but body unexpected (latency=${LATENCY_MS}ms)" >> "$REPORT_FILE"
   fi
