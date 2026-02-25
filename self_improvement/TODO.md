@@ -33,6 +33,7 @@
 - [x] 2026-02-25: Added state-signature persistence to `self_improvement/scripts/ci_loop_assess.py` (`self_improvement/state/ci_loop_assess_state.json`) and `state_changed` output so redundancy/cron-error alerts can be suppressed when unchanged.
 - [x] 2026-02-25: Outreach analytics upgrade — added immediate 24h execution-gap telemetry (`sends_last_24h`, `required_sends_next_24h_48h_clear`, `capacity_gap_sends_next_24h`) in `outreach/followup_schedule_check.py` and wired penalty/input reporting in `outreach/ops_scorecard.py`.
 - [x] 2026-02-25: Outreach analytics execution upgrade — added `recovery_pace_ratio_24h` + `recovery_mode` telemetry in `outreach/followup_schedule_check.py` and wired penalties/input reporting into `outreach/ops_scorecard.py` for clearer stalled-vs-lagging recovery detection.
+- [x] 2026-02-25: Outreach analytics micro-SLA upgrade — added 6h recovery pacing telemetry (`sends_last_6h`, `required_sends_next_6h_48h_clear`, `capacity_gap_sends_next_6h`) in `outreach/followup_schedule_check.py` and integrated acute-stall penalty/input reporting in `outreach/ops_scorecard.py`.
 - [ ] NEXT (2026-02-25): Consume `state_changed` in the Macklemore continuous-improvement cron formatter so unchanged loop signals return `NO_UPDATE` automatically.
 
 - [x] 2026-02-24: Added fallback delivery-recovery evidence samples (when run-id missing) in `agents/macklemore/scripts/cron_health_check.sh` so warning-only states include actionable log lines.
