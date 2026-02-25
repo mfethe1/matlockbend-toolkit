@@ -5,25 +5,54 @@ BASE_URL="https://api-production-86f5.up.railway.app"
 WORKSPACE="/Users/mfethe/openclaw-shared/workspace"
 SECRETS_FILE="$WORKSPACE/SECRETS.md"
 
-get_memu_key() {
-  if [[ -n "${MEMU_API_KEY:-}" ]]; then
-    echo "$MEMU_API_KEY"
-    return 0
+get_railway_memu_key() {
+  if ! command -v railway >/dev/null 2>&1; then
+    return 1
   fi
-  if [[ -f "$SECRETS_FILE" ]]; then
-    local key
-    key=$(grep -E '^- \*\*memU API Key:\*\*' "$SECRETS_FILE" | sed -E 's/.*`([^`]+)`.*/\1/' || true)
-    if [[ -n "$key" ]]; then
+  railway variables --service api --json 2>/dev/null \
+    | python3 -c 'import json,sys; d=json.load(sys.stdin); print((d.get("MEMU_API_KEY") or d.get("MEMU_SHARED_SECRET") or "").strip())' \
+    2>/dev/null || true
+}
+
+key_is_valid() {
+  local key="$1"
+  [[ -n "$key" ]] || return 1
+  local code
+  code=$(curl -sS -m 8 -o /dev/null -w '%{http_code}' "$BASE_URL/api/v1/memu/health" -H "X-API-Key: $key" || true)
+  [[ "$code" == "200" ]]
+}
+
+get_memu_key() {
+  local key=""
+
+  if [[ -n "${MEMU_API_KEY:-}" ]]; then
+    key="$MEMU_API_KEY"
+    if key_is_valid "$key"; then
       echo "$key"
       return 0
     fi
   fi
+
+  if [[ -f "$SECRETS_FILE" ]]; then
+    key=$(grep -E '^- \*\*memU API Key:\*\*' "$SECRETS_FILE" | sed -E 's/.*`([^`]+)`.*/\1/' || true)
+    if [[ -n "$key" ]] && key_is_valid "$key"; then
+      echo "$key"
+      return 0
+    fi
+  fi
+
+  key="$(get_railway_memu_key)"
+  if [[ -n "$key" ]] && key_is_valid "$key"; then
+    echo "$key"
+    return 0
+  fi
+
   return 1
 }
 
 MEMU_KEY="$(get_memu_key || true)"
 if [[ -z "$MEMU_KEY" ]]; then
-  echo "ERROR: MEMU_API_KEY missing and no fallback in SECRETS.md" >&2
+  echo "ERROR: MEMU_API_KEY missing/invalid and Railway fallback unavailable" >&2
   exit 1
 fi
 
