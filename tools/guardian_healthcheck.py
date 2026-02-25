@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import time
 import urllib.error
 import urllib.request
@@ -180,10 +181,75 @@ def memu_contract() -> dict:
     }
 
 
+def jiraflow_ready() -> dict:
+    url = "https://api-production-86f5.up.railway.app/ready"
+    try:
+        with urllib.request.urlopen(url, timeout=20) as resp:
+            body = resp.read().decode("utf-8")
+            code = resp.status
+    except urllib.error.HTTPError as e:
+        code = e.code
+        body = e.read().decode("utf-8")
+    except Exception as e:
+        return {"ok": False, "status": "error", "error": str(e)}
+
+    try:
+        payload = json.loads(body or "{}")
+    except Exception:
+        payload = {"raw": body[:500]}
+
+    checks = payload.get("checks", {}) if isinstance(payload, dict) else {}
+    worker = checks.get("worker")
+    degraded = []
+    if worker == "degraded":
+        degraded.append("worker")
+    ok = code == 200 and worker in {"healthy", "degraded", None}
+    return {"ok": ok, "code": code, "worker": worker, "degraded": degraded, "status": payload.get("status") if isinstance(payload, dict) else None}
+
+
+def gateway_err_health(lookback_minutes: int = 30) -> dict:
+    p = Path.home() / ".openclaw/logs/gateway.err.log"
+    if not p.exists():
+        return {"ok": True, "missing": True, "critical": [], "degraded": [], "lines_scanned": 0}
+
+    now = time.time()
+    recent: list[str] = []
+    for line in p.read_text(errors="ignore").splitlines()[-300:]:
+        m = re.match(r"^(\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2})", line)
+        if not m:
+            continue
+        try:
+            ts = time.mktime(time.strptime(m.group(1), "%Y-%m-%dT%H:%M:%S"))
+        except Exception:
+            continue
+        if now - ts <= lookback_minutes * 60:
+            recent.append(line)
+
+    joined = "\n".join(recent)
+    critical_patterns = [
+        r"Invalid config at .*openclaw\.json",
+        r"Subagent completion direct announce failed",
+    ]
+    degraded_patterns = [
+        r"embeddings rate limited",
+        r"FailoverError: ⚠️ API rate limit reached",
+        r"delivery-recovery\] Recovery time budget exceeded",
+    ]
+
+    critical = [pat for pat in critical_patterns if re.search(pat, joined)]
+    degraded = [pat for pat in degraded_patterns if re.search(pat, joined)]
+    return {"ok": len(critical) == 0, "critical": critical, "degraded": degraded, "lines_scanned": len(recent)}
+
+
 def main() -> int:
-    report = {"cron": cron_health(), "memu": memu_contract()}
+    report = {
+        "cron": cron_health(),
+        "memu": memu_contract(),
+        "ready": jiraflow_ready(),
+        "gateway_err": gateway_err_health(),
+    }
     print(json.dumps(report, indent=2))
-    return 0 if report["cron"]["ok"] and report["memu"]["ok"] else 2
+    return 0 if report["cron"]["ok"] and report["memu"]["ok"] and report["ready"]["ok"] and report["gateway_err"]["ok"] else 2
 
 
 if __name__ == "__main__":
