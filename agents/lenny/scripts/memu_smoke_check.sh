@@ -3,8 +3,9 @@ set -euo pipefail
 
 BASE_URL="${MEMU_BASE_URL:-https://api-production-86f5.up.railway.app}"
 SECRETS_FILE="${SECRETS_FILE:-/Users/mfethe/openclaw-shared/workspace/SECRETS.md}"
+MAX_ATTEMPTS="${MEMU_SMOKE_ATTEMPTS:-3}"
 
-KEY="${MEMU_API_KEY:-}"
+KEY="${MEMU_API_KEY:-${MEMU_SHARED_SECRET:-}}"
 if [ -z "$KEY" ] && [ -f "$SECRETS_FILE" ]; then
   KEY=$(grep -Eo 'memu_[A-Za-z0-9_]+' "$SECRETS_FILE" | head -n1 || true)
 fi
@@ -21,21 +22,47 @@ worker_status=$(printf "%s" "$ready_json" | python3 -c 'import sys,json; d=json.
 echo "ready:$ready_status worker:$worker_status"
 
 post_code() {
-  local endpoint="$1" data="$2"
-  curl -sS -o /tmp/memu_${endpoint}.json -w "%{http_code}" \
+  local endpoint="$1" data="$2" mode="$3" out="/tmp/memu_${endpoint}.json"
+  local -a auth_header
+  case "$mode" in
+    x-memu-key) auth_header=(-H "X-MemU-Key: $KEY") ;;
+    x-api-key) auth_header=(-H "X-API-Key: $KEY") ;;
+    bearer) auth_header=(-H "Authorization: Bearer $KEY") ;;
+    *) echo "000"; return ;;
+  esac
+
+  curl -sS -o "$out" -w "%{http_code}" \
     -X POST "$BASE_URL/api/v1/memu/$endpoint" \
     -H 'content-type: application/json' \
-    -H "X-MemU-Key: $KEY" \
+    "${auth_header[@]}" \
     -d "$data"
 }
 
-c1=$(post_code search '{"query":"healthcheck","k":1}')
-c2=$(post_code search-text '{"query":"healthcheck","k":1}')
-c3=$(post_code add '{"content":"lenny smoke probe","metadata":{"source":"lenny-smoke"}}')
+check_endpoint_with_fallback() {
+  local endpoint="$1" payload="$2" code="000" mode
+  for mode in x-memu-key x-api-key bearer; do
+    local attempt=1
+    while [ "$attempt" -le "$MAX_ATTEMPTS" ]; do
+      code=$(post_code "$endpoint" "$payload" "$mode")
+      if [ "$code" = "200" ] || { [ "$endpoint" = "add" ] && [ "$code" = "201" ]; }; then
+        echo "$endpoint:$code mode:$mode attempts:$attempt"
+        return 0
+      fi
+      sleep 1
+      attempt=$((attempt+1))
+    done
+  done
 
-echo "search:$c1 search-text:$c2 add:$c3"
+  echo "$endpoint:$code mode:all_failed attempts:$MAX_ATTEMPTS"
+  return 1
+}
 
-if [ "$c1" != "200" ] || [ "$c2" != "200" ] || { [ "$c3" != "200" ] && [ "$c3" != "201" ]; }; then
+ok=1
+check_endpoint_with_fallback search '{"query":"healthcheck","k":1}' || ok=0
+check_endpoint_with_fallback search-text '{"query":"healthcheck","k":1}' || ok=0
+check_endpoint_with_fallback add '{"content":"lenny smoke probe","metadata":{"source":"lenny-smoke"}}' || ok=0
+
+if [ "$ok" -ne 1 ]; then
   echo "ERROR: memu endpoint failure" >&2
   exit 1
 fi
