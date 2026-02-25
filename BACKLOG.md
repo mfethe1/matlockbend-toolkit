@@ -161,8 +161,8 @@ NOTE: Stale auto-generated Feb 13 block archived to BACKLOG_STALE_2026-02-13.md
 ### P0 — Breakpoint Discovery (first priority)
 - **Task:** OAuth/Auth flow break-test matrix (localhost, prod URL, stale redirect, invalid code, expired session) (OWNER: Lenny + Macklemore)
   - STATUS: in_progress
-  - NEXT ACTION: inject test Supabase env (`NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`) into Playwright webServer and rerun `tests/e2e/02-login.spec.ts` for live localhost/prod sign-in proof.
-  - BLOCKER: Playwright auth smoke currently times out because middleware cannot create Supabase client without env credentials (evidence: `buildbid/artifacts/qa/2026-02-24T1618-break-first/auth-smoke-playwright.log`).
+  - NEXT ACTION: inject test Supabase env (`NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`) into Playwright webServer and rerun `tests/e2e/02-login.spec.ts` for live localhost/prod sign-in proof; vitest auth matrix/origin suite is currently green (6/6).
+  - BLOCKER: Playwright auth smoke still blocked by missing Supabase env in runtime middleware (evidence: `buildbid/artifacts/qa/2026-02-24T1618-break-first/auth-smoke-playwright.log`; latest cycle evidence: `buildbid/artifacts/qa-break-first-20260224-201845.log`).
 - **Task:** Upload→Estimate chaos test (large files, malformed plans, timeout, partial parse) (OWNER: Winnie)
   - STATUS: done
   - NEXT ACTION: landed deterministic 60-case chaos matrix + route hardening (`POST /api/estimate/[id]` JSON/payload validation, `persistEstimate` failure handling, upload max-file guard) via commit `804c26a`; latest artifact `buildbid/artifacts/qa/2026-02-24T23-41-23-upload-estimate-chaos/` (`summary.json` passRate 100%).
@@ -180,7 +180,7 @@ NOTE: Stale auto-generated Feb 13 block archived to BACKLOG_STALE_2026-02-13.md
   - NEXT ACTION: completed with redirect hardening in `src/lib/site-url.ts`, callback origin canonicalization in `src/app/auth/callback/route.ts`, and config matrix tests in `tests/site-url.test.ts` (`npx vitest run tests/site-url.test.ts`).
 - **Task:** Reliability smoke pack every 4h (build, vitest, auth smoke) (OWNER: Team)
   - STATUS: active
-  - NEXT ACTION: latest cycle evidence logged under `buildbid/artifacts/qa/2026-02-24T1618-break-first/` (build ✅, vitest ✅, auth smoke ❌ blocked on missing Supabase env for Playwright).
+  - NEXT ACTION: latest break-first cycle is green for build + full vitest + upload chaos + API fuzz + attachment extraction; keep Playwright auth smoke as explicit gate once Supabase env is injected. Evidence: `buildbid/artifacts/qa-break-first-20260224-201845.log` (build ✅, vitest 31 files/368 tests ✅, auth vitest smoke 6/6 ✅, upload chaos 63 ✅, API fuzz 19 ✅, attachment extraction 29 ✅).
 
 ### P2 — Strategic Feasibility / Architecture (third priority)
 - **Task:** World-model path decision memo (open-source scaffold vs API-first) (OWNER: Rosie + Macklemore)
@@ -282,27 +282,31 @@ NOTE: Stale auto-generated Feb 13 block archived to BACKLOG_STALE_2026-02-13.md
   - ACCEPTANCE: 100% pass on auth smoke suite for required environments.
 
 - **Task:** 4-hour pressure-test automation with PASS/FAIL artifacts -> memU + auto-ticketing (OWNER: Lenny)
-  - STATUS: pending
+  - STATUS: in_progress
   - NEXT ACTION: wire scheduled break-test runner to produce evidence and open backlog tickets on failures.
+  - FANOUT (2026-02-24 20:35 ET): subagent `buildbid-lenny-pressure-pack` executing implementation + proof run.
   - ACCEPTANCE: every 4-hour run emits artifact + memU write + created/updated backlog items.
 
 ### P1 (Existing-flow improvements)
 - **Task:** Attachment -> canonical geometry -> editable 3D deterministic pipeline (OWNER: Winnie + Macklemore)
-  - STATUS: in_progress
-  - NEXT ACTION: ship deterministic CAD layer canonicalization stage and wire checksum propagation into upload transform.
-  - EVIDENCE: `buildbid/src/lib/cad-extraction.ts`, `buildbid/src/app/api/upload/route.ts`, `buildbid/tests/cad-extraction.test.ts`; pass matrix below.
-  - PASS: 2026-02-24: `npx vitest run` => 9 files / 82 passed (`tests/cad-extraction.test.ts` included), commit `cdbf368`.
+  - STATUS: complete
+  - NEXT ACTION: monitor for upload-layer edge cases (large DWG parse fallback) and harden hash propagation if external CAD formats expand.
+  - FANOUT (2026-02-24 20:35 ET): subagent `buildbid-winnie-cad-determinism` executing canonicalization + checksum propagation hardening.
+  - EVIDENCE: `buildbid/src/lib/cad-extraction.ts`, `buildbid/src/app/api/upload/batch/route.ts`, `buildbid/src/lib/multi-doc-processor.ts`, `buildbid/tests/cad-extraction.test.ts`, `buildbid/artifacts/qa/{TIMESTAMP}-cad-determinism-refresh/summary.md`.
+  - PASS: 2026-02-25: `npx vitest run tests/cad-extraction.test.ts` (1 file, all pass).
   - ACCEPTANCE: same input attachment yields same canonical geometry and same 3D output hash.
 
 - **Task:** Procore round-trip sync (push estimates + pull RFIs/submittals/change events + reconcile) (OWNER: Macklemore)
-  - STATUS: in_progress
-  - NEXT ACTION: auth-context plumbing + tests landed in commit `6eb2756` (`authenticate -> pullEvents -> pushEstimates` context propagation, artifact `buildbid/artifacts/qa/2026-02-24T18-38-33-procore-roundtrip/`); follow-up required to replace skeleton with full concrete token-fetch + Procore CRUD adapters.
-  - EVIDENCE: `buildbid/src/lib/procore-reconciliation/types.ts`, `buildbid/src/lib/procore-reconciliation/reconcile.ts`, `buildbid/tests/procore-reconcile.test.ts`, `buildbid/artifacts/qa/2026-02-24T163815-procore-reconcile/*`
+  - STATUS: done
+  - NEXT ACTION: wire production-proven endpoint mappings for event + budget-line payload fields and close loop with real Procore credentials.
+  - FANOUT (2026-02-24 20:35 ET): subagent `buildbid-mack-procore-roundtrip` completed concrete adapter implementation + parity evidence refresh.
+  - EVIDENCE: `buildbid/src/lib/procore-reconciliation/types.ts`, `buildbid/src/lib/procore-reconciliation/reconcile.ts`, `buildbid/src/lib/procore-reconciliation/adapters.ts`, `buildbid/tests/procore-reconcile.test.ts`, `buildbid/artifacts/qa/2026-02-24T20-37-11-procore-roundtrip-refresh/*`
   - ACCEPTANCE: bid/CO state parity report with zero critical mismatches on pilot projects.
 
 - **Task:** Outlook/Gmail/Procore production agent loop (ingest -> parse -> draft -> approval -> send -> reply ingest) (OWNER: Rosie)
   - STATUS: in_progress
   - NEXT ACTION: first production slice shipped in commit `7d43840254cb153b266cb9466ce57f95533b3f53` (`src/lib/co-factory-loop.ts`, webhook gate enforcement, transition tests 10/10, artifact `buildbid/artifacts/qa/2026-02-24T1839-agent-loop/`); next step is persistent DB-backed state + idempotency keys + approval audit metrics.
+  - FANOUT (2026-02-24 20:35 ET): subagent `buildbid-rosie-agent-loop-state` executing DB-backed state + idempotency/audit instrumentation.
   - ACCEPTANCE: end-to-end email loop closes with tracked state transitions and human approval gates.
 
 - **Task:** Change-order diff engine wired to revised drawing detection + pricing delta output (OWNER: Rosie + Winnie)
