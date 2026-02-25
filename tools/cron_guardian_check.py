@@ -67,7 +67,11 @@ def main() -> int:
 
         delivery = j.get("delivery", {})
         payload_msg = (j.get("payload", {}) or {}).get("message", "")
-        expected_no_reply = ("NO_REPLY" in payload_msg) or ("heartbeat-state-guard" in lower_name)
+        expected_no_reply = (
+            ("NO_REPLY" in payload_msg)
+            or ("heartbeat-state-guard" in lower_name)
+            or lower_name.startswith("logging:")
+        )
         if (
             delivery.get("mode") == "announce"
             and st.get("lastRunStatus") == "ok"

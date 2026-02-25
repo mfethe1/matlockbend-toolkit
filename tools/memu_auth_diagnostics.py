@@ -152,12 +152,28 @@ def _build_add_payload() -> tuple[dict, str]:
 
 
 def _verify_add_visible(key: str, nonce: str) -> tuple[int, str]:
+    # Primary path: keyword retrieval should surface the exact nonce quickly.
     code, snippet = _request(
         f"{BASE}/search-text",
         method="POST",
         body={"query": nonce, "limit": 1},
         headers={"X-MemU-Key": key},
     )
+    if 200 <= code < 300 and nonce in (snippet or ""):
+        return code, snippet
+
+    # Self-heal fallback: some deployments temporarily regress search-text payload binding
+    # while semantic search continues to function. Try /search before marking add-verify failed.
+    s_code, s_snippet = _request(
+        f"{BASE}/search",
+        method="POST",
+        body={"query": nonce, "limit": 3},
+        headers={"X-MemU-Key": key},
+        max_chars=1200,
+    )
+    if 200 <= s_code < 300 and nonce in (s_snippet or ""):
+        return s_code, s_snippet
+
     return code, snippet
 
 
