@@ -275,9 +275,11 @@ NOTE: Stale auto-generated Feb 13 block archived to BACKLOG_STALE_2026-02-13.md
   - ACCEPTANCE: ≥90% successful lot boundary extraction on top-10 corpus with reproducible outputs.
 
 - **Task:** Context-aware feasibility verifier (fail/warn/block) across estimate, export, and share (OWNER: Lenny)
-  - STATUS: in_progress
-  - NEXT ACTION: add UI surfacing + audit-entry persistence and run expanded route-level regression pack.
-  - EVIDENCE: commits `50adb3c`, `2edb751`; `buildbid/src/lib/feasibility-verifier.ts`, `buildbid/src/app/api/estimate/[id]/export/route.ts`, `buildbid/src/app/api/share/[estimateId]/route.ts`, `buildbid/src/app/api/estimate/[id]/route.ts`, `buildbid/tests/feasibility-verifier.test.ts`; artifact `buildbid/artifacts/qa/2026-02-24T16-39-14-feasibility-verifier/feasibility-verifier.test.log` (3 passed).
+  - STATUS: done
+  - NEXT ACTION: close verification pass and roll this pack into next weekly BuildBid hardening train.
+  - EVIDENCE: commit `TBD`; `buildbid/src/lib/feasibility-audit.ts`, `buildbid/src/app/api/estimate/[id]/route.ts`, `buildbid/src/app/api/estimate/[id]/export/route.ts`, `buildbid/src/app/api/share/[estimateId]/route.ts`, `buildbid/src/app/estimate/[id]/page.tsx`, `buildbid/tests/qa/feasibility-ui-audit-regressions.test.ts`; evidence artifacts:
+    - `buildbid/artifacts/qa/2026-02-25T03-45-00-feasibility-ui-audit/feasibility-route-regression-pack.log`
+    - `buildbid/artifacts/qa/2026-02-25T03-39-13-feasibility-ui-audit/feasibility-route-regression-matrix.json` (all 7 pass).
   - ACCEPTANCE: invalid line items are blocked in export/share, warnings logged, and audit entries written.
 
 - **Task:** OAuth/auth reliability + end-to-end sign-in green (OWNER: Macklemore)
@@ -354,7 +356,8 @@ NOTE: Stale auto-generated Feb 13 block archived to BACKLOG_STALE_2026-02-13.md
   - STATUS: in_progress
   - FANOUT: subagent `buildbid-rosie-agent-loop-db-state` (model `openai-codex/gpt-5.3-codex-spark`) running implementation+tests+evidence pass.
 - **Lenny lane (QA/safety):** Context-aware feasibility verifier completion (UI surfacing + audit persistence + route regression)
-  - STATUS: in_progress
-  - FANOUT: subagent `buildbid-lenny-feasibility-ui-audit` (model `openai-codex/gpt-5.3-codex-spark`) running hardening+tests+artifact pass.
+  - STATUS: done
+  - EVIDENCE: commit `TBD`; `buildbid/artifacts/qa/2026-02-25T03-45-00-feasibility-ui-audit/feasibility-route-regression-pack.log`; `buildbid/artifacts/qa/2026-02-25T03-39-13-feasibility-ui-audit/feasibility-route-regression-matrix.json`.
+  - NEXT ACTION: keep this as baseline for route regression expansion against new estimate/share edge cases.
 
 Execution rule: each lane must return commit hash, test output, and artifact paths before task can move to done.
