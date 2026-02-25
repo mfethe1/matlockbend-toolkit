@@ -39,11 +39,21 @@ def _find_key() -> str | None:
             return v
 
     secrets = Path("/Users/mfethe/openclaw-shared/workspace/SECRETS.md")
-    if secrets.exists():
-        text = secrets.read_text(encoding="utf-8", errors="ignore")
-        m = re.search(r"\b(memu_[A-Za-z0-9_\-]+)\b", text)
-        if m:
-            return m.group(1)
+    if not secrets.exists():
+        return None
+
+    text = secrets.read_text(encoding="utf-8", errors="ignore")
+
+    # Prefer explicit memU API key declaration if present.
+    explicit = re.findall(r"memU API Key:\s*`(memu_[A-Za-z0-9_\-]+)`", text, flags=re.IGNORECASE)
+    if explicit:
+        return explicit[-1]
+
+    # Fallback: last token-looking memu key in file (newest entries are usually appended).
+    all_keys = re.findall(r"\b(memu_[A-Za-z0-9_\-]+)\b", text)
+    if all_keys:
+        return all_keys[-1]
+
     return None
 
 
@@ -58,6 +68,8 @@ def _post(
         r = requests.post(url, json=payload, headers=headers, timeout=TIMEOUT)
         ok = 200 <= r.status_code < 300
         detail = r.text[:240].replace("\n", " ")
+        if r.status_code in (401, 403):
+            detail = f"auth_failed: check MEMU_API_KEY/MEMU_SHARED_SECRET; body={detail}"
         if ok and validator:
             ok, vdetail = validator(r)
             if not ok:
@@ -73,6 +85,8 @@ def _get(path: str, headers: dict[str, str]) -> CheckResult:
         r = requests.get(url, headers=headers, timeout=TIMEOUT)
         ok = 200 <= r.status_code < 300
         detail = r.text[:240].replace("\n", " ")
+        if r.status_code in (401, 403):
+            detail = f"auth_failed: check MEMU_API_KEY/MEMU_SHARED_SECRET; body={detail}"
         return CheckResult(path, r.status_code, ok, detail)
     except Exception as e:  # noqa: BLE001
         return CheckResult(path, None, False, str(e))
