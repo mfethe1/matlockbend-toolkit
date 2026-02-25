@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-02-25T04:37:24.698894+00:00",
+  "generated_at": "2026-02-25T06:30:56.385849+00:00",
   "total": 5,
   "status_counts": {
     "SENT": 5
@@ -7,18 +7,23 @@
   "delivery_rate": 1.0,
   "reply_rate": 0.0,
   "bounce_rate": 0.0,
-  "send_recency_hours": 214.91,
+  "send_recency_hours": 216.81,
   "followup_pressure_index": 100.0,
   "funnel_health_score": 35.0,
   "followups_due": 5,
   "followups_p1": 5,
+  "followup_sla_breach_rate": 1.0,
+  "required_followups_per_day_7d_clear": 0.71,
+  "followup_overdue_hours_p50": 144.81,
+  "followup_overdue_hours_p90": 144.81,
+  "followup_overdue_hours_max": 144.81,
   "followup_queue": [
     {
       "recipient": "jeff.kavlick@morelandconnect.com",
       "company": "MorelandConnect",
       "due_at": "2026-02-19T05:42:03+00:00",
-      "age_days_overdue": 5,
-      "overdue_hours": 142.92,
+      "age_days_overdue": 6,
+      "overdue_hours": 144.81,
       "priority": "P1",
       "urgency_score": 100.0
     },
@@ -26,8 +31,8 @@
       "recipient": "contact@markmurphy.io",
       "company": "MorelandConnect",
       "due_at": "2026-02-19T05:42:11+00:00",
-      "age_days_overdue": 5,
-      "overdue_hours": 142.92,
+      "age_days_overdue": 6,
+      "overdue_hours": 144.81,
       "priority": "P1",
       "urgency_score": 100.0
     },
@@ -35,8 +40,8 @@
       "recipient": "hello@kingsmendv.com",
       "company": "Kingsmen Digital Ventures",
       "due_at": "2026-02-19T05:42:19+00:00",
-      "age_days_overdue": 5,
-      "overdue_hours": 142.92,
+      "age_days_overdue": 6,
+      "overdue_hours": 144.81,
       "priority": "P1",
       "urgency_score": 100.0
     },
@@ -44,8 +49,8 @@
       "recipient": "iot@clearobject.com",
       "company": "ClearObject",
       "due_at": "2026-02-19T05:42:28+00:00",
-      "age_days_overdue": 5,
-      "overdue_hours": 142.92,
+      "age_days_overdue": 6,
+      "overdue_hours": 144.81,
       "priority": "P1",
       "urgency_score": 100.0
     },
@@ -53,8 +58,8 @@
       "recipient": "solutions@appfire.com",
       "company": "Appfire",
       "due_at": "2026-02-19T05:42:37+00:00",
-      "age_days_overdue": 5,
-      "overdue_hours": 142.91,
+      "age_days_overdue": 6,
+      "overdue_hours": 144.81,
       "priority": "P1",
       "urgency_score": 100.0
     }

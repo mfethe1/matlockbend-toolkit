@@ -5,6 +5,7 @@ from collections import Counter
 from datetime import datetime, timezone
 from pathlib import Path
 import json
+import math
 import re
 
 LOG = Path("outreach/send_log_2026-02-16.txt")
@@ -26,6 +27,19 @@ def parse_row(line: str) -> dict | None:
         "company": (company.group(1).strip() if company else "unknown"),
         "status": status.group(1).strip().upper(),
     }
+
+
+def percentile(values: list[float], p: float) -> float:
+    if not values:
+        return 0.0
+    if len(values) == 1:
+        return float(values[0])
+    rank = (len(values) - 1) * p
+    low = math.floor(rank)
+    high = math.ceil(rank)
+    if low == high:
+        return float(values[low])
+    return float(values[low] + (values[high] - values[low]) * (rank - low))
 
 
 def main() -> None:
@@ -65,6 +79,13 @@ def main() -> None:
     recency_penalty = min(25.0, (send_recency_hours / 24.0) * 5.0) if send_recency_hours is not None else 25.0
     funnel_health_score = round(max(0.0, min(100.0, (40.0 * ((replied / delivered) if delivered else 0.0)) + (40.0 * ((delivered / len(rows)) if rows else 0.0)) + (20.0 * (1.0 - ((bounced / len(rows)) if rows else 0.0)) - recency_penalty))), 2)
 
+    overdue_hours_values = sorted(r["overdue_hours"] for r in overdue)
+    overdue_hours_p50 = round(percentile(overdue_hours_values, 0.50), 2)
+    overdue_hours_p90 = round(percentile(overdue_hours_values, 0.90), 2)
+    overdue_hours_max = round(max(overdue_hours_values), 2) if overdue_hours_values else 0.0
+    followup_sla_breach_rate = round((len(overdue) / delivered) if delivered else 0.0, 4)
+    required_followups_per_day_7d_clear = round((len(overdue) / 7.0), 2)
+
     payload = {
         "generated_at": now.isoformat(),
         "total": len(rows),
@@ -77,6 +98,11 @@ def main() -> None:
         "funnel_health_score": funnel_health_score,
         "followups_due": len(overdue),
         "followups_p1": sum(1 for r in overdue if r["priority"] == "P1"),
+        "followup_sla_breach_rate": followup_sla_breach_rate,
+        "required_followups_per_day_7d_clear": required_followups_per_day_7d_clear,
+        "followup_overdue_hours_p50": overdue_hours_p50,
+        "followup_overdue_hours_p90": overdue_hours_p90,
+        "followup_overdue_hours_max": overdue_hours_max,
         "followup_queue": sorted(overdue, key=lambda r: (r["priority"], -r.get("urgency_score", 0), -r["age_days_overdue"])),
     }
 
