@@ -85,6 +85,13 @@ td.time { color:#666; font-size:12px; white-space:nowrap; }
 
 <div class="section">
   <h2>Recent Activity</h2>
+  <div style="display:flex;gap:10px;align-items:center;margin-bottom:10px;flex-wrap:wrap;">
+    <input id="activity-search" placeholder="Filter by key/content/agent…" style="background:#0f1020;border:1px solid #2a2a4a;border-radius:8px;color:#ddd;padding:8px 10px;min-width:240px;" />
+    <select id="activity-agent-filter" style="background:#0f1020;border:1px solid #2a2a4a;border-radius:8px;color:#ddd;padding:8px 10px;">
+      <option value="">All agents</option>
+    </select>
+    <span style="font-size:12px;color:#666" id="activity-count">0 rows</span>
+  </div>
   <div style="background:#12121f;border:1px solid #2a2a4a;border-radius:12px;overflow:hidden;">
     <table>
       <thead><tr><th>ID</th><th>Agent</th><th>Namespace</th><th>Key</th><th>Preview</th><th>Updated</th></tr></thead>
@@ -104,6 +111,22 @@ td.time { color:#666; font-size:12px; white-space:nowrap; }
 <script>
 const AGENT_EMOJI = { macklemore:'🎤', winnie:'🐻', rosie:'🤖', lenny:'🐶', shared:'🌐' };
 let refreshTimer;
+let latestActivity = [];
+
+function renderActivity() {
+  const q = (document.getElementById('activity-search')?.value || '').trim().toLowerCase();
+  const agentFilter = document.getElementById('activity-agent-filter')?.value || '';
+  const rows = latestActivity.filter((m) => {
+    if (agentFilter && m.agent !== agentFilter) return false;
+    if (!q) return true;
+    const hay = `${m.agent} ${m.ns} ${m.key || ''} ${m.preview || ''}`.toLowerCase();
+    return hay.includes(q);
+  });
+  document.getElementById('activity').innerHTML = rows.length
+    ? rows.map(m => `<tr onclick="showMemory(${m.id})" style="cursor:pointer"><td>${m.id}</td><td class="agent">${AGENT_EMOJI[m.agent]||''} ${m.agent}</td><td>${m.ns}</td><td class="key">${esc(m.key)}</td><td class="preview">${esc(m.preview)}</td><td class="time">${timeAgo(new Date(m.updated))}</td></tr>`).join('')
+    : '<tr><td colspan="6" style="padding:18px;color:#777;text-align:center">No matching activity. Try a broader filter.</td></tr>';
+  document.getElementById('activity-count').textContent = `${rows.length} row${rows.length === 1 ? '' : 's'}`;
+}
 
 function scheduleRefresh() {
   clearTimeout(refreshTimer);
@@ -144,13 +167,17 @@ async function refresh() {
       .sort((a,b) => b[1]-a[1])
       .map(([ns,c]) => `<div class="ns-chip">${ns}<span class="ns-count">(${c})</span></div>`).join('');
 
-    // Activity
-    document.getElementById('activity').innerHTML = (d.recentActivity || [])
-      .map(m => `<tr onclick="showMemory(${m.id})" style="cursor:pointer"><td>${m.id}</td><td class="agent">${AGENT_EMOJI[m.agent]||''} ${m.agent}</td><td>${m.ns}</td><td class="key">${esc(m.key)}</td><td class="preview">${esc(m.preview)}</td><td class="time">${timeAgo(new Date(m.updated))}</td></tr>`).join('');
+    // Activity + filters
+    latestActivity = d.recentActivity || [];
+    const currentAgent = document.getElementById('activity-agent-filter').value;
+    const agents = [...new Set(latestActivity.map((m) => m.agent).filter(Boolean))].sort();
+    document.getElementById('activity-agent-filter').innerHTML = '<option value="">All agents</option>' + agents.map((a) => `<option value="${esc(a)}">${AGENT_EMOJI[a]||'🤖'} ${esc(a)}</option>`).join('');
+    if (agents.includes(currentAgent)) document.getElementById('activity-agent-filter').value = currentAgent;
+    renderActivity();
 
     document.getElementById('last-refresh').textContent = 'Last refresh: ' + new Date().toLocaleTimeString();
   } catch(e) {
-    document.getElementById('error-banner').textContent = '⚠ ' + e.message;
+    document.getElementById('error-banner').innerHTML = '⚠ ' + esc(e.message) + ' <button onclick="refresh()" style="margin-left:8px;background:#b91c1c;color:#fff;border:0;border-radius:6px;padding:4px 8px;cursor:pointer">Retry now</button>';
     document.getElementById('error-banner').style.display = 'block';
   }
   // Schedule next
@@ -159,7 +186,7 @@ async function refresh() {
 
 async function showMemory(id) {
   try {
-    const r = await fetch(`/api/memories/${id}`);
+    const r = await fetch(`/memory/${id}`);
     const d = await r.json();
     document.getElementById('modal-title').textContent = `${d.agent_id} / ${d.namespace} / ${d.key}`;
     document.getElementById('modal-content').textContent = d.content + (d.metadata ? '\n\n--- metadata ---\n' + JSON.stringify(d.metadata, null, 2) : '');
@@ -178,6 +205,9 @@ function timeAgo(d) {
 document.getElementById('auto-refresh').addEventListener('change', (e) => {
   if (e.target.checked) refresh(); else clearTimeout(refreshTimer);
 });
+
+document.getElementById('activity-search').addEventListener('input', renderActivity);
+document.getElementById('activity-agent-filter').addEventListener('change', renderActivity);
 
 document.addEventListener('visibilitychange', () => {
   if (!document.hidden && document.getElementById('auto-refresh').checked) {
