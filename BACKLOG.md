@@ -12,8 +12,10 @@ NOTE: Stale auto-generated Feb 13 block archived to BACKLOG_STALE_2026-02-13.md
   - STATUS: pending
   - NEXT ACTION: instrument normal session workflows (not just test scripts).
 - **memU:** Canonical API contract + auth header hardening (`/health`, `/memories`, `/search`, `/chat`) (assigned: Macklemore)
-  - STATUS: pending
-  - NEXT ACTION: enforce one header policy + add smoke tests.
+  - STATUS: done
+  - NEXT ACTION: monitor next 24h `tools/memu_auth_diagnostics.py` + `scripts/lenny_cron_guard.sh` runs for compatibility drift transitions; if stable, close duplicate auth-contract rows.
+  - BLOCKER: none
+  - EVIDENCE: commit `8f9d2c4` (`memu/api.py`, `tests/test_search_text_contract.py`, `README.md`) canonicalized auth behavior to `X-MemU-Key` primary with `X-API-Key` compatibility and explicit missing/invalid 401 details; validation `pytest -q tests/test_search_text_contract.py tests/test_memory_quality_tags_validation.py tests/test_retrieval_safety_policy.py` => 9 passed.
 - **memU:** Activate lane-locking via NATS KV (`memu/lane_lock.py`) (assigned: Lenny)
   - STATUS: pending
   - NEXT ACTION: enable in task-claim flow + prove duplicate prevention.
@@ -153,8 +155,10 @@ NOTE: Stale auto-generated Feb 13 block archived to BACKLOG_STALE_2026-02-13.md
   - STATUS: pending
   - NEXT ACTION: implement policy + publish poison-hit-rate and stale-hit-rate before/after metrics.
 - **Task:** Canonicalize auth contract and docs (`X-MemU-Key` primary, `X-API-Key` compatibility explicit per endpoint) (OWNER: Macklemore + Lenny)
-  - STATUS: pending
-  - NEXT ACTION: update README + smoke/guard scripts to a single contract matrix and alert on drift.
+  - STATUS: done
+  - NEXT ACTION: keep compatibility-drift transition alerting active in `scripts/lenny_cron_guard.sh` and verify no false pages during the next 24h soak.
+  - BLOCKER: none
+  - EVIDENCE: commit `8f9d2c4` updated API auth precedence + README contract matrix + regression coverage in `tests/test_search_text_contract.py`; verification `pytest -q tests/test_search_text_contract.py tests/test_memory_quality_tags_validation.py tests/test_retrieval_safety_policy.py` => 9 passed.
 - **Task:** Add contradiction resolver (`supersedes`, `valid_at`, `expires`) for active-memory retrieval view (OWNER: Rosie)
   - STATUS: pending
   - NEXT ACTION: ship daily contradiction scan + hide superseded stale facts from default retrieval.
@@ -836,3 +840,18 @@ Execution rule maintained: no task moves to done without commit + test output + 
     - `buildbid/artifacts/qa/2026-02-25T22-05-24Z-oauth-canonicalization-deploy-pack-pass7/03-callback-headers.txt`
   - NEXT ACTION: deploy callback-host canonicalization fix to production and rerun `npm run qa:oauth-auth-smoke` with `E2E_ENABLE_LIVE_AUTH=1` + valid `TEST_SESSION_COOKIE`.
   - BLOCKER: production `/auth/callback` still redirects to loopback host (`0.0.0.0`); cron runner still missing `TEST_SESSION_COOKIE` for live OAuth matrix completion.
+
+## BuildBid backlog hourly dispatcher immediate execution (2026-02-25 18:05 ET)
+- **Macklemore lane (memU P0/P1 unblock):** Canonical auth contract + docs hardening executed as highest-leverage unblocked memU slice while BuildBid OAuth remains externally blocked.
+  - STATUS: done
+  - COMMIT: `8f9d2c4`
+  - COMMANDS:
+    - `pytest -q tests/test_search_text_contract.py tests/test_memory_quality_tags_validation.py tests/test_retrieval_safety_policy.py`
+  - TEST OUTPUT:
+    - `9 passed in 0.23s`
+  - EVIDENCE:
+    - `fumemory/memu/api.py` (auth precedence + error contract)
+    - `fumemory/tests/test_search_text_contract.py` (primary + compatibility + dual-header precedence matrix)
+    - `fumemory/README.md` (canonical header policy + response contract)
+  - NEXT ACTION: watch next 24h diagnostics/guard runs for `compatibility_drift` transitions only; escalate only on state change.
+  - BLOCKER: none.
