@@ -62,6 +62,9 @@ def main() -> None:
     backlog_clearance_eta_buckets = math.ceil(backlog_clearance_hours) if followups_due else 0
     target_clearance_hours = max(1, int(os.getenv('FOLLOWUP_CLEARANCE_TARGET_HOURS', '24') or 24))
     followups_per_hour_required = (followups_due / target_clearance_hours) if followups_due else 0.0
+    followup_velocity_gap_per_hour = (followups_per_hour - followups_per_hour_required) if followups_due else float(followups_per_hour)
+    followup_velocity_gap_ratio = (followups_per_hour / followups_per_hour_required) if followups_per_hour_required > 0 else 0.0
+    hours_until_7d_breach = max(0.0, (168.0 - max_overdue_hours)) if followups_due else 0.0
 
     send_recency_hours = float(follow.get('send_recency_hours', pipe.get('send_recency_hours', 0.0) or 0.0) or 0.0)
     send_activity = 'STALE' if send_recency_hours >= 72 else ('WARMING' if send_recency_hours >= 24 else 'FRESH')
@@ -86,8 +89,11 @@ def main() -> None:
             'p1_due_count': p1_due_count,
             'followups_per_hour_assumed': followups_per_hour,
             'followups_per_hour_required_24h': round(followups_per_hour_required, 2),
+            'followup_velocity_gap_per_hour': round(followup_velocity_gap_per_hour, 2),
+            'followup_velocity_gap_ratio': round(followup_velocity_gap_ratio, 2),
             'backlog_clearance_hours': round(backlog_clearance_hours, 2),
             'backlog_clearance_eta_hours_ceiling': backlog_clearance_eta_buckets,
+            'hours_until_7d_breach': round(hours_until_7d_breach, 2),
             'send_recency_hours': round(send_recency_hours, 2),
             'send_activity': send_activity,
             'pipeline_risk': pipeline_risk,
@@ -104,8 +110,12 @@ def main() -> None:
                 if followups_due else 'No overdue follow-ups.'
             ),
             (
-                f"Escalate outreach owner now: {sla_breach_count}/{len(overdue_hours) if overdue_hours else 0} follow-ups breached 72h SLA (p95={p95_overdue_hours:.1f}h, max={max_overdue_hours:.1f}h)."
+                f"Escalate outreach owner now: {sla_breach_count}/{len(overdue_hours) if overdue_hours else 0} follow-ups breached 72h SLA (p95={p95_overdue_hours:.1f}h, max={max_overdue_hours:.1f}h, 7d breach in {hours_until_7d_breach:.1f}h)."
                 if max_overdue_hours >= 72 else 'Follow-up SLA healthy (<72h oldest overdue).'
+            ),
+            (
+                f"Execution capacity check: {followups_per_hour}/h assumed vs {followups_per_hour_required:.2f}/h required ({followup_velocity_gap_ratio:.1f}x coverage, gap {followup_velocity_gap_per_hour:+.2f}/h)."
+                if followups_due else 'No backlog pressure; capacity check nominal.'
             ),
             'Run X auto-poster in recommended slot and log metrics in x_engagement_log.json.',
             'memU auth is healthy; keep diagnostics in hourly rollup to catch future key drift.',
@@ -131,6 +141,8 @@ def main() -> None:
         f"- P1 follow-ups due: {p1_due_count}",
         f"- Backlog clearance ETA: {backlog_clearance_hours:.2f}h (assumes {followups_per_hour}/h)",
         f"- Throughput needed for <={target_clearance_hours}h: {followups_per_hour_required:.2f}/h",
+        f"- Execution coverage: {followup_velocity_gap_ratio:.2f}x (gap {followup_velocity_gap_per_hour:+.2f}/h)",
+        f"- Time until oldest item hits 7d overdue: {hours_until_7d_breach:.2f}h",
         f"- Last-send recency: {send_recency_hours:.2f}h ({send_activity})",
         f"- X recommended slot: {payload['x_marketing']['recommended_next_slot']}",
         '',

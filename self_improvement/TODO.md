@@ -19,10 +19,12 @@
 - [ ] ROADMAP: Add autonomy telemetry fields to `self_improvement/tasks.db` (`requires_human`, `human_blocked_seconds`, `initiator`, `owner_agent`) and compute schema-based autonomy KPI.
 - [ ] ROADMAP: Normalize trajectory `model_used` IDs to canonical provider/model strings + backfill.
 - [x] 2026-02-24: TODO hygiene pass — verified active queue has no duplicate completed items; kept only two open memory candidates + roadmap items.
+- [x] 2026-02-25: TODO hygiene pass — rechecked active queue for stale/redundant items; no duplicates found, open candidates remain current and actionable.
 
 - [x] 2026-02-24: Added fallback delivery-recovery evidence samples (when run-id missing) in `agents/macklemore/scripts/cron_health_check.sh` so warning-only states include actionable log lines.
 - [x] 2026-02-24: Added embedded API rate-limit signal tracking + warn/error thresholds in `agents/macklemore/scripts/cron_health_check.sh` to surface provider saturation before cron hard-fails.
 - [x] 2026-02-24: Added node-log platform signal detection in `agents/macklemore/scripts/cron_health_check.sh` for node host ETIMEDOUT storms + fatal missing module (`openclaw/node_modules/ignore/index.js`).
+- [x] 2026-02-25: Added model alias self-heal for `claude-sonnet-4-6` in `agents/macklemore/scripts/cron_health_check.sh` to prevent fallback-to-default model rewrites when shorthand appears in cron payloads.
 - [x] 2026-02-24: Fixed stale memU smoke-test add payload contract in `tools/memu_smoke_test.py` (`text`→`content` + metadata source namespace), then revalidated prod memU `/add` + `/search-text` end-to-end.
 - [x] 2026-02-24: Self-healed `scripts/memu_qa_gate.py` key loading (env → Railway service vars → `SECRETS.md`) so `/add` auth no longer fails with stale local keys; verified gate passes with `key_source=railway:variables:api`.
 

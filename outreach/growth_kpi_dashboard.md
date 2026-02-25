@@ -1,5 +1,5 @@
 # Growth KPI Dashboard
-- Generated: 2026-02-24T21:30:30.368805+00:00
+- Generated: 2026-02-25T07:31:08.177736+00:00
 - Outreach health: AT_RISK
 - Pipeline risk: HIGH
 - Total sent: 5
@@ -7,18 +7,21 @@
 - Reply rate: 0.00%
 - Bounce rate: 0.00%
 - Follow-ups due: 5 (100.00% of sent)
-- Avg follow-up overdue: 135.80h
-- P95 follow-up overdue: 135.81h
-- Max follow-up overdue: 135.81h
+- Avg follow-up overdue: 144.81h
+- P95 follow-up overdue: 144.81h
+- Max follow-up overdue: 144.81h
 - SLA breaches (>=72h): 5 (100.00%)
 - P1 follow-ups due: 5
 - Backlog clearance ETA: 0.83h (assumes 6/h)
 - Throughput needed for <=24h: 0.21/h
-- Last-send recency: 206.81h (STALE)
+- Execution coverage: 28.80x (gap +5.79/h)
+- Time until oldest item hits 7d overdue: 23.19h
+- Last-send recency: 216.80h (STALE)
 - X recommended slot: morning
 
 ## Next Actions
-- Clear P1 follow-up queue (5 due, avg overdue 135.8h, max 135.8h); ETA 0.8h at 6/h throughput (min 0.21/h needed for <=24h).
-- Escalate outreach owner now: 5/5 follow-ups breached 72h SLA (p95=135.8h, max=135.8h).
+- Clear P1 follow-up queue (5 due, avg overdue 144.8h, max 144.8h); ETA 0.8h at 6/h throughput (min 0.21/h needed for <=24h).
+- Escalate outreach owner now: 5/5 follow-ups breached 72h SLA (p95=144.8h, max=144.8h, 7d breach in 23.2h).
+- Execution capacity check: 6/h assumed vs 0.21/h required (28.8x coverage, gap +5.79/h).
 - Run X auto-poster in recommended slot and log metrics in x_engagement_log.json.
 - memU auth is healthy; keep diagnostics in hourly rollup to catch future key drift.

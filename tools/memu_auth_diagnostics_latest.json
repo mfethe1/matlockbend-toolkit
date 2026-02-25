@@ -5,11 +5,11 @@
   "health": {
     "public": {
       "code": 200,
-      "snippet": "{\"ok\":true,\"db\":\"ok\",\"schema\":\"ok\",\"vector\":\"ok\",\"total_memories\":349}"
+      "snippet": "{\"ok\":true,\"db\":\"ok\",\"schema\":\"ok\",\"vector\":\"ok\",\"total_memories\":557}"
     },
     "with_key": {
       "code": 200,
-      "snippet": "{\"ok\":true,\"db\":\"ok\",\"schema\":\"ok\",\"vector\":\"ok\",\"total_memories\":349}"
+      "snippet": "{\"ok\":true,\"db\":\"ok\",\"schema\":\"ok\",\"vector\":\"ok\",\"total_memories\":557}"
     }
   },
   "health_auth_ok": true,
@@ -26,11 +26,10 @@
   },
   "semantic_probe": {
     "code": 200,
-    "scores": [
-      0.10000000149011612
-    ],
+    "scores": [],
     "score_stuck_at_half": false
   },
+  "state": "ok",
   "ok": true,
   "auth_error": false,
   "rate_limited_hits": 0,
@@ -55,8 +54,21 @@
     },
     {
       "endpoint": "add",
-      "skipped": true,
-      "reason": "MEMU_DIAG_SKIP_ADD=1"
+      "header": "X-MemU-Key",
+      "mode": "json",
+      "attempts": 1,
+      "code": 200,
+      "snippet": "{\"ok\":true,\"id\":558}",
+      "rate_limited": false
+    },
+    {
+      "endpoint": "add-verify",
+      "header": "X-MemU-Key",
+      "mode": "json",
+      "attempts": 1,
+      "code": 200,
+      "snippet": "{\"ok\":true,\"results\":[{\"id\":558,\"content\":\"memu_auth_diagnostics healthcheck diag-ae2e938360\",\"metadata\":{\"agent\":\"rosie\",\"source\":\"tools/memu_auth_diagnostics.py\",\"expires\":null,\"confidence\":\"high\",\"diag_nonce\":\"diag-ae2e938360\",\"supersede",
+      "rate_limited": false
     }
   ],
   "recommendation": "Auth accepted by at least one endpoint/header permutation"
