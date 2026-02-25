@@ -90,6 +90,10 @@ td.time { color:#666; font-size:12px; white-space:nowrap; }
     <select id="activity-agent-filter" style="background:#0f1020;border:1px solid #2a2a4a;border-radius:8px;color:#ddd;padding:8px 10px;">
       <option value="">All agents</option>
     </select>
+    <select id="activity-namespace-filter" style="background:#0f1020;border:1px solid #2a2a4a;border-radius:8px;color:#ddd;padding:8px 10px;">
+      <option value="">All namespaces</option>
+    </select>
+    <button id="activity-clear-filters" style="background:#1f2937;border:1px solid #374151;color:#d1d5db;border-radius:8px;padding:8px 10px;cursor:pointer;">Clear</button>
     <span style="font-size:12px;color:#666" id="activity-count">0 rows</span>
   </div>
   <div style="background:#12121f;border:1px solid #2a2a4a;border-radius:12px;overflow:hidden;">
@@ -116,8 +120,10 @@ let latestActivity = [];
 function renderActivity() {
   const q = (document.getElementById('activity-search')?.value || '').trim().toLowerCase();
   const agentFilter = document.getElementById('activity-agent-filter')?.value || '';
+  const namespaceFilter = document.getElementById('activity-namespace-filter')?.value || '';
   const rows = latestActivity.filter((m) => {
     if (agentFilter && m.agent !== agentFilter) return false;
+    if (namespaceFilter && m.ns !== namespaceFilter) return false;
     if (!q) return true;
     const hay = `${m.agent} ${m.ns} ${m.key || ''} ${m.preview || ''}`.toLowerCase();
     return hay.includes(q);
@@ -168,11 +174,15 @@ async function refresh() {
       .map(([ns,c]) => `<div class="ns-chip">${ns}<span class="ns-count">(${c})</span></div>`).join('');
 
     // Activity + filters
-    latestActivity = d.recentActivity || [];
+    latestActivity = (d.recentActivity || []).slice().sort((a, b) => new Date(b.updated) - new Date(a.updated));
     const currentAgent = document.getElementById('activity-agent-filter').value;
+    const currentNamespace = document.getElementById('activity-namespace-filter').value;
     const agents = [...new Set(latestActivity.map((m) => m.agent).filter(Boolean))].sort();
+    const namespaces = [...new Set(latestActivity.map((m) => m.ns).filter(Boolean))].sort();
     document.getElementById('activity-agent-filter').innerHTML = '<option value="">All agents</option>' + agents.map((a) => `<option value="${esc(a)}">${AGENT_EMOJI[a]||'🤖'} ${esc(a)}</option>`).join('');
+    document.getElementById('activity-namespace-filter').innerHTML = '<option value="">All namespaces</option>' + namespaces.map((ns) => `<option value="${esc(ns)}">${esc(ns)}</option>`).join('');
     if (agents.includes(currentAgent)) document.getElementById('activity-agent-filter').value = currentAgent;
+    if (namespaces.includes(currentNamespace)) document.getElementById('activity-namespace-filter').value = currentNamespace;
     renderActivity();
 
     document.getElementById('last-refresh').textContent = 'Last refresh: ' + new Date().toLocaleTimeString();
@@ -208,6 +218,21 @@ document.getElementById('auto-refresh').addEventListener('change', (e) => {
 
 document.getElementById('activity-search').addEventListener('input', renderActivity);
 document.getElementById('activity-agent-filter').addEventListener('change', renderActivity);
+document.getElementById('activity-namespace-filter').addEventListener('change', renderActivity);
+document.getElementById('activity-clear-filters').addEventListener('click', () => {
+  document.getElementById('activity-search').value = '';
+  document.getElementById('activity-agent-filter').value = '';
+  document.getElementById('activity-namespace-filter').value = '';
+  renderActivity();
+});
+
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') closeModal();
+  if (e.key === '/' && document.activeElement?.tagName !== 'INPUT' && document.activeElement?.tagName !== 'TEXTAREA') {
+    e.preventDefault();
+    document.getElementById('activity-search').focus();
+  }
+});
 
 document.addEventListener('visibilitychange', () => {
   if (!document.hidden && document.getElementById('auto-refresh').checked) {
