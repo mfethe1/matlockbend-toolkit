@@ -64,6 +64,9 @@ def main() -> None:
     elif send_recency_hours > 72:
         email_send_health = 'stale'
 
+    sends_last_7d = sum(1 for r in rows if (now - r['sent_at']) <= timedelta(days=7))
+    avg_sends_per_day_7d = sends_last_7d / 7
+
     buckets = Counter(overdue_bucket(days) for _, _, days in overdue)
     severe_overdue = sum(1 for _, _, days in overdue if days >= 3)
     median_overdue_days = 0.0
@@ -84,6 +87,9 @@ def main() -> None:
     followup_sla_breach_rate = (len(overdue) / len(rows)) if rows else 0.0
     hours_to_clear_24h_sla = 24.0
     required_followups_per_hour = (len(overdue) / hours_to_clear_24h_sla) if overdue else 0.0
+    projected_days_to_clear_at_current_rate = None
+    if avg_sends_per_day_7d > 0 and overdue:
+        projected_days_to_clear_at_current_rate = len(overdue) / avg_sends_per_day_7d
 
     prioritized_overdue = sorted(overdue, key=lambda item: item[2], reverse=True)
     recommended_batch_size_now = min(25, len(prioritized_overdue))
@@ -97,6 +103,12 @@ def main() -> None:
         }
         for r, due, days in prioritized_overdue[:recommended_batch_size_now]
     ]
+
+    next_action = 'monitor'
+    if len(overdue) > 0 and email_send_health == 'stale':
+        next_action = 'resume_sending_now'
+    elif len(overdue) > 0:
+        next_action = 'process_followup_queue'
 
     snapshot = {
         'generated_at': now.isoformat(),
@@ -114,6 +126,10 @@ def main() -> None:
         'health': health,
         'followup_sla_breach_rate': round(followup_sla_breach_rate, 4),
         'required_followups_per_hour_24h_clear': round(required_followups_per_hour, 2),
+        'sends_last_7d': sends_last_7d,
+        'avg_sends_per_day_7d': round(avg_sends_per_day_7d, 2),
+        'projected_days_to_clear_at_current_rate': round(projected_days_to_clear_at_current_rate, 2) if projected_days_to_clear_at_current_rate is not None else None,
+        'next_action': next_action,
         'recommended_batch_size_now': recommended_batch_size_now,
         'priority_queue': priority_queue,
     }
@@ -129,6 +145,10 @@ def main() -> None:
     print(f'health={health}')
     print(f'followup_sla_breach_rate={followup_sla_breach_rate:.2%}')
     print(f'required_followups_per_hour_24h_clear={required_followups_per_hour:.2f}')
+    print(f'sends_last_7d={sends_last_7d}')
+    print(f'avg_sends_per_day_7d={avg_sends_per_day_7d:.2f}')
+    print('projected_days_to_clear_at_current_rate=' + (f"{projected_days_to_clear_at_current_rate:.2f}" if projected_days_to_clear_at_current_rate is not None else 'none'))
+    print(f'next_action={next_action}')
     if overdue:
         print('overdue_buckets=' + ','.join(f'{k}:{buckets[k]}' for k in ['<1d', '1-3d', '3-7d', '7d+'] if buckets.get(k, 0)))
         print(f'recommended_batch_size_now={recommended_batch_size_now}')
