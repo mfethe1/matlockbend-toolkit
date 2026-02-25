@@ -11,8 +11,26 @@
 set -euo pipefail
 
 BASE_URL="${MEMU_BASE_URL:-https://api-production-86f5.up.railway.app}"
-API_KEY="${MEMU_API_KEY:-}"
+API_KEY="${MEMU_API_KEY:-${MEMU_SHARED_SECRET:-}}"
 API_BASE="${BASE_URL%/}/api/v1/memu"
+
+ensure_api_key() {
+  if [ -n "$API_KEY" ]; then
+    return 0
+  fi
+
+  # Self-heal: pull live key from Railway service vars when available.
+  if command -v railway >/dev/null 2>&1; then
+    local rail_key
+    rail_key="$(railway variables --service api --json 2>/dev/null | python3 -c 'import sys,json; d=json.load(sys.stdin); print((d.get("MEMU_API_KEY") or d.get("MEMU_SHARED_SECRET") or "").strip())' 2>/dev/null || true)"
+    if [ -n "$rail_key" ]; then
+      API_KEY="$rail_key"
+      return 0
+    fi
+  fi
+
+  return 1
+}
 
 json_escape() {
   python3 - <<'PY' "$1"
@@ -21,11 +39,15 @@ print(json.dumps(sys.argv[1]))
 PY
 }
 
-headers=(-H "Content-Type: application/json")
-if [ -n "$API_KEY" ]; then
-  # Send both for backward/forward compatibility
-  headers+=( -H "X-API-Key: $API_KEY" -H "X-MemU-Key: $API_KEY" )
-fi
+build_headers() {
+  headers=(-H "Content-Type: application/json")
+  if [ -n "$API_KEY" ]; then
+    # Send both for backward/forward compatibility
+    headers+=( -H "X-API-Key: $API_KEY" -H "X-MemU-Key: $API_KEY" )
+  fi
+}
+
+build_headers
 
 curl_with_429_retry() {
   local output_file="$1"
@@ -49,7 +71,8 @@ case "${1:-}" in
     ;;
 
   auth-check)
-    [ -n "$API_KEY" ] || { echo "ERROR: MEMU_API_KEY is not set" >&2; exit 2; }
+    ensure_api_key || { echo "ERROR: MEMU_API_KEY is not set and Railway key lookup failed" >&2; exit 2; }
+    build_headers
     add_code=$(curl -s -o /tmp/memu_auth_add.json -w "%{http_code}" -X POST "${headers[@]}" \
       -d '{"content":"auth-check","metadata":{"agent":"winnie","source":"memu_client_auth_check"}}' \
       "$API_BASE/add" || true)
@@ -71,7 +94,8 @@ case "${1:-}" in
     ;;
 
   store|add)
-    [ -n "$API_KEY" ] || { echo "ERROR: MEMU_API_KEY is not set" >&2; exit 2; }
+    ensure_api_key || { echo "ERROR: MEMU_API_KEY is not set and Railway key lookup failed" >&2; exit 2; }
+    build_headers
     agent_id="${2:?agent_id required}"
     key="${3:?key required}"
     content="${4:?content required}"
@@ -118,7 +142,8 @@ PY
     ;;
 
   search-text)
-    [ -n "$API_KEY" ] || { echo "ERROR: MEMU_API_KEY is not set" >&2; exit 2; }
+    ensure_api_key || { echo "ERROR: MEMU_API_KEY is not set and Railway key lookup failed" >&2; exit 2; }
+    build_headers
     query="${2:?query required}"
     agent_id="${3:-}"
     limit="${4:-10}"
@@ -126,17 +151,25 @@ PY
     if [ -n "$agent_id" ]; then
       payload=$(python3 - <<'PY' "$query" "$limit" "$agent_id"
 import json,sys
-print(json.dumps({"query": sys.argv[1], "k": int(sys.argv[2]), "metadata": {"agent": sys.argv[3]}}))
+print(json.dumps({"query": sys.argv[1], "limit": int(sys.argv[2]), "metadata": {"agent": sys.argv[3]}}))
 PY
 )
     else
       payload=$(python3 - <<'PY' "$query" "$limit"
 import json,sys
-print(json.dumps({"query": sys.argv[1], "k": int(sys.argv[2])}))
+print(json.dumps({"query": sys.argv[1], "limit": int(sys.argv[2])}))
 PY
 )
     fi
 
+    # Preferred contract: /search-text
+    search_code=$(curl_with_429_retry /tmp/memu_search.out -X POST "${headers[@]}" -d "$payload" "$API_BASE/search-text")
+    if [ "$search_code" = "200" ]; then
+      cat /tmp/memu_search.out
+      exit 0
+    fi
+
+    # Compatibility fallback: /search
     search_code=$(curl_with_429_retry /tmp/memu_search.out -X POST "${headers[@]}" -d "$payload" "$API_BASE/search")
     if [ "$search_code" = "200" ]; then
       cat /tmp/memu_search.out
@@ -170,7 +203,8 @@ PY
     ;;
 
   recent)
-    [ -n "$API_KEY" ] || { echo "ERROR: MEMU_API_KEY is not set" >&2; exit 2; }
+    ensure_api_key || { echo "ERROR: MEMU_API_KEY is not set and Railway key lookup failed" >&2; exit 2; }
+    build_headers
     agent="${2:-}"
     limit="${3:-20}"
     if [ -n "$agent" ]; then

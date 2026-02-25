@@ -1,5 +1,6 @@
 - [ ] CANDIDATE (reviewed 2026-02-24): **SimpleMem** (aiming-lab/SimpleMem) — decide local-only prototype vs adopting service.
 - [ ] CANDIDATE (reviewed 2026-02-24): **AgeMem / Agentic Memory** (arXiv:2601.01885) — copy STM+LTM action-space ideas.
+- [x] 2026-02-24: Self-healed `tools/memu_client.sh` to auto-fetch memU key from Railway when env vars are missing; fixed `search-text` to hit `/search-text` first (with `/search` fallback) and corrected payload `k`→`limit` for contract compatibility.
 - [x] 2026-02-23: Hardened benchmark gates with per-provider delta tolerances (local/openai/voyage pairs) in `self_improvement/prototypes/local_memory_api/benchmark_gate.py` to reduce false regression flags on provider swaps.
 - [x] 2026-02-23: Mirrored provider-aware delta tolerances into `benchmark_trend_diff.py` so standalone trend checks match `benchmark_gate.py` logic.
   - Progress (2026-02-15): scaffold + CRUD + naive search at `self_improvement/prototypes/local_memory_api/`.
@@ -17,6 +18,9 @@
 
 - [ ] ROADMAP: Add autonomy telemetry fields to `self_improvement/tasks.db` (`requires_human`, `human_blocked_seconds`, `initiator`, `owner_agent`) and compute schema-based autonomy KPI.
 - [ ] ROADMAP: Normalize trajectory `model_used` IDs to canonical provider/model strings + backfill.
+
+- [x] 2026-02-24: Added fallback delivery-recovery evidence samples (when run-id missing) in `agents/macklemore/scripts/cron_health_check.sh` so warning-only states include actionable log lines.
+- [x] 2026-02-24: Added embedded API rate-limit signal tracking + warn/error thresholds in `agents/macklemore/scripts/cron_health_check.sh` to surface provider saturation before cron hard-fails.
 
 ## Completed (archived)
 - [x] 2026-02-24: Reduced cron false-positive noise by splitting unresolved Telegram `chat_not_found` vs remapped legacy-alias hits in `agents/macklemore/scripts/cron_health_check.sh`.
