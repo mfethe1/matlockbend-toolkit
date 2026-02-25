@@ -1,28 +1,7 @@
 {
   "lastChecks": {
-    "email": 1771524933,
-    "calendar": 1771524933,
-    "weather": 1771524933,
-    "cron_health": 1771524933,
-    "chatTaskScan": 1771979533,
-    "taskQueueReview": 1771826750
-  },
-  "lastHeartbeat": "2026-02-19T13:03:00-05:00",
-  "lastMemoryUpdate": "2026-02-19T13:03:00-05:00",
-  "productionStatus": {
-    "jiraflow_backend": "HEALTHY_200",
-    "jiraflow_frontend": "LIVE",
-    "stripe": "SECURITY_KEY_CREATED_TODAY",
-    "memu_v2": "DEPLOYED_VERIFIED",
-    "buildbid": "LIVE"
-  },
-  "cronFixes": {
-    "2026-02-18_10am": "Fixed Mack Continuous Improvement model (anthropic→openai-codex) + delivery (last→telegram). Fixed iOS sync delivery.",
-    "2026-02-19_07am": "Split daily-maintenance.sh into maint-step1..3 to prevent 600s timeouts."
-  },
-  "parkedProjects": {
-    "FermWare": "Parked",
-    "OptionsFlow": "Parked",
-    "Sanger_NexusOS": "Parked"
+    "errorLog": null,
+    "securityAudit": null,
+    "lastDailyChecks": null
   }
 }
