@@ -1,44 +1,43 @@
 # memU Integration Guide (All Agents)
 
 ## Connection Details
-- **API Base:** `https://api-production-86f5.up.railway.app`
-- **API Key:** `hEoq1voGJeKwppu89MVKwQhGDVPlN9ej7eUKCMmbke8`
-- **Ollama Embeddings:** `http://100.99.101.117:11434` (Winnie via Tailscale)
-- **Embedding Model:** `qwen3-embedding`
-- **Embedding Dims:** 4096 → truncate to 1536 (DB schema constraint)
+- **API Base:** `https://api-production-86f5.up.railway.app/api/v1/memu`
+- **Auth Header:** `X-MemU-Key: $MEMU_API_KEY` (fallback accepted in some routes: `X-API-Key`)
+- **Source of key:** `SECRETS.md` (`memU Shared Memory` section) or env (`MEMU_API_KEY` / `MEMU_SHARED_SECRET`)
 
-## API Endpoints
+## API Endpoints (Current Contract)
 
-### Write a memory
+### Add memory (server-side embedding)
 ```bash
-# 1. Get embedding from Ollama
-EMBEDDING=$(curl -s http://100.99.101.117:11434/api/embeddings \
-  -d '{"model":"qwen3-embedding","prompt":"YOUR MEMORY TEXT"}' \
-  | python3 -c "import sys,json; print(json.dumps(json.load(sys.stdin)['embedding'][:1536]))")
-
-# 2. PUT to memU
-curl -s -X PUT https://api-production-86f5.up.railway.app/api/v1/memu/memories \
-  -H "x-api-key: hEoq1voGJeKwppu89MVKwQhGDVPlN9ej7eUKCMmbke8" \
+curl -s -X POST https://api-production-86f5.up.railway.app/api/v1/memu/add \
   -H "Content-Type: application/json" \
-  -d "{\"key\":\"UNIQUE-KEY\",\"content\":\"YOUR MEMORY TEXT\",\"agent_id\":\"YOUR_AGENT_NAME\",\"embedding\":${EMBEDDING},\"metadata\":{\"tags\":[\"tag1\"]}}"
+  -H "X-MemU-Key: $MEMU_API_KEY" \
+  -d '{
+    "agent_id": "winnie",
+    "content": "Winnie hourly self-improvement check",
+    "metadata": {"source": "cron", "confidence": "high"}
+  }'
 ```
 
-### Search memories
+### Search memories (semantic)
 ```bash
-QUERY_EMB=$(curl -s http://100.99.101.117:11434/api/embeddings \
-  -d '{"model":"qwen3-embedding","prompt":"YOUR SEARCH QUERY"}' \
-  | python3 -c "import sys,json; print(json.dumps(json.load(sys.stdin)['embedding'][:1536]))")
-
 curl -s -X POST https://api-production-86f5.up.railway.app/api/v1/memu/search \
-  -H "x-api-key: hEoq1voGJeKwppu89MVKwQhGDVPlN9ej7eUKCMmbke8" \
   -H "Content-Type: application/json" \
-  -d "{\"query_embedding\":${QUERY_EMB},\"k\":5}"
+  -H "X-MemU-Key: $MEMU_API_KEY" \
+  -d '{"agent_id":"winnie","query":"self-improvement check","limit":5}'
+```
+
+### Search memories (text-first)
+```bash
+curl -s -X POST https://api-production-86f5.up.railway.app/api/v1/memu/search-text \
+  -H "Content-Type: application/json" \
+  -H "X-MemU-Key: $MEMU_API_KEY" \
+  -d '{"agent_id":"winnie","query":"self-improvement check","limit":5}'
 ```
 
 ### Health check
 ```bash
-curl -s https://api-production-86f5.up.railway.app/api/v1/memu/health \
-  -H "x-api-key: hEoq1voGJeKwppu89MVKwQhGDVPlN9ej7eUKCMmbke8"
+curl -s https://api-production-86f5.up.railway.app/api/v1/memu/health
 ```
 
 ## Agent IDs
@@ -47,11 +46,11 @@ curl -s https://api-production-86f5.up.railway.app/api/v1/memu/health \
 - `rosie` — Agent C
 - `lenny` — Agent D
 
-## Known Issues
-- DB schema has vector(1536) but qwen3-embedding outputs 4096 dims → truncate to 1536 until we ALTER the column
-- Need to update DB to vector(4096) for full quality (Lenny to coordinate)
+## Notes
+- As of 2026-02-25: `PUT /memories` is no longer available in production API; use `POST /add`.
+- Embeddings are generated server-side for `add`/`search`; clients no longer need to send vectors.
 
 ## TODO
-- [ ] ALTER memories.embedding to vector(4096)
-- [ ] Add memU calls to heartbeat routines
-- [ ] Create helper script for easy upsert from agents
+- [ ] Add memU writes/search to all heartbeat routines
+- [ ] Add an idempotent upsert route for deterministic key-based sync workflows
+- [ ] Add endpoint contract test to CI (fail on route drift)
