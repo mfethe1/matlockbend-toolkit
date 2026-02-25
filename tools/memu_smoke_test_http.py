@@ -73,6 +73,17 @@ def is_rate_limited(status: int, body: Dict[str, Any] | str) -> bool:
     return "rate limit" in text
 
 
+def extract_request_id(body: Dict[str, Any] | str) -> str:
+    if not isinstance(body, dict):
+        return ""
+    if isinstance(body.get("request_id"), str):
+        return body["request_id"]
+    err = body.get("error")
+    if isinstance(err, dict) and isinstance(err.get("request_id"), str):
+        return err["request_id"]
+    return ""
+
+
 def _load_memu_key() -> str:
     env_key = os.getenv("MEMU_API_KEY", "").strip() or os.getenv("MEMU_SHARED_SECRET", "").strip()
     if env_key:
@@ -114,10 +125,11 @@ def _with_retry(url: str, payload: Dict[str, Any], headers: Dict[str, str], retr
 
 
 def _auth_post_with_fallback(url: str, payload: Dict[str, Any], api_key: str) -> Tuple[int, Dict[str, Any] | str, str]:
-    """Try canonical auth header first, then legacy header for compatibility."""
+    """Try modern + legacy auth headers for compatibility across deployments."""
     header_candidates = [
         {"X-MemU-Key": api_key},
         {"X-API-Key": api_key},
+        {"Authorization": f"Bearer {api_key}"},
     ]
     last_code, last_body = 0, ""
     for headers in header_candidates:
@@ -126,7 +138,7 @@ def _auth_post_with_fallback(url: str, payload: Dict[str, Any], api_key: str) ->
         if code == 200:
             return code, body, header_name
         last_code, last_body = code, body
-    return last_code, last_body, "X-MemU-Key|X-API-Key"
+    return last_code, last_body, "X-MemU-Key|X-API-Key|Authorization: Bearer"
 
 
 def main() -> int:
@@ -190,7 +202,8 @@ def main() -> int:
     )
     print(f"  - add ({add_header}): http={add_code} body={add_body}")
     if add_code != 200:
-        print("FAIL: authenticated add failed")
+        rid = extract_request_id(add_body)
+        print(f"FAIL: authenticated add failed (request_id={rid or 'n/a'})")
         return 1
 
     search_code, search_body, search_header = _auth_post_with_fallback(
@@ -200,7 +213,8 @@ def main() -> int:
     )
     print(f"  - search-text ({search_header}): http={search_code} body={search_body}")
     if search_code != 200:
-        print("FAIL: authenticated search-text failed")
+        rid = extract_request_id(search_body)
+        print(f"FAIL: authenticated search-text failed (request_id={rid or 'n/a'})")
         return 1
 
     vector_code, vector_body, vector_header = _auth_post_with_fallback(
@@ -210,7 +224,8 @@ def main() -> int:
     )
     print(f"  - search ({vector_header}): http={vector_code} body={vector_body}")
     if vector_code != 200:
-        print("FAIL: authenticated search failed")
+        rid = extract_request_id(vector_body)
+        print(f"FAIL: authenticated search failed (request_id={rid or 'n/a'})")
         return 1
 
     combined = json.dumps({"search_text": search_body, "search": vector_body})
