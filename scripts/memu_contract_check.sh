@@ -7,21 +7,25 @@ ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT_DIR"
 
 fail=0
+CURL_OPTS=(--connect-timeout 8 --max-time 20 --retry 2 --retry-delay 1 --retry-connrefused)
+TMP_MEMU_HEALTH_BODY="$(mktemp -t memu_health_body.XXXXXX)"
+TMP_MEMU_CONTRACT_BODY="$(mktemp -t memu_contract_body.XXXXXX)"
+trap 'rm -f "$TMP_MEMU_HEALTH_BODY" "$TMP_MEMU_CONTRACT_BODY"' EXIT
 
 # 0) Production availability checks (frontend + API + memU health)
 FRONTEND_URL="${FRONTEND_URL:-https://frontend-production-8e8c9.up.railway.app}"
 API_BASE_URL="${API_BASE_URL:-https://api-production-86f5.up.railway.app}"
 
-frontend_code=$(curl -sS -o /dev/null -w "%{http_code}" "$FRONTEND_URL" || true)
+frontend_code=$(curl "${CURL_OPTS[@]}" -sS -o /dev/null -w "%{http_code}" "$FRONTEND_URL" || true)
 if [[ "$frontend_code" != "200" ]]; then
   echo "ERROR: Frontend unhealthy at $FRONTEND_URL (http=$frontend_code)" >&2
   fail=1
 else
-  frontend_ttfb=$(curl -sS -o /dev/null -w "%{time_starttransfer}" "$FRONTEND_URL" || true)
+  frontend_ttfb=$(curl "${CURL_OPTS[@]}" -sS -o /dev/null -w "%{time_starttransfer}" "$FRONTEND_URL" || true)
   echo "OK: Frontend healthy (http=200, ttfb=${frontend_ttfb}s)"
 fi
 
-api_health=$(curl -sS "$API_BASE_URL/health" || true)
+api_health=$(curl "${CURL_OPTS[@]}" -sS "$API_BASE_URL/health" || true)
 if ! echo "$api_health" | jq -e '.status == "healthy"' >/dev/null 2>&1; then
   echo "ERROR: API health check failed at $API_BASE_URL/health (body=$api_health)" >&2
   fail=1
@@ -29,9 +33,9 @@ else
   echo "OK: API healthy"
 fi
 
-memu_health_code=$(curl -sS -o /tmp/memu_health_body -w "%{http_code}" "$API_BASE_URL/api/v1/memu/health" || true)
-if [[ "$memu_health_code" != "200" ]] || ! jq -e '.ok == true and .db == "ok" and .schema == "ok" and .vector == "ok"' /tmp/memu_health_body >/dev/null 2>&1; then
-  echo "ERROR: memU health failed (http=$memu_health_code body=$(cat /tmp/memu_health_body 2>/dev/null || true))" >&2
+memu_health_code=$(curl "${CURL_OPTS[@]}" -sS -o "$TMP_MEMU_HEALTH_BODY" -w "%{http_code}" "$API_BASE_URL/api/v1/memu/health" || true)
+if [[ "$memu_health_code" != "200" ]] || ! jq -e '.ok == true and .db == "ok" and .schema == "ok" and .vector == "ok"' "$TMP_MEMU_HEALTH_BODY" >/dev/null 2>&1; then
+  echo "ERROR: memU health failed (http=$memu_health_code body=$(cat "$TMP_MEMU_HEALTH_BODY" 2>/dev/null || true))" >&2
   fail=1
 else
   echo "OK: memU health reports db/schema/vector ok"
@@ -89,12 +93,12 @@ probe_ep() {
   local code body ok=0
 
   for hdr in "X-API-Key" "X-MemU-Key"; do
-    code=$(curl -sS -o /tmp/memu_contract_body -w "%{http_code}" \
+    code=$(curl "${CURL_OPTS[@]}" -sS -o "$TMP_MEMU_CONTRACT_BODY" -w "%{http_code}" \
       "$MEMU_BASE_URL/api/v1/memu/$ep" \
       -H "$hdr: $MEMU_API_KEY" \
       -H "content-type: application/json" \
       -d "$payload" || true)
-    body=$(cat /tmp/memu_contract_body 2>/dev/null || true)
+    body=$(cat "$TMP_MEMU_CONTRACT_BODY" 2>/dev/null || true)
 
     if [[ "$code" == "200" ]]; then
       echo "OK: /api/v1/memu/$ep reachable via $hdr"
