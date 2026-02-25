@@ -61,7 +61,13 @@ td.time { color:#666; font-size:12px; white-space:nowrap; }
 <div class="refresh-bar">
   <button onclick="refresh()">↻ Refresh</button>
   <span class="last-refresh" id="last-refresh">—</span>
-  <label style="margin-left:auto;font-size:12px;color:#666"><input type="checkbox" id="auto-refresh" checked> Auto-refresh 30s</label>
+  <span class="last-refresh" id="next-refresh">—</span>
+  <label style="margin-left:auto;font-size:12px;color:#666"><input type="checkbox" id="auto-refresh" checked> Auto-refresh</label>
+  <select id="refresh-interval" style="background:#0f1020;border:1px solid #2a2a4a;border-radius:8px;color:#ddd;padding:6px 8px;font-size:12px;">
+    <option value="10000">10s</option>
+    <option value="30000" selected>30s</option>
+    <option value="60000">60s</option>
+  </select>
 </div>
 
 <div id="error-banner" class="error-banner" style="display:none"></div>
@@ -114,7 +120,10 @@ td.time { color:#666; font-size:12px; white-space:nowrap; }
 
 <script>
 const AGENT_EMOJI = { macklemore:'🎤', winnie:'🐻', rosie:'🤖', lenny:'🐶', shared:'🌐' };
+const REFRESH_PREFS_KEY = 'memuDashboard.refreshPrefs.v1';
 let refreshTimer;
+let refreshCountdownTimer;
+let nextRefreshAt = null;
 let latestActivity = [];
 
 function renderActivity() {
@@ -136,12 +145,25 @@ function renderActivity() {
 
 function scheduleRefresh() {
   clearTimeout(refreshTimer);
+  clearInterval(refreshCountdownTimer);
+  nextRefreshAt = null;
   if (document.hidden) {
     document.getElementById('last-refresh').textContent = 'Auto-refresh paused (tab hidden)';
+    document.getElementById('next-refresh').textContent = '';
     return;
   }
   if (document.getElementById('auto-refresh').checked) {
-    refreshTimer = setTimeout(refresh, 30000);
+    const intervalMs = Number(document.getElementById('refresh-interval').value || 30000);
+    nextRefreshAt = Date.now() + intervalMs;
+    refreshTimer = setTimeout(refresh, intervalMs);
+    refreshCountdownTimer = setInterval(() => {
+      if (!nextRefreshAt) return;
+      const remaining = Math.max(0, Math.ceil((nextRefreshAt - Date.now()) / 1000));
+      document.getElementById('next-refresh').textContent = `Next refresh: ${remaining}s`;
+      if (remaining === 0) clearInterval(refreshCountdownTimer);
+    }, 250);
+  } else {
+    document.getElementById('next-refresh').textContent = '';
   }
 }
 
@@ -212,8 +234,33 @@ function timeAgo(d) {
   if(s<86400)return Math.floor(s/3600)+'h ago'; return Math.floor(s/86400)+'d ago';
 }
 
+function saveRefreshPrefs() {
+  localStorage.setItem(REFRESH_PREFS_KEY, JSON.stringify({
+    auto: document.getElementById('auto-refresh').checked,
+    interval: document.getElementById('refresh-interval').value,
+  }));
+}
+
+function loadRefreshPrefs() {
+  try {
+    const prefs = JSON.parse(localStorage.getItem(REFRESH_PREFS_KEY) || '{}');
+    if (typeof prefs.auto === 'boolean') document.getElementById('auto-refresh').checked = prefs.auto;
+    if (prefs.interval && ['10000','30000','60000'].includes(String(prefs.interval))) {
+      document.getElementById('refresh-interval').value = String(prefs.interval);
+    }
+  } catch (_) {}
+}
+
+loadRefreshPrefs();
+
 document.getElementById('auto-refresh').addEventListener('change', (e) => {
-  if (e.target.checked) refresh(); else clearTimeout(refreshTimer);
+  saveRefreshPrefs();
+  if (e.target.checked) refresh(); else { clearTimeout(refreshTimer); clearInterval(refreshCountdownTimer); document.getElementById('next-refresh').textContent = ''; }
+});
+
+document.getElementById('refresh-interval').addEventListener('change', () => {
+  saveRefreshPrefs();
+  if (document.getElementById('auto-refresh').checked) refresh();
 });
 
 document.getElementById('activity-search').addEventListener('input', renderActivity);
