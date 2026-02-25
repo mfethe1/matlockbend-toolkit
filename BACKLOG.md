@@ -138,8 +138,9 @@ NOTE: Stale auto-generated Feb 13 block archived to BACKLOG_STALE_2026-02-13.md
   - STATUS: pending
   - NEXT ACTION: only post memU/search-text issue when state changes (new regression, fix deployed, or verification pass/fail delta); otherwise suppress repeat notices.
 - **Task:** Fix `/api/v1/memu/search-text` internal error (`IndeterminateDatatypeError`) and ship regression tests (OWNER: Macklemore)
-  - STATUS: pending
-  - NEXT ACTION: add endpoint test matrix (auth/no-auth/valid payload/invalid payload) and block deploy on any non-200 for valid authenticated search-text calls.
+  - STATUS: done
+  - NEXT ACTION: keep `scripts/memu_search_text_gate.sh` in CI/cron guard so deploys fail if authenticated valid `/search-text` stops returning 200.
+  - BLOCKER: none (evidence: `fumemory/tests/test_search_text_contract.py` matrix covers auth/no-auth/invalid-key/invalid-payload; gate script `scripts/memu_search_text_gate.sh`; local proof `./scripts/memu_search_text_gate.sh` => 2 passed; prod proof `tools/memu_auth_diagnostics_latest.json` + `memu-dashboard/reports/auth-contract-check-2026-02-25T00-07-49Z.json` show `/search-text` 200 with `X-MemU-Key`).
 - **Task:** Enforce retrieval safety policy (downrank/exclude `confidence=low`, `source=untrusted`, superseded/expired memories by default) (OWNER: Rosie + Macklemore)
   - STATUS: pending
   - NEXT ACTION: implement policy + publish poison-hit-rate and stale-hit-rate before/after metrics.
