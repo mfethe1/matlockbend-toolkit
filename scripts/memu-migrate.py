@@ -8,7 +8,7 @@ Usage:
     python3 memu-migrate.py --search "JiraFlow outreach status"
     python3 memu-migrate.py --dry-run          # Preview chunks without uploading
 
-Requires: OPENAI_API_KEY env var for embeddings
+Uses server-side embeddings via memU `/add` and `/search-text`; no client embedding key required.
 """
 
 import os
@@ -17,7 +17,7 @@ import json
 import hashlib
 import re
 import argparse
-from datetime import datetime
+from datetime import datetime, timezone
 from pathlib import Path
 
 try:
@@ -31,10 +31,10 @@ MEMU_BASE = os.environ.get("MEMU_BASE_URL", "https://api-production-86f5.up.rail
 MEMU_API_KEY = os.environ.get("MEMU_API_KEY", os.environ.get("MEMU_SHARED_SECRET", ""))
 OPENAI_API_KEY = os.environ.get("OPENAI_API_KEY", "")
 WORKSPACE = Path(__file__).parent.parent
-EMBED_MODEL = "text-embedding-3-small"  # 1536 dims for OpenAI
+EMBED_MODEL = "text-embedding-3-small"  # legacy fallback only
 EMBED_DIMS = 1536
 GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", os.environ.get("GOOGLE_AI_API_KEY", ""))
-USE_GEMINI = True  # Gemini embedding is free tier
+USE_GEMINI = False  # memU now handles embeddings server-side
 
 # Files to migrate (relative to workspace)
 DEFAULT_FILES = [
@@ -206,42 +206,40 @@ def get_embeddings_gemini(texts: list[str]) -> list[list[float]]:
     return embeddings
 
 
-def upload_to_memu(chunk: dict, embedding: list[float], agent_id: str = "shared") -> dict:
-    """Upload a chunk to memU."""
+def upload_to_memu(chunk: dict, agent_id: str = "shared") -> dict:
+    """Upload a chunk to memU using current API contract (`POST /add`)."""
     key = hashlib.sha256(chunk["content"][:200].encode()).hexdigest()[:16]
     source_short = Path(chunk["source"]).stem
 
     payload = {
         "agent_id": agent_id,
-        "namespace": "knowledge",
-        "key": f"{source_short}-{key}",
         "content": chunk["content"],
-        "embedding": embedding,
         "metadata": {
+            "namespace": "knowledge",
+            "key": f"{source_short}-{key}",
             "source_file": chunk["source"],
             "section": chunk["section"],
             "tags": categorize_chunk(chunk["content"]),
-            "migrated_at": datetime.utcnow().isoformat(),
+            "migrated_at": datetime.now(timezone.utc).isoformat(),
             "char_count": len(chunk["content"]),
         },
     }
 
-    resp = memu_request("PUT", "/memories", payload)
+    resp = memu_request("POST", "/add", payload)
     if resp.status_code >= 400:
-        raise RuntimeError(f"memU PUT /memories failed ({resp.status_code}): {resp.text[:220]}")
+        raise RuntimeError(f"memU POST /add failed ({resp.status_code}): {resp.text[:220]}")
     return resp.json()
 
 
-def search_memu(query: str, limit: int = 5) -> list:
-    """Search memU with a text query (embeds the query first)."""
-    embeddings = get_embeddings([query])
+def search_memu(query: str, limit: int = 5, agent_id: str = "shared") -> list:
+    """Search memU with text query using server-side embeddings."""
     resp = memu_request(
         "POST",
-        "/search",
-        {"query_embedding": embeddings[0], "limit": limit, "min_similarity": 0.3},
+        "/search-text",
+        {"agent_id": agent_id, "query": query, "limit": limit},
     )
     if resp.status_code >= 400:
-        raise RuntimeError(f"memU POST /search failed ({resp.status_code}): {resp.text[:220]}")
+        raise RuntimeError(f"memU POST /search-text failed ({resp.status_code}): {resp.text[:220]}")
     return resp.json().get("results", [])
 
 
@@ -263,24 +261,16 @@ def migrate_file(filepath: str, dry_run: bool = False, agent_id: str = "shared")
             print(f"    [{i+1}] ({len(chunk['content'])} chars) [{', '.join(tags)}] {preview}...")
         return len(chunks)
 
-    # Batch embed
-    texts = [c["content"] for c in chunks]
-    batch_size = 20
     total_uploaded = 0
 
-    for i in range(0, len(texts), batch_size):
-        batch_texts = texts[i:i+batch_size]
-        batch_chunks = chunks[i:i+batch_size]
-        embeddings = get_embeddings(batch_texts)
-
-        for chunk, embedding in zip(batch_chunks, embeddings):
-            try:
-                result = upload_to_memu(chunk, embedding, agent_id)
-                total_uploaded += 1
-                preview = chunk["content"][:60].replace("\n", " ")
-                print(f"    ✅ {preview}...")
-            except Exception as e:
-                print(f"    ❌ Error: {e}")
+    for chunk in chunks:
+        try:
+            upload_to_memu(chunk, agent_id)
+            total_uploaded += 1
+            preview = chunk["content"][:60].replace("\n", " ")
+            print(f"    ✅ {preview}...")
+        except Exception as e:
+            print(f"    ❌ Error: {e}")
 
     return total_uploaded
 
@@ -295,7 +285,7 @@ def main():
 
     if args.search:
         print(f"\n🔍 Searching memU for: '{args.search}'\n")
-        results = search_memu(args.search)
+        results = search_memu(args.search, agent_id=args.agent)
         if not results:
             print("  No results found.")
         for r in results:
@@ -311,8 +301,7 @@ def main():
     print(f"\n📦 memU Migration — {mode}")
     print(f"   Files: {len(files)}")
     print(f"   Agent: {args.agent}")
-    embed_engine = "gemini-embedding-001" if (USE_GEMINI and GEMINI_API_KEY) else EMBED_MODEL
-    print(f"   Embed model: {embed_engine}\n")
+    print("   Embed model: server-side (memU API)\n")
 
     total = 0
     for f in files:
