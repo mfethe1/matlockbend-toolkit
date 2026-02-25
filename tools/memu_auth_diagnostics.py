@@ -7,6 +7,7 @@ import re
 import subprocess
 import time
 import uuid
+from datetime import datetime, timezone
 from pathlib import Path
 import urllib.error
 import urllib.request
@@ -22,10 +23,32 @@ SKIP_ADD = os.getenv("MEMU_DIAG_SKIP_ADD", "0").strip().lower() in {"1", "true",
 DEGRADED_ON_RATE_LIMIT = os.getenv("MEMU_DIAG_DEGRADED_ON_RATE_LIMIT", "1").strip().lower() in {"1", "true", "yes"}
 AGENT_ID = os.getenv("MEMU_DIAG_AGENT_ID", "rosie").strip() or "rosie"
 NAMESPACE = os.getenv("MEMU_DIAG_NAMESPACE", "system").strip() or "system"
+ADD_VERIFY_MIN_INTERVAL_SECONDS = int(os.getenv("MEMU_DIAG_ADD_VERIFY_MIN_INTERVAL_SECONDS", "1800"))
+STATE_PATH = Path(os.getenv("MEMU_DIAG_STATE_PATH", str(Path(__file__).with_name("memu_auth_diagnostics_state.json"))))
 PAYLOADS = {
     "search": {"query": "health", "k": 1, "limit": 1},
     "search-text": {"query": "health", "limit": 1},
 }
+
+
+def _load_state() -> dict:
+    try:
+        return json.loads(STATE_PATH.read_text())
+    except Exception:
+        return {}
+
+
+def _save_state(state: dict) -> None:
+    STATE_PATH.write_text(json.dumps(state, indent=2, sort_keys=True))
+
+
+def _should_skip_add_verify(state: dict) -> bool:
+    if ADD_VERIFY_MIN_INTERVAL_SECONDS <= 0:
+        return False
+    last_ok_epoch = state.get("last_add_verify_ok_epoch")
+    if not isinstance(last_ok_epoch, (int, float)):
+        return False
+    return (time.time() - float(last_ok_epoch)) < ADD_VERIFY_MIN_INTERVAL_SECONDS
 
 
 def _load_key() -> tuple[str, str]:
@@ -199,6 +222,8 @@ def main() -> int:
     key, key_source = _load_key()
     rows = []
     auth_ok = False
+    state = _load_state()
+    skip_add_probe = SKIP_ADD or _should_skip_add_verify(state)
 
     health_public_code, health_public_body = _request(f"{BASE}/health")
     health_auth_code, health_auth_body = _request(
@@ -211,8 +236,9 @@ def main() -> int:
         if degraded_mode:
             rows.append({"endpoint": ep, "skipped": True, "reason": "degraded_after_rate_limit"})
             continue
-        if ep == "add" and SKIP_ADD:
-            rows.append({"endpoint": ep, "skipped": True, "reason": "MEMU_DIAG_SKIP_ADD=1"})
+        if ep == "add" and skip_add_probe:
+            reason = "MEMU_DIAG_SKIP_ADD=1" if SKIP_ADD else f"interval_guard<{ADD_VERIFY_MIN_INTERVAL_SECONDS}s"
+            rows.append({"endpoint": ep, "skipped": True, "reason": reason})
             continue
 
         headers = ADD_HEADERS if ep == "add" else HEADERS
@@ -251,7 +277,10 @@ def main() -> int:
                         "rate_limited": _is_rate_limited(v_code, v_snippet),
                     }
                 )
-                if not (200 <= v_code < 300 and nonce in v_snippet):
+                if 200 <= v_code < 300 and nonce in v_snippet:
+                    state["last_add_verify_ok_epoch"] = int(time.time())
+                    state["last_add_verify_ok_iso"] = datetime.now(timezone.utc).isoformat()
+                else:
                     code = 500
 
             if 200 <= code < 300:
@@ -283,7 +312,7 @@ def main() -> int:
     compatibility_probe = _compatibility_probe(key)
     compatibility_drift = bool(endpoint_auth_ok and not compatibility_probe.get("ok", False))
 
-    state = (
+    status = (
         "rate_limited"
         if rate_limited_hits > 0
         else (
@@ -296,6 +325,8 @@ def main() -> int:
         "base": BASE,
         "key_source": key_source,
         "key_preview": f"{key[:4]}...{key[-4:]}" if key else "missing",
+        "add_verify_interval_seconds": ADD_VERIFY_MIN_INTERVAL_SECONDS,
+        "add_verify_skipped": bool(skip_add_probe),
         "health": {
             "public": {"code": health_public_code, "snippet": health_public_body},
             "with_key": {"code": health_auth_code, "snippet": health_auth_body},
@@ -309,7 +340,7 @@ def main() -> int:
             "scores": semantic_scores,
             "score_stuck_at_half": semantic_score_stuck,
         },
-        "state": state,
+        "state": status,
         "ok": auth_ok,
         "auth_error": auth_error,
         "rate_limited_hits": rate_limited_hits,
@@ -337,14 +368,20 @@ def main() -> int:
         ),
     }
 
+    state["last_payload_state"] = payload["state"]
+    state["last_run_epoch"] = int(time.time())
+    state["last_run_iso"] = datetime.now(timezone.utc).isoformat()
+    state["last_status"] = payload["state"]
+    _save_state(state)
+
     latest = Path(__file__).with_name("memu_auth_diagnostics_latest.json")
     latest.write_text(json.dumps(payload, indent=2))
     print(json.dumps(payload, indent=2))
-    if state == "ok":
+    if status == "ok":
         return 0
-    if state == "compatibility_drift":
+    if status == "compatibility_drift":
         return 4
-    if state == "rate_limited":
+    if status == "rate_limited":
         return 3
     return 1
 
