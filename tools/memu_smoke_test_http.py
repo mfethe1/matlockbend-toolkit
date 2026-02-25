@@ -153,6 +153,17 @@ def main() -> int:
         print("FAIL: backend /ready not healthy")
         return 1
 
+    checks = ready_body.get("checks") if isinstance(ready_body, dict) else {}
+    if isinstance(checks, dict):
+        critical = {"database", "redis"}
+        bad_critical = [k for k in critical if str(checks.get(k, "")).lower() not in {"healthy", "ok", "ready"}]
+        if bad_critical:
+            print(f"FAIL: critical readiness checks not healthy: {', '.join(sorted(bad_critical))}")
+            return 1
+        noisy = [k for k, v in checks.items() if str(v).lower() in {"degraded", "unknown"}]
+        if noisy:
+            print(f"WARN: readiness degraded/unknown: {', '.join(sorted(noisy))}")
+
     print("[2/3] unauth contract checks")
     unauth_probes = [
         ("search", "/search", {"query": "healthcheck", "limit": 1}),
