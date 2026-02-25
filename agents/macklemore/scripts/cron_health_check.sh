@@ -62,6 +62,7 @@ MODEL_ALIASES = {
     "gpt-5.3-codex": "openai-codex/gpt-5.3-codex",
     "gpt-5-codex": "openai-codex/gpt-5-codex",
     "claude-opus-4-6": "anthropic/claude-opus-4-6",
+    "claude-sonnet-4-6": "anthropic/claude-sonnet-4-6",
     "claude-sonnet-4-5": "anthropic/claude-sonnet-4-5",
     "gemini-2.5-pro": "google/gemini-2.5-pro",
 }
