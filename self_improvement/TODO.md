@@ -24,6 +24,7 @@
 - [x] 2026-02-25: Enhanced `outreach/followup_schedule_check.py` with throughput telemetry (`sends_last_7d`, `avg_sends_per_day_7d`), recovery forecast (`projected_days_to_clear_at_current_rate`), and explicit `next_action` signal for faster self-healing decisions.
 - [x] 2026-02-25: TODO hygiene pass — reviewed active items for stale/redundant entries; no additional stale items found.
 - [x] 2026-02-25: TODO hygiene pass — revalidated active queue after hourly self-heal; no stale/duplicate open items found.
+- [x] 2026-02-25: TODO hygiene pass — removed no items; active queue still only 2 candidates + roadmap with no stale duplicates.
 
 - [x] 2026-02-24: Added fallback delivery-recovery evidence samples (when run-id missing) in `agents/macklemore/scripts/cron_health_check.sh` so warning-only states include actionable log lines.
 - [x] 2026-02-24: Added embedded API rate-limit signal tracking + warn/error thresholds in `agents/macklemore/scripts/cron_health_check.sh` to surface provider saturation before cron hard-fails.

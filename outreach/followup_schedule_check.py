@@ -7,10 +7,15 @@ from pathlib import Path
 import json
 import re
 
-LOG = Path('outreach/send_log_2026-02-16.txt')
+LOG_GLOB = 'send_log_*.txt'
+LOG_DIR = Path('outreach')
 SNAPSHOT = Path('outreach/followup_schedule_snapshot.json')
 FOLLOWUP_DAYS = 3
 UPCOMING_WINDOW_HOURS = 24
+
+
+def iter_log_files() -> list[Path]:
+    return sorted(LOG_DIR.glob(LOG_GLOB))
 
 
 def parse_line(line: str):
@@ -38,12 +43,15 @@ def overdue_bucket(days_overdue: float) -> str:
 
 
 def main() -> None:
-    if not LOG.exists():
+    log_files = iter_log_files()
+    if not log_files:
         print('missing_log')
         return
 
     now = datetime.now(timezone.utc)
-    rows = [parse_line(l) for l in LOG.read_text().splitlines() if l.strip()]
+    rows = []
+    for log_file in log_files:
+        rows.extend(parse_line(l) for l in log_file.read_text().splitlines() if l.strip())
     rows = [r for r in rows if r]
 
     overdue = []
@@ -117,6 +125,7 @@ def main() -> None:
 
     snapshot = {
         'generated_at': now.isoformat(),
+        'log_files_used': [str(p) for p in log_files],
         'total_sent': len(rows),
         'followups_due': len(overdue),
         'followups_due_next_24h': len(upcoming),
@@ -141,6 +150,7 @@ def main() -> None:
     }
     SNAPSHOT.write_text(json.dumps(snapshot, indent=2) + '\n')
 
+    print(f'log_files={len(log_files)}')
     print(f'total_sent={len(rows)}')
     print(f'followups_due={len(overdue)}')
     print(f'followups_due_next_24h={len(upcoming)}')

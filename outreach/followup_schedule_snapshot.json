@@ -1,5 +1,8 @@
 {
-  "generated_at": "2026-02-25T10:30:55.241299+00:00",
+  "generated_at": "2026-02-25T11:31:27.229717+00:00",
+  "log_files_used": [
+    "outreach/send_log_2026-02-16.txt"
+  ],
   "total_sent": 5,
   "followups_due": 5,
   "followups_due_next_24h": 0,
@@ -7,11 +10,11 @@
     "3-7d": 5
   },
   "severe_overdue": 5,
-  "median_overdue_days": 6.2,
+  "median_overdue_days": 6.24,
   "oldest_due_at": "2026-02-19T05:42:03+00:00",
-  "oldest_overdue_days": 6.2,
+  "oldest_overdue_days": 6.24,
   "last_sent_at": "2026-02-16T05:42:37+00:00",
-  "send_recency_hours": 220.81,
+  "send_recency_hours": 221.81,
   "email_send_health": "stale",
   "health": "critical",
   "followup_sla_breach_rate": 1.0,
@@ -31,35 +34,35 @@
       "recipient": "jeff.kavlick@morelandconnect.com",
       "company": "MorelandConnect",
       "due_at": "2026-02-19T05:42:03+00:00",
-      "overdue_days": 6.2,
+      "overdue_days": 6.24,
       "priority": "P1"
     },
     {
       "recipient": "contact@markmurphy.io",
       "company": "MorelandConnect",
       "due_at": "2026-02-19T05:42:11+00:00",
-      "overdue_days": 6.2,
+      "overdue_days": 6.24,
       "priority": "P1"
     },
     {
       "recipient": "hello@kingsmendv.com",
       "company": "Kingsmen Digital Ventures",
       "due_at": "2026-02-19T05:42:19+00:00",
-      "overdue_days": 6.2,
+      "overdue_days": 6.24,
       "priority": "P1"
     },
     {
       "recipient": "iot@clearobject.com",
       "company": "ClearObject",
       "due_at": "2026-02-19T05:42:28+00:00",
-      "overdue_days": 6.2,
+      "overdue_days": 6.24,
       "priority": "P1"
     },
     {
       "recipient": "solutions@appfire.com",
       "company": "Appfire",
       "due_at": "2026-02-19T05:42:37+00:00",
-      "overdue_days": 6.2,
+      "overdue_days": 6.24,
       "priority": "P1"
     }
   ]
