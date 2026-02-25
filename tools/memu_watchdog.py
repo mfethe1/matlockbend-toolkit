@@ -21,6 +21,7 @@ import requests
 
 BASE = os.getenv("MEMU_BASE_URL", "https://api-production-86f5.up.railway.app/api/v1/memu")
 TIMEOUT = float(os.getenv("MEMU_WATCHDOG_TIMEOUT", "12"))
+RETRIES = int(os.getenv("MEMU_WATCHDOG_RETRIES", "3"))
 OUT_PATH = Path(os.getenv("MEMU_WATCHDOG_OUT", "tools/memu_watchdog_latest.json"))
 
 
@@ -57,6 +58,26 @@ def _find_key() -> str | None:
     return None
 
 
+def _request_with_retry(method: str, url: str, **kwargs: Any) -> requests.Response:
+    last_exc: Exception | None = None
+    for attempt in range(1, RETRIES + 1):
+        try:
+            r = requests.request(method, url, timeout=TIMEOUT, **kwargs)
+            if r.status_code not in (429, 500, 502, 503, 504):
+                return r
+            if attempt == RETRIES:
+                return r
+            time.sleep(min(0.5 * (2 ** (attempt - 1)), 3.0))
+        except Exception as e:  # noqa: BLE001
+            last_exc = e
+            if attempt == RETRIES:
+                raise
+            time.sleep(min(0.5 * (2 ** (attempt - 1)), 3.0))
+    if last_exc:
+        raise last_exc
+    raise RuntimeError("unreachable")
+
+
 def _post(
     path: str,
     payload: dict[str, Any],
@@ -65,7 +86,7 @@ def _post(
 ) -> CheckResult:
     url = BASE + path
     try:
-        r = requests.post(url, json=payload, headers=headers, timeout=TIMEOUT)
+        r = _request_with_retry("POST", url, json=payload, headers=headers)
         ok = 200 <= r.status_code < 300
         detail = r.text[:240].replace("\n", " ")
         if r.status_code in (401, 403):
@@ -82,7 +103,7 @@ def _post(
 def _get(path: str, headers: dict[str, str]) -> CheckResult:
     url = BASE + path
     try:
-        r = requests.get(url, headers=headers, timeout=TIMEOUT)
+        r = _request_with_retry("GET", url, headers=headers)
         ok = 200 <= r.status_code < 300
         detail = r.text[:240].replace("\n", " ")
         if r.status_code in (401, 403):
@@ -94,7 +115,10 @@ def _get(path: str, headers: dict[str, str]) -> CheckResult:
 
 def main() -> int:
     key = _find_key()
-    headers = {"X-MemU-Key": key} if key else {}
+    headers = {
+        "X-MemU-Key": key,
+        "Authorization": f"Bearer {key}",
+    } if key else {}
     probe = f"watchdog-probe-{int(time.time())}"
 
     def _validate_add(resp: requests.Response) -> tuple[bool, str]:
