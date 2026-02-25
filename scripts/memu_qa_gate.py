@@ -1,47 +1,99 @@
 #!/usr/bin/env python3
-import json, os, sys, urllib.request
+import json
+import os
+import sys
+import urllib.error
+import urllib.request
 from datetime import datetime, timezone
 
-BASE='https://api-production-86f5.up.railway.app/api/v1/memu'
-KEY=os.getenv('MEMU_API_KEY','')
+BASE = 'https://api-production-86f5.up.railway.app/api/v1/memu'
+KEY = (os.getenv('MEMU_API_KEY') or os.getenv('MEMU_SHARED_SECRET') or '').strip()
 
-def _headers(extra=None):
-    h={'content-type':'application/json'}
+
+def _headers(header_name='X-MemU-Key'):
+    h = {'content-type': 'application/json'}
     if KEY:
-        h['X-MemU-Key']=KEY
-    if extra:
-        h.update(extra)
+        h[header_name] = KEY
     return h
 
-def get(path):
-    req=urllib.request.Request(BASE+path, headers=_headers())
-    with urllib.request.urlopen(req, timeout=20) as r:
-        body=r.read().decode('utf-8','ignore')
-        return r.status, body
 
-def post(path,payload):
-    data=json.dumps(payload).encode()
-    req=urllib.request.Request(BASE+path,data=data,headers=_headers(),method='POST')
+def _request(method, path, payload=None, header_name='X-MemU-Key'):
+    data = None if payload is None else json.dumps(payload).encode()
+    req = urllib.request.Request(
+        BASE + path,
+        data=data,
+        headers=_headers(header_name),
+        method=method,
+    )
     with urllib.request.urlopen(req, timeout=20) as r:
-        body=r.read().decode('utf-8','ignore')
-        return r.status, body
+        return r.status, r.read().decode('utf-8', 'ignore')
+
+
+def _request_with_fallback(method, path, payload=None):
+    # Canonical first, compatibility fallback second.
+    attempts = []
+    for header_name in ('X-MemU-Key', 'X-API-Key'):
+        try:
+            code, body = _request(method, path, payload, header_name=header_name)
+            return {
+                'ok': 200 <= code < 300,
+                'code': code,
+                'header': header_name,
+                'body': body,
+                'attempts': attempts,
+            }
+        except urllib.error.HTTPError as e:
+            body = e.read().decode('utf-8', 'ignore') if e.fp else str(e)
+            attempts.append({'header': header_name, 'code': e.code, 'body': body[:220]})
+            if e.code not in (401, 403):
+                return {
+                    'ok': False,
+                    'code': e.code,
+                    'header': header_name,
+                    'body': body,
+                    'attempts': attempts,
+                }
+        except Exception as e:
+            attempts.append({'header': header_name, 'error': str(e)})
+    return {'ok': False, 'code': None, 'header': None, 'body': '', 'attempts': attempts}
+
 
 def main():
-    out={'ts':datetime.now(timezone.utc).isoformat(),'checks':[],'ok':True,'key_loaded':bool(KEY)}
-    for p in ['/health']:
-      try:
-        c,b=get(p); ok=(c==200 and '"ok":true' in b.lower()); out['checks'].append({'name':p,'code':c,'ok':ok})
-        out['ok']=out['ok'] and ok
-      except Exception as e:
-        out['checks'].append({'name':p,'ok':False,'error':str(e)}); out['ok']=False
-    try:
-      c,b=post('/search-text',{'query':'memu health check','limit':1}); ok=(c==200)
-      out['checks'].append({'name':'/search-text','code':c,'ok':ok,'snippet':b[:180]})
-      out['ok']=out['ok'] and ok
-    except Exception as e:
-      out['checks'].append({'name':'/search-text','ok':False,'error':str(e)}); out['ok']=False
-    print(json.dumps(out,indent=2))
+    ts = datetime.now(timezone.utc).isoformat()
+    out = {
+        'ts': ts,
+        'ok': True,
+        'key_loaded': bool(KEY),
+        'checks': [],
+    }
+
+    checks = [
+        ('GET', '/health', None),
+        ('POST', '/search', {'query': 'memu qa gate', 'topK': 1}),
+        ('POST', '/search-text', {'query': 'memu qa gate', 'limit': 1}),
+        ('POST', '/add', {
+            'content': f'memu_qa_gate heartbeat {ts}',
+            'metadata': {'source': 'scripts/memu_qa_gate.py', 'kind': 'qa-healthcheck'},
+        }),
+    ]
+
+    for method, path, payload in checks:
+        result = _request_with_fallback(method, path, payload)
+        body = result.get('body', '')
+        item = {
+            'name': f'{method} {path}',
+            'ok': result['ok'],
+            'code': result.get('code'),
+            'header': result.get('header'),
+            'attempts': result.get('attempts', []),
+            'snippet': body[:220],
+        }
+        out['checks'].append(item)
+        out['ok'] = out['ok'] and result['ok']
+
+    print(json.dumps(out, indent=2))
     sys.exit(0 if out['ok'] else 2)
 
-if __name__=='__main__':
+
+if __name__ == '__main__':
     main()
