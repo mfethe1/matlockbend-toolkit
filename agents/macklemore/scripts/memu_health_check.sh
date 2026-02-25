@@ -12,11 +12,13 @@ HEALTH_URL="$MEMU_BASE_URL/health"
 # Optional local secret bootstrap for unattended cron runs.
 # Loads MEMU_SHARED_SECRET / MEMU_API_KEY if present, without printing values.
 if [ -z "${MEMU_SHARED_SECRET:-}" ] && [ -z "${MEMU_API_KEY:-}" ]; then
-  for f in "$WORKSPACE_ROOT/secrets/memu.env" "$HOME/.config/memu.env"; do
+  for f in "$WORKSPACE_ROOT/.env" "$WORKSPACE_ROOT/secrets/memu.env" "$HOME/.config/memu.env"; do
     if [ -f "$f" ]; then
       # shellcheck disable=SC1090
       set -a; . "$f"; set +a
-      break
+      if [ -n "${MEMU_SHARED_SECRET:-}" ] || [ -n "${MEMU_API_KEY:-}" ]; then
+        break
+      fi
     fi
   done
 fi
