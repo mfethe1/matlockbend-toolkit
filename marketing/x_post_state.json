@@ -12,10 +12,11 @@
     1,
     6,
     13,
-    14
+    14,
+    19
   ],
   "last_post_date": "2026-02-25",
-  "total_posts": 13,
+  "total_posts": 14,
   "log": [
     {
       "date": "2026-02-20T16:17:16.475174",
@@ -117,6 +118,14 @@
       "tweet_id": "2026719101544976750",
       "draft_preview": "\"IssueFlow saved our team 20 hours a week.\" Imagine what you could build with 20",
       "final_preview": "Stop manually updating Jira. Get 20 hours back per week. Imagine what you'd actu",
+      "ai_improved": true
+    },
+    {
+      "date": "2026-02-25T17:00:12.051243",
+      "slot": "evening",
+      "tweet_id": "2026779285063635164",
+      "draft_preview": "Tabs or Spaces?\nVim or Emacs?\nJira or Trello?\n(Trick question: The answer is \"An",
+      "final_preview": "Tabs or Spaces?\nVim or Emacs?\nJira or Trello?\n\nTrick answer: Whatever updates it",
       "ai_improved": true
     }
   ]

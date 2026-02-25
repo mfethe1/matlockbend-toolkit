@@ -2,26 +2,80 @@
 
 Private multi-gateway presence + task monitor for OpenClaw.
 
-## Scope
-- Live gateway/agent presence (`active`, `idle`, `offline`)
-- Shared task visibility across gateways
-- Usage overlays (throughput, active sessions, task completions)
-- Single private Tailscale URL for monitoring
+## What works now (MVP)
+- Pulse worker writes shared state snapshots every 15s
+- Presence API serves:
+  - `GET /presence`
+  - `GET /tasks`
+  - `GET /metrics`
+  - `GET /events`
+  - `GET /systems` (memU, Temporal, NATS health snapshot)
+  - `GET /coord/topics`
+  - `GET /coord/messages?topic=<name>`
+  - `POST /coord/message` (topic-based coordination broadcast)
+  - `GET /health`
+- Web dashboard at `/` with:
+  - active / idle / offline cards
+  - task table
+  - usage overlay graph (messages/min)
 
-## Services
-- `services/pulse-worker`: emits heartbeat pulses every 15s
-- `services/presence-api`: serves `/presence`, `/tasks`, `/metrics`, `/events`
-- `dashboard`: lightweight web UI with overlay charts
+## Quick start
 
-## Presence Rules
+From repo root:
+
+```bash
+# terminal 1
+node services/pulse-worker/index.js
+
+# terminal 2
+node services/presence-api/src/index.js
+```
+
+Open:
+- `http://localhost:8787`
+
+Send a coordination message to all agents on a topic:
+```bash
+curl -X POST http://localhost:8787/coord/message \
+  -H 'content-type: application/json' \
+  -d '{"topic":"deploy","from":"mike","text":"status check all gateways","targets":["all"]}'
+```
+
+## Real systems probing (auto-discovery)
+Pulse worker now probes these automatically each cycle:
+- memU health endpoint (`MEMU_BASE_URL` + `/api/v1/memu/health`)
+- Temporal TCP (`TEMPORAL_ADDRESS` or `RAILWAY_TEMPORAL_ADDRESS`)
+- NATS TCP (`NATS_URL` or `NATS_LOCAL_URL` or `RAILWAY_NATS_URL`)
+
+Optional env vars:
+```bash
+export MEMU_BASE_URL=http://127.0.0.1:8000
+export MEMU_API_KEY=***
+export TEMPORAL_ADDRESS=127.0.0.1:7233
+export NATS_LOCAL_URL=nats://127.0.0.1:4222
+```
+
+## Tailscale web access
+
+Expose privately on your tailnet:
+
+```bash
+tailscale serve --bg 8787
+```
+
+Then open the generated `https://<machine>.<tailnet>.ts.net` URL.
+
+## Presence rules
+Derived in API:
 - `active`: activity <= 60s
 - `idle`: 60s < activity <= 300s
 - `offline`: no pulse > 300s
 
-## Rotation
-Work order: Macklemore -> Rosie -> Winnie -> Lenny (skip offline, continue cycle).
+## Rotation protocol
+Work order:
+1. Macklemore
+2. Rosie
+3. Winnie
+4. Lenny
 
-## Initial Plan
-1. Phase 1: pulse worker + `/presence` + status cards
-2. Phase 2: task rail + `/tasks` + ownership view
-3. Phase 3: metrics overlays + command bus + replay/drift checks
+If one is offline, skip and continue the cycle.

@@ -1,0 +1,143 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>OpenClaw Presence Mesh</title>
+    <style>
+      body { font-family: Inter, system-ui, sans-serif; margin: 20px; background:#0b0f17; color:#e6edf3; }
+      .row { display:flex; gap:12px; flex-wrap:wrap; }
+      .card { background:#121826; border:1px solid #22304a; border-radius:10px; padding:12px; min-width:200px; }
+      .kpi { font-size:28px; font-weight:700; }
+      table { width:100%; border-collapse:collapse; margin-top:12px; }
+      th,td { border-bottom:1px solid #24324a; padding:8px; text-align:left; }
+      .active{ color:#30d158; }
+      .idle{ color:#ffd60a; }
+      .offline{ color:#ff453a; }
+      .ok { color:#30d158; }
+      .warn { color:#ffd60a; }
+      .down { color:#ff453a; }
+      .mono { font-family: ui-monospace, Menlo, monospace; font-size:12px; }
+      canvas { background:#121826; border:1px solid #22304a; border-radius:10px; width:100%; max-width:700px; height:180px; }
+      input,button { background:#111827; color:#e6edf3; border:1px solid #2a3a57; border-radius:8px; padding:8px; }
+      button { cursor:pointer; }
+    </style>
+  </head>
+  <body>
+    <h1>OpenClaw Presence Mesh</h1>
+    <p class="mono" id="build"></p>
+    <div class="row" id="kpis"></div>
+
+    <h3>Agent Presence</h3>
+    <table>
+      <thead><tr><th>Agent</th><th>Status</th><th>Gateway</th><th>Sessions</th><th>Last Activity (s)</th></tr></thead>
+      <tbody id="presenceBody"></tbody>
+    </table>
+
+    <h3>Systems (memU / Temporal / NATS)</h3>
+    <table>
+      <thead><tr><th>System</th><th>Status</th><th>Detail</th></tr></thead>
+      <tbody id="systemsBody"></tbody>
+    </table>
+
+    <h3>Tasks</h3>
+    <table>
+      <thead><tr><th>ID</th><th>Title</th><th>Status</th><th>Owner</th></tr></thead>
+      <tbody id="tasksBody"></tbody>
+    </table>
+
+    <h3>Coordinator (behind the scenes)</h3>
+    <div class="row">
+      <input id="topic" placeholder="topic (e.g. deploy)" value="general" />
+      <input id="from" placeholder="from" value="mike" />
+      <input id="msg" placeholder="message" style="min-width:320px" />
+      <button onclick="sendCoord()">Send</button>
+    </div>
+    <table>
+      <thead><tr><th>Time</th><th>Topic</th><th>From</th><th>Message</th></tr></thead>
+      <tbody id="coordBody"></tbody>
+    </table>
+
+    <h3>Usage Overlay (messages/min)</h3>
+    <canvas id="chart" width="700" height="180"></canvas>
+
+    <p class="mono" id="ts"></p>
+
+    <script>
+      async function get(url){ const r = await fetch(url); return r.json(); }
+      async function post(url, body){
+        const r = await fetch(url, { method:'POST', headers:{'content-type':'application/json'}, body: JSON.stringify(body)});
+        return r.json();
+      }
+      function drawLine(canvas, series){
+        const ctx = canvas.getContext('2d');
+        const W = canvas.width, H = canvas.height;
+        ctx.clearRect(0,0,W,H);
+        ctx.strokeStyle = '#2e3f5f';
+        ctx.beginPath(); ctx.moveTo(30,10); ctx.lineTo(30,H-20); ctx.lineTo(W-10,H-20); ctx.stroke();
+        if(!series?.length) return;
+        const max = Math.max(...series.map(x=>x.v),1);
+        const minT = Math.min(...series.map(x=>x.t));
+        const maxT = Math.max(...series.map(x=>x.t));
+        ctx.strokeStyle = '#4da3ff';
+        ctx.beginPath();
+        series.forEach((p,i)=>{
+          const x = 35 + ((p.t-minT)/(maxT-minT||1))*(W-50);
+          const y = (H-25) - (p.v/max)*(H-40);
+          if(i===0) ctx.moveTo(x,y); else ctx.lineTo(x,y);
+        });
+        ctx.stroke();
+      }
+
+      async function sendCoord(){
+        const topic = document.getElementById('topic').value || 'general';
+        const from = document.getElementById('from').value || 'operator';
+        const text = document.getElementById('msg').value || '';
+        if(!text.trim()) return;
+        await post('/coord/message', { topic, from, text, targets:['all'] });
+        document.getElementById('msg').value = '';
+        await refresh();
+      }
+
+      async function refresh(){
+        const [presence,tasks,metrics,systems,coord,build] = await Promise.all([
+          get('/presence'), get('/tasks'), get('/metrics'), get('/systems'), get('/coord/messages'), get('/build')
+        ]);
+
+        const k = document.getElementById('kpis');
+        k.innerHTML = `
+          <div class='card'><div>Active</div><div class='kpi active'>${presence.summary?.active ?? 0}</div></div>
+          <div class='card'><div>Idle</div><div class='kpi idle'>${presence.summary?.idle ?? 0}</div></div>
+          <div class='card'><div>Offline</div><div class='kpi offline'>${presence.summary?.offline ?? 0}</div></div>
+          <div class='card'><div>Total Agents</div><div class='kpi'>${(presence.agents||[]).length}</div></div>`;
+
+        document.getElementById('presenceBody').innerHTML = (presence.agents||[]).map(a =>
+          `<tr><td>${a.agent_id}</td><td class='${a.status}'>${a.status}</td><td>${a.gateway_id}</td><td>${a.session_count}</td><td>${a.seconds_since_activity}</td></tr>`
+        ).join('');
+
+        const s = systems.systems || {};
+        const rows = Object.entries(s).map(([name,val])=>{
+          const status = val.status || 'unknown';
+          const cls = status==='ok' ? 'ok' : status==='warn' ? 'warn' : 'down';
+          const detail = Object.entries(val).filter(([k])=>k!=='status').map(([k,v])=>`${k}: ${v}`).join(', ');
+          return `<tr><td>${name}</td><td class='${cls}'>${status}</td><td>${detail}</td></tr>`;
+        });
+        document.getElementById('systemsBody').innerHTML = rows.join('');
+
+        document.getElementById('tasksBody').innerHTML = (tasks.tasks||[]).map(t =>
+          `<tr><td>${t.id}</td><td>${t.title}</td><td>${t.status}</td><td>${t.owner_agent||''}</td></tr>`
+        ).join('');
+
+        document.getElementById('coordBody').innerHTML = (coord.messages||[]).slice(-12).reverse().map(m =>
+          `<tr><td>${m.ts}</td><td>${m.topic}</td><td>${m.from}</td><td>${m.text}</td></tr>`
+        ).join('');
+
+        document.getElementById('build').textContent = `Build: ${build.build_sha || 'unknown'}`;
+        drawLine(document.getElementById('chart'), metrics.series?.messagesPerMinSeries || []);
+        document.getElementById('ts').textContent = 'Updated: ' + new Date().toISOString();
+      }
+      refresh();
+      setInterval(refresh, 5000);
+    </script>
+  </body>
+</html>
