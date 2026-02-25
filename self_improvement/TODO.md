@@ -20,6 +20,7 @@
 - [ ] ROADMAP: Normalize trajectory `model_used` IDs to canonical provider/model strings + backfill.
 - [x] 2026-02-24: TODO hygiene pass — verified active queue has no duplicate completed items; kept only two open memory candidates + roadmap items.
 - [x] 2026-02-25: TODO hygiene pass — rechecked active queue for stale/redundant items; no duplicates found, open candidates remain current and actionable.
+- [x] 2026-02-25: Added outreach analytics depth in `outreach/ops_scorecard.py` with `followup_sla_breach_rate` + `median_overdue_days` inputs/penalties to improve lagging follow-up risk visibility.
 
 - [x] 2026-02-24: Added fallback delivery-recovery evidence samples (when run-id missing) in `agents/macklemore/scripts/cron_health_check.sh` so warning-only states include actionable log lines.
 - [x] 2026-02-24: Added embedded API rate-limit signal tracking + warn/error thresholds in `agents/macklemore/scripts/cron_health_check.sh` to surface provider saturation before cron hard-fails.
