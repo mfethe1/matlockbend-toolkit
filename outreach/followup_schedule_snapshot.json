@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-02-26T02:54:14.317071+00:00",
+  "generated_at": "2026-02-26T02:56:22.155773+00:00",
   "log_files_used": [
     "outreach/send_log_2026-02-16.txt"
   ],
@@ -18,7 +18,8 @@
   "oldest_overdue_days": 6.88,
   "overdue_load_days": 34.42,
   "last_sent_at": "2026-02-16T05:42:37+00:00",
-  "send_recency_hours": 237.19,
+  "send_recency_hours": 237.23,
+  "send_drought_days": 9.88,
   "send_stall_risk_tier": "critical",
   "email_send_health": "stale",
   "health": "critical",

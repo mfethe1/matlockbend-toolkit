@@ -102,6 +102,7 @@ def main() -> None:
         send_stall_risk_tier = 'high'
     elif send_recency_hours >= 36:
         send_stall_risk_tier = 'elevated'
+    send_drought_days = (send_recency_hours / 24.0) if send_recency_hours is not None else None
 
     buckets = Counter(overdue_bucket(days) for _, _, days in overdue)
     severe_overdue = sum(1 for _, _, days in overdue if days >= 3)
@@ -210,6 +211,7 @@ def main() -> None:
         'overdue_load_days': round(overdue_load_days, 2),
         'last_sent_at': newest_sent_at.isoformat() if newest_sent_at else None,
         'send_recency_hours': round(send_recency_hours, 2) if send_recency_hours is not None else None,
+        'send_drought_days': round(send_drought_days, 2) if send_drought_days is not None else None,
         'send_stall_risk_tier': send_stall_risk_tier,
         'email_send_health': email_send_health,
         'health': health,
@@ -255,6 +257,7 @@ def main() -> None:
     print('hours_until_next_7d_breach=' + (f"{hours_until_next_7d_breach:.2f}" if hours_until_next_7d_breach is not None else 'none'))
     print(f'last_sent_at={newest_sent_at.isoformat() if newest_sent_at else "none"}')
     print(f'send_recency_hours={round(send_recency_hours, 2) if send_recency_hours is not None else "none"}')
+    print('send_drought_days=' + (f"{send_drought_days:.2f}" if send_drought_days is not None else 'none'))
     print(f'send_stall_risk_tier={send_stall_risk_tier}')
     print(f'email_send_health={email_send_health}')
     print(f'health={health}')
