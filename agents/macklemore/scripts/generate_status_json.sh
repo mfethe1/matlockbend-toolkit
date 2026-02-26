@@ -1,0 +1,47 @@
+#!/usr/bin/env bash
+# Macklemore - Generate infra_status.json
+# Usage: bash agents/macklemore/scripts/generate_status_json.sh
+set -euo pipefail
+
+WORKSPACE="/Users/mfethe/openclaw-shared/workspace"
+REPORT="$WORKSPACE/agents/macklemore/pulse_report.md"
+JSON_OUT="$WORKSPACE/agents/macklemore/infra_status.json"
+
+if [ ! -f "$REPORT" ]; then
+  echo "{\"error\": \"pulse_report.md not found\"}" > "$JSON_OUT"
+  exit 1
+fi
+
+# Extract values from pulse_report.md
+DISK_PCT=$(grep -oE 'Root disk at [0-9]+' "$REPORT" | grep -oE '[0-9]+' || echo "null")
+FREE_PAGES=$(grep -oE 'Free pages: [0-9]+' "$REPORT" | grep -oE '[0-9]+' || echo "null")
+GATEWAY=$(grep -q "✅ OpenClaw process running" "$REPORT" && echo "true" || echo "false")
+EDRIVE=$(grep -q "✅ EDrive mounted" "$REPORT" && echo "true" || echo "false")
+MEMU_HEALTHY=$(grep -q "✅ Health endpoint OK" "$WORKSPACE/agents/macklemore/memu_health_report.md" 2>/dev/null && echo "true" || echo "false")
+MEMU_AUTH_ENFORCED=$( [ "$(grep -c "enforces auth" "$WORKSPACE/agents/macklemore/memu_health_report.md" 2>/dev/null || echo 0)" -ge 3 ] && ! grep -q "allowed unauthenticated access" "$WORKSPACE/agents/macklemore/memu_health_report.md" 2>/dev/null && echo "true" || echo "false")
+MEMU_LATENCY_MS=$(grep -oE 'latency=([0-9]+)ms' "$WORKSPACE/agents/macklemore/memu_health_report.md" 2>/dev/null | head -n1 | grep -oE '[0-9]+' || echo "null")
+CRON_JOBS_TOTAL=$(grep -oE 'jobs_total: [0-9]+' "$WORKSPACE/agents/macklemore/cron_health_report.md" 2>/dev/null | head -n1 | grep -oE '[0-9]+' || echo "null")
+CRON_ISSUES=$(grep -oE 'jobs_with_issues: [0-9]+' "$WORKSPACE/agents/macklemore/cron_health_report.md" 2>/dev/null | head -n1 | grep -oE '[0-9]+' || echo "null")
+CRON_AVG_DURATION_MS=$(grep -oE 'avg_last_duration_ms: -?[0-9]+' "$WORKSPACE/agents/macklemore/cron_health_report.md" 2>/dev/null | head -n1 | sed -E 's/.*: *(-?[0-9]+).*/\1/' || echo "null")
+CRON_SLOW_JOBS=$(grep -oE 'slow_jobs_over_60s: [0-9]+' "$WORKSPACE/agents/macklemore/cron_health_report.md" 2>/dev/null | head -n1 | sed -E 's/.*: *([0-9]+).*/\1/' || echo "null")
+CRON_PERF_DEGRADED=$( [ "${CRON_SLOW_JOBS:-0}" != "null" ] && [ "${CRON_SLOW_JOBS:-0}" -ge 3 ] && echo "true" || echo "false")
+
+cat <<EOF > "$JSON_OUT"
+{
+  "timestamp": "$(date -u +'%Y-%m-%dT%H:%M:%SZ')",
+  "disk_percent": ${DISK_PCT:-null},
+  "memory_free_pages": ${FREE_PAGES:-null},
+  "gateway_running": $GATEWAY,
+  "edrive_mounted": $EDRIVE,
+  "memu_health_ok": $MEMU_HEALTHY,
+  "memu_auth_enforced": $MEMU_AUTH_ENFORCED,
+  "memu_latency_ms": ${MEMU_LATENCY_MS:-null},
+  "cron_jobs_total": ${CRON_JOBS_TOTAL:-null},
+  "cron_jobs_with_issues": ${CRON_ISSUES:-null},
+  "cron_avg_last_duration_ms": ${CRON_AVG_DURATION_MS:-null},
+  "cron_slow_jobs_over_60s": ${CRON_SLOW_JOBS:-null},
+  "cron_performance_degraded": ${CRON_PERF_DEGRADED}
+}
+EOF
+
+echo "✅ Generated infra_status.json"

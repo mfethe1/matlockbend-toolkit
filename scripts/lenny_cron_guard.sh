@@ -1,0 +1,119 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+tmp=$(mktemp)
+openclaw cron list --json | awk 'BEGIN{p=0} /^\{/ {p=1} p{print}' > "$tmp"
+
+python3 - "$tmp" <<'PY'
+import json,sys,time
+p=sys.argv[1]
+data=json.load(open(p))
+now=int(time.time()*1000)
+issues=[]
+silent=[]
+delivery_risk=[]
+for j in data.get('jobs',[]):
+    s=j.get('state',{})
+    name=j.get('name',j.get('id'))
+    cid=j.get('id')
+    ce=s.get('consecutiveErrors',0) or 0
+    last=s.get('lastRunAtMs')
+    nxt=s.get('nextRunAtMs')
+    # mark stale only when job is overdue beyond expected nextRun window
+    overdue = bool(nxt and now > (nxt + 15*60*1000))
+    stale = bool(last and now-last>6*60*60*1000 and overdue)
+    if ce>0 or stale:
+        issues.append((cid,name,ce,last,nxt,s.get('lastError','')))
+    if s.get('lastStatus')=='ok' and (s.get('lastDurationMs') or 0) < 50 and last:
+        silent.append((cid,name,s.get('lastDurationMs')))
+    d=j.get('delivery',{})
+    if d.get('mode')=='announce' and not d.get('bestEffort',False):
+        delivery_risk.append((cid,name,d.get('channel'),d.get('to')))
+print(f"jobs={len(data.get('jobs',[]))} issues={len(issues)} silent={len(silent)} deliveryRisk={len(delivery_risk)}")
+for cid,name,ce,last,nxt,err in issues[:20]:
+    print(f"- {cid} | {name} | consecutiveErrors={ce} | lastRunAtMs={last} | nextRunAtMs={nxt}")
+    if err:
+        print(f"  lastError={err[:180]}")
+for cid,name,dur in silent[:10]:
+    print(f"* silent-ok? {cid} | {name} | lastDurationMs={dur}")
+for cid,name,ch,to in delivery_risk[:10]:
+    print(f"! delivery-risk {cid} | {name} | channel={ch} to={to}")
+PY
+
+echo "memu endpoint contract probes"
+MEMU_KEY="${MEMU_API_KEY:-${MEMU_SHARED_SECRET:-}}"
+memu_fail=0
+for ep in search search-text add; do
+  allow=$(curl -sSI "https://api-production-86f5.up.railway.app/api/v1/memu/$ep" | awk -F': ' 'tolower($1)=="allow"{print $2}' | tr -d '\r')
+  payload='{"query":"health","limit":1}'
+  [ "$ep" = "add" ] && payload='{"content":"lenny-guard-probe","metadata":{"source":"lenny-guard"}}'
+
+  attempt=0; state="transport-error"; body=""
+  while [ $attempt -lt 3 ]; do
+    attempt=$((attempt+1))
+    if [ -n "$MEMU_KEY" ]; then
+      body=$(curl -sS -X POST "https://api-production-86f5.up.railway.app/api/v1/memu/$ep" -H "X-API-Key: $MEMU_KEY" -H 'content-type: application/json' -d "$payload" || true)
+      if echo "$body" | grep -q 'Invalid X-MemU-Key'; then
+        body=$(curl -sS -X POST "https://api-production-86f5.up.railway.app/api/v1/memu/$ep" -H "X-MemU-Key: $MEMU_KEY" -H 'content-type: application/json' -d "$payload" || true)
+      fi
+    else
+      body=$(curl -sS -X POST "https://api-production-86f5.up.railway.app/api/v1/memu/$ep" -H 'content-type: application/json' -d "$payload" || true)
+    fi
+    state="ok"
+    echo "$body" | grep -q 'Missing authentication credentials' && state="auth-required"
+    echo "$body" | grep -q 'Invalid X-MemU-Key' && state="invalid-key-or-header-mismatch"
+    [ "$state" != "transport-error" ] && break
+    sleep 1
+  done
+  echo "- /api/v1/memu/$ep allow=${allow:-unknown} post=${state} attempts=$attempt"
+  [ "$state" != "ok" ] && memu_fail=1
+done
+
+if [ -n "$MEMU_KEY" ]; then
+  memu_health=$(curl -sS -H "X-API-Key: $MEMU_KEY" https://api-production-86f5.up.railway.app/api/v1/memu/health)
+  echo "memu-health=$memu_health"
+else
+  echo "memu-health=no-key"
+fi
+pairing_errs=$(tail -n 400 ~/.openclaw/logs/gateway.err.log 2>/dev/null | grep -c 'pairing required' || true)
+proxy_warns=$(tail -n 400 ~/.openclaw/logs/gateway.err.log 2>/dev/null | grep -c 'Proxy headers detected from untrusted address' || true)
+mem_truncs=$(tail -n 400 ~/.openclaw/logs/gateway.err.log 2>/dev/null | grep -c 'MEMORY.md is .* truncating in injected context' || true)
+
+state_file="$ROOT_DIR/memory/guard-state.json"
+prev_pairing=$pairing_errs
+if [ -f "$state_file" ]; then
+  prev_pairing=$(python3 - <<'PY' "$state_file"
+import json,sys
+try:
+    print(json.load(open(sys.argv[1])).get('pairing_errs',0))
+except Exception:
+    print(0)
+PY
+)
+fi
+delta_pairing=$((pairing_errs - prev_pairing))
+printf '{"pairing_errs":%s,"proxy_warns":%s,"mem_truncs":%s}\n' "$pairing_errs" "$proxy_warns" "$mem_truncs" > "$state_file"
+
+echo "gateway-pairing-required-last400=$pairing_errs"
+echo "gateway-pairing-delta=$delta_pairing"
+echo "gateway-untrusted-proxy-last400=$proxy_warns"
+echo "gateway-memory-truncations-last400=$mem_truncs"
+echo "ready=$(curl -sS https://api-production-86f5.up.railway.app/ready)"
+
+if [ "$pairing_errs" -gt 50 ] && [ "$delta_pairing" -ge 0 ]; then
+  echo "ERROR: gateway pairing-required storm detected ($pairing_errs/400 lines, delta=$delta_pairing)" >&2
+  exit 3
+fi
+if [ "$pairing_errs" -gt 50 ] && [ "$delta_pairing" -lt 0 ]; then
+  echo "WARN: gateway pairing high but improving ($pairing_errs/400 lines, delta=$delta_pairing)" >&2
+fi
+if [ "$mem_truncs" -gt 25 ]; then
+  echo "ERROR: MEMORY.md context truncation storm detected ($mem_truncs/400 lines)" >&2
+  exit 4
+fi
+
+if [ "$memu_fail" -ne 0 ]; then
+  echo "ERROR: memu contract probe failed" >&2
+  exit 2
+fi

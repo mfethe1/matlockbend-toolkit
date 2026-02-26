@@ -1,0 +1,79 @@
+#!/usr/bin/env bash
+# memU health check with latency + auth contract probe
+# Usage: bash agents/macklemore/scripts/memu_health_check.sh
+set -euo pipefail
+
+REPORT_FILE="agents/macklemore/memu_health_report.md"
+MEMU_BASE_URL="${MEMU_BASE_URL:-https://api-production-86f5.up.railway.app/api/v1/memu}"
+HEALTH_URL="$MEMU_BASE_URL/health"
+SEARCH_URL="$MEMU_BASE_URL/search"
+
+NOW=$(date '+%Y-%m-%d %H:%M')
+
+echo "# memU Health Check — $NOW" > "$REPORT_FILE"
+echo "" >> "$REPORT_FILE"
+echo "## Endpoint" >> "$REPORT_FILE"
+echo "- Base: $MEMU_BASE_URL" >> "$REPORT_FILE"
+
+# health check with latency + retry (handles transient network flakiness)
+TMP_BODY=$(mktemp)
+HTTP_CODE="000"
+LATENCY_MS="-1"
+BODY=""
+for attempt in 1 2 3; do
+  HTTP_CODE=$(curl -sS -o "$TMP_BODY" -w "%{http_code}" --connect-timeout 5 --max-time 15 "$HEALTH_URL" || echo "000")
+  LATENCY_MS=$(curl -sS -o /dev/null -w "%{time_total}" --connect-timeout 5 --max-time 15 "$HEALTH_URL" 2>/dev/null | awk '{printf("%d", $1*1000)}' || echo "-1")
+  BODY=$(cat "$TMP_BODY" || true)
+  if [ "$HTTP_CODE" = "200" ]; then
+    break
+  fi
+  sleep 1
+done
+rm -f "$TMP_BODY"
+
+if [ "$HTTP_CODE" = "200" ]; then
+  if echo "$BODY" | grep -qi 'ok\|healthy\|status'; then
+    echo "✅ Health endpoint OK (http=200, latency=${LATENCY_MS}ms)" >> "$REPORT_FILE"
+  else
+    echo "⚠️  Health endpoint responded 200 but body unexpected (latency=${LATENCY_MS}ms)" >> "$REPORT_FILE"
+  fi
+else
+  echo "⚠️  Health endpoint failed (http=${HTTP_CODE})" >> "$REPORT_FILE"
+fi
+if [ "$LATENCY_MS" -ge 500 ]; then
+  echo "⚠️  High memU latency (>=500ms): ${LATENCY_MS}ms" >> "$REPORT_FILE"
+else
+  echo "✅ memU latency within target (<500ms): ${LATENCY_MS}ms" >> "$REPORT_FILE"
+fi
+
+# auth contract probes: unauthenticated mutating/search endpoints should be denied
+probe_auth_contract() {
+  local label="$1"
+  local url="$2"
+  local payload="$3"
+  local code="000"
+  for attempt in 1 2 3; do
+    code=$(curl -sS -o /dev/null -w "%{http_code}" --connect-timeout 5 --max-time 15 \
+      -X POST "$url" -H 'content-type: application/json' -d "$payload" || echo "000")
+    if [ "$code" = "401" ] || [ "$code" = "403" ] || [ "$code" = "200" ]; then
+      break
+    fi
+    sleep 1
+  done
+  if [ "$code" = "401" ] || [ "$code" = "403" ]; then
+    echo "✅ ${label} enforces auth (http=${code})" >> "$REPORT_FILE"
+  elif [ "$code" = "200" ]; then
+    echo "⚠️  ${label} allowed unauthenticated access (http=200)" >> "$REPORT_FILE"
+  else
+    echo "⚠️  ${label} probe returned unexpected status (http=${code})" >> "$REPORT_FILE"
+  fi
+}
+
+echo "## Auth Contract" >> "$REPORT_FILE"
+probe_auth_contract "Search endpoint" "$MEMU_BASE_URL/search" '{"query":"health probe","limit":1}'
+probe_auth_contract "Search-text endpoint" "$MEMU_BASE_URL/search-text" '{"query":"health probe","limit":1}'
+probe_auth_contract "Add endpoint" "$MEMU_BASE_URL/add" '{"text":"health probe","metadata":{"source":"macklemore-health-check"}}'
+
+echo ""
+echo "memU health check complete. Report: $REPORT_FILE"
+cat "$REPORT_FILE"

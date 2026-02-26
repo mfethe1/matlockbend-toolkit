@@ -1,0 +1,58 @@
+{
+  "generated_at": "2026-02-22T14:30:20.662053+00:00",
+  "total_sent": 5,
+  "status_counts": {
+    "SENT": 5
+  },
+  "sent_rate": 1.0,
+  "followups_due": 5,
+  "top_domains": [
+    [
+      "morelandconnect.com",
+      1
+    ],
+    [
+      "markmurphy.io",
+      1
+    ],
+    [
+      "kingsmendv.com",
+      1
+    ],
+    [
+      "clearobject.com",
+      1
+    ],
+    [
+      "appfire.com",
+      1
+    ]
+  ],
+  "due_recipients": [
+    {
+      "recipient": "jeff.kavlick@morelandconnect.com",
+      "company": "MorelandConnect",
+      "due_at": "2026-02-19T05:42:03+00:00"
+    },
+    {
+      "recipient": "contact@markmurphy.io",
+      "company": "MorelandConnect",
+      "due_at": "2026-02-19T05:42:11+00:00"
+    },
+    {
+      "recipient": "hello@kingsmendv.com",
+      "company": "Kingsmen Digital Ventures",
+      "due_at": "2026-02-19T05:42:19+00:00"
+    },
+    {
+      "recipient": "iot@clearobject.com",
+      "company": "ClearObject",
+      "due_at": "2026-02-19T05:42:28+00:00"
+    },
+    {
+      "recipient": "solutions@appfire.com",
+      "company": "Appfire",
+      "due_at": "2026-02-19T05:42:37+00:00"
+    }
+  ]
+}

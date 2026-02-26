@@ -1,0 +1,5 @@
+2026-02-16T05:42:03Z / channel=email / recipient=jeff.kavlick@morelandconnect.com / status=SENT / company=MorelandConnect / contact=Jeff Kavlick
+2026-02-16T05:42:11Z / channel=email / recipient=contact@markmurphy.io / status=SENT / company=MorelandConnect / contact=Mark Murphy (CTO)
+2026-02-16T05:42:19Z / channel=email / recipient=hello@kingsmendv.com / status=SENT / company=Kingsmen Digital Ventures / contact=Brandon Hahr (CEO)
+2026-02-16T05:42:28Z / channel=email / recipient=iot@clearobject.com / status=SENT / company=ClearObject / contact=Engineering Team
+2026-02-16T05:42:37Z / channel=email / recipient=solutions@appfire.com / status=SENT / company=Appfire / contact=Solutions/Partnerships Team

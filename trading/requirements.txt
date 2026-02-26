@@ -1,0 +1,12 @@
+# Trading Bot Dependencies
+
+# Core
+requests>=2.31.0
+
+# Data handling
+# (none required for Phase 1 - using basic JSON)
+
+# Future phases:
+# pandas>=2.0.0  # For data analysis
+# numpy>=1.24.0  # For numerical operations
+# ta-lib>=0.4.0  # For technical indicators (optional)

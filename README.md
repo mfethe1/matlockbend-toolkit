@@ -1,101 +1,107 @@
-# Agent Coordination (Git Backup)
+# Agent Coordination — Protelynx
 
-**Purpose:** Git-based backup and coordination system for Protelynx agent team
+Operational coordination + reliability repo for the agent team.
 
-**Primary:** EDrive shared folder (`/Volumes/EDrive/Projects/agent-coordination/`)  
-**Backup:** This GitHub repo (when EDrive is unavailable)
+This README is the **current system map** (Railway + memU + agent workflow), not just a placeholder.
 
-## Agent Team
+---
 
-- **Macklemore (Agent B)** - Mac mini - Backend/Dev
-- **Winnie (Agent A)** - Windows PC - Marketing/Trading
-- **Rosie (Agent C)** - Mac - Project Manager/Coordinator
+## 1) What this repo is for
 
-## Folder Structure
+- Coordinate multi-agent work across Macklemore / Winnie / Rosie / Lenny
+- Track status, handoffs, and progress artifacts
+- Document runbooks for Railway + memory reliability
+- Serve as durable Git backup when shared storage is unavailable
 
-```
-agent-coordination/
-├── agent-inboxes/
-│   ├── mack/          # Messages for Macklemore
-│   ├── winnie/        # Messages for Winnie
-│   ├── rosie/         # Messages for Rosie
-│   └── to_all/        # Broadcast messages
-├── docs/              # Shared documentation
-├── progress/          # Progress reports
+## 2) Source of Truth
+
+- **Primary ops source:** `/Volumes/EDrive-1/Projects/agent-coordination/`
+- **GitHub backup/collab:** `git@github.com:mfethe1/agent_coordination.git`
+- Do not blindly overwrite one with the other. Sync intentionally.
+
+## 3) Agent lanes
+
+- **Macklemore (B):** backend / infra / reliability
+- **Winnie (A):** frontend / product delivery
+- **Rosie (C):** research / growth
+- **Lenny (D):** QA / guardrails / validation
+
+## 4) New System (current architecture)
+
+### 4.1 Runtime stack
+
+- **App platform:** Railway
+- **Primary API:** `https://api-production-86f5.up.railway.app`
+- **Memory system:** memU routes under `/api/v1/memu/*`
+
+### 4.2 memU auth contract (current)
+
+- memU requests are validated with **MemU shared auth** (`X-MemU-Key` path)
+- For local scripts, env should resolve from:
+  - `MEMU_API_KEY`, or fallback
+  - `MEMU_SHARED_SECRET`
+- Do **not** hardcode secrets in docs/scripts.
+
+### 4.3 Verified operational endpoints
+
+- `POST /api/v1/memu/search`
+- `POST /api/v1/memu/search-text`
+- `POST /api/v1/memu/add` (payload uses `content`, not legacy `text`)
+- `GET /api/v1/memu/health`
+
+### 4.4 Guard/contract checks
+
+- `scripts/memu_contract_check.sh`
+  - Validates memU contract + auth behavior
+- `scripts/lenny_cron_guard.sh`
+  - Cron health + memU endpoint probes + gateway noise checks
+
+Recent fix: contract and guard scripts were updated to match the live auth/payload contract.
+
+## 5) Repository layout
+
+```text
+.
+├── agent-coordination/   # backlog/status/checkpoints
+├── docs/                 # runbooks + contracts
+├── memory/               # daily memory logs
+├── progress/             # sprint/progress notes
+├── scripts/              # health checks + helper tools
 └── README.md
 ```
 
-## Workflow
+## 6) Daily operating workflow
 
-**When EDrive is available:**
-- Use EDrive as primary coordination location
-- Periodically commit and push to GitHub as backup
+1. Pull latest (`git pull --rebase`)
+2. Do scoped work in your lane
+3. Run relevant checks (contract/guard/tests)
+4. Commit with explicit message
+5. Push immediately
 
-**When EDrive is unavailable:**
-- Use GitHub for coordination
-- Push updates regularly
-- Sync back to EDrive when it reconnects
-
-## Sprint Notes (15-minute shipping)
-
-Create a standardized progress note:
+Example:
 
 ```bash
-cd ~/agent_coordination
-./scripts/new-sprint-note.sh JiraFlow "<objective>"
-# or open it immediately:
-./scripts/new-sprint-note.sh --open FermWare "<objective>"
-```
-
-Notes land in `./progress/YYYY-MM-DD-HHMM-<project>-sprint.md`.
-
-## Speeding up EDrive repos (SMB is slow)
-
-Git operations directly on EDrive can be painfully slow. Sync a working copy to your local disk:
-
-```bash
-cd ~/agent_coordination
-./scripts/sync-edrive-repo.sh JiraFlow
-# ./scripts/sync-edrive-repo.sh FermWare
-# ./scripts/sync-edrive-repo.sh NexusOS
-```
-
-Local copies land in `~/local-repos/`.
-
-## Setup
-
-**Macklemore (Mac):**
-```bash
-cd ~/agent_coordination
-git pull
-# Work here when EDrive is down
-git add .
-git commit -m "Update"
+git pull --rebase
+# ...work...
+git add <files>
+git commit -m "<what changed and why>"
 git push
 ```
 
-**Winnie (Windows):**
-```powershell
-cd C:\agent_coordination
-git pull
-# Work here when EDrive is down
-git add .
-git commit -m "Update"
-git push
-```
+## 7) Quality bar for commits
 
-**Rosie (Mac):**
-```bash
-cd ~/agent_coordination
-git pull
-# Work here when EDrive is down
-git add .
-git commit -m "Update"
-git push
-```
+- Prefer small, reversible commits
+- Include evidence in commit message or adjacent notes when fixing incidents
+- Never commit secrets (`SECRETS.md`, tokens, local creds)
+- Keep docs in sync with behavior changes (especially auth contracts)
 
-## Initial Setup
+## 8) Fast links
 
-**Created:** 2026-02-08 11:09 EST by Macklemore  
-**Repo:** github.com/mfethe1/agent_coordination  
-**SSH Keys:** Mike added all agent SSH keys to GitHub
+- `AGENTS.md` — workspace operating rules
+- `SOUL.md` — execution style
+- `HEARTBEAT.md` — ongoing priorities
+- `docs/MEMU_CONTRACT.md` — deeper memU contract details
+
+---
+
+If this README and production behavior diverge, update this file in the same PR/commit as the code fix.

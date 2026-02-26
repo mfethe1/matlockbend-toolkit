@@ -1,0 +1,56 @@
+{
+  "generated_at": "2026-02-22T19:30:07.772403+00:00",
+  "ok": true,
+  "steps": [
+    {
+      "cmd": "python3 outreach/pipeline_health_snapshot.py",
+      "code": 0,
+      "stdout": "wrote=outreach/pipeline_health_snapshot.json\ntotal_sent=5 followups_due=5 sent_rate=100.00%",
+      "stderr": "",
+      "ok": true
+    },
+    {
+      "cmd": "python3 outreach/conversion_metrics.py",
+      "code": 0,
+      "stdout": "wrote=outreach/conversion_metrics.json\ndelivery_rate=100.00% reply_rate=0.00% bounce_rate=0.00% followups_due=5 p1=5",
+      "stderr": "",
+      "ok": true
+    },
+    {
+      "cmd": "python3 outreach/growth_kpi_dashboard.py",
+      "code": 0,
+      "stdout": "wrote=outreach/growth_kpi_dashboard.json\nwrote=outreach/growth_kpi_dashboard.md\noutreach_health=AT_RISK pipeline_risk=HIGH x_slot=morning",
+      "stderr": "",
+      "ok": true
+    },
+    {
+      "cmd": "python3 outreach/followup_execution_queue.py",
+      "code": 0,
+      "stdout": "wrote=outreach/followup_execution_queue.csv\nwrote=outreach/followup_execution_queue.md\nqueue_size=5 p1=5",
+      "stderr": "",
+      "ok": true
+    },
+    {
+      "cmd": "python3 outreach/append_kpi_history.py",
+      "code": 0,
+      "stdout": "wrote=outreach/kpi_history.jsonl\nhealth=AT_RISK followups_due=5 x_slot=morning",
+      "stderr": "",
+      "ok": true
+    },
+    {
+      "cmd": "python3 outreach/kpi_trend_report.py",
+      "code": 0,
+      "stdout": "wrote=outreach/kpi_trend_report.json\nwrote=outreach/kpi_trend_report.md\ntrend=flat avg_reply=0.00% high_risk_ratio=100.00%",
+      "stderr": "",
+      "ok": true
+    }
+  ],
+  "summary": {
+    "health": "AT_RISK",
+    "pipeline_risk": "HIGH",
+    "followups_due": 5,
+    "reply_rate": 0.0,
+    "trend": "flat",
+    "high_risk_ratio": 1.0
+  }
+}

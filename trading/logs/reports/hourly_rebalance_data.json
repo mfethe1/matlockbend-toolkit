@@ -1,0 +1,403 @@
+{
+  "ts": "2026-02-16T11:06:34.314711",
+  "positions": [
+    {
+      "symbol": "QQQ   260918P00600000",
+      "underlying": "QQQ",
+      "qty": 2.0,
+      "avgPrice": 38.8966,
+      "markPrice": 37.065,
+      "marketValue": 7413.0,
+      "expiration": "2026-09-18",
+      "strike": 600.0,
+      "type": "put",
+      "flow": {
+        "sentiment": "NEUTRAL",
+        "confidence": 0.5,
+        "net_premium": -8119657.0
+      },
+      "greeks": {
+        "delta": -0.437714012703488,
+        "gamma": 0.004008029644440747,
+        "theta": -0.07899743950648658,
+        "vega": 1.7803665136802513,
+        "implied_volatility": 0.23098504977105075,
+        "last_quote": {
+          "ask": 37.36,
+          "ask_size": 45,
+          "ask_exchange": 322,
+          "bid": 36.82,
+          "bid_size": 34,
+          "bid_exchange": 308,
+          "last_updated": 1771017295006042627,
+          "midpoint": 37.09,
+          "timeframe": "REAL-TIME"
+        },
+        "bid": 36.82,
+        "ask": 37.36,
+        "mid": 37.09,
+        "spread": 0.5399999999999991,
+        "spread_pct": 0.014559180372067918
+      }
+    },
+    {
+      "symbol": "QQQ   260918P00565000",
+      "underlying": "QQQ",
+      "qty": -2.0,
+      "avgPrice": 20.01335,
+      "markPrice": 25.83,
+      "marketValue": -5166.0,
+      "expiration": "2026-09-18",
+      "strike": 565.0,
+      "type": "put",
+      "flow": {
+        "sentiment": "NEUTRAL",
+        "confidence": 0.5,
+        "net_premium": -8119657.0
+      },
+      "greeks": {
+        "delta": -0.3137594038632707,
+        "gamma": 0.003187348638824219,
+        "theta": -0.08166222868078908,
+        "vega": 1.6841559575073877,
+        "implied_volatility": 0.2528424277320676,
+        "last_quote": {
+          "ask": 26.08,
+          "ask_size": 2,
+          "ask_exchange": 315,
+          "bid": 25.56,
+          "bid_size": 2,
+          "bid_exchange": 315,
+          "last_updated": 1771017298731664708,
+          "midpoint": 25.82,
+          "timeframe": "REAL-TIME"
+        },
+        "bid": 25.56,
+        "ask": 26.08,
+        "mid": 25.82,
+        "spread": 0.5199999999999996,
+        "spread_pct": 0.020139426800929495
+      }
+    },
+    {
+      "symbol": "SPY   260306C00710000",
+      "underlying": "SPY",
+      "qty": 10.0,
+      "avgPrice": 1.06661,
+      "markPrice": 0.79,
+      "marketValue": 790.0,
+      "expiration": "2026-03-06",
+      "strike": 710.0,
+      "type": "call",
+      "flow": {
+        "sentiment": "BULLISH",
+        "confidence": 0.6693724799498317,
+        "net_premium": 720301.0
+      },
+      "greeks": {
+        "delta": 0.08670000512303368,
+        "gamma": 0.008078381514367463,
+        "theta": -0.08949192158145652,
+        "vega": 0.2927435735270716,
+        "implied_volatility": 0.128850830618235,
+        "last_quote": {
+          "ask": 0.8,
+          "ask_size": 76,
+          "ask_exchange": 313,
+          "bid": 0.78,
+          "bid_size": 912,
+          "bid_exchange": 322,
+          "last_updated": 1771017290830659489,
+          "midpoint": 0.79,
+          "timeframe": "REAL-TIME"
+        },
+        "bid": 0.78,
+        "ask": 0.8,
+        "mid": 0.79,
+        "spread": 0.020000000000000018,
+        "spread_pct": 0.025316455696202552
+      }
+    },
+    {
+      "symbol": "SPY   260220P00665000",
+      "underlying": "SPY",
+      "qty": 25.0,
+      "avgPrice": 1.623808,
+      "markPrice": 2.07,
+      "marketValue": 5175.0,
+      "expiration": "2026-02-20",
+      "strike": 665.0,
+      "type": "put",
+      "flow": {
+        "sentiment": "BULLISH",
+        "confidence": 0.6693724799498317,
+        "net_premium": 720301.0
+      },
+      "greeks": {
+        "delta": -0.18740167248789538,
+        "gamma": 0.01382552358177666,
+        "theta": -0.6012439429549455,
+        "vega": 0.19318491755581327,
+        "implied_volatility": 0.2633490053735783,
+        "last_quote": {
+          "ask": 2.08,
+          "ask_size": 68,
+          "ask_exchange": 308,
+          "bid": 2.06,
+          "bid_size": 96,
+          "bid_exchange": 320,
+          "last_updated": 1771017300031854594,
+          "midpoint": 2.07,
+          "timeframe": "REAL-TIME"
+        },
+        "bid": 2.06,
+        "ask": 2.08,
+        "mid": 2.0700000000000003,
+        "spread": 0.020000000000000018,
+        "spread_pct": 0.009661835748792277
+      }
+    },
+    {
+      "symbol": "SPY   260220C00700000",
+      "underlying": "SPY",
+      "qty": 25.0,
+      "avgPrice": 0.241408,
+      "markPrice": 0.185,
+      "marketValue": 462.5,
+      "expiration": "2026-02-20",
+      "strike": 700.0,
+      "type": "call",
+      "flow": {
+        "sentiment": "BULLISH",
+        "confidence": 0.6693724799498317,
+        "net_premium": 720301.0
+      },
+      "greeks": {
+        "delta": 0.042808506400845346,
+        "gamma": 0.008754001801972427,
+        "theta": -0.11045959153344491,
+        "vega": 0.07995093068390392,
+        "implied_volatility": 0.1394686940618765,
+        "last_quote": {
+          "ask": 0.19,
+          "ask_size": 690,
+          "ask_exchange": 322,
+          "bid": 0.18,
+          "bid_size": 593,
+          "bid_exchange": 322,
+          "last_updated": 1771017298894722798,
+          "midpoint": 0.185,
+          "timeframe": "REAL-TIME"
+        },
+        "bid": 0.18,
+        "ask": 0.19,
+        "mid": 0.185,
+        "spread": 0.010000000000000009,
+        "spread_pct": 0.054054054054054106
+      }
+    },
+    {
+      "symbol": "SPY   260220P00670000",
+      "underlying": "SPY",
+      "qty": -25.0,
+      "avgPrice": 2.29216,
+      "markPrice": 2.895,
+      "marketValue": -7237.5,
+      "expiration": "2026-02-20",
+      "strike": 670.0,
+      "type": "put",
+      "flow": {
+        "sentiment": "BULLISH",
+        "confidence": 0.6693724799498317,
+        "net_premium": 720301.0
+      },
+      "greeks": {
+        "delta": -0.25370668332751384,
+        "gamma": 0.01742855010513937,
+        "theta": -0.6765804530284681,
+        "vega": 0.25407756821780786,
+        "implied_volatility": 0.2491990175716264,
+        "last_quote": {
+          "ask": 2.91,
+          "ask_size": 152,
+          "ask_exchange": 308,
+          "bid": 2.88,
+          "bid_size": 119,
+          "bid_exchange": 308,
+          "last_updated": 1771017299439466156,
+          "midpoint": 2.895,
+          "timeframe": "REAL-TIME"
+        },
+        "bid": 2.88,
+        "ask": 2.91,
+        "mid": 2.895,
+        "spread": 0.03000000000000025,
+        "spread_pct": 0.01036269430051822
+      }
+    },
+    {
+      "symbol": "SPY   260220C00695000",
+      "underlying": "SPY",
+      "qty": -25.0,
+      "avgPrice": 1.03776,
+      "markPrice": 0.835,
+      "marketValue": -2087.5,
+      "expiration": "2026-02-20",
+      "strike": 695.0,
+      "type": "call",
+      "flow": {
+        "sentiment": "BULLISH",
+        "confidence": 0.6693724799498317,
+        "net_premium": 720301.0
+      },
+      "greeks": {
+        "delta": 0.13813952398201132,
+        "gamma": 0.018816118130742982,
+        "theta": -0.3155539835559625,
+        "vega": 0.20317714316750282,
+        "implied_volatility": 0.16059578301504152,
+        "last_quote": {
+          "ask": 0.84,
+          "ask_size": 61,
+          "ask_exchange": 322,
+          "bid": 0.83,
+          "bid_size": 116,
+          "bid_exchange": 308,
+          "last_updated": 1771017297803745972,
+          "midpoint": 0.835,
+          "timeframe": "REAL-TIME"
+        },
+        "bid": 0.83,
+        "ask": 0.84,
+        "mid": 0.835,
+        "spread": 0.010000000000000009,
+        "spread_pct": 0.011976047904191628
+      }
+    },
+    {
+      "symbol": "SPY   260306P00670000",
+      "underlying": "SPY",
+      "qty": 10.0,
+      "avgPrice": 5.60986,
+      "markPrice": 7.165,
+      "marketValue": 7165.0,
+      "expiration": "2026-03-06",
+      "strike": 670.0,
+      "type": "put",
+      "flow": {
+        "sentiment": "BULLISH",
+        "confidence": 0.6693724799498317,
+        "net_premium": 720301.0
+      },
+      "greeks": {
+        "delta": -0.3355947525978264,
+        "gamma": 0.011837346439631094,
+        "theta": -0.3069979309750572,
+        "vega": 0.5256938268282115,
+        "implied_volatility": 0.20730566077538587,
+        "last_quote": {
+          "ask": 7.19,
+          "ask_size": 146,
+          "ask_exchange": 308,
+          "bid": 7.14,
+          "bid_size": 146,
+          "bid_exchange": 308,
+          "last_updated": 1771017299543921229,
+          "midpoint": 7.165,
+          "timeframe": "REAL-TIME"
+        },
+        "bid": 7.14,
+        "ask": 7.19,
+        "mid": 7.165,
+        "spread": 0.05000000000000071,
+        "spread_pct": 0.006978367062107566
+      }
+    },
+    {
+      "symbol": "SPY   260306C00700000",
+      "underlying": "SPY",
+      "qty": -10.0,
+      "avgPrice": 3.68336,
+      "markPrice": 2.965,
+      "marketValue": -2965.0,
+      "expiration": "2026-03-06",
+      "strike": 700.0,
+      "type": "call",
+      "flow": {
+        "sentiment": "BULLISH",
+        "confidence": 0.6693724799498317,
+        "net_premium": 720301.0
+      },
+      "greeks": {
+        "delta": 0.22802336847236118,
+        "gamma": 0.013542287689047926,
+        "theta": -0.19961888883702011,
+        "vega": 0.42236283142219344,
+        "implied_volatility": 0.1480243860538344,
+        "last_quote": {
+          "ask": 2.98,
+          "ask_size": 166,
+          "ask_exchange": 308,
+          "bid": 2.95,
+          "bid_size": 126,
+          "bid_exchange": 320,
+          "last_updated": 1771017299711824606,
+          "midpoint": 2.965,
+          "timeframe": "REAL-TIME"
+        },
+        "bid": 2.95,
+        "ask": 2.98,
+        "mid": 2.965,
+        "spread": 0.029999999999999805,
+        "spread_pct": 0.010118043844856596
+      }
+    },
+    {
+      "symbol": "SPY   260306P00680000",
+      "underlying": "SPY",
+      "qty": -10.0,
+      "avgPrice": 7.82336,
+      "markPrice": 10.035,
+      "marketValue": -10035.0,
+      "expiration": "2026-03-06",
+      "strike": 680.0,
+      "type": "put",
+      "flow": {
+        "sentiment": "BULLISH",
+        "confidence": 0.6693724799498317,
+        "net_premium": 720301.0
+      },
+      "greeks": {
+        "delta": -0.45783169217711744,
+        "gamma": 0.014412738078541619,
+        "theta": -0.28983198739792443,
+        "vega": 0.6021456879956307,
+        "implied_volatility": 0.1846618679798865,
+        "last_quote": {
+          "ask": 10.06,
+          "ask_size": 121,
+          "ask_exchange": 308,
+          "bid": 10.01,
+          "bid_size": 121,
+          "bid_exchange": 308,
+          "last_updated": 1771017299545886592,
+          "midpoint": 10.035,
+          "timeframe": "REAL-TIME"
+        },
+        "bid": 10.01,
+        "ask": 10.06,
+        "mid": 10.035,
+        "spread": 0.05000000000000071,
+        "spread_pct": 0.004982561036372767
+      }
+    }
+  ],
+  "underlying": {
+    "GLD": 463.35,
+    "PLTR": 131.75,
+    "QQQ": 600.5,
+    "COIN": 166.0,
+    "SPY": 680.9499
+  },
+  "errors": []
+}

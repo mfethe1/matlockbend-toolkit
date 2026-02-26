@@ -1,0 +1,505 @@
+{
+  "ts": "2026-02-16T15:07:20.574099",
+  "watch": [
+    "GLD",
+    "PLTR",
+    "QQQ",
+    "COIN",
+    "MU",
+    "VRT",
+    "APP",
+    "SHOP",
+    "LNG"
+  ],
+  "per_ticker": {
+    "GLD": {
+      "spot": 0.0,
+      "flow": {
+        "ticker": "GLD",
+        "bullish_volume": 0,
+        "bearish_volume": 0,
+        "net_premium": 0.0,
+        "sentiment": "NEUTRAL",
+        "confidence": 0.0
+      },
+      "entry_avg": null,
+      "positions": []
+    },
+    "PLTR": {
+      "spot": 0.0,
+      "flow": {
+        "ticker": "PLTR",
+        "bullish_volume": 0,
+        "bearish_volume": 0,
+        "net_premium": 0.0,
+        "sentiment": "NEUTRAL",
+        "confidence": 0.0
+      },
+      "entry_avg": null,
+      "positions": []
+    },
+    "QQQ": {
+      "spot": 0.0,
+      "flow": {
+        "ticker": "QQQ",
+        "bullish_volume": 0,
+        "bearish_volume": 0,
+        "net_premium": 0.0,
+        "sentiment": "NEUTRAL",
+        "confidence": 0.0
+      },
+      "entry_avg": 29.454974999999997,
+      "positions": [
+        {
+          "symbol": "QQQ   260918P00600000",
+          "underlying": "QQQ",
+          "assetType": "OPTION",
+          "qty": 2.0,
+          "avgPrice": 38.8966,
+          "markPrice": 37.065,
+          "marketValue": 7413.0,
+          "expiration": "2026-09-18",
+          "type": "put",
+          "strike": 600.0,
+          "greeks": null
+        },
+        {
+          "symbol": "QQQ   260918P00565000",
+          "underlying": "QQQ",
+          "assetType": "OPTION",
+          "qty": -2.0,
+          "avgPrice": 20.01335,
+          "markPrice": 25.83,
+          "marketValue": -5166.0,
+          "expiration": "2026-09-18",
+          "type": "put",
+          "strike": 565.0,
+          "greeks": null
+        }
+      ]
+    },
+    "COIN": {
+      "spot": 0.0,
+      "flow": {
+        "ticker": "COIN",
+        "bullish_volume": 0,
+        "bearish_volume": 0,
+        "net_premium": 0.0,
+        "sentiment": "NEUTRAL",
+        "confidence": 0.0
+      },
+      "entry_avg": null,
+      "positions": []
+    },
+    "MU": {
+      "spot": 0.0,
+      "flow": {
+        "ticker": "MU",
+        "bullish_volume": 0,
+        "bearish_volume": 0,
+        "net_premium": 0.0,
+        "sentiment": "NEUTRAL",
+        "confidence": 0.0
+      },
+      "entry_avg": null,
+      "positions": []
+    },
+    "VRT": {
+      "spot": 0.0,
+      "flow": {
+        "ticker": "VRT",
+        "bullish_volume": 0,
+        "bearish_volume": 0,
+        "net_premium": 0.0,
+        "sentiment": "NEUTRAL",
+        "confidence": 0.0
+      },
+      "entry_avg": null,
+      "positions": []
+    },
+    "APP": {
+      "spot": 0.0,
+      "flow": {
+        "ticker": "APP",
+        "bullish_volume": 0,
+        "bearish_volume": 0,
+        "net_premium": 0.0,
+        "sentiment": "NEUTRAL",
+        "confidence": 0.0
+      },
+      "entry_avg": null,
+      "positions": []
+    },
+    "SHOP": {
+      "spot": 0.0,
+      "flow": {
+        "ticker": "SHOP",
+        "bullish_volume": 0,
+        "bearish_volume": 0,
+        "net_premium": 0.0,
+        "sentiment": "NEUTRAL",
+        "confidence": 0.0
+      },
+      "entry_avg": null,
+      "positions": []
+    },
+    "LNG": {
+      "spot": 0.0,
+      "flow": {
+        "ticker": "LNG",
+        "bullish_volume": 0,
+        "bearish_volume": 0,
+        "net_premium": 0.0,
+        "sentiment": "NEUTRAL",
+        "confidence": 0.0
+      },
+      "entry_avg": null,
+      "positions": []
+    }
+  },
+  "etf_flow": {
+    "SPY": {
+      "ticker": "SPY",
+      "bullish_volume": 0,
+      "bearish_volume": 0,
+      "net_premium": 0.0,
+      "sentiment": "NEUTRAL",
+      "confidence": 0.0
+    },
+    "QQQ": {
+      "ticker": "QQQ",
+      "bullish_volume": 0,
+      "bearish_volume": 0,
+      "net_premium": 0.0,
+      "sentiment": "NEUTRAL",
+      "confidence": 0.0
+    },
+    "IWM": {
+      "ticker": "IWM",
+      "bullish_volume": 0,
+      "bearish_volume": 0,
+      "net_premium": 0.0,
+      "sentiment": "NEUTRAL",
+      "confidence": 0.0
+    }
+  },
+  "all_positions": [
+    {
+      "symbol": "ALGT  260717C00110000",
+      "underlying": "ALGT",
+      "assetType": "OPTION",
+      "qty": 1.0,
+      "avgPrice": 19.9066,
+      "markPrice": 18.45,
+      "marketValue": 1845.0,
+      "expiration": "2026-07-17",
+      "type": "call",
+      "strike": 110.0,
+      "greeks": null
+    },
+    {
+      "symbol": "QQQ   260918P00600000",
+      "underlying": "QQQ",
+      "assetType": "OPTION",
+      "qty": 2.0,
+      "avgPrice": 38.8966,
+      "markPrice": 37.065,
+      "marketValue": 7413.0,
+      "expiration": "2026-09-18",
+      "type": "put",
+      "strike": 600.0,
+      "greeks": null
+    },
+    {
+      "symbol": "ALGT  260717C00130000",
+      "underlying": "ALGT",
+      "assetType": "OPTION",
+      "qty": -1.0,
+      "avgPrice": 9.8934,
+      "markPrice": 10.35,
+      "marketValue": -1035.0,
+      "expiration": "2026-07-17",
+      "type": "call",
+      "strike": 130.0,
+      "greeks": null
+    },
+    {
+      "symbol": "S     260320C00016000",
+      "underlying": "S",
+      "assetType": "OPTION",
+      "qty": -1.0,
+      "avgPrice": 0.5234,
+      "markPrice": 0.55,
+      "marketValue": -55.0,
+      "expiration": "2026-03-20",
+      "type": "call",
+      "strike": 16.0,
+      "greeks": null
+    },
+    {
+      "symbol": "AAPL  260306C00280000",
+      "underlying": "AAPL",
+      "assetType": "OPTION",
+      "qty": -5.0,
+      "avgPrice": 0.78336,
+      "markPrice": 0.54,
+      "marketValue": -270.0,
+      "expiration": "2026-03-06",
+      "type": "call",
+      "strike": 280.0,
+      "greeks": null
+    },
+    {
+      "symbol": "S     260320C00014000",
+      "underlying": "S",
+      "assetType": "OPTION",
+      "qty": 1.0,
+      "avgPrice": 1.2266,
+      "markPrice": 1.25,
+      "marketValue": 125.0,
+      "expiration": "2026-03-20",
+      "type": "call",
+      "strike": 14.0,
+      "greeks": null
+    },
+    {
+      "symbol": "AAPL  260306C00260000",
+      "underlying": "AAPL",
+      "assetType": "OPTION",
+      "qty": 5.0,
+      "avgPrice": 6.7666,
+      "markPrice": 5.025,
+      "marketValue": 2512.5,
+      "expiration": "2026-03-06",
+      "type": "call",
+      "strike": 260.0,
+      "greeks": null
+    },
+    {
+      "symbol": "QQQ   260918P00565000",
+      "underlying": "QQQ",
+      "assetType": "OPTION",
+      "qty": -2.0,
+      "avgPrice": 20.01335,
+      "markPrice": 25.83,
+      "marketValue": -5166.0,
+      "expiration": "2026-09-18",
+      "type": "put",
+      "strike": 565.0,
+      "greeks": null
+    },
+    {
+      "symbol": "91337M104",
+      "underlying": "91337M104",
+      "assetType": "EQUITY",
+      "qty": 3840.0,
+      "avgPrice": 0.0150572917,
+      "markPrice": 0.0,
+      "marketValue": 0.0
+    },
+    {
+      "symbol": "OXY   260821C00050000",
+      "underlying": "OXY",
+      "assetType": "OPTION",
+      "qty": 1.0,
+      "avgPrice": 3.2666,
+      "markPrice": 3.01,
+      "marketValue": 301.0,
+      "expiration": "2026-08-21",
+      "type": "call",
+      "strike": 50.0,
+      "greeks": null
+    },
+    {
+      "symbol": "SPY   260306C00710000",
+      "underlying": "SPY",
+      "assetType": "OPTION",
+      "qty": 10.0,
+      "avgPrice": 1.06661,
+      "markPrice": 0.79,
+      "marketValue": 790.0,
+      "expiration": "2026-03-06",
+      "type": "call",
+      "strike": 710.0,
+      "greeks": null
+    },
+    {
+      "symbol": "SPY   260220P00665000",
+      "underlying": "SPY",
+      "assetType": "OPTION",
+      "qty": 25.0,
+      "avgPrice": 1.623808,
+      "markPrice": 2.07,
+      "marketValue": 5175.0,
+      "expiration": "2026-02-20",
+      "type": "put",
+      "strike": 665.0,
+      "greeks": null
+    },
+    {
+      "symbol": "IWM   260219C00267000",
+      "underlying": "IWM",
+      "assetType": "OPTION",
+      "qty": -5.0,
+      "avgPrice": 1.50336,
+      "markPrice": 1.18,
+      "marketValue": -590.0,
+      "expiration": "2026-02-19",
+      "type": "call",
+      "strike": 267.0,
+      "greeks": null
+    },
+    {
+      "symbol": "IWM   260219C00268000",
+      "underlying": "IWM",
+      "assetType": "OPTION",
+      "qty": 5.0,
+      "avgPrice": 1.2066,
+      "markPrice": 0.89,
+      "marketValue": 445.0,
+      "expiration": "2026-02-19",
+      "type": "call",
+      "strike": 268.0,
+      "greeks": null
+    },
+    {
+      "symbol": "MRVL  260306C00080000",
+      "underlying": "MRVL",
+      "assetType": "OPTION",
+      "qty": 2.0,
+      "avgPrice": 6.7566,
+      "markPrice": 5.625,
+      "marketValue": 1125.0,
+      "expiration": "2026-03-06",
+      "type": "call",
+      "strike": 80.0,
+      "greeks": null
+    },
+    {
+      "symbol": "015CVR996",
+      "underlying": "015CVR996",
+      "assetType": "EQUITY",
+      "qty": 1.0,
+      "avgPrice": 0.0,
+      "markPrice": 0.0,
+      "marketValue": 0.0
+    },
+    {
+      "symbol": "SPY   260220C00700000",
+      "underlying": "SPY",
+      "assetType": "OPTION",
+      "qty": 25.0,
+      "avgPrice": 0.241408,
+      "markPrice": 0.185,
+      "marketValue": 462.5,
+      "expiration": "2026-02-20",
+      "type": "call",
+      "strike": 700.0,
+      "greeks": null
+    },
+    {
+      "symbol": "SPY   260220P00670000",
+      "underlying": "SPY",
+      "assetType": "OPTION",
+      "qty": -25.0,
+      "avgPrice": 2.29216,
+      "markPrice": 2.895,
+      "marketValue": -7237.5,
+      "expiration": "2026-02-20",
+      "type": "put",
+      "strike": 670.0,
+      "greeks": null
+    },
+    {
+      "symbol": "SPY   260220C00695000",
+      "underlying": "SPY",
+      "assetType": "OPTION",
+      "qty": -25.0,
+      "avgPrice": 1.03776,
+      "markPrice": 0.835,
+      "marketValue": -2087.5,
+      "expiration": "2026-02-20",
+      "type": "call",
+      "strike": 695.0,
+      "greeks": null
+    },
+    {
+      "symbol": "MRVL  260306C00085000",
+      "underlying": "MRVL",
+      "assetType": "OPTION",
+      "qty": -2.0,
+      "avgPrice": 4.1584,
+      "markPrice": 3.265,
+      "marketValue": -653.0,
+      "expiration": "2026-03-06",
+      "type": "call",
+      "strike": 85.0,
+      "greeks": null
+    },
+    {
+      "symbol": "SPY   260306P00670000",
+      "underlying": "SPY",
+      "assetType": "OPTION",
+      "qty": 10.0,
+      "avgPrice": 5.60986,
+      "markPrice": 7.165,
+      "marketValue": 7165.0,
+      "expiration": "2026-03-06",
+      "type": "put",
+      "strike": 670.0,
+      "greeks": null
+    },
+    {
+      "symbol": "SPY   260306C00700000",
+      "underlying": "SPY",
+      "assetType": "OPTION",
+      "qty": -10.0,
+      "avgPrice": 3.68336,
+      "markPrice": 2.965,
+      "marketValue": -2965.0,
+      "expiration": "2026-03-06",
+      "type": "call",
+      "strike": 700.0,
+      "greeks": null
+    },
+    {
+      "symbol": "SPY   260306P00680000",
+      "underlying": "SPY",
+      "assetType": "OPTION",
+      "qty": -10.0,
+      "avgPrice": 7.82336,
+      "markPrice": 10.035,
+      "marketValue": -10035.0,
+      "expiration": "2026-03-06",
+      "type": "put",
+      "strike": 680.0,
+      "greeks": null
+    },
+    {
+      "symbol": "TSLA  260306C00470000",
+      "underlying": "TSLA",
+      "assetType": "OPTION",
+      "qty": -5.0,
+      "avgPrice": 2.66336,
+      "markPrice": 2.375,
+      "marketValue": -1187.5,
+      "expiration": "2026-03-06",
+      "type": "call",
+      "strike": 470.0,
+      "greeks": null
+    },
+    {
+      "symbol": "TSLA  260306C00430000",
+      "underlying": "TSLA",
+      "assetType": "OPTION",
+      "qty": 5.0,
+      "avgPrice": 12.64984,
+      "markPrice": 11.425,
+      "marketValue": 5712.5,
+      "expiration": "2026-03-06",
+      "type": "call",
+      "strike": 430.0,
+      "greeks": null
+    }
+  ]
+}

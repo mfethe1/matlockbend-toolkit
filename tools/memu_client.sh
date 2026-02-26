@@ -1,0 +1,156 @@
+#!/bin/bash
+# memU Client — resilient CLI for agents
+# Usage:
+#   memu_client.sh health
+#   memu_client.sh auth-check
+#   memu_client.sh store <agent_id> <key> <content> [namespace]
+#   memu_client.sh add <agent_id> <key> <content> [namespace]
+#   memu_client.sh search-text <query> [agent_id] [limit]
+#   memu_client.sh recent [agent] [limit]
+
+set -euo pipefail
+
+BASE_URL="${MEMU_BASE_URL:-https://api-production-86f5.up.railway.app}"
+API_KEY="${MEMU_API_KEY:-}"
+API_BASE="${BASE_URL%/}/api/v1/memu"
+
+json_escape() {
+  python3 - <<'PY' "$1"
+import json,sys
+print(json.dumps(sys.argv[1]))
+PY
+}
+
+headers=(-H "Content-Type: application/json")
+if [ -n "$API_KEY" ]; then
+  # Send both for backward/forward compatibility
+  headers+=( -H "X-API-Key: $API_KEY" -H "X-MemU-Key: $API_KEY" )
+fi
+
+case "${1:-}" in
+  health)
+    curl -s "$API_BASE/health"
+    ;;
+
+  auth-check)
+    [ -n "$API_KEY" ] || { echo "ERROR: MEMU_API_KEY is not set" >&2; exit 2; }
+    upsert_code=$(curl -s -o /tmp/memu_auth_upsert.json -w "%{http_code}" -X POST "${headers[@]}" \
+      -d '{"content":"auth-check","metadata":{"agent":"winnie","source":"memu_client_auth_check"}}' \
+      "$API_BASE/upsert" || true)
+
+    legacy_code=$(curl -s -o /tmp/memu_auth_legacy.json -w "%{http_code}" -X PUT "${headers[@]}" \
+      -d '{"agent_id":"winnie","key":"auth-check","content":"auth-check","namespace":"coordination"}' \
+      "$API_BASE/memories" || true)
+
+    echo "upsert_status=$upsert_code upsert_body=$(cat /tmp/memu_auth_upsert.json)"
+    echo "legacy_status=$legacy_code legacy_body=$(cat /tmp/memu_auth_legacy.json)"
+    if [ "$upsert_code" != "200" ] && [ "$upsert_code" != "201" ] && [ "$legacy_code" != "200" ] && [ "$legacy_code" != "201" ]; then
+      exit 1
+    fi
+    ;;
+
+  store|add)
+    [ -n "$API_KEY" ] || { echo "ERROR: MEMU_API_KEY is not set" >&2; exit 2; }
+    agent_id="${2:?agent_id required}"
+    key="${3:?key required}"
+    content="${4:?content required}"
+    namespace="${5:-default}"
+
+    upsert_payload=$(python3 - <<'PY' "$agent_id" "$key" "$content" "$namespace"
+import json,sys
+print(json.dumps({
+  "content": sys.argv[3],
+  "metadata": {
+    "agent": sys.argv[1],
+    "key": sys.argv[2],
+    "namespace": sys.argv[4],
+    "source": "memu_client.sh"
+  }
+}))
+PY
+)
+
+    # New contract
+    if curl -s -f -X POST "${headers[@]}" -d "$upsert_payload" "$API_BASE/upsert" >/tmp/memu_store.out 2>/dev/null; then
+      cat /tmp/memu_store.out
+      exit 0
+    fi
+
+    # Legacy contract fallback
+    legacy_payload=$(python3 - <<'PY' "$agent_id" "$key" "$content" "$namespace"
+import json,sys
+print(json.dumps({
+  "agent_id": sys.argv[1],
+  "key": sys.argv[2],
+  "content": sys.argv[3],
+  "namespace": sys.argv[4]
+}))
+PY
+)
+    curl -s -X PUT "${headers[@]}" -d "$legacy_payload" "$API_BASE/memories"
+    ;;
+
+  search-text)
+    [ -n "$API_KEY" ] || { echo "ERROR: MEMU_API_KEY is not set" >&2; exit 2; }
+    query="${2:?query required}"
+    agent_id="${3:-}"
+    limit="${4:-10}"
+
+    if [ -n "$agent_id" ]; then
+      payload=$(python3 - <<'PY' "$query" "$limit" "$agent_id"
+import json,sys
+print(json.dumps({"query": sys.argv[1], "k": int(sys.argv[2]), "metadata": {"agent": sys.argv[3]}}))
+PY
+)
+    else
+      payload=$(python3 - <<'PY' "$query" "$limit"
+import json,sys
+print(json.dumps({"query": sys.argv[1], "k": int(sys.argv[2])}))
+PY
+)
+    fi
+
+    if curl -s -f -X POST "${headers[@]}" -d "$payload" "$API_BASE/search" >/tmp/memu_search.out 2>/dev/null; then
+      cat /tmp/memu_search.out
+      exit 0
+    fi
+
+    # Legacy fallback: list + local grep
+    params="limit=500"
+    [ -n "$agent_id" ] && params="$params&agent_id=$agent_id"
+    raw="$(curl -s "${headers[@]}" "$API_BASE/memories?$params")"
+    python3 - <<'PY' "$query" "$limit" "$raw"
+import sys,json
+query = sys.argv[1].lower(); limit = int(sys.argv[2]); raw = sys.argv[3]
+try:
+    data = json.loads(raw) if raw else {}
+except Exception:
+    print(json.dumps({"error": "memu fallback list failed", "raw": raw[:300]}, indent=2))
+    raise SystemExit(1)
+results = []
+for m in data.get('memories', []):
+    content = (m.get('content','') + ' ' + m.get('key','')).lower()
+    if query in content:
+        results.append(m)
+    if len(results) >= limit:
+        break
+print(json.dumps({'results': results, 'count': len(results)}, indent=2, default=str))
+PY
+    ;;
+
+  recent)
+    [ -n "$API_KEY" ] || { echo "ERROR: MEMU_API_KEY is not set" >&2; exit 2; }
+    agent="${2:-}"
+    limit="${3:-20}"
+    if [ -n "$agent" ]; then
+      curl -s "${headers[@]}" "$API_BASE/recent?agent=$agent&limit=$limit"
+    else
+      curl -s "${headers[@]}" "$API_BASE/recent?limit=$limit"
+    fi
+    ;;
+
+  *)
+    echo "Usage: $0 {health|auth-check|store|add|search-text|recent}" >&2
+    exit 1
+    ;;
+esac
