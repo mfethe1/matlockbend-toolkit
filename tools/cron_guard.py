@@ -1,102 +1,70 @@
 #!/usr/bin/env python3
-"""Lightweight cron health guard.
+"""Cron guard: detect unhealthy cron jobs and risky model refs before runtime.
 
 Checks:
 - consecutiveErrors > 0
-- stale runs (enabled jobs with lastRunAt too old vs observed interval)
+- stale lastRunAtMs (default 2x expected cadence + grace)
+- invalid/legacy model refs in payload.model and payload.message
 """
-
 from __future__ import annotations
+import json, subprocess, time, re, sys
 
-import json
-import subprocess
-import sys
-import time
-from typing import Any, Dict, List
-
-
-def get_jobs() -> List[Dict[str, Any]]:
-    out = subprocess.check_output(["openclaw", "cron", "list", "--json"], text=True)
-    payload = json.loads(out)
-    return payload.get("jobs", [])
+BAD_MODEL_PATTERNS = [
+    r"google-antigravity/gemini-3\.1-pro",
+    r"google-gemini-cli/gemini-3\.1-pro-preview",
+    r"gemini-3-pro-high",
+]
 
 
-def expected_interval_ms(job: Dict[str, Any]) -> int | None:
-    state = job.get("state", {})
-    sched = job.get("schedule", {})
-    if sched.get("kind") == "every":
-        return int(sched.get("everyMs", 0)) or None
+def run(cmd: list[str]) -> str:
+    p = subprocess.run(cmd, capture_output=True, text=True)
+    if p.returncode != 0:
+        raise RuntimeError(p.stderr.strip() or p.stdout.strip() or f"command failed: {' '.join(cmd)}")
+    return p.stdout
 
-    last_run = state.get("lastRunAtMs")
-    next_run = state.get("nextRunAtMs")
-    if isinstance(last_run, int) and isinstance(next_run, int):
-        delta = next_run - last_run
-        if delta > 0:
-            return delta
+
+def expected_ms(job: dict) -> int | None:
+    s = job.get("schedule", {})
+    if s.get("kind") == "every":
+        return int(s.get("everyMs", 0)) or None
+    # cron cadence parsing is non-trivial; skip stale checks for cron jobs.
     return None
 
 
-def analyze(jobs: List[Dict[str, Any]]) -> Dict[str, Any]:
-    now_ms = int(time.time() * 1000)
-    issues: List[Dict[str, Any]] = []
-
-    for job in jobs:
-        if not job.get("enabled", False):
-            continue
-        state = job.get("state", {})
-        name = job.get("name", job.get("id"))
-        job_id = job.get("id")
-
-        if int(state.get("consecutiveErrors", 0) or 0) > 0:
-            issues.append({"id": job_id, "name": name, "type": "consecutive_errors", "value": state.get("consecutiveErrors")})
-
-        last_run = state.get("lastRunAtMs")
-        if not isinstance(last_run, int):
-            continue
-
-        interval = expected_interval_ms(job)
-        if not interval:
-            continue
-
-        grace = max(interval * 3, 15 * 60 * 1000)
-        age = now_ms - last_run
-        running = state.get("runningAtMs") is not None
-        next_run = state.get("nextRunAtMs")
-        # Prefer schedule slippage over raw age to avoid false positives after anchor resets.
-        late_by = None
-        if isinstance(next_run, int):
-            late_by = now_ms - next_run
-
-        is_late = late_by is not None and late_by > max(interval, 10 * 60 * 1000)
-        if is_late and age > grace and not running:
-            issues.append(
-                {
-                    "id": job_id,
-                    "name": name,
-                    "type": "stale_run",
-                    "ageMinutes": round(age / 60000, 1),
-                    "lateByMinutes": round((late_by or 0) / 60000, 1),
-                    "graceMinutes": round(grace / 60000, 1),
-                }
-            )
-
-    return {
-        "ok": len(issues) == 0,
-        "total_jobs": len(jobs),
-        "issues": issues,
-    }
-
-
 def main() -> int:
-    try:
-        jobs = get_jobs()
-        report = analyze(jobs)
-        print(json.dumps(report, indent=2))
-        return 0 if report["ok"] else 1
-    except Exception as e:
-        print(json.dumps({"ok": False, "error": str(e)}))
+    data = json.loads(run(["cron", "list", "--json"]))
+    now = int(time.time() * 1000)
+    issues: list[str] = []
+
+    for j in data.get("jobs", []):
+        state = j.get("state", {})
+        name = j.get("name", j.get("id", "unknown"))
+        if state.get("consecutiveErrors", 0) > 0:
+            issues.append(f"consecutiveErrors>0 | {name}")
+
+        last = state.get("lastRunAtMs")
+        exp = expected_ms(j)
+        if last and exp:
+            stale_after = int(exp * 2.2)
+            if (now - int(last)) > stale_after:
+                issues.append(f"stale_run | {name} | age_ms={now-int(last)} expected_ms={exp}")
+
+        payload = j.get("payload", {})
+        candidates = [str(payload.get("model", "")), str(payload.get("message", ""))]
+        blob = "\n".join(candidates)
+        for pat in BAD_MODEL_PATTERNS:
+            if re.search(pat, blob):
+                issues.append(f"bad_model_ref:{pat} | {name}")
+
+    if issues:
+        print("CRON_GUARD_FAIL")
+        for i in issues:
+            print(f"- {i}")
         return 2
+
+    print("CRON_GUARD_OK")
+    return 0
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    raise SystemExit(main())
