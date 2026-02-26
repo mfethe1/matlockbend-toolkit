@@ -40,6 +40,7 @@ def main() -> None:
     sends_prev_24h = float(f.get('sends_prev_24h') or 0.0)
     send_velocity_delta_24h = float(f.get('send_velocity_delta_24h') or 0.0)
     send_velocity_ratio_24h = float(f.get('send_velocity_ratio_24h') or 0.0)
+    send_cadence_gap_max_hours_7d = float(f.get('send_cadence_gap_max_hours_7d') or 0.0)
     required_sends_next_24h_48h_clear = float(f.get('required_sends_next_24h_48h_clear') or 0.0)
     required_sends_next_6h_48h_clear = float(f.get('required_sends_next_6h_48h_clear') or 0.0)
     capacity_gap_sends_next_24h = float(f.get('capacity_gap_sends_next_24h') or 0.0)
@@ -94,6 +95,7 @@ def main() -> None:
     score -= clamp(max(-send_velocity_delta_24h, 0.0) * 2.0, 0, 6)  # penalize worsening day-over-day send velocity
     if sends_prev_24h > 0:
         score -= clamp((1.0 - min(send_velocity_ratio_24h, 1.0)) * 6.0, 0, 6)  # additional penalty when today's pace is below prior 24h
+    score -= clamp(max(send_cadence_gap_max_hours_7d - 24.0, 0.0) / 24.0 * 4.0, 0, 8)  # penalize large intra-week send freezes
     if s.get('memu_auth_ok') is False:
         score -= 5.0                                 # memory system degraded
 
@@ -121,6 +123,7 @@ def main() -> None:
             'sends_prev_24h': sends_prev_24h,
             'send_velocity_delta_24h': send_velocity_delta_24h,
             'send_velocity_ratio_24h': send_velocity_ratio_24h,
+            'send_cadence_gap_max_hours_7d': send_cadence_gap_max_hours_7d,
             'required_sends_next_24h_48h_clear': required_sends_next_24h_48h_clear,
             'required_sends_next_6h_48h_clear': required_sends_next_6h_48h_clear,
             'capacity_gap_sends_next_24h': capacity_gap_sends_next_24h,
@@ -144,7 +147,7 @@ def main() -> None:
         '# Outreach Ops Scorecard',
         f"- Generated: {payload['generated_at']}",
         f"- Score: {score}/100 ({band})",
-        f"- Inputs: followups_due={followups_due}, reply_rate={reply_rate:.2%}, high_risk_ratio={high_risk_ratio:.2%}, alerts={int(alert_count)}, send_recency_hours={send_recency_hours:.2f}, required_followups_per_hour={required_followups_per_hour:.2f}, weighted_required_followups_per_hour={required_followups_per_hour_weighted:.2f}, weighted_required_followups_per_hour_48h={required_followups_per_hour_weighted_48h:.2f}, overdue_load_days={overdue_load_days:.2f}, followup_sla_breach_rate={followup_sla_breach_rate:.2%}, median_overdue_days={median_overdue_days:.2f}, sends_last_6h={sends_last_6h:.0f}, sends_last_24h={sends_last_24h:.0f}, sends_prev_24h={sends_prev_24h:.0f}, send_velocity_delta_24h={send_velocity_delta_24h:.0f}, send_velocity_ratio_24h={send_velocity_ratio_24h:.3f}, required_sends_next_6h_48h_clear={required_sends_next_6h_48h_clear:.0f}, required_sends_next_24h_48h_clear={required_sends_next_24h_48h_clear:.0f}, capacity_gap_sends_next_6h={capacity_gap_sends_next_6h:.0f}, capacity_gap_sends_next_24h={capacity_gap_sends_next_24h:.0f}, capacity_gap_sends_per_day={capacity_gap_sends_per_day:.2f}, capacity_gap_sends_per_day_48h={capacity_gap_sends_per_day_48h:.2f}, clearance_feasibility_48h={clearance_feasibility_48h:.3f}, recovery_pace_ratio_24h={recovery_pace_ratio_24h:.3f}, recovery_mode={recovery_mode}, seven_day_breached={seven_day_breached:.0f}, seven_day_breach_within_24h={seven_day_breach_within_24h:.0f}, urgency_index={urgency_index:.1f}, send_stall_risk_tier={send_stall_risk_tier}, memu_auth_ok={s.get('memu_auth_ok')}",
+        f"- Inputs: followups_due={followups_due}, reply_rate={reply_rate:.2%}, high_risk_ratio={high_risk_ratio:.2%}, alerts={int(alert_count)}, send_recency_hours={send_recency_hours:.2f}, required_followups_per_hour={required_followups_per_hour:.2f}, weighted_required_followups_per_hour={required_followups_per_hour_weighted:.2f}, weighted_required_followups_per_hour_48h={required_followups_per_hour_weighted_48h:.2f}, overdue_load_days={overdue_load_days:.2f}, followup_sla_breach_rate={followup_sla_breach_rate:.2%}, median_overdue_days={median_overdue_days:.2f}, sends_last_6h={sends_last_6h:.0f}, sends_last_24h={sends_last_24h:.0f}, sends_prev_24h={sends_prev_24h:.0f}, send_velocity_delta_24h={send_velocity_delta_24h:.0f}, send_velocity_ratio_24h={send_velocity_ratio_24h:.3f}, send_cadence_gap_max_hours_7d={send_cadence_gap_max_hours_7d:.2f}, required_sends_next_6h_48h_clear={required_sends_next_6h_48h_clear:.0f}, required_sends_next_24h_48h_clear={required_sends_next_24h_48h_clear:.0f}, capacity_gap_sends_next_6h={capacity_gap_sends_next_6h:.0f}, capacity_gap_sends_next_24h={capacity_gap_sends_next_24h:.0f}, capacity_gap_sends_per_day={capacity_gap_sends_per_day:.2f}, capacity_gap_sends_per_day_48h={capacity_gap_sends_per_day_48h:.2f}, clearance_feasibility_48h={clearance_feasibility_48h:.3f}, recovery_pace_ratio_24h={recovery_pace_ratio_24h:.3f}, recovery_mode={recovery_mode}, seven_day_breached={seven_day_breached:.0f}, seven_day_breach_within_24h={seven_day_breach_within_24h:.0f}, urgency_index={urgency_index:.1f}, send_stall_risk_tier={send_stall_risk_tier}, memu_auth_ok={s.get('memu_auth_ok')}",
     ]
     OUT_MD.write_text('\n'.join(md) + '\n')
     print(f'wrote={OUT}')

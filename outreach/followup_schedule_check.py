@@ -77,6 +77,15 @@ def main() -> None:
     sends_prev_24h = sum(1 for r in rows if timedelta(hours=24) < (now - r['sent_at']) <= timedelta(hours=48))
     sends_last_7d = sum(1 for r in rows if (now - r['sent_at']) <= timedelta(days=7))
     avg_sends_per_day_7d = sends_last_7d / 7
+    sent_times_7d = sorted(r['sent_at'] for r in rows if (now - r['sent_at']) <= timedelta(days=7))
+    send_cadence_gap_max_hours_7d = 0.0
+    if sent_times_7d:
+        gaps_hours = []
+        prev_ts = now
+        for ts in reversed(sent_times_7d):
+            gaps_hours.append((prev_ts - ts).total_seconds() / 3600)
+            prev_ts = ts
+        send_cadence_gap_max_hours_7d = max(gaps_hours) if gaps_hours else 0.0
 
     send_stall_risk_tier = 'low'
     if send_recency_hours is None:
@@ -207,6 +216,7 @@ def main() -> None:
         'sends_prev_24h': sends_prev_24h,
         'send_velocity_delta_24h': send_velocity_delta_24h,
         'send_velocity_ratio_24h': round(send_velocity_ratio_24h, 3),
+        'send_cadence_gap_max_hours_7d': round(send_cadence_gap_max_hours_7d, 2),
         'sends_last_7d': sends_last_7d,
         'avg_sends_per_day_7d': round(avg_sends_per_day_7d, 2),
         'required_sends_per_day_7d_clear': round(required_sends_per_day_7d_clear, 2),
@@ -252,6 +262,7 @@ def main() -> None:
     print(f'sends_prev_24h={sends_prev_24h}')
     print(f'send_velocity_delta_24h={send_velocity_delta_24h}')
     print(f'send_velocity_ratio_24h={send_velocity_ratio_24h:.3f}')
+    print(f'send_cadence_gap_max_hours_7d={send_cadence_gap_max_hours_7d:.2f}')
     print(f'sends_last_7d={sends_last_7d}')
     print(f'avg_sends_per_day_7d={avg_sends_per_day_7d:.2f}')
     print(f'required_sends_per_day_7d_clear={required_sends_per_day_7d_clear:.2f}')
