@@ -7,11 +7,11 @@
   "health": {
     "public": {
       "code": 200,
-      "snippet": "{\"ok\":true,\"db\":\"ok\",\"schema\":\"ok\",\"vector\":\"ok\",\"total_memories\":910}"
+      "snippet": "{\"ok\":true,\"db\":\"ok\",\"schema\":\"ok\",\"vector\":\"ok\",\"total_memories\":953}"
     },
     "with_key": {
       "code": 200,
-      "snippet": "{\"ok\":true,\"db\":\"ok\",\"schema\":\"ok\",\"vector\":\"ok\",\"total_memories\":910}"
+      "snippet": "{\"ok\":true,\"db\":\"ok\",\"schema\":\"ok\",\"vector\":\"ok\",\"total_memories\":953}"
     }
   },
   "health_auth_ok": true,
@@ -61,7 +61,7 @@
       "mode": "json",
       "attempts": 1,
       "code": 200,
-      "snippet": "{\"ok\":true,\"id\":911}",
+      "snippet": "{\"ok\":true,\"id\":954}",
       "rate_limited": false
     },
     {
@@ -70,7 +70,7 @@
       "mode": "json",
       "attempts": 1,
       "code": 200,
-      "snippet": "{\"ok\":true,\"results\":[{\"id\":911,\"content\":\"memu_auth_diagnostics healthcheck diag-ca3b7de210\",\"metadata\":{\"agent\":\"rosie\",\"source\":\"tools/memu_auth_diagnostics.py\",\"expires\":null,\"confidence\":\"high\",\"diag_nonce\":\"diag-ca3b7de210\",\"supersede",
+      "snippet": "{\"ok\":true,\"results\":[{\"id\":954,\"content\":\"memu_auth_diagnostics healthcheck diag-43015b613b\",\"metadata\":{\"agent\":\"rosie\",\"source\":\"tools/memu_auth_diagnostics.py\",\"expires\":null,\"confidence\":\"high\",\"diag_nonce\":\"diag-43015b613b\",\"supersede",
       "rate_limited": false
     }
   ],

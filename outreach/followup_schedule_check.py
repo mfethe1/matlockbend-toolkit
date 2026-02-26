@@ -85,7 +85,13 @@ def main() -> None:
         for ts in reversed(sent_times_7d):
             gaps_hours.append((prev_ts - ts).total_seconds() / 3600)
             prev_ts = ts
+        # Include the oldest-in-window trailing span to the 7d window floor so large intra-week freezes are visible.
+        window_floor = now - timedelta(days=7)
+        gaps_hours.append((prev_ts - window_floor).total_seconds() / 3600)
         send_cadence_gap_max_hours_7d = max(gaps_hours) if gaps_hours else 0.0
+    elif rows and send_recency_hours is not None:
+        # No sends inside the 7d window => treat as full-window freeze (capped at 168h).
+        send_cadence_gap_max_hours_7d = min(send_recency_hours, 7 * 24)
 
     send_stall_risk_tier = 'low'
     if send_recency_hours is None:
