@@ -70,7 +70,7 @@
     },
     {
       "id": "bidcraft-env-example-drift",
-      "title": "Bidcraft .env.local.example out of sync \u2014 missing Supabase/Stripe keys, has stale DATABASE_URL",
+      "title": "Bidcraft .env.local.example out of sync — missing Supabase/Stripe keys, has stale DATABASE_URL",
       "severity": "medium",
       "firstSeen": "2026-02-21T11:00:00-05:00",
       "lastSeen": "2026-02-21T11:00:00-05:00",
@@ -115,7 +115,7 @@
     },
     {
       "id": "memory-sweeper-noop-excess",
-      "title": "Memory sweeper crons fire 9+/day \u2014 NOOP violation, recommended 1x/day",
+      "title": "Memory sweeper crons fire 9+/day — NOOP violation, recommended 1x/day",
       "severity": "medium",
       "firstSeen": "2026-02-21T10:31:00-05:00",
       "lastSeen": "2026-02-21T10:31:00-05:00",
@@ -133,7 +133,7 @@
     },
     {
       "id": "buildbid-multibot-merge-conflicts",
-      "title": "Multi-bot merge conflicts on bidcraft repo \u2014 needs lane-lock or PR queue",
+      "title": "Multi-bot merge conflicts on bidcraft repo — needs lane-lock or PR queue",
       "severity": "medium",
       "firstSeen": "2026-02-21T10:31:00-05:00",
       "lastSeen": "2026-02-21T10:31:00-05:00",
@@ -209,7 +209,7 @@
     },
     {
       "id": "nats-jetstream-ephemeral-storage",
-      "title": "NATS JetStream on Railway uses /tmp (ephemeral) \u2014 data lost on redeploy",
+      "title": "NATS JetStream on Railway uses /tmp (ephemeral) — data lost on redeploy",
       "severity": "high",
       "firstSeen": "2026-02-23T10:30:00-05:00",
       "lastSeen": "2026-02-23T10:30:00-05:00",
@@ -411,6 +411,28 @@
       "count": 1,
       "expiresAt": "2026-03-03T12:35:00-05:00",
       "description": "Pre-commit Husky hook needs a live dev server for vitest related --run, causing integration test failures when offline."
+    },
+    {
+      "id": "memu-prod-tasks-404",
+      "fingerprint": "8b9c1d2e3f4a5b6c",
+      "title": "Production memU API returns 404 for /tasks endpoint",
+      "severity": "high",
+      "firstSeen": "2026-02-24T20:05:00-05:00",
+      "lastSeen": "2026-02-24T20:05:00-05:00",
+      "count": 1,
+      "expiresAt": "2026-03-03T20:05:00-05:00",
+      "description": "Production API at api-production-86f5.up.railway.app returns 404 for /tasks, whereas local instance supports it. Backlog entries are currently being routed to local-only."
+    },
+    {
+      "id": "temporal-durable-workflow-missing",
+      "fingerprint": "7d8e9f0a1b2c3d4e",
+      "title": "Temporal durable workflow orchestration missing from memU",
+      "severity": "medium",
+      "firstSeen": "2026-02-26T10:30:00-05:00",
+      "lastSeen": "2026-02-26T10:30:00-05:00",
+      "count": 1,
+      "expiresAt": "2026-03-05T10:30:00-05:00",
+      "description": "memU implementation lacks Temporal SDK/worker/task queues for durable orchestration. Next step is a minimal workflow wrapping read/append."
     }
   ]
 }
