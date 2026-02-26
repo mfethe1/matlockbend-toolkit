@@ -9,10 +9,12 @@ Private multi-gateway presence + task monitor for OpenClaw.
   - `GET /tasks`
   - `GET /metrics`
   - `GET /events`
-  - `GET /systems` (memU, Temporal, NATS health snapshot)
-  - `GET /coord/topics`
-  - `GET /coord/messages?topic=<name>`
-  - `POST /coord/message` (topic-based coordination broadcast)
+  - `GET /infra/health` (memU, Temporal, NATS health snapshot)
+  - `GET /infra/history`
+  - `GET /coordination/topics`
+  - `GET /coordination/feed?topic=<name>`
+  - `POST /coordination/send` (topic-based coordination broadcast)
+  - `POST /ingest/gateway-status` (token-auth gateway telemetry ingest)
   - `GET /health`
 - Web dashboard at `/` with:
   - active / idle / offline cards
@@ -36,9 +38,25 @@ Open:
 
 Send a coordination message to all agents on a topic:
 ```bash
-curl -X POST http://localhost:8787/coord/message \
+curl -X POST http://localhost:8787/coordination/send \
   -H 'content-type: application/json' \
-  -d '{"topic":"deploy","from":"mike","text":"status check all gateways","targets":["all"]}'
+  -d '{"topic":"deploy","from":"mike","to":"broadcast","message":"status check all gateways"}'
+```
+
+Send gateway telemetry (ingest test payload):
+```bash
+curl -X POST http://localhost:8787/ingest/gateway-status \
+  -H 'content-type: application/json' \
+  -H 'x-gateway-token: <token>' \
+  -d '{
+    "gateway_id":"mack-mac",
+    "agent_id":"macklemore",
+    "ts":"2026-02-26T00:00:00Z",
+    "presence":{"status":"active","last_activity_ts":"2026-02-26T00:00:00Z","session_count":2},
+    "systems":{"memu":{"status":"healthy"},"nats":{"status":"healthy"},"temporal":{"status":"healthy"}},
+    "tasks":[{"id":"T-101","status":"in_progress","owner_agent":"macklemore"}],
+    "metrics":{"messages_per_min":9,"tasks_completed_1h":2}
+  }'
 ```
 
 ## Real systems probing (auto-discovery)

@@ -1,59 +1,15 @@
 {
-  "generated_at": "2026-02-25T21:58:51.073Z",
+  "generated_at": "2026-02-26T00:59:14.278Z",
   "agents": [
     {
-      "gateway_id": "gateway-main",
+      "gateway_id": "mack-mac",
       "agent_id": "macklemore",
-      "last_activity_ts": "2026-02-25T21:58:46.073Z",
+      "last_activity_ts": "2026-02-26T00:00:00Z",
       "session_count": 1,
-      "build_version": "v1",
-      "rotation_index": 1
-    },
-    {
-      "gateway_id": "gateway-main",
-      "agent_id": "rosie",
-      "last_activity_ts": "2026-02-25T21:58:01.073Z",
-      "session_count": 2,
-      "build_version": "v1",
-      "rotation_index": 2
-    },
-    {
-      "gateway_id": "gateway-main",
-      "agent_id": "winnie",
-      "last_activity_ts": "2026-02-25T21:58:10.073Z",
-      "session_count": 3,
-      "build_version": "v1",
-      "rotation_index": 3
-    },
-    {
-      "gateway_id": "gateway-main",
-      "agent_id": "lenny",
-      "last_activity_ts": "2026-02-25T21:58:44.073Z",
-      "session_count": 1,
-      "build_version": "v1",
-      "rotation_index": 4
+      "status": "active"
     }
   ],
-  "tasks": [
-    {
-      "id": "T-101",
-      "title": "Presence API hardening",
-      "status": "in_progress",
-      "owner_agent": "macklemore"
-    },
-    {
-      "id": "T-102",
-      "title": "Dashboard overlays",
-      "status": "in_progress",
-      "owner_agent": "winnie"
-    },
-    {
-      "id": "T-103",
-      "title": "Task lease heartbeat",
-      "status": "review",
-      "owner_agent": "rosie"
-    }
-  ],
+  "tasks": [],
   "events": [
     {
       "ts": "2026-02-25T21:58:51.073Z",
@@ -64,6 +20,11 @@
       "ts": "2026-02-25T21:58:51.073Z",
       "type": "rotation.order",
       "message": "macklemore -> rosie -> winnie -> lenny (skip offline)"
+    },
+    {
+      "ts": "2026-02-26T00:59:14.278Z",
+      "type": "ingest.gateway_status",
+      "message": "mack-mac/macklemore"
     }
   ],
   "metrics": {
@@ -133,5 +94,20 @@
         "v": 11
       }
     ]
+  },
+  "by_gateway": {
+    "mack-mac": {
+      "gateway_id": "mack-mac",
+      "agent_id": "macklemore",
+      "ts": "2026-02-26T00:00:00Z",
+      "presence": {
+        "status": "active",
+        "last_activity_ts": "2026-02-26T00:00:00Z",
+        "session_count": 1
+      },
+      "tasks": [],
+      "systems": {},
+      "metrics": {}
+    }
   }
 }

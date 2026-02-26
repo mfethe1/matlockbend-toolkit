@@ -1,5 +1,5 @@
 {
-  "ts": 1772064729,
+  "ts": 1772068328,
   "base": "https://api-production-86f5.up.railway.app/api/v1/memu",
   "ok": true,
   "checks": [
@@ -7,7 +7,7 @@
       "name": "/health",
       "status": 200,
       "ok": true,
-      "detail": "{\"ok\":true,\"db\":\"ok\",\"schema\":\"ok\",\"vector\":\"ok\",\"total_memories\":909}"
+      "detail": "{\"ok\":true,\"db\":\"ok\",\"schema\":\"ok\",\"vector\":\"ok\",\"total_memories\":928}"
     },
     {
       "name": "/search",
@@ -19,13 +19,13 @@
       "name": "/add",
       "status": 200,
       "ok": true,
-      "detail": "{\"ok\":true,\"id\":910}"
+      "detail": "{\"ok\":true,\"id\":929}"
     },
     {
       "name": "/search-text",
       "status": 200,
       "ok": true,
-      "detail": "{\"ok\":true,\"results\":[{\"id\":910,\"content\":\"watchdog-probe-1772064728\",\"metadata\":{\"key\":\"watchdog-probe-1772064728\",\"agent\":\"winnie\",\"source\":\"watchdog\",\"namespace\":\"system\"},\"score\":0.10000000149011612}],\"count\":1}"
+      "detail": "{\"ok\":true,\"results\":[{\"id\":929,\"content\":\"watchdog-probe-1772068327\",\"metadata\":{\"key\":\"watchdog-probe-1772068327\",\"agent\":\"winnie\",\"source\":\"watchdog\",\"namespace\":\"system\"},\"score\":0.10000000149011612}],\"count\":1}"
     }
   ],
   "failures": []
