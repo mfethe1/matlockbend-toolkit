@@ -143,11 +143,14 @@ def main() -> None:
     required_sends_per_day_7d_clear = (len(overdue) / target_clear_days) if overdue else 0.0
     required_sends_per_day_48h_clear = (len(overdue) / 2.0) if overdue else 0.0
     required_sends_next_24h_48h_clear = math.ceil(required_sends_per_day_48h_clear) if overdue else 0
+    required_sends_next_12h_48h_clear = math.ceil(len(overdue) / 4.0) if overdue else 0
     required_sends_next_6h_48h_clear = math.ceil(len(overdue) / 8.0) if overdue else 0
+    sends_last_12h = sum(1 for r in rows if (now - r['sent_at']) <= timedelta(hours=12))
     sends_last_6h = sum(1 for r in rows if (now - r['sent_at']) <= timedelta(hours=6))
     send_velocity_delta_24h = sends_last_24h - sends_prev_24h
     send_velocity_ratio_24h = (sends_last_24h / sends_prev_24h) if sends_prev_24h > 0 else (1.0 if sends_last_24h > 0 else 0.0)
     capacity_gap_sends_next_24h = max(required_sends_next_24h_48h_clear - sends_last_24h, 0)
+    capacity_gap_sends_next_12h = max(required_sends_next_12h_48h_clear - sends_last_12h, 0)
     capacity_gap_sends_next_6h = max(required_sends_next_6h_48h_clear - sends_last_6h, 0)
     capacity_gap_sends_per_day = max(required_sends_per_day_7d_clear - avg_sends_per_day_7d, 0.0)
     capacity_gap_sends_per_day_48h = max(required_sends_per_day_48h_clear - avg_sends_per_day_7d, 0.0)
@@ -220,6 +223,7 @@ def main() -> None:
         'required_followups_per_hour_weighted_24h_clear': round(required_followups_per_hour_weighted, 2),
         'required_followups_per_hour_weighted_48h_clear': round(required_followups_per_hour_weighted_48h_clear, 2),
         'sends_last_6h': sends_last_6h,
+        'sends_last_12h': sends_last_12h,
         'sends_last_24h': sends_last_24h,
         'sends_prev_24h': sends_prev_24h,
         'send_velocity_delta_24h': send_velocity_delta_24h,
@@ -230,8 +234,10 @@ def main() -> None:
         'required_sends_per_day_7d_clear': round(required_sends_per_day_7d_clear, 2),
         'required_sends_per_day_48h_clear': round(required_sends_per_day_48h_clear, 2),
         'required_sends_next_24h_48h_clear': required_sends_next_24h_48h_clear,
+        'required_sends_next_12h_48h_clear': required_sends_next_12h_48h_clear,
         'required_sends_next_6h_48h_clear': required_sends_next_6h_48h_clear,
         'capacity_gap_sends_next_24h': capacity_gap_sends_next_24h,
+        'capacity_gap_sends_next_12h': capacity_gap_sends_next_12h,
         'capacity_gap_sends_next_6h': capacity_gap_sends_next_6h,
         'capacity_gap_sends_per_day': round(capacity_gap_sends_per_day, 2),
         'capacity_gap_sends_per_day_48h': round(capacity_gap_sends_per_day_48h, 2),
@@ -267,6 +273,7 @@ def main() -> None:
     print(f'required_followups_per_hour_weighted_24h_clear={required_followups_per_hour_weighted:.2f}')
     print(f'required_followups_per_hour_weighted_48h_clear={required_followups_per_hour_weighted_48h_clear:.2f}')
     print(f'sends_last_6h={sends_last_6h}')
+    print(f'sends_last_12h={sends_last_12h}')
     print(f'sends_last_24h={sends_last_24h}')
     print(f'sends_prev_24h={sends_prev_24h}')
     print(f'send_velocity_delta_24h={send_velocity_delta_24h}')
@@ -277,8 +284,10 @@ def main() -> None:
     print(f'required_sends_per_day_7d_clear={required_sends_per_day_7d_clear:.2f}')
     print(f'required_sends_per_day_48h_clear={required_sends_per_day_48h_clear:.2f}')
     print(f'required_sends_next_24h_48h_clear={required_sends_next_24h_48h_clear}')
+    print(f'required_sends_next_12h_48h_clear={required_sends_next_12h_48h_clear}')
     print(f'required_sends_next_6h_48h_clear={required_sends_next_6h_48h_clear}')
     print(f'capacity_gap_sends_next_24h={capacity_gap_sends_next_24h}')
+    print(f'capacity_gap_sends_next_12h={capacity_gap_sends_next_12h}')
     print(f'capacity_gap_sends_next_6h={capacity_gap_sends_next_6h}')
     print(f'capacity_gap_sends_per_day={capacity_gap_sends_per_day:.2f}')
     print(f'capacity_gap_sends_per_day_48h={capacity_gap_sends_per_day_48h:.2f}')

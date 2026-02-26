@@ -37,6 +37,7 @@
 - [x] 2026-02-25: Consumed `state_changed` in a Macklemore CI-loop formatter via `self_improvement/scripts/ci_loop_summary.py`; unchanged healthy loops now emit `NO_UPDATE` automatically.
 - [x] 2026-02-26: Outreach analytics upgrade — added day-over-day send velocity telemetry (`sends_prev_24h`, `send_velocity_delta_24h`, `send_velocity_ratio_24h`) in `outreach/followup_schedule_check.py` and wired regression penalties/reporting into `outreach/ops_scorecard.py`.
 - [x] 2026-02-26: Outreach cadence-freeze detection upgrade — added `send_cadence_gap_max_hours_7d` in `outreach/followup_schedule_check.py` and integrated penalty/input reporting in `outreach/ops_scorecard.py` to catch long intra-week send gaps.
+- [x] 2026-02-26: Outreach pacing granularity upgrade — added 12h recovery telemetry (`sends_last_12h`, `required_sends_next_12h_48h_clear`, `capacity_gap_sends_next_12h`) in `outreach/followup_schedule_check.py` and integrated 12h gap penalty/reporting in `outreach/ops_scorecard.py`.
 
 - [x] 2026-02-24: Added fallback delivery-recovery evidence samples (when run-id missing) in `agents/macklemore/scripts/cron_health_check.sh` so warning-only states include actionable log lines.
 - [x] 2026-02-24: Added embedded API rate-limit signal tracking + warn/error thresholds in `agents/macklemore/scripts/cron_health_check.sh` to surface provider saturation before cron hard-fails.
