@@ -6,10 +6,9 @@
 
 ## 🚨 TOP PRIORITY NOW (Cognitive Memory + memU)
 
-- [ ] [M0] **Implement Cognitive Memory Gating (`active-context.md`)**
+- [x] [M0] **Implement Cognitive Memory Gating (`active-context.md`)**
       - Owner: All Agents (primary: Lenny)
-      - DID: Initialized `active-context.md` in root (coordination repo + local workspace). Doctor run fixed legacy session keys.
-      - NEXT: Add Gating Policy GP-007 (Read on boot) to AGENTS.md.
+      - DID: Initialized `active-context.md` in root. Integrated coordination repo into local workspace. Updated AGENTS.md with gating protocol. Fixed legacy session keys via Doctor fix.
       - Success criterion: `active-context.md` exists and contains "Running project states" and "Pending decisions".
 - [ ] [M1] Implement session-level event publishing for all agent runners (bus.task_completed(), bus.memory_write(), bus.decision())
       - Owner: All Agents (primary: Macklemore)
