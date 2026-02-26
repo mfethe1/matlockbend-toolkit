@@ -1,0 +1,27 @@
+
+[1m[46m RUN [49m[22m [36mv4.0.18 [39m[90m/Users/mfethe/openclaw-shared/workspace[39m
+
+ [32m✓[39m buildbid/tests/integration/upload-api.test.ts[2m > [22mUpload API — Authentication Guards[2m > [22mreturns 401 without auth token[32m 238[2mms[22m[39m
+ [32m✓[39m bidcraft/tests/integration/upload-api.test.ts[2m > [22mUpload API — Authentication Guards[2m > [22mreturns 401 without auth token[32m 146[2mms[22m[39m
+ [32m✓[39m bidcraft/tests/integration/upload-api.test.ts[2m > [22mUpload API — Authentication Guards[2m > [22mreturns 401 with a malformed token[32m 105[2mms[22m[39m
+ [32m✓[39m bidcraft/tests/integration/upload-api.test.ts[2m > [22mUpload API — Authentication Guards[2m > [22mreturns JSON error body on 401[32m 53[2mms[22m[39m
+ [2m[90m↓[39m[22m bidcraft/tests/integration/upload-api.test.ts[2m > [22mUpload API — File Validation[2m > [22mreturns 400 when no file is provided
+ [2m[90m↓[39m[22m bidcraft/tests/integration/upload-api.test.ts[2m > [22mUpload API — File Validation[2m > [22maccepts PDF files and returns estimateId
+ [2m[90m↓[39m[22m bidcraft/tests/integration/upload-api.test.ts[2m > [22mUpload API — File Validation[2m > [22mrejects executable file upload
+ [2m[90m↓[39m[22m bidcraft/tests/integration/upload-api.test.ts[2m > [22mUpload API — Response Schema[2m > [22mresponse includes estimateId, status fields
+ [2m[90m↓[39m[22m bidcraft/tests/integration/upload-api.test.ts[2m > [22mUpload API — Supabase DB Persistence[2m > [22mestimate is persisted to DB after upload
+ [2m[90m↓[39m[22m bidcraft/tests/integration/upload-api.test.ts[2m > [22mUpload API — Supabase DB Persistence[2m > [22mupload_events table is updated
+ [32m✓[39m buildbid/tests/integration/upload-api.test.ts[2m > [22mUpload API — Authentication Guards[2m > [22mreturns 401 with a malformed token[32m 110[2mms[22m[39m
+ [32m✓[39m buildbid/tests/integration/upload-api.test.ts[2m > [22mUpload API — Authentication Guards[2m > [22mreturns JSON error body on 401[32m 50[2mms[22m[39m
+ [2m[90m↓[39m[22m buildbid/tests/integration/upload-api.test.ts[2m > [22mUpload API — File Validation[2m > [22mreturns 400 when no file is provided
+ [2m[90m↓[39m[22m buildbid/tests/integration/upload-api.test.ts[2m > [22mUpload API — File Validation[2m > [22maccepts PDF files and returns estimateId
+ [2m[90m↓[39m[22m buildbid/tests/integration/upload-api.test.ts[2m > [22mUpload API — File Validation[2m > [22mrejects executable file upload
+ [2m[90m↓[39m[22m buildbid/tests/integration/upload-api.test.ts[2m > [22mUpload API — Response Schema[2m > [22mresponse includes estimateId, status fields
+ [2m[90m↓[39m[22m buildbid/tests/integration/upload-api.test.ts[2m > [22mUpload API — Supabase DB Persistence[2m > [22mestimate is persisted to DB after upload
+ [2m[90m↓[39m[22m buildbid/tests/integration/upload-api.test.ts[2m > [22mUpload API — Supabase DB Persistence[2m > [22mupload_events table is updated
+
+[2m Test Files [22m [1m[32m2 passed[39m[22m[90m (2)[39m
+[2m      Tests [22m [1m[32m6 passed[39m[22m[2m | [22m[33m12 skipped[39m[90m (18)[39m
+[2m   Start at [22m 08:44:10
+[2m   Duration [22m 511ms[2m (transform 38ms, setup 0ms, import 67ms, tests 704ms, environment 0ms)[22m
+

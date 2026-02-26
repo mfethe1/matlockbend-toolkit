@@ -2,16 +2,16 @@
   "base": "https://api-production-86f5.up.railway.app/api/v1/memu",
   "key_source": "railway:variables:api",
   "key_preview": "memu...pcCc",
-  "add_verify_interval_seconds": 1800,
+  "add_verify_interval_seconds": 0,
   "add_verify_skipped": false,
   "health": {
     "public": {
       "code": 200,
-      "snippet": "{\"ok\":true,\"db\":\"ok\",\"schema\":\"ok\",\"vector\":\"ok\",\"total_memories\":953}"
+      "snippet": "{\"ok\":true,\"db\":\"ok\",\"schema\":\"ok\",\"vector\":\"ok\",\"total_memories\":955}"
     },
     "with_key": {
       "code": 200,
-      "snippet": "{\"ok\":true,\"db\":\"ok\",\"schema\":\"ok\",\"vector\":\"ok\",\"total_memories\":953}"
+      "snippet": "{\"ok\":true,\"db\":\"ok\",\"schema\":\"ok\",\"vector\":\"ok\",\"total_memories\":955}"
     }
   },
   "health_auth_ok": true,
@@ -61,7 +61,7 @@
       "mode": "json",
       "attempts": 1,
       "code": 200,
-      "snippet": "{\"ok\":true,\"id\":954}",
+      "snippet": "{\"ok\":true,\"id\":956}",
       "rate_limited": false
     },
     {
@@ -70,7 +70,7 @@
       "mode": "json",
       "attempts": 1,
       "code": 200,
-      "snippet": "{\"ok\":true,\"results\":[{\"id\":954,\"content\":\"memu_auth_diagnostics healthcheck diag-43015b613b\",\"metadata\":{\"agent\":\"rosie\",\"source\":\"tools/memu_auth_diagnostics.py\",\"expires\":null,\"confidence\":\"high\",\"diag_nonce\":\"diag-43015b613b\",\"supersede",
+      "snippet": "{\"ok\":true,\"results\":[{\"id\":956,\"content\":\"memu_auth_diagnostics healthcheck diag-a93567b7e0\",\"metadata\":{\"agent\":\"rosie\",\"source\":\"tools/memu_auth_diagnostics.py\",\"expires\":null,\"confidence\":\"high\",\"diag_nonce\":\"diag-a93567b7e0\",\"supersede",
       "rate_limited": false
     }
   ],

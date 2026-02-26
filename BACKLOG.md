@@ -960,3 +960,94 @@ Execution rule maintained: no task moves to done without commit + test output + 
     - `buildbid/artifacts/qa/2026-02-26T02-05-35-oauth-live-matrix-unblock/{summary.json,pass-fail-matrix.md}`
   - NEXT ACTION: debug `scripts/bootstrap-auth-state.ts` timeout (post-login wait condition), then rerun `npm run qa:oauth-auth-smoke` until `auth-bootstrap` + `auth-live-matrix` are green.
   - BLOCKER: callback loopback regression is cleared; remaining blocker is live auth flow instability (`bootstrap-auth-state` timeout leading to live matrix failure).
+
+## BuildBid backlog hourly dispatcher immediate execution (2026-02-25 22:07 ET)
+- **Macklemore lane (infra/backend, P0):** OAuth/auth reliability bootstrap-timeout diagnostics shipped immediately (highest-leverage unblocked slice after callback canonicalization recovery).
+  - STATUS: in_progress
+  - COMMIT: `ca36560`
+  - COMMANDS:
+    - `npm run qa:oauth-auth-smoke`
+  - TEST OUTPUT:
+    - oauth smoke summary (`buildbid/artifacts/qa/2026-02-26T03-07-01-oauth-live-matrix-unblock/summary.json`): header probes PASS=3 FAIL=0; suites PASS=2 FAIL=2.
+    - `auth-bootstrap` now fails with explicit redirect evidence: Playwright reaches Google OAuth identifier URL and times out waiting for app callback.
+    - `auth-live-matrix` remains FAIL while bootstrap cannot produce storage state.
+  - EVIDENCE:
+    - `buildbid/scripts/bootstrap-auth-state.ts` (adds failure diagnostics + screenshot capture)
+    - `buildbid/artifacts/qa/2026-02-26T03-07-01-oauth-live-matrix-unblock/commands-auth-bootstrap.log`
+    - `buildbid/artifacts/qa/auth-bootstrap-debug/bootstrap-failure.png`
+    - `buildbid/artifacts/qa/2026-02-26T03-07-01-oauth-live-matrix-unblock/pass-fail-matrix.md`
+  - NEXT ACTION: pivot bootstrap to cookie-first path (`TEST_SESSION_COOKIE`) and treat interactive Google redirect as expected non-automatable in headless cron; rerun `npm run qa:oauth-auth-smoke` targeting PASS for `auth-live-matrix`.
+  - BLOCKER: cron lane currently has no valid `TEST_SESSION_COOKIE`, and credential-form bootstrap cannot complete because login flow redirects to Google-hosted OAuth challenge.
+
+## BuildBid 2h Backlog Pull + Fanout (2026-02-25 22:35 ET)
+- **Macklemore lane (infra/backend, P0):** OAuth/Auth reliability hardening (cookie-first bootstrap + auth-live-matrix stabilization).
+  - STATUS: in_progress
+  - FANOUT: `buildbid-mack-auth-bootstrap-cookie-path-2026-02-25-2235` (model `openai-codex/gpt-5.3-codex-spark`), runId `bb495671-ec7e-4306-8560-94e7f97e7588`.
+  - REQUIRED RETURN: commit/no-code-change + focused tests + artifact path `buildbid/artifacts/qa/<timestamp>-oauth-bootstrap-cookie-path/` + blocker state.
+
+- **Winnie lane (product/frontend, P1):** Trade partitioning auto-bid package builder + outreach packet assembly v1 (pass8 smallest shippable slice).
+  - STATUS: done (2026-02-25 22:40 ET)
+  - FANOUT: `buildbid-winnie-trade-package-v1-pass8-2026-02-25-2235` (model `openai-codex/gpt-5.3-codex-spark`), runId `62fb05bc-af15-4984-bae9-8b71c9f88790`.
+  - NEXT ACTION: wire assembled packet outputs (`scopeSummaryMarkdown`, `lineItemsCsv`, `outreachEmailDraft`) into persisted export/download actions and outreach send pipeline.
+  - BLOCKER: no backend export/send endpoint yet for packet artifacts (frontend currently assembles in-memory callback payload only).
+  - EVIDENCE: commit `801b38e`; `buildbid/src/lib/trade-package-builder.ts`; `buildbid/src/components/trade-packages-view.tsx`; `buildbid/tests/trade-package-builder.test.ts`; `buildbid/tests/trade-packages-view.component.test.ts`; artifact `buildbid/artifacts/qa/2026-02-25T22-40-08-trade-package-v1-pass8/` (`01-vitest-trade-package-v1.log`, `summary.md`).
+
+- **Rosie lane (research/growth flows, P1):** OAuth callback recovery deploy-readiness evidence pack (pass8, non-duplicate of Mack ownership).
+  - STATUS: in_progress
+  - FANOUT: `buildbid-rosie-oauth-go-no-go-pass8-2026-02-25-2235` (model `openai-codex/gpt-5.3-codex-spark`), runId `3157f968-13b1-4797-9dae-fd6e479774c9`.
+  - REQUIRED RETURN: commit/no-code-change + probes/checklist + artifact path `buildbid/artifacts/qa/<timestamp>-oauth-deploy-readiness-pass8/` + explicit go/no-go.
+
+- **Lenny lane (QA/safety, P0):** 4-hour pressure-test automation -> memU + auto-ticketing (cycle12 hardening).
+  - STATUS: in_progress
+  - FANOUT: `buildbid-lenny-pressure-pack-cycle12-2026-02-25-2235` (model `openai-codex/gpt-5.3-codex-spark`), runId `c02a0304-1b43-4764-987d-21ee345c0eab`.
+  - REQUIRED RETURN: commit hash + scheduler/tests + memU/ticket evidence + artifact path `buildbid/artifacts/qa/<timestamp>-pressure-pack-cycle12/`.
+
+Execution rule maintained: no task moves to done without commit + test output + evidence artifact paths; ownership remains lane-unique.
+
+## BuildBid 2h Backlog Pull + Fanout Retry (2026-02-25 22:38 ET)
+- Initial 22:35 spark fanout encountered provider rate-limit failures across all four lanes; retry launched immediately with fallback model `openai-codex/gpt-5.3-codex` to preserve cadence.
+
+- **Macklemore lane (infra/backend, P0):** OAuth/Auth reliability hardening (cookie-first bootstrap + auth-live-matrix stabilization).
+  - STATUS: done (code shipped; live-cookie validity still external)
+  - FANOUT RETRY: `buildbid-mack-auth-bootstrap-cookie-path-retry1-2026-02-25-2238`, runId `9aa52659-3059-46c9-a20a-99bf67874975`.
+  - NEXT ACTION: rerun `npm run qa:oauth-auth-smoke` with a valid production `TEST_SESSION_COOKIE` (or valid local auth creds) to close live matrix green.
+  - BLOCKER: no valid live auth cookie/credential in this runner; cookie-first path is deterministic but cannot prove dashboard redirect with fixture cookie.
+  - EVIDENCE: commit `793a004`; `buildbid/scripts/bootstrap-auth-state.ts` (cookie-first bootstrap path), `buildbid/scripts/oauth-auth-smoke.ts` (bootstrap/live env wiring), `buildbid/tests/e2e/11-auth-live.spec.ts` (storage-state existence gate); artifacts `buildbid/artifacts/qa/2026-02-25T22-40-05-oauth-bootstrap-cookie-path/{01-vitest-oauth-loopback.log,02-playwright-auth-live-storage-gate.log,03-bootstrap-cookie-first.log,04-playwright-auth-live-cookie-path.log}`.
+
+- **Winnie lane (product/frontend, P1):** Trade partitioning auto-bid package builder + outreach packet assembly v1 (pass8 smallest shippable slice).
+  - STATUS: done
+  - FANOUT RETRY: `buildbid-winnie-trade-package-v1-pass8-retry1-2026-02-25-2238`, runId `226bb280-b7b5-403d-8f31-b466d172877c`.
+  - NEXT ACTION: connect assembled packet payload to export/download endpoints and outbound invite send action.
+  - BLOCKER: packet output currently in-memory callback only; no persisted packet API/DB row yet.
+  - EVIDENCE: commit `801b38e`; `buildbid/src/lib/trade-package-builder.ts`; `buildbid/src/components/trade-packages-view.tsx`; `buildbid/tests/trade-package-builder.test.ts`; `buildbid/tests/trade-packages-view.component.test.ts`; `buildbid/artifacts/qa/2026-02-25T22-40-08-trade-package-v1-pass8/{01-vitest-trade-package-v1.log,summary.md}`.
+
+- **Rosie lane (research/growth flows, P1):** OAuth callback recovery deploy-readiness evidence pack (pass8, non-duplicate of Mack ownership).
+  - STATUS: done
+  - FANOUT RETRY: `buildbid-rosie-oauth-go-no-go-pass8-retry1-2026-02-25-2238`, runId `108769a6-5a92-4121-b6b8-756bdc1f5e5d`.
+  - NEXT ACTION: treat OAuth callback recovery as release **NO-GO** until cookie-first authenticated smoke path is wired and `auth-bootstrap` + `auth-live-matrix` are both green in `npm run qa:oauth-auth-smoke`.
+  - BLOCKER: headless credential bootstrap still times out on Google-hosted interactive OAuth challenge (`scripts/bootstrap-auth-state.ts`), preventing live auth gate closure without valid `TEST_SESSION_COOKIE` path.
+  - EVIDENCE: `buildbid/artifacts/qa/2026-02-26T03-39-17Z-oauth-deploy-readiness-pass8/{00-metadata.txt,01-loopback-gate.txt,02-auth-unit-suite.txt,03-playwright-auth-regression.txt,04-oauth-auth-smoke.txt,05-go-no-go.md}`; smoke summary at `buildbid/artifacts/qa/2026-02-26T03-39-41-oauth-live-matrix-unblock/{summary.json,pass-fail-matrix.md,commands-auth-bootstrap.log}`; decision: **NO-GO**.
+
+- **Lenny lane (QA/safety, P0):** 4-hour pressure-test automation -> memU + auto-ticketing (cycle12 hardening).
+  - STATUS: done
+  - FANOUT RETRY: `buildbid-lenny-pressure-pack-cycle12-retry1-2026-02-25-2238`, runId `4b3216ae-78f2-42a0-9386-5b8239942dc0`.
+  - NEXT ACTION: switch runner env from diagnostic dummy key to valid `MEMU_API_KEY` and execute full 12-cycle unattended burn (`PRESSURE_PACK_MAX_CYCLES=12`) to close with successful memU writes.
+  - BLOCKER: current cron lane lacks valid memU auth secret, so memU attempts return 401 (`upsert` then `add`) even though ticket upserts succeed.
+  - EVIDENCE: commit `b0affbe`; `buildbid/scripts/run-pressure-pack-cycle12.ts`; `buildbid/artifacts/qa/2026-02-26T03-41-52-pressure-pack-cycle12/{summary.json,memu-attempts.json,ticket-upserts.json,scheduler-run.log,commands-executed.log}`; `buildbid/artifacts/qa/pressure-pack-cycle12-{history.jsonl,summary.json}`; test proof `npx vitest run tests/qa/pressure-pack-automation.test.ts` (5/5 pass).
+
+Execution rule maintained: no task moves to done without commit + test output + evidence artifact paths; ownership remains lane-unique.
+
+## BuildBid backlog hourly dispatcher immediate execution (2026-02-25 23:06 ET)
+- **Macklemore lane (infra/backend, P0):** OAuth/Auth reliability hardening (deterministic cookie-first live gate; interactive bootstrap now explicit opt-in only).
+  - STATUS: in_progress
+  - COMMIT: `ba02930`
+  - COMMANDS:
+    - `npm run qa:oauth-auth-smoke`
+  - TEST OUTPUT:
+    - oauth smoke summary (`buildbid/artifacts/qa/2026-02-26T04-06-45-oauth-live-matrix-unblock/summary.json`): header probes PASS=3 FAIL=0; suites PASS=2 FAIL=0 SKIP=1.
+    - `auth-offline` PASS (13/13), `callback-loopback-gate` PASS, `auth-live-matrix` SKIP with explicit reason (missing `TEST_SESSION_COOKIE` and interactive bootstrap opt-in disabled).
+  - EVIDENCE:
+    - `buildbid/scripts/oauth-auth-smoke.ts` (requires `E2E_ALLOW_INTERACTIVE_BOOTSTRAP=1` before using email/password bootstrap path)
+    - `buildbid/artifacts/qa/2026-02-26T04-06-45-oauth-live-matrix-unblock/{summary.json,pass-fail-matrix.md,commands-auth-live-matrix.log}`
+  - NEXT ACTION: provide valid `TEST_SESSION_COOKIE` in runner env and rerun `npm run qa:oauth-auth-smoke` to execute (not skip) `auth-live-matrix`; only close OAuth P0 after live matrix PASS.
+  - BLOCKER: no valid `TEST_SESSION_COOKIE` in this cron runner; without it, live auth stays intentionally skipped to avoid false-red interactive Google bootstrap timeouts.

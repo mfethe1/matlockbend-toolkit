@@ -1,0 +1,96 @@
+Error: Playwright Test did not expect test.describe() to be called here.
+Most common reasons include:
+- You are calling test.describe() in a configuration file.
+- You are calling test.describe() in a file that is imported by the configuration file.
+- You have two different versions of @playwright/test. This usually happens
+  when one of the dependencies in your package.json depends on @playwright/test.
+
+   at bidcraft/tests/auth/callback-regression.spec.ts:7
+
+   5 | import { test, expect } from "@playwright/test";
+   6 |
+>  7 | test.describe("Auth Callback — Regression Matrix", () => {
+     |      ^
+   8 |
+   9 |   // ── No-code states ──────────────────────────────────────────────────────
+  10 |
+    at TestTypeImpl._currentSuite (/Users/mfethe/openclaw-shared/workspace/bidcraft/node_modules/playwright/lib/common/testType.js:75:13)
+    at TestTypeImpl._describe (/Users/mfethe/openclaw-shared/workspace/bidcraft/node_modules/playwright/lib/common/testType.js:115:24)
+    at Function.describe (/Users/mfethe/openclaw-shared/workspace/bidcraft/node_modules/playwright/lib/transform/transform.js:282:12)
+    at Object.<anonymous> (/Users/mfethe/openclaw-shared/workspace/bidcraft/tests/auth/callback-regression.spec.ts:7:6)
+Error: Requiring @playwright/test second time, 
+First:
+Error: 
+
+   at bidcraft/tests/auth/callback-regression.spec.ts:5
+
+  3 |  * Tests every state the /auth/callback route can be in.
+  4 |  */
+> 5 | import { test, expect } from "@playwright/test";
+    | ^
+  6 |
+  7 | test.describe("Auth Callback — Regression Matrix", () => {
+  8 |
+    at Object.<anonymous> (/Users/mfethe/openclaw-shared/workspace/bidcraft/node_modules/playwright/lib/index.js:61:33)
+    at Module._compile (node:internal/modules/cjs/loader:1811:14)
+    at Object.Module._extensions..js (node:internal/modules/cjs/loader:1942:10)
+    at Object.newLoader2 [as .js] (/Users/mfethe/openclaw-shared/workspace/node_modules/playwright/lib/third_party/pirates.js:52:22)
+    at Module.load (node:internal/modules/cjs/loader:1532:32)
+    at Module._load (node:internal/modules/cjs/loader:1334:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)
+    at Module.require (node:internal/modules/cjs/loader:1555:12)
+    at require (node:internal/modules/helpers:152:16)
+    at Object.<anonymous> (/Users/mfethe/openclaw-shared/workspace/bidcraft/node_modules/playwright/test.js:17:13)
+    at Module._compile (node:internal/modules/cjs/loader:1811:14)
+    at Object.Module._extensions..js (node:internal/modules/cjs/loader:1942:10)
+    at Object.newLoader2 [as .js] (/Users/mfethe/openclaw-shared/workspace/node_modules/playwright/lib/third_party/pirates.js:52:22)
+    at Module.load (node:internal/modules/cjs/loader:1532:32)
+    at Module._load (node:internal/modules/cjs/loader:1334:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)
+    at Module.require (node:internal/modules/cjs/loader:1555:12)
+    at require (node:internal/modules/helpers:152:16)
+    at Object.<anonymous> (/Users/mfethe/openclaw-shared/workspace/bidcraft/node_modules/@playwright/test/index.js:17:18)
+    at Module._compile (node:internal/modules/cjs/loader:1811:14)
+    at Object.Module._extensions..js (node:internal/modules/cjs/loader:1942:10)
+    at Object.newLoader2 [as .js] (/Users/mfethe/openclaw-shared/workspace/node_modules/playwright/lib/third_party/pirates.js:52:22)
+    at Module.load (node:internal/modules/cjs/loader:1532:32)
+    at Module._load (node:internal/modules/cjs/loader:1334:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)
+    at Module.require (node:internal/modules/cjs/loader:1555:12)
+    at require (node:internal/modules/helpers:152:16)
+    at Object.<anonymous> (/Users/mfethe/openclaw-shared/workspace/bidcraft/tests/auth/callback-regression.spec.ts:5:1)
+    at Module._compile (node:internal/modules/cjs/loader:1811:14)
+    at Module.newCompile2 (/Users/mfethe/openclaw-shared/workspace/node_modules/playwright/lib/third_party/pirates.js:46:29)
+    at Object.Module._extensions..js (node:internal/modules/cjs/loader:1942:10)
+    at Object.newLoader2 [as .ts] (/Users/mfethe/openclaw-shared/workspace/node_modules/playwright/lib/third_party/pirates.js:52:22)
+    at Module.load (node:internal/modules/cjs/loader:1532:32)
+    at Module._load (node:internal/modules/cjs/loader:1334:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)
+    at Module.require (node:internal/modules/cjs/loader:1555:12)
+    at require (node:internal/modules/helpers:152:16)
+    at requireOrImport (/Users/mfethe/openclaw-shared/workspace/node_modules/playwright/lib/transform/transform.js:225:18)
+    at loadTestFile (/Users/mfethe/openclaw-shared/workspace/node_modules/playwright/lib/common/testLoader.js:58:48)
+    at InProcessLoaderHost.loadTestFile (/Users/mfethe/openclaw-shared/workspace/node_modules/playwright/lib/runner/loaderHost.js:51:20)
+    at loadFileSuites (/Users/mfethe/openclaw-shared/workspace/node_modules/playwright/lib/runner/loadUtils.js:95:25)
+    at Object.setup (/Users/mfethe/openclaw-shared/workspace/node_modules/playwright/lib/runner/tasks.js:243:7)
+    at taskLoop (/Users/mfethe/openclaw-shared/workspace/node_modules/playwright/lib/runner/taskRunner.js:62:11)
+    at TaskRunner.runDeferCleanup (/Users/mfethe/openclaw-shared/workspace/node_modules/playwright/lib/runner/taskRunner.js:78:5)
+    at TaskRunner.run (/Users/mfethe/openclaw-shared/workspace/node_modules/playwright/lib/runner/taskRunner.js:42:33)
+    at runTasks (/Users/mfethe/openclaw-shared/workspace/node_modules/playwright/lib/runner/tasks.js:80:18)
+    at runAllTestsWithConfig (/Users/mfethe/openclaw-shared/workspace/node_modules/playwright/lib/runner/testRunner.js:388:18)
+    at runTests (/Users/mfethe/openclaw-shared/workspace/node_modules/playwright/lib/program.js:242:18)
+    at i.<anonymous> (/Users/mfethe/openclaw-shared/workspace/node_modules/playwright/lib/program.js:70:7)
+
+Second: 
+    at Object.<anonymous> (/Users/mfethe/openclaw-shared/workspace/bidcraft/node_modules/playwright/lib/index.js:61:33)
+    at Object.<anonymous> (/Users/mfethe/openclaw-shared/workspace/bidcraft/node_modules/playwright/test.js:17:13)
+    at Object.<anonymous> (/Users/mfethe/openclaw-shared/workspace/bidcraft/node_modules/@playwright/test/index.js:17:18)
+    at Object.<anonymous> (/Users/mfethe/openclaw-shared/workspace/bidcraft/tests/auth/callback-regression.spec.ts:5:1)
+    at Object.<anonymous> (/Users/mfethe/openclaw-shared/workspace/buildbid/node_modules/playwright/lib/index.js:56:11)
+    at Object.<anonymous> (/Users/mfethe/openclaw-shared/workspace/buildbid/node_modules/playwright/test.js:17:13)
+    at Object.<anonymous> (/Users/mfethe/openclaw-shared/workspace/buildbid/node_modules/@playwright/test/index.js:17:18)
+    at Object.<anonymous> (/Users/mfethe/openclaw-shared/workspace/buildbid/tests/auth/callback-regression.spec.ts:5:1)
+Error: No tests found.
+Make sure that arguments are regular expressions matching test files.
+You may need to escape symbols like "$" or "*" and quote the arguments.
+
