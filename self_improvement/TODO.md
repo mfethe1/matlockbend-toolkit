@@ -34,7 +34,7 @@
 - [x] 2026-02-25: Outreach analytics upgrade — added immediate 24h execution-gap telemetry (`sends_last_24h`, `required_sends_next_24h_48h_clear`, `capacity_gap_sends_next_24h`) in `outreach/followup_schedule_check.py` and wired penalty/input reporting in `outreach/ops_scorecard.py`.
 - [x] 2026-02-25: Outreach analytics execution upgrade — added `recovery_pace_ratio_24h` + `recovery_mode` telemetry in `outreach/followup_schedule_check.py` and wired penalties/input reporting into `outreach/ops_scorecard.py` for clearer stalled-vs-lagging recovery detection.
 - [x] 2026-02-25: Outreach analytics micro-SLA upgrade — added 6h recovery pacing telemetry (`sends_last_6h`, `required_sends_next_6h_48h_clear`, `capacity_gap_sends_next_6h`) in `outreach/followup_schedule_check.py` and integrated acute-stall penalty/input reporting in `outreach/ops_scorecard.py`.
-- [ ] NEXT (2026-02-25): Consume `state_changed` in the Macklemore continuous-improvement cron formatter so unchanged loop signals return `NO_UPDATE` automatically.
+- [x] 2026-02-25: Consumed `state_changed` in a Macklemore CI-loop formatter via `self_improvement/scripts/ci_loop_summary.py`; unchanged healthy loops now emit `NO_UPDATE` automatically.
 
 - [x] 2026-02-24: Added fallback delivery-recovery evidence samples (when run-id missing) in `agents/macklemore/scripts/cron_health_check.sh` so warning-only states include actionable log lines.
 - [x] 2026-02-24: Added embedded API rate-limit signal tracking + warn/error thresholds in `agents/macklemore/scripts/cron_health_check.sh` to surface provider saturation before cron hard-fails.

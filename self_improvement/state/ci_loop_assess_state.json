@@ -3,6 +3,6 @@
     "error_jobs": 0,
     "error_names": [],
     "redundancy_flag": true,
-    "fanout_snapshot_headers": 11
+    "fanout_snapshot_headers": 13
   }
 }

@@ -250,7 +250,7 @@ NOTE: Stale auto-generated Feb 13 block archived to BACKLOG_STALE_2026-02-13.md
 - **Task:** Remediate backup integrity drill failure (`Missing env BACKUP_PASSPHRASE`) (OWNER: Macklemore)
   - STATUS: pending
   - NEXT ACTION: restore/export `BACKUP_PASSPHRASE` in cron runtime (or set `--passphrase-env` to the correct secret env), rerun `scripts/backup_integrity_drill.py`, and capture mismatch counts artifact.
-  - BLOCKER: latest 2026-02-25 06:25 ET drill failed at startup with `RuntimeError: Missing env BACKUP_PASSPHRASE`, so decrypt/manifest/checksum validation did not execute.
+  - BLOCKER: latest 2026-02-25 18:25 ET drill failed at startup with `RuntimeError: Missing env BACKUP_PASSPHRASE`, so decrypt/manifest/checksum validation did not execute.
 
 ## Self-Improvement Pipeline Expansion (2026-02-24)
 - **Task:** Maintain learnings directory (`LEARNINGS.md`, `ERRORS.md`, `FEATURE_REQUESTS.md`) with structured entries and supersession tags (OWNER: Team)
@@ -855,3 +855,45 @@ Execution rule maintained: no task moves to done without commit + test output + 
     - `fumemory/README.md` (canonical header policy + response contract)
   - NEXT ACTION: watch next 24h diagnostics/guard runs for `compatibility_drift` transitions only; escalate only on state change.
   - BLOCKER: none.
+
+## BuildBid 2h Backlog Pull + Fanout (2026-02-25 18:35 ET)
+- **Macklemore lane (infra/backend, P0/P1):** OAuth/auth reliability + callback host canonicalization deploy pack (pass8 highest-value unblocked slice).
+  - STATUS: in_progress
+  - FANOUT: `buildbid-mack-oauth-canonicalization-deploy-pack-2026-02-25-1835` (model `openai-codex/gpt-5.3-codex-spark`), runId `39002585-f684-4d9a-9071-6959969d5964`.
+  - REQUIRED RETURN: commit/no-code-change + focused tests/probes + artifact path `buildbid/artifacts/qa/<timestamp>-oauth-canonicalization-deploy-pack-pass8/` + explicit blocker state.
+
+- **Winnie lane (product/frontend, P1):** Trade partitioning auto-bid package builder + outreach packet assembly v1 (pass6 smallest shippable slice).
+  - STATUS: in_progress
+  - FANOUT: `buildbid-winnie-trade-package-v1-pass6-2026-02-25-1835` (model `openai-codex/gpt-5.3-codex-spark`), runId `2085d0d3-96a3-4cd0-994e-f0107217d439`.
+  - REQUIRED RETURN: commit hash + focused tests + artifact path `buildbid/artifacts/qa/<timestamp>-trade-package-v1-pass6/` + remaining gap list.
+
+- **Rosie lane (research/growth flows, P1):** OAuth callback recovery deploy-readiness evidence pack (pass6, non-duplicate of Mack ownership).
+  - STATUS: in_progress
+  - FANOUT: `buildbid-rosie-oauth-deploy-readiness-pass6-2026-02-25-1835` (model `openai-codex/gpt-5.3-codex-spark`), runId `6a962a91-9128-4a8e-8c16-69aee896b419`.
+  - REQUIRED RETURN: commit/no-code-change proof + probes/checklist + artifact path `buildbid/artifacts/qa/<timestamp>-oauth-deploy-readiness-pass6/` + explicit go/no-go.
+
+- **Lenny lane (QA/safety, P0):** 4-hour pressure-test automation -> memU + auto-ticketing (cycle10 hardening).
+  - STATUS: in_progress
+  - FANOUT: `buildbid-lenny-pressure-pack-cycle10-2026-02-25-1835` (model `openai-codex/gpt-5.3-codex-spark`), runId `ed58fa8a-687e-4acf-a595-e70e9202eb75`.
+  - REQUIRED RETURN: commit hash + scheduler/tests + memU/ticket evidence + artifact path `buildbid/artifacts/qa/<timestamp>-pressure-pack-cycle10/`.
+
+Execution rule maintained: no task moves to done without commit + test output + evidence artifact paths; ownership remains lane-unique.
+
+## BuildBid backlog hourly dispatcher immediate execution (2026-02-25 19:07 ET)
+- **Macklemore lane (infra/backend, P0):** OAuth/auth reliability + callback host canonicalization deploy pack (pass8) executed immediately as highest-leverage unblocked slice.
+  - STATUS: in_progress
+  - COMMIT: no-code-change (baseline `93831dd`)
+  - COMMANDS:
+    - `npm run qa:oauth-loopback-gate`
+    - `npx vitest run tests/oauth-callback-loopback-gate.test.ts --reporter=verbose`
+    - `curl -sS -D buildbid/artifacts/qa/2026-02-26T00-06-59Z-oauth-canonicalization-deploy-pack-pass8/03-callback-headers.txt -o /dev/null https://buildbid.app/auth/callback`
+  - TEST OUTPUT:
+    - loopback hard gate: FAIL (expected blocker signal), `status=307`, `Location=https://0.0.0.0:3000/dashboard`.
+    - vitest: 1 file / 3 tests passed.
+    - callback header probe confirms loopback redirect persists in production callback.
+  - EVIDENCE:
+    - `buildbid/artifacts/qa/2026-02-26T00-06-59Z-oauth-canonicalization-deploy-pack-pass8/01-loopback-gate.log`
+    - `buildbid/artifacts/qa/2026-02-26T00-06-59Z-oauth-canonicalization-deploy-pack-pass8/02-vitest-loopback-gate.log`
+    - `buildbid/artifacts/qa/2026-02-26T00-06-59Z-oauth-canonicalization-deploy-pack-pass8/03-callback-headers.txt`
+  - NEXT ACTION: complete production callback-host canonicalization deployment, then rerun `npm run qa:oauth-auth-smoke` with `E2E_ENABLE_LIVE_AUTH=1` and valid `TEST_SESSION_COOKIE` to close OAuth P0.
+  - BLOCKER: production `/auth/callback` still redirects to loopback host (`0.0.0.0`); cron runner still missing `TEST_SESSION_COOKIE` for live OAuth matrix completion.

@@ -1,4 +1,4 @@
-# Combined Pulse Report — 2026-02-25 17:49
+# Combined Pulse Report — 2026-02-25 18:47
 
 ---
 ## pulse_check
@@ -6,10 +6,18 @@
 ## Disk
 ✅ Root disk at 5%
 ## Memory
-Free pages: 265008
-Memory delta vs last run: -84187 pages
+Free pages: 47245
+Memory delta vs last run: -301950 pages
+⚠️  Severe memory drop (>100000 pages since last run)
+### Top Memory Processes
+- 31389 openclaw-gateway 14.1 3558928
+- 74824 /Applications/Go  2.3 585152
+-   611 /Applications/Te  2.0 502288
+- 32305 /Users/mfethe/.o  1.8 441056
+-   638 /Applications/Go  1.7 419696
+- 70326 opencode          1.6 397472
 ## Git
-Total uncommitted: 29 (agent-owned: 2)
+Total uncommitted: 15 (agent-owned: 2)
 ✅ Git clean enough
 ## EDrive
 ✅ EDrive mounted
