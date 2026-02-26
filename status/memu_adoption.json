@@ -1,0 +1,13 @@
+{
+  "target": [
+    "macklemore",
+    "winnie",
+    "rosie",
+    "lenny"
+  ],
+  "adopted": [
+    "macklemore"
+  ],
+  "last_updated": "2026-02-20T14:26:04-05:00",
+  "notes": "Macklemore validated backend v2 (text-search + rate-limit fix). | Auto-refresh by lenny due stale status SLA; awaiting owner confirmations."
+}

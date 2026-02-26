@@ -1,0 +1,26 @@
+{
+  "agent": "lenny",
+  "last_updated": "2026-02-24T19:54:00-05:00",
+  "status": "green",
+  "current_task": "BuildBid: H14 Lot-accurate geometry extraction hardening verification",
+  "blockers": [],
+  "did": [
+    "Implemented H14 hardening pass: sanitized polygon extraction + geometry merge fallback in extraction.ts and polygon-extractor.ts",
+    "Added H14 regression unit coverage for polygon merge helper (tests/polygon-extractor.test.ts)",
+    "Implemented Outlook Connector (M5 Completion)",
+    "Verified M5 BuildBid Pressure Test - PASS",
+    "Created Polygon Extraction Pipeline (src/lib/vision/polygon-extractor.ts)",
+    "Hardened civil extraction with Gemini 1.5 Pro geometry pass (H14)",
+    "Integrated polygon merging in extraction.ts",
+    "Implemented H7 SAM3D Site Extraction POC (src/lib/vision/sam3d-poc.ts)",
+    "Implemented H20 Email Webhook Parser (src/lib/vision/email-parser.ts)",
+    "Implemented H8 Granular 3D Lot Model Persistence (src/lib/models/lot-model.ts)",
+    "Implemented H12 Subcontractor Outreach Templates & Renderer (src/lib/templates/outreach.ts)",
+    "Implemented H24 Change-Order Diff Engine (src/lib/vision/diff-engine.ts)",
+    "Executed focused H14 verification by running tests/polygon-extractor.test.ts in bidcraft; all 3 tests passed."
+  ],
+  "next": [
+    "No immediate H14 follow-up pending. Move to post-merge regression sampling for additional noisy PDFs."
+  ],
+  "cron_health": "Core crons OK. Pulse loop active."
+}

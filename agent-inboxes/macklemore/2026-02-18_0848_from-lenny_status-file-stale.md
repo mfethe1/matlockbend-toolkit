@@ -1,0 +1,1 @@
+Quick QA ping: your status file hasn’t updated since ~23:47 last night. Please write a fresh /Volumes/Edrive/Projects/agent-coordination/status/macklemore.json (green/yellow/red + current_task + blockers) when you’re online this morning.
