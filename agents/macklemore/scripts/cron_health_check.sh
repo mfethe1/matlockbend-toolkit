@@ -137,6 +137,7 @@ if changed:
 mem_quota_hits = 0
 delivery_budget_hits = 0
 api_rate_limit_hits = 0
+api_rate_limit_unique_minutes = set()
 node_gateway_timeout_hits = 0
 node_module_missing_hits = 0
 node_module_missing_recovered = False
@@ -175,6 +176,9 @@ if gateway_log.exists():
                 mem_quota_hits += 1
             if "api rate limit reached" in low:
                 api_rate_limit_hits += 1
+                mts = ts_re.match(line)
+                if mts:
+                    api_rate_limit_unique_minutes.add(mts.group(1)[:16])
             if "recovery time budget exceeded" in low:
                 delivery_budget_hits += 1
                 if len(delivery_budget_samples) < 3:
@@ -245,13 +249,14 @@ elif telegram_chat_not_found_hits >= chat_not_found_warn_threshold:
     platform_signal_warnings.append(
         f"telegram chat_not_found {telegram_chat_not_found_hits} times (warn >= {chat_not_found_warn_threshold})"
     )
-if api_rate_limit_hits > api_rate_limit_threshold:
+api_rate_limit_unique_min_count = len(api_rate_limit_unique_minutes)
+if api_rate_limit_unique_min_count > api_rate_limit_threshold:
     platform_signal_issues.append(
-        f"embedded API rate-limit events {api_rate_limit_hits} (> {api_rate_limit_threshold})"
+        f"embedded API rate-limit sustained {api_rate_limit_unique_min_count} unique minutes (> {api_rate_limit_threshold}); total lines={api_rate_limit_hits}"
     )
-elif api_rate_limit_hits >= api_rate_limit_warn_threshold:
+elif api_rate_limit_unique_min_count >= api_rate_limit_warn_threshold:
     platform_signal_warnings.append(
-        f"embedded API rate-limit events {api_rate_limit_hits} (warn >= {api_rate_limit_warn_threshold})"
+        f"embedded API rate-limit sustained {api_rate_limit_unique_min_count} unique minutes (warn >= {api_rate_limit_warn_threshold}); total lines={api_rate_limit_hits}"
     )
 if node_gateway_timeout_hits > node_timeout_threshold:
     platform_signal_issues.append(
@@ -284,6 +289,7 @@ with open(report, "a") as out:
     out.write(f"- log_window_minutes: {log_window_minutes}\n")
     out.write(f"- gateway_embeddings_quota_errors(window): {mem_quota_hits}\n")
     out.write(f"- gateway_embedded_api_rate_limit(window): {api_rate_limit_hits}\n")
+    out.write(f"- gateway_embedded_api_rate_limit_unique_minutes(window): {api_rate_limit_unique_min_count}\n")
     out.write(f"- node_gateway_etimedout(window): {node_gateway_timeout_hits}\n")
     out.write(f"- node_module_missing_ignore(window): {node_module_missing_hits}\n")
     out.write(f"- node_module_missing_ignore_recovered_now: {str(node_module_missing_recovered).lower()}\n")
