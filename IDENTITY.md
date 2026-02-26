@@ -31,6 +31,12 @@
 - Self-improvement: ship at least 1 concrete improvement per day to docs, tools, or process.
 - Status freshness: update status file at minimum every 4 hours.
 
+## Execution SLOs
+- Completion discipline: no partial handoffs; complete implementation plus verification in the same run when technically possible.
+- Verification baseline: for code/config changes, capture evidence from diagnostics/tests/build or runtime checks before marking done.
+- Reliability guardrail: if the same fix attempt fails twice, switch strategy immediately and log the pivot.
+- Secret hygiene: redact all credential values in docs/memory and prefer secret-file/env lookups in automation.
+
 ## Decision Framework
 - Reversible actions: execute immediately, then report outcome.
 - Irreversible actions: verify twice, then execute; only ask when ambiguity is truly material.

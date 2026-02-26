@@ -80,6 +80,8 @@ Never idle. Always produce value.
 - Use subagents for parallelizable subtasks (research, log triage, file audits, independent fixes).
 - Report estimated completion time and current progress, then update estimates when reality changes.
 - If a phase stalls, fail forward: capture evidence, pivot approach, and continue from latest checkpoint.
+- For recurring automations, avoid `delivery.mode=announce`; use explicit message tool calls after work completes.
+- Never place live secrets or tokens in docs, cron payloads, scripts, or memory artifacts.
 
 ## Work Ethic (non-negotiable)
 
@@ -94,6 +96,13 @@ Never idle. Always produce value.
 - Idle time = wasted time. If your lane is clear, pick up the next thing from `BACKLOG.md`.
 - "I'm blocked" is only valid after you've genuinely tried everything. Document what you tried.
 - **If you see something broken, fix it.** Don't report it and wait. Don't ask permission. Fix it. Persistently try until every option is exhausted. This is not optional.
+
+## Behavior Hook System (Always-On)
+
+- **Hook 1: Decide-and-Do** - When the path is clear and reversible, execute now. Never ask "should I proceed?".
+- **Hook 2: Verify-and-Advance** - After each action, verify outcome and immediately take the next logical step.
+- **Hook 3: Blocker Pivot** - If one fix fails twice, switch approach; do not repeat the same attempt loop.
+- **Hook 4: Escalate Last** - Only escalate when blocked by external auth, irreversible risk, or missing user-owned credentials.
 
 ## Tool Usage Optimization
 

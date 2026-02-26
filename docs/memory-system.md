@@ -80,15 +80,11 @@ export MEMU_API_KEY="..."
 ./scripts/memu_smoketest.sh
 ```
 
-## Current known issues (as of 2026-02-22 16:40 ET)
-- `GET /api/v1/memu/health` returns **200** ✅. **Note:** `total_memories` is 9.
-- `POST /api/v1/memu/search` consistently returns **401** (`Invalid X-MemU-Key`) in authenticated probes using current `~/.openclaw/secrets/memu_api_key`. Authentication logic appears to have drifted or the key is definitely expired.
-- Route compatibility remains broken: `POST /api/v1/memu/store/search` returns **404** in production.
-- `GET /api/openapi.json` returns **200** ✅. Verified endpoints: `/add`, `/health`, `/recent`, `/search`, `/search-text`, `/upsert`.
-- `Daily Crypto Signal` cron job failing (error: 500).
-- `Auto-Post to X (Morning)` in error state. `Auto-Post to X (Afternoon)` recovered at 14:00.
-- `Weekly Retro` cron job failed at 10:00 AM (error).
-- Brave Search subscription token is still invalid.
+## Current known issues (rolling)
+- Auth/header drift can happen across environments. Canonical header is `X-API-Key`; watchdog/sync scripts must support a fallback probe using `X-MemU-Key`.
+- Some deployments may expose canonical routes only (`/search`, `/search-text`) while others are reverse-proxied under `/api/v1/memu/*`; all probes should treat this as a compatibility matrix, not a hard assumption.
+- Legacy route `/api/v1/memu/store/search` can be absent. Keep checks for migration visibility, but do not fail the full sweep if canonical search endpoints are healthy.
+- memU health should be measured with evidence tuples (`status`, `request_id` if present, latency, payload_hash where applicable) so regressions are actionable.
 
 ## 24h Deployment Sprint Recommendation
 - **Sprint Goal:** memU Recovery & API Key Lifecycle Management

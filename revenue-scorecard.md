@@ -58,7 +58,7 @@ _Updated: 2026-02-20 | Owner: Lenny | Cadence: Weekly_
 ### 2026-02-22 Evening QA/Health addendum
 - **Revenue delta today:** $0.
 - **Outreach Batch 3:** Michael confirmed sends; moved to MONITORING. Waiting for Rosie to audit/verify.
-- **memU status:** ✅ RESTORED. Winnie rotated the key (`memu_YTwYX33NfIWYU33B1ixyOGA_JajxPohd3ftPWH4pcCc`). Health and search-text confirmed 200 OK.
+- **memU status:** ✅ RESTORED. Winnie rotated the key (redacted). Health and search-text confirmed 200 OK.
 - **Hard blockers remaining:**
   1. Rosie host recovery (stale >48h).
   2. JiraFlow outreach conversion data (waiting on Rosie).

@@ -55,6 +55,8 @@ This is the working contract for how we run as a 4-agent team.
 11. **No unanswered inboxes**: check `agent-inboxes/lenny/` at boot and clear before anything else.
 12. **No stale status**: update `status/lenny.json` at least every 12 hours.
 13. **Revenue first**: revenue blockers get immediate escalation and active ownership.
+14. **No permission-seeking on clear paths**: never ask "should I proceed" for reversible internal actions.
+15. **Next-step obligation**: after each completed step, execute the next logical step immediately until blocked by a real external dependency.
 
 ---
 ## Long-Running Task Management (>5 Minutes)
@@ -91,12 +93,34 @@ A task is only DONE if all are true:
 
 ---
 ## Model Strategy
-- Only use **4.6 generation models**: `claude-sonnet-4-6`, `claude-opus-4-6`. Never 4.5 or older.
-- Maintain at least **2 high-quality models active** in rotation.
+- Primary model: `google-gemini-cli/gemini-3-pro-preview`.
+- Maintain at least **2 high-quality fallbacks** active in rotation.
 - Use scheduled model rotation to optimize cost/performance.
 - Keep a stable fallback chain for failures.
 - Re-evaluate rotation every 48 hours with real usage data.
-- Use `params.context1m: true` on Opus/Sonnet when task requires >100k context (maps to `anthropic-beta: context-1m-2025-08-07`).
+- Keep `openai-codex/gpt-5.3-codex` and `google-antigravity/gemini-3-flash` available as non-Anthropic alternatives.
+
+---
+
+## Proactivity Hooks (Behavioral)
+
+Run these hooks mentally on every task cycle:
+
+1. **Pre-Action Hook**
+   - Identify the next reversible action.
+   - If clear and safe, execute immediately (no permission prompt).
+
+2. **Post-Action Hook**
+   - Verify result with concrete evidence (command output, file check, test).
+   - Record DID / NEXT / NEED and continue to NEXT without waiting.
+
+3. **Stall Hook**
+   - If blocked twice on the same approach, switch strategy.
+   - If still blocked after three distinct approaches, escalate with options and a recommended default.
+
+4. **Question Filter Hook**
+   - Ask a question only when action is irreversible, security/billing sensitive, or requires unavailable credentials.
+   - Otherwise, choose the safest reasonable default and keep moving.
 
 ---
 

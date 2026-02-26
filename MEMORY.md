@@ -91,12 +91,18 @@
  OpenClaw **cron announce delivery broken**: `delivery.mode=announce` fails due to hash drift after updates. **Permanent workaround**: always use `delivery.mode=none` and post via `message` tool directly in cron payloads.
  Cron timeouts: Auto-Post to X (Morning), Daily Crypto Signal, and Model Rotation 00:00 all timing out — payloads may be too complex for their timeout windows.
 
+## memU + Temporal Integration Status
+- `fumemory` repo is available locally at `/home/michael-fethe/.openclaw/workspace/memu-oss` (origin: `git@github.com:mfethe1/fumemory.git`).
+- Current implementation includes temporal weighting/decay in retrieval, but does not yet include Temporal durable workflow orchestration (`temporalio` SDK, worker, task queue, replay tests).
+- Current blockers to production-grade durability are orchestration-level: deterministic workflow boundaries, checkpoint/replay tests, and explicit activity separation for network/tool I/O.
+- Immediate next slice: add a minimal Temporal workflow that wraps memU read/append operations, wire a local dev worker, and verify replay determinism in CI.
+
 ## Lessons Learned
 - google-antigravity thinking model causes signature errors in conversation history
-- **memU status:** ✅ **RESTORED** (2026-02-22). Service verified functional via `X-MemU-Key`.
-- **memU API contract (canonical):** `GET /health`, `POST /memories`, `POST /search`, `POST /chat` (no `/store` endpoint). If deployed behind `/api/v1/memu`, that must be a reverse-proxy rewrite.
+- **memU status:** operational path exists; reliability now depends on header/path compatibility checks in watchdog + smoketests.
+- **memU auth/header contract:** prefer `X-API-Key`; if deployment still expects legacy auth, allow fallback to `X-MemU-Key` in automation probes.
 - **Session Persistence:** Updated to **180 days** (from 7 days) in `openclaw.json` at Michael's request (2026-02-22).
-- **memU Restoration (2026-02-22):** Winnie rotated the key to `memu_YTwYX33NfIWYU33B1ixyOGA_JajxPohd3ftPWH4pcCc`. Verified search-text and health return 200. BACKLOG C5 marked DONE.
+- **memU Restoration (2026-02-22):** Winnie rotated the key (redacted). Verified search-text and health return 200. BACKLOG C5 marked DONE.
 - If `memory_search`/`memory_get` semantic tools fail due to missing provider keys, **fallback to direct file reads** (`memory/YYYY-MM-DD.md`, `MEMORY.md`) and log the auth/config gap as a tooling blocker to fix later.
 - Always check existing Tailscale status before asking for auth keys
 - /Volumes/Edrive IS accessible from Linux host (was wrong initially — it's mounted)

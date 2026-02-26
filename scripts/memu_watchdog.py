@@ -37,14 +37,20 @@ def main() -> int:
     p.add_argument("--state", default="/home/michael-fethe/.openclaw/workspace/memory/.memu_watchdog_state.json")
     args = p.parse_args()
 
-    headers = {"X-MemU-Key": args.api_key}
+    primary_headers = {"X-API-Key": args.api_key}
+    fallback_headers = {"X-MemU-Key": args.api_key}
 
     checks = [
         ("root_health", "GET", f"{args.base_url}/health", None),
         ("memu_health", "GET", f"{args.base_url}/api/v1/memu/health", None),
         ("memu_search", "POST", f"{args.base_url}/api/v1/memu/search", {"query": "health-check", "limit": 1}),
         ("memu_add", "POST", f"{args.base_url}/api/v1/memu/add", {"content": f"watchdog ping {int(time.time())}", "memory_type": "fact", "agent_id": "watchdog", "confidence": 0.7}),
-        ("memu_search_text", "POST", f"{args.base_url}/api/v1/memu/search-text", {"query": "health-check", "limit": 1}),
+        (
+            "memu_search_text",
+            "POST",
+            f"{args.base_url}/api/v1/memu/search-text?query=health-check&limit=1",
+            None,
+        ),
     ]
 
     failures: list[str] = []
@@ -52,7 +58,12 @@ def main() -> int:
 
     for name, method, url, body in checks:
         try:
-            status, payload = http_json(url, headers, method=method, body=body)
+            try:
+                status, payload = http_json(url, primary_headers, method=method, body=body)
+            except urllib.error.HTTPError as e:
+                if e.code != 401:
+                    raise
+                status, payload = http_json(url, fallback_headers, method=method, body=body)
             ok = 200 <= status < 300
             if not ok:
                 failures.append(f"{name}: HTTP {status}")

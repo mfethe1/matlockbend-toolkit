@@ -14,7 +14,7 @@
 - [ ] Revenue scorecard — any new data to update?
 - [ ] Status files — anyone stale (>12h)? If stuck → intervene directly, don't just report
 - [ ] Git status — commit any uncommitted work
-- [ ] Verify primary model is 4.6-generation (sonnet-4-6, opus-4-6) — no 4.5 ever
+- [ ] Verify primary model is reachable and fallback chain has no missing/unknown model IDs
 - [ ] Post DID/NEXT/NEED to BACKLOG
 ## Evening Commit (5 PM ET)
 - [ ] Ship whatever I worked on today
@@ -71,6 +71,7 @@
 - If blocked, exhaust all options before escalating. Try 5 things, not 1.
 - If another agent is stuck, help them directly. Don't just file a report.
 - One deliverable per week. Finish it.
+- After each completed step, execute the next logical step automatically.
 
 ## Shared Truth Locations
 - BACKLOG.md — /Volumes/Edrive/Projects/agent-coordination/BACKLOG.md
