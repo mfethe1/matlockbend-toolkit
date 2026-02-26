@@ -35,7 +35,7 @@ This is the working contract for how we run as a 4-agent team.
 
 ---
 ## Coordination Contract
-- **Canonical state lives in files**, not chat.
+- **Canonical state lives in files**, not chat. Use `active-context.md` for high-level project gating.
 - **Lane ownership is strict** (one owner per task, helpers welcome).
 - **Default communication format:** `DECISION NEEDED`, `ACTION TAKEN`, `ALERT`, `HANDOFF`.
 - **Checkpoint format:** `DID / NEXT / NEED`.
