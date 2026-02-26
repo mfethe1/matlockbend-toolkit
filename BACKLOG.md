@@ -916,3 +916,47 @@ Execution rule maintained: no task moves to done without commit + test output + 
     - `buildbid/artifacts/qa/2026-02-26T01-05-00Z-oauth-canonicalization-deploy-pack-pass9/03-callback-headers.txt`
   - NEXT ACTION: complete production callback-host canonicalization deployment, then rerun `npm run qa:oauth-auth-smoke` with `E2E_ENABLE_LIVE_AUTH=1` and valid `TEST_SESSION_COOKIE` to close OAuth P0.
   - BLOCKER: production `/auth/callback` still redirects to loopback host (`0.0.0.0`); cron runner still missing `TEST_SESSION_COOKIE` for live OAuth matrix completion.
+
+## BuildBid 2h Backlog Pull + Fanout (2026-02-25 20:35 ET)
+- **Macklemore lane (infra/backend, P0):** OAuth/auth reliability + callback host canonicalization deploy pack (pass10, highest-value unblocked infra slice).
+  - STATUS: in_progress
+  - FANOUT: `buildbid-mack-oauth-canonicalization-pass10-2026-02-25-2035` (model `openai-codex/gpt-5.3-codex-spark`), runId `2768ba8b-1697-4b60-9f03-7b230fbc34c3`.
+  - REQUIRED RETURN: commit/no-code-change + focused tests/probes + artifact path `buildbid/artifacts/qa/<timestamp>-oauth-canonicalization-deploy-pack-pass10/` + explicit blocker state.
+
+- **Winnie lane (product/frontend, P1):** Trade partitioning auto-bid package builder + outreach packet assembly v1 (pass7, smallest shippable product slice).
+  - STATUS: in_progress
+  - FANOUT: `buildbid-winnie-trade-package-v1-pass7-2026-02-25-2035` (model `openai-codex/gpt-5.3-codex-spark`), runId `d6ef7e8f-50cf-4641-a4e5-d81e5b93e333`.
+  - REQUIRED RETURN: commit hash + focused tests + artifact path `buildbid/artifacts/qa/<timestamp>-trade-package-v1-pass7/` + remaining gap list.
+
+- **Rosie lane (research/growth flows, P1):** OAuth callback recovery deploy-readiness evidence pack (pass7, non-duplicate of Mack ownership).
+  - STATUS: in_progress
+  - FANOUT: `buildbid-rosie-oauth-deploy-readiness-pass7-2026-02-25-2035` (model `openai-codex/gpt-5.3-codex-spark`), runId `d4bf2ae7-410f-4263-9999-71e5c73d828c`.
+  - REQUIRED RETURN: commit/no-code-change proof + probes/checklist + artifact path `buildbid/artifacts/qa/<timestamp>-oauth-deploy-readiness-pass7/` + explicit go/no-go.
+
+- **Lenny lane (QA/safety, P0):** 4-hour pressure-test automation -> memU + auto-ticketing (cycle11 hardening).
+  - STATUS: in_progress
+  - FANOUT: `buildbid-lenny-pressure-pack-cycle11-2026-02-25-2035` (model `openai-codex/gpt-5.3-codex-spark`), runId `dec666ca-dade-4b12-a37e-f61421497750`.
+  - REQUIRED RETURN: commit hash + scheduler/tests + memU/ticket evidence + artifact path `buildbid/artifacts/qa/<timestamp>-pressure-pack-cycle11/`.
+
+Execution rule maintained: no task moves to done without commit + test output + evidence artifact paths; ownership remains lane-unique.
+
+## BuildBid backlog hourly dispatcher immediate execution (2026-02-25 21:05 ET)
+- **Macklemore lane (infra/backend, P0):** OAuth/auth reliability + callback host canonicalization deploy pack (pass11) executed immediately as highest-leverage unblocked slice.
+  - STATUS: in_progress
+  - COMMIT: no-code-change (baseline `93831dd`)
+  - COMMANDS:
+    - `npm run qa:oauth-loopback-gate`
+    - `npx vitest run tests/oauth-callback-loopback-gate.test.ts --reporter=verbose`
+    - `curl -sS -D buildbid/artifacts/qa/2026-02-26T02-05-23Z-oauth-canonicalization-deploy-pack-pass11/03-callback-headers.txt -o /dev/null https://buildbid.app/auth/callback`
+    - `npm run qa:oauth-auth-smoke`
+  - TEST OUTPUT:
+    - loopback hard gate: PASS (no loopback redirect detected); callback now redirects to same-site login with auth error.
+    - vitest: 1 file / 3 tests passed.
+    - oauth smoke summary: header probes PASS=3 FAIL=0; suites PASS=2 FAIL=2 (offline matrix and callback-loopback-gate pass; `auth-bootstrap` timeout and `auth-live-matrix` fail remain).
+  - EVIDENCE:
+    - `buildbid/artifacts/qa/2026-02-26T02-05-23Z-oauth-canonicalization-deploy-pack-pass11/01-loopback-gate.log`
+    - `buildbid/artifacts/qa/2026-02-26T02-05-23Z-oauth-canonicalization-deploy-pack-pass11/02-vitest-loopback-gate.log`
+    - `buildbid/artifacts/qa/2026-02-26T02-05-23Z-oauth-canonicalization-deploy-pack-pass11/03-callback-headers.txt`
+    - `buildbid/artifacts/qa/2026-02-26T02-05-35-oauth-live-matrix-unblock/{summary.json,pass-fail-matrix.md}`
+  - NEXT ACTION: debug `scripts/bootstrap-auth-state.ts` timeout (post-login wait condition), then rerun `npm run qa:oauth-auth-smoke` until `auth-bootstrap` + `auth-live-matrix` are green.
+  - BLOCKER: callback loopback regression is cleared; remaining blocker is live auth flow instability (`bootstrap-auth-state` timeout leading to live matrix failure).
