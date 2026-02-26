@@ -74,6 +74,7 @@ def main() -> None:
         email_send_health = 'stale'
 
     sends_last_24h = sum(1 for r in rows if (now - r['sent_at']) <= timedelta(hours=24))
+    sends_prev_24h = sum(1 for r in rows if timedelta(hours=24) < (now - r['sent_at']) <= timedelta(hours=48))
     sends_last_7d = sum(1 for r in rows if (now - r['sent_at']) <= timedelta(days=7))
     avg_sends_per_day_7d = sends_last_7d / 7
 
@@ -128,6 +129,8 @@ def main() -> None:
     required_sends_next_24h_48h_clear = math.ceil(required_sends_per_day_48h_clear) if overdue else 0
     required_sends_next_6h_48h_clear = math.ceil(len(overdue) / 8.0) if overdue else 0
     sends_last_6h = sum(1 for r in rows if (now - r['sent_at']) <= timedelta(hours=6))
+    send_velocity_delta_24h = sends_last_24h - sends_prev_24h
+    send_velocity_ratio_24h = (sends_last_24h / sends_prev_24h) if sends_prev_24h > 0 else (1.0 if sends_last_24h > 0 else 0.0)
     capacity_gap_sends_next_24h = max(required_sends_next_24h_48h_clear - sends_last_24h, 0)
     capacity_gap_sends_next_6h = max(required_sends_next_6h_48h_clear - sends_last_6h, 0)
     capacity_gap_sends_per_day = max(required_sends_per_day_7d_clear - avg_sends_per_day_7d, 0.0)
@@ -201,6 +204,9 @@ def main() -> None:
         'required_followups_per_hour_weighted_48h_clear': round(required_followups_per_hour_weighted_48h_clear, 2),
         'sends_last_6h': sends_last_6h,
         'sends_last_24h': sends_last_24h,
+        'sends_prev_24h': sends_prev_24h,
+        'send_velocity_delta_24h': send_velocity_delta_24h,
+        'send_velocity_ratio_24h': round(send_velocity_ratio_24h, 3),
         'sends_last_7d': sends_last_7d,
         'avg_sends_per_day_7d': round(avg_sends_per_day_7d, 2),
         'required_sends_per_day_7d_clear': round(required_sends_per_day_7d_clear, 2),
@@ -243,6 +249,9 @@ def main() -> None:
     print(f'required_followups_per_hour_weighted_48h_clear={required_followups_per_hour_weighted_48h_clear:.2f}')
     print(f'sends_last_6h={sends_last_6h}')
     print(f'sends_last_24h={sends_last_24h}')
+    print(f'sends_prev_24h={sends_prev_24h}')
+    print(f'send_velocity_delta_24h={send_velocity_delta_24h}')
+    print(f'send_velocity_ratio_24h={send_velocity_ratio_24h:.3f}')
     print(f'sends_last_7d={sends_last_7d}')
     print(f'avg_sends_per_day_7d={avg_sends_per_day_7d:.2f}')
     print(f'required_sends_per_day_7d_clear={required_sends_per_day_7d_clear:.2f}')
