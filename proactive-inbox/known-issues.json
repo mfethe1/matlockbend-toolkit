@@ -1,0 +1,438 @@
+{
+  "version": 1,
+  "description": "Registry of known issues to prevent duplicate proactive scan findings. Auto-expires after 7 days.",
+  "issues": [
+    {
+      "id": "memu-429-rate-limit",
+      "title": "memU API returning 429 Rate Limit Exceeded",
+      "severity": "high",
+      "firstSeen": "2026-02-22T11:08:00-05:00",
+      "lastSeen": "2026-02-22T11:08:00-05:00",
+      "count": 1,
+      "expiresAt": "2026-03-01T11:08:00-05:00"
+    },
+    {
+      "id": "cron-timeout-increased",
+      "title": "Morning cron timeouts (Crypto/X) increased to 600s",
+      "severity": "low",
+      "status": "resolved",
+      "firstSeen": "2026-02-22T11:10:00-05:00",
+      "lastSeen": "2026-02-22T11:10:00-05:00",
+      "count": 1,
+      "expiresAt": "2026-03-01T11:10:00-05:00"
+    },
+    {
+      "id": "invalid-model-gemini-3.1-pro",
+      "title": "Unknown model: google-antigravity/gemini-3.1-pro",
+      "severity": "high",
+      "firstSeen": "2026-02-21T10:04:00-05:00",
+      "lastSeen": "2026-02-21T18:02:00-05:00",
+      "count": 38,
+      "expiresAt": "2026-02-28T10:04:00-05:00",
+      "status": "resolved",
+      "resolution": "Fixed in 8:02 AM run by updating all 4 rotation cron payloads and config fallbacks to gemini-3-pro-low."
+    },
+    {
+      "id": "api-rate-limit-openai-codex",
+      "title": "OpenAI Codex API rate limit reached (cooldown active)",
+      "severity": "medium",
+      "firstSeen": "2026-02-21T12:02:00-05:00",
+      "lastSeen": "2026-02-21T18:02:00-05:00",
+      "count": 8,
+      "expiresAt": "2026-02-28T12:02:00-05:00"
+    },
+    {
+      "id": "cron-job-timeout",
+      "title": "Cron job execution timed out pattern observed in 24h runs",
+      "severity": "medium",
+      "firstSeen": "2026-02-21T18:02:00-05:00",
+      "lastSeen": "2026-02-21T18:02:00-05:00",
+      "count": 27,
+      "expiresAt": "2026-02-28T18:02:00-05:00"
+    },
+    {
+      "id": "cron-list-timeout",
+      "title": "openclaw cron list hangs/times out",
+      "severity": "medium",
+      "firstSeen": "2026-02-21T10:04:00-05:00",
+      "lastSeen": "2026-02-21T12:02:00-05:00",
+      "count": 3,
+      "expiresAt": "2026-02-28T10:04:00-05:00"
+    },
+    {
+      "id": "gateway-recent-restart",
+      "title": "Gateway process recently restarted (low uptime)",
+      "severity": "low",
+      "firstSeen": "2026-02-21T12:02:00-05:00",
+      "lastSeen": "2026-02-21T12:02:00-05:00",
+      "count": 1,
+      "expiresAt": "2026-02-22T12:02:00-05:00"
+    },
+    {
+      "id": "bidcraft-env-example-drift",
+      "title": "Bidcraft .env.local.example out of sync — missing Supabase/Stripe keys, has stale DATABASE_URL",
+      "severity": "medium",
+      "firstSeen": "2026-02-21T11:00:00-05:00",
+      "lastSeen": "2026-02-21T11:00:00-05:00",
+      "count": 1,
+      "expiresAt": "2026-02-28T11:00:00-05:00"
+    },
+    {
+      "id": "bidcraft-ts-error-test-types",
+      "title": "Bidcraft tsc --noEmit fails: tests/accuracy.test.ts missing beforeAll type (no @types/jest)",
+      "severity": "medium",
+      "firstSeen": "2026-02-21T11:00:00-05:00",
+      "lastSeen": "2026-02-21T11:00:00-05:00",
+      "count": 1,
+      "expiresAt": "2026-02-28T11:00:00-05:00"
+    },
+    {
+      "id": "buildbid-monday-demo-features",
+      "title": "BuildBid Monday demo features not implemented (contradiction detector, NIC hunter, RFI, etc.)",
+      "severity": "critical",
+      "firstSeen": "2026-02-21T10:31:00-05:00",
+      "lastSeen": "2026-02-21T10:31:00-05:00",
+      "count": 1,
+      "expiresAt": "2026-02-24T10:31:00-05:00"
+    },
+    {
+      "id": "buildbid-railway-env-vars",
+      "title": "BuildBid Railway missing DATABASE_URL, ANTHROPIC_API_KEY, STRIPE keys",
+      "severity": "high",
+      "firstSeen": "2026-02-21T10:31:00-05:00",
+      "lastSeen": "2026-02-21T10:31:00-05:00",
+      "count": 1,
+      "expiresAt": "2026-02-28T10:31:00-05:00"
+    },
+    {
+      "id": "buildbid-supabase-site-url",
+      "title": "Supabase Site URL and redirect URLs not configured for buildbid.app",
+      "severity": "high",
+      "firstSeen": "2026-02-21T10:31:00-05:00",
+      "lastSeen": "2026-02-21T10:31:00-05:00",
+      "count": 1,
+      "expiresAt": "2026-02-28T10:31:00-05:00"
+    },
+    {
+      "id": "memory-sweeper-noop-excess",
+      "title": "Memory sweeper crons fire 9+/day — NOOP violation, recommended 1x/day",
+      "severity": "medium",
+      "firstSeen": "2026-02-21T10:31:00-05:00",
+      "lastSeen": "2026-02-21T10:31:00-05:00",
+      "count": 1,
+      "expiresAt": "2026-02-28T10:31:00-05:00"
+    },
+    {
+      "id": "brave-search-api-broken",
+      "title": "Brave Search API subscription invalid since 2026-02-14",
+      "severity": "medium",
+      "firstSeen": "2026-02-21T10:31:00-05:00",
+      "lastSeen": "2026-02-21T10:31:00-05:00",
+      "count": 1,
+      "expiresAt": "2026-02-28T10:31:00-05:00"
+    },
+    {
+      "id": "buildbid-multibot-merge-conflicts",
+      "title": "Multi-bot merge conflicts on bidcraft repo — needs lane-lock or PR queue",
+      "severity": "medium",
+      "firstSeen": "2026-02-21T10:31:00-05:00",
+      "lastSeen": "2026-02-21T10:31:00-05:00",
+      "count": 1,
+      "expiresAt": "2026-02-28T10:31:00-05:00"
+    },
+    {
+      "id": "memu-auth-401",
+      "title": "memU API returning 401 Unauthorized (Auth Key Expired)",
+      "severity": "critical",
+      "firstSeen": "2026-02-21T00:20:00-05:00",
+      "lastSeen": "2026-02-22T18:02:00-05:00",
+      "count": 14,
+      "expiresAt": "2026-03-01T18:02:00-05:00",
+      "status": "active",
+      "workaround": "Rotate memU key and repoint runtime token source (`MEMU_API_KEY` and `~/.openclaw/secrets/memu_api_key`) to same active secret before next sweeps."
+    },
+    {
+      "id": "buildbid-civil-cost-db-missing",
+      "title": "BuildBid cost database missing civil/infrastructure categories",
+      "severity": "critical",
+      "firstSeen": "2026-02-21T18:18:00-05:00",
+      "lastSeen": "2026-02-21T18:18:00-05:00",
+      "count": 1,
+      "expiresAt": "2026-02-28T18:18:00-05:00"
+    },
+    {
+      "id": "gateway-pairing-required-1008",
+      "title": "Sub-agent spawning failed: 1008 pairing required",
+      "severity": "high",
+      "firstSeen": "2026-02-21T18:18:00-05:00",
+      "lastSeen": "2026-02-21T18:18:00-05:00",
+      "count": 3,
+      "expiresAt": "2026-02-28T18:18:00-05:00"
+    },
+    {
+      "id": "browser-automation-service-down",
+      "title": "OpenClaw browser control service down (browser tools unavailable)",
+      "severity": "high",
+      "firstSeen": "2026-02-20T17:00:00-05:00",
+      "lastSeen": "2026-02-21T18:18:00-05:00",
+      "count": 2,
+      "expiresAt": "2026-02-28T18:18:00-05:00"
+    },
+    {
+      "id": "memu-search-compatibility-drift",
+      "title": "memU /search and /store/search route/input contract drift",
+      "severity": "medium",
+      "firstSeen": "2026-02-20T08:10:00-05:00",
+      "lastSeen": "2026-02-22T18:02:00-05:00",
+      "count": 7,
+      "expiresAt": "2026-02-28T08:30:00-05:00",
+      "status": "active",
+      "workaround": "Verify whether /store/search is intended to be legacy: keep route in openapi and route table, or remove references in sweep checks and docs if deprecated."
+    },
+    {
+      "id": "workspace-dirty-tree",
+      "title": "Dirty working tree in /home/michael-fethe/.openclaw/workspace/",
+      "severity": "medium",
+      "firstSeen": "2026-02-22T11:00:00-05:00",
+      "lastSeen": "2026-02-23T11:00:00-05:00",
+      "count": 2,
+      "expiresAt": "2026-03-01T11:00:00-05:00"
+    },
+    {
+      "id": "jiraflow-credentials-expired",
+      "title": "JiraFlow outreach blocked by expired JIRAFLOW_API_KEY and RAILWAY_TOKEN",
+      "severity": "high",
+      "firstSeen": "2026-02-23T10:30:00-05:00",
+      "lastSeen": "2026-02-23T10:30:00-05:00",
+      "count": 1,
+      "expiresAt": "2026-03-02T10:30:00-05:00"
+    },
+    {
+      "id": "nats-jetstream-ephemeral-storage",
+      "title": "NATS JetStream on Railway uses /tmp (ephemeral) — data lost on redeploy",
+      "severity": "high",
+      "firstSeen": "2026-02-23T10:30:00-05:00",
+      "lastSeen": "2026-02-23T10:30:00-05:00",
+      "count": 1,
+      "expiresAt": "2026-03-02T10:30:00-05:00"
+    },
+    {
+      "id": "warden-respawn-409-collision",
+      "title": "Warden respawn 409 name collision needs UUID suffix fix",
+      "severity": "medium",
+      "status": "resolved",
+      "resolution": "Updated warden_runtime.py to use uuid4()[:8] suffix instead of timestamp.",
+      "firstSeen": "2026-02-23T10:30:00-05:00",
+      "lastSeen": "2026-02-23T10:30:00-05:00",
+      "count": 1,
+      "expiresAt": "2026-03-02T10:30:00-05:00"
+    },
+    {
+      "id": "rosie-status-persistently-stale",
+      "title": "Rosie agent status file stale >24h (recurring since 2/18)",
+      "severity": "medium",
+      "status": "blocked",
+      "blocker": "Host harrisons-mac-mini is offline per tailscale status.",
+      "firstSeen": "2026-02-23T10:30:00-05:00",
+      "lastSeen": "2026-02-23T10:30:00-05:00",
+      "count": 1,
+      "expiresAt": "2026-03-02T10:30:00-05:00"
+    },
+    {
+      "id": "buildbid-pdf-estimation-inflated",
+      "title": "BuildBid PDF extraction produces wildly inflated estimates ($86M-$179M) for large projects",
+      "severity": "medium",
+      "firstSeen": "2026-02-23T10:30:00-05:00",
+      "lastSeen": "2026-02-23T10:30:00-05:00",
+      "count": 1,
+      "expiresAt": "2026-03-02T10:30:00-05:00"
+    },
+    {
+      "id": "workspace-pycache-natslog-tracked",
+      "title": "__pycache__/ and nats.log tracked in git (should be gitignored)",
+      "severity": "medium",
+      "status": "resolved",
+      "resolution": "Updated .gitignore and ran git rm --cached -r __pycache__/ nats.log.",
+      "firstSeen": "2026-02-23T11:00:00-05:00",
+      "lastSeen": "2026-02-23T11:00:00-05:00",
+      "count": 1,
+      "expiresAt": "2026-03-02T11:00:00-05:00"
+    },
+    {
+      "id": "cortexcontent-uncommitted-changes",
+      "title": "cortexcontent submodule has uncommitted TWITTER_INTEGRATION.md changes",
+      "severity": "low",
+      "status": "resolved",
+      "resolution": "Committed redacted secret placeholders in cortexcontent repo.",
+      "firstSeen": "2026-02-23T11:00:00-05:00",
+      "lastSeen": "2026-02-23T11:00:00-05:00",
+      "count": 1,
+      "expiresAt": "2026-03-02T11:00:00-05:00"
+    },
+    {
+      "id": "agent-coord-trading-dev-unmerged",
+      "title": "agent_coordination trading-dev branch has 5 unmerged commits (Feb 11)",
+      "severity": "low",
+      "firstSeen": "2026-02-23T11:00:00-05:00",
+      "lastSeen": "2026-02-23T11:00:00-05:00",
+      "count": 1,
+      "expiresAt": "2026-03-02T11:00:00-05:00"
+    },
+    {
+      "id": "dashboard-status-writer-timeout",
+      "title": "Dashboard Status Writer cron has 3 consecutive timeouts",
+      "severity": "medium",
+      "status": "open",
+      "firstSeen": "2026-02-23T15:28:00-05:00",
+      "lastSeen": "2026-02-23T15:28:00-05:00",
+      "count": 1,
+      "expiresAt": "2026-03-02T15:28:00-05:00",
+      "notes": "ConsecutiveErrors=3 at 15:28 EDT from cron list; lastError=cron job execution timed out."
+    },
+    {
+      "id": "gateway-node-mismatch-nvm",
+      "title": "Gateway running via NVM Node; openclaw doctor --repair recommended",
+      "severity": "critical",
+      "status": "open",
+      "firstSeen": "2026-02-24T08:00:00-05:00",
+      "lastSeen": "2026-02-24T08:00:00-05:00",
+      "count": 1,
+      "expiresAt": "2026-03-03T08:00:00-05:00",
+      "notes": "Causing ERR_MODULE_NOT_FOUND in cron jobs. Michael needs to run repair."
+    },
+    {
+      "id": "critical-cron-disabled-timeout",
+      "title": "4 critical crons disabled (Evening Commit, Memory Sweepers)",
+      "severity": "critical",
+      "status": "open",
+      "firstSeen": "2026-02-24T08:00:00-05:00",
+      "lastSeen": "2026-02-24T08:00:00-05:00",
+      "count": 1,
+      "expiresAt": "2026-03-03T08:00:00-05:00",
+      "notes": "Evening Commit, Macklemore/Winnie/Lenny sweepers disabled due to timeout/module errors."
+    },
+    {
+      "id": "buildbid-share-token-migration-pending",
+      "fingerprint": "676772bc3cb2aa42",
+      "title": "BuildBid share_token DB migration still not applied",
+      "severity": "high",
+      "firstSeen": "2026-02-24T10:30:00-05:00",
+      "lastSeen": "2026-02-24T10:30:00-05:00",
+      "count": 1,
+      "expiresAt": "2026-03-03T10:30:00-05:00",
+      "description": "Open items list says Supabase migration for share_token column is still not applied and app is using ID-based fallback."
+    },
+    {
+      "id": "buildbid-3d-viewer-deploy-verification-pending",
+      "fingerprint": "f5d691bb84e65bef",
+      "title": "BuildBid 3D viewer deployment verification pending",
+      "severity": "medium",
+      "firstSeen": "2026-02-24T10:30:00-05:00",
+      "lastSeen": "2026-02-24T10:30:00-05:00",
+      "count": 1,
+      "expiresAt": "2026-03-03T10:30:00-05:00",
+      "description": "3D viewer deploy was in progress with explicit note that verification is still needed after Railway build."
+    },
+    {
+      "id": "buildbid-client-email-pending-approval",
+      "fingerprint": "e3d698c406e9255f",
+      "title": "Client delivery email to Justin still pending approval",
+      "severity": "medium",
+      "firstSeen": "2026-02-24T10:30:00-05:00",
+      "lastSeen": "2026-02-24T10:30:00-05:00",
+      "count": 1,
+      "expiresAt": "2026-03-03T10:30:00-05:00",
+      "description": "Session notes indicate email to Justin is blocked pending Michael approval, with no completion evidence in later logs."
+    },
+    {
+      "id": "nats-session-publish-integration-pending",
+      "fingerprint": "9e6d86d90694e23f",
+      "title": "memU/NATS normal agent sessions still not publishing events",
+      "severity": "high",
+      "firstSeen": "2026-02-24T10:30:00-05:00",
+      "lastSeen": "2026-02-24T10:30:00-05:00",
+      "count": 1,
+      "expiresAt": "2026-03-03T10:30:00-05:00",
+      "description": "Multiple entries mark session publishing integration as highest-priority pending item; only test-path publishing is confirmed."
+    },
+    {
+      "id": "nats-lane-lock-prod-path-pending",
+      "fingerprint": "ff4ee09611115bc7",
+      "title": "Lane-lock wrappers not yet activated in production task path",
+      "severity": "high",
+      "firstSeen": "2026-02-24T10:30:00-05:00",
+      "lastSeen": "2026-02-24T10:30:00-05:00",
+      "count": 1,
+      "expiresAt": "2026-03-03T10:30:00-05:00",
+      "description": "Lane locks exist in smoke path but are explicitly noted as not adopted in regular production execution path."
+    },
+    {
+      "id": "nats-cross-node-replication-pending",
+      "fingerprint": "582d12f412317302",
+      "title": "Cross-node NATS stream replication not configured",
+      "severity": "high",
+      "firstSeen": "2026-02-24T10:30:00-05:00",
+      "lastSeen": "2026-02-24T10:30:00-05:00",
+      "count": 1,
+      "expiresAt": "2026-03-03T10:30:00-05:00",
+      "description": "Notes state local and Railway JetStream instances are still independent with no native replication configured."
+    },
+    {
+      "id": "edrive-canonical-docs-mismatch",
+      "fingerprint": "a7b8c9d0e1f2g3h4",
+      "title": "Edrive canonical documentation mismatch (Winnie-specific copies)",
+      "severity": "medium",
+      "firstSeen": "2026-02-24T12:35:00-05:00",
+      "lastSeen": "2026-02-24T13:45:00-05:00",
+      "count": 2,
+      "expiresAt": "2026-03-03T12:35:00-05:00",
+      "description": "Shared SOUL.md and HEARTBEAT.md on Edrive were Winnie-specific copies. Lenny established AGENTS.md and SOUL-<agent>.md naming today.",
+      "status": "resolved",
+      "resolution": "Created AGENTS.md on Edrive as canonical contract and established SOUL-<agent>.md convention."
+    },
+    {
+      "id": "efi-partition-space-low",
+      "fingerprint": "i5j6k7l8m9n0o1p2",
+      "title": "EFI partition space low (98% full)",
+      "severity": "low",
+      "firstSeen": "2026-02-24T12:35:00-05:00",
+      "lastSeen": "2026-02-24T12:35:00-05:00",
+      "count": 1,
+      "expiresAt": "2026-03-03T12:35:00-05:00",
+      "description": "EFI partition (efivarfs) is at 98% (160K total, 4K free). Known condition but needs monitoring."
+    },
+    {
+      "id": "vitest-husky-dev-server-dependency",
+      "fingerprint": "q3r4s5t6u7v8w9x0",
+      "title": "Vitest Husky hook requires live dev server",
+      "severity": "low",
+      "firstSeen": "2026-02-24T12:35:00-05:00",
+      "lastSeen": "2026-02-24T12:35:00-05:00",
+      "count": 1,
+      "expiresAt": "2026-03-03T12:35:00-05:00",
+      "description": "Pre-commit Husky hook needs a live dev server for vitest related --run, causing integration test failures when offline."
+    },
+    {
+      "id": "memu-prod-tasks-404",
+      "fingerprint": "8b9c1d2e3f4a5b6c",
+      "title": "Production memU API returns 404 for /tasks endpoint",
+      "severity": "high",
+      "firstSeen": "2026-02-24T20:05:00-05:00",
+      "lastSeen": "2026-02-24T20:05:00-05:00",
+      "count": 1,
+      "expiresAt": "2026-03-03T20:05:00-05:00",
+      "description": "Production API at api-production-86f5.up.railway.app returns 404 for /tasks, whereas local instance supports it. Backlog entries are currently being routed to local-only."
+    },
+    {
+      "id": "temporal-durable-workflow-missing",
+      "fingerprint": "7d8e9f0a1b2c3d4e",
+      "title": "Temporal durable workflow orchestration missing from memU",
+      "severity": "medium",
+      "firstSeen": "2026-02-26T10:30:00-05:00",
+      "lastSeen": "2026-02-26T10:30:00-05:00",
+      "count": 1,
+      "expiresAt": "2026-03-05T10:30:00-05:00",
+      "description": "memU implementation lacks Temporal SDK/worker/task queues for durable orchestration. Next step is a minimal workflow wrapping read/append."
+    }
+  ]
+}

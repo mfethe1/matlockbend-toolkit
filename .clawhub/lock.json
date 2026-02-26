@@ -1,93 +1,21 @@
 {
   "version": 1,
   "skills": {
-    "elite-longterm-memory": {
-      "version": "1.2.3",
-      "installedAt": 1770948273936
-    },
-    "cold-outreach": {
-      "version": "2.0.0",
-      "installedAt": 1770980662883
-    },
-    "oh-my-opencode": {
-      "version": "1.0.0",
-      "installedAt": 1770980697963
-    },
-    "yc-cold-outreach": {
-      "version": "1.0.1",
-      "installedAt": 1771003260064
-    },
-    "ga4-analytics": {
-      "version": "1.0.0",
-      "installedAt": 1771013357408
-    },
-    "cgo": {
-      "version": "1.0.0",
-      "installedAt": 1771023877985
-    },
-    "cron-retry": {
-      "version": "1.0.0",
-      "installedAt": 1771027481503
-    },
-    "cloudflare-manager": {
-      "version": "1.0.2",
-      "installedAt": 1771034606614
-    },
-    "mission-control": {
-      "version": "2.2.2",
-      "installedAt": 1771045420637
-    },
-    "pg": {
-      "version": "1.0.0",
-      "installedAt": 1771049053099
-    },
-    "railway-skill": {
-      "version": "0.1.0",
-      "installedAt": 1771059793178
-    },
-    "jira": {
-      "version": "1.1.0",
-      "installedAt": 1771067044410
-    },
-    "cmo": {
-      "version": "1.0.1",
-      "installedAt": 1771099513661
-    },
-    "landing-page-generator-openclaw": {
-      "version": "1.0.0",
-      "installedAt": 1771121019075
-    },
-    "qmd": {
-      "version": "1.0.0",
-      "installedAt": 1771177687008
-    },
-    "supermemory": {
-      "version": "1.0.0",
-      "installedAt": 1771177693210
-    },
-    "agent-browser": {
-      "version": "0.2.0",
-      "installedAt": 1771177765301
-    },
-    "prompt-engineering-expert": {
-      "version": "1.0.0",
-      "installedAt": 1771177839703
-    },
     "agent-browser-core": {
       "version": "1.0.1",
-      "installedAt": 1771178001932
+      "installedAt": 1771177886958
     },
     "mckinsey-research": {
       "version": "1.0.2",
-      "installedAt": 1771178033388
+      "installedAt": 1771178010578
     },
-    "x-twitter": {
-      "version": "2.3.1",
-      "installedAt": 1771249223483
+    "supermemory": {
+      "version": "1.0.0",
+      "installedAt": 1771178044543
     },
-    "google-ads": {
-      "version": "1.1.0",
-      "installedAt": 1771249561083
+    "firecrawl-skills": {
+      "version": "1.0.0",
+      "installedAt": 1771905935585
     }
   }
 }

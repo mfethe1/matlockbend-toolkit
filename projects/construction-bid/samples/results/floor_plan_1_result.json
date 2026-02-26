@@ -1,0 +1,27 @@
+{
+  "blueprint_type": "unknown",
+  "rooms": [],
+  "structural_elements": {},
+  "overall_dimensions": {
+    "total_square_footage": "0",
+    "levels": "1"
+  },
+  "materials_summary": {
+    "primary_materials": [],
+    "quantities": {}
+  },
+  "source_file": "floor_plan_1.jpg",
+  "analysis_model": "mock-data-v1",
+  "note": "This is mock data - real analysis requires Anthropic API key",
+  "cost_estimate": {
+    "rooms": [],
+    "materials": {},
+    "fixtures": {},
+    "labor": {},
+    "total_estimated_cost": 0.0,
+    "notes": [
+      "Total area analyzed: 0 sq ft",
+      "This is a rough estimate based on placeholder costs. Actual costs will vary based on location, materials quality, labor rates, and project complexity."
+    ]
+  }
+}

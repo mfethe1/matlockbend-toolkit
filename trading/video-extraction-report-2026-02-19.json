@@ -1,0 +1,27 @@
+{
+  "run_date": "2026-02-19",
+  "videos": [
+    {
+      "url": "https://youtube.com/shorts/Lo-CRB0KaQg?si=KqOdYzL1ksiyaom0",
+      "video_id": "Lo-CRB0KaQg",
+      "title": "Trading Strategy With 92% Success Rate",
+      "transcript_found": false
+    },
+    {
+      "url": "https://youtu.be/msnYtjrcmBY?si=C1TXtz_6Aff9O8NR",
+      "video_id": "msnYtjrcmBY",
+      "title": "3 Options Trading Strategies for Consistent Profits",
+      "transcript_found": false
+    },
+    {
+      "url": "https://youtu.be/QBcDJ_h4NjU?si=pIRRulTHQFi2iXWP",
+      "video_id": "QBcDJ_h4NjU",
+      "title": "Some of The BEST 0DTE Strategies for Profit with Tom Sosnoff",
+      "transcript_found": false
+    }
+  ],
+  "notes": [
+    "Created local extraction skill and script.",
+    "Public timedtext captions were unavailable for all three links."
+  ]
+}

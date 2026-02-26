@@ -1,0 +1,14 @@
+{
+  "last_run": 1772010029,
+  "results": {
+    "root_health": "200",
+    "memu_health": "200",
+    "memu_search": "200",
+    "memu_add": "200",
+    "memu_search_text": "422"
+  },
+  "consecutive_failures": 1,
+  "failures": [
+    "memu_search_text: HTTPError 422 {\"error\":{\"code\":\"validation_error\",\"message\":\"Request validation failed. Please check the field errors below.\",\"details\":{\"fields\":{\"\":[\"Field required\"]}},\"request_id\":\"f0f1e0cd-"
+  ]
+}

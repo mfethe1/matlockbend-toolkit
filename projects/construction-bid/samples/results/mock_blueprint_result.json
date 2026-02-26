@@ -1,0 +1,125 @@
+{
+  "blueprint_type": "residential",
+  "rooms": [
+    {
+      "name": "Living Room",
+      "dimensions": {
+        "length": "20 ft",
+        "width": "15 ft",
+        "height": "8 ft"
+      },
+      "square_footage": "300",
+      "materials": [
+        "drywall",
+        "wood flooring",
+        "paint"
+      ],
+      "fixtures": [
+        "2 windows",
+        "1 door"
+      ],
+      "notes": "Main living space with natural lighting"
+    },
+    {
+      "name": "Kitchen",
+      "dimensions": {
+        "length": "15 ft",
+        "width": "15 ft",
+        "height": "8 ft"
+      },
+      "square_footage": "225",
+      "materials": [
+        "drywall",
+        "tile flooring",
+        "paint"
+      ],
+      "fixtures": [
+        "2 windows",
+        "1 door",
+        "sink"
+      ],
+      "notes": "Kitchen area with basic fixtures"
+    },
+    {
+      "name": "Bedroom",
+      "dimensions": {
+        "length": "25 ft",
+        "width": "15 ft",
+        "height": "8 ft"
+      },
+      "square_footage": "375",
+      "materials": [
+        "drywall",
+        "carpet flooring",
+        "paint"
+      ],
+      "fixtures": [
+        "2 windows",
+        "1 door"
+      ],
+      "notes": "Master bedroom"
+    }
+  ],
+  "structural_elements": {
+    "walls": "Standard wood frame construction",
+    "foundation": "Not visible in floor plan",
+    "framing": "2x4 standard framing",
+    "other": [
+      "Interior partition walls"
+    ]
+  },
+  "overall_dimensions": {
+    "total_square_footage": "900",
+    "levels": "1"
+  },
+  "materials_summary": {
+    "primary_materials": [
+      "drywall",
+      "wood framing",
+      "paint",
+      "flooring"
+    ],
+    "quantities": {
+      "drywall": "~2000 sq ft",
+      "flooring": "~900 sq ft"
+    }
+  },
+  "source_file": "mock_blueprint.png",
+  "analysis_model": "mock-data-v1",
+  "cost_estimate": {
+    "rooms": [
+      {
+        "name": "Living Room",
+        "square_footage": 300.0,
+        "materials_cost": 2100.0,
+        "fixtures_cost": 500.0,
+        "labor_cost": 4500.0,
+        "total": 7100.0
+      },
+      {
+        "name": "Kitchen",
+        "square_footage": 225.0,
+        "materials_cost": 1575.0,
+        "fixtures_cost": 650.0,
+        "labor_cost": 3375.0,
+        "total": 5600.0
+      },
+      {
+        "name": "Bedroom",
+        "square_footage": 375.0,
+        "materials_cost": 2625.0,
+        "fixtures_cost": 500.0,
+        "labor_cost": 5625.0,
+        "total": 8750.0
+      }
+    ],
+    "materials": {},
+    "fixtures": {},
+    "labor": {},
+    "total_estimated_cost": 21450.0,
+    "notes": [
+      "Total area analyzed: 900 sq ft",
+      "This is a rough estimate based on placeholder costs. Actual costs will vary based on location, materials quality, labor rates, and project complexity."
+    ]
+  }
+}
