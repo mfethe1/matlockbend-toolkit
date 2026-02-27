@@ -13,6 +13,30 @@ Recurring error patterns and fixes.
 - [SUPERSEDES: <entry-id-or-null>]
 - [EXPIRES: <date-or-null>]
 
+## 2026-02-27 Tier1 Nightly Failures
+
+### bidcraft agent-api.test.ts — ECONNREFUSED (12 failures)
+- Date: 2026-02-27
+- Error signature: `ECONNREFUSED ::1:3000` / `127.0.0.1:3000`
+- Trigger path: `npx vitest run` (bidcraft, nightly CI without dev server)
+- Root cause: agent-api.test.ts hits live localhost:3000 endpoints; no server running in nightly context.
+- Fix: Either skip these in nightly (mark as `integration-live`) or add a `beforeAll` that starts the server.
+- Prevention check: Tag live-server tests separately from unit/offline integration tests.
+- [CONFIDENCE: high]
+- [SUPERSEDES: null]
+- [EXPIRES: null]
+
+### fumemory agent_events_consumer — acked_count assertion mismatch
+- Date: 2026-02-27
+- Error signature: `assert consumer.metrics.acked_count == 0` → actual 1
+- Trigger path: `pytest tests/test_agent_events_consumer.py::test_agent_events_consumer_failure_increments_failure_rate`
+- Root cause: Consumer acks first event before failure injection takes effect. Test expects 0 acks but consumer behavior changed (or test was always racy).
+- Fix: Update test assertion to expect 1 acked event, OR fix consumer to not ack before confirming success.
+- Prevention check: Review consumer ack-before-process pattern; add regression guard.
+- [CONFIDENCE: medium]
+- [SUPERSEDES: null]
+- [EXPIRES: null]
+
 ## 2026-02-25 Security Review Entries
 - Date: 2026-02-25
 - Error signature: `env-harvesting` code-safety hits in custom skills (`mission-control`, `x-twitter`)
