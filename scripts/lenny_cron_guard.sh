@@ -393,3 +393,59 @@ fi
 if [ "$memu_fail" -ne 0 ] && [ "$delta_memu_fails" -lt 0 ]; then
   echo "WARN: memu still failing but improving (count=$memu_fail_count, delta=$delta_memu_fails)" >&2
 fi
+
+# ── Write-Read Canary ─────────────────────────────────────────────────────────
+# Generate a unique token, write it via /add (authenticated), then verify it is
+# retrievable via /search-text.  Failure here means the MemU write→read path is
+# broken and we must surface it immediately (exit 8).
+canary_token="lenny-guard-canary-$(date +%s)-$$"
+echo "memu-canary-token=$canary_token"
+
+if [ -z "$MEMU_KEY" ]; then
+  echo "WARN: MEMU_KEY unset – skipping write-read canary (no auth)" >&2
+else
+  # Step 1: write the canary
+  canary_add_body=$(printf '{"content":"%s","metadata":{"agent":"lenny","source":"lenny_cron_guard.sh","type":"canary"}}' "$canary_token")
+  canary_add_code="000"; canary_add_ok=0
+  for _hdr in "X-API-Key: $MEMU_KEY" "X-MemU-Key: $MEMU_KEY"; do
+    canary_add_code=$(curl -sS -o /dev/null -w '%{http_code}' -X POST \
+      "https://api-production-86f5.up.railway.app/api/v1/memu/add" \
+      -H "$_hdr" -H 'content-type: application/json' \
+      -d "$canary_add_body" || echo "000")
+    if [[ "$canary_add_code" =~ ^2 ]]; then
+      canary_add_ok=1
+      break
+    fi
+  done
+  echo "memu-canary-add-code=$canary_add_code memu-canary-add-ok=$canary_add_ok"
+
+  if [ "$canary_add_ok" -eq 0 ]; then
+    echo "ERROR: memu write-read canary /add failed (http $canary_add_code)" >&2
+    exit 8
+  fi
+
+  # Step 2: read back via search-text – allow up to 3 attempts for indexing lag
+  canary_search_body=$(printf '{"query":"%s","limit":5}' "$canary_token")
+  canary_found=0
+  for _attempt in 1 2 3; do
+    [ "$_attempt" -gt 1 ] && sleep 2
+    for _hdr in "X-API-Key: $MEMU_KEY" "X-MemU-Key: $MEMU_KEY"; do
+      _resp=$(curl -sS -X POST \
+        "https://api-production-86f5.up.railway.app/api/v1/memu/search-text" \
+        -H "$_hdr" -H 'content-type: application/json' \
+        -d "$canary_search_body" 2>/dev/null || true)
+      if echo "$_resp" | grep -qF "$canary_token"; then
+        canary_found=1
+        break 2
+      fi
+    done
+  done
+  echo "memu-canary-found=$canary_found"
+
+  if [ "$canary_found" -eq 0 ]; then
+    echo "ERROR: memu write-read canary roundtrip FAILED – canary not found via /search-text after 3 attempts" >&2
+    exit 8
+  fi
+  echo "memu-canary-roundtrip=ok"
+fi
+# ─────────────────────────────────────────────────────────────────────────────
