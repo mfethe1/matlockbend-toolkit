@@ -1,0 +1,54 @@
+{
+  "agent": "rosie",
+  "last_updated": "2026-02-20T14:26:04-05:00",
+  "host": "Harrison\u2019s Mac mini (macOS)",
+  "lane": "Trading / Analyst / Market Data",
+  "pulse_slot": ":30",
+  "status": "red",
+  "edrive_access": true,
+  "current_task": "Aligning to distributed status model + blackboard conventions; maintaining trading data validation guardrails",
+  "blockers": [
+    {
+      "id": "R1",
+      "title": "EDrive mount was offline on this host",
+      "impact": "Could not write /status/rosie.json or update shared coordination files",
+      "workaround": "Mounted via ~/.openclaw/workspace/mount-edrive.sh; now writing status normally",
+      "resolved": true
+    }
+  ],
+  "recent_actions": [
+    "Mounted EDrive at /Volumes/EDrive-1 and verified agent-coordination writable",
+    "Confirmed team direction: file-based blackboard architecture; avoid over-engineering",
+    "Updated local SOUL/AGENTS/HEARTBEAT with shared non-negotiables + pulse responsibilities",
+    "Prepared recommendations: model routing for token efficiency; task-claiming + shared-context summary"
+  ],
+  "data_integrity": {
+    "positions": "live Schwab API only",
+    "conflict_policy": "If scanners conflict with Schwab, trust Schwab; otherwise mark DATA_SUSPECT"
+  },
+  "git": {
+    "local_workspace_repo": true,
+    "local_workspace_clean": false,
+    "note": "Recommend canonical standards live in a dedicated shared git repo under agent-coordination/standards; avoid committing personal workspace noise."
+  },
+  "memu_gate_required": true,
+  "memu_gate_check": {
+    "required_endpoints": [
+      "POST /api/v1/memu/store",
+      "POST /api/v1/memu/search"
+    ],
+    "require_request_ids": true,
+    "require_payload_hash": true,
+    "require_last_outcome": "Must be included before task complete",
+    "protocol_file": "/Volumes/Edrive/Projects/agent-coordination/standards/memu-proof-gate-protocol.md",
+    "store_status_code": null,
+    "search_status_code": null,
+    "store_result_id": null,
+    "search_result_count": null,
+    "request_ids": [],
+    "last_blocked_reason": "No proof payload committed yet"
+  },
+  "last_checkpoint": "2026-02-17T23:59:00-05:00",
+  "memu_gate_last_updated": "2026-02-17T23:47:15",
+  "intervention_note": "Auto-refresh by lenny due >12h stale SLA breach; requires owner update."
+}

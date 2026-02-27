@@ -1,0 +1,410 @@
+Below is a critical review of what you wrote (what’s strong, what’s risky/incomplete), plus concrete additions that will make the system *actually behave like an options system* rather than a “directional guesser with contracts attached.”
+
+I’m going to stay in “engineering mode” (system design, controls, edge cases). This is not financial advice.
+
+---
+
+## What you already have that’s solid
+
+### 1) Execution focus is correct
+
+Your “Mid-Point Sniper” idea attacks one of the biggest silent killers in options: **spread + slippage**. This is a real upgrade.
+
+### 2) Contract selection via Delta is directionally right
+
+Replacing “strike = price + $5” with a **delta-based selection** is the right abstraction.
+
+### 3) You’re thinking in regimes (IV crush)
+
+This is *exactly* what stock-only systems miss: options P&L can be wrong even with correct direction because **IV and theta** can overwhelm delta.
+
+### 4) You’re moving toward structured payloads
+
+The JSON schema separation (“options_profile” vs “execution_rules”) is a good foundation.
+
+---
+
+## The biggest conceptual bug: “Delta (Probability)”
+
+Delta is not “probability” in a clean way.
+
+* **Delta is primarily sensitivity**: roughly “how much the option price changes for a $1 move in the underlying.”
+* Delta can be *loosely related* to probability of expiring ITM only under specific assumptions (European options, specific models, risk-neutral measure, etc.). In real markets (American exercise, dividends, skew/smile, borrow, discrete strikes), **delta ≠ true probability**.
+
+**What to do instead (simple + practical):**
+
+* Keep using delta as a *standardized moneyness / responsiveness selector*, but rename internally:
+
+  * `target_delta` → “target responsiveness / moneyness”
+* If you want “probability-like” behavior, use broker-provided **POP/ITM probability** if available, or compute an approximation using IV and time (but that’s a larger build).
+
+This matters because if Mack believes “0.40 delta = 40% chance,” you’ll encode false certainty into risk logic.
+
+---
+
+## Critical gaps you should add (these matter more than adding more Greeks)
+
+### Gap A: You’re missing **Gamma risk**, which dominates short-DTE momentum trades
+
+If you’re trading **3 DTE** or anything near that, your risk isn’t “direction.” It’s:
+
+* **Gamma** (delta changes extremely fast)
+* **Theta** (nonlinear and accelerates near expiry)
+* spreads widen / fills get worse
+
+**Add a “Gamma Guard” even if you don’t compute gamma explicitly:**
+Use DTE rules that indirectly control gamma.
+
+**Recommendation:**
+
+* For long premium momentum systems, your current `min_dte: 3` still exposes you to nasty gamma/theta behavior.
+* A more stable default is often **7–30 DTE** for long calls/puts (still responsive, less “cliff edge” decay).
+
+**Add:**
+
+```json
+"options_profile": {
+  "min_dte": 7,
+  "max_dte": 30
+}
+```
+
+If you truly need short-dated trades, then you must add much tighter liquidity + spread controls and more aggressive exit rules.
+
+---
+
+### Gap B: Your execution logic needs **microstructure protections**
+
+Midpoint pegging is good, but naive “wait 4 seconds then walk by $0.02” will fail in real conditions:
+
+* Tick sizes vary by price and venue rules
+* Quotes move faster than your replace loop
+* Cancel/replace can hit broker throttles
+* You’ll get “chased” upward in fast markets and systematically overpay
+* Partial fills are common
+
+**Add these execution protections:**
+
+1. **Spread-as-%-of-mid**, not just absolute cents
+   A $0.15 spread on a $0.40 option is disastrous; on a $10 option it’s trivial.
+
+Example:
+
+* `spread_pct = (ask - bid) / mid`
+* Reject if `spread_pct > 0.10` (10%) (tune later)
+
+2. **Quote staleness check**
+   Reject if bid/ask timestamps are stale (e.g., last update > 1–2 seconds) during fast markets.
+
+3. **Marketable limit for exits**
+   For exits, midpoint peg can be dangerous if you *need out*. You need a separate “exit urgency” mode:
+
+* Entry: patient midpoint peg
+* Exit: “marketable limit” (cross the spread if needed) with safety cap
+
+4. **Dynamic walk increment**
+   Instead of always $0.02:
+
+* Step size proportional to spread and option price
+* Example: `step = max(tick, 0.15 * spread)` with a cap
+
+5. **Max attempts + timeout**
+   Stop after N replaces or T seconds, and either:
+
+* abandon trade, or
+* convert to marketable limit within a max slippage budget
+
+**Minimal state machine (entry):**
+
+* place limit at mid (rounded to tick)
+* if no fill after 1–2 seconds, improve by one step
+* stop after 3–6 steps or 8–12 seconds (fast systems need a bound)
+* never exceed `max_debit` (your version: max = ask is fine, but also add a “don’t chase beyond X% of mid” control)
+
+---
+
+### Gap C: You need **expiration selection logic**, not just strike selection
+
+Right now: “select strike closest to delta 0.40” but you haven’t defined *which expiration*. That choice can matter more than strike.
+
+**Add:**
+
+* Select expiration first using DTE band + liquidity:
+
+  * highest volume/open interest
+  * tightest spreads
+  * closest to target DTE (e.g., 14 DTE)
+* Then select strike closest to target delta **within that expiration**
+
+This prevents the system from accidentally picking an illiquid weekly or weird chain.
+
+---
+
+### Gap D: IV Rank filtering is too blunt; add an **Event Filter** and **term structure check**
+
+IV crush is mostly about **events** (earnings, major announcements) and **front-expiration IV elevation**.
+
+“IV Rank > 75 reject” is a start, but it will:
+
+* skip many legitimate momentum moves
+* still miss the core: “earnings within my holding window”
+
+**Add an explicit event guard:**
+
+* If earnings (or known event) occurs before option expiration or inside your intended hold window → reject long premium, or switch strategy.
+
+If you don’t want strategy switching tonight, do the simplest safe thing:
+
+* **Earnings within N days** (e.g., 7 days): reject long calls/puts
+* Or require DTE to be *after* earnings + 2 days (so you’re trading post-event normalization)
+
+**Also:** IV Rank should be evaluated for the **selected expiration**, not just the underlying “overall IV.” Front week IV can be crazy while back month isn’t.
+
+---
+
+### Gap E: Risk system is missing the #1 options survival feature: **defined loss per trade**
+
+Time stops are helpful, but they don’t prevent “one bad fill + one gap + volatility shock” from nuking the day.
+
+You need:
+
+1. **Max premium at risk per trade**
+
+* e.g., “never risk more than 0.25%–1% of account per trade” (whatever your system’s mandate is)
+* Implement as max contracts = floor(risk_budget / (debit * 100 + fees))
+
+2. **Hard stop-loss in premium terms**
+   Time-based stops don’t cover fast losses.
+   Options often go -30% to -60% quickly.
+
+A simple robust rule:
+
+* If option mid is down **X%** from entry (e.g., -25% or -35%), exit using marketable limit.
+
+3. **Daily circuit breaker**
+
+* max daily loss, max consecutive losses, or max number of trades
+* When triggered: disable new entries, only manage exits
+
+This is “boring” but it’s what keeps the system alive long enough to improve.
+
+---
+
+### Gap F: Your “Theta Clock” should be tied to **edge decay**, not wall-clock alone
+
+The rule:
+
+> If Time_In_Trade > 45 Minutes AND P&L < +2%: close
+
+This is directionally correct (options punish stagnation), but it’s too rigid and can be systematically wrong depending on:
+
+* DTE (45 minutes means nothing for 30 DTE, means everything for 0–3 DTE)
+* time of day (first/last hour behave differently)
+* spread conditions (you may churn losses on exits)
+
+**Better minimal version (still simple):**
+
+* Use time stop scaled by DTE:
+
+  * For 7–30 DTE: time stop might be **2–6 hours**
+  * For 3–7 DTE: **30–90 minutes**
+* Or use “theta burn” approximation:
+
+  * If you’ve held through X% of the trading day AND trade hasn’t moved, close
+
+**Also add a minimum meaningful profit threshold that clears friction:**
++2% is often less than spread + fees + slippage. A better “not worth it” threshold might be:
+
+* “if not at least +10% on premium by the time stop, close”
+  (you’ll tune this, but +2% is usually noise)
+
+---
+
+## Additions that will make this a real “Options-aware” system
+
+### 1) Liquidity scoring (beyond just spread)
+
+Implement a simple option-liquidity score Rosie can compute from chain data:
+
+* spread % of mid
+* volume
+* open interest
+* mid price (avoid $0.05 junk options unless intentionally scalping)
+* quote freshness
+
+**Reject conditions (simple, effective):**
+
+* `mid < 0.20` (avoid penny-junk unless your system is built for it)
+* `spread_pct > 0.12`
+* `volume < 50` and `open_interest < 500` (tune per ticker class)
+
+### 2) “Greek Budget” constraints per trade
+
+Even if you don’t fully model Greeks, you can control exposures:
+
+* `min_delta`, `max_delta`
+* `max_theta_per_day` (avoid extreme decay)
+* `max_vega` if you want to avoid IV sensitivity
+
+This prevents the system from accidentally choosing contracts that “fit delta” but are extreme theta bombs.
+
+### 3) Strategy switching (the real fix for IV crush)
+
+If IV rank is high, instead of rejecting everything:
+
+* switch from **long calls** to **debit spreads** (defined risk, less vega)
+* or to calendars/diagonals (more complex)
+
+If you only have time for one strategy tonight, keep rejecting, but plan this next—because “reject when IV high” will cause missed opportunities and bias.
+
+### 4) P&L attribution logging (you’ll debug 10× faster)
+
+Log per position:
+
+* underlying move since entry
+* option mid change
+* IV change
+* delta/theta/vega at entry and current (if available)
+* estimated decomposition:
+
+  * delta P&L ≈ delta * underlying_move * 100
+  * theta burn ≈ theta * time_held
+  * vega ≈ vega * IV_change
+
+Even rough attribution makes it obvious whether you’re losing to:
+
+* bad direction
+* IV crush
+* theta bleed
+* execution
+
+---
+
+## What I would change in your JSON payload (so agents can cooperate cleanly)
+
+Your current payload is good but missing key controls. Here’s an upgraded version that’s still lightweight:
+
+```json
+{
+  "signal_id": "NVDA_BULL_0930",
+  "ticker": "NVDA",
+  "direction": "BULL",
+  "confidence": 85,
+
+  "options_profile": {
+    "right": "CALL",
+    "target_delta": 0.40,
+
+    "min_dte": 7,
+    "max_dte": 30,
+    "preferred_dte": 14,
+
+    "min_mid": 0.30,
+    "min_volume": 100,
+    "min_open_interest": 500,
+
+    "max_iv_rank": 70,
+    "event_guard": {
+      "reject_if_earnings_within_days": 7
+    }
+  },
+
+  "execution_rules": {
+    "entry_style": "MIDPOINT_PEG",
+    "exit_style": "MARKETABLE_LIMIT",
+
+    "max_spread_pct": 0.10,
+    "max_spread_abs": 0.20,
+
+    "peg": {
+      "initial": "MID",
+      "step_mode": "DYNAMIC",
+      "max_steps": 5,
+      "timeout_seconds": 10
+    }
+  },
+
+  "risk_rules": {
+    "max_premium_risk_usd": 300,
+    "stop_loss_pct": -30,
+    "take_profit_pct": 25,
+
+    "time_stop": {
+      "minutes": 90,
+      "min_profit_pct": 10
+    },
+
+    "daily_circuit_breaker": {
+      "max_daily_loss_usd": 1000,
+      "max_consecutive_losses": 3
+    }
+  }
+}
+```
+
+This makes responsibilities explicit:
+
+* Mack: direction/confidence + preferred profile
+* Winnie: approves/rejects based on regime + risk constraints
+* Rosie: chooses contract + executes under rule bounds
+* Auto-manager: manages exits under risk_rules
+
+---
+
+## Your “T-13 hours” build order is good, but I’d tweak it slightly
+
+You proposed:
+
+1. Liquidity Guard
+2. Midpoint Peg
+3. Delta Selection
+
+I’d do:
+
+### 1) Liquidity Guard (but make it spread % + quote freshness)
+
+Fastest win, prevents “illiquid trash” deaths.
+
+### 2) Hard Risk Stops (premium stop-loss + max premium per trade)
+
+This is the survival layer. Without it, a single bad trade can kill your system regardless of execution quality.
+
+### 3) Midpoint Peg (entry) + Marketable Limit (exit)
+
+Execution improvements matter, but exits need a different rule set than entries.
+
+### 4) Delta selection **with expiration selection**
+
+Delta selection alone is incomplete; expiration choice can sabotage it.
+
+If you have time after that:
+
+* Event guard (earnings calendar)
+* IV rank by expiration
+* Time stop scaled by DTE
+
+---
+
+## Small but important nitpicks (that save real money)
+
+* **“Max_spread: 0.15”** should be both absolute and percentage-based.
+* **Midpoint pegging on the open** (first 1–3 minutes) often behaves badly due to quote widening—consider a “no-trade window” at market open if your system doesn’t explicitly exploit opening volatility.
+* **Fees and contract multiplier** (100x) need to be in every sizing/stop calculation, or you’ll systematically oversize and under-estimate friction.
+* **Partial fills**: your order logic must handle partial fill states cleanly (don’t cancel what is already partially filled without reconciling remaining qty).
+* **Stale chain data** can pick a “closest delta” that no longer exists. Add “chain timestamp” validation.
+
+---
+
+## Bottom line: what to add to improve the system
+
+If I summarize the best “additions” beyond your four upgrades:
+
+1. **Gamma-aware DTE band** (7–30 DTE default)
+2. **Expiration selection logic** before strike selection
+3. **Spread% + quote freshness + volume/OI** liquidity scoring
+4. **Hard risk controls**: max premium per trade + stop-loss + daily circuit breaker
+5. **Separate entry vs exit execution styles**
+6. **Event guard** (earnings within N days) as the cleanest IV-crush prevention
+7. **P&L attribution logging** (delta/theta/vega effects) to debug reality vs theory
+
+If you want, I can also translate these into a clean set of functions/interfaces for `order_send.py`, `utils.py`, and `risk_manager.py` (state machine + contract selection pipeline), but the above is the critical “what’s missing and why it matters” review.

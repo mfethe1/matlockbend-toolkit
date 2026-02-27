@@ -1,0 +1,22 @@
+[
+  {
+    "symbol": "SPY",
+    "orb_confirmed": true,
+    "expected_move_ok": true,
+    "gamma_flow_confirmed": true,
+    "regime_ok": true,
+    "entry": "Break above ORB high + retest hold",
+    "take_profit": "25% of max premium",
+    "stop": "ORB midpoint loss"
+  },
+  {
+    "symbol": "TSLA",
+    "orb_confirmed": false,
+    "expected_move_ok": true,
+    "gamma_flow_confirmed": false,
+    "regime_ok": true,
+    "entry": "Only on confirmed reclaim + flow",
+    "take_profit": "20-25% premium",
+    "stop": "VWAP failure"
+  }
+]

@@ -1,23 +1,138 @@
 # TOOLS.md — IDs, Paths, Token Locations
 
-## Channel IDs
-- Telegram group: -1003753060481
-- Telegram topic: 1
-- Authorized sender: 7991290678
+Skills define _how_ tools work. This file is for _your_ specifics — the stuff that's unique to your setup.
 
-## Key Paths
-- Workspace: /Users/mfethe/openclaw-shared/workspace
-- OpenClaw config: /Users/mfethe/.openclaw/openclaw.json
-- Memory dir: /Users/mfethe/openclaw-shared/workspace/memory
-- Artifacts: /Users/mfethe/openclaw-shared/workspace/artifacts
+## What Goes Here
 
-## Token/Secret Locations
-- Environment file: /Users/mfethe/openclaw-shared/workspace/.env
-- Secrets file: /Users/mfethe/openclaw-shared/workspace/SECRETS.md
-- OpenClaw channel/provider tokens: /Users/mfethe/.openclaw/openclaw.json
+Things like:
 
-## Ops DB Paths
-- RAG KB: /Users/mfethe/openclaw-shared/workspace/artifacts/rag_kb/knowledge.db
-- Content pipeline: /Users/mfethe/openclaw-shared/workspace/artifacts/content_pipeline/ideas.db
-- BI council: /Users/mfethe/openclaw-shared/workspace/artifacts/bi_council/council.db
-- Financial tracker: /Users/mfethe/openclaw-shared/workspace/artifacts/financial_tracker/finance.db
+- Camera names and locations
+- SSH hosts and aliases
+- Preferred voices for TTS
+- Speaker/room names
+- Device nicknames
+- Anything environment-specific
+
+## Examples
+
+```markdown
+### Cameras
+
+- living-room → Main area, 180° wide angle
+- front-door → Entrance, motion-triggered
+
+### SSH
+
+- home-server → 192.168.1.100, user: admin
+
+### TTS
+
+- Preferred voice: "Nova" (warm, slightly British)
+- Default speaker: Kitchen HomePod
+```
+
+## Why Separate?
+
+Skills are shared. Your setup is yours. Keeping them apart means you can update skills without losing your notes, and share skills without leaking your infrastructure.
+
+### JiraFlow API (Production)
+- Base URL: https://api-production-86f5.up.railway.app
+- Auth Header: X-API-Key
+- **API Key:** store outside git (env var `JIRAFLOW_API_KEY` or a local secrets file). Do not paste here.
+- User: agents@protelynx.ai (org: Protelynx)
+- Access Token (expires): stored in secrets manager; regenerate via /api/v1/auth/login
+- Refresh Token: stored in secrets manager
+
+### Google Ads API
+- Client ID: 500451770787-9v2mg98r0baj3v8vgsfrgpjsqfb7qk05.apps.googleusercontent.com
+- Developer Token: 73mNZhVaR1yoUpOLTEZe0Q
+- Status: Test mode
+- Gtag ID: AW-17716841198
+- Customer ID: 442-069-3646
+- **Client Secret / Refresh Token:** store outside git (env vars `GOOGLE_ADS_CLIENT_SECRET`, `GOOGLE_ADS_REFRESH_TOKEN`). Do not paste here.
+
+### X/Twitter API
+- Account: @protelynx
+- **All tokens/secrets:** store outside git (env vars or local secrets file). Do not paste here.
+- Notes:
+  - Free tier — CANNOT post via API. Need Basic plan ($200/mo) to unlock.
+  - OAuth 2.0 Access Token is auto-refreshed by scripts when configured.
+
+### ORATS (Options Research & Technology Services)
+- **API Key:** store outside git (env var `ORATS_API_KEY` or local secrets file). Do not paste here.
+- Dashboard: https://dashboard.orats.com/api-console
+- Plan: $999/mo tier
+- Docs: https://docs.orats.io
+- Base URL: https://api.orats.io/datav2
+- Auth: `?token=<KEY>` query param
+- Rate limit: 100 req/min
+- **Working endpoints (✅ 200):**
+  - `/datav2/summaries` — SMV vol summaries, IV surface params, ex-earnings IV
+  - `/datav2/cores` — core data (vol forecasts, market cap, put/call OI, IV 200MA)
+  - `/datav2/ivrank` — IV rank & percentile (1m and 1y)
+  - `/datav2/monies/implied` — implied vol surface by moneyness
+  - `/datav2/monies/forecast` — forecast vol surface
+  - `/datav2/hist/earnings` — earnings dates back to 1987
+  - `/datav2/hist/splits` — stock split history
+  - `/datav2/hist/dailies` — historical daily OHLC (use tradeDate=YYYY-MM-DD,YYYY-MM-DD range)
+  - `/datav2/tickers` — 11,102 tickers with data ranges back to 2007
+- **Denied (403 — may need higher tier or addon):**
+  - `/datav2/strikes` — full options chain (CRITICAL — need this)
+  - `/datav2/cores/general`, `/datav2/cores/earn`
+  - `/datav2/dividend-forecast`
+  - `/datav2/hist/divs`
+- **Not found (404):**
+  - `/datav2/hist/summaries`, `/datav2/hist/cores`, `/datav2/hist/hvs`, `/datav2/hist/ivrank`
+
+### Massive API (Market Data - NOT orats)
+- Base URL: https://api.massive.com
+- Auth: `?apiKey=<KEY>` query param OR `Authorization: Bearer <KEY>` header
+- Key stored in: /Volumes/Edrive/Projects/Options_probability/.env (MASSIVE_API_KEY)
+- Docs: https://massive.com/docs/rest/quickstart
+- Python client: https://github.com/massive-com/client-python
+- Confirmed working endpoints:
+  - `/v3/reference/dividends` ✅
+  - `/v3/reference/tickers` ✅
+  - `/v3/snapshot/options/{ticker}` ✅
+  - `/v2/aggs/ticker/{ticker}/range/{mult}/{span}/{from}/{to}` ✅
+  - `/v2/snapshot/locale/us/markets/stocks/tickers/{ticker}` ❌ NOT_AUTHORIZED (may need higher tier)
+- Coverage: stocks, options, crypto, forex, indices (OHLC, snapshots, trades, quotes, flat files)
+
+### Cloudflare DNS
+- **API Base:** https://api.cloudflare.com/client/v4
+- **Auth Header:** `Authorization: Bearer <token>`
+- **Token:** stored in `~/.openclaw/secrets/cloudflare_api_token` (do not paste here)
+- **Zone IDs:**
+  - fermware.io: a2d7d0becf7987fc7320f33f0356eaa3
+  - issueflow.ai: 1572196e9020dc6d97908c23f1a9d26a
+  - protelynx.ai: 808c6eefecaeb2eaf1ec119bd5e9f7d0
+
+### Railway
+- **Token:** stored in `~/.openclaw/secrets/railway_token` (do not paste here)
+- **Projects:** memU, JiraFlow
+
+### AudioPod
+- **API Key:** stored outside git (env var `AUDIOPOD_API_KEY`). Do not paste here.
+
+### Twilio
+- Phone Number: +13152734843
+- **Credentials:** stored outside git (env vars / secrets manager). Do not paste here.
+
+---
+
+Add whatever helps you do your job. This is your cheat sheet.
+
+<!-- antfarm:workflows -->
+# Antfarm Workflows
+
+Antfarm CLI (always use full path to avoid PATH issues):
+`node ~/.openclaw/workspace/antfarm/dist/cli/cli.js`
+
+Commands:
+- Install: `node ~/.openclaw/workspace/antfarm/dist/cli/cli.js workflow install <name>`
+- Run: `node ~/.openclaw/workspace/antfarm/dist/cli/cli.js workflow run <workflow-id> "<task>"`
+- Status: `node ~/.openclaw/workspace/antfarm/dist/cli/cli.js workflow status "<task title>"`
+- Logs: `node ~/.openclaw/workspace/antfarm/dist/cli/cli.js logs`
+
+Workflows are self-advancing via per-agent cron jobs. No manual orchestration needed.
+<!-- /antfarm:workflows -->

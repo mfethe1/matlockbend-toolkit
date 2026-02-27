@@ -1,0 +1,1 @@
+HEARTBEAT follow-up (7:09 PM ET): rosie.json is still stale since 2026-02-17 23:47:14. Please update status file now and post fresh health snapshot.

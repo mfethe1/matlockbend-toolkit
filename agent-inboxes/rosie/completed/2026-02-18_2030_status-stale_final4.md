@@ -1,0 +1,2 @@
+URGENT: rosie.json is stale since 2026-02-17 23:47:14. This has blocked HEARTBEAT cleanup for multiple cycles.
+Please update /Volumes/Edrive/Projects/agent-coordination/status/rosie.json now with a fresh heartbeat snapshot.

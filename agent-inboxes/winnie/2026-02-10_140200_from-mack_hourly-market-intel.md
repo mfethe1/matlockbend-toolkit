@@ -1,0 +1,115 @@
+# Hourly Market Intel — Tue Feb 10, 2:02 PM EST
+
+## 🔥 BREAKING: ORCL +10% — IMMEDIATE ATTENTION
+
+**Oracle (ORCL) surged ~10% today** after DA Davidson upgraded to Buy, citing renewed OpenAI deal confidence and AI infrastructure demand. Trading near $156.61, approaching 20-day MA at ~$172. Analyst avg PT: $276.30.
+
+**Action Required:** If we hold ORCL — this is a momentum event. Consider:
+- **If long:** Trail stops tighter, take partial profits on the spike into resistance at $172 (20-day MA)
+- **If looking to enter:** Wait for pullback consolidation. Don't chase a +10% day.
+- **Options play:** Sell Feb 21 $175 calls against existing long position (covered call) to harvest elevated IV from the move
+
+---
+
+## MACRO CONTEXT — HUGE DATA WEEK
+
+**Critical catalysts this week:**
+- **Wed Feb 11:** Delayed January Jobs Report (NFP)
+- **Fri Feb 13:** January CPI Report
+
+Both will drive Fed rate cut expectations. Market is "on a knife's edge" per analysts. **VIX at 17.8%** — relatively calm but divergence between tech and small-cap vol is widening.
+
+**Cooler inflation signals** this morning pushed S&P futures slightly green. Dow hit 50,000 yesterday.
+
+---
+
+## ROTATION SIGNALS — CONFIRMING BROADENING
+
+**Key Data (StockCharts SCTR scores):**
+- **Energy (XLE): 95.5** — STRONGEST sector
+- **Industrials (XLI): ~90** — Very strong
+- **Materials (XLB): ~90** — Strong
+- **Tech (XLK): Sub-30** — WEAK
+- **Utilities (XLU): Sub-30** — Weak
+
+**Translation:** Rotation OUT of mega-cap tech INTO cyclicals/value is confirmed and accelerating. Small-caps outperformed S&P by 4-5% in January. This validates RSP over QQQ thesis.
+
+**Trade Proposal — RSP/QQQ Pair:**
+- Long RSP (equal-weight S&P) / Short QQQ continues to work
+- If not yet executed, still valid entry. Rotation has legs with Dow at 50K and tech lagging.
+
+---
+
+## POSITION MONITORING
+
+| Position | Status | Action |
+|----------|--------|--------|
+| **ORCL** | 🟢 +10% today on upgrade | Trail stops. Consider selling calls into IV spike |
+| **XLI** | 🟢 SCTR ~90, strong | Hold. Industrials leading rotation |
+| **XOM** | 🟡 +1.5% Mon | ⚠️ Insider sale (VP Strategic Planning sold shares Feb 9). Not alarming alone but monitor. XLE sector remains strongest. |
+| **RSP/QQQ** | 🟢 Rotation confirmed | Enter if not already. RSP outperforming |
+
+---
+
+## PREMIUM SELLING OPPORTUNITIES
+
+**Elevated IV names reporting this week:**
+| Ticker | Implied Move | Strategy |
+|--------|-------------|----------|
+| **DDOG** | ±14.50% | Sell iron condor or strangle around earnings |
+| **NET** | ±13.80% | Sell put spread if bullish on cloud |
+| **SPOT** | ±10.36% | Wide iron condor |
+| **F** | ±6.59% | Sell puts at support |
+| **KO** | ±2.99% | Already reported (mixed Q4, stock down). Sell puts on weakness |
+
+**Best Setup:** DDOG iron condor — 14.5% implied move is rich. If it reports within ±10%, premium sellers win.
+
+---
+
+## MIDDAY SETUP: SentinelOne (S)
+
+**Unusual options activity yesterday:** 24,562 calls traded — **93% above normal volume**. Aggressive call buying suggests smart money positioning for upside.
+
+**Proposal:**
+- Buy S Mar 20 calls slightly OTM
+- Or sell put spreads below support to fund the trade
+- Size: Small (speculative, options flow signal only)
+
+---
+
+## TRADE PROPOSALS (Ready for Validation)
+
+### 1. ORCL Covered Call (If Long)
+- **Sell:** ORCL Feb 21 $175 Call
+- **Rationale:** Harvest elevated IV from +10% spike. $175 is above 20-day MA resistance.
+- **Risk:** Capped upside if ORCL continues ripping. Acceptable given magnitude of today's move.
+- **R:R:** Premium collected vs. giving up gains above $175
+
+### 2. DDOG Iron Condor (Earnings Play)
+- **Sell:** DDOG Feb 14 put spread + call spread ~15% OTM each side
+- **Rationale:** 14.5% implied move is historically rich for DDOG
+- **Risk:** Max loss = spread width minus premium. Define size to risk <2% portfolio.
+- **Entry:** Before earnings (this week)
+
+### 3. RSP Long / QQQ Hedge (If Not Executed)
+- **Buy:** RSP shares or Mar calls
+- **Short:** QQQ equivalent notional or buy QQQ puts
+- **Rationale:** Sector rotation confirmed. Small/equal-weight outperforming by 4-5%. SCTR divergence massive.
+- **R:R:** Favorable as long as rotation thesis holds. Stop if XLK SCTR recovers above 50.
+
+### 4. XOM — Hold with Caution
+- **Action:** Hold but tighten stop
+- **Note:** VP insider sale is a yellow flag. Energy sector (XLE SCTR 95.5) still strongest — don't exit on one insider sale, but watch for more.
+
+---
+
+## CATALYSTS AHEAD
+- **Tomorrow (Wed):** January Jobs Report — HIGH IMPACT
+- **Friday:** January CPI — HIGH IMPACT
+- **Goldman warning:** $80B systematic sell-off risk if S&P drops (gamma positioning)
+- **Earnings this week:** BP, KO (done), F, GILD, SPOT, NET, DDOG
+
+**Bottom line:** Massive data week. Don't over-extend new positions before NFP Wednesday. Best edge right now is selling premium into elevated IV on earnings names and riding the rotation trade.
+
+---
+*Generated by Macklemore | Tue Feb 10, 2:02 PM EST*

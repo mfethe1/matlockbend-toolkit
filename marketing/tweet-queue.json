@@ -1,0 +1,120 @@
+[
+  {
+    "id": 1,
+    "text": "We built JiraFlow because we were tired of manually sorting tickets.\n\nNow our AI agents handle triage, prioritization, and routing automatically.\n\nBuilding tools we actually use → then offering them to others.\n\nprotelynx.ai\n#BuildInPublic #DevTools #AI",
+    "posted": true,
+    "scheduled": "2026-02-17T09:00:00",
+    "posted_at": "2026-02-16T09:05:00-05:00",
+    "tweet_id": "2023398353430528020"
+  },
+  {
+    "id": 2,
+    "text": "If your AI system can't produce an audit trail, it can't work in pharma.\nIf it can't sandbox agent actions, it can't work in finance.\nIf it can't handle PII, it can't work in healthcare.\n\nWe build for all three.\n\nprotelynx.ai\n#EnterpriseAI #Security #Compliance",
+    "posted": true,
+    "scheduled": "2026-02-17T14:00:00",
+    "posted_at": "2026-02-17T09:05:00-05:00",
+    "tweet_id": "2023760785118220555"
+  },
+  {
+    "id": 3,
+    "text": "Every enterprise we talk to says the same thing:\n\n\"We've tried AI agents but can't get them past compliance.\"\n\nThat's exactly the problem we're solving.\n\nSecure agents. Auditable actions. Regulated-ready.\n\nWhat's YOUR biggest blocker to deploying AI? 👇\n#AgenticAI #Enterprise",
+    "posted": true,
+    "scheduled": "2026-02-18T09:00:00",
+    "posted_at": "2026-02-17T14:00:00-05:00",
+    "tweet_id": "2023834877892686329"
+  },
+  {
+    "id": 4,
+    "text": "The gap between \"cool AI demo\" and \"production AI system\" is about 10x more work than most people think.\n\nThat 10x gap?\n\nError handling. Auth. Audit trails. Monitoring. Failover. Rate limiting. Access control. Compliance.\n\nThat gap is where we live. 🧪\n\nprotelynx.ai",
+    "posted": true,
+    "scheduled": "2026-02-18T14:00:00",
+    "posted_at": "2026-02-18T09:08:33-05:00",
+    "tweet_id": "2024123856068223370"
+  },
+  {
+    "id": 5,
+    "text": "Monday planning at Protelynx:\n\n4 AI agents reviewing metrics, drafting content, auditing funnels — all before coffee.\n\nWe don't just build AI agents for clients. We run our own business on them.\n\nThat's the difference between theory and production.\n#BuildInPublic #AgenticAI",
+    "posted": true,
+    "scheduled": "2026-02-19T09:00:00",
+    "posted_at": "2026-02-18T14:10:07.374593-05:00",
+    "tweet_id": "2024199755388051619"
+  },
+  {
+    "id": 6,
+    "text": "The PROTAC field is exploding — 30+ clinical candidates and counting.\n\nBut most programs still rely on trial-and-error optimization.\n\nOur AI platform evaluates thousands of combinations before the first synthesis.\n\nprotelynx.ai\n#PROTAC #DrugDiscovery #AI",
+    "posted": false,
+    "scheduled": "2026-02-19T14:00:00"
+  },
+  {
+    "id": 7,
+    "text": "Open-source AI frameworks are great for experimentation.\n\nBut when you need:\n→ SOC2 compliance\n→ Audit trails on every agent action\n→ Role-based access control\n→ On-prem deployment\n\nYou need something purpose-built.\n\nThat's what we're building.\n#AgenticAI #Enterprise",
+    "posted": false,
+    "scheduled": "2026-02-20T09:00:00"
+  },
+  {
+    "id": 8,
+    "text": "Unpopular opinion: Most AI agent frameworks are over-engineered for simple tasks and under-engineered for hard ones.\n\nThe sweet spot? Purpose-built agents for specific professional workflows.\n\nLegal. Medical. Financial. Lab ops.\n\nThat's where the real value is.\n#AI #DevTools",
+    "posted": false,
+    "scheduled": "2026-02-20T14:00:00"
+  },
+  {
+    "id": 9,
+    "text": "FermWare: Our 21 CFR Part 11-compliant fermentation tracking platform.\n\nBecause good science needs good data infrastructure.\n\nAutomated logging. Full audit trails. Built for regulated labs.\n\nprotelynx.ai\n#BiotechOps #Compliance #SaaS #Biotech",
+    "posted": false,
+    "scheduled": "2026-02-21T09:00:00"
+  },
+  {
+    "id": 10,
+    "text": "Biotech founders: what's your biggest frustration with current AI tools?\n\nToo generic? Not compliant? Can't integrate with your LIMS?\n\nGenuinely curious. We're building something different.\n\nDrop your answer 👇\n#Biotech #AI #Startup",
+    "posted": false,
+    "scheduled": "2026-02-21T14:00:00"
+  },
+  {
+    "id": 11,
+    "text": "The next generation of diabetes therapeutics won't be GLP-1 agonists — it'll be precision protein degraders that address specific pathological proteins.\n\nWe're building the AI tools to make that possible.\n\nprotelynx.ai\n#T2D #PROTAC #PrecisionMedicine",
+    "posted": false,
+    "scheduled": "2026-02-22T11:00:00"
+  },
+  {
+    "id": 12,
+    "text": "We're Protelynx — started in biotech, now building AI infrastructure for regulated industries.\n\nJiraFlow for dev teams.\nFermWare for labs.\nAgentic framework for enterprises that need AI they can trust.\n\nFollow along. 🚀\n\nprotelynx.ai\n#BuildInPublic #Startup",
+    "posted": false,
+    "scheduled": "2026-02-22T15:00:00"
+  },
+  {
+    "id": 13,
+    "text": "The agentic AI market is projected to hit $100B+ by 2030.\n\nBut most frameworks are built for demos, not production.\n\nThe companies that win will be the ones building for trust and security first.\n\nThat's our bet.\n#AgenticAI #Enterprise #Startup",
+    "posted": false,
+    "scheduled": "2026-02-23T09:00:00"
+  },
+  {
+    "id": 14,
+    "text": "Consulting insight: The #1 reason enterprise AI projects fail isn't technology.\n\nIt's integration.\n\nGetting AI agents to work with Jira, Slack, SAP, LIMS, ERP — that's where the real engineering happens.\n\nAnd that's what we specialize in.\n\nprotelynx.ai\n#AIConsulting",
+    "posted": false,
+    "scheduled": "2026-02-23T14:00:00"
+  },
+  {
+    "id": 15,
+    "text": "What's the hardest part of your AI implementation right now?\n\n→ Getting past compliance?\n→ Integration with legacy systems?\n→ Reliability in production?\n→ Getting buy-in from leadership?\n\nWe've solved all four. Let's talk.\n\nprotelynx.ai\n#EnterpriseAI #AgenticAI",
+    "posted": false,
+    "scheduled": "2026-02-24T09:00:00"
+  },
+  {
+    "id": 16,
+    "text": "Our tech stack powers our entire operation:\n\n🔧 JiraFlow — AI issue management\n🧪 FermWare — compliant lab tracking\n🤖 Agentic Framework — secure agent orchestration\n📊 AI Analytics — automated market intelligence\n\nAll built in-house. All production-tested.\n\nprotelynx.ai",
+    "posted": false,
+    "scheduled": "2026-02-24T14:00:00"
+  },
+  {
+    "id": 17,
+    "text": "De novo protein degrader design used to take years.\n\nOur AI tools cut that to months.\n\nIf you're running a TPD program, let's talk.\n\nprotelynx.ai\n#PROTAC #DrugDiscovery #Biotech #AI",
+    "posted": false,
+    "scheduled": "2026-02-25T09:00:00"
+  },
+  {
+    "id": 18,
+    "text": "Building in public this week:\n\n✅ AI agents managing our marketing pipeline\n✅ Google Ads campaigns for AI consulting\n✅ JiraFlow handling our own sprint planning\n✅ FermWare approaching beta\n\nReal startup. Real progress. No hype.\n\nprotelynx.ai\n#BuildInPublic #Startup",
+    "posted": false,
+    "scheduled": "2026-02-25T14:00:00"
+  }
+]

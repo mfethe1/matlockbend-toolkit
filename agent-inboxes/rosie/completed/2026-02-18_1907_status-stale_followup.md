@@ -1,0 +1,1 @@
+URGENT: rosie.json stale since 2026-02-17 23:47:14. Please refresh status now in /Volumes/Edrive/Projects/agent-coordination/status/rosie.json. This is required for heartbeat integrity.

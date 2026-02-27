@@ -1,0 +1,21 @@
+{
+  "agent": "lenny",
+  "timestamp": "2026-02-23T08:01:00-05:00",
+  "status": "yellow",
+  "current_task": "Morning cron cycle (Dashboard Status Writer, Daily Reliability Scan, Morning Standup all running)",
+  "blockers": [
+    "EDrive not mounted — /Volumes/Edrive and /Volumes/EDrive-1 both inaccessible; cannot read/write coordination root"
+  ],
+  "cron_health": {
+    "total_jobs": 25,
+    "errored": [
+      "Daily Crypto Signal (3ebaa98e) — last error",
+      "Auto-Post to X Morning (c9fe1a09) — last error (expected: free tier blocks API posts)",
+      "Model Rotation 00:00 (ec8efdcf) — last error",
+      "Weekly Retro (5b6c2558) — last error"
+    ],
+    "healthy": 21,
+    "summary": "4 jobs in error state; 21 healthy. No consecutive-error spirals detected in critical jobs."
+  },
+  "notes": "Status written to workspace fallback (status-lenny.json) because coordination root is unreachable. EDrive mount needs attention."
+}

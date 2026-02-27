@@ -1,32 +1,3 @@
-# Python
 __pycache__/
-*.py[cod]
-*.pyo
-*.pyd
-.pytest_cache/
-.ruff_cache/
-.mypy_cache/
-
-# Virtualenvs
-.venv/
-venv/
-
-# macOS
-.DS_Store
-
-# Node
-node_modules/
-
-# Logs
-*.log
-fermware_local/
-jira_agent_local/
-EDrive-mount/
-.venv/
-secrets/
-
-# Trading runtime state / secrets
-trading/schwab_token.json
-trading/monitor_heartbeat.json
-trading/*token*.json
-!trading/schwab_token.example.json
+nats.log
+*.pyc
