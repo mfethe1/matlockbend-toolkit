@@ -57,7 +57,13 @@ http_call() {
 
   request_id="$(tr -d '\r' < "$headers" | grep -i '^x-request-id:' | head -1 | sed 's/^x-request-id:[[:space:]]*//I' || true)"
   if [ "$payload" != "" ]; then
-    payload_hash=$(printf '%s' "$payload" | sha256sum | awk '{print $1}')
+    if command -v sha256sum >/dev/null 2>&1; then
+      payload_hash=$(printf '%s' "$payload" | sha256sum | awk '{print $1}')
+    elif command -v shasum >/dev/null 2>&1; then
+      payload_hash=$(printf '%s' "$payload" | shasum -a 256 | awk '{print $1}')
+    else
+      payload_hash="no_sha_tool"
+    fi
   else
     payload_hash=""
   fi
@@ -120,9 +126,16 @@ probe_authed "/api/openapi.json" "GET" ""
 probe_authed "/api/v1/memu/health" "GET" ""
 probe_authed "/api/v1/memu/recent" "GET" ""
 
-probe_authed "/api/v1/memu/search" "POST" '{"query":"smoke test","k":5}'
+# Modern search endpoint requires embedding
+# Using python one-liner to generate dummy 1536-dim vector if needed, or just rely on search-text
+# probe_authed "/api/v1/memu/search" "POST" "{\"query_embedding\":$EMBED1536,\"k\":5}"
+
+# Text-based search (preferred for smoke tests)
 probe_authed "/api/v1/memu/search-text" "POST" '{"query":"smoke test","k":5}'
-probe_authed "/api/v1/memu/store/search" "POST" '{"query":"smoke test","k":5}'
+
+# Legacy route removed (was 404)
+# probe_authed "/api/v1/memu/store/search" "POST" '{"query":"smoke test","k":5}'
+
 probe_authed "/api/v1/memu/recent" "GET" ""
 probe_authed "/api/v1/memu/add" "POST" '{"content":"memu smoke test placeholder","metadata":{"agent_id":"smoke_test"}}'
 
