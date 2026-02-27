@@ -1,5 +1,5 @@
 # BACKLOG.md — Agent Coordination
-**Last Updated:** 2026-02-27 00:20 EST by Lenny
+**Last Updated:** 2026-02-27 09:15 EST by Macklemore (health review)
 **Lane-Lock:** JiraFlow + BuildBid ONLY. FermWare/NexusOS/OptionsFlow are PARKED.
 
 ---
@@ -128,6 +128,17 @@
 
 ### ACTION TAKEN — memU self-healing hardening (2026-02-23 15:38)
 - Hardened deterministic failover for Warden + compose-stack resiliency.
+
+### P2 — Triage 8 failing cron jobs (2026-02-27, health review)
+- **Owner:** Macklemore | **Status:** NEW
+- **Issue:** 8 cron jobs in error state: X posts (4), Innovation Scout, iOS upstream sync, JiraFlow Outreach, QMD Chrome Extension, Daily Maintenance
+- **Next Action:** Disable X-related jobs (free-tier can't post). Investigate Innovation Scout + iOS sync + QMD errors for root cause. Fix or disable.
+- **Impact:** 19% cron failure rate; wasted compute + noisy logs.
+
+### P2 — Session count audit (2026-02-27, health review)
+- **Owner:** Macklemore | **Status:** NEW
+- **Issue:** 481 active sessions — possible session leak or missing cleanup policy.
+- **Next Action:** Audit session age distribution; implement TTL or auto-cleanup for stale sessions.
 
 ### P1 — Fix BACKUP_PASSPHRASE for integrity drill (2026-02-27)
 - **Owner:** Michael (requires secret provisioning)
