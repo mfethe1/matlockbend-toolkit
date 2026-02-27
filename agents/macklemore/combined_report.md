@@ -1,4 +1,4 @@
-# Combined Pulse Report — 2026-02-27 17:03
+# Combined Pulse Report — 2026-02-27 18:04
 
 ---
 ## pulse_check
@@ -6,10 +6,10 @@
 ## Disk
 ✅ Root disk at 5%
 ## Memory
-Free pages: 232507
-Memory delta vs last run: 151949 pages
+Free pages: 343443
+Memory delta vs last run: 110936 pages
 ## Git
-Total uncommitted: 17 (agent-owned: 2)
+Total uncommitted: 14 (agent-owned: 4)
 ✅ Git clean enough
 ## EDrive
 ✅ EDrive mounted
@@ -27,19 +27,19 @@ Total uncommitted: 17 (agent-owned: 2)
 ## Summary
 - parser_mode: jobs.json
 - jobs_enabled: 44
-- jobs_running_now: 1
+- jobs_running_now: 2
 - jobs_with_issues: 1
 - jobs_with_invalid_model_refs: 0
 - model_autofixes_applied: 0
 - delivery_target_autofixes_applied: 0
-- avg_last_duration_ms: 59202
+- avg_last_duration_ms: 60309
 - p95_last_duration_ms: 127698
 - slow_jobs_over_60s: 13
 - max_slow_job_ms: 323669
 - log_window_minutes: 180
 - gateway_embeddings_quota_errors(window): 0
-- gateway_embedded_api_rate_limit(window): 383
-- gateway_embedded_api_rate_limit_unique_minutes(window): 78
+- gateway_embedded_api_rate_limit(window): 316
+- gateway_embedded_api_rate_limit_unique_minutes(window): 65
 - node_gateway_etimedout(window): 0
 - node_module_missing_ignore(window): 0
 - node_module_missing_ignore_recovered_now: false
@@ -54,7 +54,7 @@ Total uncommitted: 17 (agent-owned: 2)
 ## Issues
 - 100d6ea9-145f-44ed-a470-409a4c904f24 | Macklemore OpenClaw Upstream Check (every 3h) | status=error | consecutiveErrors=2 | stale=false | neverRan=false
 ## Platform Signals Requiring Attention
-- ⚠️ embedded API rate-limit sustained 78 unique minutes (> 50); total lines=383
+- ⚠️ embedded API rate-limit sustained 65 unique minutes (> 50); total lines=316
 ## Platform Signals (Warnings)
 - ⚠️ telegram chat_not_found 2 times (warn >= 1)
 
@@ -63,10 +63,10 @@ Total uncommitted: 17 (agent-owned: 2)
 
 ## Endpoint
 - Base: https://api-production-86f5.up.railway.app/api/v1/memu
-✅ Health endpoint OK (http=200, latency=178ms)
-- Latency samples(ms): 237 178 147 210 144
-- p95 latency(ms): 237
-✅ memU latency within target (<250ms median+p95): median=178ms, p95=237ms
+✅ Health endpoint OK (http=200, latency=152ms)
+- Latency samples(ms): 130 152 148 186 270
+- p95 latency(ms): 270
+ℹ️  Isolated tail-latency spike (median=152ms, p95=270ms, samples>=250ms=1/5); not paging
 ## Auth Contract
 ✅ Search endpoint enforces auth (http=401)
 ✅ Search-text endpoint enforces auth (http=401)
@@ -78,7 +78,7 @@ Total uncommitted: 17 (agent-owned: 2)
 ## memory_audit
 
 ## Summary
-- files_scanned: 50
+- files_scanned: 51
 - expired_tags: 0
 - expiring_soon(<=3d): 0
 - invalid_expires_tags: 0
