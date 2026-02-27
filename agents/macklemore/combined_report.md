@@ -1,4 +1,4 @@
-# Combined Pulse Report — 2026-02-27 14:03
+# Combined Pulse Report — 2026-02-27 15:08
 
 ---
 ## pulse_check
@@ -6,18 +6,18 @@
 ## Disk
 ✅ Root disk at 5%
 ## Memory
-Free pages: 200752
-Memory delta vs last run: -116543 pages
+Free pages: 80558
+Memory delta vs last run: -120194 pages
 ⚠️  Severe memory drop (>100000 pages since last run)
 ### Top Memory Processes
-- 53407 openclaw-gateway  8.8 2206560
-- 74824 /Applications/Go  2.3 580288
--   638 /Applications/Go  1.8 450224
-- 25482 /Applications/Go  1.7 426688
-- 70326 opencode          1.6 398640
-- 53071 /Applications/Go  1.4 350992
+- 53407 openclaw-gateway 10.1 2538224
+- 74824 /Applications/Go  2.3 587712
+-   638 /Applications/Go  1.8 444912
+- 25482 /Applications/Go  1.7 426080
+- 86733 /Applications/Go  1.6 412144
+- 70326 opencode          1.6 401680
 ## Git
-Total uncommitted: 15 (agent-owned: 3)
+Total uncommitted: 15 (agent-owned: 2)
 ✅ Git clean enough
 ## EDrive
 ✅ EDrive mounted
@@ -34,46 +34,42 @@ Total uncommitted: 15 (agent-owned: 3)
 
 ## Summary
 - parser_mode: jobs.json
-- jobs_enabled: 49
-- jobs_running_now: 1
+- jobs_enabled: 44
+- jobs_running_now: 4
 - jobs_with_issues: 0
 - jobs_with_invalid_model_refs: 0
 - model_autofixes_applied: 0
 - delivery_target_autofixes_applied: 0
-- avg_last_duration_ms: 44486
-- p95_last_duration_ms: 114858
+- avg_last_duration_ms: 52398
+- p95_last_duration_ms: 146338
 - slow_jobs_over_60s: 11
-- max_slow_job_ms: 147791
+- max_slow_job_ms: 323669
 - log_window_minutes: 180
 - gateway_embeddings_quota_errors(window): 0
-- gateway_embedded_api_rate_limit(window): 363
-- gateway_embedded_api_rate_limit_unique_minutes(window): 70
+- gateway_embedded_api_rate_limit(window): 370
+- gateway_embedded_api_rate_limit_unique_minutes(window): 74
 - node_gateway_etimedout(window): 0
 - node_module_missing_ignore(window): 0
 - node_module_missing_ignore_recovered_now: false
 - gateway_delivery_recovery_budget_exceeded(window_lines): 0
 - gateway_delivery_recovery_budget_exceeded(window_unique_runs): 0
-- gateway_telegram_chat_not_found(window): 2
+- gateway_telegram_chat_not_found(window): 0
 - gateway_telegram_chat_not_found_legacy_alias(window): 0
 - platform_signal_issues: 1
-- platform_signal_warnings: 1
-## Top chat_not_found targets
-- -1002498495498: 1
+- platform_signal_warnings: 0
 🛑 Cron jobs healthy, but platform signals show hard failures
 ## Platform Signals Requiring Attention
-- ⚠️ embedded API rate-limit sustained 70 unique minutes (> 50); total lines=363
-## Platform Signals (Warnings)
-- ⚠️ telegram chat_not_found 2 times (warn >= 1)
+- ⚠️ embedded API rate-limit sustained 74 unique minutes (> 50); total lines=370
 
 ---
 ## memu_health_check
 
 ## Endpoint
 - Base: https://api-production-86f5.up.railway.app/api/v1/memu
-✅ Health endpoint OK (http=200, latency=202ms)
-- Latency samples(ms): 255 202 270 195 162
-- p95 latency(ms): 270
-ℹ️  Isolated tail-latency spike (median=202ms, p95=270ms, samples>=250ms=2/5); not paging
+✅ Health endpoint OK (http=200, latency=183ms)
+- Latency samples(ms): 181 203 237 183 178
+- p95 latency(ms): 237
+✅ memU latency within target (<250ms median+p95): median=183ms, p95=237ms
 ## Auth Contract
 ✅ Search endpoint enforces auth (http=401)
 ✅ Search-text endpoint enforces auth (http=401)
