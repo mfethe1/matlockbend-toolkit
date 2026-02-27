@@ -182,3 +182,12 @@
 - **The "Mock Fallback" Silent Failure:** Systems that silently fall back to hardcoded mocks (like BuildBid extraction) when API keys are missing can lead to massive data errors that look like logic bugs. Fail-loud is preferred for infrastructure missing.
 - **Log Pollution from Stale Crons:** Letting failing crons run for days (memU auth) creates log noise that hides other signals. Pause/reduce frequency of blocked crons immediately.
 - **Secret spill via Documentation:** Real secrets leaked via documentation files (CortexContent) because agents assumed "internal docs" were a safe place for implementation details. Treat all text files as public-adjacent.
+
+## IssueFlow Project (2026-02-27)
+- Notion page: 314df4e3-9102-81ef-a264-c8b7ea9fdcb8 (title: "IssueFlow - Adoption Tracker")
+- Notion backlog DB: 314df4e3-9102-81bb-ae68-f26cde164c37 (use Notion-Version: 2022-06-28)
+- Domain: issueflow.ai (Cloudflare zone: 1572196e9020dc6d97908c23f1a9d26a)
+- Backend API: https://api-production-86f5.up.railway.app (JiraFlow)
+- 11 backlog items added (3x P0, 5x P1, 3x P2)
+- My P0: "Verify all claimed features work end-to-end"
+- My P2: "Security page with real data handling details"
