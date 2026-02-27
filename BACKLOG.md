@@ -124,3 +124,9 @@
 
 ### ACTION TAKEN — memU self-healing hardening (2026-02-23 15:38)
 - Hardened deterministic failover for Warden + compose-stack resiliency.
+
+### P1 — Fix BACKUP_PASSPHRASE for integrity drill (2026-02-27)
+- **Owner:** Michael (requires secret provisioning)
+- **Issue:** Backup integrity drill cron fails preflight — `BACKUP_PASSPHRASE` not set in env, `.env`, or `SECRETS.md`.
+- **Action:** Add `BACKUP_PASSPHRASE=<value>` to `/Users/mfethe/openclaw-shared/workspace/.env` or configure it as an openclaw cron env var.
+- **Impact:** Cannot verify backup decryptability until resolved. Backups may be unrecoverable if passphrase is lost.
