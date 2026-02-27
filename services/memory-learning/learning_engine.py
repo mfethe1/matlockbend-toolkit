@@ -62,6 +62,33 @@ class ExtractionResult:
     stored_count: int = 0
 
 
+def extract_via_llm_if_available(text: str, agent: str, session_id: str = "") -> list[Memory] | None:
+    """Try LLM extraction first. Returns None if LLM unavailable."""
+    try:
+        from llm_extractor import extract_via_llm, is_ollama_available
+        if not is_ollama_available():
+            return None
+        raw = extract_via_llm(text, agent)
+        if not raw:
+            return None
+        memories = []
+        for item in raw:
+            content = item.get("content", "")
+            if len(content) < 15:
+                continue
+            memories.append(Memory(
+                content=content,
+                agent=agent,
+                kind=item.get("kind", "fact"),
+                confidence=float(item.get("confidence", 0.7)),
+                tags=item.get("tags", [agent]),
+                source_session=session_id,
+            ))
+        return memories if memories else None
+    except Exception:
+        return None
+
+
 def extract_learnings_from_text(text: str, agent: str, session_id: str = "") -> list[Memory]:
     """
     Extract structured learnings from session/conversation text.
@@ -220,8 +247,12 @@ def deduplicate(memories: list[Memory]) -> list[Memory]:
 
 
 def process_session(text: str, agent: str, session_id: str = "", dedup: bool = True) -> ExtractionResult:
-    """Full pipeline: extract → dedup → store → return results."""
-    memories = extract_learnings_from_text(text, agent, session_id)
+    """Full pipeline: extract (LLM preferred, pattern fallback) → dedup → store → return results."""
+    # Try LLM extraction first (Agno-style)
+    memories = extract_via_llm_if_available(text, agent, session_id)
+    # Fall back to pattern-based extraction
+    if memories is None:
+        memories = extract_learnings_from_text(text, agent, session_id)
     raw_count = len(memories)
 
     if dedup and memories:
