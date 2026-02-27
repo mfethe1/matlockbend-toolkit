@@ -91,6 +91,7 @@
 | H3 | BuildBid: deployment verification | Mack + Lenny | ✅ HARDENED | Site LIVE at buildbid.app ✅ |
 | H14 | BuildBid: Lot-accurate geometry extraction hardening | Lenny | DONE | added polygon sanitization + merge fallback + tests (2026-02-24) |
 | H15 | BuildBid: Context-aware line-item feasibility rollout | Winnie | IN_PROGRESS | finish fail/warn/block semantics |
+| H16 | BuildBid: Trade partitioning logic (trade-partitioner.ts) | Rosie | ✅ DONE | Implemented deterministic partitioner + tests (6 passing). Ready for wiring. |
 | H19 | BuildBid: Critical-review gate enforcement in CI/release | Lenny | ✅ DONE | Verified: 11/11 gate tests pass, CI workflow enforces gate before deploy (commit 5682057) |
 | H20 | BuildBid: Auth gap — `/api/bid-outcome` accepts unauth writes | Lenny | ✅ DONE | Auth guards added (commit 048d0ea, 2026-02-27 04:36) |
 | H21 | BuildBid: Auth gap — `/api/uploads` leaks upload history unauth | Lenny | ✅ DONE | Auth guards added (commit 048d0ea, 2026-02-27 04:36) |
