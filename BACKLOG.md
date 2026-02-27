@@ -38,13 +38,11 @@
       - Evidence: H14 ✅ (polygon sanitization), H19 ✅ (CI gate, commit 5682057), H20/H21/H22 ✅ (auth guards, commit 048d0ea), test fixes (commit 4c07bf6)
       - All auth gaps closed, security tests updated to verify rejection, fuzz tests fixed.
       - Next Action: None — pressure test complete.
-- [ ] [M5b] **BuildBid Cycle 13 Break-First QA (2026-02-27 12:15 EST)**
+- [x] [M5b] **BuildBid Cycle 13 Break-First QA (2026-02-27 12:15 EST)**
       - Owner: Lenny
-      - Status: BREAKPOINTS FOUND — build ✅, 440/440 tests pass, but 19 API routes lack auth
-      - Evidence: `tests/security/unauth-api-breakpoints-cycle13.test.ts` (3 tests documenting broken state)
-      - Critical finding: admin metrics, estimate CRUD, all 3D/vision AI routes (12 cost-incurring endpoints), RFI generation, and NIC scan are all callable without authentication
-      - BLOCKER: S7 must be resolved before production is safe for multi-tenant use
-      - Next Action: Add `createClient()` + `getUser()` auth guard to all 19 routes, flip test expectations to require 401
+      - Status: ✅ DONE — S7 resolved (commit 337d791), fuzz test fix (commit 9e91e4c), 440/440 tests pass
+      - Evidence: All 19 routes auth-guarded, 3/3 security breakpoint tests pass, full suite green
+      - Next Action: None — Cycle 13 QA complete.
 
 ## 📌 Open-Source Improvement Sweep — Top Priorities (P0→P2)
 - [P0] [C16] **Experiment: OS-Level Container Isolation for Agent Skills (NanoClaw style)**
@@ -71,7 +69,7 @@
 | S4 | Quarantine env-harvesting skills (mission-control, x-twitter) | Lenny | PENDING | Review or sandbox these skills per 2026-02-25 finding |
 | S5 | Add secret-scan pre-commit hook for workspace | Lenny | IN_PROGRESS | Implement today — grep patterns for sk-ant/ghp_/AKIA/rk_live_/Bearer (Innovation Scout 2026-02-27) |
 | S6 | Memory eval backlog consolidation — 2h shootout, pick 1 winner | Winnie + Lenny | PENDING | Winnie picks top 3; Lenny designs 10-query benchmark (Innovation Scout 2026-02-27) |
-| S7 | **BuildBid: 19 API routes missing auth guards** (Cycle 13 QA) | Lenny | BREAKPOINT_FOUND | Add Supabase auth checks to all sensitive routes. Critical: `/api/admin/upload-metrics`, `/api/estimate/[id]/*` (3 routes), `/api/3d/*` (5 cost-incurring routes), `/api/vision/*` (7 AI routes), `/api/nic-scan`, `/api/review-estimate`, `/api/rfi*` (3 routes), `/api/voice-estimate`. Test: `tests/security/unauth-api-breakpoints-cycle13.test.ts` |
+| S7 | **BuildBid: 19 API routes missing auth guards** (Cycle 13 QA) | Mack (sub-agent) | ✅ DONE (commit 337d791, 2026-02-27) | All 19 routes guarded. 3/3 security tests pass. Verified by Lenny cron 13:06. |
 
 ## 🔴 CRITICAL / THIS WEEK
 
