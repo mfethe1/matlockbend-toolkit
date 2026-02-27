@@ -1,4 +1,4 @@
-# Combined Pulse Report — 2026-02-27 12:04
+# Combined Pulse Report — 2026-02-27 13:03
 
 ---
 ## pulse_check
@@ -6,10 +6,10 @@
 ## Disk
 ✅ Root disk at 5%
 ## Memory
-Free pages: 365033
-Memory delta vs last run: 130537 pages
+Free pages: 317295
+Memory delta vs last run: -47738 pages
 ## Git
-Total uncommitted: 13 (agent-owned: 2)
+Total uncommitted: 16 (agent-owned: 2)
 ✅ Git clean enough
 ## EDrive
 ✅ EDrive mounted
@@ -27,19 +27,19 @@ Total uncommitted: 13 (agent-owned: 2)
 ## Summary
 - parser_mode: jobs.json
 - jobs_enabled: 49
-- jobs_running_now: 3
+- jobs_running_now: 1
 - jobs_with_issues: 0
 - jobs_with_invalid_model_refs: 0
 - model_autofixes_applied: 0
 - delivery_target_autofixes_applied: 0
-- avg_last_duration_ms: 41378
-- p95_last_duration_ms: 100965
-- slow_jobs_over_60s: 8
-- max_slow_job_ms: 122165
+- avg_last_duration_ms: 42482
+- p95_last_duration_ms: 108045
+- slow_jobs_over_60s: 10
+- max_slow_job_ms: 146338
 - log_window_minutes: 180
 - gateway_embeddings_quota_errors(window): 0
-- gateway_embedded_api_rate_limit(window): 402
-- gateway_embedded_api_rate_limit_unique_minutes(window): 76
+- gateway_embedded_api_rate_limit(window): 345
+- gateway_embedded_api_rate_limit_unique_minutes(window): 65
 - node_gateway_etimedout(window): 0
 - node_module_missing_ignore(window): 0
 - node_module_missing_ignore_recovered_now: false
@@ -50,10 +50,10 @@ Total uncommitted: 13 (agent-owned: 2)
 - platform_signal_issues: 1
 - platform_signal_warnings: 1
 ## Top chat_not_found targets
-- -1002350024102: 1
+- -1002498495498: 1
 🛑 Cron jobs healthy, but platform signals show hard failures
 ## Platform Signals Requiring Attention
-- ⚠️ embedded API rate-limit sustained 76 unique minutes (> 50); total lines=402
+- ⚠️ embedded API rate-limit sustained 65 unique minutes (> 50); total lines=345
 ## Platform Signals (Warnings)
 - ⚠️ telegram chat_not_found 2 times (warn >= 1)
 
@@ -62,10 +62,10 @@ Total uncommitted: 13 (agent-owned: 2)
 
 ## Endpoint
 - Base: https://api-production-86f5.up.railway.app/api/v1/memu
-✅ Health endpoint OK (http=200, latency=188ms)
-- Latency samples(ms): 165 232 191 143 188
-- p95 latency(ms): 232
-✅ memU latency within target (<250ms median+p95): median=188ms, p95=232ms
+✅ Health endpoint OK (http=200, latency=235ms)
+- Latency samples(ms): 235 151 264 260 176
+- p95 latency(ms): 264
+ℹ️  Isolated tail-latency spike (median=235ms, p95=264ms, samples>=250ms=2/5); not paging
 ## Auth Contract
 ✅ Search endpoint enforces auth (http=401)
 ✅ Search-text endpoint enforces auth (http=401)
