@@ -1,4 +1,4 @@
-# Combined Pulse Report — 2026-02-27 07:03
+# Combined Pulse Report — 2026-02-27 08:03
 
 ---
 ## pulse_check
@@ -6,10 +6,10 @@
 ## Disk
 ✅ Root disk at 5%
 ## Memory
-Free pages: 250597
-Memory delta vs last run: -89522 pages
+Free pages: 212022
+Memory delta vs last run: -38575 pages
 ## Git
-Total uncommitted: 20 (agent-owned: 2)
+Total uncommitted: 17 (agent-owned: 3)
 ✅ Git clean enough
 ## EDrive
 ✅ EDrive mounted
@@ -32,10 +32,14 @@ Total uncommitted: 20 (agent-owned: 2)
 - jobs_with_invalid_model_refs: 0
 - model_autofixes_applied: 0
 - delivery_target_autofixes_applied: 0
+- avg_last_duration_ms: 48338
+- p95_last_duration_ms: 120149
+- slow_jobs_over_60s: 8
+- max_slow_job_ms: 324297
 - log_window_minutes: 180
 - gateway_embeddings_quota_errors(window): 0
-- gateway_embedded_api_rate_limit(window): 216
-- gateway_embedded_api_rate_limit_unique_minutes(window): 43
+- gateway_embedded_api_rate_limit(window): 173
+- gateway_embedded_api_rate_limit_unique_minutes(window): 34
 - node_gateway_etimedout(window): 0
 - node_module_missing_ignore(window): 0
 - node_module_missing_ignore_recovered_now: false
@@ -49,17 +53,17 @@ Total uncommitted: 20 (agent-owned: 2)
 - bd8196f1-619a-4c86-ac29-f3e2dd8fad4f | Rosie Autonomous Trader (Hourly, Market Hours) | status=error | consecutiveErrors=8 | stale=false | neverRan=false
 - e45b68d8-1d65-474e-90aa-504feabe91d3 | X Reply Monitor | status=error | consecutiveErrors=3 | stale=false | neverRan=false
 ## Platform Signals (Warnings)
-- ⚠️ embedded API rate-limit sustained 43 unique minutes (warn >= 10); total lines=216
+- ⚠️ embedded API rate-limit sustained 34 unique minutes (warn >= 10); total lines=173
 
 ---
 ## memu_health_check
 
 ## Endpoint
 - Base: https://api-production-86f5.up.railway.app/api/v1/memu
-✅ Health endpoint OK (http=200, latency=157ms)
-- Latency samples(ms): 189 141 167 138 157
-- p95 latency(ms): 189
-✅ memU latency within target (<250ms median+p95): median=157ms, p95=189ms
+✅ Health endpoint OK (http=200, latency=175ms)
+- Latency samples(ms): 175 169 180 211 147
+- p95 latency(ms): 211
+✅ memU latency within target (<250ms median+p95): median=175ms, p95=211ms
 ## Auth Contract
 ✅ Search endpoint enforces auth (http=401)
 ✅ Search-text endpoint enforces auth (http=401)

@@ -1,4 +1,4 @@
-# Cron Health Check — 2026-02-27 07:03
+# Cron Health Check — 2026-02-27 08:03
 
 ## Summary
 - parser_mode: jobs.json
@@ -8,14 +8,14 @@
 - jobs_with_invalid_model_refs: 0
 - model_autofixes_applied: 0
 - delivery_target_autofixes_applied: 0
-- avg_last_duration_ms: 59889
-- p95_last_duration_ms: 270019
-- slow_jobs_over_60s: 10
-- max_slow_job_ms: 600037
+- avg_last_duration_ms: 48338
+- p95_last_duration_ms: 120149
+- slow_jobs_over_60s: 8
+- max_slow_job_ms: 324297
 - log_window_minutes: 180
 - gateway_embeddings_quota_errors(window): 0
-- gateway_embedded_api_rate_limit(window): 213
-- gateway_embedded_api_rate_limit_unique_minutes(window): 42
+- gateway_embedded_api_rate_limit(window): 173
+- gateway_embedded_api_rate_limit_unique_minutes(window): 34
 - node_gateway_etimedout(window): 0
 - node_module_missing_ignore(window): 0
 - node_module_missing_ignore_recovered_now: false
@@ -29,4 +29,4 @@
 - bd8196f1-619a-4c86-ac29-f3e2dd8fad4f | Rosie Autonomous Trader (Hourly, Market Hours) | status=error | consecutiveErrors=8 | stale=false | neverRan=false
 - e45b68d8-1d65-474e-90aa-504feabe91d3 | X Reply Monitor | status=error | consecutiveErrors=3 | stale=false | neverRan=false
 ## Platform Signals (Warnings)
-- ⚠️ embedded API rate-limit sustained 42 unique minutes (warn >= 10); total lines=213
+- ⚠️ embedded API rate-limit sustained 34 unique minutes (warn >= 10); total lines=173
