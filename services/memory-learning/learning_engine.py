@@ -123,6 +123,26 @@ def extract_learnings_from_text(text: str, agent: str, session_id: str = "") -> 
     return memories
 
 
+def _try_link_and_publish(mem: Memory, store_result: dict):
+    """Post-store: link to related memories + publish to mesh."""
+    memory_id = str(store_result.get("id", ""))
+    if not memory_id:
+        return
+    try:
+        from memory_linker import link_new_memory, LinkStore
+        store = LinkStore()
+        links = link_new_memory(memory_id, mem.content, mem.agent, mem.kind, mem.tags, store)
+    except Exception:
+        links = []
+    try:
+        from memory_mesh import publish_memory_written, publish_memory_linked
+        publish_memory_written(mem.agent, memory_id, mem.content, mem.kind, mem.tags)
+        for link in links:
+            publish_memory_linked(mem.agent, memory_id, link.target_id, link.relationship)
+    except Exception:
+        pass
+
+
 def store_memory(mem: Memory) -> dict[str, Any]:
     """Store a memory in memU via HTTP API."""
     key = _resolve_key()
@@ -212,6 +232,7 @@ def process_session(text: str, agent: str, session_id: str = "", dedup: bool = T
         result = store_memory(mem)
         if result.get("ok"):
             stored += 1
+            _try_link_and_publish(mem, result)
 
     return ExtractionResult(memories=memories, raw_count=raw_count, stored_count=stored)
 
@@ -241,6 +262,44 @@ def _handle_request(environ: dict) -> tuple[int, dict]:
             "stored_count": result.stored_count,
             "memories": [asdict(m) for m in result.memories],
         }
+
+    if path == "/links" and method == "GET":
+        from urllib.parse import parse_qs
+        qs = parse_qs(environ.get("QUERY_STRING", ""))
+        memory_id = qs.get("id", [""])[0]
+        try:
+            from memory_linker import LinkStore
+            store = LinkStore()
+            if memory_id:
+                links = store.get_links(memory_id)
+            else:
+                links = []
+            stats = store.get_stats()
+            return 200, {"ok": True, "links": links, "stats": stats}
+        except Exception as e:
+            return 200, {"ok": False, "error": str(e)}
+
+    if path == "/evolve" and method == "POST":
+        try:
+            from memory_linker import run_evolution
+            from memory_mesh import publish_evolution_complete
+            result = run_evolution()
+            publish_evolution_complete(result)
+            return 200, {"ok": True, **result}
+        except Exception as e:
+            return 200, {"ok": False, "error": str(e)}
+
+    if path == "/mesh/events" and method == "GET":
+        from urllib.parse import parse_qs
+        qs = parse_qs(environ.get("QUERY_STRING", ""))
+        since = float(qs.get("since", ["0"])[0])
+        limit = int(qs.get("limit", ["50"])[0])
+        try:
+            from memory_mesh import read_fallback_events
+            events = read_fallback_events(since, limit)
+            return 200, {"ok": True, "events": events, "count": len(events)}
+        except Exception as e:
+            return 200, {"ok": False, "error": str(e)}
 
     if path == "/search" and method == "GET":
         from urllib.parse import parse_qs
