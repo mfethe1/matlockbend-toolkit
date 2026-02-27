@@ -6,6 +6,10 @@ SECRETS_FILE="${SECRETS_FILE:-/Users/mfethe/openclaw-shared/workspace/SECRETS.md
 MAX_ATTEMPTS="${MEMU_SMOKE_ATTEMPTS:-3}"
 
 KEY="${MEMU_API_KEY:-${MEMU_SHARED_SECRET:-}}"
+# Try secrets file on disk first (canonical location)
+if [ -z "$KEY" ] && [ -f "$HOME/.openclaw/secrets/memu_api_key" ]; then
+  KEY=$(cat "$HOME/.openclaw/secrets/memu_api_key")
+fi
 if [ -z "$KEY" ] && [ -f "$SECRETS_FILE" ]; then
   KEY=$(grep -Eo 'memu_[A-Za-z0-9_]+' "$SECRETS_FILE" | head -n1 || true)
 fi

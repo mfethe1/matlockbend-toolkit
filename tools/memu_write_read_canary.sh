@@ -6,11 +6,11 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 SECRETS_FILE="${SECRETS_FILE:-$ROOT/SECRETS.md}"
 
 if [[ -z "${MEMU_API_KEY:-}" ]] && [[ -f "$SECRETS_FILE" ]]; then
-  MEMU_API_KEY="$(awk -F'`' '/memU API Key/{print $2; exit}' "$SECRETS_FILE")"
+if [ -z "$API_KEY" ] && [ -f "$HOME/.openclaw/secrets/memu_api_key" ]; then API_KEY=$(cat "$HOME/.openclaw/secrets/memu_api_key"); fi  MEMU_API_KEY="$(awk -F'`' '/memU API Key/{print $2; exit}' "$SECRETS_FILE")"
 fi
 
 if [[ -z "${MEMU_API_KEY:-}" ]]; then
-  echo "MEMU_CANARY_FAIL missing_api_key"
+if [ -z "$API_KEY" ] && [ -f "$HOME/.openclaw/secrets/memu_api_key" ]; then API_KEY=$(cat "$HOME/.openclaw/secrets/memu_api_key"); fi  echo "MEMU_CANARY_FAIL missing_api_key"
   exit 2
 fi
 
