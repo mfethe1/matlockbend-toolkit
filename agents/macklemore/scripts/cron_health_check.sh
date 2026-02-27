@@ -277,6 +277,28 @@ if node_module_missing_hits > 0:
             f"node module missing events {node_module_missing_hits} (openclaw/node_modules/ignore/index.js)"
         )
 
+# Compute cron duration stats from lastDurationMs in job state
+durations = []
+for j in jobs:
+    st = j.get("state", {}) or {}
+    dur = st.get("lastDurationMs")
+    if dur is not None and isinstance(dur, (int, float)) and dur >= 0:
+        durations.append(int(dur))
+
+if durations:
+    durations_sorted = sorted(durations)
+    avg_dur = int(sum(durations_sorted) / len(durations_sorted))
+    p95_idx = int(len(durations_sorted) * 0.95)
+    p95_dur = durations_sorted[min(p95_idx, len(durations_sorted) - 1)]
+    slow_60s = [d for d in durations_sorted if d > 60000]
+    slow_count = len(slow_60s)
+    max_slow = max(slow_60s) if slow_60s else 0
+else:
+    avg_dur = None
+    p95_dur = None
+    slow_count = None
+    max_slow = None
+
 with open(report, "a") as out:
     out.write("## Summary\n")
     out.write("- parser_mode: jobs.json\n")
@@ -286,6 +308,10 @@ with open(report, "a") as out:
     out.write(f"- jobs_with_invalid_model_refs: {len(model_issues)}\n")
     out.write(f"- model_autofixes_applied: {len(model_fixes)}\n")
     out.write(f"- delivery_target_autofixes_applied: {len(delivery_target_fixes)}\n")
+    out.write(f"- avg_last_duration_ms: {avg_dur if avg_dur is not None else 'null'}\n")
+    out.write(f"- p95_last_duration_ms: {p95_dur if p95_dur is not None else 'null'}\n")
+    out.write(f"- slow_jobs_over_60s: {slow_count if slow_count is not None else 'null'}\n")
+    out.write(f"- max_slow_job_ms: {max_slow if max_slow is not None else 'null'}\n")
     out.write(f"- log_window_minutes: {log_window_minutes}\n")
     out.write(f"- gateway_embeddings_quota_errors(window): {mem_quota_hits}\n")
     out.write(f"- gateway_embedded_api_rate_limit(window): {api_rate_limit_hits}\n")
