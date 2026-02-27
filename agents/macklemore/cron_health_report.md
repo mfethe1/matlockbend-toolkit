@@ -1,21 +1,21 @@
-# Cron Health Check — 2026-02-27 11:03
+# Cron Health Check — 2026-02-27 12:04
 
 ## Summary
 - parser_mode: jobs.json
 - jobs_enabled: 49
-- jobs_running_now: 1
+- jobs_running_now: 3
 - jobs_with_issues: 0
 - jobs_with_invalid_model_refs: 0
 - model_autofixes_applied: 0
 - delivery_target_autofixes_applied: 0
-- avg_last_duration_ms: 39988
-- p95_last_duration_ms: 98813
+- avg_last_duration_ms: 41378
+- p95_last_duration_ms: 100965
 - slow_jobs_over_60s: 8
-- max_slow_job_ms: 108045
+- max_slow_job_ms: 122165
 - log_window_minutes: 180
 - gateway_embeddings_quota_errors(window): 0
-- gateway_embedded_api_rate_limit(window): 408
-- gateway_embedded_api_rate_limit_unique_minutes(window): 74
+- gateway_embedded_api_rate_limit(window): 402
+- gateway_embedded_api_rate_limit_unique_minutes(window): 76
 - node_gateway_etimedout(window): 0
 - node_module_missing_ignore(window): 0
 - node_module_missing_ignore_recovered_now: false
@@ -29,6 +29,6 @@
 - -1002350024102: 1
 🛑 Cron jobs healthy, but platform signals show hard failures
 ## Platform Signals Requiring Attention
-- ⚠️ embedded API rate-limit sustained 74 unique minutes (> 50); total lines=408
+- ⚠️ embedded API rate-limit sustained 76 unique minutes (> 50); total lines=402
 ## Platform Signals (Warnings)
 - ⚠️ telegram chat_not_found 2 times (warn >= 1)

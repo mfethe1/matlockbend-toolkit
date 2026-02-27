@@ -1,4 +1,4 @@
-# Combined Pulse Report — 2026-02-27 11:03
+# Combined Pulse Report — 2026-02-27 12:04
 
 ---
 ## pulse_check
@@ -6,10 +6,10 @@
 ## Disk
 ✅ Root disk at 5%
 ## Memory
-Free pages: 234496
-Memory delta vs last run: 73587 pages
+Free pages: 365033
+Memory delta vs last run: 130537 pages
 ## Git
-Total uncommitted: 16 (agent-owned: 3)
+Total uncommitted: 13 (agent-owned: 2)
 ✅ Git clean enough
 ## EDrive
 ✅ EDrive mounted
@@ -27,19 +27,19 @@ Total uncommitted: 16 (agent-owned: 3)
 ## Summary
 - parser_mode: jobs.json
 - jobs_enabled: 49
-- jobs_running_now: 1
+- jobs_running_now: 3
 - jobs_with_issues: 0
 - jobs_with_invalid_model_refs: 0
 - model_autofixes_applied: 0
 - delivery_target_autofixes_applied: 0
-- avg_last_duration_ms: 39988
-- p95_last_duration_ms: 98813
+- avg_last_duration_ms: 41378
+- p95_last_duration_ms: 100965
 - slow_jobs_over_60s: 8
-- max_slow_job_ms: 108045
+- max_slow_job_ms: 122165
 - log_window_minutes: 180
 - gateway_embeddings_quota_errors(window): 0
-- gateway_embedded_api_rate_limit(window): 408
-- gateway_embedded_api_rate_limit_unique_minutes(window): 74
+- gateway_embedded_api_rate_limit(window): 402
+- gateway_embedded_api_rate_limit_unique_minutes(window): 76
 - node_gateway_etimedout(window): 0
 - node_module_missing_ignore(window): 0
 - node_module_missing_ignore_recovered_now: false
@@ -53,7 +53,7 @@ Total uncommitted: 16 (agent-owned: 3)
 - -1002350024102: 1
 🛑 Cron jobs healthy, but platform signals show hard failures
 ## Platform Signals Requiring Attention
-- ⚠️ embedded API rate-limit sustained 74 unique minutes (> 50); total lines=408
+- ⚠️ embedded API rate-limit sustained 76 unique minutes (> 50); total lines=402
 ## Platform Signals (Warnings)
 - ⚠️ telegram chat_not_found 2 times (warn >= 1)
 
@@ -62,10 +62,10 @@ Total uncommitted: 16 (agent-owned: 3)
 
 ## Endpoint
 - Base: https://api-production-86f5.up.railway.app/api/v1/memu
-✅ Health endpoint OK (http=200, latency=231ms)
-- Latency samples(ms): 230 248 235 195 231
-- p95 latency(ms): 248
-✅ memU latency within target (<250ms median+p95): median=231ms, p95=248ms
+✅ Health endpoint OK (http=200, latency=188ms)
+- Latency samples(ms): 165 232 191 143 188
+- p95 latency(ms): 232
+✅ memU latency within target (<250ms median+p95): median=188ms, p95=232ms
 ## Auth Contract
 ✅ Search endpoint enforces auth (http=401)
 ✅ Search-text endpoint enforces auth (http=401)
