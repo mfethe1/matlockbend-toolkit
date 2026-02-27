@@ -258,12 +258,28 @@ def process_session(text: str, agent: str, session_id: str = "", dedup: bool = T
     if dedup and memories:
         memories = deduplicate(memories)
 
+    # Create episode for this session
+    episode_id = session_id or f"{agent}-{int(time.time())}"
+    try:
+        from temporal_memory import EpisodeStore
+        ep_store = EpisodeStore()
+        ep_store.create_episode(episode_id, agent)
+    except Exception:
+        ep_store = None
+
     stored = 0
     for mem in memories:
         result = store_memory(mem)
         if result.get("ok"):
             stored += 1
             _try_link_and_publish(mem, result)
+            # Track in episode
+            memory_id = str(result.get("id", ""))
+            if ep_store and memory_id:
+                try:
+                    ep_store.add_memory_to_episode(episode_id, memory_id)
+                except Exception:
+                    pass
 
     return ExtractionResult(memories=memories, raw_count=raw_count, stored_count=stored)
 
@@ -329,6 +345,37 @@ def _handle_request(environ: dict) -> tuple[int, dict]:
             from memory_mesh import read_fallback_events
             events = read_fallback_events(since, limit)
             return 200, {"ok": True, "events": events, "count": len(events)}
+        except Exception as e:
+            return 200, {"ok": False, "error": str(e)}
+
+    if path == "/episodes" and method == "GET":
+        from urllib.parse import parse_qs
+        qs = parse_qs(environ.get("QUERY_STRING", ""))
+        agent = qs.get("agent", [None])[0]
+        try:
+            from temporal_memory import EpisodeStore
+            store = EpisodeStore()
+            if qs.get("today"):
+                episodes = store.get_today_episodes(agent)
+            else:
+                since = float(qs.get("since", ["0"])[0])
+                episodes = store.get_episodes(agent=agent, since_ts=since)
+            stats = store.get_stats()
+            return 200, {"ok": True, "episodes": episodes, "stats": stats}
+        except Exception as e:
+            return 200, {"ok": False, "error": str(e)}
+
+    if path == "/temporal-search" and method == "GET":
+        from urllib.parse import parse_qs
+        qs = parse_qs(environ.get("QUERY_STRING", ""))
+        query = qs.get("q", [""])[0]
+        agent = qs.get("agent", [None])[0]
+        since_hours = float(qs.get("hours", ["0"])[0]) or None
+        limit = int(qs.get("limit", ["10"])[0])
+        try:
+            from temporal_memory import temporal_search
+            results = temporal_search(query, agent=agent, since_hours=since_hours, limit=limit)
+            return 200, {"ok": True, "results": results, "count": len(results)}
         except Exception as e:
             return 200, {"ok": False, "error": str(e)}
 
