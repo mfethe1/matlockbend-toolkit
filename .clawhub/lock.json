@@ -16,6 +16,18 @@
     "firecrawl-skills": {
       "version": "1.0.0",
       "installedAt": 1771905935585
+    },
+    "oh-my-opencode": {
+      "version": "1.0.0",
+      "installedAt": 1772163877210
+    },
+    "google-drive": {
+      "version": "1.0.6",
+      "installedAt": 1772166483557
+    },
+    "notion": {
+      "version": "1.0.0",
+      "installedAt": 1772166798119
     }
   }
 }

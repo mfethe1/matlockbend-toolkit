@@ -1,5 +1,5 @@
 {
-  "last_run": 1772010029,
+  "last_run": 1772149967,
   "results": {
     "root_health": "200",
     "memu_health": "200",
@@ -7,8 +7,8 @@
     "memu_add": "200",
     "memu_search_text": "422"
   },
-  "consecutive_failures": 1,
+  "consecutive_failures": 3,
   "failures": [
-    "memu_search_text: HTTPError 422 {\"error\":{\"code\":\"validation_error\",\"message\":\"Request validation failed. Please check the field errors below.\",\"details\":{\"fields\":{\"\":[\"Field required\"]}},\"request_id\":\"f0f1e0cd-"
+    "memu_search_text: HTTPError 422 {\"error\":{\"code\":\"validation_error\",\"message\":\"Request validation failed. Please check the field errors below.\",\"details\":{\"fields\":{\"\":[\"Field required\"]}},\"request_id\":\"2b009e9a-"
   ]
 }
