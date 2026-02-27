@@ -8,11 +8,14 @@ Actions: store → STM, consolidate STM→LTM (on eviction/flush), retrieve (STM
 """
 from __future__ import annotations
 
+import itertools
 import json
 import sqlite3
 import time
 from dataclasses import asdict, dataclass, field
 from typing import Any, List, Optional
+
+_id_counter = itertools.count()
 
 from memory_store import MemoryStore
 
@@ -68,7 +71,7 @@ class AgeMem:
               meta: Optional[dict] = None) -> STMRecord:
         """Add item to STM. Triggers consolidation if at capacity."""
         rec = STMRecord(
-            id=f"stm-{int(time.time()*1000)}",
+            id=f"stm-{int(time.time()*1000)}-{next(_id_counter)}",
             text=text, agent=agent, kind=kind,
             meta=meta or {},
         )
