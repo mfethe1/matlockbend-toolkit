@@ -5,14 +5,14 @@
 ---
 
 ## Anthropic API (2026-02-19)
-- **Key:** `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`
+- **Key:** REDACTED — stored in env var `ANTHROPIC_API_KEY`. ⚠️ KEY EXPOSED IN GIT — ROTATE IMMEDIATELY (flagged 2026-02-27)
 - **Funds:** $45 remaining (Verified 2026-02-19)
 
 ## Schwab API (2026-02-18)
-- **App Key:** `cNGEkf1XLRUnjxTNr7qmCJEnGJOUlLuPWtzkukqZdpohKqql`
-- **App Secret:** `4A0MH7hTr1tm1VZUuAHxfpdrLEZRxbEa5TB18vrVnD9huT2Qy8YeUM2p3oXvSfar`
+- **App Key:** REDACTED — stored in `~/.openclaw/trading.env`. ⚠️ KEY EXPOSED — ROTATE (flagged 2026-02-27)
+- **App Secret:** REDACTED — stored in `~/.openclaw/trading.env`. ⚠️ SECRET EXPOSED — ROTATE (flagged 2026-02-27)
 - **Redirect URI:** `https://127.0.0.1`
-- **Status:** Recovered from session logs. Injected into `~/.openclaw/trading.env`.
+- **Status:** Recovered from session logs. Keys redacted from this file 2026-02-27.
 
 ## Twilio (2026-02-13)
 - **Account SID:** `ACa833891b8048e8f5c86553364c8cc792`

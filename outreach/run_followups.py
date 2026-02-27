@@ -1,0 +1,96 @@
+#!/usr/bin/env python3
+"""
+run_followups.py — Execute overdue JiraFlow follow-up emails via himalaya (protelynx account).
+Usage:
+    python3 outreach/run_followups.py           # dry-run (no sends)
+    python3 outreach/run_followups.py --send    # actually send
+
+Follow-up template: brief 2-line check-in referencing initial JiraFlow intro.
+Logs each send to send_log_YYYY-MM-DD.txt.
+"""
+import csv, os, subprocess, sys, datetime, pathlib
+
+QUEUE_CSV = pathlib.Path(__file__).parent / "followup_execution_queue.csv"
+LOG_DIR = pathlib.Path(__file__).parent
+FROM_ACCOUNT = "protelynx"
+FROM_EMAIL = "michael.fethe@protelynx.ai"
+DRY_RUN = "--send" not in sys.argv
+
+FOLLOWUP_SUBJECT = "Re: JiraFlow for {company}"
+FOLLOWUP_BODY = """Hi,
+
+Just following up on my note about JiraFlow — our AI layer that surfaces blockers from Jira before they become delays.
+
+Would a 20-minute call make sense this week to see if it fits your team?
+
+Best,
+Michael
+Protelynx.ai
+"""
+
+def send_followup(recipient: str, company: str, dry_run: bool) -> dict:
+    subject = FOLLOWUP_SUBJECT.format(company=company)
+    body = FOLLOWUP_BODY
+    if dry_run:
+        return {"status": "DRY_RUN", "recipient": recipient, "subject": subject}
+    # Build temp message file
+    msg_path = pathlib.Path("/tmp/followup_msg.txt")
+    msg_path.write_text(body)
+    try:
+        result = subprocess.run(
+            ["himalaya", "-a", FROM_ACCOUNT, "message", "send",
+             "--subject", subject,
+             "--from", FROM_EMAIL,
+             "--to", recipient,
+             msg_path.as_posix()],
+            capture_output=True, text=True, timeout=30
+        )
+        if result.returncode == 0:
+            return {"status": "SENT", "recipient": recipient}
+        else:
+            return {"status": "ERROR", "recipient": recipient, "error": result.stderr.strip()}
+    except Exception as e:
+        return {"status": "ERROR", "recipient": recipient, "error": str(e)}
+
+def append_log(entry: dict):
+    today = datetime.date.today().isoformat()
+    log_path = LOG_DIR / f"send_log_{today}.txt"
+    ts = datetime.datetime.utcnow().strftime("%Y-%m-%dT%H:%M:%SZ")
+    line = (f"{ts} / channel=email / recipient={entry['recipient']} / "
+            f"status={entry['status']} / company={entry.get('company','')} / "
+            f"type=followup\n")
+    with open(log_path, "a") as f:
+        f.write(line)
+
+def main():
+    if not QUEUE_CSV.exists():
+        print("no queue file found")
+        sys.exit(1)
+
+    with open(QUEUE_CSV) as f:
+        rows = list(csv.DictReader(f))
+
+    mode = "DRY-RUN" if DRY_RUN else "LIVE"
+    print(f"mode={mode} queue={len(rows)}")
+
+    sent = 0
+    errors = 0
+    for row in rows:
+        recipient = row["recipient"]
+        company = row["company"]
+        result = send_followup(recipient, company, DRY_RUN)
+        result["company"] = company
+        status = result["status"]
+        print(f"  {status} → {recipient} ({company})")
+        if not DRY_RUN:
+            append_log(result)
+        if status == "SENT":
+            sent += 1
+        elif status == "ERROR":
+            errors += 1
+            print(f"    error: {result.get('error')}")
+
+    print(f"done: sent={sent} errors={errors} dry_run={DRY_RUN}")
+
+if __name__ == "__main__":
+    main()

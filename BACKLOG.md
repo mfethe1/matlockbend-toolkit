@@ -54,6 +54,17 @@
       - Evidence: `openclaw/openclaw#9140`, `#24800` (context overflow).
       - Next Action: Add pre-tool-call context check at `contextWindow - reserveTokensFloor`.
 
+## 🔴🔴 SECURITY — IMMEDIATE ACTION REQUIRED
+
+| ID | Task | Owner | Status | Next Action |
+|----|------|-------|--------|-------------|
+| S1 | **Rotate Anthropic API key** (exposed in SECRETS.md plaintext) | Michael | WAITING_ON_MIKE | Rotate at console.anthropic.com, update env var |
+| S2 | **Rotate Schwab API credentials** (exposed in SECRETS.md plaintext) | Michael | WAITING_ON_MIKE | Rotate at Schwab developer portal, update trading.env |
+| S3 | Disable dead X/Twitter cron jobs + implement auto-disable for 3+ consecutive error crons | Macklemore | PENDING | Disable 3 X jobs now; build cron-health-gate script (Innovation Scout 2026-02-27) |
+| S4 | Quarantine env-harvesting skills (mission-control, x-twitter) | Lenny | PENDING | Review or sandbox these skills per 2026-02-25 finding |
+| S5 | Add secret-scan pre-commit hook for workspace | Lenny | IN_PROGRESS | Implement today — grep patterns for sk-ant/ghp_/AKIA/rk_live_/Bearer (Innovation Scout 2026-02-27) |
+| S6 | Memory eval backlog consolidation — 2h shootout, pick 1 winner | Winnie + Lenny | PENDING | Winnie picks top 3; Lenny designs 10-query benchmark (Innovation Scout 2026-02-27) |
+
 ## 🔴 CRITICAL / THIS WEEK
 
 | ID | Task | Owner | Status | Next Action |

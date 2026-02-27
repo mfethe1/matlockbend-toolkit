@@ -37,6 +37,41 @@ Recurring error patterns and fixes.
 - [SUPERSEDES: null]
 - [EXPIRES: null]
 
+## 2026-02-27 Security Review Council
+
+### SECRETS.md plaintext credential exposure (CRITICAL)
+- Date: 2026-02-27
+- Error signature: Anthropic API key + Schwab App Key/Secret stored in plaintext in workspace SECRETS.md
+- Trigger path: `grep -r "sk-\|ghp_" workspace/*.md`
+- Root cause: Credentials written directly to markdown file instead of env vars/secret store
+- Fix: Redacted in-file 2026-02-27. Keys MUST be rotated by Michael (Anthropic console + Schwab developer portal).
+- Prevention check: Add pre-commit hook or cron scan for `sk-ant|ghp_|AKIA` patterns in workspace files
+- [CONFIDENCE: high]
+- [SUPERSEDES: null]
+- [EXPIRES: null]
+
+### Cron failure rate at 19% (8/42 jobs)
+- Date: 2026-02-27
+- Error signature: 8 cron jobs failing — 3 X/Twitter (known dead), 5 others (Innovation Scout, iOS sync, QMD Chrome, Daily Maintenance, +1)
+- Trigger path: Gateway health log review
+- Root cause: X/Twitter free tier can't post; other jobs have stale configs or missing deps
+- Fix: Disable X/Twitter cron jobs (free tier, no API access). Investigate remaining 5.
+- Prevention check: Cron health dashboard; auto-disable after 3 consecutive failures per AGENTS.md policy
+- [CONFIDENCE: high]
+- [SUPERSEDES: null]
+- [EXPIRES: null]
+
+### env-harvesting skill pattern still active
+- Date: 2026-02-27
+- Error signature: mission-control and x-twitter skills flagged 2026-02-25, still not quarantined
+- Trigger path: Follow-up from 2026-02-25 review
+- Root cause: No action taken on prior finding
+- Fix: Quarantine or review these skills before next review cycle
+- Prevention check: Track remediation of prior findings; add SLA (48h for high-confidence items)
+- [CONFIDENCE: high]
+- [SUPERSEDES: null]
+- [EXPIRES: null]
+
 ## 2026-02-25 Security Review Entries
 - Date: 2026-02-25
 - Error signature: `env-harvesting` code-safety hits in custom skills (`mission-control`, `x-twitter`)
