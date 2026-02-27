@@ -1,4 +1,4 @@
-# Combined Pulse Report — 2026-02-27 18:04
+# Combined Pulse Report — 2026-02-27 18:08
 
 ---
 ## pulse_check
@@ -6,10 +6,19 @@
 ## Disk
 ✅ Root disk at 5%
 ## Memory
-Free pages: 343443
-Memory delta vs last run: 110936 pages
+Free pages: 3830
+Memory delta vs last run: -339613 pages
+⚠️  Severe memory drop (>100000 pages since last run)
+### Top Memory Processes
+- 65337 openclaw-gateway  5.5 1372624
+- 74824 /Applications/Go  2.3 568752
+-   638 /Applications/Go  1.8 451456
+- 25482 /Applications/Go  1.7 432464
+- 70326 opencode          1.6 410784
+-  2279 opencode          1.5 372608
+⚠️  Low free pages (<10000) — memory pressure risk
 ## Git
-Total uncommitted: 14 (agent-owned: 4)
+Total uncommitted: 14 (agent-owned: 2)
 ✅ Git clean enough
 ## EDrive
 ✅ EDrive mounted
@@ -27,7 +36,7 @@ Total uncommitted: 14 (agent-owned: 4)
 ## Summary
 - parser_mode: jobs.json
 - jobs_enabled: 44
-- jobs_running_now: 2
+- jobs_running_now: 5
 - jobs_with_issues: 1
 - jobs_with_invalid_model_refs: 0
 - model_autofixes_applied: 0
@@ -38,8 +47,8 @@ Total uncommitted: 14 (agent-owned: 4)
 - max_slow_job_ms: 323669
 - log_window_minutes: 180
 - gateway_embeddings_quota_errors(window): 0
-- gateway_embedded_api_rate_limit(window): 316
-- gateway_embedded_api_rate_limit_unique_minutes(window): 65
+- gateway_embedded_api_rate_limit(window): 307
+- gateway_embedded_api_rate_limit_unique_minutes(window): 64
 - node_gateway_etimedout(window): 0
 - node_module_missing_ignore(window): 0
 - node_module_missing_ignore_recovered_now: false
@@ -54,7 +63,7 @@ Total uncommitted: 14 (agent-owned: 4)
 ## Issues
 - 100d6ea9-145f-44ed-a470-409a4c904f24 | Macklemore OpenClaw Upstream Check (every 3h) | status=error | consecutiveErrors=2 | stale=false | neverRan=false
 ## Platform Signals Requiring Attention
-- ⚠️ embedded API rate-limit sustained 65 unique minutes (> 50); total lines=316
+- ⚠️ embedded API rate-limit sustained 64 unique minutes (> 50); total lines=307
 ## Platform Signals (Warnings)
 - ⚠️ telegram chat_not_found 2 times (warn >= 1)
 
@@ -63,10 +72,10 @@ Total uncommitted: 14 (agent-owned: 4)
 
 ## Endpoint
 - Base: https://api-production-86f5.up.railway.app/api/v1/memu
-✅ Health endpoint OK (http=200, latency=152ms)
-- Latency samples(ms): 130 152 148 186 270
-- p95 latency(ms): 270
-ℹ️  Isolated tail-latency spike (median=152ms, p95=270ms, samples>=250ms=1/5); not paging
+✅ Health endpoint OK (http=200, latency=160ms)
+- Latency samples(ms): 173 175 151 160 144
+- p95 latency(ms): 175
+✅ memU latency within target (<250ms median+p95): median=160ms, p95=175ms
 ## Auth Contract
 ✅ Search endpoint enforces auth (http=401)
 ✅ Search-text endpoint enforces auth (http=401)
