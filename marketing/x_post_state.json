@@ -13,10 +13,11 @@
     6,
     13,
     14,
-    19
+    19,
+    18
   ],
-  "last_post_date": "2026-02-25",
-  "total_posts": 14,
+  "last_post_date": "2026-02-27",
+  "total_posts": 15,
   "log": [
     {
       "date": "2026-02-20T16:17:16.475174",
@@ -126,6 +127,14 @@
       "tweet_id": "2026779285063635164",
       "draft_preview": "Tabs or Spaces?\nVim or Emacs?\nJira or Trello?\n(Trick question: The answer is \"An",
       "final_preview": "Tabs or Spaces?\nVim or Emacs?\nJira or Trello?\n\nTrick answer: Whatever updates it",
+      "ai_improved": true
+    },
+    {
+      "date": "2026-02-27T09:02:26.880856",
+      "slot": "morning",
+      "tweet_id": "2027383830387085718",
+      "draft_preview": "If you could automate one part of your job (besides coding), what would it be? \ud83d\udc47",
+      "final_preview": "What's the one thing you'd automate if you could stop doing it right now? \ud83d\udc47",
       "ai_improved": true
     }
   ]
