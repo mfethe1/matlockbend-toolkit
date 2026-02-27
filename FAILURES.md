@@ -110,3 +110,4 @@ _Add new failures above this line. Format: Date, Agent, What/Root cause/Fix/Prev
 - job_id: `bf42b460-2c0f-431d-b892-897eb8e6a29d`
 - name: Trading Tool Pressure Test (2hr rotation)
 - lastError: cron announce delivery failed
+- [Fri Feb 27 18:46:55 EST 2026] ⚠️ CRITICAL: 86+ rate limit errors detected. Consider switching default model.
