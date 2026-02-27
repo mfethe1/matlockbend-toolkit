@@ -83,6 +83,58 @@ def _queue_pending_write(payload: Dict[str, Any], reason: str) -> None:
         f.write(json.dumps(rec) + "\n")
 
 
+async def flush_pending_writes(*, dry_run: bool = False) -> Dict[str, Any]:
+    """Replay queued writes that failed earlier. Returns counts of success/fail/remaining."""
+    import httpx
+
+    p = _pending_writes_path()
+    if not p.exists() or p.stat().st_size == 0:
+        return {"total": 0, "success": 0, "failed": 0}
+
+    lines = p.read_text().strip().splitlines()
+    remaining = []
+    success = 0
+
+    if dry_run:
+        return {"total": len(lines), "success": 0, "failed": 0, "dry_run": True}
+
+    try:
+        key = get_api_key()
+    except RuntimeError:
+        return {"total": len(lines), "success": 0, "failed": len(lines), "error": "MEMU_API_KEY not set"}
+    headers = {"x-memu-key": key, "x-api-key": key}
+
+    async with httpx.AsyncClient(timeout=15) as client:
+        for line in lines:
+            try:
+                rec = json.loads(line)
+            except Exception:
+                continue
+            payload = rec.get("payload", {})
+            ok = False
+            for attempt in range(3):
+                r = await client.post(f"{get_base_url()}/api/v1/memu/upsert", json=payload, headers=headers)
+                if r.status_code == 200:
+                    ok = True
+                    break
+                if r.status_code in {429, 500, 502, 503, 504}:
+                    await asyncio.sleep(1.0 * (attempt + 1))
+                    continue
+                break  # non-retryable error, keep in queue
+            if ok:
+                success += 1
+            else:
+                remaining.append(line)
+
+    # Rewrite file with only failed items
+    if remaining:
+        p.write_text("\n".join(remaining) + "\n")
+    else:
+        p.write_text("")
+
+    return {"total": len(lines), "success": success, "failed": len(remaining)}
+
+
 async def memorize_text(*, user_id: str, text: str, metadata: Optional[Dict[str, Any]] = None) -> Any:
     """Store a text memory with retry/fallback and local queue on rate-limit.
 
