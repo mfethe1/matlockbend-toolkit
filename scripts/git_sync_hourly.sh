@@ -23,6 +23,20 @@ if ! git diff --quiet || ! git diff --cached --quiet; then
 fi
 
 git pull --rebase origin main
-git push origin main
+
+# Fail-fast timeout for non-interactive push to avoid cron hangs
+export GIT_SSH_COMMAND="ssh -o BatchMode=yes -o ConnectTimeout=10"
+if command -v timeout >/dev/null 2>&1; then
+    timeout 60 git push origin main || {
+        echo "git push failed or timed out"
+        exit 1
+    }
+else
+    # Fallback if timeout command is missing (macOS without coreutils)
+    git push origin main || {
+        echo "git push failed"
+        exit 1
+    }
+fi
 
 echo "git sync ok"

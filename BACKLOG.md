@@ -1051,3 +1051,52 @@ Execution rule maintained: no task moves to done without commit + test output + 
     - `buildbid/artifacts/qa/2026-02-26T04-06-45-oauth-live-matrix-unblock/{summary.json,pass-fail-matrix.md,commands-auth-live-matrix.log}`
   - NEXT ACTION: provide valid `TEST_SESSION_COOKIE` in runner env and rerun `npm run qa:oauth-auth-smoke` to execute (not skip) `auth-live-matrix`; only close OAuth P0 after live matrix PASS.
   - BLOCKER: no valid `TEST_SESSION_COOKIE` in this cron runner; without it, live auth stays intentionally skipped to avoid false-red interactive Google bootstrap timeouts.
+
+## memU Backlog Pull + Fanout (2026-02-26 22:14 ET)
+- **Lenny lane (QA/safety):** memU P0 Add write-read canary in every hourly guard (`scripts/lenny_cron_guard.sh`).
+  - STATUS: done
+  - FANOUT: `memu-lenny-write-read-canary` (model `openai-codex/gpt-5.3-codex-spark`), runId `9d72841c-6612-4879-b1ba-6fb0ca8a3286`.
+  - RETURN: commit `cff77c7a`
+  - EVIDENCE: `/Users/mfethe/openclaw-shared/workspace/scripts/lenny_cron_guard.sh`
+  - LIVE TEST: `ROUNDTRIP_OK`
+
+- **Winnie lane (product/frontend):** memU P0 Mirror BACKLOG.md -> memU canonical projection with conflict-safe upserts.
+  - STATUS: done
+  - FANOUT: `memu-winnie-backlog-mirror` (model `openai-codex/gpt-5.3-codex-spark`), runId `7f78d8ee-c624-4625-8693-1f24da04af86`.
+  - RETURN: commit `41b6df6`
+  - TESTS: `tests/test_backlog_mirror.py` 15 unit tests passing.
+  - EVIDENCE: `tools/memu_qa/evidence/backlog_projection.sqlite`, `tools/memu_qa/evidence/backlog_projection.json`
+
+- **Macklemore lane (infra/backend):** memU P1 Implement staleness controls (extend API contract docs/README with retrieval safety semantics).
+  - STATUS: done
+  - FANOUT: `memu-mack-staleness-controls` (model `openai-codex/gpt-5.3-codex-spark`), runId `3c0ea245-871e-4899-988c-fcabf1ce95aa`.
+  - RETURN: commit `5e31995`
+  - TESTS: `pytest -q tests/test_retrieval_safety_policy.py tests/test_memory_quality_tags_validation.py tests/test_search_text_contract.py` → 9 passed.
+  - EVIDENCE: `fumemory/artifacts/stale_hit_rate_sample_2026-02-26.json`, `docs/RETRIEVAL_SAFETY.md`
+
+- **Rosie lane (research/growth flows):** memU P1 Add contradiction/staleness detector pass for high-impact memories.
+  - STATUS: done
+  - FANOUT: `memu-rosie-contradiction-detector` (model `openai-codex/gpt-5.3-codex-spark`), runId `48f1f8cc-5b82-480e-8152-10007af7753f`.
+  - RETURN: commit `9c815d3`
+  - TESTS: `tests/memu-contradiction-detector.test.js` 22 tests passing.
+  - EVIDENCE: `memory/memu-detector-report.json`
+
+Execution rule maintained: no task moves to done without commit + test output + evidence artifact paths; ownership remains lane-unique.
+
+## BuildBid 2h Backlog Pull + Fanout (2026-02-26 22:42 ET)
+- **Macklemore lane (infra/backend):** BuildBid Connector abstraction package for repeatable GC licensing (MCP-style tool contracts).
+  - STATUS: in_progress
+  - FANOUT: `buildbid-mack-connector-abstraction-2026-02-26-2242` (model `openai-codex/gpt-5.3-codex-spark`)
+  - REQUIRED RETURN: commit hash + tests + artifact paths.
+- **Winnie lane (product/frontend):** BuildBid Estimate Factory orchestration flow (intake docs -> scope matrix -> Excel draft -> QA).
+  - STATUS: in_progress
+  - FANOUT: `buildbid-winnie-estimate-factory-2026-02-26-2242` (model `openai-codex/gpt-5.3-codex-spark`)
+  - REQUIRED RETURN: commit hash + tests + artifact paths.
+- **Rosie lane (research/growth flows):** BuildBid CO Factory orchestration flow (extend webhook to production approval queue + outbound wiring).
+  - STATUS: in_progress
+  - FANOUT: `buildbid-rosie-co-factory-2026-02-26-2242` (model `openai-codex/gpt-5.3-codex-spark`)
+  - REQUIRED RETURN: commit hash + tests + artifact paths.
+- **Lenny lane (QA/safety):** BuildBid Golden-set regression suite (golden bids + golden COs) with drift alarms.
+  - STATUS: in_progress
+  - FANOUT: `buildbid-lenny-golden-regression-2026-02-26-2242` (model `openai-codex/gpt-5.3-codex-spark`)
+  - REQUIRED RETURN: commit hash + tests + artifact paths.

@@ -1,4 +1,4 @@
-# Combined Pulse Report — 2026-02-26 13:02
+# Combined Pulse Report — 2026-02-26 23:08
 
 ---
 ## pulse_check
@@ -6,10 +6,18 @@
 ## Disk
 ✅ Root disk at 5%
 ## Memory
-Free pages: 283793
-Memory delta vs last run: -56326 pages
+Free pages: 90452
+Memory delta vs last run: -249667 pages
+⚠️  Severe memory drop (>100000 pages since last run)
+### Top Memory Processes
+-  7188 openclaw-gateway  9.8 2477312
+- 73255 /Applications/Go  5.4 1364512
+-  5836 node              4.9 1237536
+-  2279 opencode          2.5 622912
+- 74824 /Applications/Go  2.4 604048
+-   638 /Applications/Go  1.9 483408
 ## Git
-Total uncommitted: 8 (agent-owned: 2)
+Total uncommitted: 22 (agent-owned: 2)
 ✅ Git clean enough
 ## EDrive
 ✅ EDrive mounted
@@ -25,11 +33,6 @@ Total uncommitted: 8 (agent-owned: 2)
 ## cron_health_check
 
 ⚠️  cron_health_check failed after 3 attempts (timeout=45s)
-
-Failure tail:
-```
-Cron health check complete. Report: agents/macklemore/cron_health_report.md
-```
 
 ---
 ## memu_health_check
