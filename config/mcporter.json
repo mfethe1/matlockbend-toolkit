@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "notion": {
+      "command": "notion-mcp-server",
+      "env": {
+        "OPENAPI_MCP_HEADERS": "{\"Authorization\":\"Bearer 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\",\"Notion-Version\":\"2022-06-28\"}"
+      }
+    }
+  },
+  "imports": []
+}

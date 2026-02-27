@@ -1,0 +1,80 @@
+[fumemory-ops] ts=2026-02-25T19-15-17Z
+[1] memu guardian check
+{
+  "ts": "2026-02-25T19:15:18.313418+00:00",
+  "checks": {
+    "enabled": 48,
+    "erroring": 0,
+    "stale_hourly": 0,
+    "overdue": 0,
+    "silent_delivery": 0
+  },
+  "findings": [],
+  "ok": true
+}
+[2] memu QA gate (fixture-based smoke)
+{
+  "ts": "2026-02-25T19:15:18.347777+00:00",
+  "ok": true,
+  "key_loaded": true,
+  "key_source": "env:MEMU_API_KEY|MEMU_SHARED_SECRET",
+  "checks": [
+    {
+      "name": "GET /health",
+      "ok": true,
+      "code": 200,
+      "header": "X-MemU-Key",
+      "attempts": [],
+      "snippet": "{\"ok\":true,\"db\":\"ok\",\"schema\":\"ok\",\"vector\":\"ok\",\"total_memories\":815}"
+    },
+    {
+      "name": "POST /search",
+      "ok": true,
+      "code": 200,
+      "header": "X-MemU-Key",
+      "attempts": [],
+      "snippet": "{\"ok\":true,\"results\":[{\"id\":514,\"content\":\"memu_qa_gate heartbeat 2026-02-25T04:36:45.179813+00:00\",\"metadata\":{\"kind\":\"qa-healthcheck\",\"source\":\"scripts/memu_qa_gate.py\"},\"score\":0.10000000149011612},{\"id\":498,\"content\""
+    },
+    {
+      "name": "POST /search-text",
+      "ok": true,
+      "code": 200,
+      "header": "X-MemU-Key",
+      "attempts": [],
+      "snippet": "{\"ok\":true,\"results\":[{\"id\":498,\"content\":\"memu_qa_gate heartbeat 2026-02-25T03:45:58.190729+00:00\",\"metadata\":{\"kind\":\"qa-healthcheck\",\"source\":\"scripts/memu_qa_gate.py\"},\"score\":0.10000000149011612}],\"count\":1}"
+    },
+    {
+      "name": "POST /add",
+      "ok": true,
+      "code": 200,
+      "header": "X-MemU-Key",
+      "attempts": [],
+      "snippet": "{\"ok\":true,\"id\":816}"
+    }
+  ]
+}
+[3] md->memu sync dry-run
+{
+  "ok": true,
+  "root": "/Users/mfethe/openclaw-shared/workspace/memu-dashboard",
+  "totalMarkdownFiles": 15,
+  "changedFiles": 15,
+  "chunkWrites": 39,
+  "chunkSkips": 0,
+  "chunkDeletes": 0,
+  "dryRun": true,
+  "stateFile": "/Users/mfethe/openclaw-shared/workspace/memu-dashboard/.memu-sync-state.json",
+  "agent": "shared",
+  "workspace": "memu-dashboard",
+  "contract": {
+    "supportsLegacyMemories": false
+  }
+}
+[4] auth contract diagnostics + artifact snapshot
+auth_contract_report=/Users/mfethe/openclaw-shared/workspace/memu-dashboard/reports/auth-contract-check-2026-02-25T19-15-17Z.json
+[5] research pulse (brave + firecrawl if keys available)
+/Users/mfethe/openclaw-shared/workspace/memu-dashboard/reports/research-pulse/2026-02-25T19-15-21Z.md
+[6] skill acquisition scout (github + clawhub + arxiv)
+/Users/mfethe/openclaw-shared/workspace/memu-dashboard/reports/skill-scout/2026-02-25T19-15-44Z.md
+/Users/mfethe/openclaw-shared/workspace/memu-dashboard/reports/skill-scout/2026-02-25T19-15-44Z.json
+[done]

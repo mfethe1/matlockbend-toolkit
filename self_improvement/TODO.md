@@ -16,7 +16,7 @@
   - Progress (2026-02-23): added `benchmark_trend_diff.py` to compare latest two benchmark snapshots and fail on regressions with per-metric deltas.
   - Progress (2026-02-23): integrated trend-diff checks directly into `benchmark_gate.py` and added provider-aware semantic/hybrid gate auto-skip when `MEMORY_EMBED_PROVIDER=none`.
 
-- [ ] ROADMAP: Add autonomy telemetry fields to `self_improvement/tasks.db` (`requires_human`, `human_blocked_seconds`, `initiator`, `owner_agent`) and compute schema-based autonomy KPI.
+- [x] 2026-02-26: Implemented `self_improvement/scripts/autonomy_kpi.py` — schema-based autonomy KPI from trajectories DB. Columns already existed; script now computes autonomy%, avg_blocked_s, avg_success per agent + team rollup. Current: rosie 100% autonomous (8/8), avg_success=0.9.
 - [x] 2026-02-26: Outreach analytics upgrade — added `send_drought_days` telemetry in `outreach/followup_schedule_check.py` and wired drought-pressure scoring/input reporting into `outreach/ops_scorecard.py` to catch persistent no-send freezes beyond stale threshold.
 - [ ] ROADMAP: Normalize trajectory `model_used` IDs to canonical provider/model strings + backfill.
 - [x] 2026-02-25: Added outreach analytics depth in `outreach/ops_scorecard.py` with `followup_sla_breach_rate` + `median_overdue_days` inputs/penalties to improve lagging follow-up risk visibility.

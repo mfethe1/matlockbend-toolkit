@@ -1,8 +1,32 @@
 {
   "signature": {
-    "error_jobs": 0,
-    "error_names": [],
-    "redundancy_flag": true,
-    "fanout_snapshot_headers": 14
+    "error_jobs": 23,
+    "error_names": [
+      "Workspace encrypted backup (hourly)",
+      "Backup integrity drill (every 6h)",
+      "logging:daily-rotation",
+      "Chat History Task Extractor (3h)",
+      "logging:nightly-ingest",
+      "Tier1 Nightly Integration Tests (No LLM)",
+      "prompt-stacks:nightly-sync-review",
+      "fumemory log ingest (nightly)",
+      "fumemory log rotation (daily)",
+      "QMD Chrome Extension Index Reset (3 AM daily)",
+      "Daily System Maintenance & Updates",
+      "health:morning-pipeline",
+      "meeting:poll-business-hours",
+      "Morning Trading Plan (Pre-Market)",
+      "X Morning Post (9AM)",
+      "Rosie Autonomous Trader (Hourly, Market Hours)",
+      "Daily JiraFlow Outreach (9 AM)",
+      "Daily Innovation Scout Council",
+      "iOS upstream sync check",
+      "X Reply Monitor",
+      "X Midday Post (1PM)",
+      "JiraFlow Outreach Safety Net (3 PM Catch-Up)",
+      "X Evening Post (5PM)"
+    ],
+    "redundancy_flag": false,
+    "fanout_snapshot_headers": 0
   }
 }

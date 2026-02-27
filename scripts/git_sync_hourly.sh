@@ -13,16 +13,26 @@ trap 'rmdir "$LOCKDIR" >/dev/null 2>&1 || true' EXIT
 cd "$WORKDIR"
 
 if ! git diff --quiet || ! git diff --cached --quiet; then
-  # Exclude nested git repositories from parent-repo staging.
+  # Exclude all nested git repositories / submodules from parent-repo staging.
   git add -A -- . \
-    ':(exclude)bidcraft/**' \
-    ':(exclude)buildbid/**' \
-    ':(exclude)fumemory/**' \
-    ':(exclude)projects/bidcraft/**'
+    ':!bidcraft' \
+    ':!buildbid' \
+    ':!fumemory' \
+    ':!projects/bidcraft' \
+    ':!fermware_local' \
+    ':!seo-social-app' \
+    ':!openclaw-presence-mesh' \
+    ':!openclaw-upstream' \
+    ':!consultancy-saas' \
+    ':!jira_agent_local'
   git commit -m "auto-sync: $(date -u +%Y-%m-%dT%H:%M:%SZ)" || true
 fi
 
-git pull --rebase origin main
+# Use merge (not rebase) to avoid recurring conflicts across diverged agent commits
+git pull --no-rebase -X theirs origin main || {
+    echo "git pull failed"
+    exit 1
+}
 
 # Fail-fast timeout for non-interactive push to avoid cron hangs
 export GIT_SSH_COMMAND="ssh -o BatchMode=yes -o ConnectTimeout=10"

@@ -1,3 +1,7 @@
 __pycache__/
 nats.log
 *.pyc
+siri-shortcuts/node_modules/
+trading_debug.log
+trading_out.log
+trading_scan.log

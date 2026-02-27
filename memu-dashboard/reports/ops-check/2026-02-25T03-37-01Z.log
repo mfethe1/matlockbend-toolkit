@@ -1,0 +1,56 @@
+[fumemory-ops] ts=2026-02-25T03-37-01Z
+[1] memu guardian check
+{
+  "fails": [],
+  "warnings": [],
+  "memu_key_source": "env",
+  "timestamp": 1771990623
+}
+[2] memu QA gate (fixture-based smoke)
+{
+  "ts": "2026-02-25T03:37:03.403360+00:00",
+  "checks": [
+    {
+      "name": "/health",
+      "code": 200,
+      "ok": true
+    },
+    {
+      "name": "/search-text",
+      "code": 200,
+      "ok": true,
+      "snippet": "{\"ok\":true,\"results\":[{\"id\":125,\"content\":\"Rosie hourly memu health check 2026-02-23T17:30:00-05:00\",\"metadata\":{\"type\":\"healthcheck\",\"confidence\":\"high\"},\"score\":0.100000001490116"
+    }
+  ],
+  "ok": true,
+  "key_loaded": true
+}
+[3] md->memu sync dry-run
+{
+  "ok": true,
+  "root": "/Users/mfethe/openclaw-shared/workspace/memu-dashboard",
+  "totalMarkdownFiles": 10,
+  "changedFiles": 10,
+  "chunkWrites": 27,
+  "chunkSkips": 0,
+  "chunkDeletes": 0,
+  "dryRun": true,
+  "stateFile": "/Users/mfethe/openclaw-shared/workspace/memu-dashboard/.memu-sync-state.json",
+  "agent": "shared",
+  "workspace": "memu-dashboard",
+  "contract": {
+    "supportsLegacyMemories": false
+  }
+}
+[4] auth contract diagnostics + artifact snapshot
+auth_contract_report=/Users/mfethe/openclaw-shared/workspace/memu-dashboard/reports/auth-contract-check-2026-02-25T03-37-01Z.json
+[5] research pulse (brave + firecrawl if keys available)
+/Users/mfethe/Library/Python/3.9/lib/python/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+/Users/mfethe/openclaw-shared/workspace/memu-dashboard/reports/research-pulse/2026-02-25T03-37-05Z.md
+[6] skill acquisition scout (github + clawhub + arxiv)
+/Users/mfethe/Library/Python/3.9/lib/python/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+/Users/mfethe/openclaw-shared/workspace/memu-dashboard/reports/skill-scout/2026-02-25T03-37-14Z.md
+/Users/mfethe/openclaw-shared/workspace/memu-dashboard/reports/skill-scout/2026-02-25T03-37-14Z.json
+[done]

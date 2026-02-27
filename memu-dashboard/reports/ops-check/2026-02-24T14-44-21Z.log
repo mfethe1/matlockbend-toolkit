@@ -1,0 +1,30 @@
+[fumemory-ops] ts=2026-02-24T14-44-21Z
+[1] memu guardian check
+{
+  "fails": [
+    "backend_error:HTTP Error 503: Service Unavailable",
+    "memu_search-text_http_500"
+  ],
+  "warnings": [],
+  "memu_key_source": "railway",
+  "timestamp": 1771944264
+}
+[2] memu QA gate (fixture-based smoke)
+/opt/homebrew/Cellar/python@3.14/3.14.2_1/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/Contents/MacOS/Python: can't open file '/Users/mfethe/openclaw-shared/workspace/scripts/memu_qa_gate.py': [Errno 2] No such file or directory
+[3] md->memu sync dry-run
+{
+  "ok": true,
+  "root": "/Users/mfethe/openclaw-shared/workspace/memu-dashboard",
+  "totalMarkdownFiles": 5,
+  "changedFiles": 5,
+  "chunkWrites": 15,
+  "chunkSkips": 0,
+  "chunkDeletes": 0,
+  "dryRun": true,
+  "stateFile": "/Users/mfethe/openclaw-shared/workspace/memu-dashboard/.memu-sync-state.json",
+  "agent": "shared",
+  "workspace": "memu-dashboard"
+}
+[4] research pulse (brave + firecrawl if keys available)
+/Users/mfethe/openclaw-shared/workspace/memu-dashboard/reports/research-pulse/2026-02-24T14-44-24Z.md
+[done]

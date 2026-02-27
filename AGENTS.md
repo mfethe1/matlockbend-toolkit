@@ -93,12 +93,21 @@ A task is only DONE if all are true:
 
 ---
 ## Model Strategy
-- Primary model: `google-gemini-cli/gemini-3-pro-preview`.
-- Maintain at least **2 high-quality fallbacks** active in rotation.
-- Use scheduled model rotation to optimize cost/performance.
-- Keep a stable fallback chain for failures.
-- Re-evaluate rotation every 48 hours with real usage data.
-- Keep `openai-codex/gpt-5.3-codex` and `google-antigravity/gemini-3-flash` available as non-Anthropic alternatives.
+
+### Task-Based Routing
+Models are assigned per agent based on task complexity:
+
+| Tier | Primary Model | Fallbacks | Agents |
+|------|--------------|-----------|--------|
+| **Simple** (triage, setup, PR) | `gemini-3.1-pro-preview` | sonnet-4-6 → codex-spark → gemini-3-pro | triager, setup×3, pr×3, prioritizer |
+| **Quick Coding** (verify, test, scan) | `gpt-5.3-codex-spark` | sonnet-4-6 → gemini-3.1 → codex-5.3 | verifier×3, tester×2, scanner |
+| **Difficult** (investigate, plan, review) | `gpt-5.3-codex` | gemini-3.1 → opus-4-6 → sonnet-4-6 | investigator, planner, reviewer |
+| **Complex Code** (implement, fix) | `gpt-5.3-codex` | opus-4-6 → gemini-3.1 → gemini-3-pro | fixer×2, developer |
+
+### Main Agent Fallback Chain
+gemini-3.1-pro-preview → gemini-3-pro-preview → claude-opus-4-6 → claude-sonnet-4-6 → gpt-5.3-codex-spark → gpt-5.3-codex
+
+- Re-evaluate routing assignments every 48 hours with real usage data.
 
 ---
 

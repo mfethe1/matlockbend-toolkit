@@ -1,0 +1,46 @@
+[fumemory-ops] ts=2026-02-24T14-47-00Z
+[1] memu guardian check
+{
+  "fails": [
+    "backend_error:HTTP Error 503: Service Unavailable",
+    "memu_search-text_http_500"
+  ],
+  "warnings": [],
+  "memu_key_source": "env",
+  "timestamp": 1771944422
+}
+[2] memu QA gate (fixture-based smoke)
+{
+  "ts": "2026-02-24T14:47:02.792465+00:00",
+  "checks": [
+    {
+      "name": "/health",
+      "code": 200,
+      "ok": true
+    },
+    {
+      "name": "/search-text",
+      "ok": false,
+      "error": "HTTP Error 500: Internal Server Error"
+    }
+  ],
+  "ok": false,
+  "key_loaded": true
+}
+[3] md->memu sync dry-run
+{
+  "ok": true,
+  "root": "/Users/mfethe/openclaw-shared/workspace/memu-dashboard",
+  "totalMarkdownFiles": 6,
+  "changedFiles": 6,
+  "chunkWrites": 16,
+  "chunkSkips": 0,
+  "chunkDeletes": 0,
+  "dryRun": true,
+  "stateFile": "/Users/mfethe/openclaw-shared/workspace/memu-dashboard/.memu-sync-state.json",
+  "agent": "shared",
+  "workspace": "memu-dashboard"
+}
+[4] research pulse (brave + firecrawl if keys available)
+/Users/mfethe/openclaw-shared/workspace/memu-dashboard/reports/research-pulse/2026-02-24T14-47-03Z.md
+[done]
