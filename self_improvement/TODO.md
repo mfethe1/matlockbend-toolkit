@@ -18,7 +18,7 @@
 
 - [x] 2026-02-26: Implemented `self_improvement/scripts/autonomy_kpi.py` — schema-based autonomy KPI from trajectories DB. Columns already existed; script now computes autonomy%, avg_blocked_s, avg_success per agent + team rollup. Current: rosie 100% autonomous (8/8), avg_success=0.9.
 - [x] 2026-02-26: Outreach analytics upgrade — added `send_drought_days` telemetry in `outreach/followup_schedule_check.py` and wired drought-pressure scoring/input reporting into `outreach/ops_scorecard.py` to catch persistent no-send freezes beyond stale threshold.
-- [ ] ROADMAP: Normalize trajectory `model_used` IDs to canonical provider/model strings + backfill.
+- [x] 2026-02-27: Normalized trajectory `model_used` IDs to canonical provider/model strings — backfilled 6 rows (gpt-5.3-codex→openai-codex/gpt-5.3-codex, gemini-1.5-flash→google/gemini-1.5-flash, qwen2.5:3b→ollama/qwen2.5:3b). Script: `self_improvement/scripts/normalize_model_ids.py`.
 - [x] 2026-02-25: Added outreach analytics depth in `outreach/ops_scorecard.py` with `followup_sla_breach_rate` + `median_overdue_days` inputs/penalties to improve lagging follow-up risk visibility.
 - [x] 2026-02-25: Enhanced `outreach/followup_schedule_check.py` with throughput telemetry (`sends_last_7d`, `avg_sends_per_day_7d`), recovery forecast (`projected_days_to_clear_at_current_rate`), and explicit `next_action` signal for faster self-healing decisions.
 - [x] 2026-02-25: TODO hygiene pass — removed redundant hourly hygiene confirmations; active queue remains only 2 candidate items + roadmap.
