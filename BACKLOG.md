@@ -66,8 +66,8 @@
 | S1 | **Rotate Anthropic API key** (exposed in SECRETS.md plaintext) | Michael | WAITING_ON_MIKE | Rotate at console.anthropic.com, update env var |
 | S2 | **Rotate Schwab API credentials** (exposed in SECRETS.md plaintext) | Michael | WAITING_ON_MIKE | Rotate at Schwab developer portal, update trading.env |
 | S3 | Disable dead X/Twitter cron jobs + implement auto-disable for 3+ consecutive error crons | Macklemore | PENDING | Disable 3 X jobs now; build cron-health-gate script (Innovation Scout 2026-02-27) |
-| S4 | Quarantine env-harvesting skills (mission-control, x-twitter) | Lenny | PENDING | Review or sandbox these skills per 2026-02-25 finding |
-| S5 | Add secret-scan pre-commit hook for workspace | Lenny | IN_PROGRESS | Implement today — grep patterns for sk-ant/ghp_/AKIA/rk_live_/Bearer (Innovation Scout 2026-02-27) |
+| S4 | Quarantine env-harvesting skills (mission-control, x-twitter) | Lenny | ✅ REVIEWED (2026-02-27) | Audited both: mission-control uses env vars only for own task data + has input sanitization; x-twitter only needs TWITTER_BEARER_TOKEN. Neither harvests arbitrary env. Original finding overstated — no quarantine needed. |
+| S5 | Add secret-scan pre-commit hook for workspace | Lenny | ✅ DONE (2026-02-27) | Hook live at .git/hooks/pre-commit — covers sk-ant, ghp_, AKIA, rk_live_, Bearer, generic API key/token patterns. Executable, tested. |
 | S6 | Memory eval backlog consolidation — 2h shootout, pick 1 winner | Winnie + Lenny | PENDING | Winnie picks top 3; Lenny designs 10-query benchmark (Innovation Scout 2026-02-27) |
 | S7 | **BuildBid: 19 API routes missing auth guards** (Cycle 13 QA) | Mack (sub-agent) | ✅ DONE (commit 337d791, 2026-02-27) | All 19 routes guarded. 3/3 security tests pass. Verified by Lenny cron 13:06. |
 
