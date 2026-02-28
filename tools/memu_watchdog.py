@@ -39,6 +39,11 @@ def _find_key() -> str | None:
         if v:
             return v
 
+    # Check standard secret file location
+    secret_file = Path(os.path.expanduser("~/.openclaw/secrets/memu_api_key"))
+    if secret_file.exists():
+        return secret_file.read_text(encoding="utf-8").strip()
+
     secrets = Path("/Users/mfethe/openclaw-shared/workspace/SECRETS.md")
     if not secrets.exists():
         return None
