@@ -203,7 +203,7 @@
 | ID | Task | Owner | Status | Next Action |
 |----|------|-------|--------|-------------|
 | H1 | JiraFlow: follow-up emails (3+ business days old) | Mack/Rosie | PENDING | Check Haystack (Chris Overstreet), Geneca (Joel Basgall), SEP (Kyle Pinches) |
-| H2 | JiraFlow: book 1 demo call | Winnie | IN_PROGRESS | Landing page CTA → Cal.com link live? |
+| H2 | JiraFlow: book 1 demo call | Winnie | PROTOTYPED | Prototyped BookDemoModal.tsx in artifacts/; need to wire into landing page |
 | H3 | BuildBid: deployment verification | Mack + Lenny | ✅ HARDENED | Site LIVE at buildbid.app ✅; validate OAuth URL parity across login/callback and finish auth flow regression proof in next run.
 | H7 | BuildBid: PDF-to-Site3D Extraction Engine | Lenny | IN_PROGRESS | Researching SAM3D integration; POC for lot polygon extraction |
 | H8 | BuildBid: Granular 3D Lot Models | Winnie | IN_PROGRESS | Canonical lot polygon schema + extractor schema contract in /api/vision/extract-3d; viewer drill-down selection and lot cost pane ready (persist in estimate schema next). |
