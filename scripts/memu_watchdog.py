@@ -44,7 +44,6 @@ def main() -> int:
         ("root_health", "GET", f"{args.base_url}/health", None),
         ("memu_health", "GET", f"{args.base_url}/api/v1/memu/health", None),
         ("memu_search", "POST", f"{args.base_url}/api/v1/memu/search", {"query": "health-check", "limit": 1}),
-        ("memu_add", "POST", f"{args.base_url}/api/v1/memu/add", {"content": f"watchdog ping {int(time.time())}", "memory_type": "fact", "agent_id": "watchdog", "confidence": 0.7}),
         (
             "memu_search_text",
             "POST",
