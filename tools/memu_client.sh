@@ -61,22 +61,44 @@ build_headers() {
   fi
 }
 
-build_headers
-
-curl_with_429_retry() {
+curl_with_retry() {
   local output_file="$1"
   shift
-  local attempts=4
+  local max_attempts=5
+  local attempt=1
+  local delay=1
   local code=""
-  for i in $(seq 1 "$attempts"); do
-    code=$(curl -s -o "$output_file" -w "%{http_code}" "$@" || true)
-    if [ "$code" != "429" ]; then
+
+  while [ "$attempt" -le "$max_attempts" ]; do
+    # Capture http_code, silence progress/error
+    code=$(curl -s -o "$output_file" -w "%{http_code}" "$@" || echo "000")
+
+    # Success: 2xx
+    if [[ "$code" =~ ^2 ]]; then
       echo "$code"
       return 0
     fi
-    sleep $((i*2))
+
+    # Terminal failure: 400, 401, 403, 404 (client errors, usually not retryable)
+    if [[ "$code" =~ ^4(00|01|03|04)$ ]]; then
+      echo "$code"
+      return 0
+    fi
+
+    # Retryable: 429 (rate limit), 5xx (server error), 000 (network/curl error)
+    if [ "$attempt" -lt "$max_attempts" ]; then
+      # Exponential backoff with jitter
+      local sleep_time=$(python3 -c "import random; print($delay + random.random())")
+      echo "Request failed with $code. Retrying in ${sleep_time}s... (Attempt $attempt/$max_attempts)" >&2
+      sleep "$sleep_time"
+      delay=$((delay * 2))
+    fi
+    attempt=$((attempt + 1))
   done
+
+  # Final failure
   echo "$code"
+  return 1
 }
 
 print_rate_limited_state() {
@@ -88,32 +110,35 @@ JSON
 
 case "${1:-}" in
   health)
-    curl -s "$API_BASE/health"
+    curl_with_retry /tmp/memu_health.out "$API_BASE/health" >/dev/null
+    cat /tmp/memu_health.out
     ;;
 
   auth-check)
     ensure_api_key || { echo "ERROR: MEMU_API_KEY is not set and Railway key lookup failed" >&2; exit 2; }
     build_headers
-    add_code=$(curl -s -o /tmp/memu_auth_add.json -w "%{http_code}" -X POST "${headers[@]}" \
+    
+    add_code=$(curl_with_retry /tmp/memu_auth_add.json -X POST "${headers[@]}" \
       -d '{"content":"auth-check","metadata":{"agent":"winnie","namespace":"coordination","source":"memu_client_auth_check"}}' \
-      "$API_BASE/add" || true)
+      "$API_BASE/add")
 
-    upsert_code=$(curl -s -o /tmp/memu_auth_upsert.json -w "%{http_code}" -X POST "${headers[@]}" \
+    upsert_code=$(curl_with_retry /tmp/memu_auth_upsert.json -X POST "${headers[@]}" \
       -d '{"content":"auth-check","metadata":{"agent":"winnie","namespace":"coordination","source":"memu_client_auth_check"}}' \
-      "$API_BASE/upsert" || true)
+      "$API_BASE/upsert")
 
-    legacy_code=$(curl -s -o /tmp/memu_auth_legacy.json -w "%{http_code}" -X PUT "${headers[@]}" \
+    legacy_code=$(curl_with_retry /tmp/memu_auth_legacy.json -X PUT "${headers[@]}" \
       -d '{"agent_id":"winnie","key":"auth-check","content":"auth-check","namespace":"coordination"}' \
-      "$API_BASE/memories" || true)
+      "$API_BASE/memories")
 
     echo "add_status=$add_code add_body=$(cat /tmp/memu_auth_add.json)"
     echo "upsert_status=$upsert_code upsert_body=$(cat /tmp/memu_auth_upsert.json)"
     echo "legacy_status=$legacy_code legacy_body=$(cat /tmp/memu_auth_legacy.json)"
+    
     if [ "$add_code" = "429" ] || [ "$upsert_code" = "429" ] || [ "$legacy_code" = "429" ]; then
       print_rate_limited_state "auth-check"
       exit 75
     fi
-    if [ "$add_code" != "200" ] && [ "$add_code" != "201" ] && [ "$upsert_code" != "200" ] && [ "$upsert_code" != "201" ] && [ "$legacy_code" != "200" ] && [ "$legacy_code" != "201" ]; then
+    if [[ ! "$add_code" =~ ^2 ]] && [[ ! "$upsert_code" =~ ^2 ]] && [[ ! "$legacy_code" =~ ^2 ]]; then
       exit 1
     fi
     ;;
@@ -148,19 +173,21 @@ print(json.dumps({
 PY
 )
 
-    # New contract (current): /add
-    if curl -s -f -X POST "${headers[@]}" -d "$upsert_payload" "$API_BASE/add" >/tmp/memu_store.out 2>/dev/null; then
+    # New contract (current): /add with retry
+    add_code=$(curl_with_retry /tmp/memu_store.out -X POST "${headers[@]}" -d "$upsert_payload" "$API_BASE/add")
+    if [[ "$add_code" =~ ^2 ]]; then
       cat /tmp/memu_store.out
       exit 0
     fi
 
-    # Newer/alternate contract: /upsert
-    if curl -s -f -X POST "${headers[@]}" -d "$upsert_payload" "$API_BASE/upsert" >/tmp/memu_store.out 2>/dev/null; then
+    # Newer/alternate contract: /upsert with retry
+    upsert_code=$(curl_with_retry /tmp/memu_store.out -X POST "${headers[@]}" -d "$upsert_payload" "$API_BASE/upsert")
+    if [[ "$upsert_code" =~ ^2 ]]; then
       cat /tmp/memu_store.out
       exit 0
     fi
 
-    # Legacy contract fallback
+    # Legacy contract fallback with retry
     legacy_payload=$(python3 - <<'PY' "$agent_id" "$key" "$content" "$namespace"
 import json,sys
 print(json.dumps({
@@ -171,7 +198,13 @@ print(json.dumps({
 }))
 PY
 )
-    curl -s -X PUT "${headers[@]}" -d "$legacy_payload" "$API_BASE/memories"
+    legacy_code=$(curl_with_retry /tmp/memu_store.out -X PUT "${headers[@]}" -d "$legacy_payload" "$API_BASE/memories")
+    if [[ "$legacy_code" =~ ^2 ]]; then
+        cat /tmp/memu_store.out
+        exit 0
+    fi
+    echo "ERROR: All store attempts failed." >&2
+    exit 1
     ;;
 
   search-text|search)
@@ -195,9 +228,9 @@ PY
 )
     fi
 
-    # Preferred contract: /search-text
-    search_code=$(curl_with_429_retry /tmp/memu_search.out -X POST "${headers[@]}" -d "$payload" "$API_BASE/search-text")
-    if [ "$search_code" = "200" ]; then
+    # Preferred contract: /search-text with retry
+    search_code=$(curl_with_retry /tmp/memu_search.out -X POST "${headers[@]}" -d "$payload" "$API_BASE/search-text")
+    if [[ "$search_code" =~ ^2 ]]; then
       cat /tmp/memu_search.out
       exit 0
     fi
@@ -206,9 +239,9 @@ PY
       exit 75
     fi
 
-    # Compatibility fallback: /search
-    search_code=$(curl_with_429_retry /tmp/memu_search.out -X POST "${headers[@]}" -d "$payload" "$API_BASE/search")
-    if [ "$search_code" = "200" ]; then
+    # Compatibility fallback: /search with retry
+    search_code=$(curl_with_retry /tmp/memu_search.out -X POST "${headers[@]}" -d "$payload" "$API_BASE/search")
+    if [[ "$search_code" =~ ^2 ]]; then
       cat /tmp/memu_search.out
       exit 0
     fi
@@ -220,7 +253,10 @@ PY
     # Legacy fallback: list + local grep
     params="limit=500"
     [ -n "$agent_id" ] && params="$params&agent_id=$agent_id"
-    raw="$(curl -s "${headers[@]}" "$API_BASE/memories?$params")"
+    
+    # Simple retry for legacy fallback
+    curl_with_retry /tmp/memu_legacy_search.out "${headers[@]}" "$API_BASE/memories?$params" >/dev/null
+    raw=$(cat /tmp/memu_legacy_search.out)
     python3 - <<'PY' "$query" "$limit" "$raw"
 import sys,json
 query = sys.argv[1].lower(); limit = int(sys.argv[2]); raw = sys.argv[3]
