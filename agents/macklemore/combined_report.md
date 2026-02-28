@@ -1,4 +1,4 @@
-# Combined Pulse Report — 2026-02-27 23:03
+# Combined Pulse Report — 2026-02-28 01:08
 
 ---
 ## pulse_check
@@ -6,18 +6,10 @@
 ## Disk
 ✅ Root disk at 5%
 ## Memory
-Free pages: 161513
-Memory delta vs last run: -152486 pages
-⚠️  Severe memory drop (>100000 pages since last run)
-### Top Memory Processes
-- 65337 openclaw-gateway 11.7 2946272
-- 74824 /Applications/Go  2.3 577648
-- 25482 /Applications/Go  1.7 426112
--   638 /Applications/Go  1.7 431472
-- 74820 /Applications/Go  1.4 352336
-- 53071 /Applications/Go  1.4 346288
+Free pages: 76254
+Memory delta vs last run: -85259 pages
 ## Git
-Total uncommitted: 13 (agent-owned: 3)
+Total uncommitted: 4 (agent-owned: 2)
 ✅ Git clean enough
 ## EDrive
 ✅ EDrive mounted
@@ -36,45 +28,45 @@ Total uncommitted: 13 (agent-owned: 3)
 - parser_mode: jobs.json
 - jobs_enabled: 44
 - jobs_running_now: 1
-- jobs_with_issues: 1
+- jobs_with_issues: 2
 - jobs_with_invalid_model_refs: 0
 - model_autofixes_applied: 0
 - delivery_target_autofixes_applied: 0
-- avg_last_duration_ms: 76068
-- p95_last_duration_ms: 295629
-- slow_jobs_over_60s: 15
-- max_slow_job_ms: 501022
+- avg_last_duration_ms: 91449
+- p95_last_duration_ms: 342591
+- slow_jobs_over_60s: 18
+- max_slow_job_ms: 518640
 - log_window_minutes: 180
 - gateway_embeddings_quota_errors(window): 0
-- gateway_embedded_api_rate_limit(window): 64
-- gateway_embedded_api_rate_limit_unique_minutes(window): 16
+- gateway_embedded_api_rate_limit(window): 62
+- gateway_embedded_api_rate_limit_unique_minutes(window): 17
 - node_gateway_etimedout(window): 0
 - node_module_missing_ignore(window): 0
 - node_module_missing_ignore_recovered_now: false
 - gateway_delivery_recovery_budget_exceeded(window_lines): 0
 - gateway_delivery_recovery_budget_exceeded(window_unique_runs): 0
-- gateway_telegram_chat_not_found(window): 4
+- gateway_telegram_chat_not_found(window): 2
 - gateway_telegram_chat_not_found_legacy_alias(window): 0
 - platform_signal_issues: 0
 - platform_signal_warnings: 2
 ## Top chat_not_found targets
 - -1002381931352: 1
-- -1002238867372: 1
 ## Issues
-- 100d6ea9-145f-44ed-a470-409a4c904f24 | Macklemore OpenClaw Upstream Check (every 3h) | status=error | consecutiveErrors=4 | stale=false | neverRan=false
+- c18ff979-7a33-4e73-8788-6fc6e1a3154d | BuildBid backlog hourly subagent dispatcher | status=error | consecutiveErrors=2 | stale=false | neverRan=false
+- 100d6ea9-145f-44ed-a470-409a4c904f24 | Macklemore OpenClaw Upstream Check (every 3h) | status=error | consecutiveErrors=5 | stale=false | neverRan=false
 ## Platform Signals (Warnings)
-- ⚠️ telegram chat_not_found 4 times (warn >= 1)
-- ⚠️ embedded API rate-limit sustained 16 unique minutes (warn >= 10); total lines=64
+- ⚠️ telegram chat_not_found 2 times (warn >= 1)
+- ⚠️ embedded API rate-limit sustained 17 unique minutes (warn >= 10); total lines=62
 
 ---
 ## memu_health_check
 
 ## Endpoint
 - Base: https://api-production-86f5.up.railway.app/api/v1/memu
-✅ Health endpoint OK (http=200, latency=178ms)
-- Latency samples(ms): 140 178 182 163 195
-- p95 latency(ms): 195
-✅ memU latency within target (<250ms median+p95): median=178ms, p95=195ms
+✅ Health endpoint OK (http=200, latency=169ms)
+- Latency samples(ms): 126 144 224 254 169
+- p95 latency(ms): 254
+ℹ️  Isolated tail-latency spike (median=169ms, p95=254ms, samples>=250ms=1/5); not paging
 ## Auth Contract
 ✅ Search endpoint enforces auth (http=401)
 ✅ Search-text endpoint enforces auth (http=401)
@@ -86,7 +78,7 @@ Total uncommitted: 13 (agent-owned: 3)
 ## memory_audit
 
 ## Summary
-- files_scanned: 51
+- files_scanned: 55
 - expired_tags: 0
 - expiring_soon(<=3d): 0
 - invalid_expires_tags: 0
