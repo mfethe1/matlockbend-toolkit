@@ -1,0 +1,105 @@
+{
+  "timestamp": "2026-02-28T07:23:15.547Z",
+  "results": [
+    {
+      "name": "finnhub:quote SPY",
+      "ok": true,
+      "status": 200,
+      "sample": {
+        "c": 685.99,
+        "d": -3.31,
+        "dp": -0.4802,
+        "h": 686.86,
+        "l": 681.64,
+        "o": 683.09,
+        "pc": 689.3,
+        "t": 1772226000
+      }
+    },
+    {
+      "name": "twelvedata:quote SPY",
+      "ok": true,
+      "status": 200,
+      "sample": {
+        "symbol": "SPY",
+        "name": "SPDR S&P 500 ETF Trust",
+        "exchange": "NYSE",
+        "mic_code": "ARCX",
+        "currency": "USD",
+        "datetime": "2026-02-27",
+        "timestamp": 1772202600,
+        "last_quote_at": 1772225940,
+        "open": "683.090027",
+        "high": "686.85999",
+        "low": "681.64001",
+        "close": "685.98999"
+      }
+    },
+    {
+      "name": "fmp:stable/quote-short SPY",
+      "ok": true,
+      "status": 200,
+      "sample": {
+        "symbol": "SPY",
+        "price": 685.99,
+        "change": -3.31,
+        "volume": 71529246
+      }
+    },
+    {
+      "name": "alphavantage:GLOBAL_QUOTE SPY",
+      "ok": true,
+      "status": 200,
+      "sample": {
+        "01. symbol": "SPY",
+        "02. open": "683.0900",
+        "03. high": "686.8600",
+        "04. low": "681.6400",
+        "05. price": "685.9900",
+        "06. volume": "83308868",
+        "07. latest trading day": "2026-02-27",
+        "08. previous close": "689.3000",
+        "09. change": "-3.3100",
+        "10. change percent": "-0.4802%"
+      }
+    },
+    {
+      "name": "massive:v3/snapshot/options/SPY",
+      "ok": false,
+      "status": 403,
+      "sample": {
+        "status": "NOT_AUTHORIZED",
+        "request_id": "7f08ccc59064a8afa8d7f1c6e259ebbe",
+        "message": "You are not entitled to this data. Please upgrade your plan at https://massive.com/pricing"
+      }
+    },
+    {
+      "name": "unusualwhales:market/tide",
+      "ok": false,
+      "status": 404,
+      "sample": {
+        "error": "Route not found",
+        "help": "If you are using an LLM/AI or if you are a coding agent see https://unusualwhales.com/information/how-to-fix-404-errors-"
+      }
+    },
+    {
+      "name": "orats:datav2/summaries SPY",
+      "ok": true,
+      "status": 200,
+      "sample": {
+        "ticker": "SPY",
+        "tradeDate": "2026-02-27",
+        "stockPrice": 686.3,
+        "annActDiv": 7.3244,
+        "annIdiv": 4.8044,
+        "borrow30": 0.0335,
+        "borrow2y": 0.0302,
+        "confidence": 0.9839,
+        "exErnIv10d": 0.1531,
+        "exErnIv20d": 0.1593,
+        "exErnIv30d": 0.155,
+        "exErnIv60d": 0.1552
+      }
+    }
+  ]
+}

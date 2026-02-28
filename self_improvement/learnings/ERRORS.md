@@ -13,6 +13,41 @@ Recurring error patterns and fixes.
 - [SUPERSEDES: <entry-id-or-null>]
 - [EXPIRES: <date-or-null>]
 
+## 2026-02-28 Tier1 Nightly Integration Tests
+
+### memU API /delete-by-prefix (CRITICAL)
+- Date: 2026-02-28
+- Error signature: `404 Not Found` for POST `/delete-by-prefix`
+- Trigger path: `tests/test-memu-hardening.sh`
+- Root cause: Endpoint `/delete-by-prefix` is missing from the deployed memU service (railway: api-production-86f5).
+- Fix: Implement or deploy the missing endpoint in the memU service.
+- Prevention check: Add this test to the deployment pipeline (blocking).
+- [CONFIDENCE: high]
+- [SUPERSEDES: null]
+- [EXPIRES: null]
+
+### Massive API options snapshot (403 Forbidden)
+- Date: 2026-02-28
+- Error signature: `403 Forbidden` / `NOT_AUTHORIZED` for `massive:v3/snapshot/options/SPY`
+- Trigger path: `api_connectivity_smoketest.mjs`
+- Root cause: API key lacks permission or subscription plan is insufficient.
+- Fix: Upgrade plan or check permissions for the API key.
+- Prevention check: Monitor API usage and plan limits.
+- [CONFIDENCE: high]
+- [SUPERSEDES: null]
+- [EXPIRES: null]
+
+### Unusual Whales market tide (404 Not Found)
+- Date: 2026-02-28
+- Error signature: `404 Not Found` for `unusualwhales:market/tide`
+- Trigger path: `api_connectivity_smoketest.mjs`
+- Root cause: Endpoint URL changed or removed.
+- Fix: Update `api_connectivity_smoketest.mjs` with the correct endpoint.
+- Prevention check: Verify API documentation for changes.
+- [CONFIDENCE: high]
+- [SUPERSEDES: null]
+- [EXPIRES: null]
+
 ## 2026-02-27 Tier1 Nightly Failures
 
 ### bidcraft agent-api.test.ts — ECONNREFUSED (12 failures)
