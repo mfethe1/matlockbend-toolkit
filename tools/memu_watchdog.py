@@ -12,7 +12,19 @@ import json
 
 # Configuration
 API_BASE = "https://api-production-86f5.up.railway.app/api/v1/memu"
-MEMU_KEY = os.environ.get("MEMU_API_KEY", "x-memu-key-placeholder")  # Should be set in env or fetched
+MEMU_KEY = os.environ.get("MEMU_API_KEY")
+
+if not MEMU_KEY:
+    try:
+        secret_path = os.path.expanduser("~/.openclaw/secrets/memu_api_key")
+        if os.path.exists(secret_path):
+            with open(secret_path, "r") as f:
+                MEMU_KEY = f.read().strip()
+    except Exception:
+        pass
+
+if not MEMU_KEY:
+    MEMU_KEY = "x-memu-key-placeholder"
 
 def check_endpoint(url, method="GET", payload=None):
     try:
