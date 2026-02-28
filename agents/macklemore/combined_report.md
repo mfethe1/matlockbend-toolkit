@@ -1,4 +1,4 @@
-# Combined Pulse Report — 2026-02-28 08:04
+# Combined Pulse Report — 2026-02-28 09:04
 
 ---
 ## pulse_check
@@ -6,10 +6,10 @@
 ## Disk
 ✅ Root disk at 5%
 ## Memory
-Free pages: 125086
-Memory delta vs last run: -67390 pages
+Free pages: 173324
+Memory delta vs last run: 48238 pages
 ## Git
-Total uncommitted: 7 (agent-owned: 3)
+Total uncommitted: 10 (agent-owned: 2)
 ✅ Git clean enough
 ## EDrive
 ✅ EDrive mounted
@@ -28,38 +28,43 @@ Total uncommitted: 7 (agent-owned: 3)
 - parser_mode: jobs.json
 - jobs_enabled: 41
 - jobs_running_now: 1
-- jobs_with_issues: 0
+- jobs_with_issues: 3
 - jobs_with_invalid_model_refs: 0
 - model_autofixes_applied: 0
 - delivery_target_autofixes_applied: 0
-- avg_last_duration_ms: 90363
-- p95_last_duration_ms: 323669
-- slow_jobs_over_60s: 15
-- max_slow_job_ms: 900026
+- avg_last_duration_ms: 74406
+- p95_last_duration_ms: 264090
+- slow_jobs_over_60s: 16
+- max_slow_job_ms: 323669
 - log_window_minutes: 180
 - gateway_embeddings_quota_errors(window): 0
-- gateway_embedded_api_rate_limit(window): 32
-- gateway_embedded_api_rate_limit_unique_minutes(window): 8
+- gateway_embedded_api_rate_limit(window): 44
+- gateway_embedded_api_rate_limit_unique_minutes(window): 9
 - node_gateway_etimedout(window): 0
 - node_module_missing_ignore(window): 0
 - node_module_missing_ignore_recovered_now: false
 - gateway_delivery_recovery_budget_exceeded(window_lines): 0
 - gateway_delivery_recovery_budget_exceeded(window_unique_runs): 0
-- gateway_telegram_chat_not_found(window): 0
+- gateway_telegram_chat_not_found(window): 1
 - gateway_telegram_chat_not_found_legacy_alias(window): 0
 - platform_signal_issues: 0
-- platform_signal_warnings: 0
-✅ No cron failures/stale jobs detected
+- platform_signal_warnings: 1
+## Issues
+- 947b5fa8-7cf3-46bb-8eba-b38b1e619c8d | Winnie Hourly Self-Improvement | status=error | consecutiveErrors=2 | stale=false | neverRan=false
+- df142ef6-dba0-4829-b44d-ecb11eb7697a | Lenny Hourly Self-Improvement | status=error | consecutiveErrors=3 | stale=false | neverRan=false
+- c8532140-1601-434d-a8c3-b1ab8faeaceb | BuildBid 2h backlog pull + subagent fanout | status=error | consecutiveErrors=2 | stale=false | neverRan=false
+## Platform Signals (Warnings)
+- ⚠️ telegram chat_not_found 1 times (warn >= 1)
 
 ---
 ## memu_health_check
 
 ## Endpoint
 - Base: https://api-production-86f5.up.railway.app/api/v1/memu
-✅ Health endpoint OK (http=200, latency=168ms)
-- Latency samples(ms): 153 231 168 147 224
-- p95 latency(ms): 231
-✅ memU latency within target (<250ms median+p95): median=168ms, p95=231ms
+✅ Health endpoint OK (http=200, latency=175ms)
+- Latency samples(ms): 171 182 168 185 175
+- p95 latency(ms): 185
+✅ memU latency within target (<250ms median+p95): median=175ms, p95=185ms
 ## Auth Contract
 ✅ Search endpoint enforces auth (http=401)
 ✅ Search-text endpoint enforces auth (http=401)
@@ -100,9 +105,9 @@ Total uncommitted: 7 (agent-owned: 3)
 ---
 ## cron_retry_autofix
 
-- ℹ️ Skipped non-network error for 'Winnie Hourly Self-Improvement': ⚠️ 📝 Edit: `in ~/.openclaw/workspace/scripts/memu_watchdog.py (453 chars)` failed
-- ℹ️ Skipped non-network error for 'BuildBid 2h backlog pull + subagent fanout': ⚠️ 📝 Edit: `in /Volumes/Edrive/Projects/agent-coordination/BACKLOG.md (238 chars)` failed
-- ℹ️ Skipped non-network error for 'Lenny Hourly Self-Improvement': cron: job execution timed out
+- ℹ️ Skipped non-network error for 'Winnie Hourly Self-Improvement': ⚠️ 📝 Edit: `in ~/openclaw-shared/workspace/jira_agent_local/frontend/app/(marketing)/page.tsx (32 chars)` failed
+- ℹ️ Skipped non-network error for 'Lenny Hourly Self-Improvement': ⚠️ ✉️ Message failed
+- ℹ️ Skipped non-network error for 'BuildBid 2h backlog pull + subagent fanout': ⚠️ 📝 Edit: `in /Volumes/Edrive/Projects/agent-coordination/BACKLOG.md (186 chars)` failed
 
 ✅ No retryable failed jobs found.
 
