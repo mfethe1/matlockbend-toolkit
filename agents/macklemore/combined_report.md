@@ -1,4 +1,4 @@
-# Combined Pulse Report — 2026-02-27 21:04
+# Combined Pulse Report — 2026-02-27 22:03
 
 ---
 ## pulse_check
@@ -6,11 +6,11 @@
 ## Disk
 ✅ Root disk at 5%
 ## Memory
-Free pages: 379001
-Memory delta vs last run: -13868 pages
+Free pages: 313999
+Memory delta vs last run: -65002 pages
 ## Git
-Total uncommitted: 18 (agent-owned: 6)
-⚠️  6 agent-owned files uncommitted — auto-commit candidate
+Total uncommitted: 6 (agent-owned: 2)
+✅ Git clean enough
 ## EDrive
 ✅ EDrive mounted
 ## Railway
@@ -28,41 +28,46 @@ Total uncommitted: 18 (agent-owned: 6)
 - parser_mode: jobs.json
 - jobs_enabled: 44
 - jobs_running_now: 1
-- jobs_with_issues: 3
+- jobs_with_issues: 2
 - jobs_with_invalid_model_refs: 0
 - model_autofixes_applied: 0
 - delivery_target_autofixes_applied: 0
-- avg_last_duration_ms: 61543
-- p95_last_duration_ms: 148878
-- slow_jobs_over_60s: 15
-- max_slow_job_ms: 323669
+- avg_last_duration_ms: 98829
+- p95_last_duration_ms: 323669
+- slow_jobs_over_60s: 17
+- max_slow_job_ms: 775363
 - log_window_minutes: 180
 - gateway_embeddings_quota_errors(window): 0
-- gateway_embedded_api_rate_limit(window): 45
-- gateway_embedded_api_rate_limit_unique_minutes(window): 9
+- gateway_embedded_api_rate_limit(window): 40
+- gateway_embedded_api_rate_limit_unique_minutes(window): 11
 - node_gateway_etimedout(window): 0
 - node_module_missing_ignore(window): 0
 - node_module_missing_ignore_recovered_now: false
 - gateway_delivery_recovery_budget_exceeded(window_lines): 0
 - gateway_delivery_recovery_budget_exceeded(window_unique_runs): 0
-- gateway_telegram_chat_not_found(window): 0
+- gateway_telegram_chat_not_found(window): 4
 - gateway_telegram_chat_not_found_legacy_alias(window): 0
 - platform_signal_issues: 0
-- platform_signal_warnings: 0
+- platform_signal_warnings: 2
+## Top chat_not_found targets
+- -1002381931352: 1
+- -1002238867372: 1
 ## Issues
-- 4f221ef9-2e3d-41a6-9b1b-d1222f5691f8 | Macklemore Hourly Self-Improvement | status=error | consecutiveErrors=3 | stale=false | neverRan=false
-- 4f833df5-eefc-4065-8eb9-6f24b5af6d57 | Shared-state rollout update (every 2h) | status=error | consecutiveErrors=2 | stale=false | neverRan=false
-- 100d6ea9-145f-44ed-a470-409a4c904f24 | Macklemore OpenClaw Upstream Check (every 3h) | status=error | consecutiveErrors=3 | stale=false | neverRan=false
+- df142ef6-dba0-4829-b44d-ecb11eb7697a | Lenny Hourly Self-Improvement | status=error | consecutiveErrors=2 | stale=false | neverRan=false
+- 100d6ea9-145f-44ed-a470-409a4c904f24 | Macklemore OpenClaw Upstream Check (every 3h) | status=error | consecutiveErrors=4 | stale=false | neverRan=false
+## Platform Signals (Warnings)
+- ⚠️ telegram chat_not_found 4 times (warn >= 1)
+- ⚠️ embedded API rate-limit sustained 11 unique minutes (warn >= 10); total lines=40
 
 ---
 ## memu_health_check
 
 ## Endpoint
 - Base: https://api-production-86f5.up.railway.app/api/v1/memu
-✅ Health endpoint OK (http=200, latency=189ms)
-- Latency samples(ms): 191 189 143 214 187
-- p95 latency(ms): 214
-✅ memU latency within target (<250ms median+p95): median=189ms, p95=214ms
+✅ Health endpoint OK (http=200, latency=163ms)
+- Latency samples(ms): 144 163 137 233 210
+- p95 latency(ms): 233
+✅ memU latency within target (<250ms median+p95): median=163ms, p95=233ms
 ## Auth Contract
 ✅ Search endpoint enforces auth (http=401)
 ✅ Search-text endpoint enforces auth (http=401)
