@@ -1,4 +1,4 @@
-# Combined Pulse Report — 2026-02-28 15:04
+# Combined Pulse Report — 2026-02-28 16:05
 
 ---
 ## pulse_check
@@ -6,19 +6,10 @@
 ## Disk
 ✅ Root disk at 5%
 ## Memory
-Free pages: 3580
-Memory delta vs last run: -55322 pages
-⚠️  Rapid memory decline (>5000 pages since last run, free<30000)
-⚠️  Low free pages (<10000) — memory pressure risk
-### Top Memory Processes
-- 50662 openclaw-gateway  5.0 1256608
-- 40039 /System/Library/  3.1 790352
-- 74820 /Applications/Go  2.0 500784
-- 74824 /Applications/Go  1.7 418976
-- 25482 /Applications/Go  1.6 402976
--   638 /Applications/Go  1.5 377328
+Free pages: 46798
+Memory delta vs last run: 43218 pages
 ## Git
-Total uncommitted: 10 (agent-owned: 2)
+Total uncommitted: 7 (agent-owned: 2)
 ✅ Git clean enough
 ## EDrive
 ✅ EDrive mounted
@@ -41,14 +32,14 @@ Total uncommitted: 10 (agent-owned: 2)
 - jobs_with_invalid_model_refs: 0
 - model_autofixes_applied: 0
 - delivery_target_autofixes_applied: 0
-- avg_last_duration_ms: 113190
-- p95_last_duration_ms: 900028
-- slow_jobs_over_60s: 14
-- max_slow_job_ms: 900043
+- avg_last_duration_ms: 80421
+- p95_last_duration_ms: 323669
+- slow_jobs_over_60s: 13
+- max_slow_job_ms: 652531
 - log_window_minutes: 180
 - gateway_embeddings_quota_errors(window): 0
-- gateway_embedded_api_rate_limit(window): 21
-- gateway_embedded_api_rate_limit_unique_minutes(window): 4
+- gateway_embedded_api_rate_limit(window): 6
+- gateway_embedded_api_rate_limit_unique_minutes(window): 2
 - node_gateway_etimedout(window): 0
 - node_module_missing_ignore(window): 0
 - node_module_missing_ignore_recovered_now: false
@@ -65,10 +56,10 @@ Total uncommitted: 10 (agent-owned: 2)
 
 ## Endpoint
 - Base: https://api-production-86f5.up.railway.app/api/v1/memu
-✅ Health endpoint OK (http=200, latency=166ms)
-- Latency samples(ms): 179 166 180 135 160
-- p95 latency(ms): 180
-✅ memU latency within target (<250ms median+p95): median=166ms, p95=180ms
+✅ Health endpoint OK (http=200, latency=175ms)
+- Latency samples(ms): 194 165 176 174 175
+- p95 latency(ms): 194
+✅ memU latency within target (<250ms median+p95): median=175ms, p95=194ms
 ## Auth Contract
 ✅ Search endpoint enforces auth (http=401)
 ✅ Search-text endpoint enforces auth (http=401)
