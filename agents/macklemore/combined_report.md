@@ -1,4 +1,4 @@
-# Combined Pulse Report — 2026-02-28 16:05
+# Combined Pulse Report — 2026-02-28 18:04
 
 ---
 ## pulse_check
@@ -6,16 +6,16 @@
 ## Disk
 ✅ Root disk at 5%
 ## Memory
-Free pages: 46798
-Memory delta vs last run: 43218 pages
+Free pages: 178407
+Memory delta vs last run: 131609 pages
 ## Git
-Total uncommitted: 7 (agent-owned: 2)
+Total uncommitted: 14 (agent-owned: 3)
 ✅ Git clean enough
 ## EDrive
 ✅ EDrive mounted
 ## Railway
 ✅ Railway reachable
-- Project: issueflow-backend
+- Project: fumemory-infra
 - Environment: production
 - Service: None
 ## Gateway
@@ -32,14 +32,14 @@ Total uncommitted: 7 (agent-owned: 2)
 - jobs_with_invalid_model_refs: 0
 - model_autofixes_applied: 0
 - delivery_target_autofixes_applied: 0
-- avg_last_duration_ms: 80421
-- p95_last_duration_ms: 323669
-- slow_jobs_over_60s: 13
-- max_slow_job_ms: 652531
+- avg_last_duration_ms: 106430
+- p95_last_duration_ms: 635090
+- slow_jobs_over_60s: 14
+- max_slow_job_ms: 713784
 - log_window_minutes: 180
 - gateway_embeddings_quota_errors(window): 0
-- gateway_embedded_api_rate_limit(window): 6
-- gateway_embedded_api_rate_limit_unique_minutes(window): 2
+- gateway_embedded_api_rate_limit(window): 0
+- gateway_embedded_api_rate_limit_unique_minutes(window): 0
 - node_gateway_etimedout(window): 0
 - node_module_missing_ignore(window): 0
 - node_module_missing_ignore_recovered_now: false
@@ -56,10 +56,10 @@ Total uncommitted: 7 (agent-owned: 2)
 
 ## Endpoint
 - Base: https://api-production-86f5.up.railway.app/api/v1/memu
-✅ Health endpoint OK (http=200, latency=175ms)
-- Latency samples(ms): 194 165 176 174 175
-- p95 latency(ms): 194
-✅ memU latency within target (<250ms median+p95): median=175ms, p95=194ms
+✅ Health endpoint OK (http=200, latency=155ms)
+- Latency samples(ms): 155 155 362 143 239
+- p95 latency(ms): 362
+ℹ️  Isolated tail-latency spike (median=155ms, p95=362ms, samples>=250ms=1/5); not paging
 ## Auth Contract
 ✅ Search endpoint enforces auth (http=401)
 ✅ Search-text endpoint enforces auth (http=401)

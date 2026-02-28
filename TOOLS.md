@@ -118,6 +118,11 @@ Skills are shared. Your setup is yours. Keeping them apart means you can update 
 - Phone Number: +13152734843
 - **Credentials:** stored outside git (env vars / secrets manager). Do not paste here.
 
+### Coding Platforms (CLI Agents)
+- **Auggie (Augment):** Use for deep codebase refactors. Command: `auggie -p "instruction"` (one-shot) or `bash pty:true ... auggie` (interactive).
+- **OpenCode:** Use for quick tasks/PRs. Command: `opencode run "message"`.
+- **Reference:** See `skills/coding-platforms/SKILL.md` for full usage guide.
+
 ---
 
 Add whatever helps you do your job. This is your cheat sheet.
