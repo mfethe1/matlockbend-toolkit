@@ -21,7 +21,7 @@
 - **Breakpoint Discovery (security audit):**
   - SEC-001 (admin/upload-metrics): ✅ FIXED — `requireAuth()` present
   - SEC-002 (uploads): ✅ FIXED — `getUser()` + 401
-  - SEC-003 (webhook HMAC): 🔴 STILL OPEN — no signature verification on `/api/co-factory/webhook`
+  - SEC-003 (webhook HMAC): 🟡 IN_PROGRESS (Sub-agent active) — Implementing HMAC signature verification on `/api/co-factory/webhook`
   - SEC-004 (init leaks DB): 🔴 STILL OPEN — no auth on `/api/init`
   - SEC-005 (agent auth optional): 🔴 STILL OPEN — `/* auth optional */`
 - **Build:** PASS (exit 0, all routes compiled)
@@ -220,14 +220,14 @@
 | H14 | BuildBid: Lot-accurate geometry extraction hardening | Lenny | IN_PROGRESS (Sub-agent active) | productionize extraction for messy PDFs/scanned plans/mixed layers in attachments |
 | H15 | BuildBid: Context-aware line-item feasibility rollout | Winnie | IN_PROGRESS (Sub-agent active) | finish fail/warn/block semantics across estimate + export + share for cross-field constraints |
 | H16 | BuildBid: Trade partitioning auto-bid packages | Mack | IN_PROGRESS (Sub-agent recovery active: 2026-02-27 23:18) | ship deterministic trade package builder + outreach packet assembly from geometry | 
-| H17 | BuildBid: Deterministic attachment->3D geometry pipeline | Winnie | IN_PROGRESS | harden repeatable extraction from attachment to canonical geometry + editable 3D scene |
+| H17 | BuildBid: Deterministic attachment->3D geometry pipeline | Winnie | IN_PROGRESS (Sub-agent active) | harden repeatable extraction from attachment to canonical geometry + editable 3D scene |
 | H18 | BuildBid: Outlook OAuth callback + Polling Loop | Mack | ✅ DONE | Implemented `src/lib/connectors/outlook.ts`, `src/app/api/auth/outlook/callback/route.ts` and `scripts/test-outlook-auth.ts`. |
 | H19 | BuildBid: Critical-review gate enforcement in CI/release | Lenny | ✅ DONE | Verified: 11/11 gate tests pass, CI workflow enforces gate before deploy (commit 5682057) |
 | H20 | BuildBid: Real email ingestion + quote parsing loop | Rosie | IN_PROGRESS (Sub-agent active) | implement webhook/parser flow to extract quote data into leveling table (not send-only) |
 | H21 | BuildBid: Procore two-way sync productionization | Mack | IN_PROGRESS (Sub-agent active) | implement pull of RFIs/submittals/changes with reconcile into estimate state |
 | H22 | BuildBid: Secure agent dispensing controls | Mack | IN_PROGRESS | enforce tenant-scoped creds + lane locks + audit trail + kill-switch + TTL container controls |
 | H23 | BuildBid: World-model data path hardening | Winnie | IN_PROGRESS | complete lot/utility extraction + georeferencing to non-demo reliability |
-| H24 | BuildBid: Change-order diff engine | Rosie | IN_PROGRESS | build revision detection + pricing delta engine from revised drawings |
+| H24 | BuildBid: Change-order diff engine | Rosie | IN_PROGRESS (Sub-agent active) | build revision detection + pricing delta engine from revised drawings |
 | H25 | BuildBid: 4h pressure-test automation artifacts | Lenny | IN_PROGRESS | enforce PASS/FAIL artifact logging to memU + auto-ticketing in backlog |
 | H10a | BuildBid: Regression/Test Gate Discipline | Lenny | IN_PROGRESS | Enforce unit + integration + periodic E2E on each feature change; capture evidence in status/memory before handoff. |
 | IF1 | IssueFlow: 5-min first-run onboarding flow | Mack + Winnie | READY | Build minimal onboarding checklist + seeded sample project + default config bootstrap. |

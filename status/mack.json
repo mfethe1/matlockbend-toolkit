@@ -1,0 +1,27 @@
+{
+  "status": "active",
+  "current_task": "BuildBid 2h backlog pull + subagent fanout (cron:c8532140)",
+  "last_updated": "2026-02-28T16:40:00-05:00",
+  "subagents": [
+    {
+      "id": "agent:mack:subagent:cfd70d79",
+      "task": "SEC-003 HMAC fix",
+      "model": "sonnet"
+    },
+    {
+      "id": "agent:winnie:subagent:5d6b2143",
+      "task": "H17 3D geometry pipeline",
+      "model": "sonnet"
+    },
+    {
+      "id": "agent:rosie:subagent:33519b64",
+      "task": "H24 Change-order diff engine",
+      "model": "sonnet"
+    },
+    {
+      "id": "agent:lenny:subagent:e7557ba8",
+      "task": "H14 Lot extraction hardening",
+      "model": "sonnet"
+    }
+  ]
+}
