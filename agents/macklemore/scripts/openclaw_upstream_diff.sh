@@ -20,8 +20,8 @@ if ! git remote | grep -q upstream; then
   git remote add upstream https://github.com/openclaw/openclaw.git 2>/dev/null || true
 fi
 
-# Fetch quietly with timeout
-timeout 30s git fetch upstream --quiet || { echo "NO_CHANGE (Fetch failed)"; exit 0; }
+# Fetch quietly with timeout (reduced to 10s for resilience)
+timeout 10s git fetch upstream --quiet || { echo "NO_CHANGE (Fetch timed out)"; exit 0; }
 
 LOCAL_VER=$(openclaw --version 2>/dev/null || echo "unknown")
 LATEST_SHA=$(git log upstream/main -1 --format="%h" 2>/dev/null || echo "unknown")

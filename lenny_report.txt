@@ -1,0 +1,13 @@
+PHASE 1 — SELF-HEAL:
+- Fixed `memu_watchdog.sh`: Updated hardcoded Linux path to `$HOME` for macOS compatibility.
+- Fixed `memu_watchdog.py`: Corrected `search-text` payload schema (moved query params to JSON body) to fix 422 errors.
+- Verified memU API key validity and connectivity; watchdog is now passing.
+
+PHASE 2 — IMPROVE:
+- Added `scripts/memu_audit.py`: New tool to audit memU for low-confidence entries (<0.5).
+- Created `scripts/run_memu_audit.sh`: Wrapper script for easy execution/cron integration.
+
+PHASE 3 — VERIFY & SHIP:
+- Ran `memu_audit.py`: "No low-confidence issues found in sample."
+- Verified `memu_watchdog.sh`: Returns HTTP 200 for all endpoints.
+- Committed changes: `fix(memu): fix watchdog paths/schema and add audit tool` (af11044ee).
