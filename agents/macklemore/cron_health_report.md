@@ -1,4 +1,4 @@
-# Cron Health Check — 2026-02-28 01:08
+# Cron Health Check — 2026-02-28 01:15
 
 ## Summary
 - parser_mode: jobs.json
@@ -14,8 +14,8 @@
 - max_slow_job_ms: 518640
 - log_window_minutes: 180
 - gateway_embeddings_quota_errors(window): 0
-- gateway_embedded_api_rate_limit(window): 62
-- gateway_embedded_api_rate_limit_unique_minutes(window): 17
+- gateway_embedded_api_rate_limit(window): 50
+- gateway_embedded_api_rate_limit_unique_minutes(window): 13
 - node_gateway_etimedout(window): 0
 - node_module_missing_ignore(window): 0
 - node_module_missing_ignore_recovered_now: false
@@ -32,4 +32,4 @@
 - 100d6ea9-145f-44ed-a470-409a4c904f24 | Macklemore OpenClaw Upstream Check (every 3h) | status=error | consecutiveErrors=5 | stale=false | neverRan=false
 ## Platform Signals (Warnings)
 - ⚠️ telegram chat_not_found 2 times (warn >= 1)
-- ⚠️ embedded API rate-limit sustained 17 unique minutes (warn >= 10); total lines=62
+- ⚠️ embedded API rate-limit sustained 13 unique minutes (warn >= 10); total lines=50
