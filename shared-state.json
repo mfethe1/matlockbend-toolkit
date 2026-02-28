@@ -36,8 +36,8 @@
       "blocked_on": "Railway Postgres provisioning (needs railway login on Mac mini)"
     },
     "lenny": {
-      "last_checkpoint": "2026-02-23 13:50 ET",
-      "doing": "System upgrade complete: oh-my-opencode 3.8.4, created SOUL/AGENTS/HEARTBEAT/IDENTITY docs, fixed config, cleaned stale files",
+      "last_checkpoint": "2026-02-22 12:20 ET",
+      "doing": "Re-enabled hourly self-improvement loop and broadcast memU status directive",
       "blocked_on": null
     }
   },

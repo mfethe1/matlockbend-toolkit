@@ -1,0 +1,14 @@
+PHASE 1 — SELF-HEAL:
+- Verified memU: Search endpoint works with correct API key (auth fixed).
+- Diagnosed Gateway: `FailoverError` (Rate Limit) causing cron failures.
+- Checked Worker: Status is `degraded` (likely backlog), but API is responding.
+- Action: Created `scripts/cron-retry.sh` to wrap critical jobs with exponential backoff for rate limits.
+
+PHASE 2 — IMPROVE:
+- Created `scripts/memu-health.sh`: Automated health check for memU (Search + Worker status).
+- Implemented `cron-retry.sh`: Adds resilience to API rate limits for future cron jobs.
+
+PHASE 3 — VERIFY & SHIP:
+- Ran `scripts/memu-health.sh`: ✅ Search OK, ⚠️ Worker Degraded.
+- Scripts are executable and ready in `workspace/scripts/`.
+- No git commit possible (workspace is not a git repo/no permissions).

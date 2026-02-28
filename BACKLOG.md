@@ -109,7 +109,7 @@
     - At least one Temporal workflow test exercises crash-restart and verifies replay/resume.
     - Tests run via one command from repo root with no env-dependent PYTHONPATH edits.
   - Status: IN_PROGRESS
-- [ ] [C7] **memU contract hardening (metadata + key-prefix delete)**
+- [~] [C7] **memU contract hardening (metadata + key-prefix delete)**
   - Owner: Rosie
   - Next Action:
     - Add metadata columns handling + contract checks in memU API endpoints.
@@ -117,7 +117,7 @@
   - Success criteria:
     - Write payload round-trip remains stable.
     - Dangerous wildcard deletes blocked without `agent_id`/allowlist.
-  - Status: QUEUED
+  - Status: IN_PROGRESS — metadata round-trip verified; added delete-by-prefix endpoint with confirm+ACL guards, get-by-id endpoint, test script (2026-02-27)
 
 - [P0] [C8] **Stop destructive/invalid tool-call infinite retry loops**
   - Owner: Lenny

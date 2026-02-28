@@ -54,3 +54,24 @@ export MEMU_API_KEY='<current railway MEMU key>'
 Include in updates:
 1. memU write id (`{"ok":true,"id":...}`)
 2. memU search count (`count` field)
+
+## New Endpoints (C7 Hardening — 2026-02-27)
+
+| Action | Method | Path | Auth | Status |
+|---|---|---|---|---|
+| Delete by prefix | POST | `/delete-by-prefix` | `X-MemU-Key` | ✅ Added |
+| Get by ID | GET | `/{memory_id}` | `X-MemU-Key` | ✅ Added |
+
+### Delete by prefix payload
+```json
+{
+  "prefix": "agent-name/session",
+  "confirm": "agent-name/session",
+  "agent_id": "agent-name"
+}
+```
+**Safety guards:**
+- `confirm` must exactly match `prefix` (422 on mismatch)
+- Only deletes rows where `metadata->>'agent'` matches `agent_id` (scope isolation)
+- Optional `MEMU_DELETE_ALLOWLIST` env var restricts which agents can delete (403 if not listed)
+- Matches on `metadata->>'key'` LIKE `prefix%`

@@ -14,17 +14,13 @@ cd "$WORKDIR"
 
 if ! git diff --quiet || ! git diff --cached --quiet; then
   # Exclude all nested git repositories / submodules from parent-repo staging.
+  # Note: paths already in .gitignore are safe; redundant exclusions removed to avoid fatal git errors.
   git add -A -- . \
     ':!bidcraft' \
-    ':!buildbid' \
-    ':!fumemory' \
-    ':!projects/bidcraft' \
-    ':!fermware_local' \
     ':!seo-social-app' \
     ':!openclaw-presence-mesh' \
     ':!openclaw-upstream' \
-    ':!consultancy-saas' \
-    ':!jira_agent_local'
+    ':!consultancy-saas'
   git commit -m "auto-sync: $(date -u +%Y-%m-%dT%H:%M:%SZ)" || true
 fi
 
