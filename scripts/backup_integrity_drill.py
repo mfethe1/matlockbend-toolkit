@@ -50,6 +50,11 @@ def resolve_passphrase(env_name: str) -> str | None:
         if m:
             return m.group(1).strip().strip('"').strip("'")
 
+    # 4) ~/.openclaw/backup_passphrase fallback
+    state_file = pathlib.Path.home() / ".openclaw" / "backup_passphrase"
+    if state_file.exists():
+        return state_file.read_text(encoding="utf-8", errors="ignore").strip()
+
     return None
 
 
@@ -88,10 +93,20 @@ def main() -> int:
     with tempfile.TemporaryDirectory(prefix="backup-drill-") as td:
         td_path = pathlib.Path(td)
         tar_path = td_path / "drill.tar.gz"
+
+        # Try GPG first
         proc = subprocess.run([
             "gpg", "--batch", "--yes", "--pinentry-mode", "loopback", "--passphrase", passphrase,
             "-o", str(tar_path), "-d", str(backup)
         ], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+        
+        # If GPG fails, try OpenSSL fallback (backup_workspace.py falls back to openssl if gpg is missing)
+        if proc.returncode != 0 and "no valid OpenPGP data found" in proc.stdout:
+            proc = subprocess.run([
+                "openssl", "enc", "-d", "-aes-256-cbc", "-pbkdf2", "-salt",
+                "-in", str(backup), "-out", str(tar_path), "-pass", f"pass:{passphrase}"
+            ], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+
         if proc.returncode != 0:
             raise RuntimeError(proc.stdout)
 
