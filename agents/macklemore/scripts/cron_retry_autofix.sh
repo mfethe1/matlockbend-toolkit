@@ -46,7 +46,8 @@ except json.JSONDecodeError:
 retryable_patterns = [
     "network request", "connection error", "econnrefused", "etimedout", 
     "enotfound", "sendmessage", "fetch failed", "socket hang up",
-    "api rate limit reached", "llm request timed out", "insufficient_quota"
+    "api rate limit reached", "llm request timed out", "insufficient_quota",
+    "failovererror", "gateway error", "upstream error"
 ]
 
 retried_count = 0
