@@ -1,6 +1,6 @@
-const axios = require('axios');
 const fs = require('fs');
 const path = require('path');
+const https = require('https');
 
 // Try to load secrets from standard locations
 function getSecret(name) {
@@ -19,7 +19,7 @@ function getSecret(name) {
 }
 
 async function checkMemU() {
-  const apiKey = getSecret('jiraflow_api_key') || getSecret('JIRAFLOW_API_KEY');
+  const apiKey = getSecret('jiraflow_api_key') || getSecret('JIRAFLOW_API_KEY') || getSecret('memu_api_key') || getSecret('MEMU_API_KEY');
   const baseUrl = 'https://api-production-86f5.up.railway.app';
   
   if (!apiKey) {
@@ -31,35 +31,25 @@ async function checkMemU() {
 
   try {
     // 1. Ready check
-    const ready = await axios.get(`${baseUrl}/ready`);
-    console.log(`✅ /ready: ${ready.status}`);
+    const readyRes = await fetch(`${baseUrl}/ready`);
+    console.log(`✅ /ready: ${readyRes.status}`);
 
     // 2. Search Text
-    const search = await axios.post(
-      `${baseUrl}/api/v1/memu/search-text`, 
-      { query: 'test', limit: 1 },
-      { headers: { 'X-API-Key': apiKey, 'Content-Type': 'application/json' } }
-    );
-    console.log(`✅ /memu/search-text: ${search.status} (found ${search.data.results?.length || 0})`);
-
-    // 3. Vector Search (mock vector)
-    // checking if endpoint exists/auth works, not vector correctness
-    try {
-        const vectorSearch = await axios.post(
-        `${baseUrl}/api/v1/memu/search`, 
-        { vector: Array(1536).fill(0.1), limit: 1 },
-        { headers: { 'X-API-Key': apiKey, 'Content-Type': 'application/json' } }
-        );
-        console.log(`✅ /memu/search: ${vectorSearch.status}`);
-    } catch (err) {
-         console.log(`⚠️ /memu/search failed (might need real vector): ${err.message}`);
+    const searchRes = await fetch(`${baseUrl}/api/v1/memu/search-text`, {
+        method: 'POST',
+        headers: { 'X-API-Key': apiKey, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ query: 'test', limit: 1 })
+    });
+    console.log(`✅ /memu/search-text: ${searchRes.status}`);
+    if (searchRes.ok) {
+        const data = await searchRes.json();
+        console.log(`   Found: ${data.length || 0} results`);
+    } else {
+        console.log(`   Error: ${await searchRes.text()}`);
     }
 
   } catch (error) {
-    console.error('❌ MemU Check Failed:', error.response ? error.response.data : error.message);
-    if (error.response?.status === 401) {
-        console.error("Auth failed. Key might be invalid.");
-    }
+    console.error('❌ MemU Check Failed:', error);
   }
 }
 

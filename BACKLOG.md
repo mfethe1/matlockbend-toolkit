@@ -15,19 +15,20 @@
 ## 🚨 TOP PRIORITY NOW (Cognitive Memory + memU)
 
 
-### BuildBid Pressure Test — cron:1f24e873-5159-4860-ade1-5dfcd927e0e5 (2026-02-28 08:18 AM ET)
+### BuildBid Pressure Test — cron:1f24e873 (2026-02-28 16:18 PM ET — Cycle 2)
 
-- **Run result:** **PASS — ALL CRITICAL PATHS (Integration Unblocked)**
-- **Roleplay lenses:** Dev, QA
-- **Evidence summary (code-level):**
-  - **Live Integration:** `tests/integration/agent-api.test.ts` (PASS) - Validated against live env.
-  - **Auth:** `tests/auth-callback-matrix.test.ts` (PASS) - Callback handling robust.
-  - **Logic:** `tests/gemini-review-gate.test.ts` (PASS) - Review gate state machine verified.
-  - **API:** `tests/integration/api-contracts.test.ts` (PASS) - Public endpoints return 200/expected shapes.
-  - **Regression:** `tests/regression/golden-regression.test.ts` (PASS) - No regression in core flows.
-  - **Security:** `tests/security/rls-matrix.test.ts` (PASS) - Tenant isolation verified.
-- **Build Status:** PASS (exit code 0).
-- **Test Status:** 504 tests PASSED, 14 skipped (non-critical).
+- **Run result:** **PASS — Build + 506 tests green, 0 failures**
+- **Breakpoint Discovery (security audit):**
+  - SEC-001 (admin/upload-metrics): ✅ FIXED — `requireAuth()` present
+  - SEC-002 (uploads): ✅ FIXED — `getUser()` + 401
+  - SEC-003 (webhook HMAC): 🔴 STILL OPEN — no signature verification on `/api/co-factory/webhook`
+  - SEC-004 (init leaks DB): 🔴 STILL OPEN — no auth on `/api/init`
+  - SEC-005 (agent auth optional): 🔴 STILL OPEN — `/* auth optional */`
+- **Build:** PASS (exit 0, all routes compiled)
+- **Tests:** 54 files, 506 passed, 31 skipped, 0 failed (3.71s)
+- **Security tests:** 9 passed, 11 skipped (RLS needs live DB)
+- **NEXT ACTION:** Fix SEC-003 (add HMAC), SEC-004 (add auth or remove), SEC-005 (require auth or rate-limit)
+- **BLOCKER:** SEC-003/004/005 remain open — no code fix landed yet, need owner assignment
 - **MemU evidence:** inserted memory_id=buildbid-qa-2026-02-28-evidence.md
 - **NEXT:** Automate `NEXT_URL` injection in CI for consistent full runs; begin Priority 3 feature work (Outlook/Trade Packaging).
 
