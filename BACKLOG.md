@@ -189,6 +189,9 @@
 
 | ID | Task | Owner | Status | Next Action |
 |----|------|-------|--------|-------------|
+| S1 | Security: Skill Code Review (`mission-control` + `x-twitter`) | Lenny | 🔴 CRITICAL | Audit source for env harvesting/exfiltration risk |
+| S2 | Security: MemU Contract Reconciliation | Mack | 🟡 HIGH | Restore legacy route or update clients to fix 404/422s |
+| S3 | Security: Self-Heal Loop Fix | Lenny | 🟡 MEDIUM | Tune timeout/retry logic to prevent restart storms |
 | C1 | JiraFlow Batch 3 outreach — 5+ sends/day | Rosie + Mack | MONITORING | Michael confirmed sends; Rosie to audit tracker |
 | C2 | Stripe secret key verification | Mike | WAITING_ON_MIKE | Mike confirm: was a new key created intentionally? |
 | C3 | memU adoption — Winnie, Rosie, Lenny | All Agents | IN_PROGRESS | Each agent needs to write to memU once; Mack monitors via memU-adoption-monitor cron |
