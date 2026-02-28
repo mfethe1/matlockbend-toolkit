@@ -244,6 +244,19 @@ def main() -> int:
 
     args = ap.parse_args()
     ensure()
+    
+    # Simple circuit check
+    cb = Path("/Users/mfethe/openclaw-shared/workspace/tools/api_circuit_breaker.py")
+    if cb.exists():
+        import subprocess
+        try:
+            ret = subprocess.call(["python3", str(cb), "--check"])
+            if ret != 0:
+                print(json.dumps({"ok": False, "error": "API Circuit Open (Rate Limited)"}))
+                return 75
+        except Exception as e:
+            print(f"Error checking circuit: {e}")
+            pass
 
     if args.cmd == "connector-oura":
         rows = normalize_oura(args.input)
