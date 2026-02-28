@@ -1,4 +1,4 @@
-# Combined Pulse Report — 2026-02-28 01:15
+# Combined Pulse Report — 2026-02-28 02:07
 
 ---
 ## pulse_check
@@ -6,10 +6,10 @@
 ## Disk
 ✅ Root disk at 5%
 ## Memory
-Free pages: 74570
-Memory delta vs last run: -1684 pages
+Free pages: 153959
+Memory delta vs last run: 79389 pages
 ## Git
-Total uncommitted: 4 (agent-owned: 2)
+Total uncommitted: 9 (agent-owned: 3)
 ✅ Git clean enough
 ## EDrive
 ✅ EDrive mounted
@@ -32,14 +32,14 @@ Total uncommitted: 4 (agent-owned: 2)
 - jobs_with_invalid_model_refs: 0
 - model_autofixes_applied: 0
 - delivery_target_autofixes_applied: 0
-- avg_last_duration_ms: 91449
-- p95_last_duration_ms: 342591
+- avg_last_duration_ms: 114420
+- p95_last_duration_ms: 518640
 - slow_jobs_over_60s: 18
-- max_slow_job_ms: 518640
+- max_slow_job_ms: 818035
 - log_window_minutes: 180
 - gateway_embeddings_quota_errors(window): 0
-- gateway_embedded_api_rate_limit(window): 50
-- gateway_embedded_api_rate_limit_unique_minutes(window): 13
+- gateway_embedded_api_rate_limit(window): 47
+- gateway_embedded_api_rate_limit_unique_minutes(window): 14
 - node_gateway_etimedout(window): 0
 - node_module_missing_ignore(window): 0
 - node_module_missing_ignore_recovered_now: false
@@ -52,21 +52,21 @@ Total uncommitted: 4 (agent-owned: 2)
 ## Top chat_not_found targets
 - -1002381931352: 1
 ## Issues
-- c18ff979-7a33-4e73-8788-6fc6e1a3154d | BuildBid backlog hourly subagent dispatcher | status=error | consecutiveErrors=2 | stale=false | neverRan=false
+- c18ff979-7a33-4e73-8788-6fc6e1a3154d | BuildBid backlog hourly subagent dispatcher | status=error | consecutiveErrors=3 | stale=false | neverRan=false
 - 100d6ea9-145f-44ed-a470-409a4c904f24 | Macklemore OpenClaw Upstream Check (every 3h) | status=error | consecutiveErrors=5 | stale=false | neverRan=false
 ## Platform Signals (Warnings)
 - ⚠️ telegram chat_not_found 2 times (warn >= 1)
-- ⚠️ embedded API rate-limit sustained 13 unique minutes (warn >= 10); total lines=50
+- ⚠️ embedded API rate-limit sustained 14 unique minutes (warn >= 10); total lines=47
 
 ---
 ## memu_health_check
 
 ## Endpoint
 - Base: https://api-production-86f5.up.railway.app/api/v1/memu
-✅ Health endpoint OK (http=200, latency=163ms)
-- Latency samples(ms): 163 140 222 134 195
+✅ Health endpoint OK (http=200, latency=171ms)
+- Latency samples(ms): 137 171 191 222 163
 - p95 latency(ms): 222
-✅ memU latency within target (<250ms median+p95): median=163ms, p95=222ms
+✅ memU latency within target (<250ms median+p95): median=171ms, p95=222ms
 ## Auth Contract
 ✅ Search endpoint enforces auth (http=401)
 ✅ Search-text endpoint enforces auth (http=401)
