@@ -11,3 +11,16 @@ Top Jira pain points (r/agile, r/devops, 2025):
 - Keywords: "jira alternative", "replace jira", "jira too complex", "jira overhead"
 
 **Proposed outreach angle:** "JiraFlow reads your Jira so you don't have to — daily AI standup in 30s"
+
+## 2026-02-28 New Prospect Signal (r/agency Reddit)
+**Source:** https://www.reddit.com/r/agency/comments/1i7bn5t/
+**Signal strength:** HIGH — 10-person digital agency actively evaluating Jira alternatives (Jan 2025)
+**Pain:** Jira "too general", too much customization time for multi-client agency juggling projects/staff/budgets
+**ICP fit:** Perfect — small agency, multi-client, Jira user, frustrated by overhead
+
+**Also found:** r/agency comment: 16-person Atlassian-powered B2B marketing agency (formal Scrum, bi-monthly sprints) — actively seeking all-in-one tool beyond Jira
+**Source:** same thread
+
+**Recommended outreach angle:** "JiraFlow gives your agency the daily AI standup you're missing — no configuration, reads Jira in 30s"
+
+**Action needed:** Find company name/contact for these posters via LinkedIn cross-reference. Keywords: "digital agency" "Atlassian" "Scrum" "B2B manufacturers" "16 people" OR "10 people"
