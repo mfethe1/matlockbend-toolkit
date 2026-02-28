@@ -1,7 +1,8 @@
 {
-  "generated_at": "2026-02-27T14:30:37.392601+00:00",
+  "generated_at": "2026-02-28T15:31:32.563131+00:00",
   "log_files_used": [
-    "outreach/send_log_2026-02-16.txt"
+    "outreach/send_log_2026-02-16.txt",
+    "outreach/send_log_2026-02-27.txt"
   ],
   "total_sent": 5,
   "status_counts": {
