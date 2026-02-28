@@ -1,4 +1,4 @@
-# Combined Pulse Report — 2026-02-28 03:10
+# Combined Pulse Report — 2026-02-28 04:05
 
 ---
 ## pulse_check
@@ -6,11 +6,19 @@
 ## Disk
 ✅ Root disk at 5%
 ## Memory
-Free pages: 235571
-Memory delta vs last run: 81612 pages
+Free pages: 14114
+Memory delta vs last run: -221457 pages
+⚠️  Severe memory drop (>100000 pages since last run)
+### Top Memory Processes
+- 31513 openclaw-gateway  7.2 1802768
+- 25491 /Applications/Go  2.9 741952
+- 74824 /Applications/Go  2.3 580784
+- 74820 /Applications/Go  2.0 497856
+-   638 /Applications/Go  1.8 443632
+- 25482 /Applications/Go  1.7 434240
 ## Git
-Total uncommitted: 13 (agent-owned: 3)
-✅ Git clean enough
+Total uncommitted: 13 (agent-owned: 6)
+⚠️  6 agent-owned files uncommitted — auto-commit candidate
 ## EDrive
 ✅ EDrive mounted
 ## Railway
@@ -26,20 +34,20 @@ Total uncommitted: 13 (agent-owned: 3)
 
 ## Summary
 - parser_mode: jobs.json
-- jobs_enabled: 42
-- jobs_running_now: 3
+- jobs_enabled: 41
+- jobs_running_now: 1
 - jobs_with_issues: 0
 - jobs_with_invalid_model_refs: 0
 - model_autofixes_applied: 0
 - delivery_target_autofixes_applied: 0
-- avg_last_duration_ms: 120338
-- p95_last_duration_ms: 484702
+- avg_last_duration_ms: 120494
+- p95_last_duration_ms: 518640
 - slow_jobs_over_60s: 19
-- max_slow_job_ms: 518640
+- max_slow_job_ms: 608297
 - log_window_minutes: 180
 - gateway_embeddings_quota_errors(window): 0
-- gateway_embedded_api_rate_limit(window): 47
-- gateway_embedded_api_rate_limit_unique_minutes(window): 12
+- gateway_embedded_api_rate_limit(window): 34
+- gateway_embedded_api_rate_limit_unique_minutes(window): 10
 - node_gateway_etimedout(window): 0
 - node_module_missing_ignore(window): 0
 - node_module_missing_ignore_recovered_now: false
@@ -51,17 +59,17 @@ Total uncommitted: 13 (agent-owned: 3)
 - platform_signal_warnings: 1
 🟡 Cron jobs healthy, but platform is degraded (warning-level signals)
 ## Platform Signals (Warnings)
-- ⚠️ embedded API rate-limit sustained 12 unique minutes (warn >= 10); total lines=47
+- ⚠️ embedded API rate-limit sustained 10 unique minutes (warn >= 10); total lines=34
 
 ---
 ## memu_health_check
 
 ## Endpoint
 - Base: https://api-production-86f5.up.railway.app/api/v1/memu
-✅ Health endpoint OK (http=200, latency=166ms)
-- Latency samples(ms): 203 193 166 142 133
-- p95 latency(ms): 203
-✅ memU latency within target (<250ms median+p95): median=166ms, p95=203ms
+✅ Health endpoint OK (http=200, latency=177ms)
+- Latency samples(ms): 177 147 212 198 140
+- p95 latency(ms): 212
+✅ memU latency within target (<250ms median+p95): median=177ms, p95=212ms
 ## Auth Contract
 ✅ Search endpoint enforces auth (http=401)
 ✅ Search-text endpoint enforces auth (http=401)
@@ -73,7 +81,7 @@ Total uncommitted: 13 (agent-owned: 3)
 ## memory_audit
 
 ## Summary
-- files_scanned: 56
+- files_scanned: 58
 - expired_tags: 0
 - expiring_soon(<=3d): 0
 - invalid_expires_tags: 0
@@ -98,6 +106,13 @@ Total uncommitted: 13 (agent-owned: 3)
 
 ## Missing [SUPERSEDES] Tag (Candidates)
 - none
+
+---
+## cron_retry_autofix
+
+- ℹ️ Skipped non-network error for 'BuildBid 2h backlog pull + subagent fanout': ⚠️ ✍️ Write: `to /Volumes/Edrive/Projects/agent-coordination/BACKLOG.md (26219 chars)` failed
+
+✅ No retryable failed jobs found.
 
 ---
 ✅ Summary: all diagnostic scripts passed
