@@ -14,7 +14,8 @@ set -euo pipefail
 
 BASE_URL="${MEMU_BASE_URL:-https://api-production-86f5.up.railway.app}"
 API_KEY="${MEMU_API_KEY:-${MEMU_SHARED_SECRET:-}}"
-if [ -z "$API_KEY" ] && [ -f "$HOME/.openclaw/secrets/memu_api_key" ]; then API_KEY=$(cat "$HOME/.openclaw/secrets/memu_api_key"); fiAPI_BASE="${BASE_URL%/}/api/v1/memu"
+if [ -z "$API_KEY" ] && [ -f "$HOME/.openclaw/secrets/memu_api_key" ]; then API_KEY=$(cat "$HOME/.openclaw/secrets/memu_api_key"); fi
+API_BASE="${BASE_URL%/}/api/v1/memu"
 
 ensure_api_key() {
   if [ -n "$API_KEY" ]; then
