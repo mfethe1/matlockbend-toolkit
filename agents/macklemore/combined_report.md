@@ -1,4 +1,4 @@
-# Combined Pulse Report — 2026-02-28 07:05
+# Combined Pulse Report — 2026-02-28 08:04
 
 ---
 ## pulse_check
@@ -6,18 +6,10 @@
 ## Disk
 ✅ Root disk at 5%
 ## Memory
-Free pages: 192476
-Memory delta vs last run: -102439 pages
-⚠️  Severe memory drop (>100000 pages since last run)
-### Top Memory Processes
-- 47251 openclaw-gateway 11.6 2906976
-- 25491 /Applications/Go  2.9 741600
-- 74824 /Applications/Go  2.4 600928
-- 74820 /Applications/Go  1.9 486720
--   638 /Applications/Go  1.8 461456
-- 70326 opencode          1.7 416416
+Free pages: 125086
+Memory delta vs last run: -67390 pages
 ## Git
-Total uncommitted: 16 (agent-owned: 2)
+Total uncommitted: 7 (agent-owned: 3)
 ✅ Git clean enough
 ## EDrive
 ✅ EDrive mounted
@@ -40,14 +32,14 @@ Total uncommitted: 16 (agent-owned: 2)
 - jobs_with_invalid_model_refs: 0
 - model_autofixes_applied: 0
 - delivery_target_autofixes_applied: 0
-- avg_last_duration_ms: 65000
-- p95_last_duration_ms: 264090
-- slow_jobs_over_60s: 13
-- max_slow_job_ms: 323669
+- avg_last_duration_ms: 90363
+- p95_last_duration_ms: 323669
+- slow_jobs_over_60s: 15
+- max_slow_job_ms: 900026
 - log_window_minutes: 180
 - gateway_embeddings_quota_errors(window): 0
-- gateway_embedded_api_rate_limit(window): 30
-- gateway_embedded_api_rate_limit_unique_minutes(window): 7
+- gateway_embedded_api_rate_limit(window): 32
+- gateway_embedded_api_rate_limit_unique_minutes(window): 8
 - node_gateway_etimedout(window): 0
 - node_module_missing_ignore(window): 0
 - node_module_missing_ignore_recovered_now: false
@@ -64,10 +56,10 @@ Total uncommitted: 16 (agent-owned: 2)
 
 ## Endpoint
 - Base: https://api-production-86f5.up.railway.app/api/v1/memu
-✅ Health endpoint OK (http=200, latency=195ms)
-- Latency samples(ms): 178 247 244 195 133
-- p95 latency(ms): 247
-✅ memU latency within target (<250ms median+p95): median=195ms, p95=247ms
+✅ Health endpoint OK (http=200, latency=168ms)
+- Latency samples(ms): 153 231 168 147 224
+- p95 latency(ms): 231
+✅ memU latency within target (<250ms median+p95): median=168ms, p95=231ms
 ## Auth Contract
 ✅ Search endpoint enforces auth (http=401)
 ✅ Search-text endpoint enforces auth (http=401)
@@ -108,7 +100,9 @@ Total uncommitted: 16 (agent-owned: 2)
 ---
 ## cron_retry_autofix
 
+- ℹ️ Skipped non-network error for 'Winnie Hourly Self-Improvement': ⚠️ 📝 Edit: `in ~/.openclaw/workspace/scripts/memu_watchdog.py (453 chars)` failed
 - ℹ️ Skipped non-network error for 'BuildBid 2h backlog pull + subagent fanout': ⚠️ 📝 Edit: `in /Volumes/Edrive/Projects/agent-coordination/BACKLOG.md (238 chars)` failed
+- ℹ️ Skipped non-network error for 'Lenny Hourly Self-Improvement': cron: job execution timed out
 
 ✅ No retryable failed jobs found.
 
