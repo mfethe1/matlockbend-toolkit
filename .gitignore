@@ -6,3 +6,8 @@ trading_debug.log
 trading_out.log
 trading_scan.log
 *.db
+buildbid/
+fermware_local/
+fumemory/
+jira_agent_local/
+projects/bidcraft/
