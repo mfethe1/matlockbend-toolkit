@@ -237,6 +237,10 @@
 | IF9 | IssueFlow: Customer feedback loop + instrumentation | Mack + Rosie | READY | Add in-app feedback capture + usage analytics tied to top funnel steps. |
 | H4 | `daily-maintenance-updates` cron clear | Mack | MONITORING | Verify no timeout (last checked Feb 20 — needs fresh verification) |
 | H6 | iOS Node TestFlight build | Mack | PENDING | Check openclaw-ios upstream; build + submit |
+| H26 | Cron Reliability Fix (Telegram targets + Stale Hashes) | Mack | IN_PROGRESS | Implement durable target resolution and prune stale module hashes |
+| H27 | Code Quality Gate (Procore/Outlook wiring) | Mack | QUEUED | Enforce wiring of Procore/Outlook connectors into agent tools |
+| H28 | Test Env Fix (DB/Secrets) | Lenny | QUEUED | Ensure test environment has valid DB init and secrets injection |
+| H29 | Shared State Update (Force Refresh) | Rosie/Mack | QUEUED | Force update of shared-state.json and active-context.md |
 
 ---
 
