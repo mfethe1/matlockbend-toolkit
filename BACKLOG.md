@@ -194,6 +194,7 @@
 | C2 | Stripe secret key verification | Mike | WAITING_ON_MIKE | Mike confirm: was a new key created intentionally? |
 | C3 | memU adoption — Winnie, Rosie, Lenny | All Agents | IN_PROGRESS | Each agent needs to write to memU once; Mack monitors via memU-adoption-monitor cron |
 | C4 | Self-Improvement Loop — Hourly Upgrade | All Agents | ✅ ENABLED | Follow protocol; each lane runs one concrete improvement/hour with DID/NEXT/NEED |
+| REM-01 | Backup Drill: Add BACKUP_PASSPHRASE to config | Macklemore | TODO | Add to SECRETS.md or .env |
 
 **Completed (archived from CRITICAL):** C5 memU Health ✅, C6 BACKLOG Refresh ✅, C7 NATS+Postgres Swarm ✅ (all 2026-02-22)
 
