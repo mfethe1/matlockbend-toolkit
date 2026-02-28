@@ -34,7 +34,7 @@ def main() -> int:
     p = argparse.ArgumentParser()
     p.add_argument("--base-url", default="https://api-production-86f5.up.railway.app")
     p.add_argument("--api-key", required=True)
-    p.add_argument("--state", default="/home/michael-fethe/.openclaw/workspace/memory/.memu_watchdog_state.json")
+    p.add_argument("--state", default=str(Path.home() / ".openclaw/workspace/memory/.memu_watchdog_state.json"))
     args = p.parse_args()
 
     primary_headers = {"X-API-Key": args.api_key}
@@ -48,8 +48,8 @@ def main() -> int:
         (
             "memu_search_text",
             "POST",
-            f"{args.base_url}/api/v1/memu/search-text?query=health-check&limit=1",
-            None,
+            f"{args.base_url}/api/v1/memu/search-text",
+            {"query": "health-check", "limit": 1},
         ),
     ]
 

@@ -11,4 +11,4 @@ if [ -z "$KEY" ]; then
   exit 2
 fi
 
-exec python3 "/home/michael-fethe/.openclaw/workspace/scripts/memu_watchdog.py" --api-key "$KEY"
+exec python3 "$HOME/.openclaw/workspace/scripts/memu_watchdog.py" --api-key "$KEY"

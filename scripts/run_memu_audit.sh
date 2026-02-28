@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+KEY="${MEMU_API_KEY:-}"
+if [ -z "$KEY" ] && [ -f "$HOME/.openclaw/secrets/memu_api_key" ]; then
+  KEY="$(tr -d '\n' < "$HOME/.openclaw/secrets/memu_api_key")"
+fi
+
+if [ -z "$KEY" ]; then
+  echo "memU audit failed: missing MEMU_API_KEY and ~/.openclaw/secrets/memu_api_key"
+  exit 2
+fi
+
+exec python3 "$HOME/.openclaw/workspace/scripts/memu_audit.py" --api-key "$KEY"
