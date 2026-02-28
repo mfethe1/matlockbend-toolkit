@@ -209,17 +209,17 @@
 | H8 | BuildBid: Granular 3D Lot Models | Winnie | IN_PROGRESS | Canonical lot polygon schema + extractor schema contract in /api/vision/extract-3d; viewer drill-down selection and lot cost pane ready (persist in estimate schema next). |
 | H9 | BuildBid: Gemini 2.0 Static Marketing Render | Rosie | PENDING | Generate photorealistic site overlays from extracted layouts |
 | H10 | BuildBid: Trade-aware estimator + world-model roadmap | All Agents + Mack | IN_PROGRESS | 2-week launch: S1 Trade partitioning + bid packets, S2 Physics/dependency validation + schedule graph, S3 Agentic sync + image-to-world-model v1 prototype (plot->lot->3D->volumes). |
-| H11 | BuildBid: Outlook email agent + drafting workflow | Mack + Rosie + Winnie | IN_PROGRESS | Add OAuth2 mailbox access, inbound/outbound draft workflows for agents, and secure audit log before enabling auto-send. |
+| H11 | BuildBid: Outlook email agent + drafting workflow | Mack + Rosie + Winnie | IN_PROGRESS (Sub-agent active) | Add OAuth2 mailbox access, inbound/outbound draft workflows for agents, and secure audit log before enabling auto-send. |
 | H12 | BuildBid: Subcontractor outreach automation | Mack + Winnie | IN_PROGRESS | Build trade-based bid package outreach via templates + click/response tracking and supplier/subcontractor lead capture. |
 | H13 | BuildBid: Critical review pipeline (Gemini-3.1-pro-custom-tools) | Team QA/Agents | IN_PROGRESS (Sub-agent) | Route final pre-release reviews through Gemini custom-tools model where available (or fallback to approved local model), then store decision in memU + status. |
-| H14 | BuildBid: Lot-accurate geometry extraction hardening | Lenny | IN_PROGRESS | productionize extraction for messy PDFs/scanned plans/mixed layers in attachments |
-| H15 | BuildBid: Context-aware line-item feasibility rollout | Winnie | IN_PROGRESS | finish fail/warn/block semantics across estimate + export + share for cross-field constraints |
+| H14 | BuildBid: Lot-accurate geometry extraction hardening | Lenny | IN_PROGRESS (Sub-agent active) | productionize extraction for messy PDFs/scanned plans/mixed layers in attachments |
+| H15 | BuildBid: Context-aware line-item feasibility rollout | Winnie | IN_PROGRESS (Sub-agent active) | finish fail/warn/block semantics across estimate + export + share for cross-field constraints |
 | H16 | BuildBid: Trade partitioning auto-bid packages | Mack | IN_PROGRESS (Sub-agent recovery active: 2026-02-27 23:18) | ship deterministic trade package builder + outreach packet assembly from geometry | 
 | H17 | BuildBid: Deterministic attachment->3D geometry pipeline | Winnie | IN_PROGRESS | harden repeatable extraction from attachment to canonical geometry + editable 3D scene |
 | H18 | BuildBid: Outlook OAuth callback + Polling Loop | Mack | ✅ DONE | Implemented `src/lib/connectors/outlook.ts`, `src/app/api/auth/outlook/callback/route.ts` and `scripts/test-outlook-auth.ts`. |
 | H19 | BuildBid: Critical-review gate enforcement in CI/release | Lenny | ✅ DONE | Verified: 11/11 gate tests pass, CI workflow enforces gate before deploy (commit 5682057) |
-| H20 | BuildBid: Real email ingestion + quote parsing loop | Rosie | IN_PROGRESS | implement webhook/parser flow to extract quote data into leveling table (not send-only) |
-| H21 | BuildBid: Procore two-way sync productionization | Mack | IN_PROGRESS (Sub-agent recovery active: 2026-02-27 23:18) | implement pull of RFIs/submittals/changes with reconcile into estimate state |
+| H20 | BuildBid: Real email ingestion + quote parsing loop | Rosie | IN_PROGRESS (Sub-agent active) | implement webhook/parser flow to extract quote data into leveling table (not send-only) |
+| H21 | BuildBid: Procore two-way sync productionization | Mack | IN_PROGRESS (Sub-agent active) | implement pull of RFIs/submittals/changes with reconcile into estimate state |
 | H22 | BuildBid: Secure agent dispensing controls | Mack | IN_PROGRESS | enforce tenant-scoped creds + lane locks + audit trail + kill-switch + TTL container controls |
 | H23 | BuildBid: World-model data path hardening | Winnie | IN_PROGRESS | complete lot/utility extraction + georeferencing to non-demo reliability |
 | H24 | BuildBid: Change-order diff engine | Rosie | IN_PROGRESS | build revision detection + pricing delta engine from revised drawings |

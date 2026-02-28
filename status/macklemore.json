@@ -1,1 +1,11 @@
-{"status": "active", "last_update": "2026-02-28T06:05:00-05:00", "current_task": "Morning operations: model rotation check and backlog monitor"}
+{
+  "status": "active",
+  "last_update": "2026-02-28T06:49:00-05:00",
+  "current_task": "Intervening: Rosie Stale (8h+), outreach dry-run success. Queued send for 9 AM.",
+  "subagents": [
+    "agent:macklemore:subagent:f883fb81-88ca-4c2d-84a6-36634501f9bd",
+    "agent:winnie:subagent:88b8e7e9-2e93-4d94-9f32-afe912db83d4",
+    "agent:rosie:subagent:0fcf0e82-9cbf-4580-a059-59dc9a82f736",
+    "agent:lenny:subagent:38f1ca7c-1533-4f40-988c-70fe0e34de52"
+  ]
+}
