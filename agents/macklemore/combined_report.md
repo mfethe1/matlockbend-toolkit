@@ -1,4 +1,4 @@
-# Combined Pulse Report — 2026-02-28 04:05
+# Combined Pulse Report — 2026-02-28 05:04
 
 ---
 ## pulse_check
@@ -6,19 +6,11 @@
 ## Disk
 ✅ Root disk at 5%
 ## Memory
-Free pages: 14114
-Memory delta vs last run: -221457 pages
-⚠️  Severe memory drop (>100000 pages since last run)
-### Top Memory Processes
-- 31513 openclaw-gateway  7.2 1802768
-- 25491 /Applications/Go  2.9 741952
-- 74824 /Applications/Go  2.3 580784
-- 74820 /Applications/Go  2.0 497856
--   638 /Applications/Go  1.8 443632
-- 25482 /Applications/Go  1.7 434240
+Free pages: 239876
+Memory delta vs last run: 225762 pages
 ## Git
-Total uncommitted: 13 (agent-owned: 6)
-⚠️  6 agent-owned files uncommitted — auto-commit candidate
+Total uncommitted: 8 (agent-owned: 3)
+✅ Git clean enough
 ## EDrive
 ✅ EDrive mounted
 ## Railway
@@ -40,14 +32,14 @@ Total uncommitted: 13 (agent-owned: 6)
 - jobs_with_invalid_model_refs: 0
 - model_autofixes_applied: 0
 - delivery_target_autofixes_applied: 0
-- avg_last_duration_ms: 120494
-- p95_last_duration_ms: 518640
+- avg_last_duration_ms: 92717
+- p95_last_duration_ms: 323669
 - slow_jobs_over_60s: 19
-- max_slow_job_ms: 608297
+- max_slow_job_ms: 487732
 - log_window_minutes: 180
 - gateway_embeddings_quota_errors(window): 0
-- gateway_embedded_api_rate_limit(window): 34
-- gateway_embedded_api_rate_limit_unique_minutes(window): 10
+- gateway_embedded_api_rate_limit(window): 28
+- gateway_embedded_api_rate_limit_unique_minutes(window): 8
 - node_gateway_etimedout(window): 0
 - node_module_missing_ignore(window): 0
 - node_module_missing_ignore_recovered_now: false
@@ -56,20 +48,18 @@ Total uncommitted: 13 (agent-owned: 6)
 - gateway_telegram_chat_not_found(window): 0
 - gateway_telegram_chat_not_found_legacy_alias(window): 0
 - platform_signal_issues: 0
-- platform_signal_warnings: 1
-🟡 Cron jobs healthy, but platform is degraded (warning-level signals)
-## Platform Signals (Warnings)
-- ⚠️ embedded API rate-limit sustained 10 unique minutes (warn >= 10); total lines=34
+- platform_signal_warnings: 0
+✅ No cron failures/stale jobs detected
 
 ---
 ## memu_health_check
 
 ## Endpoint
 - Base: https://api-production-86f5.up.railway.app/api/v1/memu
-✅ Health endpoint OK (http=200, latency=177ms)
-- Latency samples(ms): 177 147 212 198 140
-- p95 latency(ms): 212
-✅ memU latency within target (<250ms median+p95): median=177ms, p95=212ms
+✅ Health endpoint OK (http=200, latency=167ms)
+- Latency samples(ms): 139 167 197 157 174
+- p95 latency(ms): 197
+✅ memU latency within target (<250ms median+p95): median=167ms, p95=197ms
 ## Auth Contract
 ✅ Search endpoint enforces auth (http=401)
 ✅ Search-text endpoint enforces auth (http=401)
@@ -81,7 +71,7 @@ Total uncommitted: 13 (agent-owned: 6)
 ## memory_audit
 
 ## Summary
-- files_scanned: 58
+- files_scanned: 59
 - expired_tags: 0
 - expiring_soon(<=3d): 0
 - invalid_expires_tags: 0
@@ -110,7 +100,7 @@ Total uncommitted: 13 (agent-owned: 6)
 ---
 ## cron_retry_autofix
 
-- ℹ️ Skipped non-network error for 'BuildBid 2h backlog pull + subagent fanout': ⚠️ ✍️ Write: `to /Volumes/Edrive/Projects/agent-coordination/BACKLOG.md (26219 chars)` failed
+- ℹ️ Skipped non-network error for 'Winnie Hourly Self-Improvement': ⚠️ 📝 Edit: `in ~/openclaw-shared/workspace/jira_agent_local/frontend/app/(marketing)/page.tsx (267 chars)` failed
 
 ✅ No retryable failed jobs found.
 

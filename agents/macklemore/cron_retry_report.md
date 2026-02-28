@@ -1,5 +1,5 @@
-# Cron Retry Report — 2026-02-28 04:06
+# Cron Retry Report — 2026-02-28 05:04
 ## Retry Analysis
-- ℹ️ Skipped non-network error for 'BuildBid 2h backlog pull + subagent fanout': ⚠️ ✍️ Write: `to /Volumes/Edrive/Projects/agent-coordination/BACKLOG.md (26219 chars)` failed
+- ℹ️ Skipped non-network error for 'Winnie Hourly Self-Improvement': ⚠️ 📝 Edit: `in ~/openclaw-shared/workspace/jira_agent_local/frontend/app/(marketing)/page.tsx (267 chars)` failed
 
 ✅ No retryable failed jobs found.
