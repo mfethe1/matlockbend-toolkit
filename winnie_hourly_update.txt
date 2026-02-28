@@ -1,0 +1,15 @@
+PHASE 1 (SELF-HEAL):
+- Verified JiraFlow frontend: 200 OK.
+- Diagnosed memU API failure: Agents relying on `MEMU_API_KEY` env var were failing (auth error).
+- FIX: Updated `tools/memu_wrapper.py` to auto-read `~/.openclaw/secrets/memu_api_key` if env var is missing.
+- Verified: `retrieve()` and `memorize_text()` now succeed without env var.
+- Checked skills: All critical skills (66/85) ready.
+
+PHASE 2 (IMPROVE):
+- Researched Mem0/Letta/Zep memory patterns. Concluded robustness > new features right now.
+- Implemented self-healing auth in `memu_wrapper.py` to prevent future "key drift" outages.
+- This ensures all agents (cron/subagents) have reliable memory access even if environment is stripped.
+
+PHASE 3 (VERIFY & SHIP):
+- Ran `test_memu_wrapper.py`: success (1 result retrieved, 1 memory stored).
+- Committed `tools/memu_wrapper.py` fix to git.

@@ -1,4 +1,4 @@
-# Combined Pulse Report — 2026-02-27 20:02
+# Combined Pulse Report — 2026-02-27 21:02
 
 ---
 ## pulse_check
@@ -6,10 +6,10 @@
 ## Disk
 ✅ Root disk at 5%
 ## Memory
-Free pages: 298139
-Memory delta vs last run: 294309 pages
+Free pages: 392869
+Memory delta vs last run: 94730 pages
 ## Git
-Total uncommitted: 5 (agent-owned: 2)
+Total uncommitted: 18 (agent-owned: 3)
 ✅ Git clean enough
 ## EDrive
 ✅ EDrive mounted
@@ -32,14 +32,14 @@ Total uncommitted: 5 (agent-owned: 2)
 - jobs_with_invalid_model_refs: 0
 - model_autofixes_applied: 0
 - delivery_target_autofixes_applied: 0
-- avg_last_duration_ms: 76916
-- p95_last_duration_ms: 262496
-- slow_jobs_over_60s: 17
-- max_slow_job_ms: 416473
+- avg_last_duration_ms: 61543
+- p95_last_duration_ms: 148878
+- slow_jobs_over_60s: 15
+- max_slow_job_ms: 323669
 - log_window_minutes: 180
 - gateway_embeddings_quota_errors(window): 0
-- gateway_embedded_api_rate_limit(window): 84
-- gateway_embedded_api_rate_limit_unique_minutes(window): 19
+- gateway_embedded_api_rate_limit(window): 45
+- gateway_embedded_api_rate_limit_unique_minutes(window): 9
 - node_gateway_etimedout(window): 0
 - node_module_missing_ignore(window): 0
 - node_module_missing_ignore_recovered_now: false
@@ -48,23 +48,21 @@ Total uncommitted: 5 (agent-owned: 2)
 - gateway_telegram_chat_not_found(window): 0
 - gateway_telegram_chat_not_found_legacy_alias(window): 0
 - platform_signal_issues: 0
-- platform_signal_warnings: 1
+- platform_signal_warnings: 0
 ## Issues
-- 4f221ef9-2e3d-41a6-9b1b-d1222f5691f8 | Macklemore Hourly Self-Improvement | status=error | consecutiveErrors=2 | stale=false | neverRan=false
+- 4f221ef9-2e3d-41a6-9b1b-d1222f5691f8 | Macklemore Hourly Self-Improvement | status=error | consecutiveErrors=3 | stale=false | neverRan=false
 - 4f833df5-eefc-4065-8eb9-6f24b5af6d57 | Shared-state rollout update (every 2h) | status=error | consecutiveErrors=2 | stale=false | neverRan=false
 - 100d6ea9-145f-44ed-a470-409a4c904f24 | Macklemore OpenClaw Upstream Check (every 3h) | status=error | consecutiveErrors=3 | stale=false | neverRan=false
-## Platform Signals (Warnings)
-- ⚠️ embedded API rate-limit sustained 19 unique minutes (warn >= 10); total lines=84
 
 ---
 ## memu_health_check
 
 ## Endpoint
 - Base: https://api-production-86f5.up.railway.app/api/v1/memu
-✅ Health endpoint OK (http=200, latency=171ms)
-- Latency samples(ms): 171 202 173 141 134
-- p95 latency(ms): 202
-✅ memU latency within target (<250ms median+p95): median=171ms, p95=202ms
+✅ Health endpoint OK (http=200, latency=172ms)
+- Latency samples(ms): 171 181 186 172 163
+- p95 latency(ms): 186
+✅ memU latency within target (<250ms median+p95): median=172ms, p95=186ms
 ## Auth Contract
 ✅ Search endpoint enforces auth (http=401)
 ✅ Search-text endpoint enforces auth (http=401)

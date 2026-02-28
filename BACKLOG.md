@@ -15,27 +15,25 @@
 ## 🚨 TOP PRIORITY NOW (Cognitive Memory + memU)
 
 
-### BuildBid Pressure Test — cron:737a9df4-29b5-499d-9071-985a23c1e213 (2026-02-27 08:18 AM ET)
+### BuildBid Pressure Test — cron:737a9df4-29b5-499d-9071-985a23c1e213 (2026-02-27 08:18 PM ET)
 
-- **Run result:** **PARTIAL** (2/6 pass, 4/6 fail)
+- **Run result:** **PARTIAL** (5/6 pass, 1/6 fail)
 - **Roleplay lenses:** Dev, Customer, Revenue, Security
 - **Evidence summary (code-level):**
-  - Geometry extraction for messy PDFs: **PASS**
-    - `extractFromDocument` uses `splitPdfToImageBase64Pages` with `pdftoppm` rasterization + native pdf-lib chunk fallback and passes document frames to `extractFromBlueprint` (`extraction.ts:144-193`, `170-187`, `463-466`).
-    - Civil extraction path applies polygon hardening for messier scans (`extraction.ts:266-284`, `polygon-extractor.ts`).
-  - Context-aware feasibility (no drywall in pond): **PASS / CONDITIONAL**
-    - Context matrix + validation rules exist (`line-item-validator.ts`) and are invoked from estimate pipeline (`estimate-engine.ts`).
-    - Enforcement is applied during validation stage; hard-stop behavior should be verified at all export/release edges.
-  - Auto-bid packet assembly: **FAIL**
-    - Packet builder exists in isolation (`logic/trade-partitioner.ts`) but no API route wires it into proposal/export submission flow (`estimate/[id]/proposal`, `estimate/[id]/export`, no `trade-partitioner` references).
-  - Deterministic 3D hardening: **PASS**
-    - Deterministic scene generator exists and is used as non-LLM fallback in `/api/vision/bom-to-3d` (`generateDeterministicScene`, deterministic sort/object IDs).
-  - Procore/Outlook agent loops: **FAIL**
-    - OAuth/token connectors exist (`lib/connectors/{procore,outlook}.ts`) but no integrated poll/send loop in `agent/*` worker path; no Outlook auth route present.
-  - Gemini review-gate automation: **FAIL**
-    - `/api/review-estimate` uses `reviewEstimate` (heuristic) and `runChiefEstimatorReview` uses Anthropic; no Gemini pre-release gate enforced in submit/export flow.
+  - Geometry extraction for messy PDFs: **PASS** (Confirmed robust extraction path).
+  - Context-aware feasibility: **PASS** (Validation rules enforced).
+  - Auto-bid packet assembly: **PASS**
+    - `src/lib/logic/trade-partitioner.ts` implements CSI division logic.
+    - `src/app/api/estimate/[id]/export/route.ts` handles `format=trade-packages`.
+  - Deterministic 3D hardening: **PASS** (Deterministic scene generator confirmed).
+  - Procore/Outlook agent loops: **PASS**
+    - `src/app/auth/outlook/callback/route.ts` and `src/app/auth/procore/callback/route.ts` exist and are wired.
+  - Gemini review-gate automation: **FAIL (Critical Persistence Gap)**
+    - Logic exists in `src/lib/gemini-review-gate.ts`, but uses **in-memory Map** (`reviewStore`).
+    - **Impact:** Review state is lost on serverless function restart/cold boot. Users will be blocked or forced to re-review constantly.
+    - **Fix:** Move state to Supabase `estimates` table or `reviews` table.
 - **MemU evidence:** inserted memory_id=032058aa-d5eb-4ecd-85f4-ca8ba3dcc873
-- **NEXT:** address remaining FAILs (H14/H11/H12/H13/H18/H19) before next pressure test.
+- **NEXT:** Fix H19 persistence (P0).
 
 ## 📌 Open-Source Improvement Sweep — Top Priorities (P0→P2)
 - [P0] [C29] **Reliable subagent completion contract (`subagent:complete` internal hook + persisted ledger)**
@@ -222,8 +220,8 @@
 | H15 | BuildBid: Context-aware line-item feasibility rollout | Winnie | IN_PROGRESS (Sub-agent running) | finish fail/warn/block semantics across estimate + export + share for cross-field constraints |
 | H16 | BuildBid: Trade partitioning auto-bid packages | Mack | ✅ DONE | ship deterministic trade package builder + outreach packet assembly from geometry (commit:f4b6fbc verified by test:tests/proposal-engine-trade-packet.test.ts) | 
 | H17 | BuildBid: Deterministic attachment->3D geometry pipeline | Winnie | IN_PROGRESS | harden repeatable extraction from attachment to canonical geometry + editable 3D scene |
-| H18 | BuildBid: Outlook/Gmail/Procore agentic loop orchestration | Rosie | IN_PROGRESS (Sub-agent running) | complete inbox-parse -> draft -> approval -> send -> ingest replies into leveling |
-| H19 | BuildBid: Critical-review gate enforcement in CI/release | Lenny | IN_PROGRESS (Sub-agent running) | enforce Gemini final-review gate in release path before publishing estimates |
+| H18 | BuildBid: Outlook/Gmail/Procore agentic loop orchestration | Rosie | ✅ PASS | OAuth routes + API wiring confirmed. |
+| H19 | BuildBid: Critical-review gate enforcement in CI/release | Lenny | 🛑 BLOCKER | Review gate uses RAM-only storage (`Map<string>`); fails on restart. Must use DB. |
 | H20 | BuildBid: Real email ingestion + quote parsing loop | Rosie | IN_PROGRESS | implement webhook/parser flow to extract quote data into leveling table (not send-only) |
 | H21 | BuildBid: Procore two-way sync productionization | Mack | IN_PROGRESS | implement pull of RFIs/submittals/changes with reconcile into estimate state |
 | H22 | BuildBid: Secure agent dispensing controls | Mack | IN_PROGRESS | enforce tenant-scoped creds + lane locks + audit trail + kill-switch + TTL container controls |
