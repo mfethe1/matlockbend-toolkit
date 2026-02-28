@@ -35,7 +35,13 @@ def get_base_url() -> str:
 def get_api_key() -> str:
     key = os.getenv("MEMU_API_KEY")
     if not key:
-        raise RuntimeError("MEMU_API_KEY is not set")
+        # Fallback to local secrets file for self-healing in cron/agent contexts
+        secret_path = Path.home() / ".openclaw" / "secrets" / "memu_api_key"
+        if secret_path.exists():
+            key = secret_path.read_text().strip()
+    
+    if not key:
+        raise RuntimeError("MEMU_API_KEY is not set and ~/.openclaw/secrets/memu_api_key is missing")
     return key
 
 
