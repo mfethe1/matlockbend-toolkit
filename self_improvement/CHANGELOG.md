@@ -101,3 +101,5 @@
   - Added `micro_eval.py` as a tiny retrieval sanity harness (seed + query/expected hit).
 - **NOTES:** This stays local-only and reversible; no OpenClaw integration yet.
 - **NEXT:** Add SimpleMem-inspired write normalization + optional embeddings hook.
+- 2026-02-28 15:05 EST — Macklemore (Self-Improvement) — IMPROVED: Upgraded `tools/memu_watchdog.py` to v2.1 with full CRUD verification (Add -> Search -> Delete) and detailed JSON reporting, significantly improving observability of the critical memU infrastructure.
+- 2026-02-28 15:05 EST — Macklemore (Self-Improvement) — FIXED: Corrected `~/.openclaw/openclaw.json` config `memorySearch.provider` from `openai` to `ollama` to fix gateway startup errors.

@@ -95,17 +95,22 @@ A task is only DONE if all are true:
 ## Model Strategy
 
 ### Task-Based Routing
-Models are assigned per agent based on task complexity:
+Models are assigned per agent based on task complexity. **STRICT MANDATE: NO MODELS BELOW 3.1/4.6.**
 
 | Tier | Primary Model | Fallbacks | Agents |
 |------|--------------|-----------|--------|
-| **Simple** (triage, setup, PR) | `gemini-3.1-pro-preview` | sonnet-4-6 → codex-spark → gemini-3-pro | triager, setup×3, pr×3, prioritizer |
-| **Quick Coding** (verify, test, scan) | `gpt-5.3-codex-spark` | sonnet-4-6 → gemini-3.1 → codex-5.3 | verifier×3, tester×2, scanner |
-| **Difficult** (investigate, plan, review) | `gpt-5.3-codex` | gemini-3.1 → opus-4-6 → sonnet-4-6 | investigator, planner, reviewer |
-| **Complex Code** (implement, fix) | `gpt-5.3-codex` | opus-4-6 → gemini-3.1 → gemini-3-pro | fixer×2, developer |
+| **Simple** (triage, setup, PR) | `google/gemini-3.1-pro-custom-tools` | `anthropic/claude-sonnet-4-6` | triager, setup×3, pr×3, prioritizer |
+| **Quick Coding** (verify, test, scan) | `google/gemini-3.1-pro-custom-tools` | `anthropic/claude-sonnet-4-6` | verifier×3, tester×2, scanner |
+| **Difficult** (investigate, plan, review) | `anthropic/claude-sonnet-4-6` | `google/gemini-3.1-pro-custom-tools` | investigator, planner, reviewer |
+| **Complex Code** (implement, fix) | `anthropic/claude-sonnet-4-6` | `google/gemini-3.1-pro-custom-tools` | fixer×2, developer |
 
 ### Main Agent Fallback Chain
-gemini-3.1-pro-preview → gemini-3-pro-preview → claude-opus-4-6 → claude-sonnet-4-6 → gpt-5.3-codex-spark → gpt-5.3-codex
+`google/gemini-3.1-pro-custom-tools` → `anthropic/claude-sonnet-4-6` → `anthropic/claude-opus-4-6`
+
+**BANNED MODELS:**
+- `claude-3-5-sonnet` (Legacy)
+- `gemini-2.0-flash` (Low IQ)
+- `gemini-1.5-*` (Legacy)
 
 - Re-evaluate routing assignments every 48 hours with real usage data.
 
