@@ -451,8 +451,22 @@ apply_node_timeout_remediation() {
   fi
 }
 
+API_RATE_LIMIT_REMEDIATION_STATE="agents/macklemore/.api_rate_limit_recovery_state"
+API_RATE_LIMIT_REMEDIATION_COOLDOWN_SEC="${API_RATE_LIMIT_REMEDIATION_COOLDOWN_SEC:-3600}"
+API_RATE_LIMIT_RESTART_THRESHOLD="${API_RATE_LIMIT_RESTART_THRESHOLD:-15}"
+
+apply_api_rate_limit_remediation() {
+  local rate_limit_unique_minutes
+  rate_limit_unique_minutes=$(read_report_metric "gateway_embedded_api_rate_limit_unique_minutes(window)")
+  
+  if [ "$rate_limit_unique_minutes" -ge "$API_RATE_LIMIT_RESTART_THRESHOLD" ]; then
+    maybe_restart_gateway "embedded API rate-limit sustained" "$API_RATE_LIMIT_REMEDIATION_STATE" "$API_RATE_LIMIT_REMEDIATION_COOLDOWN_SEC" "$rate_limit_unique_minutes"
+  fi
+}
+
 apply_delivery_recovery_remediation
 apply_node_timeout_remediation
+apply_api_rate_limit_remediation
 
 echo "Cron health check complete. Report: $REPORT_FILE"
 cat "$REPORT_FILE"
