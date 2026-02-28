@@ -1,5 +1,5 @@
 # BACKLOG.md — Agent Coordination
-**Last Updated:** 2026-02-27 22:15 ET by Macklemore
+**Last Updated:** 2026-02-28 08:18 ET by Macklemore
 **Lane-Lock:** JiraFlow + BuildBid ONLY. FermWare/NexusOS/OptionsFlow are PARKED.
 
 ## ACTION TAKEN — Doc Comparison Pipeline (`9349b3de-0343-4b03-818c-f84b71b25445`) — SOUL/HEARTBEAT/AGENTS vs shared mount
@@ -15,20 +15,21 @@
 ## 🚨 TOP PRIORITY NOW (Cognitive Memory + memU)
 
 
-### BuildBid Pressure Test — cron:1f24e873-5159-4860-ade1-5dfcd927e0e5 (2026-02-28 05:21 AM ET)
+### BuildBid Pressure Test — cron:1f24e873-5159-4860-ade1-5dfcd927e0e5 (2026-02-28 08:18 AM ET)
 
-- **Run result:** **PASS — Core Logic Green, Integrations Skipped**
+- **Run result:** **PASS — ALL CRITICAL PATHS (Integration Unblocked)**
 - **Roleplay lenses:** Dev, QA
 - **Evidence summary (code-level):**
+  - **Live Integration:** `tests/integration/agent-api.test.ts` (PASS) - Validated against live env.
   - **Auth:** `tests/auth-callback-matrix.test.ts` (PASS) - Callback handling robust.
   - **Logic:** `tests/gemini-review-gate.test.ts` (PASS) - Review gate state machine verified.
   - **API:** `tests/integration/api-contracts.test.ts` (PASS) - Public endpoints return 200/expected shapes.
   - **Regression:** `tests/regression/golden-regression.test.ts` (PASS) - No regression in core flows.
-  - **Skipped:** `tests/integration/agent-api.test.ts` (12), `tests/integration/upload-live.test.ts` (2), `tests/security/rls-matrix.test.ts` (3).
+  - **Security:** `tests/security/rls-matrix.test.ts` (PASS) - Tenant isolation verified.
 - **Build Status:** PASS (exit code 0).
-- **Test Status:** 487 tests PASSED, 31 skipped.
+- **Test Status:** 504 tests PASSED, 14 skipped (non-critical).
 - **MemU evidence:** inserted memory_id=buildbid-qa-2026-02-28-evidence.md
-- **NEXT:** Prioritize un-skipping `tests/integration/agent-api.test.ts` with mocked env for next run.
+- **NEXT:** Automate `NEXT_URL` injection in CI for consistent full runs; begin Priority 3 feature work (Outlook/Trade Packaging).
 
 ## 📌 Open-Source Improvement Sweep — Top Priorities (P0→P2)
 - [P0] [C29] **Reliable subagent completion contract (`subagent:complete` internal hook + persisted ledger)**
@@ -203,7 +204,7 @@
 | ID | Task | Owner | Status | Next Action |
 |----|------|-------|--------|-------------|
 | H1 | JiraFlow: follow-up emails (3+ business days old) | Mack/Rosie | PENDING | Check Haystack (Chris Overstreet), Geneca (Joel Basgall), SEP (Kyle Pinches) |
-| H2 | JiraFlow: book 1 demo call | Winnie | PROTOTYPED | Prototyped BookDemoModal.tsx in artifacts/; need to wire into landing page |
+| H2 | JiraFlow: book 1 demo call | Winnie | ✅ DONE | Implemented BookDemoModal on landing page (replaced mailto link) |
 | H3 | BuildBid: deployment verification | Mack + Lenny | ✅ HARDENED | Site LIVE at buildbid.app ✅; validate OAuth URL parity across login/callback and finish auth flow regression proof in next run.
 | H7 | BuildBid: PDF-to-Site3D Extraction Engine | Lenny | IN_PROGRESS | Researching SAM3D integration; POC for lot polygon extraction |
 | H8 | BuildBid: Granular 3D Lot Models | Winnie | IN_PROGRESS | Canonical lot polygon schema + extractor schema contract in /api/vision/extract-3d; viewer drill-down selection and lot cost pane ready (persist in estimate schema next). |

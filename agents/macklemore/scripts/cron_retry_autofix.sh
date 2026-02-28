@@ -47,7 +47,8 @@ retryable_patterns = [
     "network request", "connection error", "econnrefused", "etimedout", 
     "enotfound", "sendmessage", "fetch failed", "socket hang up",
     "api rate limit reached", "llm request timed out", "insufficient_quota",
-    "failovererror", "gateway error", "upstream error"
+    "failovererror", "gateway error", "upstream error", "cron: job execution timed out",
+    "job execution timed out"
 ]
 
 retried_count = 0
@@ -78,7 +79,7 @@ for job in jobs:
         append_report(f"- 🔄 Retrying job '{name}' ({jid}) due to error: {state.get('lastError')}")
         
         # 3. Trigger retry
-        r_out, r_err, r_code = run_openclaw(["cron", "run", "--id", jid])
+        r_out, r_err, r_code = run_openclaw(["cron", "run", str(jid)])
         if r_code == 0:
             append_report(f"  ✅ Triggered successfully")
             retried_count += 1

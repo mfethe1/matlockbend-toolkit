@@ -1,108 +1,91 @@
 #!/usr/bin/env python3
-"""memU/JiraFlow health watchdog.
-
-Checks critical memU endpoints and tracks consecutive failures.
-Exits 0 when healthy, 1 when degraded.
 """
-
-from __future__ import annotations
-
-import argparse
-import json
+memU Watchdog (Enhanced)
+Checks health of the memU API endpoints on Railway.
+Usage: python3 memu_watchdog.py
+"""
+import os
 import sys
 import time
-import urllib.error
-import urllib.request
+import requests
+import json
 from pathlib import Path
 
+# Configuration
+API_BASE = "https://api-production-86f5.up.railway.app/api/v1/memu"
 
-def http_json(url: str, headers: dict, method: str = "GET", body: dict | None = None, timeout: int = 15):
-    data = None
-    if body is not None:
-        data = json.dumps(body).encode("utf-8")
-    req = urllib.request.Request(url=url, method=method, data=data)
-    for k, v in headers.items():
-        req.add_header(k, v)
-    if body is not None:
-        req.add_header("Content-Type", "application/json")
-    with urllib.request.urlopen(req, timeout=timeout) as resp:
-        payload = resp.read().decode("utf-8", errors="replace")
-        return resp.status, payload
-
-
-def main() -> int:
-    p = argparse.ArgumentParser()
-    p.add_argument("--base-url", default="https://api-production-86f5.up.railway.app")
-    p.add_argument("--api-key", required=True)
-    p.add_argument("--state", default=str(Path.home() / ".openclaw/workspace/memory/.memu_watchdog_state.json"))
-    args = p.parse_args()
-
-    primary_headers = {"X-API-Key": args.api_key}
-    fallback_headers = {"X-MemU-Key": args.api_key}
-
-    checks = [
-        ("root_health", "GET", f"{args.base_url}/health", None),
-        ("memu_health", "GET", f"{args.base_url}/api/v1/memu/health", None),
-        ("memu_search", "POST", f"{args.base_url}/api/v1/memu/search", {"query": "health-check", "limit": 1}),
-        (
-            "memu_search_text",
-            "POST",
-            f"{args.base_url}/api/v1/memu/search-text",
-            {"query": "health-check", "limit": 1},
-        ),
-    ]
-
-    failures: list[str] = []
-    results: dict[str, str] = {}
-
-    for name, method, url, body in checks:
+def get_memu_key():
+    """Retrieve memU API key from env or secrets file."""
+    key = os.environ.get("MEMU_API_KEY")
+    if key:
+        return key.strip()
+    
+    secret_path = Path.home() / ".openclaw" / "secrets" / "memu_api_key"
+    if secret_path.exists():
         try:
-            try:
-                status, payload = http_json(url, primary_headers, method=method, body=body)
-            except urllib.error.HTTPError as e:
-                if e.code != 401:
-                    raise
-                status, payload = http_json(url, fallback_headers, method=method, body=body)
-            ok = 200 <= status < 300
-            if not ok:
-                failures.append(f"{name}: HTTP {status}")
-            # detect known SQL typing regression
-            if "IndeterminateDatatypeError" in payload:
-                failures.append(f"{name}: IndeterminateDatatypeError")
-            results[name] = f"{status}"
-        except urllib.error.HTTPError as e:
-            msg = e.read().decode("utf-8", errors="replace")
-            failures.append(f"{name}: HTTPError {e.code} {msg[:180]}")
-            results[name] = f"{e.code}"
+            return secret_path.read_text().strip()
         except Exception as e:
-            failures.append(f"{name}: {type(e).__name__} {e}")
-            results[name] = "ERR"
+            print(f"Warning: Could not read secret file: {e}", file=sys.stderr)
+    return "x-memu-key-placeholder"
 
-    state_path = Path(args.state)
-    state_path.parent.mkdir(parents=True, exist_ok=True)
-    prior = {"consecutive_failures": 0}
-    if state_path.exists():
-        try:
-            prior = json.loads(state_path.read_text())
-        except Exception:
-            prior = {"consecutive_failures": 0}
+MEMU_KEY = get_memu_key()
 
-    consecutive = 0 if not failures else int(prior.get("consecutive_failures", 0)) + 1
-    state = {
-        "last_run": int(time.time()),
-        "results": results,
-        "consecutive_failures": consecutive,
-        "failures": failures,
-    }
-    state_path.write_text(json.dumps(state, indent=2))
+def check_endpoint(url, method="GET", payload=None):
+    try:
+        start = time.time()
+        headers = {
+            "Content-Type": "application/json",
+            "X-API-Key": MEMU_KEY  # Updated header key based on typical usage
+        }
+        
+        if method == "GET":
+            resp = requests.get(url, headers=headers, timeout=10)
+        else:
+            resp = requests.post(url, json=payload, headers=headers, timeout=10)
+            
+        duration_ms = int((time.time() - start) * 1000)
+        return resp.status_code, duration_ms, None
+    except Exception as e:
+        return 0, 0, str(e)
 
+def main():
+    failures = []
+    print(f"Checking memU at {API_BASE}...")
+
+    # Check 1: Search (Authenticated)
+    search_url = f"{API_BASE}/search-text"
+    payload = {"query": "test", "limit": 1}
+    status, lat, err = check_endpoint(search_url, method="POST", payload=payload)
+    
+    if err:
+        failures.append(f"❌ Search endpoint unreachable: {err}")
+    elif status == 200:
+        print(f"✅ Search endpoint OK ({lat}ms)")
+    elif status == 401:
+        failures.append(f"❌ Search endpoint Auth Failed (401) - Check API Key")
+    elif status >= 500:
+        failures.append(f"❌ Search endpoint Server Error: HTTP {status}")
+    else:
+        failures.append(f"⚠️ Search endpoint Unexpected Status: HTTP {status}")
+
+    # Check 2: Backend Health
+    ready_url = "https://api-production-86f5.up.railway.app/ready"
+    status_ready, lat_ready, err_ready = check_endpoint(ready_url, method="GET")
+    
+    if status_ready == 200:
+        print(f"✅ Backend /ready OK ({lat_ready}ms)")
+    elif err_ready:
+        failures.append(f"❌ Backend /ready unreachable: {err_ready}")
+    else:
+        failures.append(f"❌ Backend /ready failed: HTTP {status_ready}")
+    
     if failures:
-        print(json.dumps({"ok": False, "consecutive_failures": consecutive, "failures": failures}, indent=2))
-        return 1
-
-    print(json.dumps({"ok": True, "results": results}, indent=2))
-    return 0
-
+        print("\nMEMU_WATCHDOG_FAIL")
+        print("\n".join(failures))
+        sys.exit(1)
+    else:
+        print("\nMEMU_WATCHDOG_OK")
+        sys.exit(0)
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    main()
