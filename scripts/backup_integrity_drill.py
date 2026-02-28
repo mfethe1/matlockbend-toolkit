@@ -65,6 +65,11 @@ def main() -> int:
     args = ap.parse_args()
 
     root = pathlib.Path(__file__).resolve().parent.parent
+    # If using local fallback resolution, inject it into env so preflight passes
+    resolved = resolve_passphrase(args.passphrase_env)
+    if resolved:
+        os.environ[args.passphrase_env] = resolved
+
     preflight = subprocess.run(
         [
             "python3",

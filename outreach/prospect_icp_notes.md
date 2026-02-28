@@ -24,3 +24,11 @@ Top Jira pain points (r/agile, r/devops, 2025):
 **Recommended outreach angle:** "JiraFlow gives your agency the daily AI standup you're missing — no configuration, reads Jira in 30s"
 
 **Action needed:** Find company name/contact for these posters via LinkedIn cross-reference. Keywords: "digital agency" "Atlassian" "Scrum" "B2B manufacturers" "16 people" OR "10 people"
+
+## 2026-02-28 12:30 Outreach Drought Alert
+- Drought=12.5d, score=RED (0/100), urgency=85.3
+- All 5 follow-ups are SEV-1 (200+ hours overdue)
+- Pipeline is BLOCKED on Michael approval — run_followups.py --send
+- Clutch.co confirmed as high-quality prospect source; The Software House + SDH use agile/Jira
+- New prospect angle: target Clutch-listed agencies (10-50 person, agile/scrum, Jira mentioned in reviews)
+- Action: Michael needs to approve `python3 outreach/run_followups.py --send` to clear backlog
