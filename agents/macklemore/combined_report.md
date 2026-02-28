@@ -1,4 +1,4 @@
-# Combined Pulse Report — 2026-02-28 05:04
+# Combined Pulse Report — 2026-02-28 06:05
 
 ---
 ## pulse_check
@@ -6,10 +6,10 @@
 ## Disk
 ✅ Root disk at 5%
 ## Memory
-Free pages: 239876
-Memory delta vs last run: 225762 pages
+Free pages: 294915
+Memory delta vs last run: 55039 pages
 ## Git
-Total uncommitted: 8 (agent-owned: 3)
+Total uncommitted: 6 (agent-owned: 2)
 ✅ Git clean enough
 ## EDrive
 ✅ EDrive mounted
@@ -32,14 +32,14 @@ Total uncommitted: 8 (agent-owned: 3)
 - jobs_with_invalid_model_refs: 0
 - model_autofixes_applied: 0
 - delivery_target_autofixes_applied: 0
-- avg_last_duration_ms: 92717
-- p95_last_duration_ms: 323669
-- slow_jobs_over_60s: 19
-- max_slow_job_ms: 487732
+- avg_last_duration_ms: 69851
+- p95_last_duration_ms: 264090
+- slow_jobs_over_60s: 15
+- max_slow_job_ms: 323669
 - log_window_minutes: 180
 - gateway_embeddings_quota_errors(window): 0
-- gateway_embedded_api_rate_limit(window): 28
-- gateway_embedded_api_rate_limit_unique_minutes(window): 8
+- gateway_embedded_api_rate_limit(window): 18
+- gateway_embedded_api_rate_limit_unique_minutes(window): 6
 - node_gateway_etimedout(window): 0
 - node_module_missing_ignore(window): 0
 - node_module_missing_ignore_recovered_now: false
@@ -56,10 +56,10 @@ Total uncommitted: 8 (agent-owned: 3)
 
 ## Endpoint
 - Base: https://api-production-86f5.up.railway.app/api/v1/memu
-✅ Health endpoint OK (http=200, latency=167ms)
-- Latency samples(ms): 139 167 197 157 174
-- p95 latency(ms): 197
-✅ memU latency within target (<250ms median+p95): median=167ms, p95=197ms
+✅ Health endpoint OK (http=200, latency=173ms)
+- Latency samples(ms): 170 173 164 188 209
+- p95 latency(ms): 209
+✅ memU latency within target (<250ms median+p95): median=173ms, p95=209ms
 ## Auth Contract
 ✅ Search endpoint enforces auth (http=401)
 ✅ Search-text endpoint enforces auth (http=401)
@@ -100,7 +100,7 @@ Total uncommitted: 8 (agent-owned: 3)
 ---
 ## cron_retry_autofix
 
-- ℹ️ Skipped non-network error for 'Winnie Hourly Self-Improvement': ⚠️ 📝 Edit: `in ~/openclaw-shared/workspace/jira_agent_local/frontend/app/(marketing)/page.tsx (267 chars)` failed
+- ℹ️ Skipped non-network error for 'Lenny Hourly Self-Improvement': ⚠️ 📝 Edit: `in ~/openclaw-shared/workspace/scripts/memu_audit.py (2761 chars)` failed
 
 ✅ No retryable failed jobs found.
 
