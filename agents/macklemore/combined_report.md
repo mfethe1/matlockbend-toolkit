@@ -1,4 +1,4 @@
-# Combined Pulse Report — 2026-02-28 09:04
+# Combined Pulse Report — 2026-02-28 09:06
 
 ---
 ## pulse_check
@@ -6,10 +6,10 @@
 ## Disk
 ✅ Root disk at 5%
 ## Memory
-Free pages: 173324
-Memory delta vs last run: 48238 pages
+Free pages: 286617
+Memory delta vs last run: 113293 pages
 ## Git
-Total uncommitted: 10 (agent-owned: 2)
+Total uncommitted: 9 (agent-owned: 2)
 ✅ Git clean enough
 ## EDrive
 ✅ EDrive mounted
@@ -61,10 +61,10 @@ Total uncommitted: 10 (agent-owned: 2)
 
 ## Endpoint
 - Base: https://api-production-86f5.up.railway.app/api/v1/memu
-✅ Health endpoint OK (http=200, latency=175ms)
-- Latency samples(ms): 171 182 168 185 175
-- p95 latency(ms): 185
-✅ memU latency within target (<250ms median+p95): median=175ms, p95=185ms
+✅ Health endpoint OK (http=200, latency=183ms)
+- Latency samples(ms): 167 273 198 183 177
+- p95 latency(ms): 273
+ℹ️  Isolated tail-latency spike (median=183ms, p95=273ms, samples>=250ms=1/5); not paging
 ## Auth Contract
 ✅ Search endpoint enforces auth (http=401)
 ✅ Search-text endpoint enforces auth (http=401)
