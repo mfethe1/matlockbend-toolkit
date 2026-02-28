@@ -1,20 +1,21 @@
-# Pulse Check — 2026-02-28 14:04
+# Pulse Check — 2026-02-28 15:04
 
 ## Disk
 ✅ Root disk at 5%
 ## Memory
-Free pages: 58902
-Memory delta vs last run: -227715 pages
-⚠️  Severe memory drop (>100000 pages since last run)
+Free pages: 3580
+Memory delta vs last run: -55322 pages
+⚠️  Rapid memory decline (>5000 pages since last run, free<30000)
+⚠️  Low free pages (<10000) — memory pressure risk
 ### Top Memory Processes
-- 21947 openclaw-gateway 10.4 2617728
--  3011 openclaw-gateway  4.5 1127168
-- 86816 openclaw-gateway  4.4 1117136
-- 74824 /Applications/Go  2.3 582864
-- 74820 /Applications/Go  2.0 506672
--   638 /Applications/Go  1.7 422624
+- 50662 openclaw-gateway  5.0 1256608
+- 40039 /System/Library/  3.1 790352
+- 74820 /Applications/Go  2.0 500784
+- 74824 /Applications/Go  1.7 418976
+- 25482 /Applications/Go  1.6 402976
+-   638 /Applications/Go  1.5 377328
 ## Git
-Total uncommitted: 11 (agent-owned: 3)
+Total uncommitted: 10 (agent-owned: 2)
 ✅ Git clean enough
 ## EDrive
 ✅ EDrive mounted

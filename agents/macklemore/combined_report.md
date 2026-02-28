@@ -1,4 +1,4 @@
-# Combined Pulse Report — 2026-02-28 14:04
+# Combined Pulse Report — 2026-02-28 15:04
 
 ---
 ## pulse_check
@@ -6,18 +6,19 @@
 ## Disk
 ✅ Root disk at 5%
 ## Memory
-Free pages: 58902
-Memory delta vs last run: -227715 pages
-⚠️  Severe memory drop (>100000 pages since last run)
+Free pages: 3580
+Memory delta vs last run: -55322 pages
+⚠️  Rapid memory decline (>5000 pages since last run, free<30000)
+⚠️  Low free pages (<10000) — memory pressure risk
 ### Top Memory Processes
-- 21947 openclaw-gateway 10.4 2617728
--  3011 openclaw-gateway  4.5 1127168
-- 86816 openclaw-gateway  4.4 1117136
-- 74824 /Applications/Go  2.3 582864
-- 74820 /Applications/Go  2.0 506672
--   638 /Applications/Go  1.7 422624
+- 50662 openclaw-gateway  5.0 1256608
+- 40039 /System/Library/  3.1 790352
+- 74820 /Applications/Go  2.0 500784
+- 74824 /Applications/Go  1.7 418976
+- 25482 /Applications/Go  1.6 402976
+-   638 /Applications/Go  1.5 377328
 ## Git
-Total uncommitted: 11 (agent-owned: 3)
+Total uncommitted: 10 (agent-owned: 2)
 ✅ Git clean enough
 ## EDrive
 ✅ EDrive mounted
@@ -40,10 +41,10 @@ Total uncommitted: 11 (agent-owned: 3)
 - jobs_with_invalid_model_refs: 0
 - model_autofixes_applied: 0
 - delivery_target_autofixes_applied: 0
-- avg_last_duration_ms: 104785
-- p95_last_duration_ms: 516883
+- avg_last_duration_ms: 113190
+- p95_last_duration_ms: 900028
 - slow_jobs_over_60s: 14
-- max_slow_job_ms: 900028
+- max_slow_job_ms: 900043
 - log_window_minutes: 180
 - gateway_embeddings_quota_errors(window): 0
 - gateway_embedded_api_rate_limit(window): 21
@@ -64,10 +65,10 @@ Total uncommitted: 11 (agent-owned: 3)
 
 ## Endpoint
 - Base: https://api-production-86f5.up.railway.app/api/v1/memu
-✅ Health endpoint OK (http=200, latency=153ms)
-- Latency samples(ms): 153 179 145 181 134
-- p95 latency(ms): 181
-✅ memU latency within target (<250ms median+p95): median=153ms, p95=181ms
+✅ Health endpoint OK (http=200, latency=166ms)
+- Latency samples(ms): 179 166 180 135 160
+- p95 latency(ms): 180
+✅ memU latency within target (<250ms median+p95): median=166ms, p95=180ms
 ## Auth Contract
 ✅ Search endpoint enforces auth (http=401)
 ✅ Search-text endpoint enforces auth (http=401)
