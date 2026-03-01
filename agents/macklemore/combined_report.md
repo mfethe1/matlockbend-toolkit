@@ -1,4 +1,4 @@
-# Combined Pulse Report — 2026-03-01 12:04
+# Combined Pulse Report — 2026-03-01 12:06
 
 ---
 ## pulse_check
@@ -6,18 +6,10 @@
 ## Disk
 ✅ Root disk at 5%
 ## Memory
-Free pages: 111657
-Memory delta vs last run: -159361 pages
-⚠️  Severe memory drop (>100000 pages since last run)
-### Top Memory Processes
-- 87004 openclaw-gateway  5.0 1245920
-- 87882 /opt/homebrew/li  4.0 998768
-- 74820 /Applications/Go  3.1 777840
-- 84528 opencode          2.9 736080
-- 74824 /Applications/Go  2.3 585632
-- 25491 /Applications/Go  2.3 567712
+Free pages: 101550
+Memory delta vs last run: -10107 pages
 ## Git
-Total uncommitted: 10 (agent-owned: 3)
+Total uncommitted: 12 (agent-owned: 5)
 ✅ Git clean enough
 ## EDrive
 ✅ EDrive mounted
@@ -35,7 +27,7 @@ Total uncommitted: 10 (agent-owned: 3)
 ## Summary
 - parser_mode: jobs.json
 - jobs_enabled: 45
-- jobs_running_now: 1
+- jobs_running_now: 4
 - jobs_with_issues: 0
 - jobs_with_invalid_model_refs: 0
 - model_autofixes_applied: 0
@@ -64,10 +56,10 @@ Total uncommitted: 10 (agent-owned: 3)
 
 ## Endpoint
 - Base: https://api-production-86f5.up.railway.app/api/v1/memu
-✅ Health endpoint OK (http=200, latency=126ms)
-- Latency samples(ms): 150 144 125 125 126
-- p95 latency(ms): 150
-✅ memU latency within target (<250ms median+p95): median=126ms, p95=150ms
+✅ Health endpoint OK (http=200, latency=142ms)
+- Latency samples(ms): 127 159 135 162 142
+- p95 latency(ms): 162
+✅ memU latency within target (<250ms median+p95): median=142ms, p95=162ms
 ## Auth Contract
 ✅ Search endpoint enforces auth (http=401)
 ✅ Search-text endpoint enforces auth (http=401)
@@ -110,13 +102,7 @@ Total uncommitted: 10 (agent-owned: 3)
 
 - ℹ️ Skipped non-network error for 'Macklemore Continuous Improvement (1,4,7...)': None
 - ℹ️ Skipped non-network error for 'Chat History Task Extractor (3h)': None
-- 🔄 Retrying job 'iOS upstream sync check' (85822850-625d-4981-a3b5-9091fac1104e) due to error: cron: job execution timed out
-  ❌ Retry trigger failed: Error: gateway timeout after 30000ms
-Gateway target: ws://127.0.0.1:18789
-Source: local loopback
-Config: /Users/mfethe/.openclaw/openclaw.json
-Bind: loopback
-
+- ℹ️ Skipped non-network error for 'iOS upstream sync check': None
 
 ✅ No retryable failed jobs found.
 

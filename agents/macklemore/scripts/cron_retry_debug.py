@@ -21,6 +21,9 @@ def append_report(msg):
     except Exception as e:
         print(f"Failed to append report: {e}", file=sys.stderr)
 
+CRON_RETRY_TIMEOUT_MS = int(os.environ.get("CRON_RETRY_TIMEOUT_MS", "120000"))
+
+
 def run_openclaw(args):
     """Run openclaw CLI and return stdout."""
     # Use explicit path
@@ -90,7 +93,7 @@ try:
             append_report(f"- 🔄 Retrying job '{name}' ({jid}) due to error: {state.get('lastError')}")
             
             # 3. Trigger retry
-            r_out, r_err, r_code = run_openclaw(["cron", "run", str(jid)])
+            r_out, r_err, r_code = run_openclaw(["cron", "run", "--timeout", str(CRON_RETRY_TIMEOUT_MS), str(jid)])
             if r_code == 0:
                 append_report(f"  ✅ Triggered successfully")
                 retried_count += 1

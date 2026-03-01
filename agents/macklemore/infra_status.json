@@ -1,7 +1,7 @@
 {
-  "timestamp": "2026-03-01T17:06:12Z",
+  "timestamp": "2026-03-01T17:06:55Z",
   "disk_percent": 5,
-  "memory_free_pages": 111657,
+  "memory_free_pages": 101550,
   "gateway_running": true,
   "edrive_mounted": true,
   "memu_health_ok": true,
@@ -9,7 +9,7 @@
   "memu_auth_ok_endpoints": 3,
   "memu_auth_expected_endpoints": 3,
   "memu_auth_partial_degraded": false,
-  "memu_latency_ms": 126,
+  "memu_latency_ms": 142,
   "memu_latency_degraded": false,
   "cron_jobs_total": 45,
   "cron_jobs_with_issues": 0,
@@ -17,6 +17,6 @@
   "cron_p95_last_duration_ms": 608267,
   "cron_slow_jobs_over_60s": 19,
   "cron_max_slow_job_ms": 638072,
-  "cron_slow_jobs_increasing": true,
+  "cron_slow_jobs_increasing": false,
   "cron_performance_degraded": true
 }

@@ -1,9 +1,9 @@
-# Cron Health Check — 2026-03-01 12:04
+# Cron Health Check — 2026-03-01 12:06
 
 ## Summary
 - parser_mode: jobs.json
 - jobs_enabled: 45
-- jobs_running_now: 1
+- jobs_running_now: 4
 - jobs_with_issues: 0
 - jobs_with_invalid_model_refs: 0
 - model_autofixes_applied: 0
