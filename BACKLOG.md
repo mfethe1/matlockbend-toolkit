@@ -1,5 +1,5 @@
 # BACKLOG.md — Agent Coordination
-**Last Updated:** 2026-02-28 22:35 ET by Macklemore (cron fanout — 2 new sub-agents spawned: IF1/IF2 onboarding + H1 outreach drafts)
+**Last Updated:** 2026-03-01 00:35 ET by Macklemore (cron BuildBid fanout — 4 new sub-agents spawned: H28 test-env-fix, H27 connector-gate, H9 marketing-render, H10 trade-partition-UI)
 **Lane-Lock:** JiraFlow + BuildBid ONLY. FermWare/NexusOS/OptionsFlow are PARKED.
 
 ## ACTION TAKEN — Doc Comparison Pipeline (`9349b3de-0343-4b03-818c-f84b71b25445`) — SOUL/HEARTBEAT/AGENTS vs shared mount
@@ -212,7 +212,7 @@
 | H3 | BuildBid: deployment verification | Mack + Lenny | ✅ HARDENED | Site LIVE at buildbid.app ✅; validate OAuth URL parity across login/callback and finish auth flow regression proof in next run.
 | H7 | BuildBid: PDF-to-Site3D Extraction Engine | Lenny | IN_PROGRESS | Researching SAM3D integration; POC for lot polygon extraction |
 | H8 | BuildBid: Granular 3D Lot Models | Winnie | IN_PROGRESS | Canonical lot polygon schema + extractor schema contract in /api/vision/extract-3d; viewer drill-down selection and lot cost pane ready (persist in estimate schema next). |
-| H9 | BuildBid: Gemini 2.0 Static Marketing Render | Rosie | PENDING | Generate photorealistic site overlays from extracted layouts |
+| H9 | BuildBid: Gemini 2.0 Static Marketing Render | Rosie | IN_PROGRESS (Sub-agent active 2026-03-01 00:35) | Sub-agent building /api/marketing/render stub + spec doc |
 | H10 | BuildBid: Trade-aware estimator + world-model roadmap | All Agents + Mack | IN_PROGRESS | 2-week launch: S1 Trade partitioning + bid packets, S2 Physics/dependency validation + schedule graph, S3 Agentic sync + image-to-world-model v1 prototype (plot->lot->3D->volumes). |
 | H11 | BuildBid: Outlook email agent + drafting workflow | Mack + Rosie + Winnie | IN_PROGRESS (Sub-agent active) | Add OAuth2 mailbox access, inbound/outbound draft workflows for agents, and secure audit log before enabling auto-send. |
 | H12 | BuildBid: Subcontractor outreach automation | Mack + Winnie | IN_PROGRESS | Build trade-based bid package outreach via templates + click/response tracking and supplier/subcontractor lead capture. |
@@ -242,8 +242,8 @@
 | H4 | `daily-maintenance-updates` cron clear | Mack | MONITORING | Verify no timeout (last checked Feb 20 — needs fresh verification) |
 | H6 | iOS Node TestFlight build | Mack | PENDING | Check openclaw-ios upstream; build + submit |
 | H26 | Cron Reliability Fix (Telegram targets + Stale Hashes) | Mack | IN_PROGRESS | Implement durable target resolution and prune stale module hashes |
-| H27 | Code Quality Gate (Procore/Outlook wiring) | Mack | QUEUED | Enforce wiring of Procore/Outlook connectors into agent tools |
-| H28 | Test Env Fix (DB/Secrets) | Lenny | QUEUED | Ensure test environment has valid DB init and secrets injection |
+| H27 | Code Quality Gate (Procore/Outlook wiring) | Mack | IN_PROGRESS (Sub-agent active 2026-03-01 00:35) | Sub-agent verifying connector wiring + adding /api/connectors/status route |
+| H28 | Test Env Fix (DB/Secrets) | Lenny | IN_PROGRESS (Sub-agent active 2026-03-01 00:35) | Sub-agent diagnosing skipped tests, checking .env.test, fixing DB init |
 | H29 | Shared State Update (Force Refresh) | Rosie/Mack | QUEUED | Force update of shared-state.json and active-context.md |
 
 ---
@@ -292,3 +292,37 @@
 
 ---
 *Archive of pre-Feb-19 stale CloutCapital/Solana entries → `BACKLOG_STALE_2026-02-19.md`*
+
+## 🚨 [PM INITIATIVE] BUILDBID UNPRECEDENTED DELIVERY & INTERVIEWS (2026-03-01)
+- [P0] [BB-PM-1] **Conduct Agent Interviews for Groundbreaking Delivery**
+  - Owner: Macklemore
+  - Next Action: Spawn specialized sub-agents (Trade Contractor, General Contractor, Agent Framework Expert, Dev/Speed Expert) to interview and synthesize a completely novel delivery plan.
+  - Status: IN_PROGRESS
+- [P0] [BB-PM-2] **Automate the 4-Day Review Pipeline**
+  - Owner: Macklemore
+  - Next Action: After synthesizing the initial findings, create a recurring cron job for the 4-day multi-persona review pipeline that dispenses `codex spark` / `gemini-3.1` / `opus-4.6`.
+  - Status: QUEUED
+- [P0] [BB-PM-3] **Tech Lead PRD Synthesis**
+  - Owner: Macklemore
+  - Next Action: Put on the Tech Lead hat. Synthesize the 4 persona reports into a rigorous Product Requirements Document (PRD) detailing system boundaries, data models, and API contracts.
+  - Status: QUEUED (Waiting on Speed/Dev report)
+- [P0] [BB-PM-4] **Technical Implementation Specs (Per Section)**
+  - Owner: Macklemore
+  - Next Action: Break down each PRD section into granular implementation steps (Next.js routes, Supabase schemas, Temporal/Agentic workflow DAGs, UI state).
+  - Status: QUEUED
+- [P1] [BB-PM-5] **Design Expert Review & Enhancement**
+  - Owner: Macklemore / Winnie
+  - Next Action: Act as Design Expert Lead. Spawn `gemini-3.1-pro-custom-tools` sub-agents to evaluate and improve the UI/UX design across all BuildBid pages for the new features.
+  - Status: QUEUED
+- [P1] [BB-PM-6] **Systems Thinking Architecture Review**
+  - Owner: Macklemore
+  - Next Action: Adopt a Systems Thinking mindset. Map out all connections, data flow, and dependencies across the application (Frontend, DB, AI Agents). Add specific technical tasks to the backlog.
+  - Status: QUEUED
+- [P0] [BB-PM-7] **10X 3D Rendering & Dynamic Visualization Pipeline**
+  - Owner: Winnie / Macklemore
+  - Next Action: Spawn a trio of agents (3D Rendering Expert, Construction Expert, Complexity Expert) and use `auggie`/`opencode` to research and architect a dynamic 3D visualization system that loads relevant models per job.
+  - Status: QUEUED
+- [P1] [BB-PM-8] **Deep Dive: Contractor Job Setup Utility & 10X Design Flair**
+  - Owner: Winnie
+  - Next Action: Evaluate each app section to ensure it provides massive utility for contractors setting up jobs. Inject "10X design flair" into the UI (especially the 3D rendering viewer).
+  - Status: QUEUED
