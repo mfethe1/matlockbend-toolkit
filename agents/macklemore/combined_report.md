@@ -1,4 +1,4 @@
-# Combined Pulse Report — 2026-03-01 17:04
+# Combined Pulse Report — 2026-03-01 17:05
 
 ---
 ## pulse_check
@@ -6,10 +6,10 @@
 ## Disk
 ✅ Root disk at 5%
 ## Memory
-Free pages: 39092
-Memory delta vs last run: 18532 pages
+Free pages: 55848
+Memory delta vs last run: 16756 pages
 ## Git
-Total uncommitted: 12 (agent-owned: 4)
+Total uncommitted: 13 (agent-owned: 5)
 ✅ Git clean enough
 ## EDrive
 ✅ EDrive mounted
@@ -38,8 +38,8 @@ Total uncommitted: 12 (agent-owned: 4)
 - max_slow_job_ms: 336220
 - log_window_minutes: 180
 - gateway_embeddings_quota_errors(window): 0
-- gateway_embedded_api_rate_limit(window): 147
-- gateway_embedded_api_rate_limit_unique_minutes(window): 33
+- gateway_embedded_api_rate_limit(window): 144
+- gateway_embedded_api_rate_limit_unique_minutes(window): 32
 - node_gateway_etimedout(window): 0
 - node_module_missing_ignore(window): 0
 - node_module_missing_ignore_recovered_now: false
@@ -51,21 +51,20 @@ Total uncommitted: 12 (agent-owned: 4)
 - platform_signal_warnings: 1
 🟡 Cron jobs healthy, but platform is degraded (warning-level signals)
 ## Platform Signals (Warnings)
-- ⚠️ embedded API rate-limit sustained 33 unique minutes (warn >= 10); total lines=147
+- ⚠️ embedded API rate-limit sustained 32 unique minutes (warn >= 10); total lines=144
 
 ## Auto-Remediation
-- ℹ️ Skipped gateway restart for embedded API rate-limit sustained (cooldown active, 3536s elapsed < 3600s, signal=33)
+- ℹ️ Skipped gateway restart for embedded API rate-limit sustained (cooldown active, 3598s elapsed < 3600s, signal=32)
 
 ---
 ## memu_health_check
 
 ## Endpoint
 - Base: https://api-production-86f5.up.railway.app/api/v1/memu
-✅ Health endpoint OK (http=200, latency=161ms)
-- Latency samples(ms): 454 125 193 156 161
-- p95 latency(ms): 454
-- Warmup applied: yes (prewarm samples(ms): 190 1183 176 171 126)
-ℹ️  Isolated tail-latency spike (median=161ms, p95=454ms, samples>=250ms=1/5); not paging
+✅ Health endpoint OK (http=200, latency=163ms)
+- Latency samples(ms): 142 163 157 359 176
+- p95 latency(ms): 359
+ℹ️  Isolated tail-latency spike (median=163ms, p95=359ms, samples>=250ms=1/5); not paging
 ## Auth Contract
 ✅ Search endpoint enforces auth (http=401)
 ✅ Search-text endpoint enforces auth (http=401)

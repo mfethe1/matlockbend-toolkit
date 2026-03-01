@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-03-01 17:04 Macklemore Self-Improvement
+- **Implemented:** Hardened `agents/macklemore/scripts/memu_query.sh` to run hybrid memU recall (`memu_fusion.py`) by default, with automatic semantic+keyword fusion and a keyword-only fallback path.
+- **Fixed:** Removed aspirational/unbacked items from `agents/macklemore/CONFIG.md` so agent docs match shipped behavior only.
+- **Verified:** Ran `run_all.sh` and `agents/macklemore/scripts/memu_query.sh "embedding rate limit" 3` successfully; both returned valid JSON with no runtime errors.
+
 ## 2026-02-28 08:20 Macklemore Self-Improvement
 - **Fixed:** Missing `tools/memu_watchdog.py` causing cron errors for Winnie. Created script and copied to `~/.openclaw/workspace/scripts/` to satisfy both paths.
 - **Improved:** Updated `agents/macklemore/scripts/cron_retry_autofix.sh` to retry jobs failing with `FailoverError: ⚠️ API rate limit reached` and `cron: job execution timed out`.
