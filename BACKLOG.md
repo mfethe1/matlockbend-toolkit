@@ -1,5 +1,5 @@
 # BACKLOG.md — Agent Coordination
-**Last Updated:** 2026-02-28 08:18 ET by Macklemore
+**Last Updated:** 2026-02-28 20:35 ET by Macklemore (cron fanout — Edrive DEGRADED, 4 sub-agents active)
 **Lane-Lock:** JiraFlow + BuildBid ONLY. FermWare/NexusOS/OptionsFlow are PARKED.
 
 ## ACTION TAKEN — Doc Comparison Pipeline (`9349b3de-0343-4b03-818c-f84b71b25445`) — SOUL/HEARTBEAT/AGENTS vs shared mount
@@ -190,10 +190,10 @@
 
 | ID | Task | Owner | Status | Next Action |
 |----|------|-------|--------|-------------|
-| S1 | Security: Skill Code Review (`mission-control` + `x-twitter`) | Lenny | 🔴 CRITICAL | Audit source for env harvesting/exfiltration risk |
+| S1 | Security: Skill Code Review (`mission-control` + `x-twitter`) | Lenny | ✅ DONE | Audit complete 2026-02-28. Verdict: **SAFE**. No credential harvesting or exfiltration found. All external calls go to declared hosts only (api.github.com, slack.com, api.twitter.com, local gateway). Full report: `memory/security-audit-S1-2026-02-28.md` |
 | S2 | Security: MemU Contract Reconciliation | Mack | 🟡 HIGH | Restore legacy route or update clients to fix 404/422s |
 | S3 | Security: Self-Heal Loop Fix | Lenny | 🟡 MEDIUM | Tune timeout/retry logic to prevent restart storms |
-| C1 | JiraFlow Batch 3 outreach — 5+ sends/day | Rosie + Mack | MONITORING | Michael confirmed sends; Rosie to audit tracker |
+| C1 | JiraFlow Batch 3 outreach — 5+ sends/day | Rosie + Mack | ✅ PLAN COMPLETE (2026-02-28 20:45) | 5 prospects identified + email template drafted. Plan: memory/jiraflow-outreach-plan-2026-02-28.md. Send order: Justin Meyer (Bitovi, confirmed email), Brooke Nelson (Kenway PMP Director), Curtis Heroman (Sparkhound MD), Curtis Hite (Improving CEO), Brenden McGlinchey (Kenway Practice Lead). NEXT: Send today — Mack/Michael execute sends. |
 | C2 | Stripe secret key verification | Mike | WAITING_ON_MIKE | Mike confirm: was a new key created intentionally? |
 | C3 | memU adoption — Winnie, Rosie, Lenny | All Agents | IN_PROGRESS | Each agent needs to write to memU once; Mack monitors via memU-adoption-monitor cron |
 | C4 | Self-Improvement Loop — Hourly Upgrade | All Agents | ✅ ENABLED | Follow protocol; each lane runs one concrete improvement/hour with DID/NEXT/NEED |
@@ -207,7 +207,7 @@
 
 | ID | Task | Owner | Status | Next Action |
 |----|------|-------|--------|-------------|
-| H1 | JiraFlow: follow-up emails (3+ business days old) | Mack/Rosie | PENDING | Check Haystack (Chris Overstreet), Geneca (Joel Basgall), SEP (Kyle Pinches) |
+| H1 | JiraFlow: follow-up emails (3+ business days old) | Mack/Rosie | ⚠️ OVERDUE — NO EVIDENCE OF SEND (2026-02-28) | Rosie checked all memory logs — NO record of outreach to Haystack/Geneca/SEP. All 3 contacts uncontacted or no reply logged. Chris Overstreet (topher@hstk.com?), Joel Basgall (joel@geneca.com?), Kyle Pinches (kyle.pinches@sep.com?). Verify emails then send TODAY. See memory/jiraflow-outreach-plan-2026-02-28.md for details. |
 | H2 | JiraFlow: book 1 demo call | Winnie | ✅ DONE | Implemented BookDemoModal on landing page (replaced mailto link) |
 | H3 | BuildBid: deployment verification | Mack + Lenny | ✅ HARDENED | Site LIVE at buildbid.app ✅; validate OAuth URL parity across login/callback and finish auth flow regression proof in next run.
 | H7 | BuildBid: PDF-to-Site3D Extraction Engine | Lenny | IN_PROGRESS | Researching SAM3D integration; POC for lot polygon extraction |
@@ -225,8 +225,8 @@
 | H19 | BuildBid: Critical-review gate enforcement in CI/release | Lenny | ✅ DONE | Verified: 11/11 gate tests pass, CI workflow enforces gate before deploy (commit 5682057) |
 | H20 | BuildBid: Real email ingestion + quote parsing loop | Rosie | IN_PROGRESS (Sub-agent active) | implement webhook/parser flow to extract quote data into leveling table (not send-only) |
 | H21 | BuildBid: Procore two-way sync productionization | Mack | IN_PROGRESS (Sub-agent active) | implement pull of RFIs/submittals/changes with reconcile into estimate state |
-| H22 | BuildBid: Secure agent dispensing controls | Mack | IN_PROGRESS | enforce tenant-scoped creds + lane locks + audit trail + kill-switch + TTL container controls |
-| H23 | BuildBid: World-model data path hardening | Winnie | IN_PROGRESS | complete lot/utility extraction + georeferencing to non-demo reliability |
+| H22 | BuildBid: Secure agent dispensing controls | Mack | IN_PROGRESS (Sub-agent active 2026-02-28 20:35) | Sub-agent implementing tenant-scope + kill-switch + TTL + audit trail in bidcraft repo |
+| H23 | BuildBid: World-model data path hardening | Winnie | DONE | commit b143e43 - fallback + georef validation + utility retry + health endpoint + 11 unit tests (2026-02-28) |
 | H24 | BuildBid: Change-order diff engine | Rosie | IN_PROGRESS (Sub-agent active 2026-02-28 18:40) | diffEstimates() lib + tests — sub-agent running |
 | H25 | BuildBid: 4h pressure-test automation artifacts | Lenny | IN_PROGRESS (Sub-agent active 2026-02-28 18:40) | pressure-test-artifact.ts script + schema tests — sub-agent running |
 | H10a | BuildBid: Regression/Test Gate Discipline | Lenny | IN_PROGRESS | Enforce unit + integration + periodic E2E on each feature change; capture evidence in status/memory before handoff. |

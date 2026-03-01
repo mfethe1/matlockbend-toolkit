@@ -32,3 +32,13 @@ Top Jira pain points (r/agile, r/devops, 2025):
 - Clutch.co confirmed as high-quality prospect source; The Software House + SDH use agile/Jira
 - New prospect angle: target Clutch-listed agencies (10-50 person, agile/scrum, Jira mentioned in reviews)
 - Action: Michael needs to approve `python3 outreach/run_followups.py --send` to clear backlog
+
+## 2026-03-01 New Prospect: ReleaseTEAM
+**Source:** Brave Search (Atlassian Jira consulting search)
+**Company:** ReleaseTEAM
+**URL:** https://www.releaseteam.com
+**Contact:** info@releaseteam.com | (866) 887-0489
+**ICP fit:** HIGH — certified Atlassian/Jira consulting firm, active since 2024+, Jira Software + Jira Service Management focus
+**Signal:** "Transform your team's efficiency and productivity" — their own pitch language overlaps JiraFlow value prop
+**Angle:** "Your clients struggle with Jira overhead — JiraFlow gives them AI standups in 30s, no config needed"
+**Status:** NEW — pending outreach approval

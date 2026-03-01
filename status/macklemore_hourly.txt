@@ -1,0 +1,6 @@
+SELF-HEAL: Diagnosed CRITICAL memory failure (OpenAI 429: Insufficient Quota). memU sync dead.
+ACTION: Cannot auto-fix billing. Alerted status/macklemore_alert.md. Switch provider or refill ASAP.
+IMPROVE: Created `agents/macklemore/scripts/backup_memory.sh` to prevent MEMORY.md corruption during failed syncs.
+VERIFY: Ran backup script -> Saved snapshot to ~/.openclaw/backups/memory/.
+SHIP: Script executable + operational.
+NEXT: Human must refill OpenAI or config alternate embedding provider (Gemini/Ollama).

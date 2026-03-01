@@ -1,0 +1,6 @@
+SELF-HEAL: Ran `run_all.sh` (committed 5 files). Detected CRITICAL OpenAI 429 (Quota Exceeded) -> memU vector sync failure.
+ACTION: Alerted `status/macklemore_alert.md`. Cannot auto-fix billing. Refill or switch provider required.
+IMPROVE: Created `agents/macklemore/scripts/backup_memory.sh` to snapshot `MEMORY.md` before partial syncs.
+VERIFY: Script executed successfully -> Saved backup to `~/.openclaw/backups/memory/`.
+STATUS: Memory system degraded (keyword search only).
+NEXT: Human intervention needed for OpenAI billing/config.
