@@ -1,3 +1,5 @@
-# Cron Retry Report — 2026-03-01 16:06
+# Cron Retry Report — 2026-03-01 17:04
 ## Retry Analysis
-❌ Critical script failure: [Errno 32] Broken pipe
+- ℹ️ Skipped non-network error for 'Backup integrity drill (every 6h)': ⚠️ ✉️ Message failed
+
+✅ No retryable failed jobs found.
