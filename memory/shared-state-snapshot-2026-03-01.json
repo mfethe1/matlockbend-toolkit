@@ -1,0 +1,18 @@
+{
+  "last_updated": "2026-03-01T04:35:00-05:00",
+  "updated_by": "Lenny (cron BB-sprint2)",
+  "active_sprint": "March 2026 Sprint 2 — Memory & State Foundation",
+  "top_priority": "Revenue: JiraFlow Batch 3 outreach + BuildBid BB-PM-4 impl specs",
+  "buildbid_status": "BB-PM-3 PRD in progress, BB-PM-4 impl specs in progress, H24 diff engine in progress",
+  "jiraflow_status": "Batch 3 outreach OVERDUE — needs human action to send emails",
+  "blockers": [
+    "JiraFlow Batch 3 sends need Michael/Mack to execute manually",
+    "OpenAI embedding quota exhausted — memory_search unavailable"
+  ],
+  "agents": {
+    "macklemore": "active - cron coordination",
+    "lenny": "active - sprint2 tasks",
+    "rosie": "sub-agents active for H24/H20",
+    "winnie": "sub-agents active for BB-PM-7/H17"
+  }
+}

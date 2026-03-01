@@ -1,4 +1,4 @@
-# Combined Pulse Report — 2026-03-01 04:05
+# Combined Pulse Report — 2026-03-01 05:08
 
 ---
 ## pulse_check
@@ -6,19 +6,19 @@
 ## Disk
 ✅ Root disk at 5%
 ## Memory
-Free pages: 297089
-Memory delta vs last run: -173820 pages
+Free pages: 156792
+Memory delta vs last run: -140297 pages
 ⚠️  Severe memory drop (>100000 pages since last run)
 ### Top Memory Processes
-- 73829 openclaw-gateway  4.7 1187376
-- 74820 /Applications/Go  3.4 848736
-- 74824 /Applications/Go  2.3 569632
-- 25491 /Applications/Go  2.3 581584
-- 25482 /Applications/Go  1.7 418640
-- 70326 opencode          1.6 391184
+- 73829 openclaw-gateway 10.7 2693216
+- 74820 /Applications/Go  3.3 840848
+- 74824 /Applications/Go  2.3 574112
+- 25491 /Applications/Go  2.3 582256
+- 70658 /System/Library/  1.7 419184
+- 25482 /Applications/Go  1.7 419200
 ## Git
-Total uncommitted: 7 (agent-owned: 2)
-✅ Git clean enough
+Total uncommitted: 12 (agent-owned: 6)
+⚠️  6 agent-owned files uncommitted — auto-commit candidate
 ## EDrive
 ✅ EDrive mounted
 ## Railway
@@ -40,14 +40,14 @@ Total uncommitted: 7 (agent-owned: 2)
 - jobs_with_invalid_model_refs: 0
 - model_autofixes_applied: 0
 - delivery_target_autofixes_applied: 0
-- avg_last_duration_ms: 71966
-- p95_last_duration_ms: 264410
-- slow_jobs_over_60s: 13
-- max_slow_job_ms: 323669
+- avg_last_duration_ms: 82237
+- p95_last_duration_ms: 323669
+- slow_jobs_over_60s: 15
+- max_slow_job_ms: 340999
 - log_window_minutes: 180
 - gateway_embeddings_quota_errors(window): 0
-- gateway_embedded_api_rate_limit(window): 1
-- gateway_embedded_api_rate_limit_unique_minutes(window): 1
+- gateway_embedded_api_rate_limit(window): 0
+- gateway_embedded_api_rate_limit_unique_minutes(window): 0
 - node_gateway_etimedout(window): 0
 - node_module_missing_ignore(window): 0
 - node_module_missing_ignore_recovered_now: false
@@ -64,10 +64,10 @@ Total uncommitted: 7 (agent-owned: 2)
 
 ## Endpoint
 - Base: https://api-production-86f5.up.railway.app/api/v1/memu
-✅ Health endpoint OK (http=200, latency=160ms)
-- Latency samples(ms): 157 160 153 210 184
-- p95 latency(ms): 210
-✅ memU latency within target (<250ms median+p95): median=160ms, p95=210ms
+✅ Health endpoint OK (http=200, latency=167ms)
+- Latency samples(ms): 143 175 167 307 162
+- p95 latency(ms): 307
+ℹ️  Isolated tail-latency spike (median=167ms, p95=307ms, samples>=250ms=1/5); not paging
 ## Auth Contract
 ✅ Search endpoint enforces auth (http=401)
 ✅ Search-text endpoint enforces auth (http=401)
@@ -79,7 +79,7 @@ Total uncommitted: 7 (agent-owned: 2)
 ## memory_audit
 
 ## Summary
-- files_scanned: 75
+- files_scanned: 77
 - expired_tags: 0
 - expiring_soon(<=3d): 0
 - invalid_expires_tags: 0
