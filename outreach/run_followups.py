@@ -17,11 +17,24 @@ FROM_EMAIL = "michael.fethe@protelynx.ai"
 DRY_RUN = "--send" not in sys.argv
 
 FOLLOWUP_SUBJECT = "Re: JiraFlow for {company}"
-FOLLOWUP_BODY = """Hi,
 
-Just following up on my note about JiraFlow — our AI layer that surfaces blockers from Jira before they become delays.
+# Per-company personalized snippets for higher reply rates
+COMPANY_CONTEXT = {
+    "MorelandConnect": "teams running complex connectivity projects",
+    "Kingsmen Digital Ventures": "digital product teams",
+    "ClearObject": "IoT and cloud engineering teams",
+    "Appfire": "Atlassian ecosystem teams",
+}
 
-Would a 20-minute call make sense this week to see if it fits your team?
+DEFAULT_CONTEXT = "engineering teams"
+
+def build_body(company: str) -> str:
+    ctx = COMPANY_CONTEXT.get(company, DEFAULT_CONTEXT)
+    return f"""Hi,
+
+Just circling back on JiraFlow — we built it specifically for {ctx} who need early visibility into blockers before they slip a sprint.
+
+Would a quick 20-minute call make sense this week? Happy to walk through a live demo with your Jira data.
 
 Best,
 Michael
@@ -30,7 +43,7 @@ Protelynx.ai
 
 def send_followup(recipient: str, company: str, dry_run: bool) -> dict:
     subject = FOLLOWUP_SUBJECT.format(company=company)
-    body = FOLLOWUP_BODY
+    body = build_body(company)
     if dry_run:
         return {"status": "DRY_RUN", "recipient": recipient, "subject": subject}
     # Build temp message file

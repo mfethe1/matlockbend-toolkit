@@ -1,5 +1,5 @@
 # BACKLOG.md — Agent Coordination
-**Last Updated:** 2026-03-01 14:35 ET by Macklemore (BuildBid 2h backlog pull + subagent fanout — 2 new agents: bb-h7-lot-extractor + bb-h24-change-diff; tests GREEN 296/0/31)
+**Last Updated:** 2026-03-01 16:38 ET by Macklemore (BuildBid 2h backlog pull + subagent fanout — root cause: Next.js dist/server MISSING from node_modules; H24 committed; 2 new agents: bb-test-fix-2026-03-01 + bb-test-gate-h10a)
 **BB-PM-4:** ✅ DONE — `/Users/mfethe/openclaw-shared/workspace/memory/bb-pm-4-impl-specs-2026-03-01.md` (1420 lines, 49KB — 7 feature areas, full SQL/TypeScript/API specs, sprint plan, release gate)
 **Lane-Lock:** JiraFlow + BuildBid ONLY. FermWare/NexusOS/OptionsFlow are PARKED.
 
@@ -16,18 +16,21 @@
 ## 🚨 TOP PRIORITY NOW (Cognitive Memory + memU)
 
 
-### BuildBid Pressure Test — cron:1f24e873 (2026-03-01 16:15 ET — Cycle 5)
+### BuildBid Pressure Test — cron:c8532140 (2026-03-01 16:38 ET — Cycle 6)
 
-- **Run result:** **FAIL — Build + 589 tests run, 4 failures**
-- **Breakpoint Discovery (security audit):**
-  - SEC-006 (unauth api breakpoints): ❌ FAILED — 2 endpoints (`/api/bid-outcome`, `/api/uploads`) threw `Error: cookies was called outside a request scope` in tests.
-  - Export Component: ❌ FAILED — 2 tests (`tests/editable-category-export.test.ts`) failed with `TypeError: handleExportBidPacket is not a function`.
-- **Build:** Success (ran concurrently with vitest)
-- **Tests:** 64 test files, 554 passed, 31 skipped, 4 failed (3.55s)
-- **NEXT ACTION:** Fix `handleExportBidPacket` export/import in `src/app/estimate/[id]/page` and fix `cookies()` mock in `tests/security/unauth-api-breakpoints.test.ts`.
-- **BLOCKER:** Feature work is blocked until these 4 test failures are resolved.
-- **MemU evidence:** inserted memory_id=buildbid-qa-cycle5-evidence.md
-- **NEXT:** Fix test harness/Next.js dynamic context bug for auth routes and export function.
+- **Run result:** **FAIL — 4 suites failing, 275 tests pass, 31 skipped**
+- **Root Cause (confirmed 16:38):** `node_modules/next/dist/server/` directory MISSING — broken Next.js install. All 4 failures are module resolution errors, not logic failures.
+  - `auth-callback-origin.test.ts`: `Cannot find module './dist/server/request/cookies'`
+  - `outlook-integration.test.ts`: `Cannot find module '@azure/msal-common/dist/index-node.mjs'`
+  - `security/idor-estimate-api.test.ts`: Same Next.js dist issue
+  - `security/unauth-api-breakpoints.test.ts`: `Cannot find module 'next/dist/server/web/spec-extension/request'`
+- **Prior backlog info was stale** — `handleExportBidPacket` and `cookies()` mock issues already fixed (commit e4e6062).
+- **H24 change-order diff:** ✅ COMMITTED (0340047 + 297147b)
+- **SUB-AGENTS ACTIVE:**
+  - `bb-test-fix-2026-03-01` → running `npm install` + verifying 0 failed suites
+  - `bb-test-gate-h10a` → building CI test gate script + GitHub Actions workflow
+- **BLOCKER STATUS:** Test failures are infra (node_modules), not logic. Feature work can proceed in parallel.
+- **NEXT:** Monitor sub-agents; when npm install completes, run full vitest and verify 0 failures.
 
 ## 📌 Open-Source Improvement Sweep — Top Priorities (P0→P2)
 - [P0] [C29] **Reliable subagent completion contract (`subagent:complete` internal hook + persisted ledger)**
@@ -224,9 +227,9 @@
 | H21 | BuildBid: Procore two-way sync productionization | Mack | IN_PROGRESS (Sub-agent active) | implement pull of RFIs/submittals/changes with reconcile into estimate state |
 | H22 | BuildBid: Secure agent dispensing controls | Mack | IN_PROGRESS (Sub-agent active 2026-02-28 20:35) | Sub-agent implementing tenant-scope + kill-switch + TTL + audit trail in bidcraft repo |
 | H23 | BuildBid: World-model data path hardening | Winnie | DONE | commit b143e43 - fallback + georef validation + utility retry + health endpoint + 11 unit tests (2026-02-28) |
-| H24 | BuildBid: Change-order diff engine | Rosie/Mack | IN_PROGRESS (Sub-agent active 2026-03-01 14:35 — bb-h24-change-diff) | diffEstimates() + ChangeOrderDiff API + trade breakdown + tests in flight |
+| H24 | BuildBid: Change-order diff engine | Rosie/Mack | ✅ DONE (committed 2026-03-01 16:38 — commits 0340047 + 297147b) | diffEstimates() + ChangeOrderDiff API + trade breakdown + tests shipped |
 | H25 | BuildBid: 4h pressure-test automation artifacts | Lenny | IN_PROGRESS (Sub-agent active 2026-02-28 18:40) | pressure-test-artifact.ts script + schema tests — sub-agent running |
-| H10a | BuildBid: Regression/Test Gate Discipline | Lenny | IN_PROGRESS | Enforce unit + integration + periodic E2E on each feature change; capture evidence in status/memory before handoff. |
+| H10a | BuildBid: Regression/Test Gate Discipline | Lenny | IN_PROGRESS (Sub-agent active 2026-03-01 16:38 — bb-test-gate-h10a) | test-gate.sh + GitHub Actions CI workflow in flight |
 | IF1 | IssueFlow: 5-min first-run onboarding flow | Mack + Winnie | IN_PROGRESS (Sub-agent active 2026-02-28 22:35) | Onboarding modal + seeded project + config bootstrap in flight |
 | IF2 | IssueFlow: Core UX reliability hardening | Rosie | IN_PROGRESS (Sub-agent active 2026-02-28 22:35) | Error states + loading skeletons — bundled with IF1 sub-agent |
 | IF3 | IssueFlow: Trust & predictability UX | Winnie | READY | Add explicit status/validation indicators + deterministic behavior for repeat actions + fail-safe fallbacks. |
