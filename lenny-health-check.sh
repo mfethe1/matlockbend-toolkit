@@ -27,3 +27,13 @@ for endpoint in search search-text add; do
   code=$(curl -s -X POST -H "Content-Type: application/json" -H "X-API-Key: $API_KEY" -d "$BODY" -o /dev/null -w "%{http_code}" "https://api-production-86f5.up.railway.app/api/v1/memu/$endpoint")
   echo "Endpoint /api/v1/memu/$endpoint: HTTP $code"
 done
+
+echo "Checking Cron Jobs for Errors..."
+cron_errors=$(openclaw cron list --json | jq -r '.jobs[] | select(.state.consecutiveErrors > 0) | "\(.name) (\(.id)) - \(.state.consecutiveErrors) errors: \(.state.lastError)"' 2>/dev/null || echo "")
+
+if [ -n "$cron_errors" ]; then
+  echo "WARNING: The following cron jobs have consecutive errors:"
+  echo "$cron_errors"
+else
+  echo "All cron jobs are healthy."
+fi
