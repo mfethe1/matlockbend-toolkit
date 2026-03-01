@@ -6,20 +6,11 @@
 ## Disk
 ✅ Root disk at 5%
 ## Memory
-Free pages: 3831
-Memory delta vs last run: -6574 pages
-⚠️  Rapid memory decline (>5000 pages since last run, free<30000)
-⚠️  Low free pages (<10000) — memory pressure risk
-### Top Memory Processes
-- 87438 openclaw-gateway  5.4 1358192
-- 74820 /Applications/Go  2.8 697040
-- 71319 /System/Library/  2.7 672256
-- 60798 /System/Library/  1.7 427504
-- 74824 /Applications/Go  1.4 350512
--   638 /Applications/Go  1.4 349120
+Free pages: 15109
+Memory delta vs last run: 11278 pages
 ## Git
-Total uncommitted: 20 (agent-owned: 7)
-⚠️  7 agent-owned files uncommitted — auto-commit candidate
+Total uncommitted: 16 (agent-owned: 2)
+✅ Git clean enough
 ## EDrive
 ✅ EDrive mounted
 ## Railway
@@ -65,10 +56,10 @@ Total uncommitted: 20 (agent-owned: 7)
 
 ## Endpoint
 - Base: https://api-production-86f5.up.railway.app/api/v1/memu
-✅ Health endpoint OK (http=200, latency=166ms)
-- Latency samples(ms): 150 199 152 166 167
-- p95 latency(ms): 199
-✅ memU latency within target (<250ms median+p95): median=166ms, p95=199ms
+✅ Health endpoint OK (http=200, latency=179ms)
+- Latency samples(ms): 142 182 150 179 182
+- p95 latency(ms): 182
+✅ memU latency within target (<250ms median+p95): median=179ms, p95=182ms
 ## Auth Contract
 ✅ Search endpoint enforces auth (http=401)
 ✅ Search-text endpoint enforces auth (http=401)
