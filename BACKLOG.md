@@ -326,3 +326,24 @@
   - Owner: Winnie
   - Next Action: Evaluate each app section to ensure it provides massive utility for contractors setting up jobs. Inject "10X design flair" into the UI (especially the 3D rendering viewer).
   - Status: QUEUED
+
+## [MARCH 2026] System Master Plan Execution
+*These tasks were generated via multi-expert system review on 2026-03-01 to push toward the $5k/mo revenue goal and multi-gateway stability.*
+
+### Sprint 1: Revenue & API Quota (P0)
+- [ ] **Rosie**: Implement `AUTO_SEND_LIMIT=10` in `run_followups.py` to bypass the 12-day human approval stall.
+- [ ] **Macklemore**: Update all basic system/health cron jobs to use `perplexity/sonar` ($1/M) or local Ollama to stop OpenAI 429 quota exhaustion.
+
+### Sprint 2: Memory & State Foundation (P1)
+- [ ] **Lenny**: Build `DELETE /api/v1/memu/dedupe` endpoint and run script to clear the 50+ duplicate entries in memU.
+- [ ] **Macklemore**: Implement NATS KV "Lane Locks" so multi-gateway crons don't execute duplicate payloads simultaneously.
+- [ ] **Macklemore**: Deploy minimal Temporal workflow wrapper around memU read/appends.
+
+### Sprint 3: Deep Research & Advanced UX (P1)
+- [ ] **Rosie**: Integrate `openrouter-sonar` (`--deep` flag) into prospect qualification pipeline.
+- [ ] **Winnie**: Build a "live demo sandbox" on the JiraFlow landing page using Generative UI (GenUI) / React Server Components.
+
+### Ongoing System Hardening (P2)
+- [ ] **Lenny**: Build a local `.env` vault manager for OpenClaw to prevent CLI arg secret leaks.
+- [ ] **Macklemore**: Build a daily token/cost aggregator that trips a circuit breaker if the daily budget is exceeded.
+- [ ] **Rosie/Lenny**: Implement Phase 4 Memory (Trajectory Scoring) - weight memories by historical task success rate.
