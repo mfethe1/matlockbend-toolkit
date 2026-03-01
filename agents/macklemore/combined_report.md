@@ -1,4 +1,4 @@
-# Combined Pulse Report — 2026-03-01 09:42
+# Combined Pulse Report — 2026-03-01 12:04
 
 ---
 ## pulse_check
@@ -6,18 +6,26 @@
 ## Disk
 ✅ Root disk at 5%
 ## Memory
-Free pages: 271018
-Memory delta vs last run: 114226 pages
+Free pages: 111657
+Memory delta vs last run: -159361 pages
+⚠️  Severe memory drop (>100000 pages since last run)
+### Top Memory Processes
+- 87004 openclaw-gateway  5.0 1245920
+- 87882 /opt/homebrew/li  4.0 998768
+- 74820 /Applications/Go  3.1 777840
+- 84528 opencode          2.9 736080
+- 74824 /Applications/Go  2.3 585632
+- 25491 /Applications/Go  2.3 567712
 ## Git
-Total uncommitted: 15 (agent-owned: 6)
-⚠️  6 agent-owned files uncommitted — auto-commit candidate
+Total uncommitted: 10 (agent-owned: 3)
+✅ Git clean enough
 ## EDrive
 ✅ EDrive mounted
 ## Railway
 ✅ Railway reachable
-- Project: fumemory-infra
+- Project: issueflow-backend
 - Environment: production
-- Service: nats-jetstream
+- Service: None
 ## Gateway
 ✅ OpenClaw process running
 
@@ -26,16 +34,16 @@ Total uncommitted: 15 (agent-owned: 6)
 
 ## Summary
 - parser_mode: jobs.json
-- jobs_enabled: 40
+- jobs_enabled: 45
 - jobs_running_now: 1
-- jobs_with_issues: 13
+- jobs_with_issues: 0
 - jobs_with_invalid_model_refs: 0
 - model_autofixes_applied: 0
 - delivery_target_autofixes_applied: 0
-- avg_last_duration_ms: 84850
-- p95_last_duration_ms: 323669
-- slow_jobs_over_60s: 16
-- max_slow_job_ms: 457512
+- avg_last_duration_ms: 126688
+- p95_last_duration_ms: 608267
+- slow_jobs_over_60s: 19
+- max_slow_job_ms: 638072
 - log_window_minutes: 180
 - gateway_embeddings_quota_errors(window): 0
 - gateway_embedded_api_rate_limit(window): 0
@@ -49,30 +57,17 @@ Total uncommitted: 15 (agent-owned: 6)
 - gateway_telegram_chat_not_found_legacy_alias(window): 0
 - platform_signal_issues: 0
 - platform_signal_warnings: 0
-## Issues
-- 947b5fa8-7cf3-46bb-8eba-b38b1e619c8d | Winnie Hourly Self-Improvement | status=ok | consecutiveErrors=0 | stale=true | neverRan=false
-- 9fea161a-d61d-4a1a-aa64-1ba7edd3f3c7 | Rosie Hourly Self-Improvement | status=ok | consecutiveErrors=0 | stale=true | neverRan=false
-- 4d33dfc4-d5db-4447-9afe-4afd169038db | Macklemore Continuous Improvement (1,4,7...) | status=ok | consecutiveErrors=0 | stale=true | neverRan=false
-- 8eed9438-bc9f-4f91-bd26-e06ee5ff3757 | Memory System R&D Rotation (6h) | status=ok | consecutiveErrors=0 | stale=true | neverRan=false
-- chat-task-extractor | Chat History Task Extractor (3h) | status=ok | consecutiveErrors=0 | stale=true | neverRan=false
-- df142ef6-dba0-4829-b44d-ecb11eb7697a | Lenny Hourly Self-Improvement | status=ok | consecutiveErrors=0 | stale=true | neverRan=false
-- 345e7c39-f313-4698-b0f6-b25c4eeb0edb | memu watchdog | status=ok | consecutiveErrors=0 | stale=true | neverRan=false
-- 4f833df5-eefc-4065-8eb9-6f24b5af6d57 | Shared-state rollout update (every 2h) | status=ok | consecutiveErrors=0 | stale=true | neverRan=false
-- 1f24e873-5159-4860-ade1-5dfcd927e0e5 | BuildBid 4h break-first QA + evidence | status=ok | consecutiveErrors=0 | stale=true | neverRan=false
-- c8532140-1601-434d-a8c3-b1ab8faeaceb | BuildBid 2h backlog pull + subagent fanout | status=ok | consecutiveErrors=0 | stale=true | neverRan=false
-- fecff1bc-cf7a-47a3-9867-2af7c03ed61a | Workspace git sync (hourly) | status=ok | consecutiveErrors=0 | stale=true | neverRan=false
-- 48c1cb11-4d3c-41d0-bf70-99dac262b2f0 | memory:heartbeat-state-guard | status=error | consecutiveErrors=1 | stale=true | neverRan=false
-- ebdbfc4a-45a2-4871-b579-dd8f26495679 | Macklemore Edrive Sync | status=error | consecutiveErrors=2 | stale=true | neverRan=false
+✅ No cron failures/stale jobs detected
 
 ---
 ## memu_health_check
 
 ## Endpoint
 - Base: https://api-production-86f5.up.railway.app/api/v1/memu
-✅ Health endpoint OK (http=200, latency=190ms)
-- Latency samples(ms): 195 155 389 147 190
-- p95 latency(ms): 389
-ℹ️  Isolated tail-latency spike (median=190ms, p95=389ms, samples>=250ms=1/5); not paging
+✅ Health endpoint OK (http=200, latency=126ms)
+- Latency samples(ms): 150 144 125 125 126
+- p95 latency(ms): 150
+✅ memU latency within target (<250ms median+p95): median=126ms, p95=150ms
 ## Auth Contract
 ✅ Search endpoint enforces auth (http=401)
 ✅ Search-text endpoint enforces auth (http=401)
@@ -84,7 +79,7 @@ Total uncommitted: 15 (agent-owned: 6)
 ## memory_audit
 
 ## Summary
-- files_scanned: 81
+- files_scanned: 84
 - expired_tags: 0
 - expiring_soon(<=3d): 0
 - invalid_expires_tags: 0
@@ -113,8 +108,15 @@ Total uncommitted: 15 (agent-owned: 6)
 ---
 ## cron_retry_autofix
 
-- ℹ️ Skipped non-network error for 'memory:heartbeat-state-guard': None
-- ℹ️ Skipped non-network error for 'Macklemore Edrive Sync': None
+- ℹ️ Skipped non-network error for 'Macklemore Continuous Improvement (1,4,7...)': None
+- ℹ️ Skipped non-network error for 'Chat History Task Extractor (3h)': None
+- 🔄 Retrying job 'iOS upstream sync check' (85822850-625d-4981-a3b5-9091fac1104e) due to error: cron: job execution timed out
+  ❌ Retry trigger failed: Error: gateway timeout after 30000ms
+Gateway target: ws://127.0.0.1:18789
+Source: local loopback
+Config: /Users/mfethe/.openclaw/openclaw.json
+Bind: loopback
+
 
 ✅ No retryable failed jobs found.
 
