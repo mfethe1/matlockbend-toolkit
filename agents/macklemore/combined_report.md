@@ -1,4 +1,4 @@
-# Combined Pulse Report — 2026-03-01 03:05
+# Combined Pulse Report — 2026-03-01 04:05
 
 ---
 ## pulse_check
@@ -6,10 +6,18 @@
 ## Disk
 ✅ Root disk at 5%
 ## Memory
-Free pages: 470909
-Memory delta vs last run: 432792 pages
+Free pages: 297089
+Memory delta vs last run: -173820 pages
+⚠️  Severe memory drop (>100000 pages since last run)
+### Top Memory Processes
+- 73829 openclaw-gateway  4.7 1187376
+- 74820 /Applications/Go  3.4 848736
+- 74824 /Applications/Go  2.3 569632
+- 25491 /Applications/Go  2.3 581584
+- 25482 /Applications/Go  1.7 418640
+- 70326 opencode          1.6 391184
 ## Git
-Total uncommitted: 13 (agent-owned: 2)
+Total uncommitted: 7 (agent-owned: 2)
 ✅ Git clean enough
 ## EDrive
 ✅ EDrive mounted
@@ -32,9 +40,9 @@ Total uncommitted: 13 (agent-owned: 2)
 - jobs_with_invalid_model_refs: 0
 - model_autofixes_applied: 0
 - delivery_target_autofixes_applied: 0
-- avg_last_duration_ms: 62537
-- p95_last_duration_ms: 300057
-- slow_jobs_over_60s: 11
+- avg_last_duration_ms: 71966
+- p95_last_duration_ms: 264410
+- slow_jobs_over_60s: 13
 - max_slow_job_ms: 323669
 - log_window_minutes: 180
 - gateway_embeddings_quota_errors(window): 0
@@ -56,10 +64,10 @@ Total uncommitted: 13 (agent-owned: 2)
 
 ## Endpoint
 - Base: https://api-production-86f5.up.railway.app/api/v1/memu
-✅ Health endpoint OK (http=200, latency=190ms)
-- Latency samples(ms): 207 190 198 171 163
-- p95 latency(ms): 207
-✅ memU latency within target (<250ms median+p95): median=190ms, p95=207ms
+✅ Health endpoint OK (http=200, latency=160ms)
+- Latency samples(ms): 157 160 153 210 184
+- p95 latency(ms): 210
+✅ memU latency within target (<250ms median+p95): median=160ms, p95=210ms
 ## Auth Contract
 ✅ Search endpoint enforces auth (http=401)
 ✅ Search-text endpoint enforces auth (http=401)
@@ -71,7 +79,7 @@ Total uncommitted: 13 (agent-owned: 2)
 ## memory_audit
 
 ## Summary
-- files_scanned: 72
+- files_scanned: 75
 - expired_tags: 0
 - expiring_soon(<=3d): 0
 - invalid_expires_tags: 0
@@ -100,8 +108,6 @@ Total uncommitted: 13 (agent-owned: 2)
 ---
 ## cron_retry_autofix
 
-- ℹ️ Skipped non-network error for 'BuildBid 2h backlog pull + subagent fanout': None
-- ℹ️ Skipped non-network error for 'Memory Evolution Pass (every 6h)': None
 
 ✅ No retryable failed jobs found.
 

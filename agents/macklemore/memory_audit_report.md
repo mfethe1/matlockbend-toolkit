@@ -1,7 +1,7 @@
-# Memory Audit — 2026-03-01 03:06
+# Memory Audit — 2026-03-01 04:05
 
 ## Summary
-- files_scanned: 72
+- files_scanned: 75
 - expired_tags: 0
 - expiring_soon(<=3d): 0
 - invalid_expires_tags: 0
