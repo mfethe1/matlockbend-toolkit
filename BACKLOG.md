@@ -21,9 +21,9 @@
 - **Breakpoint Discovery (security audit):**
   - SEC-001 (admin/upload-metrics): ✅ FIXED — `requireAuth()` present
   - SEC-002 (uploads): ✅ FIXED — `getUser()` + 401
-  - SEC-003 (webhook HMAC): 🟡 IN_PROGRESS (Sub-agent active) — Implementing HMAC signature verification on `/api/co-factory/webhook`
-  - SEC-004 (init leaks DB): 🔴 STILL OPEN — no auth on `/api/init`
-  - SEC-005 (agent auth optional): 🔴 STILL OPEN — `/* auth optional */`
+  - SEC-003 (webhook HMAC): ✅ DONE — HMAC-SHA256 signature verification on `/api/co-factory/webhook` (verified in place)
+  - SEC-004 (init leaks DB): ✅ FIXED (2026-02-28 18:38 ET) — Added `requireInternalSecret()` guard; GET+POST now return 401 without `x-internal-secret` header. Build+532 tests PASS. Committed: 98d69c5
+  - SEC-005 (agent auth optional): ✅ FIXED (2026-02-28 18:38 ET) — Replaced `userId = "demo-user"` fallback with 401 return. Build+532 tests PASS. Committed: 98d69c5
 - **Build:** PASS (exit 0, all routes compiled)
 - **Tests:** 54 files, 506 passed, 31 skipped, 0 failed (3.71s)
 - **Security tests:** 9 passed, 11 skipped (RLS needs live DB)
@@ -227,8 +227,8 @@
 | H21 | BuildBid: Procore two-way sync productionization | Mack | IN_PROGRESS (Sub-agent active) | implement pull of RFIs/submittals/changes with reconcile into estimate state |
 | H22 | BuildBid: Secure agent dispensing controls | Mack | IN_PROGRESS | enforce tenant-scoped creds + lane locks + audit trail + kill-switch + TTL container controls |
 | H23 | BuildBid: World-model data path hardening | Winnie | IN_PROGRESS | complete lot/utility extraction + georeferencing to non-demo reliability |
-| H24 | BuildBid: Change-order diff engine | Rosie | IN_PROGRESS (Sub-agent active) | build revision detection + pricing delta engine from revised drawings |
-| H25 | BuildBid: 4h pressure-test automation artifacts | Lenny | IN_PROGRESS | enforce PASS/FAIL artifact logging to memU + auto-ticketing in backlog |
+| H24 | BuildBid: Change-order diff engine | Rosie | IN_PROGRESS (Sub-agent active 2026-02-28 18:40) | diffEstimates() lib + tests — sub-agent running |
+| H25 | BuildBid: 4h pressure-test automation artifacts | Lenny | IN_PROGRESS (Sub-agent active 2026-02-28 18:40) | pressure-test-artifact.ts script + schema tests — sub-agent running |
 | H10a | BuildBid: Regression/Test Gate Discipline | Lenny | IN_PROGRESS | Enforce unit + integration + periodic E2E on each feature change; capture evidence in status/memory before handoff. |
 | IF1 | IssueFlow: 5-min first-run onboarding flow | Mack + Winnie | READY | Build minimal onboarding checklist + seeded sample project + default config bootstrap. |
 | IF2 | IssueFlow: Core UX reliability hardening | Rosie | READY | Identify top 5 new-user drop-off points and add explicit error states with guided recovery. |

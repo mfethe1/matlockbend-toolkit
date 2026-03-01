@@ -1,13 +1,12 @@
 {
   "lane": "rosie",
-  "status": "active",
-  "lastUpdated": "2026-02-28T12:44:00-05:00",
-  "currentTask": "H20",
-  "description": "Email Ingestion + Quote Parsing Loop",
+  "status": "completed",
+  "lastUpdated": "2026-02-28T18:45:00-05:00",
+  "currentTask": "H24",
+  "description": "Change-order diff engine — build revision detection + pricing delta engine",
   "deliverables": [
-    "webhook/parser for email quotes",
-    "leveling table extraction",
-    "leveling table UI"
+    "src/lib/change-order-diff.ts",
+    "tests/unit/change-order-diff.test.ts"
   ],
   "host": "Harrison’s Mac mini (macOS)",
   "pulse_slot": ":30",
