@@ -13,3 +13,4 @@ jira_agent_local/
 projects/bidcraft/
 backups/
 backups/
+node_modules/

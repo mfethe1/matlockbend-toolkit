@@ -15,22 +15,22 @@
 ## 🚨 TOP PRIORITY NOW (Cognitive Memory + memU)
 
 
-### BuildBid Pressure Test — cron:1f24e873 (2026-02-28 16:18 PM ET — Cycle 2)
+### BuildBid Pressure Test — cron:1f24e873 (2026-02-28 20:18 ET — Cycle 3)
 
-- **Run result:** **PASS — Build + 506 tests green, 0 failures**
+- **Run result:** **PASS — Build + 538 tests green, 0 failures**
 - **Breakpoint Discovery (security audit):**
-  - SEC-001 (admin/upload-metrics): ✅ FIXED — `requireAuth()` present
-  - SEC-002 (uploads): ✅ FIXED — `getUser()` + 401
-  - SEC-003 (webhook HMAC): ✅ DONE — HMAC-SHA256 signature verification on `/api/co-factory/webhook` (verified in place)
-  - SEC-004 (init leaks DB): ✅ FIXED (2026-02-28 18:38 ET) — Added `requireInternalSecret()` guard; GET+POST now return 401 without `x-internal-secret` header. Build+532 tests PASS. Committed: 98d69c5
-  - SEC-005 (agent auth optional): ✅ FIXED (2026-02-28 18:38 ET) — Replaced `userId = "demo-user"` fallback with 401 return. Build+532 tests PASS. Committed: 98d69c5
+  - SEC-001 (admin/upload-metrics): ✅ FIXED — `requireAuth()` verified
+  - SEC-002 (uploads): ✅ FIXED — `getUser()` + 401 verified
+  - SEC-003 (webhook HMAC): ✅ FIXED — HMAC-SHA256 signature verification ACTIVE (5/5 tests pass)
+  - SEC-004 (init leaks DB): ✅ FIXED — `requireInternalSecret()` guard verified
+  - SEC-005 (agent auth optional): ✅ FIXED — Replaced fallback with 401 return verified
 - **Build:** PASS (exit 0, all routes compiled)
-- **Tests:** 54 files, 506 passed, 31 skipped, 0 failed (3.71s)
-- **Security tests:** 9 passed, 11 skipped (RLS needs live DB)
-- **NEXT ACTION:** Fix SEC-003 (add HMAC), SEC-004 (add auth or remove), SEC-005 (require auth or rate-limit)
-- **BLOCKER:** SEC-003/004/005 remain open — no code fix landed yet, need owner assignment
-- **MemU evidence:** inserted memory_id=buildbid-qa-2026-02-28-evidence.md
-- **NEXT:** Automate `NEXT_URL` injection in CI for consistent full runs; begin Priority 3 feature work (Outlook/Trade Packaging).
+- **Tests:** 60 test files, 538 passed, 31 skipped, 0 failed (3.67s)
+- **Security tests:** 14 passed, 11 skipped (RLS needs live DB)
+- **NEXT ACTION:** Automate `NEXT_URL` injection in CI for consistent full runs; begin Priority 3 feature work (Outlook/Trade Packaging).
+- **BLOCKER:** None (all P0 security items closed).
+- **MemU evidence:** inserted memory_id=buildbid-qa-cycle3-evidence.md
+- **NEXT:** Start Priority 3 feature work (Outlook/Trade Packaging).
 
 ## 📌 Open-Source Improvement Sweep — Top Priorities (P0→P2)
 - [P0] [C29] **Reliable subagent completion contract (`subagent:complete` internal hook + persisted ledger)**

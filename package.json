@@ -4,6 +4,11 @@
     "playwright": "^1.58.2"
   },
   "dependencies": {
+    "@google-analytics/data": "^5.2.1",
+    "@googleapis/indexing": "^6.0.1",
+    "@googleapis/searchconsole": "^6.0.1",
+    "dotenv": "^17.3.1",
+    "googleapis": "^171.4.0",
     "ws": "^8.19.0"
   }
 }
