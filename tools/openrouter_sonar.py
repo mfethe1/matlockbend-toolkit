@@ -3,6 +3,7 @@ import sys
 import json
 import urllib.request
 import urllib.error
+import argparse
 
 def get_api_key():
     # Try env var
@@ -15,11 +16,10 @@ def get_api_key():
             return f.read().strip()
     return None
 
-def search(query, model="perplexity/sonar-pro"):
+def search(query, model):
     api_key = get_api_key()
     if not api_key:
         print("Error: OPENROUTER_API_KEY not found in env or ~/.openclaw/secrets/openrouter_api_key", file=sys.stderr)
-        print("To fix: echo 'your-key' > ~/.openclaw/secrets/openrouter_api_key", file=sys.stderr)
         sys.exit(1)
 
     url = "https://openrouter.ai/api/v1/chat/completions"
@@ -29,12 +29,6 @@ def search(query, model="perplexity/sonar-pro"):
         "HTTP-Referer": "https://github.com/openclaw",
         "X-Title": "OpenClaw Team"
     }
-    
-    # Map friendly names to actual OpenRouter model strings if needed
-    if model == "sonar-pro":
-        model = "perplexity/sonar-pro"
-    elif model == "sonar-deep":
-        model = "perplexity/sonar-reasoning"
     
     data = {
         "model": model,
@@ -50,18 +44,32 @@ def search(query, model="perplexity/sonar-pro"):
             content = result['choices'][0]['message']['content']
             print("\n" + content)
     except urllib.error.HTTPError as e:
-        print(f"HTTP Error {e.code}: {e.read().decode('utf-8')}", file=sys.stderr)
+        err_msg = e.read().decode('utf-8')
+        print(f"HTTP Error {e.code}: {err_msg}", file=sys.stderr)
+        try:
+            err_data = json.loads(err_msg)
+            print(json.dumps(err_data, indent=2), file=sys.stderr)
+        except Exception:
+            pass
         sys.exit(1)
     except Exception as e:
         print(f"Error: {str(e)}", file=sys.stderr)
         sys.exit(1)
 
 if __name__ == "__main__":
-    if len(sys.argv) < 2:
-        print("Usage: python3 openrouter_sonar.py \"<query>\" [model]")
-        print("Available models: perplexity/sonar-pro (default), perplexity/sonar-reasoning, etc.")
-        sys.exit(1)
+    parser = argparse.ArgumentParser(description="Query Perplexity Sonar models via OpenRouter.")
     
-    query = sys.argv[1]
-    model = sys.argv[2] if len(sys.argv) > 2 else "perplexity/sonar-pro"
-    search(query, model)
+    # Flags for models
+    group = parser.add_mutually_exclusive_group()
+    group.add_argument("--reasoning", action="store_const", dest="model", const="perplexity/sonar-reasoning-pro", help="Coding + examples (Chain-of-Thought)")
+    group.add_argument("--pro", action="store_const", dest="model", const="perplexity/sonar-pro", help="In-between (detailed research with citations)")
+    group.add_argument("--pro-search", action="store_const", dest="model", const="perplexity/sonar-pro-search", help="Agentic multi-step search")
+    group.add_argument("--deep", action="store_const", dest="model", const="perplexity/sonar-deep-research", help="Deep research synthesis across many sources")
+    
+    parser.add_argument("query", help="The search query")
+    
+    # Default model
+    parser.set_defaults(model="perplexity/sonar")
+    
+    args = parser.parse_args()
+    search(args.query, args.model)
