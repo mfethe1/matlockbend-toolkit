@@ -1,5 +1,5 @@
 # BACKLOG.md — Agent Coordination
-**Last Updated:** 2026-03-01 10:48 ET by Macklemore (BuildBid 2h backlog pull + subagent fanout — 3 new agents spawned)
+**Last Updated:** 2026-03-01 13:08 ET by Macklemore (BuildBid 2h backlog pull + subagent fanout — 2 new agents spawned: bb-test-fix + bb-h28-envfix)
 **BB-PM-4:** ✅ DONE — `/Users/mfethe/openclaw-shared/workspace/memory/bb-pm-4-impl-specs-2026-03-01.md` (1420 lines, 49KB — 7 feature areas, full SQL/TypeScript/API specs, sprint plan, release gate)
 **Lane-Lock:** JiraFlow + BuildBid ONLY. FermWare/NexusOS/OptionsFlow are PARKED.
 
@@ -23,8 +23,8 @@
   - SEC-006 (unauth api breakpoints): ❌ FAILED — 4 endpoints (`/api/bids` GET/POST, `/api/bid-outcome`, `/api/uploads`) threw `Error: cookies was called outside a request scope` in tests.
 - **Build:** Success (ran concurrently with vitest)
 - **Tests:** 64 test files, 554 passed, 31 skipped, 4 failed (3.31s)
-- **NEXT ACTION:** Fix mock context for Next.js `cookies()` in Vitest or restructure Supabase server client instantiation to pass the unauth test suite.
-- **BLOCKER:** Feature work is blocked until these 4 auth smoke tests are green.
+- **NEXT ACTION:** Sub-agent `bb-test-fix` spawned 2026-03-01 13:07 to fix `cookies()` mock + reinstall node_modules + run full suite.
+- **BLOCKER:** Feature work is blocked until these 4 auth smoke tests are green. Fix IN_PROGRESS.
 - **MemU evidence:** inserted memory_id=buildbid-qa-cycle4-evidence.md
 - **NEXT:** Fix test harness/Next.js dynamic context bug for auth routes.
 
@@ -239,7 +239,7 @@
 | H6 | iOS Node TestFlight build | Mack | PENDING | Check openclaw-ios upstream; build + submit |
 | H26 | Cron Reliability Fix (Telegram targets + Stale Hashes) | Mack | IN_PROGRESS | Implement durable target resolution and prune stale module hashes |
 | H27 | Code Quality Gate (Procore/Outlook wiring) | Mack | IN_PROGRESS (Sub-agent active 2026-03-01 00:35) | Sub-agent verifying connector wiring + adding /api/connectors/status route |
-| H28 | Test Env Fix (DB/Secrets) | Lenny | IN_PROGRESS (Sub-agent active 2026-03-01 00:35) | Sub-agent diagnosing skipped tests, checking .env.test, fixing DB init |
+| H28 | Test Env Fix (DB/Secrets) | Lenny | IN_PROGRESS (Sub-agent active 2026-03-01 13:07 — bb-h28-envfix) | Sub-agent diagnosing skipped tests, checking .env.test, fixing DB init + BB-PM4 gap analysis |
 | H29 | Shared State Update (Force Refresh) | Rosie/Mack | ✅ DONE (shared-state refreshed 2026-03-01 04:35) | shared-state-snapshot-2026-03-01.json written; local mirror updated |
 
 ---

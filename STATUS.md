@@ -1,6 +1,6 @@
 # STATUS.md (Bulletin Board)
 
-**Last updated:** 2026-02-14
+**Last updated:** 2026-03-01
 
 ## Purpose
 Single source-of-truth bulletin board. Write updates here first, then (only if needed) ping other agents to read this file.
@@ -25,6 +25,10 @@ Single source-of-truth bulletin board. Write updates here first, then (only if n
 - **Outreach:** Verified **3/10 sent** (send log), not 10/10.
 - **Trading:** Schwab token auto-refresh has been repeatedly **SUCCESS** (multiple cycles observed).
 - **Stop-loss noise:** 91337M104 stop-loss triggers are numerically correct but operationally **back-office-only**.
+
+## BuildBid 3D Rendering Pipeline Update (2026-03-01)
+- [x] Researched `web-ifc-three` parsing in Next.js App Router for the BuildBid 3D rendering pipeline.
+- [x] Drafted technical implementation spec for contextual trade highlighting and dynamic model loading (`memory/buildbid-3d-dynamic-loading-spec.md`).
 
 ## Pending (do not execute without GO)
 - Resume remaining 7 outreach sends.

@@ -90,7 +90,7 @@ def main():
     post_url = f"{API_BASE}/memories"
     status, lat, err, resp = check_endpoint(post_url, method="POST", payload=add_payload, headers=headers)
     
-    if status == 404: # Fallback to /add
+    if status in [404, 405]: # Fallback to /add
         post_url = f"{API_BASE}/add"
         status, lat, err, resp = check_endpoint(post_url, method="POST", payload=add_payload, headers=headers)
     
