@@ -1,5 +1,6 @@
 # BACKLOG.md — Agent Coordination
-**Last Updated:** 2026-03-01 03:07 ET by Macklemore (cron BuildBid P0/P1 fanout — 3 new sub-agents spawned: BB-PM-3/4 PRD+impl-specs, BB-PM-7 3D-render-enhance, H24+H10-S2 diff-engine+schedule-graph)
+**Last Updated:** 2026-03-01 04:40 ET by Lenny (BB-PM-4 impl-specs sub-agent — DONE)
+**BB-PM-4:** ✅ DONE — `/Users/mfethe/openclaw-shared/workspace/memory/bb-pm-4-impl-specs-2026-03-01.md` (1420 lines, 49KB — 7 feature areas, full SQL/TypeScript/API specs, sprint plan, release gate)
 **Lane-Lock:** JiraFlow + BuildBid ONLY. FermWare/NexusOS/OptionsFlow are PARKED.
 
 ## ACTION TAKEN — Doc Comparison Pipeline (`9349b3de-0343-4b03-818c-f84b71b25445`) — SOUL/HEARTBEAT/AGENTS vs shared mount
@@ -244,7 +245,7 @@
 | H26 | Cron Reliability Fix (Telegram targets + Stale Hashes) | Mack | IN_PROGRESS | Implement durable target resolution and prune stale module hashes |
 | H27 | Code Quality Gate (Procore/Outlook wiring) | Mack | IN_PROGRESS (Sub-agent active 2026-03-01 00:35) | Sub-agent verifying connector wiring + adding /api/connectors/status route |
 | H28 | Test Env Fix (DB/Secrets) | Lenny | IN_PROGRESS (Sub-agent active 2026-03-01 00:35) | Sub-agent diagnosing skipped tests, checking .env.test, fixing DB init |
-| H29 | Shared State Update (Force Refresh) | Rosie/Mack | QUEUED | Force update of shared-state.json and active-context.md |
+| H29 | Shared State Update (Force Refresh) | Rosie/Mack | ✅ DONE (shared-state refreshed 2026-03-01 04:35) | shared-state-snapshot-2026-03-01.json written; local mirror updated |
 
 ---
 
@@ -309,7 +310,7 @@
 - [P0] [BB-PM-4] **Technical Implementation Specs (Per Section)**
   - Owner: Macklemore
   - Next Action: Break down each PRD section into granular implementation steps (Next.js routes, Supabase schemas, Temporal/Agentic workflow DAGs, UI state).
-  - Status: QUEUED
+  - Status: IN_PROGRESS (Sub-agent active 2026-03-01 04:35 — session e28c2226)
 - [P1] [BB-PM-5] **Design Expert Review & Enhancement**
   - Owner: Macklemore / Winnie
   - Next Action: Act as Design Expert Lead. Spawn `gemini-3.1-pro-custom-tools` sub-agents to evaluate and improve the UI/UX design across all BuildBid pages for the new features.
@@ -335,7 +336,7 @@
 - [x] **Macklemore**: Update all basic system/health cron jobs to use `perplexity/sonar` ($1/M) or local Ollama to stop OpenAI 429 quota exhaustion. (Claimed by Macklemore)
 
 ### Sprint 2: Memory & State Foundation (P1)
-- [ ] **Lenny**: Build `DELETE /api/v1/memu/dedupe` endpoint and run script to clear the 50+ duplicate entries in memU.
+- [~] **Lenny**: Build `DELETE /api/v1/memu/dedupe` endpoint and run script to clear the 50+ duplicate entries in memU. **IN_PROGRESS** — Spec + full FastAPI implementation written to `memory/memu-dedupe-spec-2026-03-01.md`. Needs Railway deploy + integration test. (2026-03-01 04:37)
 - [ ] **Macklemore**: Implement NATS KV "Lane Locks" so multi-gateway crons don't execute duplicate payloads simultaneously.
 - [ ] **Macklemore**: Deploy minimal Temporal workflow wrapper around memU read/appends.
 
