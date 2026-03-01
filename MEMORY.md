@@ -223,4 +223,4 @@
 - **JiraFlow Batch 3 outreach** — needs Michael or Mack to send manually
 - **Edrive CIFS mount** — fragile; Windows desktop must be on; local fallback at `~/agent_coordination/`
 - **Brave Search API** — token invalid since 2026-02-14
-- **OpenAI Embedding Quota** — exhausted as of 2026-03-01; `memory_search` unavailable until quota is topped up or provider is switched. Fallback: direct file reads (`memory/YYYY-MM-DD.md`, `MEMORY.md`).
+- **OpenAI Embedding Quota** — exhausted as of 2026-03-01; confirmed still down 2026-03-01 18:03 ET. `memory_search` unavailable until quota is topped up or provider is switched. Fallback: direct file reads (`memory/YYYY-MM-DD.md`, `MEMORY.md`).
