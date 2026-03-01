@@ -16,22 +16,17 @@
 ## 🚨 TOP PRIORITY NOW (Cognitive Memory + memU)
 
 
-### BuildBid Pressure Test — cron:1f24e873 (2026-02-28 20:18 ET — Cycle 3)
+### BuildBid Pressure Test — cron:1f24e873 (2026-03-01 12:15 ET — Cycle 4)
 
-- **Run result:** **PASS — Build + 538 tests green, 0 failures**
+- **Run result:** **FAIL — Build + 589 tests run, 4 failures**
 - **Breakpoint Discovery (security audit):**
-  - SEC-001 (admin/upload-metrics): ✅ FIXED — `requireAuth()` verified
-  - SEC-002 (uploads): ✅ FIXED — `getUser()` + 401 verified
-  - SEC-003 (webhook HMAC): ✅ FIXED — HMAC-SHA256 signature verification ACTIVE (5/5 tests pass)
-  - SEC-004 (init leaks DB): ✅ FIXED — `requireInternalSecret()` guard verified
-  - SEC-005 (agent auth optional): ✅ FIXED — Replaced fallback with 401 return verified
-- **Build:** PASS (exit 0, all routes compiled)
-- **Tests:** 60 test files, 538 passed, 31 skipped, 0 failed (3.67s)
-- **Security tests:** 14 passed, 11 skipped (RLS needs live DB)
-- **NEXT ACTION:** Automate `NEXT_URL` injection in CI for consistent full runs; begin Priority 3 feature work (Outlook/Trade Packaging).
-- **BLOCKER:** None (all P0 security items closed).
-- **MemU evidence:** inserted memory_id=buildbid-qa-cycle3-evidence.md
-- **NEXT:** Start Priority 3 feature work (Outlook/Trade Packaging).
+  - SEC-006 (unauth api breakpoints): ❌ FAILED — 4 endpoints (`/api/bids` GET/POST, `/api/bid-outcome`, `/api/uploads`) threw `Error: cookies was called outside a request scope` in tests.
+- **Build:** Success (ran concurrently with vitest)
+- **Tests:** 64 test files, 554 passed, 31 skipped, 4 failed (3.31s)
+- **NEXT ACTION:** Fix mock context for Next.js `cookies()` in Vitest or restructure Supabase server client instantiation to pass the unauth test suite.
+- **BLOCKER:** Feature work is blocked until these 4 auth smoke tests are green.
+- **MemU evidence:** inserted memory_id=buildbid-qa-cycle4-evidence.md
+- **NEXT:** Fix test harness/Next.js dynamic context bug for auth routes.
 
 ## 📌 Open-Source Improvement Sweep — Top Priorities (P0→P2)
 - [P0] [C29] **Reliable subagent completion contract (`subagent:complete` internal hook + persisted ledger)**
