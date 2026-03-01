@@ -5,3 +5,8 @@
 - **Improved:** Updated `agents/macklemore/scripts/cron_retry_autofix.sh` to retry jobs failing with `FailoverError: ⚠️ API rate limit reached` and `cron: job execution timed out`.
 - **Verified:** Manually ran `memu_watchdog.py` (OK). Ran `cron_retry_autofix.sh` which successfully retried the timed-out `Lenny Hourly Self-Improvement` job (confirmed running).
 - **Status:** All systems green. Rate limit errors should now auto-retry.
+
+## 2026-03-01 12:07 Macklemore Self-Improvement
+- **Fixed:** Hardened cron retry execution path by forcing `openclaw cron run` to use configurable timeout (`CRON_RETRY_TIMEOUT_MS`, default 120000ms) in `cron_retry_debug.py`, eliminating false gateway-timeout retry failures.
+- **Improved:** Upgraded `memu_fusion.py` to production-style resilient hybrid retrieval (rate-limit/5xx retries with backoff + keyword-only fallback on semantic throttling) for better memU recall under pressure.
+- **Verified:** Ran `cron_retry_autofix.sh` and `run_all.sh`; both report clean health/crons and memU healthy.
