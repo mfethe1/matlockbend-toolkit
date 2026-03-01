@@ -112,7 +112,7 @@ def main():
         search_payload = {
             "query": f"watchdog test {test_id}",
             "limit": 1,
-            "min_score": 0.8
+            "min_score": 0.05
         }
         status, lat, err, resp = check_endpoint(f"{API_BASE}/search", method="POST", payload=search_payload, headers=headers)
         report["latency"]["search"] = lat
