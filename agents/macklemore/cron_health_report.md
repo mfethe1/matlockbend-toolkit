@@ -1,21 +1,21 @@
-# Cron Health Check — 2026-02-28 19:04
+# Cron Health Check — 2026-02-28 21:05
 
 ## Summary
 - parser_mode: jobs.json
-- jobs_enabled: 41
+- jobs_enabled: 40
 - jobs_running_now: 1
 - jobs_with_issues: 0
 - jobs_with_invalid_model_refs: 0
 - model_autofixes_applied: 0
 - delivery_target_autofixes_applied: 0
-- avg_last_duration_ms: 103450
-- p95_last_duration_ms: 635090
+- avg_last_duration_ms: 102652
+- p95_last_duration_ms: 323669
 - slow_jobs_over_60s: 15
-- max_slow_job_ms: 713784
+- max_slow_job_ms: 611599
 - log_window_minutes: 180
 - gateway_embeddings_quota_errors(window): 0
-- gateway_embedded_api_rate_limit(window): 0
-- gateway_embedded_api_rate_limit_unique_minutes(window): 0
+- gateway_embedded_api_rate_limit(window): 1
+- gateway_embedded_api_rate_limit_unique_minutes(window): 1
 - node_gateway_etimedout(window): 0
 - node_module_missing_ignore(window): 0
 - node_module_missing_ignore_recovered_now: false

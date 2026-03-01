@@ -1,4 +1,4 @@
-# Combined Pulse Report — 2026-02-28 19:04
+# Combined Pulse Report — 2026-02-28 21:05
 
 ---
 ## pulse_check
@@ -6,19 +6,20 @@
 ## Disk
 ✅ Root disk at 5%
 ## Memory
-Free pages: 10405
-Memory delta vs last run: -168002 pages
-⚠️  Severe memory drop (>100000 pages since last run)
+Free pages: 3831
+Memory delta vs last run: -6574 pages
+⚠️  Rapid memory decline (>5000 pages since last run, free<30000)
+⚠️  Low free pages (<10000) — memory pressure risk
 ### Top Memory Processes
-- 98585 openclaw-gateway  3.9 984864
-- 74820 /Applications/Go  2.3 588704
-- 74824 /Applications/Go  1.6 413664
--   638 /Applications/Go  1.6 391520
-- 53071 /Applications/Go  1.3 338752
-- 70326 opencode          1.0 259744
+- 87438 openclaw-gateway  5.4 1358192
+- 74820 /Applications/Go  2.8 697040
+- 71319 /System/Library/  2.7 672256
+- 60798 /System/Library/  1.7 427504
+- 74824 /Applications/Go  1.4 350512
+-   638 /Applications/Go  1.4 349120
 ## Git
-Total uncommitted: 12 (agent-owned: 2)
-✅ Git clean enough
+Total uncommitted: 20 (agent-owned: 7)
+⚠️  7 agent-owned files uncommitted — auto-commit candidate
 ## EDrive
 ✅ EDrive mounted
 ## Railway
@@ -34,20 +35,20 @@ Total uncommitted: 12 (agent-owned: 2)
 
 ## Summary
 - parser_mode: jobs.json
-- jobs_enabled: 41
+- jobs_enabled: 40
 - jobs_running_now: 1
 - jobs_with_issues: 0
 - jobs_with_invalid_model_refs: 0
 - model_autofixes_applied: 0
 - delivery_target_autofixes_applied: 0
-- avg_last_duration_ms: 103450
-- p95_last_duration_ms: 635090
+- avg_last_duration_ms: 102652
+- p95_last_duration_ms: 323669
 - slow_jobs_over_60s: 15
-- max_slow_job_ms: 713784
+- max_slow_job_ms: 611599
 - log_window_minutes: 180
 - gateway_embeddings_quota_errors(window): 0
-- gateway_embedded_api_rate_limit(window): 0
-- gateway_embedded_api_rate_limit_unique_minutes(window): 0
+- gateway_embedded_api_rate_limit(window): 1
+- gateway_embedded_api_rate_limit_unique_minutes(window): 1
 - node_gateway_etimedout(window): 0
 - node_module_missing_ignore(window): 0
 - node_module_missing_ignore_recovered_now: false
@@ -64,10 +65,10 @@ Total uncommitted: 12 (agent-owned: 2)
 
 ## Endpoint
 - Base: https://api-production-86f5.up.railway.app/api/v1/memu
-✅ Health endpoint OK (http=200, latency=178ms)
-- Latency samples(ms): 173 372 146 178 178
-- p95 latency(ms): 372
-ℹ️  Isolated tail-latency spike (median=178ms, p95=372ms, samples>=250ms=1/5); not paging
+✅ Health endpoint OK (http=200, latency=166ms)
+- Latency samples(ms): 150 199 152 166 167
+- p95 latency(ms): 199
+✅ memU latency within target (<250ms median+p95): median=166ms, p95=199ms
 ## Auth Contract
 ✅ Search endpoint enforces auth (http=401)
 ✅ Search-text endpoint enforces auth (http=401)
@@ -79,7 +80,7 @@ Total uncommitted: 12 (agent-owned: 2)
 ## memory_audit
 
 ## Summary
-- files_scanned: 60
+- files_scanned: 65
 - expired_tags: 0
 - expiring_soon(<=3d): 0
 - invalid_expires_tags: 0
@@ -108,8 +109,6 @@ Total uncommitted: 12 (agent-owned: 2)
 ---
 ## cron_retry_autofix
 
-- ℹ️ Skipped non-network error for 'Daily Platform Health Review Council': ⚠️ ✍️ Write: `to /Volumes/Edrive/Projects/agent-coordination/self_improvement/learnings/LEARNINGS.md (2098 chars)` failed
-- ℹ️ Skipped non-network error for 'Daily Security Review Council': ⚠️ 📝 Edit: `in /Volumes/Edrive/Projects/agent-coordination/BACKLOG.md (597 chars)` failed
 
 ✅ No retryable failed jobs found.
 
