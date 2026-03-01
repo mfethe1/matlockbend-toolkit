@@ -69,6 +69,7 @@
 		97D8F77E12BC5973BD4E58B8 /* OnboardingStateStoreTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 83A773C285ECFAAF55BD280C /* OnboardingStateStoreTests.swift */; };
 		9C3D038DB4B7D0AD17F71EF9 /* PhotoLibraryService.swift in Sources */ = {isa = PBXBuildFile; fileRef = A4B41E57575001E1496A87BE /* PhotoLibraryService.swift */; };
 		A0FF4D9C5D477CA15E8B3007 /* ScreenController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A49C1EA3F996B94A7D9C60A /* ScreenController.swift */; };
+		AD27E2D87336105718ED1150 /* DeepLinkAgentPromptAlert.swift in Sources */ = {isa = PBXBuildFile; fileRef = E31D8EB5689EFE67BE61E519 /* DeepLinkAgentPromptAlert.swift */; };
 		B0EA470630AA7289DAAC8726 /* NodeDisplayName.swift in Sources */ = {isa = PBXBuildFile; fileRef = 77D6E57FA138039C8328CC46 /* NodeDisplayName.swift */; };
 		B12F6A9B9A2663A6397E54AF /* SwabbleKit in Frameworks */ = {isa = PBXBuildFile; productRef = 52E4632A4CD066D832D555BB /* SwabbleKit */; };
 		B441D9B6946DD60520004AC0 /* CameraControllerErrorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5B15D68F3A35C242B1B83D8D /* CameraControllerErrorTests.swift */; };
@@ -84,6 +85,7 @@
 		D535AE1ACEA5B7E4644686C3 /* GatewayServiceResolver.swift in Sources */ = {isa = PBXBuildFile; fileRef = 45698A14CE12F7A5E5E1782A /* GatewayServiceResolver.swift */; };
 		D68A18A3628702062AFCAEC9 /* GatewayOnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B62FD1C9C1556B06D8764DDF /* GatewayOnboardingView.swift */; };
 		D745460926DA32CCEDB50B3E /* GatewaySetupCode.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9C82699477EE8A53EFE3E5AA /* GatewaySetupCode.swift */; };
+		DAB3E5D86A6CC830C94C1C52 /* DeviceInfoHelper.swift in Sources */ = {isa = PBXBuildFile; fileRef = B8074AFED4FA930DAF579162 /* DeviceInfoHelper.swift */; };
 		DD50405981E31516490D4223 /* OpenClawKit in Frameworks */ = {isa = PBXBuildFile; productRef = A953C69C94AC1357A3BB8887 /* OpenClawKit */; };
 		E7B94AEC57CE8CA525F1B73A /* GatewayDiscoveryDebugLogView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B25057BB2581A2E521581007 /* GatewayDiscoveryDebugLogView.swift */; };
 		E7DF4A8C6DF2C9CC9F46823C /* ContactsService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 62112B40B00518D8A9EB3083 /* ContactsService.swift */; };
@@ -97,6 +99,7 @@
 		F4E2DE4EE362217D9C424D6C /* GatewayTrustPromptAlert.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3A911687790B3E834DBEFA3C /* GatewayTrustPromptAlert.swift */; };
 		F58D1D02DAF9EA0AD3C4A075 /* TCPProbe.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9E512242A9792897BDF078B1 /* TCPProbe.swift */; };
 		F92F906E1F04A7A1E3CA283E /* NotificationService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 88A99672F4F52C3344DDC47B /* NotificationService.swift */; };
+		FEE88E1E6B81D776879535C1 /* NodeAppModel+WatchNotifyNormalization.swift in Sources */ = {isa = PBXBuildFile; fileRef = F15C7E74CA69091E35A9E8E9 /* NodeAppModel+WatchNotifyNormalization.swift */; };
 		FFE235A5FC310E25DF5F7464 /* GatewaySettingsStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6193E8EFC5F646166090C495 /* GatewaySettingsStore.swift */; };
 /* End PBXBuildFile section */
 
@@ -202,6 +205,7 @@
 		B25057BB2581A2E521581007 /* GatewayDiscoveryDebugLogView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GatewayDiscoveryDebugLogView.swift; sourceTree = "<group>"; };
 		B3630E90808235F9F2172F89 /* GatewayEndpointIDTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GatewayEndpointIDTests.swift; sourceTree = "<group>"; };
 		B62FD1C9C1556B06D8764DDF /* GatewayOnboardingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GatewayOnboardingView.swift; sourceTree = "<group>"; };
+		B8074AFED4FA930DAF579162 /* DeviceInfoHelper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeviceInfoHelper.swift; sourceTree = "<group>"; };
 		BD7CA504C6B9EC1BE7CEF283 /* IOSGatewayChatTransportTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IOSGatewayChatTransportTests.swift; sourceTree = "<group>"; };
 		BEEDC8E2B6A2A5D3237ED457 /* NodeCapabilityRouter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NodeCapabilityRouter.swift; sourceTree = "<group>"; };
 		C59E73FCD2ECB1C694D7D42E /* OnboardingWizardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingWizardView.swift; sourceTree = "<group>"; };
@@ -219,11 +223,13 @@
 		DC353FA90D36E815B93E3CD1 /* ScreenRecordService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScreenRecordService.swift; sourceTree = "<group>"; };
 		E13B9349605C2109B8C73256 /* OpenClawShareExtension.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = OpenClawShareExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		E2D3447F7843B988F45BE001 /* TalkModeManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TalkModeManager.swift; sourceTree = "<group>"; };
+		E31D8EB5689EFE67BE61E519 /* DeepLinkAgentPromptAlert.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeepLinkAgentPromptAlert.swift; sourceTree = "<group>"; };
 		E7A719507B2FC47E5BC1259B /* TalkOrbOverlay.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TalkOrbOverlay.swift; sourceTree = "<group>"; };
 		E7B81D03A5028B862214E596 /* CalendarService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalendarService.swift; sourceTree = "<group>"; };
 		E7BA246D1E9685D2F3A94A50 /* NodeAppModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NodeAppModel.swift; sourceTree = "<group>"; };
 		E8955118FAD49429FA4EB8C3 /* RootCanvas.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootCanvas.swift; sourceTree = "<group>"; };
 		ED0B45C70A278F2FF45183F2 /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
+		F15C7E74CA69091E35A9E8E9 /* NodeAppModel+WatchNotifyNormalization.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "NodeAppModel+WatchNotifyNormalization.swift"; sourceTree = "<group>"; };
 		FED9582B0CC81019D29AD4A3 /* QRScannerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QRScannerView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -354,6 +360,7 @@
 			children = (
 				E7BA246D1E9685D2F3A94A50 /* NodeAppModel.swift */,
 				CDD7C8983F430B24F23B2882 /* NodeAppModel+Canvas.swift */,
+				F15C7E74CA69091E35A9E8E9 /* NodeAppModel+WatchNotifyNormalization.swift */,
 			);
 			path = Model;
 			sourceTree = "<group>";
@@ -411,6 +418,7 @@
 		7A37276DA027975D9F92F3FD /* Device */ = {
 			isa = PBXGroup;
 			children = (
+				B8074AFED4FA930DAF579162 /* DeviceInfoHelper.swift */,
 				7E40D94E3DF1C78958C205B8 /* DeviceStatusService.swift */,
 				C88B7D869EC8A0137CFCA69B /* NetworkStatusService.swift */,
 				77D6E57FA138039C8328CC46 /* NodeDisplayName.swift */,
@@ -542,6 +550,7 @@
 		F7989587367BD780448253EB /* Gateway */ = {
 			isa = PBXGroup;
 			children = (
+				E31D8EB5689EFE67BE61E519 /* DeepLinkAgentPromptAlert.swift */,
 				65E1100549671FA580F05B3C /* GatewayConnectConfig.swift */,
 				06BA8387E3B11154A4FC3E88 /* GatewayConnectionController.swift */,
 				88B6A54E2DEADB6734491E46 /* GatewayConnectionIssue.swift */,
@@ -737,6 +746,8 @@
 				7D6573F6C0B3DCA6ACFC7471 /* CameraController.swift in Sources */,
 				6137291CB22131DDB7CF89ED /* ChatSheet.swift in Sources */,
 				E7DF4A8C6DF2C9CC9F46823C /* ContactsService.swift in Sources */,
+				AD27E2D87336105718ED1150 /* DeepLinkAgentPromptAlert.swift in Sources */,
+				DAB3E5D86A6CC830C94C1C52 /* DeviceInfoHelper.swift in Sources */,
 				2879255B6083AEDF76C9BAD3 /* DeviceStatusService.swift in Sources */,
 				38CA2CCD7969E6D5A0E8CE27 /* EventKitAuthorization.swift in Sources */,
 				5487A284BAA8647C37B1E3F1 /* GatewayConnectConfig.swift in Sources */,
@@ -757,6 +768,7 @@
 				8542C0ADD5AA02011B20AABD /* MotionService.swift in Sources */,
 				14BDD6A1FAA4916CD5F5A965 /* NetworkStatusService.swift in Sources */,
 				F4AC813E418DEFE01B01E3E6 /* NodeAppModel+Canvas.swift in Sources */,
+				FEE88E1E6B81D776879535C1 /* NodeAppModel+WatchNotifyNormalization.swift in Sources */,
 				43FB37ED1EACE12D0BA9B4A8 /* NodeAppModel.swift in Sources */,
 				0A5ECCE4602EB21A2A5D837D /* NodeCapabilityRouter.swift in Sources */,
 				B0EA470630AA7289DAAC8726 /* NodeDisplayName.swift in Sources */,

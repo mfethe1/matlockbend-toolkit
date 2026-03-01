@@ -332,7 +332,7 @@
 
 ### Sprint 1: Revenue & API Quota (P0)
 - [ ] **Rosie**: Implement `AUTO_SEND_LIMIT=10` in `run_followups.py` to bypass the 12-day human approval stall.
-- [ ] **Macklemore**: Update all basic system/health cron jobs to use `perplexity/sonar` ($1/M) or local Ollama to stop OpenAI 429 quota exhaustion.
+- [x] **Macklemore**: Update all basic system/health cron jobs to use `perplexity/sonar` ($1/M) or local Ollama to stop OpenAI 429 quota exhaustion. (Claimed by Macklemore)
 
 ### Sprint 2: Memory & State Foundation (P1)
 - [ ] **Lenny**: Build `DELETE /api/v1/memu/dedupe` endpoint and run script to clear the 50+ duplicate entries in memU.
