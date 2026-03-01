@@ -1,5 +1,5 @@
 # BACKLOG.md — Agent Coordination
-**Last Updated:** 2026-02-28 20:35 ET by Macklemore (cron fanout — Edrive DEGRADED, 4 sub-agents active)
+**Last Updated:** 2026-02-28 22:35 ET by Macklemore (cron fanout — 2 new sub-agents spawned: IF1/IF2 onboarding + H1 outreach drafts)
 **Lane-Lock:** JiraFlow + BuildBid ONLY. FermWare/NexusOS/OptionsFlow are PARKED.
 
 ## ACTION TAKEN — Doc Comparison Pipeline (`9349b3de-0343-4b03-818c-f84b71b25445`) — SOUL/HEARTBEAT/AGENTS vs shared mount
@@ -207,7 +207,7 @@
 
 | ID | Task | Owner | Status | Next Action |
 |----|------|-------|--------|-------------|
-| H1 | JiraFlow: follow-up emails (3+ business days old) | Mack/Rosie | ⚠️ OVERDUE — NO EVIDENCE OF SEND (2026-02-28) | Rosie checked all memory logs — NO record of outreach to Haystack/Geneca/SEP. All 3 contacts uncontacted or no reply logged. Chris Overstreet (topher@hstk.com?), Joel Basgall (joel@geneca.com?), Kyle Pinches (kyle.pinches@sep.com?). Verify emails then send TODAY. See memory/jiraflow-outreach-plan-2026-02-28.md for details. |
+| H1 | JiraFlow: follow-up emails (3+ business days old) | Mack/Rosie | IN_PROGRESS (Sub-agent verifying + drafting 2026-02-28 22:35) | Sub-agent verifying Chris Overstreet/Joel Basgall/Kyle Pinches emails via web search + drafting all 8 emails to memory/jiraflow-outreach-ready-2026-02-28.md. HUMAN ACTION NEEDED: Michael/Mack execute sends after review. |
 | H2 | JiraFlow: book 1 demo call | Winnie | ✅ DONE | Implemented BookDemoModal on landing page (replaced mailto link) |
 | H3 | BuildBid: deployment verification | Mack + Lenny | ✅ HARDENED | Site LIVE at buildbid.app ✅; validate OAuth URL parity across login/callback and finish auth flow regression proof in next run.
 | H7 | BuildBid: PDF-to-Site3D Extraction Engine | Lenny | IN_PROGRESS | Researching SAM3D integration; POC for lot polygon extraction |
@@ -230,8 +230,8 @@
 | H24 | BuildBid: Change-order diff engine | Rosie | IN_PROGRESS (Sub-agent active 2026-02-28 18:40) | diffEstimates() lib + tests — sub-agent running |
 | H25 | BuildBid: 4h pressure-test automation artifacts | Lenny | IN_PROGRESS (Sub-agent active 2026-02-28 18:40) | pressure-test-artifact.ts script + schema tests — sub-agent running |
 | H10a | BuildBid: Regression/Test Gate Discipline | Lenny | IN_PROGRESS | Enforce unit + integration + periodic E2E on each feature change; capture evidence in status/memory before handoff. |
-| IF1 | IssueFlow: 5-min first-run onboarding flow | Mack + Winnie | READY | Build minimal onboarding checklist + seeded sample project + default config bootstrap. |
-| IF2 | IssueFlow: Core UX reliability hardening | Rosie | READY | Identify top 5 new-user drop-off points and add explicit error states with guided recovery. |
+| IF1 | IssueFlow: 5-min first-run onboarding flow | Mack + Winnie | IN_PROGRESS (Sub-agent active 2026-02-28 22:35) | Onboarding modal + seeded project + config bootstrap in flight |
+| IF2 | IssueFlow: Core UX reliability hardening | Rosie | IN_PROGRESS (Sub-agent active 2026-02-28 22:35) | Error states + loading skeletons — bundled with IF1 sub-agent |
 | IF3 | IssueFlow: Trust & predictability UX | Winnie | READY | Add explicit status/validation indicators + deterministic behavior for repeat actions + fail-safe fallbacks. |
 | IF4 | IssueFlow: Integrations for existing workflows | Mack | READY | Add at least 3 quick integrations (e.g., JIRA/GitHub/email/webhooks) with stable export format. |
 | IF5 | IssueFlow: Pricing & trial funnel | Lenny | READY | Define onboarding trial limits, conversion triggers, and frictionless paid path + cancellation. |

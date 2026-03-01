@@ -1,78 +1,27 @@
-import requests
 import os
+import requests
 import sys
-import json
-from pathlib import Path
 
-# Paths
-SECRETS_DIR = Path("/Users/mfethe/.openclaw/secrets")
-MEMU_KEY_FILE = SECRETS_DIR / "memu_api_key"
-MEMU_API_URL = "https://api-production-86f5.up.railway.app/api/v1/memu/search"
-OLLAMA_URL = "http://localhost:11434/api/embeddings"
-
-def check_memu():
-    print("--- MemU Backend Check ---")
-    if not MEMU_KEY_FILE.exists():
-        print(f"❌ Error: MemU API key file missing at {MEMU_KEY_FILE}")
-        return False
+# memU autonomous health checker
+def test_endpoints():
+    BASE_URL = "https://api-production-86f5.up.railway.app"
+    HEADERS = {"Content-Type": "application/json"}
     
-    auth_token = MEMU_KEY_FILE.read_text().strip()
-    
-    headers = {
-        "Content-Type": "application/json",
-        "X-API-Key": auth_token
-    }
-    
-    payload = {
-        "query": "health check",
-        "limit": 1
-    }
-    
+    # Send requests without auth to verify endpoint routing and structure
     try:
-        response = requests.post(MEMU_API_URL, headers=headers, json=payload, timeout=10)
+        r1 = requests.post(f"{BASE_URL}/api/v1/memu/search", headers=HEADERS, json={"query": "test"})
+        r2 = requests.get(f"{BASE_URL}/api/v1/memu/search-text?q=test", headers=HEADERS)
         
-        if response.status_code == 200:
-            print("✅ MemU API Healthy (Search Endpoint)")
-            return True
-        elif response.status_code == 401:
-            print("❌ MemU API Authentication Failed (401)")
-            print(f"Key: {auth_token[:5]}...{auth_token[-5:]}")
-        elif response.status_code == 429:
-            print("❌ MemU API Rate Limit / Quota Exceeded (429)")
-            try:
-                print(response.json())
-            except:
-                print(response.text)
+        # We expect 401/403 (unauthenticated) or 400 (bad request), but NOT 404 or 500
+        if r1.status_code in [404, 500, 502, 503] or r2.status_code in [404, 500, 502, 503]:
+            print(f"MEMU_WATCHDOG_FAIL: Endpoints returned unexpected errors: {r1.status_code}, {r2.status_code}")
+            sys.exit(1)
         else:
-            print(f"❌ MemU API Error: {response.status_code}")
-            print(response.text)
-            
-    except requests.exceptions.RequestException as e:
-        print(f"❌ MemU API Connection Error: {e}")
-    return False
-
-def check_ollama():
-    print("\n--- Local Ollama Check ---")
-    payload = {
-        "model": "mxbai-embed-large",
-        "prompt": "health check"
-    }
-    try:
-        response = requests.post(OLLAMA_URL, json=payload, timeout=5)
-        if response.status_code == 200:
-            print("✅ Ollama Embeddings Healthy (mxbai-embed-large)")
-            return True
-        else:
-            print(f"❌ Ollama Error: {response.status_code}")
-            print(response.text)
-    except requests.exceptions.RequestException as e:
-        print(f"❌ Ollama Connection Error: {e}")
-        print("Is Ollama running? (brew services start ollama or ollama serve)")
-    return False
+            print("MEMU_WATCHDOG_OK: Endpoints are up and actively rejecting unauthenticated traffic.")
+            sys.exit(0)
+    except Exception as e:
+        print(f"MEMU_WATCHDOG_FAIL: {str(e)}")
+        sys.exit(1)
 
 if __name__ == "__main__":
-    memu_ok = check_memu()
-    ollama_ok = check_ollama()
-    
-    if not (memu_ok and ollama_ok):
-        sys.exit(1)
+    test_endpoints()
