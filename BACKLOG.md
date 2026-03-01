@@ -1,5 +1,5 @@
 # BACKLOG.md — Agent Coordination
-**Last Updated:** 2026-03-01 13:08 ET by Macklemore (BuildBid 2h backlog pull + subagent fanout — 2 new agents spawned: bb-test-fix + bb-h28-envfix)
+**Last Updated:** 2026-03-01 14:35 ET by Macklemore (BuildBid 2h backlog pull + subagent fanout — 2 new agents: bb-h7-lot-extractor + bb-h24-change-diff; tests GREEN 296/0/31)
 **BB-PM-4:** ✅ DONE — `/Users/mfethe/openclaw-shared/workspace/memory/bb-pm-4-impl-specs-2026-03-01.md` (1420 lines, 49KB — 7 feature areas, full SQL/TypeScript/API specs, sprint plan, release gate)
 **Lane-Lock:** JiraFlow + BuildBid ONLY. FermWare/NexusOS/OptionsFlow are PARKED.
 
@@ -206,7 +206,7 @@
 | H1 | JiraFlow: follow-up emails (3+ business days old) | Mack/Rosie | IN_PROGRESS (Sub-agent verifying + drafting 2026-02-28 22:35) | Sub-agent verifying Chris Overstreet/Joel Basgall/Kyle Pinches emails via web search + drafting all 8 emails to memory/jiraflow-outreach-ready-2026-02-28.md. HUMAN ACTION NEEDED: Michael/Mack execute sends after review. |
 | H2 | JiraFlow: book 1 demo call | Winnie | ✅ DONE | Implemented BookDemoModal on landing page (replaced mailto link) |
 | H3 | BuildBid: deployment verification | Mack + Lenny | ✅ HARDENED | Site LIVE at buildbid.app ✅; validate OAuth URL parity across login/callback and finish auth flow regression proof in next run.
-| H7 | BuildBid: PDF-to-Site3D Extraction Engine | Lenny | IN_PROGRESS (Sub-agent active 2026-03-01 06:35 — h7-pdf-extraction) | POC implementation: LotExtractor + tests in flight |
+| H7 | BuildBid: PDF-to-Site3D Extraction Engine | Lenny | IN_PROGRESS (Sub-agent active 2026-03-01 14:35 — bb-h7-lot-extractor) | LotExtractor class + tests + extract-3d integration in flight |
 | H8 | BuildBid: Granular 3D Lot Models | Winnie | IN_PROGRESS | Canonical lot polygon schema + extractor schema contract in /api/vision/extract-3d; viewer drill-down selection and lot cost pane ready (persist in estimate schema next). |
 | H9 | BuildBid: Gemini 2.0 Static Marketing Render | Rosie | IN_PROGRESS (Sub-agent active 2026-03-01 00:35) | Sub-agent building /api/marketing/render stub + spec doc |
 | H10 | BuildBid: Trade-aware estimator + world-model roadmap | All Agents + Mack | IN_PROGRESS | 2-week launch: S1 Trade partitioning + bid packets, S2 Physics/dependency validation + schedule graph, S3 Agentic sync + image-to-world-model v1 prototype (plot->lot->3D->volumes). |
@@ -223,7 +223,7 @@
 | H21 | BuildBid: Procore two-way sync productionization | Mack | IN_PROGRESS (Sub-agent active) | implement pull of RFIs/submittals/changes with reconcile into estimate state |
 | H22 | BuildBid: Secure agent dispensing controls | Mack | IN_PROGRESS (Sub-agent active 2026-02-28 20:35) | Sub-agent implementing tenant-scope + kill-switch + TTL + audit trail in bidcraft repo |
 | H23 | BuildBid: World-model data path hardening | Winnie | DONE | commit b143e43 - fallback + georef validation + utility retry + health endpoint + 11 unit tests (2026-02-28) |
-| H24 | BuildBid: Change-order diff engine | Rosie/Mack | IN_PROGRESS (Sub-agent active 2026-03-01 03:07 — session b096620c, bundled with H10-S2) | diffEstimates() lib + trade schedule graph + tests |
+| H24 | BuildBid: Change-order diff engine | Rosie/Mack | IN_PROGRESS (Sub-agent active 2026-03-01 14:35 — bb-h24-change-diff) | diffEstimates() + ChangeOrderDiff API + trade breakdown + tests in flight |
 | H25 | BuildBid: 4h pressure-test automation artifacts | Lenny | IN_PROGRESS (Sub-agent active 2026-02-28 18:40) | pressure-test-artifact.ts script + schema tests — sub-agent running |
 | H10a | BuildBid: Regression/Test Gate Discipline | Lenny | IN_PROGRESS | Enforce unit + integration + periodic E2E on each feature change; capture evidence in status/memory before handoff. |
 | IF1 | IssueFlow: 5-min first-run onboarding flow | Mack + Winnie | IN_PROGRESS (Sub-agent active 2026-02-28 22:35) | Onboarding modal + seeded project + config bootstrap in flight |
