@@ -1,4 +1,4 @@
-# Combined Pulse Report — 2026-03-01 12:06
+# Combined Pulse Report — 2026-03-01 13:05
 
 ---
 ## pulse_check
@@ -6,10 +6,11 @@
 ## Disk
 ✅ Root disk at 5%
 ## Memory
-Free pages: 101550
-Memory delta vs last run: -10107 pages
+Free pages: 20560
+Memory delta vs last run: -80990 pages
+⚠️  Rapid memory decline (>5000 pages since last run, free<30000)
 ## Git
-Total uncommitted: 12 (agent-owned: 5)
+Total uncommitted: 13 (agent-owned: 4)
 ✅ Git clean enough
 ## EDrive
 ✅ EDrive mounted
@@ -27,39 +28,44 @@ Total uncommitted: 12 (agent-owned: 5)
 ## Summary
 - parser_mode: jobs.json
 - jobs_enabled: 45
-- jobs_running_now: 4
+- jobs_running_now: 1
 - jobs_with_issues: 0
 - jobs_with_invalid_model_refs: 0
 - model_autofixes_applied: 0
 - delivery_target_autofixes_applied: 0
-- avg_last_duration_ms: 126688
-- p95_last_duration_ms: 608267
-- slow_jobs_over_60s: 19
-- max_slow_job_ms: 638072
+- avg_last_duration_ms: 90097
+- p95_last_duration_ms: 300056
+- slow_jobs_over_60s: 16
+- max_slow_job_ms: 323669
 - log_window_minutes: 180
 - gateway_embeddings_quota_errors(window): 0
-- gateway_embedded_api_rate_limit(window): 0
-- gateway_embedded_api_rate_limit_unique_minutes(window): 0
+- gateway_embedded_api_rate_limit(window): 30
+- gateway_embedded_api_rate_limit_unique_minutes(window): 10
 - node_gateway_etimedout(window): 0
 - node_module_missing_ignore(window): 0
 - node_module_missing_ignore_recovered_now: false
 - gateway_delivery_recovery_budget_exceeded(window_lines): 0
 - gateway_delivery_recovery_budget_exceeded(window_unique_runs): 0
-- gateway_telegram_chat_not_found(window): 0
+- gateway_telegram_chat_not_found(window): 3
 - gateway_telegram_chat_not_found_legacy_alias(window): 0
 - platform_signal_issues: 0
-- platform_signal_warnings: 0
-✅ No cron failures/stale jobs detected
+- platform_signal_warnings: 2
+## Top chat_not_found targets
+- -1002381931352: 1
+🟡 Cron jobs healthy, but platform is degraded (warning-level signals)
+## Platform Signals (Warnings)
+- ⚠️ telegram chat_not_found 3 times (warn >= 1)
+- ⚠️ embedded API rate-limit sustained 10 unique minutes (warn >= 10); total lines=30
 
 ---
 ## memu_health_check
 
 ## Endpoint
 - Base: https://api-production-86f5.up.railway.app/api/v1/memu
-✅ Health endpoint OK (http=200, latency=142ms)
-- Latency samples(ms): 127 159 135 162 142
-- p95 latency(ms): 162
-✅ memU latency within target (<250ms median+p95): median=142ms, p95=162ms
+✅ Health endpoint OK (http=200, latency=206ms)
+- Latency samples(ms): 166 206 233 157 444
+- p95 latency(ms): 444
+ℹ️  Isolated tail-latency spike (median=206ms, p95=444ms, samples>=250ms=1/5); not paging
 ## Auth Contract
 ✅ Search endpoint enforces auth (http=401)
 ✅ Search-text endpoint enforces auth (http=401)
@@ -71,7 +77,7 @@ Total uncommitted: 12 (agent-owned: 5)
 ## memory_audit
 
 ## Summary
-- files_scanned: 84
+- files_scanned: 86
 - expired_tags: 0
 - expiring_soon(<=3d): 0
 - invalid_expires_tags: 0
@@ -100,9 +106,10 @@ Total uncommitted: 12 (agent-owned: 5)
 ---
 ## cron_retry_autofix
 
-- ℹ️ Skipped non-network error for 'Macklemore Continuous Improvement (1,4,7...)': None
-- ℹ️ Skipped non-network error for 'Chat History Task Extractor (3h)': None
-- ℹ️ Skipped non-network error for 'iOS upstream sync check': None
+- ℹ️ Skipped non-network error for 'memu watchdog': None
+- ℹ️ Skipped non-network error for 'Winnie Hourly Self-Improvement': ⚠️ ✉️ Message failed
+- ℹ️ Skipped non-network error for 'BuildBid 2h backlog pull + subagent fanout': None
+- ℹ️ Skipped non-network error for 'Backup integrity drill (every 6h)': ⚠️ ✉️ Message failed
 
 ✅ No retryable failed jobs found.
 

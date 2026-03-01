@@ -1,7 +1,8 @@
-# Cron Retry Report — 2026-03-01 12:06
+# Cron Retry Report — 2026-03-01 13:06
 ## Retry Analysis
-- ℹ️ Skipped non-network error for 'Macklemore Continuous Improvement (1,4,7...)': None
-- ℹ️ Skipped non-network error for 'Chat History Task Extractor (3h)': None
-- ℹ️ Skipped non-network error for 'iOS upstream sync check': None
+- ℹ️ Skipped non-network error for 'memu watchdog': None
+- ℹ️ Skipped non-network error for 'Winnie Hourly Self-Improvement': ⚠️ ✉️ Message failed
+- ℹ️ Skipped non-network error for 'BuildBid 2h backlog pull + subagent fanout': None
+- ℹ️ Skipped non-network error for 'Backup integrity drill (every 6h)': ⚠️ ✉️ Message failed
 
 ✅ No retryable failed jobs found.
