@@ -199,7 +199,7 @@
 - Island architecture within Next.js App Router for high-performance dashboards (applies to JiraFlow).
 - AI-driven UI: predict user intent (pre-fill forms) rather than passive waiting.
 
-## IssueFlow Project (2026-02-27)
+## IssueFlow / JiraFlow Project State (updated 2026-03-01)
 - Notion page: 314df4e3-9102-81ef-a264-c8b7ea9fdcb8 (title: "IssueFlow - Adoption Tracker")
 - Notion backlog DB: 314df4e3-9102-81bb-ae68-f26cde164c37 (use Notion-Version: 2022-06-28)
 - Domain: issueflow.ai (Cloudflare zone: 1572196e9020dc6d97908c23f1a9d26a)
@@ -207,3 +207,20 @@
 - 11 backlog items added (3x P0, 5x P1, 3x P2)
 - My P0: "Verify all claimed features work end-to-end"
 - My P2: "Security page with real data handling details"
+- Batch 3 outreach OVERDUE — needs Michael/Mack to execute manually
+- Connectors: Outlook (`src/lib/outlook-integration.ts`) + Procore (`src/lib/connectors/procore.ts`) confirmed wired (H27 ✅)
+- Test env: 31 skipped tests are intentional (require local Supabase stack + Next.js server); not regressions (H28 ✅)
+- H9 Marketing Render: Next.js API route stub created at `src/app/api/marketing/render/route.ts`; next: wire to Gemini Image Gen API
+
+## Active Sprint — March 2026 Sprint 2 (as of 2026-03-01)
+- Sprint name: "Memory & State Foundation"
+- Top priority: Revenue — JiraFlow Batch 3 outreach + BuildBid BB-PM-4 impl specs
+- BuildBid: BB-PM-3 PRD in progress, BB-PM-4 impl specs in progress, H24 diff engine in progress
+- Active blockers: JiraFlow Batch 3 needs human execution; OpenAI embedding quota exhausted (memory_search unavailable)
+- memU dedupe spec written: `memory/memu-dedupe-spec-2026-03-01.md` — DELETE /api/v1/memu/dedupe endpoint with exact/semantic strategies
+
+## Key Blockers (as of 2026-03-01)
+- **OpenAI embedding quota exhausted** — `memory_search` tool disabled; fallback: direct file reads
+- **JiraFlow Batch 3 outreach** — needs Michael or Mack to send manually
+- **Edrive CIFS mount** — fragile; Windows desktop must be on; local fallback at `~/agent_coordination/`
+- **Brave Search API** — token invalid since 2026-02-14
