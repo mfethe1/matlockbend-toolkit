@@ -16,17 +16,18 @@
 ## 🚨 TOP PRIORITY NOW (Cognitive Memory + memU)
 
 
-### BuildBid Pressure Test — cron:1f24e873 (2026-03-01 12:15 ET — Cycle 4)
+### BuildBid Pressure Test — cron:1f24e873 (2026-03-01 16:15 ET — Cycle 5)
 
 - **Run result:** **FAIL — Build + 589 tests run, 4 failures**
 - **Breakpoint Discovery (security audit):**
-  - SEC-006 (unauth api breakpoints): ❌ FAILED — 4 endpoints (`/api/bids` GET/POST, `/api/bid-outcome`, `/api/uploads`) threw `Error: cookies was called outside a request scope` in tests.
+  - SEC-006 (unauth api breakpoints): ❌ FAILED — 2 endpoints (`/api/bid-outcome`, `/api/uploads`) threw `Error: cookies was called outside a request scope` in tests.
+  - Export Component: ❌ FAILED — 2 tests (`tests/editable-category-export.test.ts`) failed with `TypeError: handleExportBidPacket is not a function`.
 - **Build:** Success (ran concurrently with vitest)
-- **Tests:** 64 test files, 554 passed, 31 skipped, 4 failed (3.31s)
-- **NEXT ACTION:** Sub-agent `bb-test-fix` spawned 2026-03-01 13:07 to fix `cookies()` mock + reinstall node_modules + run full suite.
-- **BLOCKER:** Feature work is blocked until these 4 auth smoke tests are green. Fix IN_PROGRESS.
-- **MemU evidence:** inserted memory_id=buildbid-qa-cycle4-evidence.md
-- **NEXT:** Fix test harness/Next.js dynamic context bug for auth routes.
+- **Tests:** 64 test files, 554 passed, 31 skipped, 4 failed (3.55s)
+- **NEXT ACTION:** Fix `handleExportBidPacket` export/import in `src/app/estimate/[id]/page` and fix `cookies()` mock in `tests/security/unauth-api-breakpoints.test.ts`.
+- **BLOCKER:** Feature work is blocked until these 4 test failures are resolved.
+- **MemU evidence:** inserted memory_id=buildbid-qa-cycle5-evidence.md
+- **NEXT:** Fix test harness/Next.js dynamic context bug for auth routes and export function.
 
 ## 📌 Open-Source Improvement Sweep — Top Priorities (P0→P2)
 - [P0] [C29] **Reliable subagent completion contract (`subagent:complete` internal hook + persisted ledger)**
