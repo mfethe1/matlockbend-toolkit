@@ -220,7 +220,6 @@
 - memU dedupe spec written: `memory/memu-dedupe-spec-2026-03-01.md` — DELETE /api/v1/memu/dedupe endpoint with exact/semantic strategies
 
 ## Key Blockers (as of 2026-03-01)
-- **OpenAI embedding quota exhausted** — `memory_search` tool disabled; fallback: direct file reads
 - **JiraFlow Batch 3 outreach** — needs Michael or Mack to send manually
 - **Edrive CIFS mount** — fragile; Windows desktop must be on; local fallback at `~/agent_coordination/`
 - **Brave Search API** — token invalid since 2026-02-14

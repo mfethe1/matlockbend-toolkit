@@ -1,5 +1,5 @@
 # BACKLOG.md — Agent Coordination
-**Last Updated:** 2026-03-01 04:40 ET by Lenny (BB-PM-4 impl-specs sub-agent — DONE)
+**Last Updated:** 2026-03-01 10:48 ET by Macklemore (BuildBid 2h backlog pull + subagent fanout — 3 new agents spawned)
 **BB-PM-4:** ✅ DONE — `/Users/mfethe/openclaw-shared/workspace/memory/bb-pm-4-impl-specs-2026-03-01.md` (1420 lines, 49KB — 7 feature areas, full SQL/TypeScript/API specs, sprint plan, release gate)
 **Lane-Lock:** JiraFlow + BuildBid ONLY. FermWare/NexusOS/OptionsFlow are PARKED.
 
@@ -211,7 +211,7 @@
 | H1 | JiraFlow: follow-up emails (3+ business days old) | Mack/Rosie | IN_PROGRESS (Sub-agent verifying + drafting 2026-02-28 22:35) | Sub-agent verifying Chris Overstreet/Joel Basgall/Kyle Pinches emails via web search + drafting all 8 emails to memory/jiraflow-outreach-ready-2026-02-28.md. HUMAN ACTION NEEDED: Michael/Mack execute sends after review. |
 | H2 | JiraFlow: book 1 demo call | Winnie | ✅ DONE | Implemented BookDemoModal on landing page (replaced mailto link) |
 | H3 | BuildBid: deployment verification | Mack + Lenny | ✅ HARDENED | Site LIVE at buildbid.app ✅; validate OAuth URL parity across login/callback and finish auth flow regression proof in next run.
-| H7 | BuildBid: PDF-to-Site3D Extraction Engine | Lenny | IN_PROGRESS | Researching SAM3D integration; POC for lot polygon extraction |
+| H7 | BuildBid: PDF-to-Site3D Extraction Engine | Lenny | IN_PROGRESS (Sub-agent active 2026-03-01 06:35 — h7-pdf-extraction) | POC implementation: LotExtractor + tests in flight |
 | H8 | BuildBid: Granular 3D Lot Models | Winnie | IN_PROGRESS | Canonical lot polygon schema + extractor schema contract in /api/vision/extract-3d; viewer drill-down selection and lot cost pane ready (persist in estimate schema next). |
 | H9 | BuildBid: Gemini 2.0 Static Marketing Render | Rosie | IN_PROGRESS (Sub-agent active 2026-03-01 00:35) | Sub-agent building /api/marketing/render stub + spec doc |
 | H10 | BuildBid: Trade-aware estimator + world-model roadmap | All Agents + Mack | IN_PROGRESS | 2-week launch: S1 Trade partitioning + bid packets, S2 Physics/dependency validation + schedule graph, S3 Agentic sync + image-to-world-model v1 prototype (plot->lot->3D->volumes). |
@@ -224,7 +224,7 @@
 | H17 | BuildBid: Deterministic attachment->3D geometry pipeline | Winnie | IN_PROGRESS (Sub-agent active) | harden repeatable extraction from attachment to canonical geometry + editable 3D scene |
 | H18 | BuildBid: Outlook OAuth callback + Polling Loop | Mack | ✅ DONE | Implemented `src/lib/connectors/outlook.ts`, `src/app/api/auth/outlook/callback/route.ts` and `scripts/test-outlook-auth.ts`. |
 | H19 | BuildBid: Critical-review gate enforcement in CI/release | Lenny | ✅ DONE | Verified: 11/11 gate tests pass, CI workflow enforces gate before deploy (commit 5682057) |
-| H20 | BuildBid: Real email ingestion + quote parsing loop | Rosie | IN_PROGRESS (Sub-agent active) | implement webhook/parser flow to extract quote data into leveling table (not send-only) |
+| H20 | BuildBid: Real email ingestion + quote parsing loop | Rosie | IN_PROGRESS (Sub-agent active 2026-03-01 06:35 — h20-email-ingestion) | quote-parser + ingest webhook + leveling-sync in flight |
 | H21 | BuildBid: Procore two-way sync productionization | Mack | IN_PROGRESS (Sub-agent active) | implement pull of RFIs/submittals/changes with reconcile into estimate state |
 | H22 | BuildBid: Secure agent dispensing controls | Mack | IN_PROGRESS (Sub-agent active 2026-02-28 20:35) | Sub-agent implementing tenant-scope + kill-switch + TTL + audit trail in bidcraft repo |
 | H23 | BuildBid: World-model data path hardening | Winnie | DONE | commit b143e43 - fallback + georef validation + utility retry + health endpoint + 11 unit tests (2026-02-28) |
@@ -302,7 +302,7 @@
 - [P0] [BB-PM-2] **Automate the 4-Day Review Pipeline**
   - Owner: Macklemore
   - Next Action: After synthesizing the initial findings, create a recurring cron job for the 4-day multi-persona review pipeline that dispenses `codex spark` / `gemini-3.1` / `opus-4.6`.
-  - Status: QUEUED
+  - Status: IN_PROGRESS (Sub-agent active 2026-03-01 10:48 — bb-pm-2-review-pipeline)
 - [P0] [BB-PM-3] **Tech Lead PRD Synthesis**
   - Owner: Macklemore
   - Next Action: Put on the Tech Lead hat. Synthesize the 4 persona reports into a rigorous Product Requirements Document (PRD) detailing system boundaries, data models, and API contracts.
@@ -314,11 +314,11 @@
 - [P1] [BB-PM-5] **Design Expert Review & Enhancement**
   - Owner: Macklemore / Winnie
   - Next Action: Act as Design Expert Lead. Spawn `gemini-3.1-pro-custom-tools` sub-agents to evaluate and improve the UI/UX design across all BuildBid pages for the new features.
-  - Status: QUEUED
+  - Status: IN_PROGRESS (Sub-agent active 2026-03-01 06:35 — bb-pm-5-design-review)
 - [P1] [BB-PM-6] **Systems Thinking Architecture Review**
   - Owner: Macklemore
   - Next Action: Adopt a Systems Thinking mindset. Map out all connections, data flow, and dependencies across the application (Frontend, DB, AI Agents). Add specific technical tasks to the backlog.
-  - Status: QUEUED
+  - Status: IN_PROGRESS (Sub-agent active 2026-03-01 06:35 — bb-pm-6-architecture)
 - [P0] [BB-PM-7] **10X 3D Rendering & Dynamic Visualization Pipeline**
   - Owner: Winnie / Macklemore
   - Next Action: Spawn a trio of agents (3D Rendering Expert, Construction Expert, Complexity Expert) and use `auggie`/`opencode` to research and architect a dynamic 3D visualization system that loads relevant models per job.
@@ -326,7 +326,7 @@
 - [P1] [BB-PM-8] **Deep Dive: Contractor Job Setup Utility & 10X Design Flair**
   - Owner: Winnie
   - Next Action: Evaluate each app section to ensure it provides massive utility for contractors setting up jobs. Inject "10X design flair" into the UI (especially the 3D rendering viewer).
-  - Status: QUEUED
+  - Status: IN_PROGRESS (Sub-agent active 2026-03-01 10:48 — bb-pm-8-design-flair)
 
 ## [MARCH 2026] System Master Plan Execution
 *These tasks were generated via multi-expert system review on 2026-03-01 to push toward the $5k/mo revenue goal and multi-gateway stability.*
@@ -336,7 +336,7 @@
 - [x] **Macklemore**: Update all basic system/health cron jobs to use `perplexity/sonar` ($1/M) or local Ollama to stop OpenAI 429 quota exhaustion. (Claimed by Macklemore)
 
 ### Sprint 2: Memory & State Foundation (P1)
-- [~] **Lenny**: Build `DELETE /api/v1/memu/dedupe` endpoint and run script to clear the 50+ duplicate entries in memU. **IN_PROGRESS** — Spec + full FastAPI implementation written to `memory/memu-dedupe-spec-2026-03-01.md`. Needs Railway deploy + integration test. (2026-03-01 04:37)
+- [~] **Lenny**: Build `DELETE /api/v1/memu/dedupe` endpoint and run script to clear the 50+ duplicate entries in memU. **IN_PROGRESS** — Spec written. Railway deploy + integration test spawned (Sub-agent active 2026-03-01 10:48 — sprint2-memu-dedupe)
 - [ ] **Macklemore**: Implement NATS KV "Lane Locks" so multi-gateway crons don't execute duplicate payloads simultaneously.
 - [ ] **Macklemore**: Deploy minimal Temporal workflow wrapper around memU read/appends.
 
