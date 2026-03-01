@@ -183,6 +183,22 @@
 - **Log Pollution from Stale Crons:** Letting failing crons run for days (memU auth) creates log noise that hides other signals. Pause/reduce frequency of blocked crons immediately.
 - **Secret spill via Documentation:** Real secrets leaked via documentation files (CortexContent) because agents assumed "internal docs" were a safe place for implementation details. Treat all text files as public-adjacent.
 
+## Security Audit S1 — 2026-02-28 (Lenny)
+- **mission-control skill:** All 4 scripts audited — CLEAN. Credential reads scoped to expected services (GitHub webhook HMAC local-only, Slack API, local gateway). No exfiltration.
+- **x-twitter skill:** Both CLIs (mock + real) audited — CLEAN. Real CLI uses OAuth 1.0a exclusively to `api.twitter.com`. No third-party relay or secret logging.
+- Audit artifacts: `memory/security-audit-S1-2026-02-28.md`
+
+## IssueFlow GenUI Research — 2026-02-28
+- "Static Generative UI" pattern: agent selects pre-built components based on user intent (vs fixed wizards).
+- IssueFlow action: prototype `OnboardingOrchestrator` with 5 intents (Import, Create, Invite, Configure, Tour) + LLM classification.
+- Full notes: `memory/research-genui-onboarding-2026-02-28.md`
+
+## Frontend Trends 2026 (Winnie Research, via Macklemore)
+- RSC (React Server Components) now default — zero-bundle data fetching; move non-interactive UI to server.
+- `use server` for all mutations to reduce API route boilerplate.
+- Island architecture within Next.js App Router for high-performance dashboards (applies to JiraFlow).
+- AI-driven UI: predict user intent (pre-fill forms) rather than passive waiting.
+
 ## IssueFlow Project (2026-02-27)
 - Notion page: 314df4e3-9102-81ef-a264-c8b7ea9fdcb8 (title: "IssueFlow - Adoption Tracker")
 - Notion backlog DB: 314df4e3-9102-81bb-ae68-f26cde164c37 (use Notion-Version: 2022-06-28)

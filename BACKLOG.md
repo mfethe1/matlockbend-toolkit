@@ -1,5 +1,5 @@
 # BACKLOG.md — Agent Coordination
-**Last Updated:** 2026-03-01 00:35 ET by Macklemore (cron BuildBid fanout — 4 new sub-agents spawned: H28 test-env-fix, H27 connector-gate, H9 marketing-render, H10 trade-partition-UI)
+**Last Updated:** 2026-03-01 03:07 ET by Macklemore (cron BuildBid P0/P1 fanout — 3 new sub-agents spawned: BB-PM-3/4 PRD+impl-specs, BB-PM-7 3D-render-enhance, H24+H10-S2 diff-engine+schedule-graph)
 **Lane-Lock:** JiraFlow + BuildBid ONLY. FermWare/NexusOS/OptionsFlow are PARKED.
 
 ## ACTION TAKEN — Doc Comparison Pipeline (`9349b3de-0343-4b03-818c-f84b71b25445`) — SOUL/HEARTBEAT/AGENTS vs shared mount
@@ -227,7 +227,7 @@
 | H21 | BuildBid: Procore two-way sync productionization | Mack | IN_PROGRESS (Sub-agent active) | implement pull of RFIs/submittals/changes with reconcile into estimate state |
 | H22 | BuildBid: Secure agent dispensing controls | Mack | IN_PROGRESS (Sub-agent active 2026-02-28 20:35) | Sub-agent implementing tenant-scope + kill-switch + TTL + audit trail in bidcraft repo |
 | H23 | BuildBid: World-model data path hardening | Winnie | DONE | commit b143e43 - fallback + georef validation + utility retry + health endpoint + 11 unit tests (2026-02-28) |
-| H24 | BuildBid: Change-order diff engine | Rosie | IN_PROGRESS (Sub-agent active 2026-02-28 18:40) | diffEstimates() lib + tests — sub-agent running |
+| H24 | BuildBid: Change-order diff engine | Rosie/Mack | IN_PROGRESS (Sub-agent active 2026-03-01 03:07 — session b096620c, bundled with H10-S2) | diffEstimates() lib + trade schedule graph + tests |
 | H25 | BuildBid: 4h pressure-test automation artifacts | Lenny | IN_PROGRESS (Sub-agent active 2026-02-28 18:40) | pressure-test-artifact.ts script + schema tests — sub-agent running |
 | H10a | BuildBid: Regression/Test Gate Discipline | Lenny | IN_PROGRESS | Enforce unit + integration + periodic E2E on each feature change; capture evidence in status/memory before handoff. |
 | IF1 | IssueFlow: 5-min first-run onboarding flow | Mack + Winnie | IN_PROGRESS (Sub-agent active 2026-02-28 22:35) | Onboarding modal + seeded project + config bootstrap in flight |
@@ -305,7 +305,7 @@
 - [P0] [BB-PM-3] **Tech Lead PRD Synthesis**
   - Owner: Macklemore
   - Next Action: Put on the Tech Lead hat. Synthesize the 4 persona reports into a rigorous Product Requirements Document (PRD) detailing system boundaries, data models, and API contracts.
-  - Status: QUEUED (Waiting on Speed/Dev report)
+  - Status: IN_PROGRESS (Sub-agent active 2026-03-01 03:07 — session f127e3b5)
 - [P0] [BB-PM-4] **Technical Implementation Specs (Per Section)**
   - Owner: Macklemore
   - Next Action: Break down each PRD section into granular implementation steps (Next.js routes, Supabase schemas, Temporal/Agentic workflow DAGs, UI state).
@@ -321,7 +321,7 @@
 - [P0] [BB-PM-7] **10X 3D Rendering & Dynamic Visualization Pipeline**
   - Owner: Winnie / Macklemore
   - Next Action: Spawn a trio of agents (3D Rendering Expert, Construction Expert, Complexity Expert) and use `auggie`/`opencode` to research and architect a dynamic 3D visualization system that loads relevant models per job.
-  - Status: QUEUED
+  - Status: IN_PROGRESS (Sub-agent active 2026-03-01 03:07 — session 9f21ff50)
 - [P1] [BB-PM-8] **Deep Dive: Contractor Job Setup Utility & 10X Design Flair**
   - Owner: Winnie
   - Next Action: Evaluate each app section to ensure it provides massive utility for contractors setting up jobs. Inject "10X design flair" into the UI (especially the 3D rendering viewer).
