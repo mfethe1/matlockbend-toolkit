@@ -1,4 +1,4 @@
-# Combined Pulse Report — 2026-03-01 05:08
+# Combined Pulse Report — 2026-03-01 09:42
 
 ---
 ## pulse_check
@@ -6,18 +6,10 @@
 ## Disk
 ✅ Root disk at 5%
 ## Memory
-Free pages: 156792
-Memory delta vs last run: -140297 pages
-⚠️  Severe memory drop (>100000 pages since last run)
-### Top Memory Processes
-- 73829 openclaw-gateway 10.7 2693216
-- 74820 /Applications/Go  3.3 840848
-- 74824 /Applications/Go  2.3 574112
-- 25491 /Applications/Go  2.3 582256
-- 70658 /System/Library/  1.7 419184
-- 25482 /Applications/Go  1.7 419200
+Free pages: 271018
+Memory delta vs last run: 114226 pages
 ## Git
-Total uncommitted: 12 (agent-owned: 6)
+Total uncommitted: 15 (agent-owned: 6)
 ⚠️  6 agent-owned files uncommitted — auto-commit candidate
 ## EDrive
 ✅ EDrive mounted
@@ -36,14 +28,14 @@ Total uncommitted: 12 (agent-owned: 6)
 - parser_mode: jobs.json
 - jobs_enabled: 40
 - jobs_running_now: 1
-- jobs_with_issues: 0
+- jobs_with_issues: 13
 - jobs_with_invalid_model_refs: 0
 - model_autofixes_applied: 0
 - delivery_target_autofixes_applied: 0
-- avg_last_duration_ms: 82237
+- avg_last_duration_ms: 84850
 - p95_last_duration_ms: 323669
-- slow_jobs_over_60s: 15
-- max_slow_job_ms: 340999
+- slow_jobs_over_60s: 16
+- max_slow_job_ms: 457512
 - log_window_minutes: 180
 - gateway_embeddings_quota_errors(window): 0
 - gateway_embedded_api_rate_limit(window): 0
@@ -57,17 +49,30 @@ Total uncommitted: 12 (agent-owned: 6)
 - gateway_telegram_chat_not_found_legacy_alias(window): 0
 - platform_signal_issues: 0
 - platform_signal_warnings: 0
-✅ No cron failures/stale jobs detected
+## Issues
+- 947b5fa8-7cf3-46bb-8eba-b38b1e619c8d | Winnie Hourly Self-Improvement | status=ok | consecutiveErrors=0 | stale=true | neverRan=false
+- 9fea161a-d61d-4a1a-aa64-1ba7edd3f3c7 | Rosie Hourly Self-Improvement | status=ok | consecutiveErrors=0 | stale=true | neverRan=false
+- 4d33dfc4-d5db-4447-9afe-4afd169038db | Macklemore Continuous Improvement (1,4,7...) | status=ok | consecutiveErrors=0 | stale=true | neverRan=false
+- 8eed9438-bc9f-4f91-bd26-e06ee5ff3757 | Memory System R&D Rotation (6h) | status=ok | consecutiveErrors=0 | stale=true | neverRan=false
+- chat-task-extractor | Chat History Task Extractor (3h) | status=ok | consecutiveErrors=0 | stale=true | neverRan=false
+- df142ef6-dba0-4829-b44d-ecb11eb7697a | Lenny Hourly Self-Improvement | status=ok | consecutiveErrors=0 | stale=true | neverRan=false
+- 345e7c39-f313-4698-b0f6-b25c4eeb0edb | memu watchdog | status=ok | consecutiveErrors=0 | stale=true | neverRan=false
+- 4f833df5-eefc-4065-8eb9-6f24b5af6d57 | Shared-state rollout update (every 2h) | status=ok | consecutiveErrors=0 | stale=true | neverRan=false
+- 1f24e873-5159-4860-ade1-5dfcd927e0e5 | BuildBid 4h break-first QA + evidence | status=ok | consecutiveErrors=0 | stale=true | neverRan=false
+- c8532140-1601-434d-a8c3-b1ab8faeaceb | BuildBid 2h backlog pull + subagent fanout | status=ok | consecutiveErrors=0 | stale=true | neverRan=false
+- fecff1bc-cf7a-47a3-9867-2af7c03ed61a | Workspace git sync (hourly) | status=ok | consecutiveErrors=0 | stale=true | neverRan=false
+- 48c1cb11-4d3c-41d0-bf70-99dac262b2f0 | memory:heartbeat-state-guard | status=error | consecutiveErrors=1 | stale=true | neverRan=false
+- ebdbfc4a-45a2-4871-b579-dd8f26495679 | Macklemore Edrive Sync | status=error | consecutiveErrors=2 | stale=true | neverRan=false
 
 ---
 ## memu_health_check
 
 ## Endpoint
 - Base: https://api-production-86f5.up.railway.app/api/v1/memu
-✅ Health endpoint OK (http=200, latency=167ms)
-- Latency samples(ms): 143 175 167 307 162
-- p95 latency(ms): 307
-ℹ️  Isolated tail-latency spike (median=167ms, p95=307ms, samples>=250ms=1/5); not paging
+✅ Health endpoint OK (http=200, latency=190ms)
+- Latency samples(ms): 195 155 389 147 190
+- p95 latency(ms): 389
+ℹ️  Isolated tail-latency spike (median=190ms, p95=389ms, samples>=250ms=1/5); not paging
 ## Auth Contract
 ✅ Search endpoint enforces auth (http=401)
 ✅ Search-text endpoint enforces auth (http=401)
@@ -79,7 +84,7 @@ Total uncommitted: 12 (agent-owned: 6)
 ## memory_audit
 
 ## Summary
-- files_scanned: 77
+- files_scanned: 81
 - expired_tags: 0
 - expiring_soon(<=3d): 0
 - invalid_expires_tags: 0
@@ -108,6 +113,8 @@ Total uncommitted: 12 (agent-owned: 6)
 ---
 ## cron_retry_autofix
 
+- ℹ️ Skipped non-network error for 'memory:heartbeat-state-guard': None
+- ℹ️ Skipped non-network error for 'Macklemore Edrive Sync': None
 
 ✅ No retryable failed jobs found.
 
