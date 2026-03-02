@@ -1,4 +1,4 @@
-# Cron Health Check — 2026-03-01 20:06
+# Cron Health Check — 2026-03-01 21:05
 
 ## Summary
 - parser_mode: jobs.json
@@ -8,14 +8,14 @@
 - jobs_with_invalid_model_refs: 0
 - model_autofixes_applied: 0
 - delivery_target_autofixes_applied: 0
-- avg_last_duration_ms: 68658
+- avg_last_duration_ms: 81245
 - p95_last_duration_ms: 323669
-- slow_jobs_over_60s: 13
-- max_slow_job_ms: 351021
+- slow_jobs_over_60s: 16
+- max_slow_job_ms: 329561
 - log_window_minutes: 180
 - gateway_embeddings_quota_errors(window): 0
-- gateway_embedded_api_rate_limit(window): 0
-- gateway_embedded_api_rate_limit_unique_minutes(window): 0
+- gateway_embedded_api_rate_limit(window): 39
+- gateway_embedded_api_rate_limit_unique_minutes(window): 10
 - node_gateway_etimedout(window): 0
 - node_module_missing_ignore(window): 0
 - node_module_missing_ignore_recovered_now: false
@@ -24,5 +24,7 @@
 - gateway_telegram_chat_not_found(window): 0
 - gateway_telegram_chat_not_found_legacy_alias(window): 0
 - platform_signal_issues: 0
-- platform_signal_warnings: 0
-✅ No cron failures/stale jobs detected
+- platform_signal_warnings: 1
+🟡 Cron jobs healthy, but platform is degraded (warning-level signals)
+## Platform Signals (Warnings)
+- ⚠️ embedded API rate-limit sustained 10 unique minutes (warn >= 10); total lines=39

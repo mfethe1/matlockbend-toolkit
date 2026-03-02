@@ -1,4 +1,4 @@
-# Combined Pulse Report — 2026-03-01 20:06
+# Combined Pulse Report — 2026-03-01 21:05
 
 ---
 ## pulse_check
@@ -6,11 +6,10 @@
 ## Disk
 ✅ Root disk at 5%
 ## Memory
-Free pages: 21284
-Memory delta vs last run: -18703 pages
-⚠️  Rapid memory decline (>5000 pages since last run, free<30000)
+Free pages: 79039
+Memory delta vs last run: 57755 pages
 ## Git
-Total uncommitted: 8 (agent-owned: 3)
+Total uncommitted: 4 (agent-owned: 2)
 ✅ Git clean enough
 ## EDrive
 ✅ EDrive mounted
@@ -33,14 +32,14 @@ Total uncommitted: 8 (agent-owned: 3)
 - jobs_with_invalid_model_refs: 0
 - model_autofixes_applied: 0
 - delivery_target_autofixes_applied: 0
-- avg_last_duration_ms: 68658
+- avg_last_duration_ms: 81245
 - p95_last_duration_ms: 323669
-- slow_jobs_over_60s: 13
-- max_slow_job_ms: 351021
+- slow_jobs_over_60s: 16
+- max_slow_job_ms: 329561
 - log_window_minutes: 180
 - gateway_embeddings_quota_errors(window): 0
-- gateway_embedded_api_rate_limit(window): 0
-- gateway_embedded_api_rate_limit_unique_minutes(window): 0
+- gateway_embedded_api_rate_limit(window): 39
+- gateway_embedded_api_rate_limit_unique_minutes(window): 10
 - node_gateway_etimedout(window): 0
 - node_module_missing_ignore(window): 0
 - node_module_missing_ignore_recovered_now: false
@@ -49,18 +48,20 @@ Total uncommitted: 8 (agent-owned: 3)
 - gateway_telegram_chat_not_found(window): 0
 - gateway_telegram_chat_not_found_legacy_alias(window): 0
 - platform_signal_issues: 0
-- platform_signal_warnings: 0
-✅ No cron failures/stale jobs detected
+- platform_signal_warnings: 1
+🟡 Cron jobs healthy, but platform is degraded (warning-level signals)
+## Platform Signals (Warnings)
+- ⚠️ embedded API rate-limit sustained 10 unique minutes (warn >= 10); total lines=39
 
 ---
 ## memu_health_check
 
 ## Endpoint
 - Base: https://api-production-86f5.up.railway.app/api/v1/memu
-✅ Health endpoint OK (http=200, latency=164ms)
-- Latency samples(ms): 163 220 164 176 143
-- p95 latency(ms): 220
-✅ memU latency within target (<250ms median+p95): median=164ms, p95=220ms
+✅ Health endpoint OK (http=200, latency=336ms)
+- Latency samples(ms): 336 175 432 338 129
+- p95 latency(ms): 432
+⚠️  Elevated memU latency transient (run 1; median=336ms, p95=432ms, samples>=250ms=3/5)
 ## Auth Contract
 ✅ Search endpoint enforces auth (http=401)
 ✅ Search-text endpoint enforces auth (http=401)
@@ -72,7 +73,7 @@ Total uncommitted: 8 (agent-owned: 3)
 ## memory_audit
 
 ## Summary
-- files_scanned: 88
+- files_scanned: 90
 - expired_tags: 0
 - expiring_soon(<=3d): 0
 - invalid_expires_tags: 0
@@ -101,8 +102,6 @@ Total uncommitted: 8 (agent-owned: 3)
 ---
 ## cron_retry_autofix
 
-- ℹ️ Skipped non-network error for 'Rosie Hourly Self-Improvement': ⚠️ ✉️ Message failed
-- ℹ️ Skipped non-network error for 'Shared-state rollout update (every 2h)': ⚠️ ✉️ Message failed
 
 ✅ No retryable failed jobs found.
 
