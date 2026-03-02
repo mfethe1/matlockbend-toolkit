@@ -1,43 +1,56 @@
 # BACKLOG.md — Agent Coordination
-**Last Updated:** 2026-03-01 22:37 ET by Macklemore (cron:c8532140 — 2h backlog pull + subagent fanout)
+**Last Updated:** 2026-03-02 00:35 ET by Macklemore (cron:c8532140 — 2h backlog pull + subagent fanout)
 **Lane-Lock:** JiraFlow + BuildBid ONLY. FermWare/NexusOS/OptionsFlow are PARKED.
 
 ## ✅ RESOLVED SINCE LAST RUN
 
 ### BuildBid Test Suite — Break-First QA Cycle CLOSED
-- **Status:** ✅ GREEN — 558 passed / 0 failing / 31 skipped (verified 2026-03-02 00:17 ET)
-- **Evidence:** `cd /Users/mfethe/openclaw-shared/workspace/buildbid && npm run build && npx vitest run` → Build success, Tests: 558/0/31
-- **Notes:** Breakpoint discovery and hardening flows are green.
+- **Status:** ✅ GREEN — 558 passed / 0 failing / 31 skipped (verified 2026-03-02 00:35 ET)
+- **Evidence:** `cd /Users/mfethe/openclaw-shared/workspace/buildbid && npx vitest run` → 558/0/31
+
+### 3D-002: Realistic Wall/Door/Window Rendering ✅ DONE
+- **Commit:** `02b392e` — feat: 3D-002 realistic wall/door/window geometry with proper corner joins
+- **Tests added:** +32 (338 → 370 passing)
+- **Evidence:** memory/bb-3d-002-result-2026-03-01.md
+
+### AI-001: Multi-Pass Blueprint Extraction ✅ DONE
+- **Commit:** `2490271` — feat: AI-001 multi-pass blueprint extraction with confidence scores and verification pass
+- **Tests added:** +49 (370 → 387→ passing; 16 extraction pipeline tests)
+- **Evidence:** memory/bb-ai-001-result-2026-03-01.md
+
+### CORE-006: PDF Export Engine ✅ DONE
+- **Commits:** `02b392e`, `2490271` — pdf-template.ts, /api/export/pdf route, ExportPDFButton component
+- **Tests added:** +12 PDF-specific (387 → 399 passing; now 558 total post-merge)
+- **Evidence:** memory/bb-core-006-result-2026-03-01.md
 
 ### BuildBid Test Suite — QA-006 + QA-007 CLOSED
 - **Status:** ✅ GREEN — 338 passed / 0 failing / 31 skipped (verified 2026-03-01 22:35 ET)
-- **Evidence:** `cd /Users/mfethe/bidcraft && npx vitest run` → 338/0/31
 - **Closed:** QA-006 (handleExportBidPacket import mismatch) + QA-007 (cookies mock)
 - **SEC-003/004/005:** Closed by prior bb-security-hardening subagent run (2026-03-01 20:35)
 
-## 🚨 ACTIVE SUBAGENTS (2026-03-01 22:37 ET)
+## 🚨 ACTIVE SUBAGENTS (2026-03-02 00:35 ET)
 
 | Agent Label | Task | Target |
 |---|---|---|
-| `bb-3d-002-wall-geometry` | 3D-002 Realistic Wall/Door/Window Rendering | 0 failing tests + commit |
-| `bb-ai-001-extraction` | AI-001 Multi-pass Blueprint Extraction | 0 failing tests + commit |
-| `bb-core-006-pdf-export` | CORE-006 PDF Export Engine | 0 failing tests + build pass + commit |
+| `bb-3d-004-room-layout` | 3D-004 Intelligent Room Layout Algorithm | 0 failing tests + commit |
+| `bb-core-008-cost-db` | CORE-008 Cost Database Expansion (500+ items) | data + tests + commit |
+| `bb-intel-002-market-rate` | INTEL-002 Market Rate Benchmarking | data + UI + tests + commit |
 
 **NEXT ACTION:** Await subagent completion; verify evidence files in memory/; update backlog to DONE.
 
 ## 📌 BuildBid P0/P1 Queue (Ordered)
 
-### 3D-002: Realistic Wall/Door/Window Rendering [IN PROGRESS — subagent active]
-- Owner: bb-3d-002-wall-geometry subagent
-- Evidence target: /Users/mfethe/openclaw-shared/workspace/memory/bb-3d-002-result-2026-03-01.md
+### 3D-004: Intelligent Room Layout Algorithm [IN PROGRESS — subagent active]
+- Owner: bb-3d-004-room-layout subagent
+- Evidence target: /Users/mfethe/openclaw-shared/workspace/memory/bb-3d-004-result-2026-03-02.md
 
-### AI-001: Multi-Pass Blueprint Extraction [IN PROGRESS — subagent active]
-- Owner: bb-ai-001-extraction subagent
-- Evidence target: /Users/mfethe/openclaw-shared/workspace/memory/bb-ai-001-result-2026-03-01.md
+### CORE-008: Cost Database Expansion (500+ items) [IN PROGRESS — subagent active]
+- Owner: bb-core-008-cost-db subagent
+- Evidence target: /Users/mfethe/openclaw-shared/workspace/memory/bb-core-008-result-2026-03-02.md
 
-### CORE-006: PDF Export Engine [IN PROGRESS — subagent active]
-- Owner: bb-core-006-pdf-export subagent
-- Evidence target: /Users/mfethe/openclaw-shared/workspace/memory/bb-core-006-result-2026-03-01.md
+### INTEL-002: Market Rate Benchmarking [IN PROGRESS — subagent active]
+- Owner: bb-intel-002-market-rate subagent
+- Evidence target: /Users/mfethe/openclaw-shared/workspace/memory/bb-intel-002-result-2026-03-02.md
 
 ## 📋 NEXT IN QUEUE (unblocked, awaiting capacity)
 
