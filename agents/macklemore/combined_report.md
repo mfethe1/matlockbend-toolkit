@@ -1,4 +1,4 @@
-# Combined Pulse Report — 2026-03-01 19:04
+# Combined Pulse Report — 2026-03-01 20:04
 
 ---
 ## pulse_check
@@ -6,10 +6,10 @@
 ## Disk
 ✅ Root disk at 5%
 ## Memory
-Free pages: 131295
-Memory delta vs last run: 75447 pages
+Free pages: 39987
+Memory delta vs last run: -91308 pages
 ## Git
-Total uncommitted: 8 (agent-owned: 2)
+Total uncommitted: 9 (agent-owned: 4)
 ✅ Git clean enough
 ## EDrive
 ✅ EDrive mounted
@@ -32,14 +32,14 @@ Total uncommitted: 8 (agent-owned: 2)
 - jobs_with_invalid_model_refs: 0
 - model_autofixes_applied: 0
 - delivery_target_autofixes_applied: 0
-- avg_last_duration_ms: 67881
+- avg_last_duration_ms: 68658
 - p95_last_duration_ms: 323669
-- slow_jobs_over_60s: 12
+- slow_jobs_over_60s: 13
 - max_slow_job_ms: 351021
 - log_window_minutes: 180
 - gateway_embeddings_quota_errors(window): 0
-- gateway_embedded_api_rate_limit(window): 48
-- gateway_embedded_api_rate_limit_unique_minutes(window): 10
+- gateway_embedded_api_rate_limit(window): 0
+- gateway_embedded_api_rate_limit_unique_minutes(window): 0
 - node_gateway_etimedout(window): 0
 - node_module_missing_ignore(window): 0
 - node_module_missing_ignore_recovered_now: false
@@ -48,20 +48,18 @@ Total uncommitted: 8 (agent-owned: 2)
 - gateway_telegram_chat_not_found(window): 0
 - gateway_telegram_chat_not_found_legacy_alias(window): 0
 - platform_signal_issues: 0
-- platform_signal_warnings: 1
-🟡 Cron jobs healthy, but platform is degraded (warning-level signals)
-## Platform Signals (Warnings)
-- ⚠️ embedded API rate-limit sustained 10 unique minutes (warn >= 10); total lines=48
+- platform_signal_warnings: 0
+✅ No cron failures/stale jobs detected
 
 ---
 ## memu_health_check
 
 ## Endpoint
 - Base: https://api-production-86f5.up.railway.app/api/v1/memu
-✅ Health endpoint OK (http=200, latency=168ms)
-- Latency samples(ms): 177 137 179 147 168
-- p95 latency(ms): 179
-✅ memU latency within target (<250ms median+p95): median=168ms, p95=179ms
+✅ Health endpoint OK (http=200, latency=183ms)
+- Latency samples(ms): 222 183 165 192 169
+- p95 latency(ms): 222
+✅ memU latency within target (<250ms median+p95): median=183ms, p95=222ms
 ## Auth Contract
 ✅ Search endpoint enforces auth (http=401)
 ✅ Search-text endpoint enforces auth (http=401)
@@ -102,6 +100,7 @@ Total uncommitted: 8 (agent-owned: 2)
 ---
 ## cron_retry_autofix
 
+- ℹ️ Skipped non-network error for 'Rosie Hourly Self-Improvement': ⚠️ ✉️ Message failed
 - ℹ️ Skipped non-network error for 'Shared-state rollout update (every 2h)': ⚠️ ✉️ Message failed
 
 ✅ No retryable failed jobs found.
