@@ -1,5 +1,5 @@
 # BACKLOG.md — Agent Coordination
-**Last Updated:** 2026-03-02 04:35 ET by Macklemore (BuildBid 2h backlog cron — subagents dispatched)
+**Last Updated:** 2026-03-02 06:35 ET by Macklemore (BuildBid 2h backlog cron — subagents dispatched)
 **Lane-Lock:** JiraFlow + BuildBid ONLY. FermWare/NexusOS/OptionsFlow are PARKED.
 
 ## ✅ RESOLVED SINCE LAST RUN
@@ -41,17 +41,25 @@
 - **Tests added:** +36 (market-benchmarks.test.ts 36/36)
 - **Evidence:** memory/bb-intel-002-result-2026-03-02.md
 
+### 3D-005: 3D Floor Plan from Room Layout ✅ DONE
+- **Commit:** `eafd9df` — interactive 3D floor plan viewer
+- **Completed:** 2026-03-02 06:35 ET
+
+### COLLAB-001: Multi-user Collaboration ✅ DONE
+- **Commits:** `f1d6cad` + `2afbbee` — multi-user comments + shared editing wired into estimate detail
+- **Completed:** 2026-03-02 06:35 ET
+
 ### BuildBid Test Suite — GREEN
-- **Status:** ✅ 747 passed / 0 failing (verified 2026-03-02 02:45 ET)
+- **Status:** ✅ 796 passed / 31 skipped (verified 2026-03-02 06:35 ET)
 
 ---
 
-## 🚨 ACTIVE SUBAGENTS (2026-03-02 04:35 ET)
+## 🚨 ACTIVE SUBAGENTS (2026-03-02 06:35 ET)
 
 | Agent Label | Task | Target |
 |---|---|---|
-| 3D-005-floor-plan-integration | 3D Floor Plan from Room Layout | ~/openclaw-shared/workspace/buildbid |
-| COLLAB-001-collaboration | Multi-user Comments + Shared Editing | ~/openclaw-shared/workspace/buildbid |
+| EXPORT-001-pdf-export | PDF Export for Estimates | ~/openclaw-shared/workspace/buildbid |
+| STRIPE-001-billing | Stripe Subscription Billing | ~/openclaw-shared/workspace/buildbid |
 
 ---
 
@@ -65,15 +73,23 @@
 - Owner: Macklemore
 - Blocked: email provider setup needed
 
-### 3D-005: 3D Floor Plan from Room Layout 🔄 IN PROGRESS
-- Owner: Macklemore (subagent dispatched 04:35 ET)
-- P1, no external deps (room-layout.ts + FloorPlan3D exist, need integration)
-- Agent: 3D-005-floor-plan-integration
+### 3D-005: 3D Floor Plan from Room Layout ✅ DONE
+- Commit: `eafd9df` — interactive 3D floor plan viewer
+- Verified: 2026-03-02 06:35 ET
 
-### COLLAB-001: Multi-user collaboration (comments, shared editing) 🔄 IN PROGRESS
-- Owner: Macklemore (subagent dispatched 04:35 ET)
-- P1, no external deps
-- Agent: COLLAB-001-collaboration
+### COLLAB-001: Multi-user collaboration (comments, shared editing) ✅ DONE
+- Commits: `f1d6cad` + `2afbbee` — multi-user comments + shared editing + wired into estimate detail
+- Verified: 2026-03-02 06:35 ET
+
+### EXPORT-001: Professional PDF Export for Estimates 🔄 IN PROGRESS
+- Owner: Macklemore (subagent dispatched 06:35 ET)
+- P1, no external deps (pdf-lib already installed)
+- Agent: EXPORT-001-pdf-export
+
+### STRIPE-001: Stripe Subscription Billing Flow 🔄 IN PROGRESS
+- Owner: Macklemore (subagent dispatched 06:35 ET)
+- P1, stripe package already installed
+- Agent: STRIPE-001-billing
 
 ## 📌 Open-Source Improvement Sweep — Top Priorities
 - [P0] [C29] **Reliable subagent completion contract (`subagent:complete` internal hook + persisted ledger)**
