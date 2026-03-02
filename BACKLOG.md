@@ -1,5 +1,5 @@
 # BACKLOG.md — Agent Coordination
-**Last Updated:** 2026-03-02 04:21 ET by Lenny (break-first QA cron)
+**Last Updated:** 2026-03-02 04:35 ET by Macklemore (BuildBid 2h backlog cron — subagents dispatched)
 **Lane-Lock:** JiraFlow + BuildBid ONLY. FermWare/NexusOS/OptionsFlow are PARKED.
 
 ## ✅ RESOLVED SINCE LAST RUN
@@ -46,11 +46,12 @@
 
 ---
 
-## 🚨 ACTIVE SUBAGENTS (2026-03-02 02:45 ET)
+## 🚨 ACTIVE SUBAGENTS (2026-03-02 04:35 ET)
 
 | Agent Label | Task | Target |
 |---|---|---|
-| (none) | | |
+| 3D-005-floor-plan-integration | 3D Floor Plan from Room Layout | ~/openclaw-shared/workspace/buildbid |
+| COLLAB-001-collaboration | Multi-user Comments + Shared Editing | ~/openclaw-shared/workspace/buildbid |
 
 ---
 
@@ -64,13 +65,15 @@
 - Owner: Macklemore
 - Blocked: email provider setup needed
 
-### 3D-005: 3D Floor Plan from Room Layout
-- Owner: Unassigned
+### 3D-005: 3D Floor Plan from Room Layout 🔄 IN PROGRESS
+- Owner: Macklemore (subagent dispatched 04:35 ET)
 - P1, no external deps (room-layout.ts + FloorPlan3D exist, need integration)
+- Agent: 3D-005-floor-plan-integration
 
-### COLLAB-001: Multi-user collaboration (comments, shared editing)
-- Owner: Unassigned
+### COLLAB-001: Multi-user collaboration (comments, shared editing) 🔄 IN PROGRESS
+- Owner: Macklemore (subagent dispatched 04:35 ET)
 - P1, no external deps
+- Agent: COLLAB-001-collaboration
 
 ## 📌 Open-Source Improvement Sweep — Top Priorities
 - [P0] [C29] **Reliable subagent completion contract (`subagent:complete` internal hook + persisted ledger)**

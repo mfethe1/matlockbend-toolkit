@@ -1,17 +1,17 @@
-# Cron Health Check — 2026-03-02 03:05
+# Cron Health Check — 2026-03-02 05:05
 
 ## Summary
 - parser_mode: jobs.json
 - jobs_enabled: 46
-- jobs_running_now: 1
-- jobs_with_issues: 2
+- jobs_running_now: 2
+- jobs_with_issues: 1
 - jobs_with_invalid_model_refs: 0
 - model_autofixes_applied: 0
 - delivery_target_autofixes_applied: 0
-- avg_last_duration_ms: 136085
-- p95_last_duration_ms: 726256
-- slow_jobs_over_60s: 20
-- max_slow_job_ms: 900037
+- avg_last_duration_ms: 103190
+- p95_last_duration_ms: 300056
+- slow_jobs_over_60s: 21
+- max_slow_job_ms: 323669
 - log_window_minutes: 180
 - gateway_embeddings_quota_errors(window): 0
 - gateway_embedded_api_rate_limit(window): 0
@@ -26,5 +26,4 @@
 - platform_signal_issues: 0
 - platform_signal_warnings: 0
 ## Issues
-- 345e7c39-f313-4698-b0f6-b25c4eeb0edb | memu watchdog | status=ok | consecutiveErrors=0 | stale=true | neverRan=false
-- 902b39ec-7118-41b0-88f6-b8639806d9dd | fumemory log rotation (daily) | status=ok | consecutiveErrors=0 | stale=true | neverRan=false
+- fecff1bc-cf7a-47a3-9867-2af7c03ed61a | Workspace git sync (hourly) | status=error | consecutiveErrors=2 | stale=false | neverRan=false
