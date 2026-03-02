@@ -232,3 +232,23 @@
 - **Edrive CIFS mount** — fragile; Windows desktop must be on; local fallback at `~/agent_coordination/`
 - **Brave Search API** — token invalid since 2026-02-14
 - **OpenAI Embedding Quota** — exhausted as of 2026-03-01; confirmed still down 2026-03-01 18:03 ET. `memory_search` unavailable until quota is topped up or provider is switched. Fallback: direct file reads (`memory/YYYY-MM-DD.md`, `MEMORY.md`).
+
+## Weekly Synthesis 2026-03-02
+
+## Personal Preferences
+- NATS 2.10.29 with JetStream enabled (256MB mem, 1GB file store in /tmp) (Source: 2026-02-23.md)
+- Health endpoint: https://nats-jetstream-production-2a06.up.railway.app/healthz → 200 OK (Source: 2026-02-23.md)
+- Internal URL: `nats://nats-jetstream.railway.internal:4222` (Source: 2026-02-23.md)
+- **swarm-gateway deployed to Railway** (`swarm-gateway` service) (Source: 2026-02-23.md)
+- Connects to NATS via internal URL ✅ (Source: 2026-02-23.md)
+- JetStream KV lane locking works ✅ (acquired fencing token 2) (Source: 2026-02-23.md)
+- Heartbeats publishing ✅ (Source: 2026-02-23.md)
+- Smoke task executing ✅ (Source: 2026-02-23.md)
+
+## Project History
+- **NATS JetStream deployed to Railway** (`fumemory-infra` project, `nats-jetstream` service) (Source: 2026-02-23.md)
+- **Coordination root:** `/Volumes/Edrive/Projects/agent-coordination/` (available) (Source: 2026-02-23.md)
+- Production URL: buildbid.app (Railway, project bidcraft-prod) (Source: 2026-02-23.md)
+
+## Operational Lessons
+- Warden respawn 409 name collision still needs UUID suffix fix (Source: 2026-02-23.md)

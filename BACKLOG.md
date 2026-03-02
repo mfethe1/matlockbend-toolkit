@@ -1,8 +1,19 @@
 # BACKLOG.md — Agent Coordination
-**Last Updated:** 2026-03-02 06:35 ET by Macklemore (BuildBid 2h backlog cron — subagents dispatched)
+**Last Updated:** 2026-03-02 08:20 ET by Lenny (Break-first QA cycle 15)
 **Lane-Lock:** JiraFlow + BuildBid ONLY. FermWare/NexusOS/OptionsFlow are PARKED.
 
 ## ✅ RESOLVED SINCE LAST RUN
+
+### SEC-CYCLE15: Auth breakpoint hardening — /api/agent/chat + /api/agent/jobs ✅ DONE
+- **Cycle:** 15 (break-first QA 2026-03-02 08:15 ET)
+- **Breakpoints patched:**
+  - `/api/agent/chat` POST — accepted unauthenticated requests, processed as `userId: "anonymous"` (AI token drain, data leak)
+  - `/api/agent/jobs` POST — accepted unauthenticated job submissions, ran as `userId: "demo-user"` (background job abuse)
+- **Fixes:** Added hard 401 rejection before payload processing in both routes
+- **Tests added:** +2 (820 → 822 passing; cycle15 test file added)
+- **Evidence:** tests/security/unauth-api-breakpoints-cycle15.test.ts
+- **Build:** ✅ clean (compiled successfully)
+- **Full suite:** ✅ 822/822 passed (72 test files)
 
 ### SEC-CYCLE14: Auth breakpoint hardening (4 routes) ✅ DONE
 - **Cycle:** 14 (break-first QA 2026-03-02 04:16 ET)
