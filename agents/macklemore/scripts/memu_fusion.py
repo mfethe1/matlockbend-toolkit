@@ -1,12 +1,14 @@
 #!/usr/bin/env python3
-"""Lightweight memU retrieval fusion prototype.
+"""memU Fusion — hybrid retrieval + lightweight cache (productionized).
 
-Implements a practical pattern used by mem0/Letta-style systems:
-1) run semantic + keyword lookup,
-2) blend with Reciprocal Rank Fusion,
-3) gracefully degrade to keyword-only on embedding/LLM pressure.
+Implements practical patterns from tiered memory systems:
+- dual retrieval path (semantic + keyword), fused with RRF
+- resilience with retry/backoff and semantic fallback
+- short-lived local result cache for hot repeated queries
+- safe normalization + optional key hygiene
 """
 
+import hashlib
 import json
 import os
 import random
@@ -20,11 +22,30 @@ from urllib.error import URLError, HTTPError
 def get_api_key():
     key = os.environ.get("MEMU_API_KEY") or os.environ.get("MEMU_SHARED_SECRET")
     if key:
-        return key
+        return key.strip()
 
     workspace_root = os.path.abspath(os.path.join(os.path.dirname(__file__), "../../.."))
+    for path in [
+        os.path.join(workspace_root, ".env"),
+        os.path.join(workspace_root, "secrets", "memu.env"),
+        os.path.join(os.path.expanduser("~/.config"), "memu.env"),
+    ]:
+        try:
+            with open(path, "r", encoding="utf-8") as f:
+                for line in f:
+                    if line.startswith("#"):
+                        continue
+                    if "=" not in line:
+                        continue
+                    k, v = line.strip().split("=", 1)
+                    if k.strip() in ("MEMU_API_KEY", "MEMU_SHARED_SECRET") and v.strip():
+                        return v.strip().strip('\"').strip("'")
+        except FileNotFoundError:
+            pass
+
+    workspace_secrets = os.path.join(workspace_root, "SECRETS.md")
     try:
-        with open(os.path.join(workspace_root, "SECRETS.md"), "r", encoding="utf-8") as f:
+        with open(workspace_secrets, "r", encoding="utf-8") as f:
             for line in f:
                 if "memu_" in line:
                     for w in line.replace("`", " ").split():
@@ -33,12 +54,75 @@ def get_api_key():
     except FileNotFoundError:
         pass
 
-    print("Warning: MEMU_API_KEY not found in environment or SECRETS.md", file=sys.stderr)
+    print("Warning: MEMU_API_KEY not found in environment or SECRETS", file=sys.stderr)
     return None
 
 
+def cache_file_path():
+    root = os.environ.get("MEMU_CACHE_DIR")
+    if root:
+        return os.path.join(root, "memu_query_cache.json")
+
+    candidates = [
+        os.path.expanduser("~/.cache/macklemore/memu_query_cache.json"),
+        os.path.expanduser("/tmp/macklemore-memu-query-cache.json"),
+    ]
+    return candidates[0]
+
+
+def load_cache(path):
+    if not os.path.exists(path):
+        return {}
+    try:
+        with open(path, "r", encoding="utf-8") as f:
+            data = json.load(f)
+            if isinstance(data, dict):
+                return data
+    except Exception:
+        return {}
+    return {}
+
+
+def save_cache(path, cache):
+    try:
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+    except Exception:
+        pass
+    try:
+        with open(path, "w", encoding="utf-8") as f:
+            json.dump(cache, f)
+    except Exception:
+        pass
+
+
+def cache_key(query, limit):
+    normalized = " ".join(query.lower().strip().split())
+    key_src = f"{normalized}|{limit}"
+    return hashlib.sha256(key_src.encode("utf-8")).hexdigest()
+
+
+def get_cached(cache, key):
+    ttl = int(os.environ.get("MEMU_QUERY_TTL_SECONDS", "600"))
+    if key not in cache:
+        return None
+
+    entry = cache[key]
+    ts = float(entry.get("ts", 0))
+    if time.time() - ts > ttl:
+        return None
+
+    return entry.get("results")
+
+
+def set_cache(cache, key, results):
+    cache[key] = {
+        "ts": time.time(),
+        "results": results,
+    }
+
+
 def _sleep_jitter(base):
-    # Small random jitter reduces synchronized retries under pressure.
+    # Reduce synchronized retry storms under shared pressure.
     time.sleep(base + random.uniform(0, 0.25 * base))
 
 
@@ -78,17 +162,17 @@ def fetch_results(endpoint, payload, key, max_retries=3, timeout=12):
                     delay = int(retry_after) if retry_after and retry_after.isdigit() else min(2 ** attempt, 6)
                     _sleep_jitter(delay)
                     continue
-            if code == 429:
-                print(f"[{endpoint}] rate limited (429)", file=sys.stderr)
-                raise RuntimeError("rate_limited")
+                if code == 429:
+                    print(f"[{endpoint}] rate limited (429)", file=sys.stderr)
+                    raise RuntimeError("rate_limited")
             print(f"[{endpoint}] HTTP {code}: {raw}", file=sys.stderr)
             return []
 
-        except (URLError, TimeoutError) as e:
+        except (URLError, TimeoutError):
             if attempt < max_retries:
                 _sleep_jitter(min(2 ** attempt, 5))
                 continue
-            print(f"[{endpoint}] network error: {e}", file=sys.stderr)
+            print(f"[{endpoint}] network error", file=sys.stderr)
             return []
 
     return []
@@ -126,12 +210,19 @@ def main():
         sys.exit(1)
 
     base_url = os.environ.get(
-        "MEMU_BASE_URL", "https://api-production-86f5.up-railway.app/api/v1/memu"
+        "MEMU_BASE_URL", "https://api-production-86f5.up.railway.app/api/v1/memu"
     )
-    # Correct accidental env typos gracefully.
+    # Fix common typo in env value.
     base_url = base_url.replace("up-railway", "up.railway")
 
-    # Step 1: run semantic + keyword retrieval in parallel-safe, resilient calls.
+    cfile = cache_file_path()
+    cache = load_cache(cfile)
+    key_hash = cache_key(query, limit)
+    if cached := get_cached(cache, key_hash):
+        print(json.dumps(cached, indent=2, ensure_ascii=False))
+        return
+
+    # Step 1: run semantic + keyword retrieval in resilient calls.
     semantic = []
     semantic_ok = True
     try:
@@ -139,7 +230,7 @@ def main():
     except RuntimeError:
         semantic_ok = False
         semantic = []
-        print("Semantic search degraded due rate limit; continuing with keyword-only fallback", file=sys.stderr)
+        print("Semantic search degraded due to rate limit; continuing with keyword-only fallback", file=sys.stderr)
 
     keyword = fetch_results(f"{base_url}/search-text", {"query": query, "k": limit * 2}, key)
 
@@ -147,7 +238,7 @@ def main():
     scores = {}
     docs = {}
     add_rankings(semantic, scores, docs, weight=1.0)
-    kw_weight = 1.2 if not semantic_ok else 1.0  # bias fallback path slightly toward precision
+    kw_weight = 1.2 if not semantic_ok else 1.0
     add_rankings(keyword, scores, docs, weight=kw_weight)
 
     ranked = sorted(scores.items(), key=lambda item: item[1], reverse=True)[:limit]
@@ -157,6 +248,9 @@ def main():
         if isinstance(doc, dict):
             doc["_rrf_score"] = round(score, 4)
         final_output.append(doc)
+
+    set_cache(cache, key_hash, final_output)
+    save_cache(cache, cfile)
 
     print(json.dumps(final_output, indent=2, ensure_ascii=False))
 
