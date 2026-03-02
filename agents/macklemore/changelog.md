@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-03-01 20:07 Macklemore Self-Improvement
+- **Fixed:** Corrected `memu_fusion.py` cache persistence bug (path/cache arg swap) so hybrid retrieval cache entries are actually saved and reused for repeated queries.
+- **Status:** Verified by querying `memu_fusion.py` twice and confirming cache file updates at `~/.cache/macklemore/memu_query_cache.json`.
+
 ## 2026-03-01 19:05 Macklemore Self-Improvement
 - **Implemented:** Added retry/backoff handling to `agents/macklemore/scripts/memu_query.sh` for memU POST calls (429/5xx/network retry with `Retry-After` support), so transient API pressure no longer kills manual lookups.
 - **Improved:** Kept keyword fallback path in `memu_query.sh` robust even when fused semantic path is unavailable by returning valid JSON after retries.
