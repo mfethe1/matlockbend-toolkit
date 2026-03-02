@@ -1,5 +1,5 @@
 # BACKLOG.md — Agent Coordination
-**Last Updated:** 2026-03-02 08:20 ET by Lenny (Break-first QA cycle 15)
+**Last Updated:** 2026-03-02 08:35 ET by Lenny (cron: BuildBid 2h backlog pull + subagent fanout)
 **Lane-Lock:** JiraFlow + BuildBid ONLY. FermWare/NexusOS/OptionsFlow are PARKED.
 
 ## ✅ RESOLVED SINCE LAST RUN
@@ -92,15 +92,25 @@
 - Commits: `f1d6cad` + `2afbbee` — multi-user comments + shared editing + wired into estimate detail
 - Verified: 2026-03-02 06:35 ET
 
-### EXPORT-001: Professional PDF Export for Estimates 🔄 IN PROGRESS
-- Owner: Macklemore (subagent dispatched 06:35 ET)
-- P1, no external deps (pdf-lib already installed)
-- Agent: EXPORT-001-pdf-export
+### EXPORT-001: Professional PDF Export for Estimates ✅ DONE
+- Commit: `987785b` — professional PDF export for estimates
+- Verified: 2026-03-02 08:35 ET (822/822 tests passing)
 
-### STRIPE-001: Stripe Subscription Billing Flow 🔄 IN PROGRESS
-- Owner: Macklemore (subagent dispatched 06:35 ET)
-- P1, stripe package already installed
-- Agent: STRIPE-001-billing
+### STRIPE-001: Stripe Subscription Billing Flow ✅ DONE
+- Commit: `d1eaadb` — Stripe subscription billing with checkout and webhooks
+- Verified: 2026-03-02 08:35 ET (822/822 tests passing)
+
+### FEASIBILITY-001: Context-Aware Feasibility Check Engine 🔄 IN PROGRESS
+- Owner: Lenny (subagent dispatched 08:35 ET)
+- Agent: f268f769
+
+### PACKET-001: Auto-Bid Packet Assembly 🔄 IN PROGRESS
+- Owner: Macklemore (subagent dispatched 08:35 ET)
+- Agent: d02f389a
+
+### GEOM-001: Geometry Extraction Real Pipeline 🔄 IN PROGRESS
+- Owner: Lenny (subagent dispatched 08:35 ET)
+- Agent: b5963c9a
 
 ## 📌 Open-Source Improvement Sweep — Top Priorities
 - [P0] [C29] **Reliable subagent completion contract (`subagent:complete` internal hook + persisted ledger)**

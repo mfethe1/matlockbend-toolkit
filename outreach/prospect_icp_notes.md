@@ -42,3 +42,13 @@ Top Jira pain points (r/agile, r/devops, 2025):
 **Signal:** "Transform your team's efficiency and productivity" — their own pitch language overlaps JiraFlow value prop
 **Angle:** "Your clients struggle with Jira overhead — JiraFlow gives them AI standups in 30s, no config needed"
 **Status:** NEW — pending outreach approval
+
+## 2026-03-02 New Prospects Contacted (Batch 3)
+**Source:** Web research (Atlassian partner directory, Clutch, partner sites)
+
+1. **ReleaseTEAM** | info@releaseteam.com | Atlassian Marketplace vendor, Jira consulting firm | Westminster CO | ICP: HIGH
+2. **Moser Consulting** | marketing@moserit.com | Atlassian Gold Partner, Indianapolis IN | ICP: HIGH (local!)
+3. **The Software House** | hello@tsh.io | Agile dev agency, 288+ employees, multi-client sprints | ICP: MEDIUM
+4. **Praecipio** | contact@praecipio.com | Atlassian Platinum Partner, Austin TX, 2025 Partner of Year | ICP: HIGH
+
+**All 4 sent 2026-03-02. Follow-up window: 2026-03-07 (5 business days)**

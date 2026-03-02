@@ -1,0 +1,14 @@
+2026-03-02T14:00:51Z / channel=email / recipient=jeff.kavlick@morelandconnect.com / status=ERROR / company=MorelandConnect / type=followup
+2026-03-02T14:00:51Z / channel=email / recipient=contact@markmurphy.io / status=ERROR / company=MorelandConnect / type=followup
+2026-03-02T14:00:51Z / channel=email / recipient=hello@kingsmendv.com / status=ERROR / company=Kingsmen Digital Ventures / type=followup
+2026-03-02T14:00:51Z / channel=email / recipient=iot@clearobject.com / status=ERROR / company=ClearObject / type=followup
+2026-03-02T14:00:51Z / channel=email / recipient=solutions@appfire.com / status=ERROR / company=Appfire / type=followup
+2026-03-02T14:02:07Z / channel=email / recipient=jeff.kavlick@morelandconnect.com / status=SENT / company=MorelandConnect / contact=Jeff Kavlick / type=followup
+2026-03-02T14:02:07Z / channel=email / recipient=contact@markmurphy.io / status=SENT / company=MorelandConnect / contact=Mark Murphy (CTO) / type=followup
+2026-03-02T14:02:07Z / channel=email / recipient=hello@kingsmendv.com / status=SENT / company=Kingsmen Digital Ventures / contact=Brandon Hahr (CEO) / type=followup
+2026-03-02T14:02:07Z / channel=email / recipient=iot@clearobject.com / status=SENT / company=ClearObject / contact=Engineering Team / type=followup
+2026-03-02T14:02:07Z / channel=email / recipient=solutions@appfire.com / status=SENT / company=Appfire / contact=Solutions/Partnerships Team / type=followup
+2026-03-02T14:04:03Z / channel=email / recipient=info@releaseteam.com / status=SENT / company=ReleaseTEAM / contact=General/Sales / type=new_outreach
+2026-03-02T14:04:03Z / channel=email / recipient=marketing@moserit.com / status=SENT / company=Moser Consulting / contact=Marketing Team / type=new_outreach
+2026-03-02T14:04:03Z / channel=email / recipient=hello@tsh.io / status=SENT / company=The Software House / contact=General / type=new_outreach
+2026-03-02T14:04:03Z / channel=email / recipient=contact@praecipio.com / status=SENT / company=Praecipio / contact=General/Sales / type=new_outreach
