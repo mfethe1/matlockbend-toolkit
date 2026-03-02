@@ -47,13 +47,56 @@ fi
 # Normalize common typo in env URLs
 MEMU_BASE_URL="${MEMU_BASE_URL//up-railway/up.railway}"
 
+MAX_MEMU_RETRIES=3
+
+is_retryable_http() {
+  case "$1" in
+    429|500|502|503|504|000) return 0 ;;
+    *) return 1 ;;
+  esac
+}
+
 json_post() {
   local endpoint="$1"
   local payload="$2"
-  curl -sS -X POST "$endpoint" \
-    -H "Content-Type: application/json" \
-    -H "X-MemU-Key: $KEY" \
-    -d "$payload"
+  local attempt=1
+  local http_code body_file headers_file retry_after delay
+
+  while [ "$attempt" -le "$MAX_MEMU_RETRIES" ]; do
+    body_file="$(mktemp)"
+    headers_file="$(mktemp)"
+
+    http_code=$(curl -sS -X POST "$endpoint" \
+      -H "Content-Type: application/json" \
+      -H "X-MemU-Key: $KEY" \
+      -d "$payload" \
+      -D "$headers_file" -o "$body_file" -w "%{http_code}" 2>/dev/null || echo "000")
+
+    if [ "$http_code" -ge 200 ] && [ "$http_code" -lt 300 ]; then
+      cat "$body_file"
+      rm -f "$body_file" "$headers_file"
+      return 0
+    fi
+
+    echo "memU request failed (attempt $attempt/$MAX_MEMU_RETRIES): $endpoint => HTTP $http_code" >&2
+
+    if is_retryable_http "$http_code" && [ "$attempt" -lt "$MAX_MEMU_RETRIES" ]; then
+      retry_after=$(awk 'BEGIN{IGNORECASE=1} /^Retry-After:/ {gsub(/\r/, "", $2); print $2; exit}' "$headers_file")
+      delay="$(retry_delay=$((2 ** attempt)); echo $retry_after | grep -E '^[0-9]+$' >/dev/null && echo "$retry_after" || echo "$retry_delay")"
+
+      # Keep recovery short during local automation.
+      [ "$delay" -gt 12 ] && delay=12
+      rm -f "$body_file" "$headers_file"
+      sleep "$delay"
+      attempt=$((attempt + 1))
+      continue
+    fi
+
+    rm -f "$body_file" "$headers_file"
+    return 1
+  done
+
+  return 1
 }
 
 # Fused retrieval path (recommended): semantic + keyword + RRF, resilient fallback.
@@ -69,10 +112,12 @@ fi
 
 case "$MODE" in
   semantic)
-    json_post "$MEMU_BASE_URL/search" "{\"query\":\"$QUERY\",\"k\":$LIMIT}" | jq .
+    result=$(json_post "$MEMU_BASE_URL/search" "{\"query\":\"$QUERY\",\"k\":$LIMIT}")
+    echo "$result" | jq .
     ;;
   keyword)
-    json_post "$MEMU_BASE_URL/search-text" "{\"query\":\"$QUERY\",\"k\":$LIMIT}" | jq .
+    result=$(json_post "$MEMU_BASE_URL/search-text" "{\"query\":\"$QUERY\",\"k\":$LIMIT}")
+    echo "$result" | jq .
     ;;
   *)
     echo "Unknown mode '$MODE'. Use fused, semantic, or keyword." >&2

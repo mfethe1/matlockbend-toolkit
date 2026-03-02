@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-03-01 19:05 Macklemore Self-Improvement
+- **Implemented:** Added retry/backoff handling to `agents/macklemore/scripts/memu_query.sh` for memU POST calls (429/5xx/network retry with `Retry-After` support), so transient API pressure no longer kills manual lookups.
+- **Improved:** Kept keyword fallback path in `memu_query.sh` robust even when fused semantic path is unavailable by returning valid JSON after retries.
+- **Verified:** Ran `bash -n` and `MEMU_API_KEY=dummy agents/macklemore/scripts/memu_query.sh "test query" 1 keyword` successfully, then `run_all.sh` (reports green with 1 warning on sustained platform rate-limit minutes).
+
 ## 2026-03-01 17:04 Macklemore Self-Improvement
 - **Implemented:** Hardened `agents/macklemore/scripts/memu_query.sh` to run hybrid memU recall (`memu_fusion.py`) by default, with automatic semantic+keyword fusion and a keyword-only fallback path.
 - **Fixed:** Removed aspirational/unbacked items from `agents/macklemore/CONFIG.md` so agent docs match shipped behavior only.
