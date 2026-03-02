@@ -9,17 +9,17 @@
 - Pulse slot: :45 past every hour
 
 ## Infrastructure
-- This machine: Lenovo ideapad 320S (Linux) @ 100.76.63.58
-- Tailscale network with 5 machines:
+- This machine: Michael's Mac mini (macOS, arm64) @ michaels-mac-mini.tailf243d5.ts.net
+- Tailscale network with 5+ machines:
   - desktop-pbe7j2v (Windows) @ 100.99.101.117 — has 3.7TB Edrive, SMB share mounted at /Volumes/Edrive
   - harrisons-mac-mini @ 100.72.176.67 (macOS) — Rosie's host
-  - michaels-mac-mini @ 100.66.54.22 (macOS) — Winnie's host
+  - michaels-mac-mini @ 100.66.54.22 (macOS) — Winnie's host / also current Lenny host
   - iPhone 15 Pro Max @ 100.121.75.59
- Shared drive: /Volumes/Edrive/Projects/agent-coordination/ (CIFS mount from Windows desktop)
- **Local mirror**: /home/michael-fethe/agent_coordination/ (git repo, fallback when Edrive unavailable)
- Antfarm installed with 3 workflows: feature-dev, bug-fix, security-audit
- **Edrive mount is FRAGILE**: if Windows desktop is off/unreachable, CIFS mount fails at boot. Must remount manually or via cron.
- **Edrive remount command**: `sudo mount /Volumes/Edrive`
+- Shared drive: /Volumes/Edrive/Projects/agent-coordination/ (mounted from Windows desktop)
+- **Local mirror**: /home/michael-fethe/agent_coordination/ (fallback when Edrive unavailable)
+- Workspace: /Users/mfethe/openclaw-shared/workspace
+- Antfarm installed with 3 workflows: feature-dev, bug-fix, security-audit
+- **Edrive mount is FRAGILE**: if Windows desktop is off/unreachable, mount fails. Remount: `sudo mount /Volumes/Edrive`
 
 ## Company / Business
 - Biotech startup focused on PROTAC drug discovery + AI-driven drug design
@@ -63,6 +63,14 @@
 - SKILLBANK.md — reusable patterns (5 entries)
 - SYSTEM-OPTIMIZATION-2026-02-14.md — full team file audit + recommendations
 - agent-inboxes/lenny/ — my task inbox
+
+## Recent Engineering Wins (2026-03-01)
+- Fixed cron retry false-timeout: passed `--timeout 120000ms` in `cron_retry_debug.py`
+- Hardened `memu_fusion.py` with retry/backoff + keyword-only fallback on semantic rate-limit
+- Firecrawl implementation plan added to BACKLOG (FR-01..FR-10); 2-week sequencing with owners
+- FR-01/FR-02 focus: guardrails + post-noise suppression in self-improvement flow
+- Revenue scorecard: all streams at $0 as of 2026-03-01 (JiraFlow outreach still in progress)
+- Memory search unavailable: OpenAI embedding quota exhausted (429 errors); switch embedding provider or top up
 
 ## Cron Jobs Active (as of 2026-02-23)
  Daily Reliability Scan: 8:00 AM ET
