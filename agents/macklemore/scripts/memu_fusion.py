@@ -250,7 +250,7 @@ def main():
         final_output.append(doc)
 
     set_cache(cache, key_hash, final_output)
-    save_cache(cache, cfile)
+    save_cache(cfile, cache)
 
     print(json.dumps(final_output, indent=2, ensure_ascii=False))
 
