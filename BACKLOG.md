@@ -1,8 +1,20 @@
 # BACKLOG.md — Agent Coordination
-**Last Updated:** 2026-03-02 02:45 ET by Macklemore (cron)
+**Last Updated:** 2026-03-02 04:21 ET by Lenny (break-first QA cron)
 **Lane-Lock:** JiraFlow + BuildBid ONLY. FermWare/NexusOS/OptionsFlow are PARKED.
 
 ## ✅ RESOLVED SINCE LAST RUN
+
+### SEC-CYCLE14: Auth breakpoint hardening (4 routes) ✅ DONE
+- **Cycle:** 14 (break-first QA 2026-03-02 04:16 ET)
+- **Breakpoints patched:**
+  - `/api/agent/outlook-sync` GET+POST — leaked env config, allowed anonymous trigger
+  - `/api/outreach` POST — unauthenticated sub outreach dispatch
+  - `/api/scope-check` POST — unauthenticated scope completeness analysis
+  - `/api/reports/customer` POST — unauthenticated customer report generation
+- **Tests added:** +5 (747 → 752 passing; cycle14 test file added)
+- **Evidence:** tests/security/unauth-api-breakpoints-cycle14.test.ts
+- **Build:** ✅ clean (no errors)
+- **Full suite:** ✅ 752/752 passed
 
 ### AI-002: Scope Gap Detection API + UI Panel ✅ DONE
 - **Commit:** `644aa6e`
