@@ -1,5 +1,5 @@
 # BACKLOG.md — Agent Coordination
-**Last Updated:** 2026-03-01 16:38 ET by Macklemore (BuildBid 2h backlog pull + subagent fanout — root cause: Next.js dist/server MISSING from node_modules; H24 committed; 2 new agents: bb-test-fix-2026-03-01 + bb-test-gate-h10a)
+**Last Updated:** 2026-03-01 18:35 ET by Macklemore (cron:c8532140 — tests GREEN: 29 passed/3 skipped/0 failing; 3 sub-agents spawned for BB-PM4 GAPs: bb-gap1-change-orders-api, bb-gap2-schedule-api, bb-gap3-world-model)
 **BB-PM-4:** ✅ DONE — `/Users/mfethe/openclaw-shared/workspace/memory/bb-pm-4-impl-specs-2026-03-01.md` (1420 lines, 49KB — 7 feature areas, full SQL/TypeScript/API specs, sprint plan, release gate)
 **Lane-Lock:** JiraFlow + BuildBid ONLY. FermWare/NexusOS/OptionsFlow are PARKED.
 
@@ -26,11 +26,12 @@
   - `security/unauth-api-breakpoints.test.ts`: `Cannot find module 'next/dist/server/web/spec-extension/request'`
 - **Prior backlog info was stale** — `handleExportBidPacket` and `cookies()` mock issues already fixed (commit e4e6062).
 - **H24 change-order diff:** ✅ COMMITTED (0340047 + 297147b)
-- **SUB-AGENTS ACTIVE:**
-  - `bb-test-fix-2026-03-01` → running `npm install` + verifying 0 failed suites
-  - `bb-test-gate-h10a` → building CI test gate script + GitHub Actions workflow
-- **BLOCKER STATUS:** Test failures are infra (node_modules), not logic. Feature work can proceed in parallel.
-- **NEXT:** Monitor sub-agents; when npm install completes, run full vitest and verify 0 failures.
+- **SUB-AGENTS ACTIVE (2026-03-01 18:35):**
+  - `bb-gap1-change-orders-api` → wiring Change Orders API routes (GAP 1 P0)
+  - `bb-gap2-schedule-api` → Trade Sequence + Schedule Generate API (GAP 2 P1)
+  - `bb-gap3-world-model` → World Model extraction pipeline + async jobs (GAP 3 P2)
+- **TEST STATUS:** ✅ GREEN — 29 passed / 3 skipped / 0 failing (verified 2026-03-01 18:35)
+- **NEXT:** Sub-agents complete → merge commits → update BACKLOG → deploy check.
 
 ## 📌 Open-Source Improvement Sweep — Top Priorities (P0→P2)
 - [P0] [C29] **Reliable subagent completion contract (`subagent:complete` internal hook + persisted ledger)**
