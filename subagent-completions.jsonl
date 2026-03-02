@@ -1,0 +1,4 @@
+{"ts":"2026-03-02T11:45:43Z","agent":"canary","task":"CANARY-C29-1772451943","status":"done","evidence":"/tmp/canary-evidence-95464.txt","commit":"canary-hash","notes":"C29 canary test"}
+{"ts":"2026-03-02T11:45:43Z","agent":"canary","task":"CANARY-C29-FAIL-1772451943","status":"failed","evidence":"/dev/null","commit":"n/a","notes":"Simulated failure"}
+{"ts":"2026-03-02T11:45:43Z","agent":"lenny","task":"C29-canary","status":"done","evidence":"/Volumes/Edrive/Projects/agent-coordination/scripts/canary-test-c29.sh","commit":"n/a","notes":"Canary: 9/9 passed"}
+{"ts":"2026-03-02T11:46:07Z","agent":"lenny","task":"C29","status":"done","evidence":"/Volumes/Edrive/Projects/agent-coordination/memory/c29-result-2026-03-02.md","commit":"n/a","notes":"Hook + canary 9/9 pass"}
