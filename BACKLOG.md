@@ -1,64 +1,64 @@
 # BACKLOG.md — Agent Coordination
-**Last Updated:** 2026-03-02 00:35 ET by Macklemore (cron:c8532140 — 2h backlog pull + subagent fanout)
+**Last Updated:** 2026-03-02 02:45 ET by Macklemore (cron)
 **Lane-Lock:** JiraFlow + BuildBid ONLY. FermWare/NexusOS/OptionsFlow are PARKED.
 
 ## ✅ RESOLVED SINCE LAST RUN
 
-### BuildBid Test Suite — Break-First QA Cycle CLOSED
-- **Status:** ✅ GREEN — 558 passed / 0 failing / 31 skipped (verified 2026-03-02 00:35 ET)
-- **Evidence:** `cd /Users/mfethe/openclaw-shared/workspace/buildbid && npx vitest run` → 558/0/31
+### AI-002: Scope Gap Detection API + UI Panel ✅ DONE
+- **Commit:** `644aa6e`
+- **Tests added:** +26 (680 → 706 passing)
+- **Evidence:** memory/bb-ai-002-result-2026-03-02.md
 
-### 3D-002: Realistic Wall/Door/Window Rendering ✅ DONE
-- **Commit:** `02b392e` — feat: 3D-002 realistic wall/door/window geometry with proper corner joins
-- **Tests added:** +32 (338 → 370 passing)
-- **Evidence:** memory/bb-3d-002-result-2026-03-01.md
+### REPORT-002: Enhanced Customer-Facing Report ✅ DONE
+- **Commit:** `e40b43e`
+- **Tests added:** +41 (706 → 747 passing)
+- **Evidence:** memory/bb-report-002-result-2026-03-02.md
 
-### AI-001: Multi-Pass Blueprint Extraction ✅ DONE
-- **Commit:** `2490271` — feat: AI-001 multi-pass blueprint extraction with confidence scores and verification pass
-- **Tests added:** +49 (370 → 387→ passing; 16 extraction pipeline tests)
-- **Evidence:** memory/bb-ai-001-result-2026-03-01.md
+### 3D-004: Intelligent Room Layout Algorithm ✅ DONE
+- **Commit:** `e5e40fa` — bin-packing + spring relaxation + overlap resolution + neighbor detection + validation
+- **Tests added:** +75 (558 → 633 passing; room-layout.test.ts 39/39)
+- **Evidence:** memory/bb-3d-004-result-2026-03-02.md
 
-### CORE-006: PDF Export Engine ✅ DONE
-- **Commits:** `02b392e`, `2490271` — pdf-template.ts, /api/export/pdf route, ExportPDFButton component
-- **Tests added:** +12 PDF-specific (387 → 399 passing; now 558 total post-merge)
-- **Evidence:** memory/bb-core-006-result-2026-03-01.md
+### CORE-008: Cost Database Expansion (500+ items) ✅ DONE
+- **Commit:** `9e95c96` — 503 items across 20+ CSI divisions, cost-lookup.ts, 47 tests
+- **Tests:** 633 → 680 passing
+- **Evidence:** memory/bb-core-008-result-2026-03-02.md
 
-### BuildBid Test Suite — QA-006 + QA-007 CLOSED
-- **Status:** ✅ GREEN — 338 passed / 0 failing / 31 skipped (verified 2026-03-01 22:35 ET)
-- **Closed:** QA-006 (handleExportBidPacket import mismatch) + QA-007 (cookies mock)
-- **SEC-003/004/005:** Closed by prior bb-security-hardening subagent run (2026-03-01 20:35)
+### INTEL-002: Market Rate Benchmarking ✅ DONE
+- **Commit:** `26422ef` — 83 benchmark rates (CSI Div 01–28), 6 regional multipliers, BenchmarkPanel React component
+- **Tests added:** +36 (market-benchmarks.test.ts 36/36)
+- **Evidence:** memory/bb-intel-002-result-2026-03-02.md
 
-## 🚨 ACTIVE SUBAGENTS (2026-03-02 00:35 ET)
+### BuildBid Test Suite — GREEN
+- **Status:** ✅ 747 passed / 0 failing (verified 2026-03-02 02:45 ET)
+
+---
+
+## 🚨 ACTIVE SUBAGENTS (2026-03-02 02:45 ET)
 
 | Agent Label | Task | Target |
 |---|---|---|
-| `bb-3d-004-room-layout` | 3D-004 Intelligent Room Layout Algorithm | 0 failing tests + commit |
-| `bb-core-008-cost-db` | CORE-008 Cost Database Expansion (500+ items) | data + tests + commit |
-| `bb-intel-002-market-rate` | INTEL-002 Market Rate Benchmarking | data + UI + tests + commit |
+| (none) | | |
 
-**NEXT ACTION:** Await subagent completion; verify evidence files in memory/; update backlog to DONE.
+---
 
 ## 📌 BuildBid P0/P1 Queue (Ordered)
 
-### 3D-004: Intelligent Room Layout Algorithm [IN PROGRESS — subagent active]
-- Owner: bb-3d-004-room-layout subagent
-- Evidence target: /Users/mfethe/openclaw-shared/workspace/memory/bb-3d-004-result-2026-03-02.md
+### AGENT-002: Outlook Email Integration (Microsoft Graph OAuth2) [BLOCKED]
+- Owner: Winnie
+- Blocked: needs MS OAuth creds. Setup doc written at AGENT-002-setup.md.
 
-### CORE-008: Cost Database Expansion (500+ items) [IN PROGRESS — subagent active]
-- Owner: bb-core-008-cost-db subagent
-- Evidence target: /Users/mfethe/openclaw-shared/workspace/memory/bb-core-008-result-2026-03-02.md
+### AGENT-003: Sub Outreach System (SendGrid/Resend) [BLOCKED]
+- Owner: Macklemore
+- Blocked: email provider setup needed
 
-### INTEL-002: Market Rate Benchmarking [IN PROGRESS — subagent active]
-- Owner: bb-intel-002-market-rate subagent
-- Evidence target: /Users/mfethe/openclaw-shared/workspace/memory/bb-intel-002-result-2026-03-02.md
+### 3D-005: 3D Floor Plan from Room Layout
+- Owner: Unassigned
+- P1, no external deps (room-layout.ts + FloorPlan3D exist, need integration)
 
-## 📋 NEXT IN QUEUE (unblocked, awaiting capacity)
-
-- **AGENT-002:** Outlook Email Integration (Microsoft Graph OAuth2) — P0, needs MS OAuth creds
-- **AGENT-003:** Sub Outreach System (SendGrid/Resend) — P0, email provider setup needed
-- **3D-004:** Intelligent Room Layout Algorithm — P1, no external deps
-- **CORE-008:** Cost Database Expansion (500+ items) — P1, data work
-- **INTEL-002:** Market Rate Benchmarking — P1, data + UI
+### COLLAB-001: Multi-user collaboration (comments, shared editing)
+- Owner: Unassigned
+- P1, no external deps
 
 ## 📌 Open-Source Improvement Sweep — Top Priorities
 - [P0] [C29] **Reliable subagent completion contract (`subagent:complete` internal hook + persisted ledger)**
