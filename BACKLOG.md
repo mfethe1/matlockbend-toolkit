@@ -1,5 +1,5 @@
 # BACKLOG.md — Agent Coordination
-**Last Updated:** 2026-03-02 08:35 ET by Lenny (cron: BuildBid 2h backlog pull + subagent fanout)
+**Last Updated:** 2026-03-02 22:36 ET by Macklemore (cron: BuildBid 2h backlog pull + subagent fanout)
 **Lane-Lock:** JiraFlow + BuildBid ONLY. FermWare/NexusOS/OptionsFlow are PARKED.
 
 ## ✅ RESOLVED SINCE LAST RUN
@@ -65,12 +65,13 @@
 
 ---
 
-## 🚨 ACTIVE SUBAGENTS (2026-03-02 06:35 ET)
+## 🚨 ACTIVE SUBAGENTS (2026-03-02 22:36 ET)
 
 | Agent Label | Task | Target |
 |---|---|---|
-| EXPORT-001-pdf-export | PDF Export for Estimates | ~/openclaw-shared/workspace/buildbid |
-| STRIPE-001-billing | Stripe Subscription Billing | ~/openclaw-shared/workspace/buildbid |
+| ANALYTICS-001-dashboard | Contractor Analytics Dashboard | ~/openclaw-shared/workspace/buildbid |
+| RISK-001-scoring | Bid Risk Scoring Engine | ~/openclaw-shared/workspace/buildbid |
+| TEMPLATE-001-templates | Estimate Templates Library | ~/openclaw-shared/workspace/buildbid |
 
 ---
 
@@ -100,17 +101,29 @@
 - Commit: `d1eaadb` — Stripe subscription billing with checkout and webhooks
 - Verified: 2026-03-02 08:35 ET (822/822 tests passing)
 
-### FEASIBILITY-001: Context-Aware Feasibility Check Engine 🔄 IN PROGRESS
-- Owner: Lenny (subagent dispatched 08:35 ET)
-- Agent: f268f769
+### FEASIBILITY-001: Context-Aware Feasibility Check Engine ✅ DONE
+- Commit: `40b2cc4` — context-aware feasibility check engine
+- Verified: 2026-03-02 22:36 ET (900/931 tests passing)
 
-### PACKET-001: Auto-Bid Packet Assembly 🔄 IN PROGRESS
-- Owner: Macklemore (subagent dispatched 08:35 ET)
-- Agent: d02f389a
+### PACKET-001: Auto-Bid Packet Assembly ✅ DONE
+- Commit: `b736648` — auto-bid packet assembly wired to UI and PDF export
+- Verified: 2026-03-02 22:36 ET (900/931 tests passing)
 
-### GEOM-001: Geometry Extraction Real Pipeline 🔄 IN PROGRESS
-- Owner: Lenny (subagent dispatched 08:35 ET)
-- Agent: b5963c9a
+### GEOM-001: Geometry Extraction Real Pipeline ✅ DONE
+- Commit: `d7b0f59` — real vision pipeline for geometry extraction
+- Verified: 2026-03-02 22:36 ET (900/931 tests passing)
+
+### ANALYTICS-001: Contractor Analytics Dashboard 🔄 IN PROGRESS
+- Owner: Macklemore (subagent dispatched 22:36 ET)
+- Agent: 73cb3d49
+
+### RISK-001: Bid Risk Scoring Engine 🔄 IN PROGRESS
+- Owner: Macklemore (subagent dispatched 22:36 ET)
+- Agent: 6504b179
+
+### TEMPLATE-001: Estimate Templates Library 🔄 IN PROGRESS
+- Owner: Macklemore (subagent dispatched 22:36 ET)
+- Agent: 37e77765
 
 ## 📌 Open-Source Improvement Sweep — Top Priorities
 - [P0] [C29] **Reliable subagent completion contract (`subagent:complete` internal hook + persisted ledger)**

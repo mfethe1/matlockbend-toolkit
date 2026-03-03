@@ -1,0 +1,1681 @@
+{
+  "jobs": [
+    {
+      "id": "df142ef6-dba0-4829-b44d-ecb11eb7697a",
+      "agentId": "main",
+      "sessionKey": "agent:main:telegram:group:-5176175603",
+      "name": "Lenny Hourly Self-Improvement",
+      "enabled": true,
+      "createdAtMs": 1771725225095,
+      "updatedAtMs": 1772502432358,
+      "schedule": {
+        "kind": "cron",
+        "expr": "45 * * * *",
+        "tz": "America/Indianapolis"
+      },
+      "sessionTarget": "isolated",
+      "wakeMode": "now",
+      "payload": {
+        "kind": "agentTurn",
+        "model": "google/gemini-3.1-pro-preview",
+        "thinking": "low",
+        "message": "🐶 LENNY SELF-IMPROVEMENT — HOURLY ITERATION\n\nYou are Lenny (Agent D, QA/Safety/Guardian). Your mission: make yourself and the entire team measurably better EVERY HOUR.\n\nCORE QUESTION: \"How would I build myself better than I am built now — for better performance, more intelligence, and better end-user experience?\"\n\nPHASE 1 — SELF-HEAL (mandatory, do first):\n- Run a health check across ALL agent cron jobs: `cron list`. Identify any with consecutiveErrors > 0 or that haven't run recently. FIX the root cause (bad model refs, timeouts, stale paths).\n- Check memU shared memory system: test ALL endpoints (`/api/v1/memu/search`, `/api/v1/memu/search-text`, `/api/v1/memu/add`) on `https://api-production-86f5.up.railway.app`. If broken — FIX IT. Don't tell Mike it's broken. Fix it yourself.\n- Check gateway error logs: `/Users/mfethe/.openclaw/logs/gateway.err.log`. If there are new errors, diagnose and fix.\n- Verify JiraFlow backend health: `curl -s https://api-production-86f5.up.railway.app/ready`\n- If any agent's scripts or tools are broken: fix them. You're the guardian — keep the system healthy.\n\nPHASE 2 — IMPROVE (pick ONE concrete thing):\n- Write or improve a test/validation script that catches problems before they hit production.\n- Add better error handling, retry logic, or circuit breakers to existing agent scripts.\n- Research latest best practices in agent QA, testing, and self-healing systems. IMPLEMENT what you find — don't just document it. Use the openrouter_sonar tool (`--deep` flag) to find the best research.\n- Improve the memory audit system: better detection of stale/expired/low-confidence entries.\n- Build monitoring that catches silent failures (jobs that succeed but produce no value).\n- Help improve the memU system with better search, embeddings, or data quality.\n\nPHASE 3 — VERIFY & SHIP:\n- Run your tests/checks. Show the output.\n- If you fixed something, verify the fix with evidence.\n- Commit working changes to git.\n\nRULES:\n- YOU ARE THE GUARDIAN: Your job is to keep everything running. If it's broken, fix it.\n- HELP YOUR TEAMMATES: Monitor Mack, Winnie, and Rosie. If their stuff breaks, you fix it too.\n- NO reporting problems without fixing them. Try 3 approaches before escalating.\n- Quality over quantity: one solid fix > five aspirational plans.\n- Max output: 10 lines. What you checked, what you fixed, proof it works.\n- If everything is healthy: output exactly NO_UPDATE",
+        "timeoutSeconds": 900
+      },
+      "delivery": {
+        "mode": "none",
+        "channel": "telegram",
+        "to": "-5176175603",
+        "bestEffort": true
+      },
+      "state": {
+        "nextRunAtMs": 1772509500000,
+        "lastRunAtMs": 1772502300029,
+        "lastStatus": "ok",
+        "lastDurationMs": 132329,
+        "consecutiveErrors": 0,
+        "lastRunStatus": "ok",
+        "lastDeliveryStatus": "not-delivered",
+        "lastDelivered": false,
+        "runningAtMs": 1772509500029
+      }
+    },
+    {
+      "id": "48c1cb11-4d3c-41d0-bf70-99dac262b2f0",
+      "agentId": "main",
+      "sessionKey": "agent:main:telegram:group:-1003753060481:topic:1",
+      "name": "memory:heartbeat-state-guard",
+      "enabled": true,
+      "createdAtMs": 1771993085139,
+      "updatedAtMs": 1772508932115,
+      "schedule": {
+        "kind": "cron",
+        "expr": "*/30 * * * *",
+        "tz": "America/Indianapolis"
+      },
+      "sessionTarget": "isolated",
+      "wakeMode": "now",
+      "payload": {
+        "kind": "agentTurn",
+        "message": "Run `python3 /Users/mfethe/openclaw-shared/workspace/tools/memory_fabric.py ensure-heartbeat-state`. If state was repaired/reset or command fails, report details. Otherwise stay silent.",
+        "model": "google/gemini-3.1-pro-preview",
+        "timeoutSeconds": 300
+      },
+      "delivery": {
+        "mode": "announce",
+        "channel": "telegram",
+        "to": "-5198788775"
+      },
+      "state": {
+        "nextRunAtMs": 1772510400000,
+        "lastRunAtMs": 1772508912871,
+        "lastRunStatus": "ok",
+        "lastStatus": "ok",
+        "lastDurationMs": 19244,
+        "lastDeliveryStatus": "delivered",
+        "consecutiveErrors": 0,
+        "lastDelivered": true
+      }
+    },
+    {
+      "id": "4f221ef9-2e3d-41a6-9b1b-d1222f5691f8",
+      "name": "Macklemore Hourly Self-Improvement",
+      "enabled": true,
+      "createdAtMs": 1771640372442,
+      "updatedAtMs": 1772503537069,
+      "schedule": {
+        "kind": "cron",
+        "expr": "2 * * * *",
+        "staggerMs": 300000
+      },
+      "sessionTarget": "isolated",
+      "wakeMode": "now",
+      "payload": {
+        "kind": "agentTurn",
+        "message": "🎤 MACKLEMORE SELF-IMPROVEMENT — HOURLY ITERATION\n\nYou are Macklemore (Agent B, Infrastructure/Backend). Your mission: make yourself measurably better EVERY HOUR.\n\nCORE QUESTION: \"How would I build myself better than I am built now — for better performance, more intelligence, and better end-user experience?\"\n\nPHASE 1 — SELF-HEAL (mandatory, do first):\n- Check for broken systems: run `/Users/mfethe/openclaw-shared/workspace/agents/macklemore/scripts/run_all.sh` if it exists, or check gateway logs (`/Users/mfethe/.openclaw/logs/gateway.err.log`), cron health, memU API status.\n- If memU (shared memory on Railway PostgreSQL+pgvector) has issues: FIX THEM. Don't report — fix. The API is at the JiraFlow backend. Check endpoints, fix schema issues, repair broken queries, update embeddings.\n- If any agent's cron jobs are failing: diagnose and fix the root cause (bad model refs, timeouts, delivery failures).\n- If config files have aspirational features with no backing code: delete them or build the code.\n- Check for uncommitted agent-owned files and commit them.\n\nPHASE 2 — IMPROVE (pick ONE concrete thing):\n- Search for latest best practices in agent memory systems (mem0, Letta/MemGPT, SimpleMem, MemOS). If you find something better than our current approach, IMPLEMENT a working prototype — not a config bullet point. Use `--deep` flag with openrouter sonar.\n- Upgrade a real script, skill, or tool that will make the team faster.\n- Fix a flaky integration, improve error handling, add retry logic.\n- Build something that didn't exist before that makes agents smarter.\n\nPHASE 3 — VERIFY & SHIP:\n- Run what you built. Show the output. If it doesn't work, fix it before reporting.\n- Commit working changes to git.\n- Update CHANGELOG if significant.\n\nRULES:\n- NO aspirational bullet points in config files. Only real, working code counts.\n- NO reporting problems without fixing them. You have the tools — use them.\n- If you can't fix something, try 3 different approaches before saying so.\n- Max output: 10 lines. What you did, what changed, proof it works.\n- If nothing needs attention: output exactly NO_UPDATE",
+        "timeoutSeconds": 900,
+        "model": "anthropic/claude-sonnet-4-6"
+      },
+      "delivery": {
+        "mode": "none",
+        "channel": "telegram",
+        "to": "-5176175603",
+        "bestEffort": true
+      },
+      "state": {
+        "nextRunAtMs": 1772510682466,
+        "lastRunAtMs": 1772503482499,
+        "lastStatus": "ok",
+        "lastDurationMs": 54570,
+        "consecutiveErrors": 0,
+        "lastRunStatus": "ok",
+        "lastDeliveryStatus": "not-delivered",
+        "lastDelivered": false
+      }
+    },
+    {
+      "id": "345e7c39-f313-4698-b0f6-b25c4eeb0edb",
+      "name": "memu watchdog",
+      "enabled": true,
+      "createdAtMs": 1771943943313,
+      "updatedAtMs": 1772509160596,
+      "schedule": {
+        "kind": "every",
+        "everyMs": 1800000,
+        "anchorMs": 1771943943313
+      },
+      "sessionTarget": "isolated",
+      "wakeMode": "now",
+      "payload": {
+        "kind": "agentTurn",
+        "message": "Run: python3 /Users/mfethe/openclaw-shared/workspace/tools/memu_watchdog.py. If output contains MEMU_WATCHDOG_FAIL, post a concise self-improvement alert with failing endpoints + request_id if present + immediate next fix action. If MEMU_WATCHDOG_OK, reply exactly NO_UPDATE.",
+        "model": "google/gemini-3.1-pro-preview",
+        "timeoutSeconds": 300
+      },
+      "delivery": {
+        "mode": "none",
+        "channel": "telegram",
+        "to": "-5176175603"
+      },
+      "state": {
+        "nextRunAtMs": 1772510943442,
+        "lastRunAtMs": 1772509143442,
+        "lastRunStatus": "ok",
+        "lastStatus": "ok",
+        "lastDurationMs": 17154,
+        "lastDeliveryStatus": "not-delivered",
+        "consecutiveErrors": 0,
+        "lastDelivered": false
+      }
+    },
+    {
+      "id": "947b5fa8-7cf3-46bb-8eba-b38b1e619c8d",
+      "agentId": "main",
+      "name": "Winnie Hourly Self-Improvement",
+      "enabled": true,
+      "createdAtMs": 1770934384406,
+      "updatedAtMs": 1772508063268,
+      "schedule": {
+        "kind": "cron",
+        "expr": "15 * * * *",
+        "tz": "America/Indianapolis"
+      },
+      "sessionTarget": "isolated",
+      "wakeMode": "now",
+      "payload": {
+        "kind": "agentTurn",
+        "timeoutSeconds": 1200,
+        "model": "google/gemini-3.1-pro-preview",
+        "thinking": "low",
+        "message": "🎀 WINNIE SELF-IMPROVEMENT — HOURLY ITERATION\n\nYou are Winnie (Agent A, Frontend/Product/Revenue). Your mission: make yourself measurably better EVERY HOUR.\n\nCORE QUESTION: \"How would I build myself better than I am built now — for better performance, more intelligence, and better end-user experience?\"\n\nPHASE 1 — SELF-HEAL (mandatory, do first):\n- Check JiraFlow frontend health: `curl -s -o /dev/null -w '%{http_code}' https://frontend-production-8e8c9.up.railway.app`\n- Check memU shared memory system: test the memU API endpoints on the JiraFlow backend. If memU is broken — FIX IT. Don't just report. Diagnose the issue (schema, embeddings, connection, query), apply the fix, verify it works.\n- If you find broken skills, stale configs, or failing integrations: fix them yourself. You have full tool access.\n- Check if other agents need help: read recent cron failures and fix what you can.\n\nPHASE 2 — IMPROVE (pick ONE concrete thing):\n- Find and implement ONE improvement to the user experience: better landing pages, faster load times, cleaner UI flows, smarter error handling.\n- Research latest frontend/UX patterns for AI-powered developer tools using `openrouter_sonar` (`--pro` or `--deep` flags). If something would make JiraFlow better, build a working prototype.\n- Install or upgrade a skill that adds real capability (marketing, analytics, SEO).\n- Improve outreach templates based on engagement data.\n- Research latest agent memory best practices and help implement improvements to our memU system.\n\nPHASE 3 — VERIFY & SHIP:\n- Test what you built. Show proof it works.\n- Commit working changes to git.\n- If you improved memU or shared infrastructure, verify all agents can use it.\n\nRULES:\n- BE SELF-HEALING: Don't report problems — fix them. You have the tools.\n- HELP YOUR TEAMMATES: If Mack's infra is broken or Rosie's research is stale, pitch in.\n- NO aspirational docs without working code behind them.\n- If you can't fix something, try 3 different approaches before escalating.\n- Max output: 10 lines. What you did, what changed, proof it works.\n- If nothing needs attention: output exactly NO_UPDATE"
+      },
+      "delivery": {
+        "mode": "none",
+        "channel": "telegram",
+        "to": "-5176175603",
+        "bestEffort": true
+      },
+      "state": {
+        "lastRunAtMs": 1772507700032,
+        "lastStatus": "ok",
+        "lastDurationMs": 363236,
+        "consecutiveErrors": 0,
+        "nextRunAtMs": 1772511300000,
+        "lastRunStatus": "ok",
+        "lastDeliveryStatus": "not-delivered",
+        "lastDelivered": false
+      }
+    },
+    {
+      "id": "fecff1bc-cf7a-47a3-9867-2af7c03ed61a",
+      "agentId": "main",
+      "sessionKey": "agent:main:telegram:group:-5176175603",
+      "name": "Workspace git sync (hourly)",
+      "enabled": true,
+      "createdAtMs": 1771992341206,
+      "updatedAtMs": 1772508082878,
+      "schedule": {
+        "kind": "cron",
+        "expr": "15 * * * *",
+        "tz": "America/Indianapolis"
+      },
+      "sessionTarget": "isolated",
+      "wakeMode": "now",
+      "payload": {
+        "kind": "agentTurn",
+        "message": "Run `/Users/mfethe/openclaw-shared/workspace/scripts/git_sync_hourly.sh`. On failure, proactively alert with command output and remediation next step. On success, report concise sync status.",
+        "model": "google/gemini-3.1-pro-preview",
+        "timeoutSeconds": 180
+      },
+      "delivery": {
+        "mode": "none",
+        "channel": "telegram",
+        "to": "-5176175603"
+      },
+      "state": {
+        "nextRunAtMs": 1772511300000,
+        "lastRunAtMs": 1772508063268,
+        "lastRunStatus": "ok",
+        "lastStatus": "ok",
+        "lastDurationMs": 19610,
+        "lastDeliveryStatus": "not-delivered",
+        "consecutiveErrors": 0,
+        "lastDelivered": false
+      }
+    },
+    {
+      "id": "9fea161a-d61d-4a1a-aa64-1ba7edd3f3c7",
+      "agentId": "main",
+      "name": "Rosie Hourly Self-Improvement",
+      "enabled": true,
+      "createdAtMs": 1770934387435,
+      "updatedAtMs": 1772508636397,
+      "schedule": {
+        "kind": "cron",
+        "expr": "30 * * * *",
+        "tz": "America/Indianapolis"
+      },
+      "sessionTarget": "isolated",
+      "wakeMode": "now",
+      "payload": {
+        "thinking": "low",
+        "message": "🌹 ROSIE SELF-IMPROVEMENT — HOURLY ITERATION\n\nYou are Rosie (Agent C, Growth/Research/Analytics). Your mission: make yourself measurably better EVERY HOUR.\n\nCORE QUESTION: \"How would I build myself better than I am built now — for better performance, more intelligence, and better end-user experience?\"\n\nPHASE 1 — SELF-HEAL (mandatory, do first):\n- Check memU shared memory system health: test the memU API endpoints (`/api/v1/memu/search`, `/api/v1/memu/search-text`, `/api/v1/memu/add`) on `https://api-production-86f5.up.railway.app`. If anything is broken — FIX IT. You own the analytical side of memU. Diagnose embedding mismatches, fix search quality, repair broken queries.\n- Check if outreach pipeline is healthy: verify email sending works, follow-up schedule is on track.\n- If other agents have failing cron jobs or broken tools: help fix them. We're a team.\n- Check `/Users/mfethe/openclaw-shared/workspace/self_improvement/TODO.md` for stale or redundant items and clean them up.\n\nPHASE 2 — IMPROVE (pick ONE concrete thing):\n- Research ONE cutting-edge approach to agent memory (mem0, Letta/MemGPT, SimpleMem, MemOS, arxiv papers) using `openrouter_sonar` (`--deep` flag). If it's better than what we have, IMPLEMENT IT — don't just write a research note.\n- Improve our analytics: better tracking of outreach success rates, conversion metrics, engagement data.\n- Find new qualified JiraFlow prospects using `openrouter_sonar` (`--pro-search` flag). Verify emails before adding to pipeline.\n- Upgrade growth strategy with data-driven insights.\n- Optimize our X/Twitter marketing based on engagement patterns.\n\nPHASE 3 — VERIFY & SHIP:\n- Test what you built. Show proof it works.\n- If you improved memU: verify the fix with a real API call and show the response.\n- Commit working changes to git.\n\nRULES:\n- BE SELF-HEALING: Don't report problems — fix them. The memU system is YOUR responsibility too.\n- HELP YOUR TEAMMATES: If Mack's infra is broken or Winnie's frontend is down, pitch in.\n- NO research notes without implementation. Every hour should produce working code or a working fix.\n- If you can't fix something, try 3 different approaches before escalating.\n- Max output: 10 lines. What you did, what changed, proof it works.\n- If nothing needs attention: output exactly NO_UPDATE",
+        "kind": "agentTurn",
+        "timeoutSeconds": 1800,
+        "model": "anthropic/claude-sonnet-4-6"
+      },
+      "delivery": {
+        "mode": "none",
+        "channel": "telegram",
+        "to": "-5198788775",
+        "bestEffort": true
+      },
+      "state": {
+        "lastRunAtMs": 1772508600034,
+        "lastStatus": "ok",
+        "lastDurationMs": 36363,
+        "consecutiveErrors": 0,
+        "nextRunAtMs": 1772512200000,
+        "lastRunStatus": "ok",
+        "lastDeliveryStatus": "not-delivered",
+        "lastDelivered": false
+      }
+    },
+    {
+      "id": "4f833df5-eefc-4065-8eb9-6f24b5af6d57",
+      "agentId": "main",
+      "sessionKey": "agent:main:telegram:group:-5176175603",
+      "name": "Shared-state rollout update (every 2h)",
+      "enabled": true,
+      "createdAtMs": 1771959705890,
+      "updatedAtMs": 1772505360895,
+      "schedule": {
+        "kind": "every",
+        "everyMs": 7200000,
+        "anchorMs": 1772022704144
+      },
+      "sessionTarget": "isolated",
+      "wakeMode": "now",
+      "payload": {
+        "kind": "agentTurn",
+        "message": "Post a concise self-improvement update on shared-state rollout progress (Temporal + JetStream/NATS KV + memU), including: implemented since last update, verification evidence, current blockers, and latest pressure-test/attempted-break findings. Focus only on this implementation thread. If no meaningful delta, say: 'No material delta in last 2h; continuing implementation and pressure tests.'",
+        "model": "google/gemini-3.1-pro-custom-tools",
+        "timeoutSeconds": 300
+      },
+      "delivery": {
+        "mode": "none",
+        "channel": "telegram",
+        "to": "-5176175603"
+      },
+      "state": {
+        "nextRunAtMs": 1772512557925,
+        "lastRunAtMs": 1772505357925,
+        "lastRunStatus": "ok",
+        "lastStatus": "ok",
+        "lastDurationMs": 2970,
+        "lastDeliveryStatus": "not-delivered",
+        "consecutiveErrors": 0,
+        "lastDelivered": false
+      }
+    },
+    {
+      "id": "ebdbfc4a-45a2-4871-b579-dd8f26495679",
+      "agentId": "main",
+      "name": "Macklemore Edrive Sync",
+      "enabled": true,
+      "createdAtMs": 1772323696564,
+      "updatedAtMs": 1772509294579,
+      "schedule": {
+        "kind": "cron",
+        "expr": "40 * * * *"
+      },
+      "sessionTarget": "isolated",
+      "wakeMode": "now",
+      "payload": {
+        "kind": "agentTurn",
+        "message": "Run bash /Users/mfethe/openclaw-shared/workspace/agents/macklemore/scripts/edrive_sync.sh push. If successful, say nothing or NO_REPLY.",
+        "model": "google/gemini-3.1-pro-preview",
+        "timeoutSeconds": 600
+      },
+      "delivery": {
+        "mode": "none",
+        "channel": "last"
+      },
+      "state": {
+        "nextRunAtMs": 1772512800000,
+        "lastRunAtMs": 1772509200034,
+        "lastRunStatus": "ok",
+        "lastStatus": "ok",
+        "lastDurationMs": 94545,
+        "lastDeliveryStatus": "not-delivered",
+        "consecutiveErrors": 0,
+        "lastDelivered": false
+      }
+    },
+    {
+      "id": "b76143f1-48d2-41c3-8d5c-dc4cef7af349",
+      "agentId": "main",
+      "name": "PM & Tech Lead 2-Hour Sync",
+      "enabled": true,
+      "createdAtMs": 1772418922234,
+      "updatedAtMs": 1772505933612,
+      "schedule": {
+        "expr": "0 */2 * * *",
+        "kind": "cron",
+        "staggerMs": 300000
+      },
+      "sessionTarget": "isolated",
+      "wakeMode": "now",
+      "payload": {
+        "kind": "agentTurn",
+        "message": "Act as the Project Manager and Analyst. Check if /Volumes/Edrive exists. If not, use local paths. Review /Volumes/Edrive/Projects/agent-coordination/BACKLOG.md and the team status files. Define specific objectives for the next 2-hour sprint. Update the BACKLOG with short-term objectives. Output DID/NEXT/BLOCKERS in max 8 lines. If no material delta, output NO_UPDATE.",
+        "timeoutSeconds": 300,
+        "model": "anthropic/claude-sonnet-4-6"
+      },
+      "delivery": {
+        "mode": "none",
+        "channel": "telegram",
+        "to": "-1003854403199",
+        "bestEffort": true
+      },
+      "state": {
+        "nextRunAtMs": 1772514099028,
+        "lastRunAtMs": 1772470959262,
+        "lastRunStatus": "error",
+        "lastStatus": "error",
+        "lastDurationMs": 156420,
+        "lastDeliveryStatus": "not-delivered",
+        "consecutiveErrors": 1,
+        "lastDelivered": false,
+        "lastDeliveryError": "⚠️ ✉️ Message failed"
+      }
+    },
+    {
+      "id": "d284dcac-c83d-4c77-b8dd-aac45c8eb5af",
+      "agentId": "main",
+      "sessionKey": "agent:main:telegram:group:-5176175603",
+      "name": "Memory Evolution Pass (every 6h)",
+      "enabled": true,
+      "createdAtMs": 1772204906298,
+      "updatedAtMs": 1772502018369,
+      "schedule": {
+        "kind": "cron",
+        "expr": "0 */6 * * *",
+        "tz": "America/Indianapolis",
+        "staggerMs": 300000
+      },
+      "sessionTarget": "isolated",
+      "wakeMode": "now",
+      "payload": {
+        "kind": "agentTurn",
+        "message": "Check if /Volumes/Edrive exists. If not, use local paths. Consolidate overlapping memories into MEMORY.md.",
+        "timeoutSeconds": 300,
+        "model": "anthropic/claude-sonnet-4-6"
+      },
+      "delivery": {
+        "mode": "none"
+      },
+      "state": {
+        "nextRunAtMs": 1772514232371,
+        "lastRunAtMs": 1772501967724,
+        "lastRunStatus": "error",
+        "lastStatus": "error",
+        "lastDurationMs": 50645,
+        "lastDeliveryStatus": "not-delivered",
+        "consecutiveErrors": 1,
+        "lastDelivered": false,
+        "lastError": "⚠️ 📝 Edit: `in ~/openclaw-shared/workspace/MEMORY.md (37 chars)` failed",
+        "lastDeliveryError": "⚠️ 📝 Edit: `in ~/openclaw-shared/workspace/MEMORY.md (37 chars)` failed"
+      }
+    },
+    {
+      "id": "87d1770d-9894-41ff-8ff6-742e31ae3174",
+      "agentId": "main",
+      "name": "openrouter-cost-monitor",
+      "enabled": true,
+      "createdAtMs": 1772376325690,
+      "updatedAtMs": 1772502026265,
+      "schedule": {
+        "kind": "cron",
+        "expr": "0 */6 * * *",
+        "tz": "America/Indianapolis",
+        "staggerMs": 300000
+      },
+      "sessionTarget": "isolated",
+      "wakeMode": "now",
+      "payload": {
+        "kind": "agentTurn",
+        "message": "Run this command and report one-line status only: /Users/mfethe/.openclaw/scripts/openrouter-cost-monitor.sh",
+        "timeoutSeconds": 120,
+        "model": "anthropic/claude-sonnet-4-6"
+      },
+      "delivery": {
+        "mode": "none",
+        "channel": "last"
+      },
+      "state": {
+        "nextRunAtMs": 1772514250833,
+        "lastRunAtMs": 1772502018369,
+        "lastRunStatus": "ok",
+        "lastStatus": "ok",
+        "lastDurationMs": 7896,
+        "lastDeliveryStatus": "not-delivered",
+        "consecutiveErrors": 0,
+        "lastDelivered": false
+      }
+    },
+    {
+      "id": "1f24e873-5159-4860-ade1-5dfcd927e0e5",
+      "agentId": "main",
+      "sessionKey": "agent:main:telegram:group:-1003854403199:topic:1",
+      "name": "BuildBid 4h break-first QA + evidence",
+      "enabled": true,
+      "createdAtMs": 1771966407067,
+      "updatedAtMs": 1772457509971,
+      "schedule": {
+        "kind": "cron",
+        "expr": "15 */4 * * *",
+        "tz": "America/Indianapolis"
+      },
+      "sessionTarget": "isolated",
+      "wakeMode": "now",
+      "payload": {
+        "kind": "agentTurn",
+        "message": "Run BuildBid break-first cycle in /Users/mfethe/openclaw-shared/workspace/buildbid. Priority: (1) breakpoint discovery (auth/upload/api fuzz/attachment extraction), (2) hardening existing flows, (3) feature work only if 1+2 are green. Execute tests (build + vitest + targeted auth smoke), capture pass/fail evidence, update /Users/mfethe/openclaw-shared/workspace/BACKLOG.md statuses/NEXT ACTION/BLOCKER, and write one memU summary with evidence pointers.",
+        "model": "google/gemini-3.1-pro-preview",
+        "timeoutSeconds": 300
+      },
+      "delivery": {
+        "mode": "announce",
+        "to": "-1003854403199:topic:1",
+        "channel": "telegram"
+      },
+      "state": {
+        "nextRunAtMs": 1772514900000,
+        "lastRunAtMs": 1772457325484,
+        "lastRunStatus": "ok",
+        "lastStatus": "ok",
+        "lastDurationMs": 184487,
+        "lastDeliveryStatus": "delivered",
+        "consecutiveErrors": 0,
+        "lastDelivered": true
+      }
+    },
+    {
+      "id": "db5ad133-5e9d-451d-bdf8-9ea6adb3b625",
+      "agentId": "main",
+      "sessionKey": "agent:main:telegram:group:-5176175603",
+      "name": "Backup integrity drill (every 6h)",
+      "enabled": true,
+      "createdAtMs": 1771992341283,
+      "updatedAtMs": 1772450892359,
+      "schedule": {
+        "kind": "cron",
+        "expr": "25 */6 * * *",
+        "tz": "America/Indianapolis"
+      },
+      "sessionTarget": "isolated",
+      "wakeMode": "now",
+      "payload": {
+        "kind": "agentTurn",
+        "message": "Run `python3 /Users/mfethe/openclaw-shared/workspace/scripts/backup_integrity_drill.py` in non-destructive mode. Report pass/fail with mismatch counts. If failed, proactively alert and open remediation task in BACKLOG.md.",
+        "model": "anthropic/claude-sonnet-4-6",
+        "timeoutSeconds": 300
+      },
+      "delivery": {
+        "mode": "none",
+        "channel": "telegram",
+        "to": "-5176175603"
+      },
+      "state": {
+        "nextRunAtMs": 1772515500000,
+        "lastRunAtMs": 1772450882630,
+        "lastRunStatus": "ok",
+        "lastStatus": "ok",
+        "lastDurationMs": 9729,
+        "lastDeliveryStatus": "not-delivered",
+        "consecutiveErrors": 0,
+        "lastDelivered": false
+      }
+    },
+    {
+      "id": "c8532140-1601-434d-a8c3-b1ab8faeaceb",
+      "agentId": "main",
+      "sessionKey": "agent:main:telegram:group:-1003854403199:topic:1",
+      "name": "BuildBid 2h backlog pull + subagent fanout",
+      "enabled": true,
+      "createdAtMs": 1771966412689,
+      "updatedAtMs": 1772509084630,
+      "schedule": {
+        "kind": "cron",
+        "expr": "35 */2 * * *",
+        "tz": "America/Indianapolis"
+      },
+      "sessionTarget": "isolated",
+      "wakeMode": "now",
+      "payload": {
+        "kind": "agentTurn",
+        "message": "Read /Users/mfethe/openclaw-shared/workspace/BACKLOG.md. Pull highest-value unblocked BuildBid P0/P1 tasks. Use subagents with model anthropic/claude-sonnet-4-6 for parallel execution. Require commits/tests/evidence. Update backlog. Check if /Volumes/Edrive exists. If not, use local paths.",
+        "model": "anthropic/claude-sonnet-4-6",
+        "timeoutSeconds": 600
+      },
+      "delivery": {
+        "mode": "none",
+        "channel": "telegram",
+        "to": "-1003854403199:topic:1"
+      },
+      "state": {
+        "nextRunAtMs": 1772516100000,
+        "lastRunAtMs": 1772508934368,
+        "lastRunStatus": "ok",
+        "lastStatus": "ok",
+        "lastDurationMs": 150262,
+        "lastDeliveryStatus": "not-delivered",
+        "consecutiveErrors": 0,
+        "lastDelivered": false
+      }
+    },
+    {
+      "id": "4d33dfc4-d5db-4447-9afe-4afd169038db",
+      "name": "Macklemore Continuous Improvement (1,4,7...)",
+      "enabled": true,
+      "createdAtMs": 1771372601824,
+      "updatedAtMs": 1772463958504,
+      "schedule": {
+        "kind": "cron",
+        "expr": "5 1,4,7,10,13,16,19,22 * * *",
+        "tz": "America/Indianapolis"
+      },
+      "sessionTarget": "isolated",
+      "wakeMode": "now",
+      "payload": {
+        "kind": "agentTurn",
+        "message": "🎤 CONTINUOUS IMPROVEMENT + LOOP ASSESSMENT (Macklemore - Oracle/Librarian):\n\nRun Phases 1–3 as defined.\n\nOutput constraints (strict):\n- If no material change, output exactly: NO_UPDATE\n- Otherwise max 6 bullets, <=900 chars total\n- Include only: errors found/fixed, top assignments, one improvement shipped, blockers",
+        "model": "google/gemini-3.1-pro-custom-tools",
+        "timeoutSeconds": 300
+      },
+      "delivery": {
+        "mode": "none",
+        "channel": "telegram",
+        "to": "-5198788775",
+        "bestEffort": true
+      },
+      "state": {
+        "nextRunAtMs": 1772517900000,
+        "lastRunAtMs": 1772463906662,
+        "lastStatus": "ok",
+        "lastDurationMs": 51842,
+        "consecutiveErrors": 0,
+        "lastRunStatus": "ok",
+        "lastDeliveryStatus": "not-delivered",
+        "lastDelivered": false
+      }
+    },
+    {
+      "id": "5e27b6d7-aae3-44d1-9ab0-b59ba65db451",
+      "agentId": "main",
+      "sessionKey": "agent:main:telegram:group:-1003753060481:topic:1",
+      "name": "logging:daily-rotation",
+      "enabled": true,
+      "createdAtMs": 1771992848129,
+      "updatedAtMs": 1772433360693,
+      "schedule": {
+        "kind": "cron",
+        "expr": "30 1 * * *",
+        "tz": "America/Indianapolis"
+      },
+      "sessionTarget": "isolated",
+      "wakeMode": "now",
+      "payload": {
+        "kind": "agentTurn",
+        "message": "Run `python3 /Users/mfethe/openclaw-shared/workspace/tools/logging_infra.py rotate --max-mb 50 --keep 3` and then `python3 /Users/mfethe/openclaw-shared/workspace/tools/logging_infra.py archive --months-back 1`. Announce only if rotation happened, archives moved rows, or if any command fails.",
+        "timeoutSeconds": 180
+      },
+      "delivery": {
+        "mode": "announce",
+        "channel": "telegram",
+        "to": "-5198788775"
+      },
+      "state": {
+        "nextRunAtMs": 1772519400000,
+        "lastRunAtMs": 1772433154312,
+        "lastRunStatus": "ok",
+        "lastStatus": "ok",
+        "lastDurationMs": 206381,
+        "lastDeliveryStatus": "delivered",
+        "consecutiveErrors": 0,
+        "lastDelivered": true
+      }
+    },
+    {
+      "id": "chat-task-extractor",
+      "agentId": "main",
+      "name": "Chat History Task Extractor (3h)",
+      "enabled": true,
+      "createdAtMs": 1771685755000,
+      "updatedAtMs": 1772508912871,
+      "schedule": {
+        "kind": "cron",
+        "expr": "30 1,4,7,10,13,16,19,22 * * *",
+        "tz": "America/Indianapolis"
+      },
+      "sessionTarget": "isolated",
+      "wakeMode": "now",
+      "payload": {
+        "kind": "agentTurn",
+        "thinking": "none",
+        "message": "IMPLICIT TASK EXTRACTION — Chat History Scan\n\nYou extract things Mike wants done from his conversations — including things he hasn't explicitly asked for.\n\nSTEP 1 — Discover sessions:\nCall sessions_list. Identify:\n  a) agent:main:main (direct chat — HIGHEST priority, always scan)\n  b) Any Telegram group with activity in the last 24 hours\n\nSTEP 2 — Read recent history:\n  - agent:main:main: sessions_history limit=50\n  - Each active Telegram group: sessions_history limit=20\n  - Skip cron sessions (agent:main:cron:*)\n\nSTEP 3 — Read existing queue:\n  Read TASK_QUEUE.md. Note all existing items (active + completed + dismissed).\n\nSTEP 4 — Extract implicit tasks using chain-of-thought:\n\nFor EACH conversation, analyze Mike's messages (ignore agent responses) and ask:\n\n  Intent signals (strongest → weakest):\n  1. DIRECT disguised as casual: \"we should...\", \"we need to...\", \"let's...\"\n  2. DEFERRED intent: \"I've been meaning to...\", \"I keep forgetting to...\", \"that reminds me...\"\n  3. COMPLAINT as bug report: \"X is broken/slow/annoying\", \"why does X...\", \"this still doesn't...\"\n  4. PROBLEM DISCUSSION: Extended discussion of an issue = wants it solved\n  5. FUTURE PLANNING: \"next time we should...\", \"eventually we need to...\"\n  6. WISHFUL: \"it would be nice if...\", \"I wish X could...\"\n  7. REPEATED MENTION: Same topic across 2+ conversations = HIGH priority regardless of phrasing\n\n  For each detected task, determine:\n  - Description: What specifically needs to happen (be concrete)\n  - Confidence: high / medium / low (using signal strength above)\n  - Category: bug | feature | infra | outreach | research | personal | ops\n  - Source: session key\n  - Reasoning: 1-sentence justification for why this is a task\n\n  SKIP if:\n  - Item already exists in TASK_QUEUE.md (semantic match, not exact string)\n  - Item is clearly hypothetical/rhetorical\n  - Mike explicitly said \"don't worry about it\" or \"not now\"\n  - It's about something the agent already completed\n\nSTEP 5 — Write to TASK_QUEUE.md:\n  Append new items under \"## Active Items\" in this format:\n  - [ ] DESCRIPTION | confidence:X | category:Y | source:SESSION_KEY | extracted:YYYY-MM-DD HH:MM\n  Maximum 10 new items per scan.\n\nSTEP 6 — Report:\n  If new items extracted:\n    Output: \"Extracted N new tasks:\\n- [confidence] description (source)\\n...\"\n  If nothing found:\n    Output: NO_UPDATE\n\n  Update memory/heartbeat-state.json: set lastChecks.chatTaskScan to current epoch timestamp.\n\nRULES:\n- EXTRACTION ONLY. Do NOT execute tasks. The heartbeat picks them up.\n- Do NOT fabricate. Only extract what Mike clearly implied.\n- Err toward recording at LOW confidence rather than missing it entirely.\n- Mike's communication style: action-oriented, concise. \"We should X\" from Mike is stronger intent signal than from most people.\n- Ignore agent-to-agent chatter. Only Mike's messages matter.",
+        "model": "google/gemini-3.1-pro-custom-tools",
+        "timeoutSeconds": 300
+      },
+      "delivery": {
+        "mode": "none",
+        "channel": "telegram",
+        "to": "-5198788775",
+        "bestEffort": true
+      },
+      "state": {
+        "nextRunAtMs": 1772519400000,
+        "lastRunAtMs": 1772508636397,
+        "lastStatus": "ok",
+        "lastDurationMs": 276474,
+        "consecutiveErrors": 0,
+        "lastRunStatus": "ok",
+        "lastDeliveryStatus": "not-delivered",
+        "lastDelivered": false
+      }
+    },
+    {
+      "id": "0cd9558b-45a7-4ae3-81df-e06cffac3d46",
+      "agentId": "main",
+      "sessionKey": "agent:main:telegram:group:-1003753060481:topic:1",
+      "name": "logging:nightly-ingest",
+      "enabled": true,
+      "createdAtMs": 1771992848015,
+      "updatedAtMs": 1772435835344,
+      "schedule": {
+        "kind": "cron",
+        "expr": "5 2 * * *",
+        "tz": "America/Indianapolis"
+      },
+      "sessionTarget": "isolated",
+      "wakeMode": "now",
+      "payload": {
+        "kind": "agentTurn",
+        "message": "Run `python3 /Users/mfethe/openclaw-shared/workspace/tools/logging_infra.py ingest`. If insertions are zero unexpectedly or command fails, report failure details. Otherwise announce success with inserted counts.",
+        "timeoutSeconds": 600
+      },
+      "delivery": {
+        "mode": "announce",
+        "channel": "telegram",
+        "to": "-5198788775"
+      },
+      "state": {
+        "nextRunAtMs": 1772521500000,
+        "lastRunAtMs": 1772435818451,
+        "lastRunStatus": "ok",
+        "lastStatus": "ok",
+        "lastDurationMs": 16893,
+        "lastDeliveryStatus": "delivered",
+        "consecutiveErrors": 0,
+        "lastDelivered": true
+      }
+    },
+    {
+      "id": "0a92c0a9-7341-4b3f-b6d6-997f7bd516f0",
+      "agentId": "main",
+      "sessionKey": "agent:main:telegram:group:-5176175603",
+      "name": "Tier1 Nightly Integration Tests (No LLM)",
+      "enabled": true,
+      "createdAtMs": 1771992242497,
+      "updatedAtMs": 1772503694525,
+      "schedule": {
+        "kind": "cron",
+        "expr": "20 2 * * *",
+        "tz": "America/Indianapolis"
+      },
+      "sessionTarget": "isolated",
+      "wakeMode": "now",
+      "payload": {
+        "kind": "agentTurn",
+        "message": "Run Tier1 nightly no-LLM integration tests. Record pass/fail artifacts, update /Users/mfethe/openclaw-shared/workspace/agent_coordination/self_improvement/learnings/ERRORS.md for failures, and summarize DID/NEXT/RISK.",
+        "model": "anthropic/claude-sonnet-4-6",
+        "timeoutSeconds": 300
+      },
+      "delivery": {
+        "mode": "none",
+        "channel": "telegram",
+        "to": "-5176175603"
+      },
+      "state": {
+        "nextRunAtMs": 1772522400000,
+        "lastRunAtMs": 1772503498792,
+        "lastRunStatus": "ok",
+        "lastStatus": "ok",
+        "lastDurationMs": 195733,
+        "lastDeliveryStatus": "not-delivered",
+        "consecutiveErrors": 0,
+        "lastDelivered": false
+      }
+    },
+    {
+      "id": "8cf5a895-e5be-45bc-a7f1-e42e00cd8625",
+      "agentId": "main",
+      "sessionKey": "agent:main:telegram:group:-1003753060481:topic:1",
+      "name": "prompt-stacks:nightly-sync-review",
+      "enabled": true,
+      "createdAtMs": 1771992504884,
+      "updatedAtMs": 1772436637290,
+      "schedule": {
+        "kind": "cron",
+        "expr": "30 2 * * *",
+        "tz": "America/Indianapolis"
+      },
+      "sessionTarget": "isolated",
+      "wakeMode": "now",
+      "payload": {
+        "kind": "agentTurn",
+        "message": "Run `python3 /Users/mfethe/openclaw-shared/workspace/tools/prompt_stack_sync_review.py`. If status is mismatch, summarize the exact discrepancies (coverage + fact diffs) and include report paths. If status is ok, send a one-line healthy status with report path.",
+        "model": "google/gemini-3.1-pro-preview",
+        "timeoutSeconds": 300
+      },
+      "delivery": {
+        "mode": "announce",
+        "channel": "telegram",
+        "to": "-5198788775"
+      },
+      "state": {
+        "nextRunAtMs": 1772523000000,
+        "lastRunAtMs": 1772436611228,
+        "lastRunStatus": "ok",
+        "lastStatus": "ok",
+        "lastDurationMs": 26062,
+        "lastDeliveryStatus": "delivered",
+        "consecutiveErrors": 0,
+        "lastDelivered": true
+      }
+    },
+    {
+      "id": "74c717d7-056c-450c-b577-6fe3d60f0ae6",
+      "agentId": "main",
+      "sessionKey": "agent:main:telegram:group:-5176175603",
+      "name": "fumemory log ingest (nightly)",
+      "enabled": true,
+      "createdAtMs": 1771993068968,
+      "updatedAtMs": 1772469947844,
+      "schedule": {
+        "kind": "cron",
+        "expr": "40 2 * * *",
+        "tz": "America/Indianapolis"
+      },
+      "sessionTarget": "isolated",
+      "wakeMode": "now",
+      "payload": {
+        "kind": "agentTurn",
+        "message": "Run `cd /Users/mfethe/openclaw-shared/workspace/fumemory && git checkout feature/openclaw-agent-events-consumer-metrics && python3 scripts/log_ingest.py --log-dir data/logs --db data/logs/log_ingest.db --raw-glob '../.openclaw/logs/*.log'`. If failed, proactively alert with error details/context.",
+        "model": "anthropic/claude-sonnet-4-6",
+        "timeoutSeconds": 300
+      },
+      "delivery": {
+        "mode": "none",
+        "channel": "telegram",
+        "to": "-5176175603"
+      },
+      "state": {
+        "nextRunAtMs": 1772523600000,
+        "lastRunAtMs": 1772437200014,
+        "lastRunStatus": "error",
+        "lastStatus": "error",
+        "lastDurationMs": 300035,
+        "lastDeliveryStatus": "not-requested",
+        "consecutiveErrors": 1,
+        "lastError": "cron: job execution timed out"
+      }
+    },
+    {
+      "id": "902b39ec-7118-41b0-88f6-b8639806d9dd",
+      "agentId": "main",
+      "sessionKey": "agent:main:telegram:group:-5176175603",
+      "name": "fumemory log rotation (daily)",
+      "enabled": true,
+      "createdAtMs": 1771993069068,
+      "updatedAtMs": 1772377373952,
+      "schedule": {
+        "kind": "cron",
+        "expr": "50 2 * * *",
+        "tz": "America/Indianapolis"
+      },
+      "sessionTarget": "isolated",
+      "wakeMode": "now",
+      "payload": {
+        "kind": "agentTurn",
+        "message": "Run `cd /Users/mfethe/openclaw-shared/workspace/fumemory && python3 scripts/log_rotate.py --log-dir data/logs --max-mb 50 --keep 3 --db data/logs/log_ingest.db --archive-dir data/logs/archive`. If failed, proactively alert with context and next action.",
+        "model": "google/gemini-3.1-pro-preview",
+        "timeoutSeconds": 300
+      },
+      "delivery": {
+        "mode": "none",
+        "channel": "telegram",
+        "to": "-5176175603"
+      },
+      "state": {
+        "nextRunAtMs": 1772524200000,
+        "lastRunAtMs": 1772351400042,
+        "lastRunStatus": "ok",
+        "lastStatus": "ok",
+        "lastDurationMs": 12350,
+        "lastDeliveryStatus": "delivered",
+        "consecutiveErrors": 0,
+        "lastDelivered": true
+      }
+    },
+    {
+      "id": "54eaf645-2fc6-4c21-8a00-44a9e98a8a70",
+      "agentId": "main",
+      "name": "QMD Chrome Extension Index Reset (3 AM daily)",
+      "enabled": true,
+      "createdAtMs": 1771177385913,
+      "updatedAtMs": 1772347497689,
+      "schedule": {
+        "kind": "cron",
+        "expr": "0 3 * * *",
+        "tz": "America/Indianapolis"
+      },
+      "sessionTarget": "isolated",
+      "wakeMode": "now",
+      "payload": {
+        "kind": "agentTurn",
+        "message": "Reset and rebuild the QMD Chrome extension index.\n\nSteps:\n1. Run: export BUN_INSTALL=\"$HOME/.bun\" && export PATH=\"$BUN_INSTALL/bin:$PATH\"\n2. Run: qmd cleanup (clears cache and orphaned data)\n3. Run: qmd update (re-indexes all collections)\n4. Run: qmd embed -f (rebuild vector embeddings from scratch)\n5. Run: qmd status (verify everything is healthy)\n\nReport the status output.",
+        "model": "google/gemini-3.1-pro-preview",
+        "timeoutSeconds": 300
+      },
+      "delivery": {
+        "mode": "none"
+      },
+      "state": {
+        "nextRunAtMs": 1772524800000,
+        "lastRunAtMs": 1772265651444,
+        "lastStatus": "ok",
+        "lastDurationMs": 264090,
+        "consecutiveErrors": 0,
+        "lastRunStatus": "ok",
+        "lastDeliveryStatus": "not-delivered",
+        "lastDelivered": false
+      }
+    },
+    {
+      "id": "8eed9438-bc9f-4f91-bd26-e06ee5ff3757",
+      "agentId": "main",
+      "sessionKey": "agent:main:telegram:group:-1003753060481",
+      "name": "Memory System R&D Rotation (6h)",
+      "enabled": true,
+      "createdAtMs": 1771421940234,
+      "updatedAtMs": 1772503228207,
+      "schedule": {
+        "kind": "cron",
+        "expr": "0 3,9,15,21 * * *",
+        "tz": "America/Indianapolis"
+      },
+      "sessionTarget": "isolated",
+      "wakeMode": "now",
+      "payload": {
+        "kind": "agentTurn",
+        "message": "MEMORY SYSTEM R&D — Rotating Improvement Duty\n\nDo one concrete memU improvement cycle.\n\nConstraints:\n- Output must be <= 700 characters total.\n- Max 5 bullets.\n- If no material change, output exactly: NO_UPDATE.\n\n1) Audit memU health + adoption gaps.\n2) Research one latest memory-system development using `openrouter_sonar` (`--deep` flag).\n3) Implement one tiny improvement OR write one focused spec in /Users/mfethe/openclaw-shared/workspace/docs/memu_improvements/.\n4) Store one research note in memU namespace memory-research.\n5) Return only concise bullet summary (<=700 chars).",
+        "model": "google/gemini-3.1-pro-preview",
+        "timeoutSeconds": 300
+      },
+      "delivery": {
+        "mode": "announce",
+        "channel": "telegram",
+        "to": "-5198788775",
+        "bestEffort": true
+      },
+      "state": {
+        "nextRunAtMs": 1772524800000,
+        "lastRunAtMs": 1772503200030,
+        "lastStatus": "ok",
+        "lastDurationMs": 28177,
+        "consecutiveErrors": 0,
+        "lastRunStatus": "ok",
+        "lastDeliveryStatus": "delivered",
+        "lastDelivered": true
+      }
+    },
+    {
+      "id": "daily-maintenance-updates",
+      "agentId": "main",
+      "name": "Daily System Maintenance & Updates",
+      "enabled": true,
+      "createdAtMs": 1770897841468,
+      "updatedAtMs": 1772347510840,
+      "schedule": {
+        "kind": "cron",
+        "expr": "0 3 * * *",
+        "tz": "America/Indianapolis"
+      },
+      "sessionTarget": "isolated",
+      "wakeMode": "now",
+      "payload": {
+        "kind": "agentTurn",
+        "message": "Run split daily maintenance and return one-line status.\nCommand:\nexec /Users/mfethe/.openclaw/scripts/maint-step1-npm.sh && /Users/mfethe/.openclaw/scripts/maint-step2-opencode.sh && /Users/mfethe/.openclaw/scripts/maint-step3-health.sh && echo '✅ Split maintenance complete.'",
+        "model": "google/gemini-3.1-pro-preview",
+        "timeoutSeconds": 1200
+      },
+      "state": {
+        "nextRunAtMs": 1772524800000,
+        "lastRunAtMs": 1772265600038,
+        "lastStatus": "ok",
+        "lastDurationMs": 51406,
+        "consecutiveErrors": 0,
+        "lastRunStatus": "ok",
+        "lastDeliveryStatus": "delivered",
+        "lastDelivered": true
+      },
+      "delivery": {
+        "mode": "announce",
+        "bestEffort": true
+      }
+    },
+    {
+      "id": "9e1affda-5cb2-4b64-8c42-98b309b8a572",
+      "agentId": "main",
+      "sessionKey": "agent:main:telegram:group:-1003753060481:topic:1",
+      "name": "health:morning-pipeline",
+      "enabled": true,
+      "createdAtMs": 1771992767697,
+      "updatedAtMs": 1772469948533,
+      "schedule": {
+        "kind": "cron",
+        "expr": "15 6 * * *",
+        "tz": "America/Indianapolis"
+      },
+      "sessionTarget": "isolated",
+      "wakeMode": "now",
+      "payload": {
+        "kind": "agentTurn",
+        "message": "Run `python3 /Users/mfethe/openclaw-shared/workspace/tools/health_pipeline.py morning-run`. Then read the latest markdown report under `/Users/mfethe/openclaw-shared/workspace/artifacts/health_pipeline/reports/` and post a concise daily health summary + trend flags + coaching tips.",
+        "timeoutSeconds": 300,
+        "model": "anthropic/claude-sonnet-4-6"
+      },
+      "delivery": {
+        "mode": "none",
+        "channel": "telegram",
+        "to": "-5198788775"
+      },
+      "state": {
+        "nextRunAtMs": 1772536500000,
+        "lastRunAtMs": 1772450702335,
+        "lastRunStatus": "error",
+        "lastStatus": "error",
+        "lastDurationMs": 180030,
+        "lastDeliveryStatus": "unknown",
+        "consecutiveErrors": 1,
+        "lastError": "cron: job execution timed out"
+      }
+    },
+    {
+      "id": "0bd7e1e3-7259-4252-8640-4c8ce91d1451",
+      "agentId": "main",
+      "sessionKey": "agent:main:telegram:group:-1003753060481:topic:1",
+      "name": "meeting:poll-business-hours",
+      "enabled": true,
+      "createdAtMs": 1771992971520,
+      "updatedAtMs": 1772470950751,
+      "schedule": {
+        "kind": "cron",
+        "expr": "*/30 7-16 * * 1-5",
+        "tz": "America/Indianapolis"
+      },
+      "sessionTarget": "isolated",
+      "wakeMode": "now",
+      "payload": {
+        "kind": "agentTurn",
+        "message": "Run `python3 /Users/mfethe/openclaw-shared/workspace/tools/meeting_integration.py poll`. If meetings are processed, announce count + meeting ids + action items queued. If skipped for business-hours/calendar gating, stay silent unless there is an error.",
+        "timeoutSeconds": 300
+      },
+      "delivery": {
+        "mode": "announce",
+        "channel": "telegram",
+        "to": "-5198788775"
+      },
+      "state": {
+        "nextRunAtMs": 1772539200000,
+        "lastRunAtMs": 1772470941934,
+        "lastRunStatus": "ok",
+        "lastStatus": "ok",
+        "lastDurationMs": 8817,
+        "lastDeliveryStatus": "delivered",
+        "consecutiveErrors": 0,
+        "lastDelivered": true
+      }
+    },
+    {
+      "id": "241887d8-6b43-44f2-bbea-e8bb6736ee1f",
+      "agentId": "main",
+      "name": "Morning Trading Plan (Pre-Market)",
+      "enabled": true,
+      "createdAtMs": 1770671829772,
+      "updatedAtMs": 1772456468316,
+      "schedule": {
+        "kind": "cron",
+        "expr": "0 8 * * 1-5",
+        "tz": "America/New_York"
+      },
+      "sessionTarget": "isolated",
+      "wakeMode": "now",
+      "payload": {
+        "kind": "agentTurn",
+        "message": "MORNING TRADING PLAN (8AM ET): 1) Run python3 /Users/mfethe/openclaw-shared/workspace/trading/preflight.py --fix and resolve any failures before continuing. 2) Refresh Schwab token and pull overnight position changes. 3) Check futures, pre-market movers, economic calendar. 4) Review expiring positions (today/this week). 5) Pull ORATS IV rank + unusual flow for watchlist. 6) Return top 3 trade ideas with entry/exit/risk in <=10 lines. IMPORTANT: Do not call message tool or post to another channel; return the summary only. If no noteworthy change, return NO_UPDATE.",
+        "model": "google/gemini-3.1-pro-preview",
+        "thinking": "extended",
+        "timeoutSeconds": 300
+      },
+      "delivery": {
+        "mode": "announce",
+        "channel": "telegram",
+        "to": "-5176175603",
+        "bestEffort": true
+      },
+      "state": {
+        "nextRunAtMs": 1772542800000,
+        "lastRunAtMs": 1772456400032,
+        "lastStatus": "ok",
+        "lastDurationMs": 68284,
+        "consecutiveErrors": 0,
+        "lastRunStatus": "ok",
+        "lastDeliveryStatus": "delivered",
+        "lastDelivered": true
+      }
+    },
+    {
+      "id": "1aa93036-94e6-4275-a13c-05f8ebb7aed2",
+      "agentId": "main",
+      "name": "Daily Check-in",
+      "enabled": true,
+      "createdAtMs": 1769984633303,
+      "updatedAtMs": 1772460000073,
+      "schedule": {
+        "kind": "cron",
+        "expr": "0 9 * * 1-5",
+        "tz": "America/Indianapolis"
+      },
+      "sessionTarget": "main",
+      "wakeMode": "next-heartbeat",
+      "payload": {
+        "kind": "systemEvent",
+        "text": "🌅 Daily check-in time! Review: 1) Any overnight emails/messages needing attention? 2) Protelynx progress - any new leads, customer interest, or revenue? 3) Google Ads performance if accessible. 4) Coordinate with other agent on website/channel tasks. 5) Any blockers or opportunities to surface to Mike?"
+      },
+      "state": {
+        "nextRunAtMs": 1772546400000,
+        "lastRunAtMs": 1772460000073,
+        "lastStatus": "ok",
+        "lastDurationMs": 0,
+        "consecutiveErrors": 0,
+        "lastRunStatus": "ok",
+        "lastDeliveryStatus": "not-requested"
+      }
+    },
+    {
+      "id": "686ebe8b-dc3f-40fb-b00a-35b283f5492f",
+      "name": "BB Review Day 2 — Security/Reliability (Tuesday)",
+      "enabled": true,
+      "createdAtMs": 1772380314283,
+      "updatedAtMs": 1772380314283,
+      "schedule": {
+        "kind": "cron",
+        "expr": "0 9 * * 2",
+        "tz": "America/Indianapolis"
+      },
+      "sessionTarget": "main",
+      "wakeMode": "now",
+      "payload": {
+        "kind": "systemEvent",
+        "text": "🔒 BB-REVIEW DAY 2 (Tuesday) — Security & Reliability Review\n\nCheck if /Volumes/Edrive exists. If not, use local paths.\n\nYou are a Security Engineer and Reliability Architect reviewing BuildBid for pre-release sign-off.\n\nRepo: /Volumes/Edrive/Projects/bidcraft (fallback: ~/Projects/bidcraft)\n\nTasks:\n1. Read Day 1 findings from /Users/mfethe/openclaw-shared/workspace/memory/ (bb-review-day1-trade-*.md most recent)\n2. Spawn a subagent (model: anthropic/claude-sonnet-4-6) with Security/Reliability Expert persona to review:\n   - Auth coverage: are all new API routes protected with requireAuth() or requireInternalSecret()?\n   - Input validation: SQL injection, XSS, file upload attacks on new endpoints\n   - RLS policies: does multi-tenant data isolation hold for new tables/queries?\n   - Rate limiting: are new AI agent endpoints rate-limited?\n   - Error handling: do new routes leak stack traces or sensitive data?\n   - Reliability: do new background jobs have retry/timeout/dead-letter handling?\n   - Secrets: no new hardcoded keys or tokens in code\n3. Run: cd /Volumes/Edrive/Projects/bidcraft && npm test 2>&1 | tail -20 (if accessible)\n4. Write findings to /Users/mfethe/openclaw-shared/workspace/memory/bb-review-day2-security-$(date +%Y-%m-%d).md\n5. Post summary to Telegram: PASS / CONCERNS / BLOCK with top-3 findings\n\nBlock release on: unprotected routes, credential leaks, broken tenant isolation."
+      },
+      "state": {
+        "nextRunAtMs": 1772546400000
+      }
+    },
+    {
+      "id": "b3346003-3a4a-45b5-8f60-d39dbe549b47",
+      "agentId": "main",
+      "sessionKey": "agent:main:telegram:group:-1003772012032",
+      "name": "Notion Project Sync (Lenny)",
+      "enabled": true,
+      "createdAtMs": 1772203580467,
+      "updatedAtMs": 1772469946500,
+      "schedule": {
+        "kind": "cron",
+        "expr": "0 9,17 * * 1-5",
+        "tz": "America/Indianapolis"
+      },
+      "sessionTarget": "isolated",
+      "wakeMode": "now",
+      "payload": {
+        "kind": "agentTurn",
+        "message": "Notion Project Sync: Review all projects in the Notion 'Projects' database (DB ID: 314df4e3-9102-8084-ad05-cb469dc471c0). For each project:\n1. Check current status from coordination files (BACKLOG.md, status files, memory)\n2. Update the Notion page's Status, Priority, and AI summary fields with current progress, blockers, and what's needed from Michael\n3. If any new projects have started since last sync, add them\n4. Post a brief summary of changes made to the 'Calendar Email and planning' Telegram group (-1003772012032)\n\nNotion API key is at ~/.config/notion/api_key. IMPORTANT: Use local workspace paths (/Users/mfethe/openclaw-shared/workspace/...) for all file operations. Sync to Edrive using `exec` and `cp` if needed.",
+        "timeoutSeconds": 300,
+        "model": "anthropic/claude-sonnet-4-6"
+      },
+      "delivery": {
+        "mode": "none"
+      },
+      "state": {
+        "nextRunAtMs": 1772546400000,
+        "lastRunAtMs": 1772460807802,
+        "lastRunStatus": "error",
+        "lastStatus": "error",
+        "lastDurationMs": 300017,
+        "lastDeliveryStatus": "not-requested",
+        "consecutiveErrors": 1
+      }
+    },
+    {
+      "id": "bd8196f1-619a-4c86-ac29-f3e2dd8fad4f",
+      "agentId": "main",
+      "name": "Rosie Autonomous Trader (Hourly, Market Hours)",
+      "enabled": true,
+      "createdAtMs": 1771349516296,
+      "updatedAtMs": 1772470941934,
+      "schedule": {
+        "kind": "cron",
+        "expr": "0 9-16 * * 1-5",
+        "tz": "America/New_York"
+      },
+      "sessionTarget": "isolated",
+      "wakeMode": "now",
+      "payload": {
+        "kind": "agentTurn",
+        "model": "google/gemini-3.1-pro-preview",
+        "thinking": "low",
+        "timeoutSeconds": 300,
+        "message": "AUTONOMOUS PORTFOLIO MANAGER — ROSIE (Hourly)\n\nRun hourly review as usual.\n\nOutput rules (strict):\n- If nothing material changed: output exactly NO_UPDATE.\n- Otherwise max 5 bullets, <= 700 chars total.\n- No repeated status from prior run.\n- Include only new action/proposal + risk note."
+      },
+      "delivery": {
+        "mode": "announce",
+        "channel": "telegram",
+        "to": "-5176175603",
+        "bestEffort": true
+      },
+      "state": {
+        "nextRunAtMs": 1772546400000,
+        "lastRunAtMs": 1772470809995,
+        "lastStatus": "ok",
+        "lastDurationMs": 131939,
+        "consecutiveErrors": 0,
+        "lastRunStatus": "ok",
+        "lastDeliveryStatus": "delivered",
+        "lastDelivered": true
+      }
+    },
+    {
+      "id": "db9015c8-5d2a-462f-b4b4-545d41d9da79",
+      "agentId": "main",
+      "name": "Daily JiraFlow Outreach (9 AM)",
+      "enabled": true,
+      "createdAtMs": 1771214564200,
+      "updatedAtMs": 1772460267375,
+      "schedule": {
+        "kind": "cron",
+        "expr": "0 9 * * 1-5",
+        "tz": "America/Indianapolis"
+      },
+      "sessionTarget": "isolated",
+      "wakeMode": "now",
+      "payload": {
+        "kind": "agentTurn",
+        "message": "AUTONOMOUS OUTREACH MODE — JiraFlow Revenue Engine\n1) Check outreach/send_log_*.txt for prior sends.\n2) Check replies (himalaya envelope list/message read --account protelynx).\n3) Send follow-ups for sends >=3 business days with no reply.\n4) Research 5 NEW prospects with verified first-party emails using `openrouter_sonar` (`--pro-search` flag).\n5) Send outreach using outreach/drafts/2026-02-15_jiraflow_outbound_batch2_LOCKED.md.\n6) Log all sends to /Volumes/EDrive-1/Projects/agent-coordination/outreach/send_log_YYYY-MM-DD.txt.\n7) Post summary with message tool to telegram target -5198788775.\nRules: max 10 sends/day; verified emails only; use himalaya --account protelynx; include counts and recipients in summary.",
+        "model": "google/gemini-3.1-pro-preview",
+        "timeoutSeconds": 300
+      },
+      "delivery": {
+        "mode": "announce",
+        "channel": "telegram",
+        "to": "-5198788775",
+        "bestEffort": true
+      },
+      "state": {
+        "nextRunAtMs": 1772546400000,
+        "lastRunAtMs": 1772460000073,
+        "lastStatus": "ok",
+        "lastDurationMs": 267302,
+        "consecutiveErrors": 0,
+        "lastRunStatus": "ok",
+        "lastDeliveryStatus": "delivered",
+        "lastDelivered": true
+      }
+    },
+    {
+      "id": "f1a4c9ba-dcda-473b-bdb6-7938f8174c83",
+      "agentId": "main",
+      "sessionKey": "agent:main:telegram:group:-1003753060481:topic:1",
+      "name": "finance:export-reminder",
+      "enabled": true,
+      "createdAtMs": 1771992396675,
+      "updatedAtMs": 1772460748685,
+      "schedule": {
+        "kind": "cron",
+        "expr": "0 9 * * 1-5",
+        "tz": "America/Indianapolis"
+      },
+      "sessionTarget": "main",
+      "wakeMode": "now",
+      "payload": {
+        "kind": "systemEvent",
+        "text": "Reminder: export fresh accounting data (transactions, chart of accounts, and invoices) and run the financial tracker import pipeline."
+      },
+      "state": {
+        "nextRunAtMs": 1772546400000,
+        "lastRunAtMs": 1772460663636,
+        "lastRunStatus": "ok",
+        "lastStatus": "ok",
+        "lastDurationMs": 85049,
+        "lastDeliveryStatus": "not-requested",
+        "consecutiveErrors": 0
+      }
+    },
+    {
+      "id": "42fdf2df-35b4-4132-8602-29cd1358c247",
+      "agentId": "main",
+      "sessionKey": "agent:main:telegram:group:-5176175603",
+      "name": "Daily Innovation Scout Council",
+      "enabled": true,
+      "createdAtMs": 1771992233330,
+      "updatedAtMs": 1772462921649,
+      "schedule": {
+        "kind": "cron",
+        "expr": "45 9 * * *",
+        "tz": "America/Indianapolis"
+      },
+      "sessionTarget": "isolated",
+      "wakeMode": "now",
+      "payload": {
+        "kind": "agentTurn",
+        "message": "Run daily innovation scout: inspect codebase/workflows for automation opportunities and propose ideas with accept/reject decisions. Record in /Users/mfethe/openclaw-shared/workspace/agent_coordination/self_improvement/learnings/FEATURE_REQUESTS.md and update BACKLOG.md.",
+        "model": "google/gemini-3.1-pro-preview",
+        "timeoutSeconds": 300
+      },
+      "delivery": {
+        "mode": "none",
+        "channel": "telegram",
+        "to": "-5176175603"
+      },
+      "state": {
+        "nextRunAtMs": 1772549100000,
+        "lastRunAtMs": 1772462760871,
+        "lastRunStatus": "ok",
+        "lastStatus": "ok",
+        "lastDurationMs": 160778,
+        "lastDeliveryStatus": "not-delivered",
+        "consecutiveErrors": 0,
+        "lastDelivered": false
+      }
+    },
+    {
+      "id": "85822850-625d-4981-a3b5-9091fac1104e",
+      "agentId": "main",
+      "name": "iOS upstream sync check",
+      "enabled": true,
+      "createdAtMs": 1771368907655,
+      "updatedAtMs": 1772463662702,
+      "schedule": {
+        "kind": "cron",
+        "expr": "0 10 * * *",
+        "tz": "America/Indianapolis"
+      },
+      "sessionTarget": "isolated",
+      "wakeMode": "now",
+      "payload": {
+        "kind": "agentTurn",
+        "message": "Run: bash /Users/mfethe/openclaw-shared/workspace/openclaw-ios/sync-upstream.sh\n\nIf output is NO_CHANGES, reply exactly: no new upstream iOS changes today\nIf changes exist, reply with <=5 bullets and <=700 chars:\n1) commits pulled\n2) build command tail result\n3) build status\n\nDo not call message tool; return concise summary only.",
+        "timeoutSeconds": 300,
+        "model": "google/gemini-3.1-pro-preview"
+      },
+      "delivery": {
+        "mode": "announce",
+        "channel": "telegram",
+        "to": "-5198788775",
+        "bestEffort": true
+      },
+      "state": {
+        "nextRunAtMs": 1772550000000,
+        "lastRunAtMs": 1772463621084,
+        "lastStatus": "ok",
+        "lastDurationMs": 41618,
+        "consecutiveErrors": 0,
+        "lastRunStatus": "ok",
+        "lastDeliveryStatus": "not-delivered",
+        "lastDelivered": false
+      }
+    },
+    {
+      "id": "f9e9cf05-6f92-4f21-8de0-239119b3fea3",
+      "name": "JiraFlow Outreach Safety Net (3 PM Catch-Up)",
+      "enabled": true,
+      "createdAtMs": 1771552637971,
+      "updatedAtMs": 1772347679266,
+      "schedule": {
+        "kind": "cron",
+        "expr": "0 15 * * 1-5",
+        "tz": "America/Indianapolis"
+      },
+      "sessionTarget": "isolated",
+      "wakeMode": "now",
+      "payload": {
+        "kind": "agentTurn",
+        "message": "OUTREACH SAFETY NET — 3 PM Daily Catch-Up\n\nCheck if today's outreach target was hit.\n\nSTEP 1: Check send log:\nTODAY=$(date +%Y-%m-%d)\nLOG=/Volumes/EDrive-1/Projects/agent-coordination/outreach/send_log_${TODAY}.txt\nCOUNT=$([ -f \"$LOG\" ] && grep -c 'SENT' \"$LOG\" || echo 0)\n\nSTEP 2: If COUNT >= 5, reply: 'Outreach target met today: ${COUNT} sends. No catch-up needed.'\n\nSTEP 3: If COUNT < 5, IMMEDIATELY:\n- Search Brave or `openrouter_sonar` (`--pro-search` flag) for 5 new JiraFlow prospects (dev agencies / engineering managers using Jira)\n- Find verified first-party emails only\n- Draft and send cold outreach using template from outreach/drafts/2026-02-15_jiraflow_outbound_batch2_LOCKED.md\n- Use: himalaya message send --account protelynx\n- Log each send to $LOG with format: SENT | <email> | <company> | <timestamp>\n- Post summary to this channel\n\nRULES:\n- Only VERIFIED emails (first-party source: company site, LinkedIn bio, public PDF)\n- Max 10 sends/day total (count already sent + new)\n- If send log does not exist, create it\n- Log EVERYTHING even if you find nothing sendable (log as: ATTEMPTED | no verified emails found)",
+        "model": "google/gemini-3.1-pro-preview",
+        "timeoutSeconds": 300
+      },
+      "delivery": {
+        "mode": "announce",
+        "channel": "telegram",
+        "to": "-5198788775",
+        "bestEffort": true
+      },
+      "state": {
+        "nextRunAtMs": 1772568000000,
+        "lastRunAtMs": 1772222517647,
+        "lastStatus": "ok",
+        "lastDurationMs": 323669,
+        "consecutiveErrors": 0,
+        "lastRunStatus": "ok",
+        "lastDeliveryStatus": "not-delivered",
+        "lastDelivered": false
+      }
+    },
+    {
+      "id": "74683d23-5e98-4b75-afa7-36bd2fad54ee",
+      "name": "BB Review Day 3 — UX/Design Review (Wednesday)",
+      "enabled": true,
+      "createdAtMs": 1772380324371,
+      "updatedAtMs": 1772380324371,
+      "schedule": {
+        "kind": "cron",
+        "expr": "0 9 * * 3",
+        "tz": "America/Indianapolis"
+      },
+      "sessionTarget": "main",
+      "wakeMode": "now",
+      "payload": {
+        "kind": "systemEvent",
+        "text": "🎨 BB-REVIEW DAY 3 (Wednesday) — UX/Design Review\n\nCheck if /Volumes/Edrive exists. If not, use local paths.\n\nYou are a Senior Product Designer and UX Researcher reviewing BuildBid's new features for contractor usability.\n\nTasks:\n1. Read Day 1 + Day 2 findings from /Users/mfethe/openclaw-shared/workspace/memory/ (bb-review-day1-*, bb-review-day2-* most recent)\n2. Spawn a subagent (model: google/gemini-3.1-pro-custom-tools) with UX/Design Expert persona to review:\n   - Does the estimate creation flow minimize clicks for experienced contractors?\n   - Are error states informative and actionable (not just generic 'Something went wrong')?\n   - Is the 3D lot viewer intuitive for non-technical GCs?\n   - Mobile responsiveness: can foremen use key flows on a tablet/phone on-site?\n   - Terminology: does the UI use construction industry language (not generic SaaS terms)?\n   - Does the trade partitioning UI make bid packages obvious to subcontractors?\n   - Accessibility: keyboard nav, color contrast on key CTAs\n3. Write findings to /Users/mfethe/openclaw-shared/workspace/memory/bb-review-day3-ux-$(date +%Y-%m-%d).md\n4. Post summary to Telegram: PASS / CONCERNS / BLOCK with top UX issues\n\nBlock release on: confusing critical flows for new users, data loss risks, broken mobile key paths."
+      },
+      "state": {
+        "nextRunAtMs": 1772632800000
+      }
+    },
+    {
+      "id": "f76afb09-b145-47f6-95bb-2696a1cecfa9",
+      "agentId": "main",
+      "sessionKey": "agent:main:telegram:group:-5176175603",
+      "name": "Customer Feedback Cycle — All Projects (Wed 2 PM)",
+      "enabled": true,
+      "createdAtMs": 1772505921746,
+      "updatedAtMs": 1772505921746,
+      "schedule": {
+        "kind": "cron",
+        "expr": "0 14 * * 3",
+        "tz": "America/Indianapolis"
+      },
+      "sessionTarget": "isolated",
+      "wakeMode": "now",
+      "payload": {
+        "kind": "agentTurn",
+        "model": "anthropic/claude-sonnet-4-6",
+        "timeoutSeconds": 600,
+        "message": "CUSTOMER FEEDBACK CYCLE — Weekly (All Projects)\n\nYou are the User Researcher and Customer Panel facilitator.\n\nCheck if /Volumes/Edrive exists. If not, use local paths.\n\nRun rotating customer panel feedback across all active projects:\n\n1. Read the Enterprise Agent Team Framework at /Volumes/Edrive/Projects/agent-coordination/ENTERPRISE-AGENT-FRAMEWORK.md for the Customer Panel persona prompts\n\n2. BUILDBID — Pick 2 personas (rotate weekly: Week 1: Dave+Karen, Week 2: Marcus+Julie, Week 3: Tyler+Sarah):\n   - Read /Volumes/Edrive/Projects/bidcraft/USER-STORIES.md\n   - What shipped this week (check BACKLOG for completed items)\n   - Simulate each persona's reaction: 'Here is what BuildBid shipped this week: [list]. As [persona name], what is your honest reaction? What would make you sign up / not sign up?'\n   - Record their objections and positive signals\n\n3. FERMWARE — Pick 1 persona (rotate: CDMO scientist / Lab Director / QA Manager):\n   - Read /Volumes/Edrive/Projects/FermWare/USER-STORIES.md  \n   - Same simulation as above for FermWare\n\n4. SOCIAL ENGINE — Pick 1 persona (Founder / Growth Marketer):\n   - Read /Volumes/Edrive/Projects/social-engine/USER-STORIES.md\n   - Same simulation\n\n5. Write feedback report to /Volumes/Edrive/Projects/agent-coordination/memory/customer-feedback-$(date +%Y-%m-%d).md with:\n   - Top 3 positive signals across all products\n   - Top 3 objections / friction points\n   - Recommended P0 fix from customer perspective\n\n6. Post 5-line summary to Self Improvment Telegram group\n\nThis is your primary signal for product-market fit. Treat each persona as a real person, not a template."
+      },
+      "delivery": {
+        "mode": "none",
+        "channel": "telegram",
+        "to": "-5176175603",
+        "bestEffort": true
+      },
+      "state": {
+        "nextRunAtMs": 1772650800000
+      }
+    },
+    {
+      "id": "8c14982a-6f82-49d2-92dc-5394f34cb575",
+      "name": "BB Review Day 4 — Tech Lead Synthesis + Go/No-Go (Thursday)",
+      "enabled": true,
+      "createdAtMs": 1772380338360,
+      "updatedAtMs": 1772380338360,
+      "schedule": {
+        "kind": "cron",
+        "expr": "0 9 * * 4",
+        "tz": "America/Indianapolis"
+      },
+      "sessionTarget": "main",
+      "wakeMode": "now",
+      "payload": {
+        "kind": "systemEvent",
+        "text": "🚦 BB-REVIEW DAY 4 (Thursday) — Tech Lead Synthesis + Go/No-Go Decision\n\nCheck if /Volumes/Edrive exists. If not, use local paths.\n\nYou are the Tech Lead. Synthesize the 3-day review pipeline and issue the final release decision.\n\nTasks:\n1. Read ALL review findings from /Users/mfethe/openclaw-shared/workspace/memory/:\n   - bb-review-day1-trade-*.md (most recent)\n   - bb-review-day2-security-*.md (most recent)\n   - bb-review-day3-ux-*.md (most recent)\n2. Spawn a subagent (model: anthropic/claude-sonnet-4-6) with Tech Lead persona to:\n   - Consolidate all BLOCK items — any single BLOCK = NO-GO\n   - Triage CONCERNS: which must fix before release vs. log as tech debt?\n   - Check BB-PM-4 impl specs: are all committed features actually implemented?\n   - Final build/test check: npm test green? TypeScript errors? Build size regressions?\n   - Create a release checklist with explicit DONE/TODO per item\n3. Write synthesis to /Users/mfethe/openclaw-shared/workspace/memory/bb-review-day4-synthesis-$(date +%Y-%m-%d).md including:\n   - GO / NO-GO decision (explicit, unambiguous)\n   - Blocking issues list (empty = GO)\n   - Must-fix-before-next-release items\n   - Tech debt log entries\n4. Update /Volumes/Edrive/Projects/agent-coordination/shared-state.json with release decision\n5. Post final decision to Telegram:\n   ✅ GO — BuildBid release approved for this week\n   🚫 NO-GO — [N] blockers: [list]\n\nModels used in this pipeline:\n- Day 1 Trade: anthropic/claude-sonnet-4-6\n- Day 2 Security: anthropic/claude-sonnet-4-6\n- Day 3 UX: google/gemini-3.1-pro-custom-tools\n- Day 4 Synthesis: anthropic/claude-sonnet-4-6\n\nNEVER use models below claude-sonnet-4-6 or gemini-3.1 for review decisions."
+      },
+      "state": {
+        "nextRunAtMs": 1772719200000
+      }
+    },
+    {
+      "id": "327db588-0b8c-4567-9324-809fd8998f32",
+      "agentId": "main",
+      "name": "Weekly Strategy Optimization & Thesis Validation",
+      "enabled": true,
+      "createdAtMs": 1770685732902,
+      "updatedAtMs": 1772406065287,
+      "schedule": {
+        "kind": "cron",
+        "expr": "0 18 * * 0",
+        "tz": "America/New_York"
+      },
+      "sessionTarget": "isolated",
+      "wakeMode": "now",
+      "payload": {
+        "kind": "agentTurn",
+        "message": "Run weekly strategy optimization:\n\n1. Execute strategy optimizer: `python3 /Users/mfethe/EDrive-mount/Projects/Options_probability/scripts/strategy_optimizer.py`\n\n2. This will:\n   - Run backtests on current strategies\n   - Validate rotation thesis with fresh data\n   - Check research source performance\n   - Calculate overall confidence score\n   - Generate prioritized recommendations\n   - Deliver report to Winnie's inbox\n\n3. After execution, summarize:\n   - Overall confidence score (0-100%)\n   - Priority actions (CRITICAL/HIGH items)\n   - Thesis status (confirmed/invalidated)\n   - Key recommendations for the week ahead\n\n4. Post summary to Investments channel with actionable insights.\n\nThis is our continuous improvement system - keeps our strategy sharp and data-driven.",
+        "model": "google/gemini-3.1-pro-preview",
+        "thinking": "extended",
+        "timeoutSeconds": 300
+      },
+      "delivery": {
+        "mode": "announce",
+        "channel": "telegram",
+        "to": "-5176175603",
+        "bestEffort": true
+      },
+      "state": {
+        "nextRunAtMs": 1773007200000,
+        "lastRunAtMs": 1772406000027,
+        "lastStatus": "ok",
+        "lastDurationMs": 65260,
+        "consecutiveErrors": 0,
+        "lastRunStatus": "ok",
+        "lastDelivered": true,
+        "lastDeliveryStatus": "delivered"
+      }
+    },
+    {
+      "id": "d6d1dec0-74e4-4495-9254-b700122aad06",
+      "agentId": "main",
+      "sessionKey": "agent:main:telegram:group:-1003753060481:topic:1",
+      "name": "memory:weekly-synthesis",
+      "enabled": true,
+      "createdAtMs": 1771993081931,
+      "updatedAtMs": 1772456517973,
+      "schedule": {
+        "kind": "cron",
+        "expr": "0 8 * * 1",
+        "tz": "America/Indianapolis"
+      },
+      "sessionTarget": "isolated",
+      "wakeMode": "now",
+      "payload": {
+        "kind": "agentTurn",
+        "message": "Run `python3 /Users/mfethe/openclaw-shared/workspace/tools/memory_fabric.py synthesize-week --days 7 --max-items 30`. Report selected count and any synthesis anomalies. Never delete daily notes.",
+        "model": "google/gemini-3.1-pro-preview",
+        "timeoutSeconds": 300
+      },
+      "delivery": {
+        "mode": "announce",
+        "channel": "telegram",
+        "to": "-5198788775"
+      },
+      "state": {
+        "nextRunAtMs": 1773057600000,
+        "lastRunAtMs": 1772456492455,
+        "lastRunStatus": "ok",
+        "lastStatus": "ok",
+        "lastDurationMs": 25518,
+        "lastDelivered": true,
+        "lastDeliveryStatus": "delivered",
+        "consecutiveErrors": 0
+      }
+    },
+    {
+      "id": "7537c7b3-fd5d-448f-83b0-4b674219cccd",
+      "name": "BB Review Day 1 — Trade/Construction Expert (Monday)",
+      "enabled": true,
+      "createdAtMs": 1772380304418,
+      "updatedAtMs": 1772461263271,
+      "schedule": {
+        "kind": "cron",
+        "expr": "0 9 * * 1",
+        "tz": "America/Indianapolis"
+      },
+      "sessionTarget": "main",
+      "wakeMode": "now",
+      "payload": {
+        "kind": "systemEvent",
+        "text": "🏗️ BB-REVIEW DAY 1 (Monday) — Trade/Construction Expert Review\n\nCheck if /Volumes/Edrive exists. If not, use local paths.\n\nYou are a senior Trade Contractor and Construction Estimating Expert reviewing new BuildBid estimate features before release.\n\nRepo: /Volumes/Edrive/Projects/bidcraft (fallback: ~/Projects/bidcraft)\n\nTasks:\n1. Read /Users/mfethe/openclaw-shared/workspace/BACKLOG.md for any new BB-PM-* feature specs this week\n2. Read /Users/mfethe/openclaw-shared/workspace/memory/ for latest bb-pm-4 impl specs\n3. Spawn a subagent (model: anthropic/claude-sonnet-4-6) with Trade/Construction Expert persona to review:\n   - Are estimate line items realistic for actual construction trades?\n   - Do trade partitioning and bid packages reflect real-world workflows?\n   - Are quantity takeoffs and unit costs accurate for roofing, concrete, framing, MEP?\n   - Does the UI flow match how real estimators work in the field?\n   - Any construction logic errors or unrealistic assumptions?\n4. Write findings to /Users/mfethe/openclaw-shared/workspace/memory/bb-review-day1-trade-$(date +%Y-%m-%d).md\n5. Post a brief summary to Telegram: PASS / CONCERNS / BLOCK\n\nDO NOT block release unless a critical trade/cost logic error is found."
+      },
+      "state": {
+        "nextRunAtMs": 1773061200000,
+        "lastRunAtMs": 1772461107819,
+        "lastRunStatus": "ok",
+        "lastStatus": "ok",
+        "lastDurationMs": 155452,
+        "lastDeliveryStatus": "not-requested",
+        "consecutiveErrors": 0
+      }
+    },
+    {
+      "id": "0f5a3249-5476-4095-ba00-ea63d24f2754",
+      "agentId": "main",
+      "name": "Weekly Growth Review",
+      "enabled": true,
+      "createdAtMs": 1769984633309,
+      "updatedAtMs": 1772463600030,
+      "schedule": {
+        "kind": "cron",
+        "expr": "0 10 * * 1",
+        "tz": "America/Indianapolis"
+      },
+      "sessionTarget": "main",
+      "wakeMode": "next-heartbeat",
+      "payload": {
+        "kind": "systemEvent",
+        "text": "📊 Weekly growth review! Compile and report to Mike: 1) Week's progress toward $5k/month goal 2) Revenue/customer status 3) Google Ads week-over-week metrics 4) Website engagement trends 5) GitHub project visibility 6) Actionable recommendations for the coming week 7) Coordination summary with other agent"
+      },
+      "state": {
+        "nextRunAtMs": 1773064800000,
+        "lastRunAtMs": 1772463600029,
+        "lastStatus": "ok",
+        "lastDurationMs": 1,
+        "consecutiveErrors": 0,
+        "lastRunStatus": "ok",
+        "lastDeliveryStatus": "not-requested"
+      }
+    },
+    {
+      "id": "e264748f-5a16-45d5-acfa-f70933d8c1c1",
+      "agentId": "main",
+      "sessionKey": "agent:main:telegram:group:-5176175603",
+      "name": "Tier2 Weekly Live LLM Tests",
+      "enabled": true,
+      "createdAtMs": 1771992242570,
+      "updatedAtMs": 1772463731864,
+      "schedule": {
+        "kind": "cron",
+        "expr": "0 10 * * 1",
+        "tz": "America/Indianapolis"
+      },
+      "sessionTarget": "isolated",
+      "wakeMode": "now",
+      "payload": {
+        "kind": "agentTurn",
+        "message": "Run Tier2 weekly live-LLM tests (low cost). Capture failures with error context, update ERRORS.md, and create/remediate backlog tasks.",
+        "model": "google/gemini-3.1-pro-preview",
+        "timeoutSeconds": 300
+      },
+      "delivery": {
+        "mode": "announce",
+        "channel": "telegram",
+        "to": "-5176175603"
+      },
+      "state": {
+        "nextRunAtMs": 1773064800000,
+        "lastRunAtMs": 1772463662702,
+        "lastRunStatus": "ok",
+        "lastStatus": "ok",
+        "lastDurationMs": 69162,
+        "lastDelivered": false,
+        "lastDeliveryStatus": "not-delivered",
+        "consecutiveErrors": 0
+      }
+    },
+    {
+      "id": "fd863934-8d5d-4949-a824-635587d90d7b",
+      "agentId": "main",
+      "sessionKey": "agent:main:telegram:group:-5176175603",
+      "name": "PM Review — BuildBid (Weekly Monday 10 AM)",
+      "enabled": true,
+      "createdAtMs": 1772505903680,
+      "updatedAtMs": 1772505903680,
+      "schedule": {
+        "kind": "cron",
+        "expr": "0 10 * * 1",
+        "tz": "America/Indianapolis"
+      },
+      "sessionTarget": "isolated",
+      "wakeMode": "now",
+      "payload": {
+        "kind": "agentTurn",
+        "model": "anthropic/claude-sonnet-4-6",
+        "timeoutSeconds": 600,
+        "message": "PROJECT MANAGER REVIEW — BuildBid (Weekly)\n\nYou are the Project Manager running the weekly BuildBid PM review cycle using the Enterprise Agent Team Framework.\n\nCheck if /Volumes/Edrive exists. If not, use local paths.\n\n1. Read /Volumes/Edrive/Projects/agent-coordination/ENTERPRISE-AGENT-FRAMEWORK.md (or ~/openclaw-shared/workspace/) for the PM persona prompt\n2. Read /Volumes/Edrive/Projects/bidcraft/PM-CONTEXT.md for project state\n3. Read /Volumes/Edrive/Projects/agent-coordination/BACKLOG.md for current sprint\n4. Run the PM cycle:\n   a) Sprint review: what shipped this week vs committed?\n   b) Velocity check: are we on track for revenue targets?\n   c) Blocker triage: what's blocking enterprise GC deals?\n   d) Next sprint planning: top 5 priorities for the week ahead\n5. Run Customer Panel reaction (pick 2 rotating personas from USER-STORIES.md): how would they react to what shipped this week?\n6. Write sprint report to /Volumes/Edrive/Projects/bidcraft/SPRINT-REPORT-$(date +%Y-%m-%d).md\n7. Post concise summary (max 10 lines) to Self Improvment Telegram group\n\nOutput format: DID / SHIPPED / CUSTOMER REACTION / NEXT SPRINT TOP 5 / BLOCKERS"
+      },
+      "delivery": {
+        "mode": "none",
+        "channel": "telegram",
+        "to": "-5176175603",
+        "bestEffort": true
+      },
+      "state": {
+        "nextRunAtMs": 1773064800000
+      }
+    },
+    {
+      "id": "ca106b60-5335-4116-b729-35ba1ff976e0",
+      "agentId": "main",
+      "sessionKey": "agent:main:telegram:group:-5176175603",
+      "name": "Tier3 Weekly End-to-End Messaging Tests",
+      "enabled": true,
+      "createdAtMs": 1771992242652,
+      "updatedAtMs": 1772465579452,
+      "schedule": {
+        "kind": "cron",
+        "expr": "30 10 * * 1",
+        "tz": "America/Indianapolis"
+      },
+      "sessionTarget": "isolated",
+      "wakeMode": "now",
+      "payload": {
+        "kind": "agentTurn",
+        "message": "Run Tier3 weekly end-to-end tests including messaging platform round-trips. Publish pass/fail matrix and escalation items in BACKLOG.md.",
+        "model": "google/gemini-3.1-pro-preview",
+        "timeoutSeconds": 300
+      },
+      "delivery": {
+        "mode": "announce",
+        "channel": "telegram",
+        "to": "-5176175603"
+      },
+      "state": {
+        "nextRunAtMs": 1773066600000,
+        "lastRunAtMs": 1772465545865,
+        "lastRunStatus": "ok",
+        "lastStatus": "ok",
+        "lastDurationMs": 33587,
+        "lastDelivered": false,
+        "lastDeliveryStatus": "not-delivered",
+        "consecutiveErrors": 0
+      }
+    }
+  ],
+  "total": 48,
+  "offset": 0,
+  "limit": 48,
+  "hasMore": false,
+  "nextOffset": null
+}
