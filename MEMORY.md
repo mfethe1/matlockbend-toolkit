@@ -64,13 +64,14 @@
 - SYSTEM-OPTIMIZATION-2026-02-14.md — full team file audit + recommendations
 - agent-inboxes/lenny/ — my task inbox
 
-## Recent Engineering Wins (2026-03-01)
-- Fixed cron retry false-timeout: passed `--timeout 120000ms` in `cron_retry_debug.py`
-- Hardened `memu_fusion.py` with retry/backoff + keyword-only fallback on semantic rate-limit
-- Firecrawl implementation plan added to BACKLOG (FR-01..FR-10); 2-week sequencing with owners
-- FR-01/FR-02 focus: guardrails + post-noise suppression in self-improvement flow
-- Revenue scorecard: all streams at $0 as of 2026-03-01 (JiraFlow outreach still in progress)
-- Memory search unavailable: OpenAI embedding quota exhausted (429 errors); switch embedding provider or top up
+## Recent Engineering Wins (2026-03-02)
+- **3D-005-OVERLAY**: Built blueprint image overlay with opacity/scale controls; 30 new tests; 362 passing.
+- **Husky pre-commit CRLF fixed**: build step removed from hook (was causing SIGTERM on every commit).
+- **cron retry false-timeout fixed**: passed `--timeout 120000ms` in `cron_retry_debug.py`.
+- **memu_fusion.py hardened** with retry/backoff + keyword-only fallback on semantic rate-limit.
+- Firecrawl implementation plan added to BACKLOG (FR-01..FR-10); 2-week sequencing with owners.
+- FR-01/FR-02 focus: guardrails + post-noise suppression in self-improvement flow.
+- Memory search unavailable: OpenAI embedding quota exhausted (429 errors); switch embedding provider or top up.
 
 ## Cron Jobs Active (as of 2026-02-23)
  Daily Reliability Scan: 8:00 AM ET
@@ -92,12 +93,6 @@
 ## Twilio
 - Phone Number: +13152734843
 - **Credentials:** stored outside git (env vars / secrets manager). Do not paste tokens into MEMORY.md.
-
-## Active Blockers (updated 2026-02-23)
- **Edrive CIFS mount**: Frequently fails at boot when Windows desktop (100.99.101.117) is offline. Causes cascading ENOENT errors across all cron jobs that reference Edrive paths. **Fix**: remount manually or via scheduled check. Local fallback at ~/agent_coordination/.
- Brave Search API: subscription token invalid since 2026-02-14
- OpenClaw **cron announce delivery broken**: `delivery.mode=announce` fails due to hash drift after updates. **Permanent workaround**: always use `delivery.mode=none` and post via `message` tool directly in cron payloads.
- Cron timeouts: Auto-Post to X (Morning), Daily Crypto Signal, and Model Rotation 00:00 all timing out — payloads may be too complex for their timeout windows.
 
 ## memU + Temporal Integration Status
 - `fumemory` repo is available locally at `/home/michael-fethe/.openclaw/workspace/memu-oss` (origin: `git@github.com:mfethe1/fumemory.git`).
@@ -218,43 +213,24 @@
 - Batch 3 outreach OVERDUE — needs Michael/Mack to execute manually
 - Connectors: Outlook (`src/lib/outlook-integration.ts`) + Procore (`src/lib/connectors/procore.ts`) confirmed wired (H27 ✅)
 - Test env: 31 skipped tests are intentional (require local Supabase stack + Next.js server); not regressions (H28 ✅)
-- H9 Marketing Render: Next.js API route stub created at `src/app/api/marketing/render/route.ts`; next: wire to Gemini Image Gen API
+- H9 Marketing Render: Next.js API route stub created at `src/app/api/marketing/route.ts`; next: wire to Gemini Image Gen API
 
-## Active Sprint — March 2026 Sprint 2 (as of 2026-03-01)
+## Active Sprint — March 2026 Sprint 2 (as of 2026-03-02)
 - Sprint name: "Memory & State Foundation"
 - Top priority: Revenue — JiraFlow Batch 3 outreach + BuildBid BB-PM-4 impl specs
+- BuildBid: BB-REVIEW Day 1 found CONCERNS (3.6/5) - dual cost databases conflict, Demo ID collisions, MEP deps wrong (Div03→should be Div06), several unit costs 25-45% low. Fixes pending.
 - BuildBid: BB-PM-3 PRD in progress, BB-PM-4 impl specs in progress, H24 diff engine in progress
 - Active blockers: JiraFlow Batch 3 needs human execution; OpenAI embedding quota exhausted (memory_search unavailable)
 - memU dedupe spec written: `memory/memu-dedupe-spec-2026-03-01.md` — DELETE /api/v1/memu/dedupe endpoint with exact/semantic strategies
 
-## Key Blockers (as of 2026-03-01)
+## Key Blockers (as of 2026-03-02)
+- **Edrive DOWN all day (2026-03-02)** — Windows desktop unreachable via Tailscale since ~10 AM. Deferred git commit for bidcraft.
 - **JiraFlow Batch 3 outreach** — needs Michael or Mack to send manually
-- **Edrive CIFS mount** — fragile; Windows desktop must be on; local fallback at `~/agent_coordination/`
 - **Brave Search API** — token invalid since 2026-02-14
 - **OpenAI Embedding Quota** — exhausted as of 2026-03-01; confirmed still down 2026-03-01 18:03 ET. `memory_search` unavailable until quota is topped up or provider is switched. Fallback: direct file reads (`memory/YYYY-MM-DD.md`, `MEMORY.md`).
 
 ## Weekly Synthesis 2026-03-02
 - **Sprint:** "Memory & State Foundation" (March Sprint 2)
-- **Revenue status:** $0 across all streams; JiraFlow Batch 3 outreach still needs human/Mack execution
+- **Revenue status:** $0 across all streams (3rd consecutive week). JiraFlow Batch 3 outreach still needs human/Mack execution.
 - **Engineering:** cron retry false-timeout fixed; memu_fusion.py hardened with retry/backoff + keyword-only fallback
-- **Blockers persisting:** Edrive CIFS fragile, Brave Search token invalid, OpenAI embedding quota exhausted (memory_search down)
-- **System health:** memU operational; NATS JetStream + swarm-gateway on Railway healthy
-- **Key risk:** Memory consolidation is falling back to direct file reads — switch embedding provider or top up OpenAI quota ASAP
-
-## Personal Preferences
-- NATS 2.10.29 with JetStream enabled (256MB mem, 1GB file store in /tmp) (Source: 2026-02-23.md)
-- Health endpoint: https://nats-jetstream-production-2a06.up.railway.app/healthz → 200 OK (Source: 2026-02-23.md)
-- Internal URL: `nats://nats-jetstream.railway.internal:4222` (Source: 2026-02-23.md)
-- **swarm-gateway deployed to Railway** (`swarm-gateway` service) (Source: 2026-02-23.md)
-- Connects to NATS via internal URL ✅ (Source: 2026-02-23.md)
-- JetStream KV lane locking works ✅ (acquired fencing token 2) (Source: 2026-02-23.md)
-- Heartbeats publishing ✅ (Source: 2026-02-23.md)
-- Smoke task executing ✅ (Source: 2026-02-23.md)
-
-## Project History
-- **NATS JetStream deployed to Railway** (`fumemory-infra` project, `nats-jetstream` service) (Source: 2026-02-23.md)
-- **Coordination root:** `/Volumes/Edrive/Projects/agent-coordination/` (available) (Source: 2026-02-23.md)
-- Production URL: buildbid.app (Railway, project bidcraft-prod) (Source: 2026-02-23.md)
-
-## Operational Lessons
-- Warden respawn 409 name collision still needs UUID suffix fix (Source: 2026-02-23.md)
+- **Blockers persisting:** Edrive CIFS fragile (DOWN ALL DAY Mar 2nd), Brave Search token invalid, OpenAI embedding quota exhausted (memory_search down)
