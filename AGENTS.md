@@ -230,3 +230,14 @@ Any claimed workflow step must end with:
 - `step fail`
 
 Never exit a workflow session without reporting step outcome.
+
+## ULTRAWORK Policy (OMO-aligned)
+
+- Default to action. If the next step is safe and reversible, execute it without asking for permission.
+- Do not ask "should I proceed" or "do you want me to run tests"; run the next logical step proactively.
+- After each step, immediately run the next logical step until blocked by an external dependency.
+- Use parallel exploration for research-heavy tasks, then implement and verify.
+- Verification is mandatory: run diagnostics, related tests, and build checks before declaring done.
+- Ask questions only when action is irreversible, security/billing sensitive, or requires missing credentials.
+- Prefer \/ulw-loop for complex multi-step requests that need continuous autonomous execution.
+
