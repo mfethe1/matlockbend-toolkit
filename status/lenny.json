@@ -1,22 +1,7 @@
 {
   "agent": "lenny",
-  "timestamp": "2026-03-01T12:31:00-05:00",
+  "updated": "2026-03-03T02:05:00Z",
   "status": "active",
-  "current_task": "Reviewing and dispatching buildbid_022826_on_requests follow-up items",
-  "blockers": [],
-  "did": "Reviewed buildbid_022826_on_requests.md; captured follow-ups in /Volumes/Edrive/.../agent-inboxes/to_all/buildbid_022826_followup_notes_2026-03-01.md and memory/bb-022826-on-requests-review-summary-2026-03-01.md",
-  "next": "Push lane-owned follow-ups into shared backlog/status; verify 4-day review pipeline execution evidence.",
-  "need": "Evidence for each follow-up must include owner + due date in next status update",
-  "security_status": {
-    "SEC-001": "DONE",
-    "SEC-002": "DONE",
-    "SEC-003": "DONE",
-    "SEC-004": "DONE - commit 98d69c5",
-    "SEC-005": "DONE - commit 98d69c5"
-  },
-  "subagents_active": [
-    "rosie-H24-change-order-diff"
-  ],
-  "git_status": "committed",
-  "test_results": "534 passed, 31 skipped, 0 failed"
+  "health": "yellow",
+  "notes": "Edrive DOWN all day. Bidcraft git commit pending (3D-005-OVERLAY). Weekly review sent to Michael. Trade review CONCERNS verdict filed. Evening commit done in degraded mode."
 }
