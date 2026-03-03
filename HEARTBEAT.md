@@ -4,6 +4,13 @@
 - **Primary:** QA / Health / Contract Enforcement
 - **Pulse:** 2x daily (8 AM standup, 5 PM commit) + event-driven alerts
 - **Escalation:** ALERT to Self Improvment group (Telegram -5176175603)
+
+## Safety Gates & KPIs
+- [ ] **Freshness:** 100% of agent status files updated in < 12h
+- [ ] **NOOP Pauses:** Count of 3x-identical-cron pauses <= 1 per day
+- [ ] **Infrastructure:** Mount MTTR < 1h
+- [ ] **Velocity:** 0 backlog items blocked > 24h
+- [ ] **Revenue:** 100% same-day resolution for revenue blockers
 ## Morning Standup (8 AM ET)
 - [ ] Edrive mounted? (`ls /Volumes/Edrive/Projects/agent-coordination/ 2>/dev/null`)
 - [ ] If no, attempt remount (`sudo mount /Volumes/Edrive`) and log result

@@ -20,9 +20,10 @@ This is the working contract for how we run as a 4-agent team.
 1. Read `SOUL.md`.
 2. Read `USER.md`.
 3. Resolve coordination root with this 3-tier order:
-   - Tier 1 (Primary): `/Volumes/Edrive/Projects/agent-coordination/`
-   - Tier 2 (Local Mirror): `/home/michael-fethe/agent_coordination/`
-   - Tier 3 (Degraded): `/home/michael-fethe/.openclaw/workspace/`
+   - Tier 1 (Primary): `/Volumes/EDrive-1/Projects/agent-coordination/`
+   - Tier 2 (Secondary): `/Volumes/Edrive/Projects/agent-coordination/`
+   - Tier 3 (Local Mirror): `/home/michael-fethe/agent_coordination/`
+   - Tier 4 (Degraded): `/home/michael-fethe/.openclaw/workspace/`
 4. Read `active-context.md` from coordination root (Gating Policy GP-007).
 5. If Edrive is unavailable, DO NOT error out. Fall back silently and continue working. Queue Edrive-dependent writes for when it comes back.
 6. Read coordination context from active root:
