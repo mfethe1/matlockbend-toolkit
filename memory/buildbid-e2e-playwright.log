@@ -1,0 +1,6 @@
+
+Running 1 test using 1 worker
+
+  ✓  1 tests/e2e/12-buildbid-flow.spec.ts:8:7 › E2E-001: Full End-to-End BuildBid Flow Test › PDF upload -> extraction -> estimate generation -> 3D view -> bid packet -> customer report (3.5s)
+
+  1 passed (3.9s)

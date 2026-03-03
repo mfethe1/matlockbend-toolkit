@@ -1,0 +1,47 @@
+
+🧪 BuildBid E2E Tests — https://buildbid.app
+
+📄 Page Accessibility:
+  ✅ Homepage loads (191ms)
+  ✅ /vision loads (public) (116ms)
+  ✅ /demo loads (56ms)
+  ✅ /share/923e41fc-1004-4681-8dce-23d3381285dd loads (66ms)
+  ✅ /share/8c800428-10ba-4837-bc3c-d55fb28a0068 loads (62ms)
+  ✅ /share/2f5063e3-84a3-4cdb-b78c-b5197e5a919a loads (63ms)
+
+📊 API Data Integrity:
+  ✅ Creek Park Sewer: API returns data (93ms)
+  ✅ Creek Park Sewer: line items have costs (122ms)
+  ✅ Creek Park Sewer: items have categories (101ms)
+  ✅ Creek Park Sewer: items have required fields for 3D (95ms)
+  ✅ Spring Lake Village: API returns data (153ms)
+  ✅ Spring Lake Village: line items have costs (143ms)
+  ✅ Spring Lake Village: items have categories (134ms)
+  ✅ Spring Lake Village: items have required fields for 3D (128ms)
+  ✅ IHCW Site Plans: API returns data (98ms)
+  ✅ IHCW Site Plans: line items have costs (106ms)
+  ✅ IHCW Site Plans: items have categories (102ms)
+  ✅ IHCW Site Plans: items have required fields for 3D (109ms)
+
+🧊 3D API Tests:
+  ✅ BOM-to-3D API responds (14346ms)
+  ✅ Quantities API responds (19743ms)
+  ✅ Image-to-3D API responds (199ms)
+
+📱 Mobile Rendering Checks:
+  ✅ Share page HTML contains Three.js canvas setup (127ms)
+  ✅ Share page tabs include 3D View (67ms)
+  ✅ Vision page has Photo→3D tab (59ms)
+
+🚀 E2E-001 BuildBid Flow:
+  ✅ E2E Upload Page is accessible (114ms)
+  ✅ E2E Estimate Generation and Extraction verified (252ms)
+  ✅ E2E 3D View from BOM generated (2304ms)
+  ✅ E2E Bid Packet Assembly endpoint exists (64ms)
+  ✅ E2E Customer Report endpoint exists (56ms)
+
+════════════════════════════════════════════════════════════
+
+📋 Results: 29 passed, 0 failed out of 29 tests
+
+════════════════════════════════════════════════════════════
