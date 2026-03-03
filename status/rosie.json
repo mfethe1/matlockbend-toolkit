@@ -1,12 +1,14 @@
 {
   "lane": "rosie",
   "status": "completed",
-  "lastUpdated": "2026-02-28T18:45:00-05:00",
-  "currentTask": "H24",
-  "description": "Change-order diff engine — build revision detection + pricing delta engine",
+  "lastUpdated": "2026-03-03T11:35:00-05:00",
+  "currentTask": "memU Adapters",
+  "description": "Implement adapters for LangGraph, CrewAI, PydanticAI.",
   "deliverables": [
-    "src/lib/change-order-diff.ts",
-    "tests/unit/change-order-diff.test.ts"
+    "memu/adapters/langgraph.py",
+    "memu/adapters/crewai.py",
+    "memu/adapters/pydantic_ai.py",
+    "memu/adapters/__init__.py"
   ],
   "host": "Harrison’s Mac mini (macOS)",
   "pulse_slot": ":30",

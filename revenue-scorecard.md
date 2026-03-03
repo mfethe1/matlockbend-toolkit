@@ -72,3 +72,9 @@ _Updated: 2026-02-20 | Owner: Lenny | Cadence: Weekly_
 - **Blockers:** Rosie host connectivity, JIRAFLOW_API_KEY expired.
 
 _This scorecard tracks all income streams. Updated daily/weekly by Lenny (T7)._
+
+### 2026-03-03 Evening QA/Health addendum
+- **Revenue delta today:** $0.
+- **Outreach:** JiraFlow Batch 3 needs manual send. BuildBid outreach logic (CO-001) in development but incomplete.
+- **Health:** QA Gate run at 11:51 ET. Macklemore, Rosie, and Winnie failed acceptance criteria due to stale status files and missing evidence. Takeover escalations raised.
+- **Blockers:** Stale agents across the board, OpenAI embedding quota exhausted (`memory_search` down), Brave Search down, Edrive mounted but fragile.
