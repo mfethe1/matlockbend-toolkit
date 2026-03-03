@@ -234,6 +234,12 @@
 - **OpenAI Embedding Quota** — exhausted as of 2026-03-01; confirmed still down 2026-03-01 18:03 ET. `memory_search` unavailable until quota is topped up or provider is switched. Fallback: direct file reads (`memory/YYYY-MM-DD.md`, `MEMORY.md`).
 
 ## Weekly Synthesis 2026-03-02
+- **Sprint:** "Memory & State Foundation" (March Sprint 2)
+- **Revenue status:** $0 across all streams; JiraFlow Batch 3 outreach still needs human/Mack execution
+- **Engineering:** cron retry false-timeout fixed; memu_fusion.py hardened with retry/backoff + keyword-only fallback
+- **Blockers persisting:** Edrive CIFS fragile, Brave Search token invalid, OpenAI embedding quota exhausted (memory_search down)
+- **System health:** memU operational; NATS JetStream + swarm-gateway on Railway healthy
+- **Key risk:** Memory consolidation is falling back to direct file reads — switch embedding provider or top up OpenAI quota ASAP
 
 ## Personal Preferences
 - NATS 2.10.29 with JetStream enabled (256MB mem, 1GB file store in /tmp) (Source: 2026-02-23.md)
