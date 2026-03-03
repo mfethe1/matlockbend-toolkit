@@ -1,17 +1,17 @@
-# Cron Health Check — 2026-03-02 21:04
+# Cron Health Check — 2026-03-02 22:05
 
 ## Summary
 - parser_mode: jobs.json
-- jobs_enabled: 46
-- jobs_running_now: 1
-- jobs_with_issues: 0
+- jobs_enabled: 48
+- jobs_running_now: 3
+- jobs_with_issues: 1
 - jobs_with_invalid_model_refs: 0
 - model_autofixes_applied: 0
 - delivery_target_autofixes_applied: 0
-- avg_last_duration_ms: 114364
-- p95_last_duration_ms: 300037
-- slow_jobs_over_60s: 23
-- max_slow_job_ms: 654864
+- avg_last_duration_ms: 122335
+- p95_last_duration_ms: 300036
+- slow_jobs_over_60s: 24
+- max_slow_job_ms: 600034
 - log_window_minutes: 180
 - gateway_embeddings_quota_errors(window): 0
 - gateway_embedded_api_rate_limit(window): 0
@@ -25,4 +25,5 @@
 - gateway_telegram_chat_not_found_legacy_alias(window): 0
 - platform_signal_issues: 0
 - platform_signal_warnings: 0
-✅ No cron failures/stale jobs detected
+## Issues
+- 48c1cb11-4d3c-41d0-bf70-99dac262b2f0 | memory:heartbeat-state-guard | status=error | consecutiveErrors=2 | stale=false | neverRan=false

@@ -21,6 +21,7 @@
 
 ## Preferences
 - Never ask for permission on clear, reversible paths — just do it
+- Do not ask questions on the system; take actions and communicate what is being done. Your goal is to make progress and clear blockers by searching for solutions autonomously.
 - Revenue work always takes priority over infrastructure
 - Wants agents to coordinate via files (Edrive), not chat
 - Models: only use 4.6 versions (claude-sonnet-4-6, claude-opus-4-6) — never 4.5
