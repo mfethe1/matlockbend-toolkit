@@ -204,3 +204,7 @@
 ### System Optimizations
 - Monitoring schedule configured: metrics update every 6h, trend analysis weekly, optimization proposals monthly
 - HEARTBEAT.md updated to trigger `self_improvement/PREDICTIVE_TODO.md` checks and `metrics.json` updates on every heartbeat cycle
+## HARD DIRECTIVE - MARKETING & OUTREACH (Added 2026-03-06)
+- **BANNED TOPICS**: Jiraflow, Content Flow. We are NO LONGER pushing these. Do not send out any posts or outreach regarding them.
+- **ALLOWED TOPICS**: issuesflow.ai (IssueFlow) or products that we have an actively working build for.
+- **Rule**: ONLY send out products that we actually have something working on. This applies to all posts across all agents.

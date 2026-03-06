@@ -1,4 +1,4 @@
-# Combined Pulse Report — 2026-03-06 10:06
+# Combined Pulse Report — 2026-03-06 13:04
 
 ---
 ## pulse_check
@@ -6,11 +6,19 @@
 ## Disk
 ✅ Root disk at 5%
 ## Memory
-Free pages: 180715
-Memory delta vs last run: -34539 pages
+Free pages: 67743
+Memory delta vs last run: -112972 pages
+⚠️  Severe memory drop (>100000 pages since last run)
+### Top Memory Processes
+- 86401 openclaw-gateway  5.1 1284288
+-   657 /System/Library/  2.0 514528
+-  5971 /System/Library/  1.4 358880
+-   559 /System/Library/  1.2 312432
+-   882 /Library/Privile  0.9 222848
+-   770 /System/Library/  0.9 215600
 ## Git
-Total uncommitted: 23 (agent-owned: 6)
-⚠️  6 agent-owned files uncommitted — auto-commit candidate
+Total uncommitted: 23 (agent-owned: 13)
+⚠️  13 agent-owned files uncommitted — auto-commit candidate
 ## EDrive
 ✅ EDrive mounted
 ## Railway
@@ -26,20 +34,20 @@ Total uncommitted: 23 (agent-owned: 6)
 
 ## Summary
 - parser_mode: jobs.json
-- jobs_enabled: 39
+- jobs_enabled: 37
 - jobs_running_now: 1
-- jobs_with_issues: 0
+- jobs_with_issues: 1
 - jobs_with_invalid_model_refs: 0
 - model_autofixes_applied: 0
 - delivery_target_autofixes_applied: 0
-- avg_last_duration_ms: 128395
-- p95_last_duration_ms: 325638
-- slow_jobs_over_60s: 17
+- avg_last_duration_ms: 122064
+- p95_last_duration_ms: 280333
+- slow_jobs_over_60s: 16
 - max_slow_job_ms: 1200033
 - log_window_minutes: 180
 - gateway_embeddings_quota_errors(window): 0
-- gateway_embedded_api_rate_limit(window): 40
-- gateway_embedded_api_rate_limit_unique_minutes(window): 5
+- gateway_embedded_api_rate_limit(window): 1012
+- gateway_embedded_api_rate_limit_unique_minutes(window): 98
 - node_gateway_etimedout(window): 0
 - node_module_missing_ignore(window): 0
 - node_module_missing_ignore_recovered_now: false
@@ -47,23 +55,29 @@ Total uncommitted: 23 (agent-owned: 6)
 - gateway_delivery_recovery_budget_exceeded(window_unique_runs): 0
 - gateway_telegram_chat_not_found(window): 6
 - gateway_telegram_chat_not_found_legacy_alias(window): 0
-- platform_signal_issues: 0
+- platform_signal_issues: 1
 - platform_signal_warnings: 1
 ## Top chat_not_found targets
 - -1005176175603: 3
-🟡 Cron jobs healthy, but platform is degraded (warning-level signals)
+## Issues
+- 4f221ef9-2e3d-41a6-9b1b-d1222f5691f8 | Macklemore Hourly Self-Improvement | status=error | consecutiveErrors=2 | stale=false | neverRan=false
+## Platform Signals Requiring Attention
+- ⚠️ embedded API rate-limit sustained 98 unique minutes (> 50); total lines=1012
 ## Platform Signals (Warnings)
 - ⚠️ telegram chat_not_found 6 times (warn >= 1)
+
+## Auto-Remediation
+- ℹ️ Skipped gateway restart for embedded API rate-limit sustained (cooldown active, 3487s elapsed < 3600s, signal=98)
 
 ---
 ## memu_health_check
 
 ## Endpoint
 - Base: https://api-production-86f5.up.railway.app/api/v1/memu
-✅ Health endpoint OK (http=200, latency=138ms)
-- Latency samples(ms): 221 131 138 138 187
-- p95 latency(ms): 221
-✅ memU latency within target (<250ms median+p95): median=138ms, p95=221ms
+✅ Health endpoint OK (http=200, latency=180ms)
+- Latency samples(ms): 197 129 202 180 129
+- p95 latency(ms): 202
+✅ memU latency within target (<250ms median+p95): median=180ms, p95=202ms
 ## Auth Contract
 ✅ Search endpoint enforces auth (http=401)
 ✅ Search-text endpoint enforces auth (http=401)
@@ -75,7 +89,7 @@ Total uncommitted: 23 (agent-owned: 6)
 ## memory_audit
 
 ## Summary
-- files_scanned: 120
+- files_scanned: 124
 - expired_tags: 0
 - expiring_soon(<=3d): 0
 - invalid_expires_tags: 0
@@ -104,8 +118,9 @@ Total uncommitted: 23 (agent-owned: 6)
 ---
 ## cron_retry_autofix
 
+- ℹ️ Skipped non-network error for 'Macklemore Hourly Self-Improvement': None
+- ℹ️ Skipped non-network error for 'Rosie Hourly Self-Improvement': ⚠️ ✉️ Message failed
 - ℹ️ Skipped non-network error for 'memU sleep-time consolidation': None
-- ℹ️ Skipped non-network error for 'Daily JiraFlow Outreach (9 AM)': None
 - ℹ️ Skipped non-network error for 'Customer Feedback Cycle — All Projects (Wed 2 PM)': ⚠️ ✉️ Message failed
 
 ✅ No retryable failed jobs found.
