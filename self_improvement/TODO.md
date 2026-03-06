@@ -1,59 +1,8 @@
-- [x] 2026-02-27: Built `outreach/run_followups.py` — missing execution layer for overdue follow-ups. Dry-run verified (5 recipients). Live send: `python3 outreach/run_followups.py --send`. Requires Michael approval before first live run (external emails). Drought=11.4d, urgency=82.8.
-- [x] 2026-02-27: **SimpleMem** (aiming-lab/SimpleMem) — evaluated. Cloud-only service (mcp.simplemem.cloud), requires external registration; pip install blocked by system packages policy. Claims 64% over Claude-Mem on LoCoMo. Decision: SKIP — our local STM/LTM prototype (AgeMem) is self-hosted and already implemented. Revisit only if we want MCP-hosted memory for Claude Desktop use case.
-- [x] 2026-02-27: **AgeMem / Agentic Memory** (arXiv:2601.01885) — implemented STM+LTM two-tier prototype in `self_improvement/prototypes/local_memory_api/stm_ltm.py`. STM (capacity=20, TTL=1h) → consolidate → LTM (SQLite, dedup merge). store/retrieve/consolidate/forget verified. ID collision fix applied (2026-02-27): counter suffix appended to ms-timestamp — all IDs unique under tight-loop load (verified 5/5).
-- [x] 2026-02-24: Self-healed `tools/memu_client.sh` to auto-fetch memU key from Railway when env vars are missing; fixed `search-text` to hit `/search-text` first (with `/search` fallback) and corrected payload `k`→`limit` for contract compatibility.
-- [x] 2026-02-23: Hardened benchmark gates with per-provider delta tolerances (local/openai/voyage pairs) in `self_improvement/prototypes/local_memory_api/benchmark_gate.py` to reduce false regression flags on provider swaps.
-- [x] 2026-02-23: Mirrored provider-aware delta tolerances into `benchmark_trend_diff.py` so standalone trend checks match `benchmark_gate.py` logic.
-  - Progress (2026-02-15): scaffold + CRUD + naive search at `self_improvement/prototypes/local_memory_api/`.
-  - Progress (2026-02-15): added FTS5 table/triggers + `micro_eval.py` (MATCH+bm25 with LIKE fallback).
-  - Progress (2026-02-21): added write normalization hook for relative time tokens (today/tomorrow/yesterday) in `memory_store.py` + eval coverage for normalized retrieval.
-  - Progress (2026-02-22): added local deterministic embeddings column (`embedding_json`) + cosine semantic retrieval (`search_semantic`) with micro-eval coverage.
-  - Progress (2026-02-22): added feature-flagged embedding provider selector (`MEMORY_EMBED_PROVIDER=local|none`) + constructor-level custom embedding callable.
-  - Progress (2026-02-23): implemented remote OpenAI embedding adapter behind `MEMORY_EMBED_PROVIDER=openai` (with `MEMORY_OPENAI_API_KEY`, optional model/base URL).
-  - Progress (2026-02-23): added provider-level embedding telemetry (`calls`, `latency_ms_total`, `latency_ms_avg`) in `memory_store.py` + surfaced in `micro_eval.py`.
-  - Progress (2026-02-23): implemented remote Voyage embedding adapter (`MEMORY_EMBED_PROVIDER=voyage`) with model/base-url env overrides.
-  - Progress (2026-02-23): added retrieval quality harness upgrades in `benchmark_gate.py` (hybrid recall + MRR thresholds) to catch ranking regressions.
-  - Progress (2026-02-23): benchmark gate now emits timestamped JSON snapshots + `benchmark_snapshots/latest.json` for trend tracking.
-  - Progress (2026-02-23): added `benchmark_trend_diff.py` to compare latest two benchmark snapshots and fail on regressions with per-metric deltas.
-  - Progress (2026-02-23): integrated trend-diff checks directly into `benchmark_gate.py` and added provider-aware semantic/hybrid gate auto-skip when `MEMORY_EMBED_PROVIDER=none`.
-
-- [x] 2026-02-26: Implemented `self_improvement/scripts/autonomy_kpi.py` — schema-based autonomy KPI from trajectories DB. Columns already existed; script now computes autonomy%, avg_blocked_s, avg_success per agent + team rollup. Current: rosie 100% autonomous (8/8), avg_success=0.9.
-- [x] 2026-02-26: Outreach analytics upgrade — added `send_drought_days` telemetry in `outreach/followup_schedule_check.py` and wired drought-pressure scoring/input reporting into `outreach/ops_scorecard.py` to catch persistent no-send freezes beyond stale threshold.
-- [x] 2026-02-27: Normalized trajectory `model_used` IDs to canonical provider/model strings — backfilled 6 rows (gpt-5.3-codex→openai-codex/gpt-5.3-codex, gemini-1.5-flash→google/gemini-1.5-flash, qwen2.5:3b→ollama/qwen2.5:3b). Script: `self_improvement/scripts/normalize_model_ids.py`.
-- [x] 2026-02-25: Added outreach analytics depth in `outreach/ops_scorecard.py` with `followup_sla_breach_rate` + `median_overdue_days` inputs/penalties to improve lagging follow-up risk visibility.
-- [x] 2026-02-25: Enhanced `outreach/followup_schedule_check.py` with throughput telemetry (`sends_last_7d`, `avg_sends_per_day_7d`), recovery forecast (`projected_days_to_clear_at_current_rate`), and explicit `next_action` signal for faster self-healing decisions.
-- [x] 2026-02-25: TODO hygiene pass — removed redundant hourly hygiene confirmations; active queue remains only 2 candidate items + roadmap.
-- [x] 2026-02-25: Analytics accuracy fix — corrected even-count median overdue-day calculation in `outreach/followup_schedule_check.py` (previously picked upper-middle value).
-- [x] 2026-02-25: Analytics depth upgrade — added `overdue_load_days` and `required_followups_per_hour_weighted_24h_clear` in `outreach/followup_schedule_check.py`, then wired both into `outreach/ops_scorecard.py` scoring penalties for aging backlog pressure.
-- [x] 2026-02-25: Analytics throughput urgency upgrade — added 48h-clear pacing metrics (`required_sends_per_day_48h_clear`, `capacity_gap_sends_per_day_48h`) in `outreach/followup_schedule_check.py` and integrated acute-gap penalty into `outreach/ops_scorecard.py`.
-- [x] 2026-02-25: Analytics pressure upgrade — added weighted 48h clearance load metric (`required_followups_per_hour_weighted_48h_clear`) in `outreach/followup_schedule_check.py` and integrated new penalty/input wiring into `outreach/ops_scorecard.py`.
-- [x] 2026-02-25: Added `self_improvement/scripts/ci_loop_assess.py` to automate Phase-1 loop checks (cron error scan + BuildBid fanout redundancy count) with machine-readable output for fast triage.
-- [x] 2026-02-25: Added `clearance_feasibility_48h` to outreach follow-up telemetry (`outreach/followup_schedule_check.py`) and wired it into `outreach/ops_scorecard.py` scoring to quantify whether current send pace can actually clear the queue inside 48h.
-- [x] 2026-02-25: Self-healed memU CLI key fallback in `tools/memu_client.sh` (env/Railway/SECRETS.md chain) and added outreach recovery `urgency_index` telemetry + scorecard penalty wiring (`outreach/followup_schedule_check.py`, `outreach/ops_scorecard.py`).
-- [x] 2026-02-25: Added send-cadence risk tiering (`send_stall_risk_tier`) to follow-up telemetry and wired tier penalty into `outreach/ops_scorecard.py`; also fixed `tools/memu_client.sh add <content>` shorthand to prevent key/arg failures during hourly automation.
-- [x] 2026-02-25: Added state-signature persistence to `self_improvement/scripts/ci_loop_assess.py` (`self_improvement/state/ci_loop_assess_state.json`) and `state_changed` output so redundancy/cron-error alerts can be suppressed when unchanged.
-- [x] 2026-02-25: Outreach analytics upgrade — added immediate 24h execution-gap telemetry (`sends_last_24h`, `required_sends_next_24h_48h_clear`, `capacity_gap_sends_next_24h`) in `outreach/followup_schedule_check.py` and wired penalty/input reporting in `outreach/ops_scorecard.py`.
-- [x] 2026-02-25: Outreach analytics execution upgrade — added `recovery_pace_ratio_24h` + `recovery_mode` telemetry in `outreach/followup_schedule_check.py` and wired penalties/input reporting into `outreach/ops_scorecard.py` for clearer stalled-vs-lagging recovery detection.
-- [x] 2026-02-25: Outreach analytics micro-SLA upgrade — added 6h recovery pacing telemetry (`sends_last_6h`, `required_sends_next_6h_48h_clear`, `capacity_gap_sends_next_6h`) in `outreach/followup_schedule_check.py` and integrated acute-stall penalty/input reporting in `outreach/ops_scorecard.py`.
-- [x] 2026-02-25: Consumed `state_changed` in a Macklemore CI-loop formatter via `self_improvement/scripts/ci_loop_summary.py`; unchanged healthy loops now emit `NO_UPDATE` automatically.
-- [x] 2026-02-26: Outreach analytics upgrade — added day-over-day send velocity telemetry (`sends_prev_24h`, `send_velocity_delta_24h`, `send_velocity_ratio_24h`) in `outreach/followup_schedule_check.py` and wired regression penalties/reporting into `outreach/ops_scorecard.py`.
-- [x] 2026-02-26: Outreach cadence-freeze detection upgrade — added `send_cadence_gap_max_hours_7d` in `outreach/followup_schedule_check.py` and integrated penalty/input reporting in `outreach/ops_scorecard.py` to catch long intra-week send gaps.
-- [x] 2026-02-26: Outreach pacing granularity upgrade — added 12h recovery telemetry (`sends_last_12h`, `required_sends_next_12h_48h_clear`, `capacity_gap_sends_next_12h`) in `outreach/followup_schedule_check.py` and integrated 12h gap penalty/reporting in `outreach/ops_scorecard.py`.
-
-- [x] 2026-02-24: Added fallback delivery-recovery evidence samples (when run-id missing) in `agents/macklemore/scripts/cron_health_check.sh` so warning-only states include actionable log lines.
-- [x] 2026-02-24: Added embedded API rate-limit signal tracking + warn/error thresholds in `agents/macklemore/scripts/cron_health_check.sh` to surface provider saturation before cron hard-fails.
-- [x] 2026-02-24: Added node-log platform signal detection in `agents/macklemore/scripts/cron_health_check.sh` for node host ETIMEDOUT storms + fatal missing module (`openclaw/node_modules/ignore/index.js`).
-- [x] 2026-02-25: Added model alias self-heal for `claude-sonnet-4-6` in `agents/macklemore/scripts/cron_health_check.sh` to prevent fallback-to-default model rewrites when shorthand appears in cron payloads.
-- [x] 2026-02-24: Fixed stale memU smoke-test add payload contract in `tools/memu_smoke_test.py` (`text`→`content` + metadata source namespace), then revalidated prod memU `/add` + `/search-text` end-to-end.
-- [x] 2026-02-24: Self-healed `scripts/memu_qa_gate.py` key loading (env → Railway service vars → `SECRETS.md`) so `/add` auth no longer fails with stale local keys; verified gate passes with `key_source=railway:variables:api`.
+## Active
+- [ ] Research mem0 framework and evaluate its STM/LTM patterns against our currentAgeMem prototype.
 
 ## Completed (archived)
-- [x] 2026-02-24: Reduced cron false-positive noise by splitting unresolved Telegram `chat_not_found` vs remapped legacy-alias hits in `agents/macklemore/scripts/cron_health_check.sh`.
-- [x] 2026-02-23: cron health check hardened with 20s timeout + graceful fallback in `agents/macklemore/scripts/cron_health_check.sh` to prevent loop hangs.
-- [x] 2026-02-23: memU auth self-healed via Railway var auto-fetch in `tools/memu_auth_diagnostics.py` (X-MemU-Key verified).
-- [x] 2026-02-23: memU diagnostics now auto-degrade after first 429 to prevent endpoint hammering while preserving auth-health signal.
-- [x] 2026-02-23: removed stale MemOS candidate TODO (already assessed in prior discovery docs) to reduce redundant queue noise.
-- [x] 2026-02-23: removed stale deferred Agno TODO item from active queue; kept focus on shippable memory upgrades.
-- [x] 2026-02-22..23: Outreach KPI rollup + alerts/escalation + ops score/trends + memU auth diagnostics shipped.
-- [x] 2026-02-24: Verified memU `/search-text` production fix (200 OK with auth via `X-MemU-Key`) using `tools/memu_auth_diagnostics.py` + `tools/guardian_healthcheck.py`; removed degraded assumption and closed tracking item.
-- [x] 2026-02-24: Removed stale MemoryAgentBench/LongMemEval candidate from active TODO (benchmark harness already operational).
+- [x] 2026-03-06: Cleaned up stale tasks.
+- [x] 2026-02-27: Built `outreach/run_followups.py` — missing execution layer for overdue follow-ups.
+- [x] 2026-02-27: SimpleMem evaluated and skipped.
+- [x] 2026-02-27: AgeMem implemented.
