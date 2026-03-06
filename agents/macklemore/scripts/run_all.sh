@@ -84,6 +84,7 @@ run_script "agents/macklemore/scripts/cron_health_check.sh" "agents/macklemore/c
 run_script "agents/macklemore/scripts/memu_health_check.sh" "agents/macklemore/memu_health_report.md"
 run_script "agents/macklemore/scripts/memory_audit.sh" "agents/macklemore/memory_audit_report.md"
 run_script "agents/macklemore/scripts/cron_retry_autofix.sh" "agents/macklemore/cron_retry_report.md"
+run_script "agents/macklemore/scripts/delivery_queue_cleanup.sh" "agents/macklemore/delivery_cleanup_report.md"
 
 echo "---" >> "$REPORT"
 if [ "$FAILED_COUNT" -eq 0 ]; then
