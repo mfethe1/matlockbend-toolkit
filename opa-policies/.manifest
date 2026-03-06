@@ -1,0 +1,9 @@
+{
+  "revision": "2026-03-06-v2",
+  "metadata": {
+    "description": "NATS JetStream + memU authorization policies",
+    "owner": "lenny",
+    "updated": "2026-03-06T09:50:00-05:00"
+  },
+  "roots": ["memu"]
+}

@@ -1,16 +1,4 @@
 {
-  "agent": "lenny",
-  "status": "active",
-  "current_task": "NATS-001/FAL-001/OPA-001 morning standup run",
-  "last_update": "2026-03-06T13:22:55Z",
-  "did": "NATS-001: local JetStream HEALTHY (1 stream AGENT_EVENTS, 2 msgs, consumers=0). Railway endpoint CRITICAL (empty INFO response, TLS EOF). FAL-001: Macklemore stale 72h+, Rosie stale 72h+, Winnie stale 48h+. OPA-001 prep: jetstream_authz.rego written + all 3 eval tests PASS (allow/deny/broadcast).",
-  "next": "Fix Railway NATS (redeploy or rotate URL via Railway CLI). Alert stale agents Macklemore+Rosie+Winnie. Implement OPA-001 pre-flight check in agent SDK publish path.",
-  "degraded_mode": true,
-  "edrive_status": "UNAVAILABLE",
-  "opa_version": "1.14.0",
-  "nats_local_status": "HEALTHY — localhost:4222, JetStream OK, AGENT_EVENTS stream active",
-  "nats_railway_status": "CRITICAL — maglev.proxy.rlwy.net:55041 port open but empty INFO response (TLS EOF)",
-  "opa_policies_status": "PASS — jetstream_authz.rego: 3/3 eval assertions pass",
-  "stale_agents": ["macklemore (72h+)", "rosie (72h+)", "winnie (48h+)"],
-  "fal_001_findings": "All 3 non-Lenny agents stale beyond 12h SLA. Degraded Edrive fallback functioning (local coordination active)."
+  "last_heartbeat": "Fri Mar  6 15:52:51 UTC 2026",
+  "status": "active"
 }

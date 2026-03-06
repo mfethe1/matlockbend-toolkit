@@ -1,14 +1,14 @@
 package memu.warden
 
-default allow = false
-default reason = "Default deny"
+default allow := false
+default reason := "Default deny"
 
-allow {
-    input.action == "spawn"
-    input.active_containers < input.max_containers
+allow if {
+	input.action == "spawn"
+	input.active_containers < input.max_containers
 }
 
-reason = "Container limit reached" {
-    not allow
-    input.active_containers >= input.max_containers
+reason := "Container limit reached" if {
+	not allow
+	input.active_containers >= input.max_containers
 }

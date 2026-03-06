@@ -45,3 +45,18 @@
 - **Opportunity:** The upcoming Edrive Sync Daemon might blindly overwrite newer local state with older Edrive state (or vice versa) during recovery, destroying work.
 - **Solution:** A specialized `diff` and merge-conflict tool for `shared-state.json` and `BACKLOG.md` that performs a dry-run and requires manual approval via Telegram before destructive merges.
 - **Decision:** REJECTED (for now). Over-engineering. We need the basic Sync Daemon working first before adding complex conflict resolution gating.
+
+**4. Proposal: Autonomous PGVector Health Check & Resync for memU**
+- **Opportunity:** memU is the team's shared brain. If an agent writes to a local file but the pgvector embedding fails or the Railway DB is unreachable, the team's shared context fractures.
+- **Solution:** A daily cron job (Macklemore) that checks the sync state of the last 50 local memory/coordination file changes against the Postgres DB, triggering a background re-embedding script for any missing chunks.
+- **Decision:** ACCEPTED. Crucial for agent coordination and context sharing.
+
+**5. Proposal: JiraFlow Error Rate Circuit Breaker**
+- **Opportunity:** If the JiraFlow API deployment starts throwing 500s or heavily rate limiting users, the team needs to know instantly to prevent downstream failures or ad spend waste.
+- **Solution:** Hook into Railway metrics or create a lightweight script that checks the error rate. If >5% in 15 mins, send a P0 alert to Telegram and auto-pause active testing/traffic.
+- **Decision:** ACCEPTED. Protects the main revenue focus.
+
+**6. Proposal: PR Merge Playwright E2E Runner (Lenny)**
+- **Opportunity:** Currently Playwright synthetics run hourly. We should also run them on PR merge or before deployment to Railway to catch regressions earlier.
+- **Solution:** Add a GitHub Action or webhook listener that triggers Lenny to run the Playwright suite against a staging deployment before promoting to production.
+- **Decision:** ACCEPTED. Standardizes the QA process and prevents bad deployments.
