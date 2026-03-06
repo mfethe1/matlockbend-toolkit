@@ -2,6 +2,21 @@
 **Last Updated:** 2026-03-05 09:00 ET by Macklemore
 **Lane-Lock:** JiraFlow + BuildBid ONLY. FermWare/NexusOS/OptionsFlow are PARKED.
 
+## 🚀 ACTIVE EPIC: Phase 3 - Job Costing & Actuals
+**Status:** In Progress
+**Initiated:** 2026-03-06
+**Goal:** Expand BuildBid from pre-con estimation to active project financials (QBO 2-way sync, Estimate vs Actuals, AI auto-reconciliation).
+
+### 📝 TODO
+- [x] Market Research & Competitive Teardown (Rosie)
+- [x] Phase 3 PRD (Winnie)
+- [x] QBO Architecture Spec (Mack)
+- [x] AI Auto-Reconciliation script prototype (Lenny)
+- [x] QBO OAuth + Webhook route scaffolding (Mack)
+- [ ] Job Costing UI Dashboard scaffold (Winnie) - *In Progress*
+- [ ] Connect QBO OAuth to real App Keys
+- [ ] Implement AI Auto-Reconciliation into the Webhook listener
+
 ## ✅ RESOLVED SINCE LAST RUN
 
 ### SEC-CYCLE15: Auth breakpoint hardening — /api/agent/chat + /api/agent/jobs ✅ DONE
@@ -129,3 +144,6 @@
   - Owner: Lenny
   - Next Action: Emit completion metadata before announce via durable store, then fan out to announce path and external hooks.
   - Success criteria: dropped-announcement count reaches 0 in canary; completion rows are queryable even when announce fails.
+## MARKETING RESTRICTIONS (Added 2026-03-06)
+- **STOPPED**: All outreach and social posting for Jiraflow and Content Flow.
+- **NEW DIRECTIVE**: We are now pushing issuesflow.ai. Do not post or market anything we do not have an actively working build for.
