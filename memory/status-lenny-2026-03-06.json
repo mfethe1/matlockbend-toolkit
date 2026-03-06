@@ -1,6 +1,6 @@
 {
   "agent": "lenny",
-  "last_updated": "2026-03-06T14:50:00-05:00",
+  "last_updated": "2026-03-06T20:20:00Z",
   "status": "operational-degraded",
   "current_tasks": ["NATS-001", "FAL-001", "OPA-001"],
   "edrive": "all-tiers-down",
@@ -8,17 +8,28 @@
   "nats_jetstream": {
     "status": "stable",
     "version": "2.12.4",
+    "pid": 59152,
     "stream": "AGENT_EVENTS",
-    "messages": 11,
+    "messages": 12,
     "subjects": 7,
-    "lost": 0
+    "last_pub": "2026-03-06T20:20:29Z",
+    "errors": 0
   },
   "opa": {
     "version": "1.14.0",
     "engine": "OPA",
-    "test_suite": "PASS",
-    "policies": 8,
-    "integration_status": "ready-to-wire"
+    "test_suite": "4/4 PASS",
+    "policies": 3,
+    "policy_file": "fumemory/memu/jetstream_authz.rego",
+    "integration_status": "ready-to-wire",
+    "blocker": "integration-point-decision-pending"
   },
-  "next_action": "OPA-001 enforcement integration"
+  "fal_status": {
+    "edrive_1": "down",
+    "edrive_2": "down",
+    "local_coord": "down",
+    "degraded_workspace": "operational",
+    "other_agents": "stale-inaccessible"
+  },
+  "next_action": "OPA-001 enforcement wiring (awaiting integration point decision)"
 }
