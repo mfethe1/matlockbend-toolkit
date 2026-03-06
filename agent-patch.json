@@ -1,0 +1,806 @@
+{
+  "agents": {
+    "list": [
+      {
+        "id": "alphagen-specialist",
+        "name": "AlphaGen Specialist",
+        "workspace": "/Volumes/Edrive/Projects/AlphaGen",
+        "model": {
+          "primary": "openai-codex/gpt-5.3-codex",
+          "fallbacks": [
+            "anthropic/claude-sonnet-4-6"
+          ]
+        },
+        "subagents": {
+          "allowAgents": []
+        },
+        "tools": {
+          "profile": "coding",
+          "deny": [
+            "gateway",
+            "cron",
+            "message",
+            "nodes",
+            "canvas",
+            "group:ui"
+          ]
+        }
+      },
+      {
+        "id": "bayes-for-days-specialist",
+        "name": "Bayes_For_Days Specialist",
+        "workspace": "/Volumes/Edrive/Projects/Bayes_For_Days",
+        "model": {
+          "primary": "openai-codex/gpt-5.3-codex",
+          "fallbacks": [
+            "anthropic/claude-sonnet-4-6"
+          ]
+        },
+        "subagents": {
+          "allowAgents": []
+        },
+        "tools": {
+          "profile": "coding",
+          "deny": [
+            "gateway",
+            "cron",
+            "message",
+            "nodes",
+            "canvas",
+            "group:ui"
+          ]
+        }
+      },
+      {
+        "id": "bindcraft-specialist",
+        "name": "BindCraft Specialist",
+        "workspace": "/Volumes/Edrive/Projects/BindCraft",
+        "model": {
+          "primary": "openai-codex/gpt-5.3-codex",
+          "fallbacks": [
+            "anthropic/claude-sonnet-4-6"
+          ]
+        },
+        "subagents": {
+          "allowAgents": []
+        },
+        "tools": {
+          "profile": "coding",
+          "deny": [
+            "gateway",
+            "cron",
+            "message",
+            "nodes",
+            "canvas",
+            "group:ui"
+          ]
+        }
+      },
+      {
+        "id": "clawdbot-specialist",
+        "name": "ClawdBot Specialist",
+        "workspace": "/Volumes/Edrive/Projects/ClawdBot",
+        "model": {
+          "primary": "openai-codex/gpt-5.3-codex",
+          "fallbacks": [
+            "anthropic/claude-sonnet-4-6"
+          ]
+        },
+        "subagents": {
+          "allowAgents": []
+        },
+        "tools": {
+          "profile": "coding",
+          "deny": [
+            "gateway",
+            "cron",
+            "message",
+            "nodes",
+            "canvas",
+            "group:ui"
+          ]
+        }
+      },
+      {
+        "id": "diffdock-specialist",
+        "name": "DiffDock Specialist",
+        "workspace": "/Volumes/Edrive/Projects/DiffDock",
+        "model": {
+          "primary": "openai-codex/gpt-5.3-codex",
+          "fallbacks": [
+            "anthropic/claude-sonnet-4-6"
+          ]
+        },
+        "subagents": {
+          "allowAgents": []
+        },
+        "tools": {
+          "profile": "coding",
+          "deny": [
+            "gateway",
+            "cron",
+            "message",
+            "nodes",
+            "canvas",
+            "group:ui"
+          ]
+        }
+      },
+      {
+        "id": "fermware-specialist",
+        "name": "FermWare Specialist",
+        "workspace": "/Volumes/Edrive/Projects/FermWare",
+        "model": {
+          "primary": "openai-codex/gpt-5.3-codex",
+          "fallbacks": [
+            "anthropic/claude-sonnet-4-6"
+          ]
+        },
+        "subagents": {
+          "allowAgents": []
+        },
+        "tools": {
+          "profile": "coding",
+          "deny": [
+            "gateway",
+            "cron",
+            "message",
+            "nodes",
+            "canvas",
+            "group:ui"
+          ]
+        }
+      },
+      {
+        "id": "novel-designer-specialist",
+        "name": "Novel_Designer Specialist",
+        "workspace": "/Volumes/Edrive/Projects/Novel_Designer",
+        "model": {
+          "primary": "openai-codex/gpt-5.3-codex",
+          "fallbacks": [
+            "anthropic/claude-sonnet-4-6"
+          ]
+        },
+        "subagents": {
+          "allowAgents": []
+        },
+        "tools": {
+          "profile": "coding",
+          "deny": [
+            "gateway",
+            "cron",
+            "message",
+            "nodes",
+            "canvas",
+            "group:ui"
+          ]
+        }
+      },
+      {
+        "id": "openevolve-specialist",
+        "name": "OpenEvolve Specialist",
+        "workspace": "/Volumes/Edrive/Projects/OpenEvolve",
+        "model": {
+          "primary": "openai-codex/gpt-5.3-codex",
+          "fallbacks": [
+            "anthropic/claude-sonnet-4-6"
+          ]
+        },
+        "subagents": {
+          "allowAgents": []
+        },
+        "tools": {
+          "profile": "coding",
+          "deny": [
+            "gateway",
+            "cron",
+            "message",
+            "nodes",
+            "canvas",
+            "group:ui"
+          ]
+        }
+      },
+      {
+        "id": "options-probability-specialist",
+        "name": "Options_probability Specialist",
+        "workspace": "/Volumes/Edrive/Projects/Options_probability",
+        "model": {
+          "primary": "openai-codex/gpt-5.3-codex",
+          "fallbacks": [
+            "anthropic/claude-sonnet-4-6"
+          ]
+        },
+        "subagents": {
+          "allowAgents": []
+        },
+        "tools": {
+          "profile": "coding",
+          "deny": [
+            "gateway",
+            "cron",
+            "message",
+            "nodes",
+            "canvas",
+            "group:ui"
+          ]
+        }
+      },
+      {
+        "id": "pbgen-specialist",
+        "name": "PBGen Specialist",
+        "workspace": "/Volumes/Edrive/Projects/PBGen",
+        "model": {
+          "primary": "openai-codex/gpt-5.3-codex",
+          "fallbacks": [
+            "anthropic/claude-sonnet-4-6"
+          ]
+        },
+        "subagents": {
+          "allowAgents": []
+        },
+        "tools": {
+          "profile": "coding",
+          "deny": [
+            "gateway",
+            "cron",
+            "message",
+            "nodes",
+            "canvas",
+            "group:ui"
+          ]
+        }
+      },
+      {
+        "id": "protacable-specialist",
+        "name": "PROTACable Specialist",
+        "workspace": "/Volumes/Edrive/Projects/PROTACable",
+        "model": {
+          "primary": "openai-codex/gpt-5.3-codex",
+          "fallbacks": [
+            "anthropic/claude-sonnet-4-6"
+          ]
+        },
+        "subagents": {
+          "allowAgents": []
+        },
+        "tools": {
+          "profile": "coding",
+          "deny": [
+            "gateway",
+            "cron",
+            "message",
+            "nodes",
+            "canvas",
+            "group:ui"
+          ]
+        }
+      },
+      {
+        "id": "pocketgen-specialist",
+        "name": "PocketGen Specialist",
+        "workspace": "/Volumes/Edrive/Projects/PocketGen",
+        "model": {
+          "primary": "openai-codex/gpt-5.3-codex",
+          "fallbacks": [
+            "anthropic/claude-sonnet-4-6"
+          ]
+        },
+        "subagents": {
+          "allowAgents": []
+        },
+        "tools": {
+          "profile": "coding",
+          "deny": [
+            "gateway",
+            "cron",
+            "message",
+            "nodes",
+            "canvas",
+            "group:ui"
+          ]
+        }
+      },
+      {
+        "id": "sanger-specialist",
+        "name": "Sanger Specialist",
+        "workspace": "/Volumes/Edrive/Projects/Sanger",
+        "model": {
+          "primary": "openai-codex/gpt-5.3-codex",
+          "fallbacks": [
+            "anthropic/claude-sonnet-4-6"
+          ]
+        },
+        "subagents": {
+          "allowAgents": []
+        },
+        "tools": {
+          "profile": "coding",
+          "deny": [
+            "gateway",
+            "cron",
+            "message",
+            "nodes",
+            "canvas",
+            "group:ui"
+          ]
+        }
+      },
+      {
+        "id": "synthetic-data-generation-specialist",
+        "name": "Synthetic Data Generation Specialist",
+        "workspace": "/Volumes/Edrive/Projects/Synthetic Data Generation",
+        "model": {
+          "primary": "openai-codex/gpt-5.3-codex",
+          "fallbacks": [
+            "anthropic/claude-sonnet-4-6"
+          ]
+        },
+        "subagents": {
+          "allowAgents": []
+        },
+        "tools": {
+          "profile": "coding",
+          "deny": [
+            "gateway",
+            "cron",
+            "message",
+            "nodes",
+            "canvas",
+            "group:ui"
+          ]
+        }
+      },
+      {
+        "id": "agenticseek-specialist",
+        "name": "agenticSeek Specialist",
+        "workspace": "/Volumes/Edrive/Projects/agenticSeek",
+        "model": {
+          "primary": "openai-codex/gpt-5.3-codex",
+          "fallbacks": [
+            "anthropic/claude-sonnet-4-6"
+          ]
+        },
+        "subagents": {
+          "allowAgents": []
+        },
+        "tools": {
+          "profile": "coding",
+          "deny": [
+            "gateway",
+            "cron",
+            "message",
+            "nodes",
+            "canvas",
+            "group:ui"
+          ]
+        }
+      },
+      {
+        "id": "agentic-solutions-specialist",
+        "name": "agentic_solutions Specialist",
+        "workspace": "/Volumes/Edrive/Projects/agentic_solutions",
+        "model": {
+          "primary": "openai-codex/gpt-5.3-codex",
+          "fallbacks": [
+            "anthropic/claude-sonnet-4-6"
+          ]
+        },
+        "subagents": {
+          "allowAgents": []
+        },
+        "tools": {
+          "profile": "coding",
+          "deny": [
+            "gateway",
+            "cron",
+            "message",
+            "nodes",
+            "canvas",
+            "group:ui"
+          ]
+        }
+      },
+      {
+        "id": "bidcraft-specialist",
+        "name": "bidcraft Specialist",
+        "workspace": "/Volumes/Edrive/Projects/bidcraft",
+        "model": {
+          "primary": "openai-codex/gpt-5.3-codex",
+          "fallbacks": [
+            "anthropic/claude-sonnet-4-6"
+          ]
+        },
+        "subagents": {
+          "allowAgents": []
+        },
+        "tools": {
+          "profile": "coding",
+          "deny": [
+            "gateway",
+            "cron",
+            "message",
+            "nodes",
+            "canvas",
+            "group:ui"
+          ]
+        }
+      },
+      {
+        "id": "bookmap-python-api-specialist",
+        "name": "bookmap-python-api Specialist",
+        "workspace": "/Volumes/Edrive/Projects/bookmap-python-api",
+        "model": {
+          "primary": "openai-codex/gpt-5.3-codex",
+          "fallbacks": [
+            "anthropic/claude-sonnet-4-6"
+          ]
+        },
+        "subagents": {
+          "allowAgents": []
+        },
+        "tools": {
+          "profile": "coding",
+          "deny": [
+            "gateway",
+            "cron",
+            "message",
+            "nodes",
+            "canvas",
+            "group:ui"
+          ]
+        }
+      },
+      {
+        "id": "code-remote-specialist",
+        "name": "code_remote Specialist",
+        "workspace": "/Volumes/Edrive/Projects/code_remote",
+        "model": {
+          "primary": "openai-codex/gpt-5.3-codex",
+          "fallbacks": [
+            "anthropic/claude-sonnet-4-6"
+          ]
+        },
+        "subagents": {
+          "allowAgents": []
+        },
+        "tools": {
+          "profile": "coding",
+          "deny": [
+            "gateway",
+            "cron",
+            "message",
+            "nodes",
+            "canvas",
+            "group:ui"
+          ]
+        }
+      },
+      {
+        "id": "consultancy-saas-specialist",
+        "name": "consultancy-saas Specialist",
+        "workspace": "/Volumes/Edrive/Projects/consultancy-saas",
+        "model": {
+          "primary": "openai-codex/gpt-5.3-codex",
+          "fallbacks": [
+            "anthropic/claude-sonnet-4-6"
+          ]
+        },
+        "subagents": {
+          "allowAgents": []
+        },
+        "tools": {
+          "profile": "coding",
+          "deny": [
+            "gateway",
+            "cron",
+            "message",
+            "nodes",
+            "canvas",
+            "group:ui"
+          ]
+        }
+      },
+      {
+        "id": "cursor-improvement-specialist",
+        "name": "cursor_improvement Specialist",
+        "workspace": "/Volumes/Edrive/Projects/cursor_improvement",
+        "model": {
+          "primary": "openai-codex/gpt-5.3-codex",
+          "fallbacks": [
+            "anthropic/claude-sonnet-4-6"
+          ]
+        },
+        "subagents": {
+          "allowAgents": []
+        },
+        "tools": {
+          "profile": "coding",
+          "deny": [
+            "gateway",
+            "cron",
+            "message",
+            "nodes",
+            "canvas",
+            "group:ui"
+          ]
+        }
+      },
+      {
+        "id": "desktopagent-specialist",
+        "name": "desktopagent Specialist",
+        "workspace": "/Volumes/Edrive/Projects/desktopagent",
+        "model": {
+          "primary": "openai-codex/gpt-5.3-codex",
+          "fallbacks": [
+            "anthropic/claude-sonnet-4-6"
+          ]
+        },
+        "subagents": {
+          "allowAgents": []
+        },
+        "tools": {
+          "profile": "coding",
+          "deny": [
+            "gateway",
+            "cron",
+            "message",
+            "nodes",
+            "canvas",
+            "group:ui"
+          ]
+        }
+      },
+      {
+        "id": "fermware-demo-specialist",
+        "name": "fermware-demo Specialist",
+        "workspace": "/Volumes/Edrive/Projects/fermware-demo",
+        "model": {
+          "primary": "openai-codex/gpt-5.3-codex",
+          "fallbacks": [
+            "anthropic/claude-sonnet-4-6"
+          ]
+        },
+        "subagents": {
+          "allowAgents": []
+        },
+        "tools": {
+          "profile": "coding",
+          "deny": [
+            "gateway",
+            "cron",
+            "message",
+            "nodes",
+            "canvas",
+            "group:ui"
+          ]
+        }
+      },
+      {
+        "id": "generative-flow-specialist",
+        "name": "generative_flow Specialist",
+        "workspace": "/Volumes/Edrive/Projects/generative_flow",
+        "model": {
+          "primary": "openai-codex/gpt-5.3-codex",
+          "fallbacks": [
+            "anthropic/claude-sonnet-4-6"
+          ]
+        },
+        "subagents": {
+          "allowAgents": []
+        },
+        "tools": {
+          "profile": "coding",
+          "deny": [
+            "gateway",
+            "cron",
+            "message",
+            "nodes",
+            "canvas",
+            "group:ui"
+          ]
+        }
+      },
+      {
+        "id": "geo-specialist",
+        "name": "geo Specialist",
+        "workspace": "/Volumes/Edrive/Projects/geo",
+        "model": {
+          "primary": "openai-codex/gpt-5.3-codex",
+          "fallbacks": [
+            "anthropic/claude-sonnet-4-6"
+          ]
+        },
+        "subagents": {
+          "allowAgents": []
+        },
+        "tools": {
+          "profile": "coding",
+          "deny": [
+            "gateway",
+            "cron",
+            "message",
+            "nodes",
+            "canvas",
+            "group:ui"
+          ]
+        }
+      },
+      {
+        "id": "issueflow-demo-specialist",
+        "name": "issueflow-demo Specialist",
+        "workspace": "/Volumes/Edrive/Projects/issueflow-demo",
+        "model": {
+          "primary": "openai-codex/gpt-5.3-codex",
+          "fallbacks": [
+            "anthropic/claude-sonnet-4-6"
+          ]
+        },
+        "subagents": {
+          "allowAgents": []
+        },
+        "tools": {
+          "profile": "coding",
+          "deny": [
+            "gateway",
+            "cron",
+            "message",
+            "nodes",
+            "canvas",
+            "group:ui"
+          ]
+        }
+      },
+      {
+        "id": "jira-agent-specialist",
+        "name": "jira_agent Specialist",
+        "workspace": "/Volumes/Edrive/Projects/jira_agent",
+        "model": {
+          "primary": "openai-codex/gpt-5.3-codex",
+          "fallbacks": [
+            "anthropic/claude-sonnet-4-6"
+          ]
+        },
+        "subagents": {
+          "allowAgents": []
+        },
+        "tools": {
+          "profile": "coding",
+          "deny": [
+            "gateway",
+            "cron",
+            "message",
+            "nodes",
+            "canvas",
+            "group:ui"
+          ]
+        }
+      },
+      {
+        "id": "lmstudio-mcp-specialist",
+        "name": "lmstudio-mcp Specialist",
+        "workspace": "/Volumes/Edrive/Projects/lmstudio-mcp",
+        "model": {
+          "primary": "openai-codex/gpt-5.3-codex",
+          "fallbacks": [
+            "anthropic/claude-sonnet-4-6"
+          ]
+        },
+        "subagents": {
+          "allowAgents": []
+        },
+        "tools": {
+          "profile": "coding",
+          "deny": [
+            "gateway",
+            "cron",
+            "message",
+            "nodes",
+            "canvas",
+            "group:ui"
+          ]
+        }
+      },
+      {
+        "id": "local-deep-researcher-specialist",
+        "name": "local-deep-researcher Specialist",
+        "workspace": "/Volumes/Edrive/Projects/local-deep-researcher",
+        "model": {
+          "primary": "openai-codex/gpt-5.3-codex",
+          "fallbacks": [
+            "anthropic/claude-sonnet-4-6"
+          ]
+        },
+        "subagents": {
+          "allowAgents": []
+        },
+        "tools": {
+          "profile": "coding",
+          "deny": [
+            "gateway",
+            "cron",
+            "message",
+            "nodes",
+            "canvas",
+            "group:ui"
+          ]
+        }
+      },
+      {
+        "id": "openclaw-ios-specialist",
+        "name": "openclaw-ios Specialist",
+        "workspace": "/Volumes/Edrive/Projects/openclaw-ios",
+        "model": {
+          "primary": "openai-codex/gpt-5.3-codex",
+          "fallbacks": [
+            "anthropic/claude-sonnet-4-6"
+          ]
+        },
+        "subagents": {
+          "allowAgents": []
+        },
+        "tools": {
+          "profile": "coding",
+          "deny": [
+            "gateway",
+            "cron",
+            "message",
+            "nodes",
+            "canvas",
+            "group:ui"
+          ]
+        }
+      },
+      {
+        "id": "protein-research-platform-specialist",
+        "name": "protein-research-platform Specialist",
+        "workspace": "/Volumes/Edrive/Projects/protein-research-platform",
+        "model": {
+          "primary": "openai-codex/gpt-5.3-codex",
+          "fallbacks": [
+            "anthropic/claude-sonnet-4-6"
+          ]
+        },
+        "subagents": {
+          "allowAgents": []
+        },
+        "tools": {
+          "profile": "coding",
+          "deny": [
+            "gateway",
+            "cron",
+            "message",
+            "nodes",
+            "canvas",
+            "group:ui"
+          ]
+        }
+      },
+      {
+        "id": "protein-protact-predition-platform-specialist",
+        "name": "protein_protact_predition_platform Specialist",
+        "workspace": "/Volumes/Edrive/Projects/protein_protact_predition_platform",
+        "model": {
+          "primary": "openai-codex/gpt-5.3-codex",
+          "fallbacks": [
+            "anthropic/claude-sonnet-4-6"
+          ]
+        },
+        "subagents": {
+          "allowAgents": []
+        },
+        "tools": {
+          "profile": "coding",
+          "deny": [
+            "gateway",
+            "cron",
+            "message",
+            "nodes",
+            "canvas",
+            "group:ui"
+          ]
+        }
+      }
+    ]
+  }
+}

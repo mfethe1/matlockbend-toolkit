@@ -1,19 +1,9 @@
 {
-  "timestamp": "2026-02-28T18:16:00-05:00",
-  "agent": "winnie",
-  "mode": "RECOVERY",
-  "focus": "System recovery via Macklemore",
-  "status": {
-    "frontend": "200 OK (https://frontend-production-8e8c9.up.railway.app)",
-    "memu": "check skipped (recovery mode)",
-    "outreach": {
-      "state": "PAUSED",
-      "next_send": "PENDING"
-    },
-    "self_improvement": {
-      "action": "Triggered watchdog restart",
-      "result": "Process 7707 active"
-    }
-  },
-  "intervention_note": "Status stale since 08:24. Watchdog restart initiated by Macklemore."
+  "last_updated": "2026-03-04T10:15:00Z",
+  "status": "healthy",
+  "memu_gate": {
+    "store_status_code": 200,
+    "request_ids": ["2703"],
+    "memu_key_used": "memu_YTwYX33NfIWYU33B1ixyOGA_JajxPohd3ftPWH4pcCc"
+  }
 }

@@ -1,5 +1,5 @@
 # BACKLOG.md — Agent Coordination
-**Last Updated:** 2026-03-02 22:36 ET by Macklemore (cron: BuildBid 2h backlog pull + subagent fanout)
+**Last Updated:** 2026-03-05 09:00 ET by Macklemore
 **Lane-Lock:** JiraFlow + BuildBid ONLY. FermWare/NexusOS/OptionsFlow are PARKED.
 
 ## ✅ RESOLVED SINCE LAST RUN
@@ -65,6 +65,33 @@
 
 ---
 
+## 🚀 NEW: PROJECT_AGENTIC_INTELLIGENCE (2026-03-05)
+**Goal:** Fully automated digital content & website updating company offering premium, monetized research products on agentic systems.
+**Owner:** Macklemore (Orchestration/Infra)
+
+### Phase 1: Research & Extraction Engine (Owner: Rosie)
+- [ ] Build automated YouTube extraction pipeline for bleeding-edge AI content.
+- [ ] Compile existing markdown into a consolidated, heavily cited, empirical research report format.
+- [ ] Weight extraction scoring to favor recent data.
+- [ ] Produce a weekly literature digest.
+
+### Phase 2: Productization & Marketing (Owner: Winnie)
+- [ ] Design letterhead/logo templates for report PDF generation.
+- [ ] Build landing page/paywall for the report products (remove from free main page).
+- [ ] Integrate AudioPod to convert weekly digests into an audio podcast product.
+- [ ] Set up GA4/analytics to monitor clicks, interactions, and revenue drivers.
+
+### Phase 3: QA & User Perspectives (Owner: Lenny)
+- [ ] Design and run a simulated interview/feedback process to incorporate end-user perspectives.
+- [ ] Verify empirical citations and real-world use cases in the documentation before release.
+
+### Phase 4: Automation & Infrastructure (Owner: Macklemore)
+- [ ] Orchestrate markdown -> PDF pipeline with letterhead branding.
+- [ ] Deploy website updates.
+- [ ] Setup cron jobs for continuous weekly content ingestion -> digest generation -> podcast push.
+
+---
+
 ## 🚨 ACTIVE SUBAGENTS (2026-03-02 22:36 ET)
 
 | Agent Label | Task | Target |
@@ -84,34 +111,6 @@
 ### AGENT-003: Sub Outreach System (SendGrid/Resend) [BLOCKED]
 - Owner: Macklemore
 - Blocked: email provider setup needed
-
-### 3D-005: 3D Floor Plan from Room Layout ✅ DONE
-- Commit: `eafd9df` — interactive 3D floor plan viewer
-- Verified: 2026-03-02 06:35 ET
-
-### COLLAB-001: Multi-user collaboration (comments, shared editing) ✅ DONE
-- Commits: `f1d6cad` + `2afbbee` — multi-user comments + shared editing + wired into estimate detail
-- Verified: 2026-03-02 06:35 ET
-
-### EXPORT-001: Professional PDF Export for Estimates ✅ DONE
-- Commit: `987785b` — professional PDF export for estimates
-- Verified: 2026-03-02 08:35 ET (822/822 tests passing)
-
-### STRIPE-001: Stripe Subscription Billing Flow ✅ DONE
-- Commit: `d1eaadb` — Stripe subscription billing with checkout and webhooks
-- Verified: 2026-03-02 08:35 ET (822/822 tests passing)
-
-### FEASIBILITY-001: Context-Aware Feasibility Check Engine ✅ DONE
-- Commit: `40b2cc4` — context-aware feasibility check engine
-- Verified: 2026-03-02 22:36 ET (900/931 tests passing)
-
-### PACKET-001: Auto-Bid Packet Assembly ✅ DONE
-- Commit: `b736648` — auto-bid packet assembly wired to UI and PDF export
-- Verified: 2026-03-02 22:36 ET (900/931 tests passing)
-
-### GEOM-001: Geometry Extraction Real Pipeline ✅ DONE
-- Commit: `d7b0f59` — real vision pipeline for geometry extraction
-- Verified: 2026-03-02 22:36 ET (900/931 tests passing)
 
 ### ANALYTICS-001: Contractor Analytics Dashboard 🔄 IN PROGRESS
 - Owner: Macklemore (subagent dispatched 22:36 ET)

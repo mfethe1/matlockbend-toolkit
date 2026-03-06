@@ -1,0 +1,9 @@
+2026-03-05T19:25:00Z / channel=email / recipient=info@releaseteam.com / status=SENT / company=ReleaseTEAM / type=followup
+2026-03-05T19:25:00Z / channel=email / recipient=marketing@moserit.com / status=SENT / company=Moser Consulting / type=followup
+2026-03-05T19:25:00Z / channel=email / recipient=hello@tsh.io / status=SENT / company=The Software House / type=followup
+2026-03-05T19:25:00Z / channel=email / recipient=contact@praecipio.com / status=SENT / company=Praecipio / type=followup
+2026-03-05T19:25:00Z / channel=email / recipient=support@deviniti.com / status=SENT / company=Deviniti / type=new_outreach
+2026-03-05T19:25:00Z / channel=email / recipient=apps@isostech.com / status=SENT / company=Isos Technology / type=new_outreach
+2026-03-05T19:25:00Z / channel=email / recipient=contact@valiantys.com / status=SENT / company=Valiantys / type=new_outreach
+2026-03-05T19:25:00Z / channel=email / recipient=hello@adaptavist.com / status=SENT / company=Adaptavist / type=new_outreach
+2026-03-05T19:25:00Z / channel=email / recipient=info@catworkx.com / status=SENT / company=catworkx / type=new_outreach

@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{DOCUMENT_TITLE}} — Protelynx</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+  :root {
+    --brand-primary: #6366f1;
+    --brand-secondary: #818cf8;
+    --text-primary: #1a1b2e;
+    --text-secondary: #4a4b5e;
+    --text-muted: #8b8d9e;
+    --border: #e0e1f0;
+    --bg: #ffffff;
+    --surface: #f8f9ff;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg);
+    color: var(--text-primary);
+    line-height: 1.7;
+    font-size: 11pt;
+  }
+
+  /* === LETTERHEAD === */
+  .letterhead {
+    width: 100%;
+    padding: 24px 48px 16px;
+    border-bottom: 3px solid var(--brand-primary);
+    background: linear-gradient(135deg, #f8f9ff 0%, #ffffff 100%);
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+  }
+
+  .letterhead-left .logo {
+    font-size: 22pt;
+    font-weight: 700;
+    background: linear-gradient(135deg, #6366f1, #818cf8);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    letter-spacing: -0.02em;
+  }
+
+  .letterhead-left .tagline {
+    font-size: 8.5pt;
+    color: var(--text-muted);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-top: 2px;
+  }
+
+  .letterhead-right {
+    text-align: right;
+    font-size: 8.5pt;
+    color: var(--text-muted);
+    line-height: 1.5;
+  }
+
+  .letterhead-right .doc-type {
+    font-size: 9pt;
+    font-weight: 600;
+    color: var(--brand-primary);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  /* === DOCUMENT HEADER === */
+  .doc-header {
+    padding: 32px 48px 24px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .doc-classification {
+    display: inline-block;
+    background: var(--brand-primary);
+    color: white;
+    font-size: 7.5pt;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 3px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+
+  .doc-title {
+    font-size: 20pt;
+    font-weight: 700;
+    color: var(--text-primary);
+    line-height: 1.2;
+    margin-bottom: 8px;
+    letter-spacing: -0.02em;
+  }
+
+  .doc-subtitle {
+    font-size: 12pt;
+    color: var(--text-secondary);
+    font-weight: 400;
+    margin-bottom: 16px;
+  }
+
+  .doc-meta {
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+    font-size: 8.5pt;
+    color: var(--text-muted);
+  }
+
+  .doc-meta span { display: flex; align-items: center; gap: 4px; }
+  .doc-meta strong { color: var(--text-secondary); }
+
+  /* === CONFIDENTIALITY NOTICE === */
+  .confidentiality-notice {
+    background: #fff8f0;
+    border-left: 4px solid #f59e0b;
+    padding: 10px 16px;
+    margin: 0 48px 24px;
+    font-size: 8.5pt;
+    color: #92400e;
+  }
+
+  /* === MAIN CONTENT === */
+  .content {
+    padding: 24px 48px;
+    max-width: 100%;
+  }
+
+  /* Executive Summary box */
+  .executive-summary {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--brand-primary);
+    border-radius: 0 6px 6px 0;
+    padding: 20px 24px;
+    margin-bottom: 32px;
+  }
+
+  .executive-summary h3 {
+    font-size: 9pt;
+    font-weight: 700;
+    color: var(--brand-primary);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 10px;
+  }
+
+  .executive-summary p {
+    font-size: 10.5pt;
+    color: var(--text-primary);
+    line-height: 1.6;
+  }
+
+  /* Key metrics row */
+  .key-metrics {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-bottom: 32px;
+  }
+
+  .metric-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 16px;
+    text-align: center;
+  }
+
+  .metric-value {
+    font-size: 20pt;
+    font-weight: 700;
+    color: var(--brand-primary);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+
+  .metric-label {
+    font-size: 8.5pt;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  /* Section headers */
+  h1 { font-size: 16pt; font-weight: 700; margin: 32px 0 12px; color: var(--text-primary); }
+  h2 { font-size: 13pt; font-weight: 600; margin: 28px 0 10px; color: var(--text-primary); border-bottom: 1px solid var(--border); padding-bottom: 6px; }
+  h3 { font-size: 11pt; font-weight: 600; margin: 20px 0 8px; color: var(--text-secondary); }
+  h4 { font-size: 10pt; font-weight: 600; margin: 16px 0 6px; color: var(--text-secondary); }
+
+  p { margin-bottom: 12px; font-size: 10.5pt; }
+
+  /* Tables */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 16px 0 24px;
+    font-size: 9.5pt;
+  }
+
+  th {
+    background: var(--brand-primary);
+    color: white;
+    padding: 10px 12px;
+    text-align: left;
+    font-weight: 600;
+    font-size: 8.5pt;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  td {
+    padding: 9px 12px;
+    border-bottom: 1px solid var(--border);
+    color: var(--text-secondary);
+  }
+
+  tr:nth-child(even) td { background: var(--surface); }
+  tr:hover td { background: #f0f0ff; }
+
+  /* Lists */
+  ul, ol { padding-left: 20px; margin-bottom: 14px; }
+  li { margin-bottom: 6px; font-size: 10.5pt; color: var(--text-secondary); }
+
+  /* Callout boxes */
+  .callout {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--brand-primary);
+    border-radius: 0 6px 6px 0;
+    padding: 14px 18px;
+    margin: 16px 0;
+  }
+
+  .callout.warning { border-left-color: #f59e0b; background: #fff8f0; }
+  .callout.success { border-left-color: #22c55e; background: #f0fdf4; }
+  .callout.info { border-left-color: #06b6d4; background: #f0fdff; }
+
+  .callout p { margin: 0; font-size: 10pt; }
+
+  /* Citation footnotes */
+  .citations {
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 2px solid var(--border);
+    font-size: 8pt;
+    color: var(--text-muted);
+    line-height: 1.5;
+  }
+
+  .citations h3 {
+    font-size: 9pt;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 12px;
+    color: var(--text-secondary);
+  }
+
+  .citation-entry {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 4px;
+  }
+
+  .citation-num { 
+    min-width: 24px; 
+    font-weight: 600; 
+    color: var(--brand-primary); 
+  }
+
+  .recency-badge {
+    display: inline-block;
+    padding: 1px 6px;
+    border-radius: 10px;
+    font-size: 7pt;
+    font-weight: 600;
+    margin-left: 4px;
+  }
+
+  .recency-high { background: #dcfce7; color: #15803d; }
+  .recency-medium { background: #fef3c7; color: #92400e; }
+  .recency-low { background: #f0f0f0; color: #6b7280; }
+
+  /* === FOOTER === */
+  .footer {
+    padding: 16px 48px;
+    border-top: 2px solid var(--brand-primary);
+    background: var(--surface);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 8pt;
+    color: var(--text-muted);
+    margin-top: 40px;
+  }
+
+  .footer .copyright { font-weight: 500; }
+
+  .footer .page-num {
+    background: var(--brand-primary);
+    color: white;
+    padding: 3px 10px;
+    border-radius: 10px;
+    font-weight: 600;
+  }
+
+  .footer .website { color: var(--brand-primary); }
+
+  /* Print optimizations */
+  @media print {
+    body { font-size: 10pt; }
+    .letterhead, .doc-header, .footer { break-inside: avoid; }
+    h2 { break-before: avoid; }
+    table { break-inside: avoid; }
+    .page-break { page-break-before: always; }
+  }
+</style>
+</head>
+<body>
+
+<!-- LETTERHEAD -->
+<div class="letterhead">
+  <div class="letterhead-left">
+    <div class="logo">Protelynx</div>
+    <div class="tagline">AgenticEdge Research Division</div>
+  </div>
+  <div class="letterhead-right">
+    <div class="doc-type">{{DOCUMENT_TYPE}}</div>
+    <div>protelynx.ai</div>
+    <div>research@protelynx.ai</div>
+    <div>{{ISSUE_DATE}}</div>
+  </div>
+</div>
+
+<!-- DOCUMENT HEADER -->
+<div class="doc-header">
+  <div class="doc-classification">{{CLASSIFICATION}}</div>
+  <h1 class="doc-title">{{DOCUMENT_TITLE}}</h1>
+  <div class="doc-subtitle">{{DOCUMENT_SUBTITLE}}</div>
+  <div class="doc-meta">
+    <span><strong>Issue:</strong> {{ISSUE_NUMBER}}</span>
+    <span><strong>Published:</strong> {{PUBLISH_DATE}}</span>
+    <span><strong>Data through:</strong> {{DATA_CUTOFF}}</span>
+    <span><strong>Sources:</strong> {{SOURCE_COUNT}} citations</span>
+    <span><strong>Recency Score:</strong> {{RECENCY_SCORE}}/1.0</span>
+    <span><strong>Version:</strong> {{VERSION}}</span>
+  </div>
+</div>
+
+<!-- CONFIDENTIALITY NOTICE -->
+<div class="confidentiality-notice">
+  <strong>Confidential — Licensed for Individual Use Only.</strong> This document is licensed to {{RECIPIENT_NAME}} ({{RECIPIENT_EMAIL}}). Redistribution, resale, or reproduction without written permission from Protelynx is prohibited. © {{YEAR}} Protelynx. All rights reserved.
+</div>
+
+<!-- MAIN CONTENT (injected by pipeline) -->
+<div class="content">
+  {{CONTENT}}
+</div>
+
+<!-- CITATIONS -->
+<div class="content">
+  <div class="citations">
+    <h3>Sources & Citations</h3>
+    {{CITATIONS}}
+  </div>
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+  <div class="copyright">© {{YEAR}} Protelynx. All rights reserved. AgenticEdge™ is a trademark of Protelynx.</div>
+  <div class="page-num">p. {{PAGE_NUM}}</div>
+  <div class="website">protelynx.ai/research</div>
+</div>
+
+</body>
+</html>

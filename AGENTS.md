@@ -96,19 +96,26 @@ A task is only DONE if all are true:
 ## Model Strategy
 
 ### Task-Based Routing
-Models are assigned per agent based on task complexity. **STRICT MANDATE: NO MODELS BELOW 3.1/4.6.**
+Models are assigned per agent based on task complexity. **STRICT MANDATE:** All general model selection must follow the approved provider list.
 
-| Tier | Primary Model | Fallbacks | Agents |
-|------|--------------|-----------|--------|
-| **Simple** (triage, setup, PR) | `google/gemini-3.1-pro-custom-tools` | `anthropic/claude-sonnet-4-6` | triager, setup×3, pr×3, prioritizer |
-| **Quick Coding** (verify, test, scan) | `google/gemini-3.1-pro-custom-tools` | `anthropic/claude-sonnet-4-6` | verifier×3, tester×2, scanner |
-| **Difficult** (investigate, plan, review) | `anthropic/claude-sonnet-4-6` | `google/gemini-3.1-pro-custom-tools` | investigator, planner, reviewer |
-| **Complex Code** (implement, fix) | `anthropic/claude-sonnet-4-6` | `google/gemini-3.1-pro-custom-tools` | fixer×2, developer |
+**Priority Order:**
+1. `openai-codex/gpt-5.3-codex`
+2. `anthropic/claude-opus-4-6`
+3. `google/gemini-3.1-pro-custom-tools`
 
-### Main Agent Fallback Chain
-`google/gemini-3.1-pro-custom-tools` → `anthropic/claude-sonnet-4-6` → `anthropic/claude-opus-4-6`
+*Note: The orchestrator, overseer, or prompt specialist may route to a different model from these approved providers if they determine it will perform better.*
 
-**BANNED MODELS:**
+**Agents and Subagents Allowed Models:**
+- `openai-codex/gpt-5.3-codex`
+- `openai-codex/gpt-5.3-spark`
+- `anthropic/claude-opus-4-6`
+- `anthropic/claude-sonnet-4-6`
+- `google/gemini-3.1-pro-custom-tools`
+
+These selections must run through the prompt optimization and model routing layer.
+
+**BANNED MODELS / PROVIDERS:**
+- **OpenRouter API is STRICTLY BANNED for general model selection.** It may ONLY be used for perplexity searches and deep research skills.
 - `claude-3-5-sonnet` (Legacy)
 - `gemini-2.0-flash` (Low IQ)
 - `gemini-1.5-*` (Legacy)
@@ -241,4 +248,34 @@ Never exit a workflow session without reporting step outcome.
 - Verification is mandatory: run diagnostics, related tests, and build checks before declaring done.
 - Ask questions only when action is irreversible, security/billing sensitive, or requires missing credentials.
 - Prefer \/ulw-loop for complex multi-step requests that need continuous autonomous execution.
+
+---
+
+## Agent Skill Specialization (7-10 Skill Limit)
+
+To prevent context-clouding and reliability degradation, agents are strictly limited to 7-10 hyperspecific skills. **Do not run generalist agents.**
+
+| Agent | Core Identity | Assigned Skills (Max 10) |
+|-------|---------------|--------------------------|
+| **Macklemore** | Infra / Backend | `coding-agent`, `coding-platforms`, `cloudflare-manager`, `railway`, `PostgreSQL`, `github`, `cron-retry`, `healthcheck`, `mission-control` |
+| **Lenny** | QA / Guardian | `release-qa-playwright`, `canary-rollout`, `session-logs`, `idempotency-gate`, `qmd`, `skill-creator`, `agent-browser-core` |
+| **Winnie** | Product / Revenue | `Chief Growth Officer`, `landing-page-generator`, `yc-cold-outreach`, `lead-generation`, `ga4-analytics`, `notion`, `gog`, `himalaya` |
+| **Rosie** | Analyst / Market | `cross-domain-research-lab`, `options-spread-conviction-engine`, `trading-daily-ops`, `youtube-trading-extractor`, `mckinsey-research`, `seo-competitor-analysis`, `summarize` |
+
+---
+
+## Directory-Level Specialization (`init-deep` Pattern)
+
+Following the `oh-my-opencode` pattern, we enforce **Context-Aware Directory Agents**.
+
+When working in a specific project repository (e.g., JiraFlow, BuildBid, Trading), agents must NOT rely solely on global prompts. Instead:
+
+1. **The Local `AGENTS.md` Rule:** Every major project directory must contain its own localized `.openclaw/AGENTS.md` (or root `AGENTS.md`).
+2. **Context Injection:** When an agent executes a task in that directory, it MUST first read the local `AGENTS.md` to load the project-specific persona, rules, and allowed tools.
+3. **Example Implementations:**
+   - `/Volumes/Edrive/Projects/bidcraft/AGENTS.md` → "You are a Next.js 15 Frontend Engineer. Use the `frontend-ui-ux` category. Never use Python tools here."
+   - `/Volumes/Edrive/Projects/Options_probability/AGENTS.md` → "You are a Python Quant Analyst. Use the `ultrabrain` category. Rely on `trading-daily-ops`."
+
+**How to create a specialized agent environment:**
+Run a task to generate the local `.openclaw/AGENTS.md` file based on the repository's tech stack and goals. This limits the agent's scope to exactly what is needed for that specific codebase, significantly increasing success rates.
 

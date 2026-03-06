@@ -32,6 +32,10 @@
     "seo-competitor-analysis": {
       "version": "1.0.0",
       "installedAt": 1772317044671
+    },
+    "marketing-mode": {
+      "version": "1.0.0",
+      "installedAt": 1772626653725
     }
   }
 }
