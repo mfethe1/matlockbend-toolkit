@@ -1,0 +1,1 @@
+Michael requested a full marketing analysis for the site, integrating the new agent research packages (Agent Setup, Multi-Agent, Architecture) and positioning our new Knowledge/Memory API to undercut Super Memory. Please run the marketing analysis and draft the funnel/playbook.

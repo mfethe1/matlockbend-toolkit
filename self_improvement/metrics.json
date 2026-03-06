@@ -1,0 +1,49 @@
+{
+  "taskCompletionRate": {
+    "daily": [],
+    "weekly": []
+  },
+  "errorFrequency": {
+    "byType": {
+      "edrive_unavailable": 3,
+      "model_fallback_triggered": 2,
+      "cron_consecutive_errors": 1,
+      "memory_search_quota_exhausted": 4,
+      "brave_search_token_invalid": 7
+    },
+    "trend": []
+  },
+  "responseTime": {
+    "avg": 0,
+    "p95": 0
+  },
+  "uptimeChecks": {
+    "openclaw_gateway": "unknown",
+    "opencode": "1.2.15",
+    "oh_my_opencode": "3.10.0",
+    "openclaw": "2026.3.2"
+  },
+  "heartbeatHealth": {
+    "configuredInterval": "1h",
+    "activeWorkspaces": [
+      "workspace-openclaw-core",
+      "workspace-rosie-subagent-procore",
+      "workspace-agent-main-macklemore",
+      "workspace-rosie",
+      "workspace-lenny"
+    ]
+  },
+  "predictiveAccuracy": {
+    "highConfidenceHitRate": null,
+    "mediumConfidenceHitRate": null,
+    "totalPredictionsMade": 4,
+    "totalPredictionsExecuted": 3
+  },
+  "monitoringSchedule": {
+    "metricsUpdate": "every 6 hours during heartbeat",
+    "trendAnalysis": "weekly (Sunday retro)",
+    "optimizationProposals": "monthly"
+  },
+  "lastUpdated": "2026-03-04T00:00:00Z"
+}
+

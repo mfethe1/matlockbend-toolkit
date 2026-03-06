@@ -10,3 +10,11 @@
 
 ## P2 (Tech Debt / Polish)
 - [ ] ...
+
+- [ ] **Railway Auto-Rollback:** Monitor new Railway deployments and rollback if healthchecks fail within 5 minutes. (Owner: Macklemore)
+- [ ] **JiraFlow Hourly Synthetics:** Playwright script testing the core user journey (Login -> Token -> API request). (Owner: Lenny)
+- [ ] **Revamp web-production-135d4 Marketing & Offerings:** Improve subscription descriptions, highlight enhanced memU, and add research reports. (Owners: Winnie [Copy], Rosie [Reports], Macklemore [Deployment])
+
+## New Initiatives (Marketing & Knowledge API)
+- [ ] **Marketing Strategy Overhaul:** Full analysis on web-production-135d4.up.railway.app incorporating the new tiered packages (Agent Setup, Multi-Agent, Architecture). (Owner: Winnie)
+- [ ] **Knowledge & Memory API (LLM-facing):** Build the backend API to expose our Firecrawl/Perplexity refined knowledge pipeline and the proprietary memU system to external LLMs/agents, positioned to undercut Super Memory. (Owner: Macklemore)
