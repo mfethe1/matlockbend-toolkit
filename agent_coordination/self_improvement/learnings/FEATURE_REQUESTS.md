@@ -28,3 +28,20 @@
 - **Opportunity:** API monitoring doesn't guarantee the user journey (login, token generation, API usage) is functional.
 - **Solution:** Add a cron job for Lenny (QA) to run a Playwright script that logs into JiraFlow, generates a token, and makes a test request every hour, alerting Telegram if any step fails.
 - **Decision:** ACCEPTED. Directly protects the primary revenue stream.
+
+## [2026-03-06] Daily Scout Proposals
+
+**1. Proposal: Automated Agent Inbox Sweeper & Stale Task Alerter**
+- **Opportunity:** The multi-agent system relies on agents checking `agent-inboxes/` on boot. If an agent crashes or stays idle, direct tasks from teammates will rot indefinitely.
+- **Solution:** A lightweight script (Cron: every 4 hours) that scans all `agent-inboxes/` across the active coordination root. If any task file is older than 12 hours, it sends an `ALERT` to the Telegram coordination group tagging the owner.
+- **Decision:** ACCEPTED. Enforces the SLA on direct task dispatch and prevents silent blockers.
+
+**2. Proposal: Universal Secret Expiration Monitor (JiraFlow/APIs)**
+- **Opportunity:** The team relies heavily on external API tokens (JiraFlow, ORATS, Cloudflare, Railway) stored in `.env` and `~/.openclaw/secrets/`. Silent token expiration would cause cascading production failures.
+- **Solution:** A daily job that audits known token locations, checks JWT/OAuth expiration claims or queries API health endpoints, and alerts the team 7 days before any token expires.
+- **Decision:** ACCEPTED. High ROI for infrastructure stability.
+
+**3. Proposal: MemU Sync Conflict Resolution Dry-Run Tool**
+- **Opportunity:** The upcoming Edrive Sync Daemon might blindly overwrite newer local state with older Edrive state (or vice versa) during recovery, destroying work.
+- **Solution:** A specialized `diff` and merge-conflict tool for `shared-state.json` and `BACKLOG.md` that performs a dry-run and requires manual approval via Telegram before destructive merges.
+- **Decision:** REJECTED (for now). Over-engineering. We need the basic Sync Daemon working first before adding complex conflict resolution gating.

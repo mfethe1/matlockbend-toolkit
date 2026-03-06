@@ -5,6 +5,8 @@
 - [ ] **memU Core Deployment:** Finalize Postgres+pgvector endpoints on Railway. (Owner: Macklemore)
 
 ## P1 (Infrastructure / Reliability)
+- [ ] **Automated Agent Inbox Sweeper & Stale Task Alerter:** Scan `agent-inboxes/` every 4 hours and send Telegram alerts for tasks older than 12 hours. (Owner: Macklemore)
+- [ ] **Universal Secret Expiration Monitor:** Daily job auditing token locations for upcoming expirations (JiraFlow, ORATS, Cloudflare, Railway) and alerting 7 days out. (Owner: Macklemore)
 - [ ] **Edrive Sync Daemon:** Build background process to flush local fallback queue to Edrive on connection recovery. (Owner: Macklemore)
 - [ ] **memU Query Skill Wrapper:** Standardize vector/DB interactions for all agents. (Owner: Macklemore)
 
