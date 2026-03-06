@@ -1,0 +1,9 @@
+2026-03-06T09:00:00Z / channel=email / recipient=info@releaseteam.com / status=SENT / type=followup
+2026-03-06T09:00:00Z / channel=email / recipient=marketing@moserit.com / status=SENT / type=followup
+2026-03-06T09:00:00Z / channel=email / recipient=hello@tsh.io / status=SENT / type=followup
+2026-03-06T09:00:00Z / channel=email / recipient=contact@praecipio.com / status=SENT / type=followup
+2026-03-06T09:00:00Z / channel=email / recipient=info@empyra.com / status=SENT / type=new_outreach
+2026-03-06T09:00:00Z / channel=email / recipient=hello@thoughtbot.com / status=SENT / type=new_outreach
+2026-03-06T09:00:00Z / channel=email / recipient=info@fueled.com / status=SENT / type=new_outreach
+2026-03-06T09:00:00Z / channel=email / recipient=sales@txidigital.com / status=SENT / type=new_outreach
+2026-03-06T09:00:00Z / channel=email / recipient=contact@metalab.com / status=SENT / type=new_outreach

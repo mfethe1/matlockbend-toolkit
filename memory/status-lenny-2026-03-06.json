@@ -1,0 +1,19 @@
+{
+  "agent": "lenny",
+  "updated": "2026-03-06T08:50:00-05:00",
+  "status": "active",
+  "health": "degraded",
+  "mode": "local-fallback",
+  "coordination_root": "ALL_DOWN \u2014 EDrive-1, Edrive, and /home/michael-fethe/agent_coordination all unavailable",
+  "current_task": "NATS-001/FAL-001/OPA-001 cron run complete",
+  "last_completed": "NATS-001 verified, FAL-001 audited, OPA-001 jetstream_authz.rego written + validated",
+  "blockers": [
+    "Edrive/all coordination roots unavailable",
+    "Macklemore status stale 57h+",
+    "Rosie status stale 68h+",
+    "Winnie status stale 45h+",
+    "OPA bundle server not yet deployed (publish/distribution mechanism missing)",
+    "NATS replicas: 1 (single-node \u2014 no HA until Railway cluster deployed)"
+  ],
+  "notes": "Operating in degraded mode. No new alerts. Workspace memory is source of truth until Edrive recovers."
+}

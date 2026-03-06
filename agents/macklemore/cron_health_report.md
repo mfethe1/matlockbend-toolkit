@@ -1,16 +1,16 @@
-# Cron Health Check — 2026-03-06 08:04
+# Cron Health Check — 2026-03-06 09:05
 
 ## Summary
 - parser_mode: jobs.json
-- jobs_enabled: 38
-- jobs_running_now: 1
+- jobs_enabled: 39
+- jobs_running_now: 2
 - jobs_with_issues: 0
 - jobs_with_invalid_model_refs: 0
 - model_autofixes_applied: 0
 - delivery_target_autofixes_applied: 0
-- avg_last_duration_ms: 129802
-- p95_last_duration_ms: 325076
-- slow_jobs_over_60s: 17
+- avg_last_duration_ms: 130003
+- p95_last_duration_ms: 325638
+- slow_jobs_over_60s: 16
 - max_slow_job_ms: 1200033
 - log_window_minutes: 180
 - gateway_embeddings_quota_errors(window): 0
