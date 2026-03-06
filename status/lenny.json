@@ -1,1 +1,1 @@
-{"agent": "lenny", "status": "active", "current_task": "OPA-001 prep", "last_update": "2026-03-04T21:20:00Z"}
+{"agent": "lenny", "status": "active", "current_task": "OPA-001 implementation", "last_update": "2026-03-06T07:55:00Z", "did": "NATS-001 stream verified, FAL-001 agent audit complete, OPA-001 prep done", "next": "Install OPA CLI, harden Rego policies, wire JetStream authz, alert stale agents", "degraded_mode": true, "edrive_status": "UNAVAILABLE", "notes": "All agents stale >34h. Macklemore+Rosie flagged. No active crashes."}
