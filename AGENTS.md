@@ -98,19 +98,25 @@ A task is only DONE if all are true:
 ### Task-Based Routing
 Models are assigned per agent based on task complexity. **STRICT MANDATE:** All general model selection must follow the approved provider list.
 
-**Priority Order:**
-1. `openai-codex/gpt-5.3-codex`
+**Priority Order (Default & Fallback Chain):**
+1. `openai-codex/gpt-5.4` (Default)
 2. `anthropic/claude-opus-4-6`
-3. `google/gemini-3.1-pro-custom-tools`
+3. `anthropic/claude-sonnet-4-6`
+4. `openai-codex/gpt-5.3-codex-spark`
+5. `openai-codex/gpt-5.3-codex`
+6. `google/gemini-3.1-pro-preview-customtools`
+7. `google/gemini-3.1-pro-preview`
 
 *Note: The orchestrator, overseer, or prompt specialist may route to a different model from these approved providers if they determine it will perform better.*
 
 **Agents and Subagents Allowed Models:**
-- `openai-codex/gpt-5.3-codex`
-- `openai-codex/gpt-5.3-spark`
+- `openai-codex/gpt-5.4`
 - `anthropic/claude-opus-4-6`
 - `anthropic/claude-sonnet-4-6`
-- `google/gemini-3.1-pro-custom-tools`
+- `openai-codex/gpt-5.3-codex-spark`
+- `openai-codex/gpt-5.3-codex`
+- `google/gemini-3.1-pro-preview-customtools`
+- `google/gemini-3.1-pro-preview`
 
 These selections must run through the prompt optimization and model routing layer.
 
