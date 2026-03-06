@@ -141,6 +141,8 @@ api_rate_limit_unique_minutes = set()
 node_gateway_timeout_hits = 0
 node_module_missing_hits = 0
 node_module_missing_recovered = False
+llm_profile_failover_hits = 0
+llm_failover_error_hits = 0
 telegram_chat_not_found_hits = 0
 legacy_chat_not_found_hits = 0
 chat_not_found_targets = Counter()
@@ -179,6 +181,10 @@ if gateway_log.exists():
                 mts = ts_re.match(line)
                 if mts:
                     api_rate_limit_unique_minutes.add(mts.group(1)[:16])
+            if "profile" in low and "timed out" in low and "trying next account" in low:
+                llm_profile_failover_hits += 1
+            if "failovererror" in low and "llm request timed out" in low:
+                llm_failover_error_hits += 1
             if "recovery time budget exceeded" in low:
                 delivery_budget_hits += 1
                 if len(delivery_budget_samples) < 3:
@@ -277,6 +283,19 @@ if node_module_missing_hits > 0:
             f"node module missing events {node_module_missing_hits} (openclaw/node_modules/ignore/index.js)"
         )
 
+if llm_profile_failover_hits >= 3:
+    platform_signal_issues.append(
+        f"LLM profile failover {llm_profile_failover_hits}x in window (Anthropic accounts timing out; check API status)"
+    )
+elif llm_profile_failover_hits >= 1:
+    platform_signal_warnings.append(
+        f"LLM profile failover {llm_profile_failover_hits}x in window (warn: Anthropic account slowness)"
+    )
+if llm_failover_error_hits >= 2:
+    platform_signal_issues.append(
+        f"FailoverError (LLM request timed out) {llm_failover_error_hits}x in window"
+    )
+
 # Compute cron duration stats from lastDurationMs in job state
 durations = []
 for j in jobs:
@@ -317,6 +336,8 @@ with open(report, "a") as out:
     out.write(f"- gateway_embedded_api_rate_limit(window): {api_rate_limit_hits}\n")
     out.write(f"- gateway_embedded_api_rate_limit_unique_minutes(window): {api_rate_limit_unique_min_count}\n")
     out.write(f"- node_gateway_etimedout(window): {node_gateway_timeout_hits}\n")
+    out.write(f"- llm_profile_failover(window): {llm_profile_failover_hits}\n")
+    out.write(f"- llm_failover_errors(window): {llm_failover_error_hits}\n")
     out.write(f"- node_module_missing_ignore(window): {node_module_missing_hits}\n")
     out.write(f"- node_module_missing_ignore_recovered_now: {str(node_module_missing_recovered).lower()}\n")
     out.write(f"- gateway_delivery_recovery_budget_exceeded(window_lines): {delivery_budget_hits}\n")
