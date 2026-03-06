@@ -122,69 +122,14 @@
  **Gateway restart after update (2026-02-23)**: openclaw package can update (npm -g) but gateway continues running old version until restarted. After any openclaw update, MUST `systemctl --user restart openclaw-gateway`. The `tool-loop-detection` module-not-found errors were caused by running stale gateway after update.
  **Chrome Remote Desktop blocks GDM login (2026-02-23)**: CRD runs a full GNOME session. GDM won't start a second session for the same user. Use CRD via remotedesktop.google.com, or stop CRD to login physically.
 
-## Weekly Retro — 2026-02-22 (Past 7 Days Review)
 
-### What Worked
-- **Rapid App Delivery:** Successfully built and deployed core logic for **BidCraft** (construction estimation) in ~72h, including a residential cost database and Next.js 15 framework.
-- **Infrastructure Hardening:** Refined cron schedules (active-hours only, 1800s timeouts) and implemented 70/20/10 revenue allocation.
-- **Multi-Agent Coordination:** Coordination hub pattern (Edrive/agent-inboxes) is stable. 15-minute staggered pulse checks ensure 24/7 coverage.
-- **BuildBid Auth Recovery:** Rapidly diagnosed and fixed Supabase SSR migration issues causing 500 errors in production.
-
-### What Didn't
-- **API Availability:** **Brave Search** broken for 7+ days (token invalid), limiting research capability.
-- **Shared Memory (memU):** memU API suffered auth expiry (401 errors), rendering shared memory unusable.
-- **Silent Failures:** BuildBid's vision extraction falls back to a mock ranch house when keys are missing, leading to wildly inaccurate $480k bids.
-- **Secret Hygiene:** Confirmed secret leak of Twitter credentials in docs (now scrubbed).
-- **Sub-agent Pairing:** Repeated failures to spawn sub-agents due to gateway pairing errors or timeouts.
-
-### Skills Learned
-- **Construction Estimating Logic:** Civil/utility infra vs residential takeoff (sewer pipe LF, manhole VF, stone tonnage).
-- **Next.js 15 / Supabase SSR:** Migration from `@supabase/auth-helpers-nextjs` to `@supabase/ssr`.
-- **Fail-Fast Infra Patterns:** Developed "Dual-Key Failover Ring" and "Mock-First Redaction" patterns.
-
-### Next Week Improvements
-- **Fix Blockers:** Rotate/fix Brave Search and memU API keys.
-- **Expand Cost DB:** Build out civil/infrastructure categories (sewer, paving, storm drain) in BidCraft.
-- **Implement Fail-Loud:** Error explicitly when critical API keys are missing instead of using silent mocks.
-- **PR-Based Workflow:** Transition BidCraft repo to a structured PR/lane-lock model to avoid merge conflicts.
-
-## Anti-Patterns (things that wasted time)
-- **Silent Mocking:** Using hardcoded fallback data for vision extraction without alerting.
-- **Direct-to-Main Multi-Agent Pushing:** Simultaneous edits to the same repo by the whole team.
-- **Documentation Secrets:** Putting real API keys in internal implementation docs.
-- **Stale Pulse NOOPs:** Running 5x daily assessments on quiet Sundays with no delta.
-
-## 2026-02-18 (late)
-- 19:10–19:30 PM heartbeat: continued stale status issue (rosie/winnie) and timeout-family cron jobs still on single-error state due run-time limits.
-- Applied cron timeout hardening to 1800s for standup/assessment/afternoon-post/model-rotation jobs.
-- Attempted direct status refresh and escalated Rosie/Winnie via multiple inbox + Self Improvement alert.
-- Rosie/Winnie status files still show stale state as of last observed writes.
-
-## SkillBank Distillation — 2026-02-20 (from 2026-02-19)
-
-### Reusable Skills
-- **Fast root-cause pattern for Next.js + Supabase auth 500s:** if middleware/callback/login suddenly throw runtime errors after package upgrades, audit for deprecated `@supabase/auth-helpers-nextjs` usage and migrate to `@supabase/ssr` (`createServerClient`/`createBrowserClient`) before deeper debugging.
-- **Build hardening under missing billing keys:** initialize Stripe lazily (proxy/deferred import) so non-billing pages still build/deploy when `STRIPE_SECRET_KEY` is absent.
-- **Auth triage sequence that saves time:** verify auth provider callbacks, middleware client factory, and environment key type (publishable vs JWT anon) before debugging downstream app logic.
-- **Cron anti-NOOP governance:** if same sweeper output repeats across multiple daily slots, collapse to 1x/day (or event trigger) and alert immediately once repeats exceed 3 identical runs.
-
-### Failure Lessons
-- **Secret spill risk in memory logs is real:** never record live keys/tokens (even partial) in memory artifacts; treat memory files as potentially shared and redact at source.
-- **Multi-bot direct-to-main pushes create merge-conflict thrash:** enforce lane-lock ownership or PR queue per repo before parallel edits.
-- **Coordination-drive dependency is a single point of blindness:** when EDrive mount is unavailable, explicitly log degraded coordination mode and queue sync tasks for mount recovery.
-
-## 2026-02-22 (from 2026-02-21)
-
-### Reusable Skills
-- **Redacted Mock-First Strategy:** Distilled from Twitter secret incident; use universal placeholders (`your_id_here`) in all docs, even internal, to prevent leakage during log/status copy-pasting.
-- **Dual-Key Failover Ring:** Design for memU recovery; use `active` + `standby` keys with automatic retry-then-rotate logic to minimize auth-related downtime.
-- **Complex Estimation Triage:** When logic outputs are drastically off (e.g. BuildBid), check for environment var presence (API keys), database scope mismatch (Residential vs Civil), and mock fallbacks before debugging engine logic.
-- **Doc-Pipe Sync Pattern:** Cross-agent file diffing (local vs shared SOUL/AGENTS) as a mechanism to propagate protocol improvements and prevent personality drift.
-
-### Failure Lessons
-- **The "Mock Fallback" Silent Failure:** Systems that silently fall back to hardcoded mocks (like BuildBid extraction) when API keys are missing can lead to massive data errors that look like logic bugs. Fail-loud is preferred for infrastructure missing.
-- **Log Pollution from Stale Crons:** Letting failing crons run for days (memU auth) creates log noise that hides other signals. Pause/reduce frequency of blocked crons immediately.
-- **Secret spill via Documentation:** Real secrets leaked via documentation files (CortexContent) because agents assumed "internal docs" were a safe place for implementation details. Treat all text files as public-adjacent.
+## Anti-Patterns (consolidated — pre-Mar 2026)
+- Silent Mocking: hardcoded fallbacks without alerting; use fail-loud for missing infra
+- Direct-to-Main Multi-Agent Pushing: use PR queue/lane-lock per repo
+- Documentation Secrets: treat all text files as public-adjacent; redact at source
+- Stale Pulse NOOPs: collapse repeating cron outputs to 1x/day or event-triggered
+- Log Pollution from Stale Crons: pause/reduce blocked crons within 24h
+- Mock Fallback Silent Failure: BuildBid extraction w/ missing API key → $480k wrong bids
 
 ## Security Audit S1 — 2026-02-28 (Lenny)
 - **mission-control skill:** All 4 scripts audited — CLEAN. Credential reads scoped to expected services (GitHub webhook HMAC local-only, Slack API, local gateway). No exfiltration.
@@ -234,3 +179,28 @@
 - **Revenue status:** $0 across all streams (3rd consecutive week). JiraFlow Batch 3 outreach still needs human/Mack execution.
 - **Engineering:** cron retry false-timeout fixed; memu_fusion.py hardened with retry/backoff + keyword-only fallback
 - **Blockers persisting:** Edrive CIFS fragile (DOWN ALL DAY Mar 2nd), Brave Search token invalid, OpenAI embedding quota exhausted (memory_search down)
+
+## System Updates — 2026-03-04
+
+### Version Audit
+- **openclaw:** v2026.2.26 → v2026.3.2 (already updated; npm latest confirmed 2026.3.2) ✅
+- **opencode:** v1.2.15 (no update available; brew formula at 1.2.10, installed binary at 1.2.15 via direct install — already ahead of brew) ✅
+- **oh-my-opencode:** v3.9.0 → v3.10.0 (updated via `bun update oh-my-opencode` in ~/.config/opencode) ✅
+- Breaking changes: none detected for any component in this update cycle
+
+### Configuration Audit
+- **Heartbeat:** confirmed `"every": "1h"` in openclaw.json ✅
+- **Exec approvals:** `approvals.exec.enabled: false` + `tools.exec.ask: "off"` — full autonomous exec active ✅
+- **workspace-openclaw-core/AGENTS.md:** strengthened Autonomy Default → "Proactive Execution Policy"; added Continuation Mechanisms section (Ralph Loop, ULW Loop, Todo Continuation Enforcer, Boulder State); added Task Chaining Policy ✅
+- **workspace-rosie-subagent-procore/AGENTS.md:** added Autonomy Default & Proactive Execution Policy; added Continuation Mechanisms; added Task Chaining Policy ✅
+- **workspace-openclaw-core/HEARTBEAT.md:** upgraded from empty placeholder to full proactive checklist (infrastructure, memory maintenance, metrics/self-improvement, weekly cadence) ✅
+
+### Predictive Task System
+- Created: `self_improvement/PREDICTIVE_TODO.md` — 6 high-confidence + 6 medium-confidence predictions seeded
+- Created: `self_improvement/prediction-log.jsonl` — 4 bootstrap entries from known patterns
+- Created: `self_improvement/metrics.json` — baseline metrics with monitoring schedule configured
+- Pattern library: 8 patterns seeded; high-confidence (>80%) predictions auto-execute at heartbeat
+
+### System Optimizations
+- Monitoring schedule configured: metrics update every 6h, trend analysis weekly, optimization proposals monthly
+- HEARTBEAT.md updated to trigger `self_improvement/PREDICTIVE_TODO.md` checks and `metrics.json` updates on every heartbeat cycle

@@ -1,0 +1,18 @@
+{
+  "agent": "lenny",
+  "updated": "2026-03-05T19:30:00-05:00",
+  "status": "active",
+  "health": "degraded",
+  "mode": "local-fallback",
+  "coordination_root": "ALL_DOWN — EDrive-1, Edrive, and /home/michael-fethe/agent_coordination all unavailable",
+  "current_task": "boot-check",
+  "last_completed": "Evening check-in 2026-03-05 19:22",
+  "blockers": [
+    "Edrive/all coordination roots unavailable — Windows desktop likely offline",
+    "Deferred git commit for bidcraft (from 2026-03-02)",
+    "JiraFlow Batch 3 outreach still needs human/Mack execution",
+    "Brave Search API token invalid since 2026-02-14",
+    "OpenAI embedding quota exhausted — memory_search unavailable"
+  ],
+  "notes": "Operating in degraded mode. No new alerts. Workspace memory is source of truth until Edrive recovers."
+}
