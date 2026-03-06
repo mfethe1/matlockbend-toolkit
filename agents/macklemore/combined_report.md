@@ -1,4 +1,4 @@
-# Combined Pulse Report — 2026-03-06 07:23
+# Combined Pulse Report — 2026-03-06 08:04
 
 ---
 ## pulse_check
@@ -6,20 +6,11 @@
 ## Disk
 ✅ Root disk at 5%
 ## Memory
-Free pages: 3811
-Memory delta vs last run: -111055 pages
-⚠️  Severe memory drop (>100000 pages since last run)
-### Top Memory Processes
-- 50467 openclaw-gateway  3.7 930832
--   657 /System/Library/  2.0 497136
--  5971 /System/Library/  1.4 350112
-- 50698 /Applications/Go  0.9 226160
-- 50681 /Applications/Go  0.9 237328
--   882 /Library/Privile  0.9 218768
-⚠️  Low free pages (<10000) — memory pressure risk
+Free pages: 215254
+Memory delta vs last run: 211443 pages
 ## Git
-Total uncommitted: 60 (agent-owned: 4)
-ℹ️  60 total changes (mostly non-agent files, likely Mike's WIP)
+Total uncommitted: 9 (agent-owned: 4)
+✅ Git clean enough
 ## EDrive
 ✅ EDrive mounted
 ## Railway
@@ -35,15 +26,15 @@ Total uncommitted: 60 (agent-owned: 4)
 
 ## Summary
 - parser_mode: jobs.json
-- jobs_enabled: 36
+- jobs_enabled: 38
 - jobs_running_now: 1
 - jobs_with_issues: 0
 - jobs_with_invalid_model_refs: 0
 - model_autofixes_applied: 0
 - delivery_target_autofixes_applied: 0
-- avg_last_duration_ms: 131668
-- p95_last_duration_ms: 290586
-- slow_jobs_over_60s: 16
+- avg_last_duration_ms: 129802
+- p95_last_duration_ms: 325076
+- slow_jobs_over_60s: 17
 - max_slow_job_ms: 1200033
 - log_window_minutes: 180
 - gateway_embeddings_quota_errors(window): 0
@@ -54,21 +45,25 @@ Total uncommitted: 60 (agent-owned: 4)
 - node_module_missing_ignore_recovered_now: false
 - gateway_delivery_recovery_budget_exceeded(window_lines): 0
 - gateway_delivery_recovery_budget_exceeded(window_unique_runs): 0
-- gateway_telegram_chat_not_found(window): 0
+- gateway_telegram_chat_not_found(window): 2
 - gateway_telegram_chat_not_found_legacy_alias(window): 0
 - platform_signal_issues: 0
-- platform_signal_warnings: 0
-✅ No cron failures/stale jobs detected
+- platform_signal_warnings: 1
+## Top chat_not_found targets
+- -1005176175603: 1
+🟡 Cron jobs healthy, but platform is degraded (warning-level signals)
+## Platform Signals (Warnings)
+- ⚠️ telegram chat_not_found 2 times (warn >= 1)
 
 ---
 ## memu_health_check
 
 ## Endpoint
 - Base: https://api-production-86f5.up.railway.app/api/v1/memu
-✅ Health endpoint OK (http=200, latency=128ms)
-- Latency samples(ms): 128 146 139 118 118
-- p95 latency(ms): 146
-✅ memU latency within target (<250ms median+p95): median=128ms, p95=146ms
+✅ Health endpoint OK (http=200, latency=151ms)
+- Latency samples(ms): 161 118 147 151 195
+- p95 latency(ms): 195
+✅ memU latency within target (<250ms median+p95): median=151ms, p95=195ms
 ## Auth Contract
 ✅ Search endpoint enforces auth (http=401)
 ✅ Search-text endpoint enforces auth (http=401)
@@ -80,7 +75,7 @@ Total uncommitted: 60 (agent-owned: 4)
 ## memory_audit
 
 ## Summary
-- files_scanned: 114
+- files_scanned: 116
 - expired_tags: 0
 - expiring_soon(<=3d): 0
 - invalid_expires_tags: 0
@@ -109,8 +104,7 @@ Total uncommitted: 60 (agent-owned: 4)
 ---
 ## cron_retry_autofix
 
-- ℹ️ Skipped non-network error for 'Macklemore Hourly Self-Improvement': None
-- ℹ️ Skipped non-network error for 'Daily Innovation Scout Council': None
+- ℹ️ Skipped non-network error for 'Lenny Fumemory Sync Run': ⚠️ ✉️ Message failed
 - ℹ️ Skipped non-network error for 'memU sleep-time consolidation': None
 - ℹ️ Skipped non-network error for 'Customer Feedback Cycle — All Projects (Wed 2 PM)': ⚠️ ✉️ Message failed
 
