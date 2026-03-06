@@ -1,4 +1,4 @@
-# Combined Pulse Report — 2026-03-06 14:04
+# Combined Pulse Report — 2026-03-06 15:04
 
 ---
 ## pulse_check
@@ -6,11 +6,20 @@
 ## Disk
 ✅ Root disk at 5%
 ## Memory
-Free pages: 160543
-Memory delta vs last run: 92800 pages
+Free pages: 4750
+Memory delta vs last run: -155793 pages
+⚠️  Severe memory drop (>100000 pages since last run)
+### Top Memory Processes
+- 92633 openclaw-gateway  7.1 1790400
+-   657 /System/Library/  2.3 568176
+-  5971 /System/Library/  1.5 370816
+-   559 /System/Library/  1.4 359408
+-   770 /System/Library/  0.9 215600
+-   683 /System/Library/  0.9 231344
+⚠️  Low free pages (<10000) — memory pressure risk
 ## Git
-Total uncommitted: 16 (agent-owned: 5)
-✅ Git clean enough
+Total uncommitted: 10 (agent-owned: 6)
+⚠️  6 agent-owned files uncommitted — auto-commit candidate
 ## EDrive
 ✅ EDrive mounted
 ## Railway
@@ -32,44 +41,39 @@ Total uncommitted: 16 (agent-owned: 5)
 - jobs_with_invalid_model_refs: 0
 - model_autofixes_applied: 0
 - delivery_target_autofixes_applied: 0
-- avg_last_duration_ms: 115203
+- avg_last_duration_ms: 112345
 - p95_last_duration_ms: 280333
-- slow_jobs_over_60s: 15
+- slow_jobs_over_60s: 14
 - max_slow_job_ms: 1200033
 - log_window_minutes: 180
 - gateway_embeddings_quota_errors(window): 0
-- gateway_embedded_api_rate_limit(window): 681
-- gateway_embedded_api_rate_limit_unique_minutes(window): 69
+- gateway_embedded_api_rate_limit(window): 356
+- gateway_embedded_api_rate_limit_unique_minutes(window): 41
 - node_gateway_etimedout(window): 0
 - node_module_missing_ignore(window): 0
 - node_module_missing_ignore_recovered_now: false
 - gateway_delivery_recovery_budget_exceeded(window_lines): 0
 - gateway_delivery_recovery_budget_exceeded(window_unique_runs): 0
-- gateway_telegram_chat_not_found(window): 4
+- gateway_telegram_chat_not_found(window): 0
 - gateway_telegram_chat_not_found_legacy_alias(window): 0
-- platform_signal_issues: 1
+- platform_signal_issues: 0
 - platform_signal_warnings: 1
-## Top chat_not_found targets
-- -1005176175603: 2
-🛑 Cron jobs healthy, but platform signals show hard failures
-## Platform Signals Requiring Attention
-- ⚠️ embedded API rate-limit sustained 69 unique minutes (> 50); total lines=681
+🟡 Cron jobs healthy, but platform is degraded (warning-level signals)
 ## Platform Signals (Warnings)
-- ⚠️ telegram chat_not_found 4 times (warn >= 1)
+- ⚠️ embedded API rate-limit sustained 41 unique minutes (warn >= 10); total lines=356
 
 ## Auto-Remediation
-- ✅ Ran `openclaw gateway restart` for embedded API rate-limit sustained (signal=69)
-- Output: Restarted LaunchAgent: gui/501/ai.openclaw.gateway
+- ℹ️ Skipped gateway restart for embedded API rate-limit sustained (cooldown active, 3596s elapsed < 3600s, signal=41)
 
 ---
 ## memu_health_check
 
 ## Endpoint
 - Base: https://api-production-86f5.up.railway.app/api/v1/memu
-✅ Health endpoint OK (http=200, latency=140ms)
-- Latency samples(ms): 293 126 124 193 140
-- p95 latency(ms): 293
-ℹ️  Isolated tail-latency spike (median=140ms, p95=293ms, samples>=250ms=1/5); not paging
+✅ Health endpoint OK (http=200, latency=127ms)
+- Latency samples(ms): 122 127 130 123 145
+- p95 latency(ms): 145
+✅ memU latency within target (<250ms median+p95): median=127ms, p95=145ms
 ## Auth Contract
 ✅ Search endpoint enforces auth (http=401)
 ✅ Search-text endpoint enforces auth (http=401)
@@ -81,7 +85,7 @@ Total uncommitted: 16 (agent-owned: 5)
 ## memory_audit
 
 ## Summary
-- files_scanned: 125
+- files_scanned: 127
 - expired_tags: 0
 - expiring_soon(<=3d): 0
 - invalid_expires_tags: 0
@@ -110,7 +114,6 @@ Total uncommitted: 16 (agent-owned: 5)
 ---
 ## cron_retry_autofix
 
-- ℹ️ Skipped non-network error for 'Winnie Hourly Self-Improvement': ⚠️ ✍️ Write: `to /Volumes/Edrive/Projects/agent-coordination/status/winnie.json (630 chars)` failed
 - ℹ️ Skipped non-network error for 'memU sleep-time consolidation': None
 - ℹ️ Skipped non-network error for 'Customer Feedback Cycle — All Projects (Wed 2 PM)': ⚠️ ✉️ Message failed
 

@@ -1,12 +1,24 @@
 {
   "agent": "lenny",
-  "status": "active",
-  "last_run": "NATS-001/FAL-001/OPA-001",
-  "updated_at": "2026-03-06T13:51:00-05:00",
-  "nats_001": "VERIFIED - server up, AGENT_EVENTS stream healthy (9 msgs), pub/sub operational",
-  "fal_001": "DEGRADED_MODE - Edrive + local agent_coordination both unavailable. Other agents: no status files found (stale). Lenny workspace fallback: operational.",
-  "opa_001": "POLICY_VERIFIED - jetstream_authz.rego 4/4 tests pass (own-lane-pub, cross-lane-deny, admin-allow, anon-purge-deny)",
-  "edrive": "unavailable - degraded mode",
-  "nats_connection_note": "smoke.py empty-response issue from 12:50 was stdin-format bug in OPA eval command - not a NATS issue. NATS pub/sub confirmed working.",
-  "blockers": "none"
+  "last_updated": "2026-03-06T14:50:00-05:00",
+  "status": "operational-degraded",
+  "current_tasks": ["NATS-001", "FAL-001", "OPA-001"],
+  "edrive": "all-tiers-down",
+  "workspace": "degraded-mode-operational",
+  "nats_jetstream": {
+    "status": "stable",
+    "version": "2.12.4",
+    "stream": "AGENT_EVENTS",
+    "messages": 11,
+    "subjects": 7,
+    "lost": 0
+  },
+  "opa": {
+    "version": "1.14.0",
+    "engine": "OPA",
+    "test_suite": "PASS",
+    "policies": 8,
+    "integration_status": "ready-to-wire"
+  },
+  "next_action": "OPA-001 enforcement integration"
 }
