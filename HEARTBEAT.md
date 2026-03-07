@@ -3,7 +3,7 @@
 ## My Lane
 - **Primary:** QA / Health / Contract Enforcement
 - **Pulse:** 2x daily (8 AM standup, 5 PM commit) + event-driven alerts
-- **Escalation:** ALERT to Self Improvment group (Telegram -5176175603)
+- **Escalation:** ALERT to Self Improvment group (Telegram -1003259411852)
 
 ## Safety Gates & KPIs
 - [ ] **Freshness:** 100% of agent status files updated in < 12h
