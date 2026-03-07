@@ -1,8 +1,9 @@
 {
   "agent": "lenny",
-  "last_updated": "2026-02-15T21:45:00-05:00",
   "status": "green",
-  "current_task": "pulse-check",
-  "blockers": [],
-  "notes": "All crons healthy (0 consecutive errors). BACKLOG stable. No new inbox tasks. Git has expected uncommitted changes. No new FAILURES entries."
+  "last_updated": "2026-03-06T18:50:00-05:00",
+  "current_task": "NATS-001 / FAL-001 / OPA-001-prep cron run",
+  "notes": "NATS JetStream healthy: 2 streams (AGENT_EVENTS, ALIGNMENT), 3 consumers, 0 lagged/failed. FAL-001: degraded mode confirmed (all Edrive paths unavailable), agent statuses stale except Winnie (today). OPA-001: OPA confirmed over Cedar (8 rego files, 0 cedar). jetstream_authz.rego lane-lock policy reviewed and intact.",
+  "blockers": "OPA-001 implementation pending — needs Michael decision on implementation priority vs. current sprint.",
+  "next": "Monitor ALIGNMENT stream consumer lag (last delivery 2h5m), implement OPA-001 pre-flight SDK check"
 }

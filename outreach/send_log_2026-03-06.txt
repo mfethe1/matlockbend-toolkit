@@ -7,3 +7,23 @@
 2026-03-06T09:00:00Z / channel=email / recipient=info@fueled.com / status=SENT / type=new_outreach
 2026-03-06T09:00:00Z / channel=email / recipient=sales@txidigital.com / status=SENT / type=new_outreach
 2026-03-06T09:00:00Z / channel=email / recipient=contact@metalab.com / status=SENT / type=new_outreach
+2026-03-07T00:31:02Z / channel=email / recipient=jeff.kavlick@morelandconnect.com / status=ERROR / company=MorelandConnect / type=followup
+2026-03-07T00:31:02Z / channel=email / recipient=contact@markmurphy.io / status=ERROR / company=MorelandConnect / type=followup
+2026-03-07T00:31:02Z / channel=email / recipient=hello@kingsmendv.com / status=ERROR / company=Kingsmen Digital Ventures / type=followup
+2026-03-07T00:31:02Z / channel=email / recipient=iot@clearobject.com / status=ERROR / company=ClearObject / type=followup
+2026-03-07T00:31:02Z / channel=email / recipient=solutions@appfire.com / status=ERROR / company=Appfire / type=followup
+2026-03-07T00:31:19Z / channel=email / recipient=jeff.kavlick@morelandconnect.com / status=ERROR / company=MorelandConnect / type=followup
+2026-03-07T00:31:19Z / channel=email / recipient=contact@markmurphy.io / status=ERROR / company=MorelandConnect / type=followup
+2026-03-07T00:31:19Z / channel=email / recipient=hello@kingsmendv.com / status=ERROR / company=Kingsmen Digital Ventures / type=followup
+2026-03-07T00:31:19Z / channel=email / recipient=iot@clearobject.com / status=ERROR / company=ClearObject / type=followup
+2026-03-07T00:31:19Z / channel=email / recipient=solutions@appfire.com / status=ERROR / company=Appfire / type=followup
+2026-03-07T00:32:26Z / channel=email / recipient=jeff.kavlick@morelandconnect.com / status=ERROR / company=MorelandConnect / type=followup
+2026-03-07T00:32:27Z / channel=email / recipient=contact@markmurphy.io / status=ERROR / company=MorelandConnect / type=followup
+2026-03-07T00:32:28Z / channel=email / recipient=hello@kingsmendv.com / status=ERROR / company=Kingsmen Digital Ventures / type=followup
+2026-03-07T00:32:29Z / channel=email / recipient=iot@clearobject.com / status=ERROR / company=ClearObject / type=followup
+2026-03-07T00:32:29Z / channel=email / recipient=solutions@appfire.com / status=ERROR / company=Appfire / type=followup
+2026-03-07T00:32:49Z / channel=email / recipient=jeff.kavlick@morelandconnect.com / status=SENT / company=MorelandConnect / type=followup
+2026-03-07T00:32:50Z / channel=email / recipient=contact@markmurphy.io / status=SENT / company=MorelandConnect / type=followup
+2026-03-07T00:32:52Z / channel=email / recipient=hello@kingsmendv.com / status=SENT / company=Kingsmen Digital Ventures / type=followup
+2026-03-07T00:32:55Z / channel=email / recipient=iot@clearobject.com / status=SENT / company=ClearObject / type=followup
+2026-03-07T00:32:57Z / channel=email / recipient=solutions@appfire.com / status=SENT / company=Appfire / type=followup

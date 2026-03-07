@@ -46,17 +46,19 @@ def send_followup(recipient: str, company: str, dry_run: bool) -> dict:
     body = build_body(company)
     if dry_run:
         return {"status": "DRY_RUN", "recipient": recipient, "subject": subject}
-    # Build temp message file
-    msg_path = pathlib.Path("/tmp/followup_msg.txt")
-    msg_path.write_text(body)
     try:
+        # Build RFC-822 raw message; pipe via stdin (passing as arg causes himalaya crash)
+        raw_msg = (
+            f"From: {FROM_EMAIL}\r\n"
+            f"To: {recipient}\r\n"
+            f"Subject: {subject}\r\n"
+            f"Content-Type: text/plain; charset=utf-8\r\n"
+            f"\r\n"
+            f"{body}"
+        )
         result = subprocess.run(
-            ["himalaya", "-a", FROM_ACCOUNT, "message", "send",
-             "--subject", subject,
-             "--from", FROM_EMAIL,
-             "--to", recipient,
-             msg_path.as_posix()],
-            capture_output=True, text=True, timeout=30
+            ["himalaya", "message", "send", "-a", FROM_ACCOUNT],
+            input=raw_msg, capture_output=True, text=True, timeout=30
         )
         if result.returncode == 0:
             return {"status": "SENT", "recipient": recipient}

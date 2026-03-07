@@ -1,10 +1,19 @@
 {
   "agent": "lenny",
   "status": "active",
-  "updated_at": "2026-03-06T17:54:00-05:00",
-  "last_task": "Evening Commit (17:54)",
-  "nats_001": "PASS — JetStream OK",
-  "fal_001": "DEGRADED_MODE — Edrive unavailable",
-  "opa_001": "PREP_COMPLETE",
-  "notes": "Evening commit completed. Workspace changes pushed."
+  "updated_at": "2026-03-06T19:50:00-05:00",
+  "current_tasks": ["NATS-001", "FAL-001", "OPA-001-prep"],
+  "last_run": {
+    "NATS-001": "PASS — JetStream OK, 2 streams healthy (AGENT_EVENTS:15msgs, ALIGNMENT:21msgs), 3 consumers, no lag",
+    "FAL-001": "DEGRADED — All Edrive paths offline, workspace fallback operational, 3 agents stale (mac/rosie/winnie)",
+    "OPA-001": "READY — OPA v1.14.0 installed, jetstream_authz.rego functional, lane_lock.rego has deny rules, gaps: no SDK pre-flight wiring"
+  },
+  "degraded_mode": true,
+  "degraded_reason": "EDrive-1 + Edrive + local mirror all OFFLINE",
+  "alerts_needed": ["macklemore stale ~70h", "winnie stale ~57h", "rosie.json no timestamp"],
+  "next_steps": [
+    "Wire OPA pre-flight check into agent publish SDK",
+    "Alert Macklemore/Rosie/Winnie stale status",
+    "Queue Edrive sync on mount recovery"
+  ]
 }
