@@ -1,9 +1,9 @@
-# Combined Pulse Report — 2026-03-07 15:04
+# Combined Pulse Report — 2026-03-07 16:04
 
 ---
 ## check_oauth_health
 
-  "checked_at": "2026-03-07T20:04:52.522071Z",
+  "checked_at": "2026-03-07T21:04:57.912099Z",
   "alerts": [
     {
       "provider": "openai-codex",
@@ -18,11 +18,11 @@
 ## Disk
 ✅ Root disk at 5%
 ## Memory
-Free pages: 212011
-Memory delta vs last run: -1080 pages
+Free pages: 189172
+Memory delta vs last run: -22839 pages
 ## Git
-Total uncommitted: 9 (agent-owned: 5)
-✅ Git clean enough
+Total uncommitted: 11 (agent-owned: 7)
+⚠️  7 agent-owned files uncommitted — auto-commit candidate
 ## EDrive
 ✅ EDrive mounted
 ## Railway
@@ -44,21 +44,21 @@ Total uncommitted: 9 (agent-owned: 5)
 - jobs_with_invalid_model_refs: 0
 - model_autofixes_applied: 0
 - delivery_target_autofixes_applied: 0
-- avg_last_duration_ms: 90738
-- p95_last_duration_ms: 257886
-- slow_jobs_over_60s: 15
-- max_slow_job_ms: 588937
+- avg_last_duration_ms: 108804
+- p95_last_duration_ms: 588937
+- slow_jobs_over_60s: 17
+- max_slow_job_ms: 599583
 ## Slow Job Breakdown (>60s, top 10)
+- 599s  Macklemore Hourly Self-Improvement
 - 588s  rareagent.work Content Refresh (Every 3 Days)
 - 257s  Rosie: AI News Scraper (2x daily) → rareagent.work
 - 248s  Customer Feedback Cycle — All Projects (Wed 2 PM)
 - 242s  Daily Agent Research & Consensus (Firecrawl)
-- 175s  Lenny Fumemory Sync Run
+- 160s  Lenny Fumemory Sync Run
 - 155s  BB Review Day 1 — Trade/Construction Expert (Monday)
 - 145s  BB Review Day 3 — UX/Design Review (Wednesday)
 - 134s  48h Doc Comparison & Drift Report
 - 111s  logging:nightly-ingest
-- 108s  fumemory log ingest (nightly)
 - log_window_minutes: 180
 - gateway_embeddings_quota_errors(window): 0
 - gateway_embedded_api_rate_limit(window): 0
@@ -81,11 +81,11 @@ Total uncommitted: 9 (agent-owned: 5)
 
 ## Endpoint
 - Base: https://api-production-86f5.up.railway.app/api/v1/memu
-✅ Health endpoint OK (http=200, latency=141ms)
-- Latency samples(ms): 154 141 128 132 640
-- p95 latency(ms): 640
-- Warmup applied: yes (prewarm samples(ms): 625 599 143 130 645)
-⚠️  High memU latency spike (median=141ms, p95=640ms)
+✅ Health endpoint OK (http=200, latency=132ms)
+- Latency samples(ms): 131 127 139 132 148
+- p95 latency(ms): 148
+- Warmup applied: yes (prewarm samples(ms): 156 626 133 132 141)
+✅ memU latency within target (<250ms median+p95): median=132ms, p95=148ms
 ## Auth Contract
 ✅ Search endpoint enforces auth (http=401)
 ✅ Search-text endpoint enforces auth (http=401)
@@ -97,7 +97,7 @@ Total uncommitted: 9 (agent-owned: 5)
 ## memory_audit
 
 ## Summary
-- files_scanned: 170
+- files_scanned: 172
 - expired_tags: 0
 - expiring_soon(<=3d): 0
 - invalid_expires_tags: 0
@@ -126,6 +126,7 @@ Total uncommitted: 9 (agent-owned: 5)
 ---
 ## cron_retry_autofix
 
+- ℹ️ Skipped non-network error for 'Winnie Hourly Self-Improvement': ⚠️ ✉️ Message failed
 
 ✅ No retryable failed jobs found.
 
