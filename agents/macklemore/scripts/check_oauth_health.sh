@@ -105,17 +105,14 @@ if alerts:
 
 if [ -n "$ALERTS" ] && [ "$LAST_ALERT" != "$TODAY" ]; then
     echo "$TODAY" > "$ALERT_FLAG"
-    # Use openclaw message tool via a temp script to send Telegram alert
-    node -e "
-const { execSync } = require('child_process');
-const msg = \`$ALERTS\`;
-// Write to a file for the agent to pick up
-const fs = require('fs');
-fs.writeFileSync('/Users/mfethe/openclaw-shared/workspace/agents/macklemore/oauth_pending_alert.txt', msg);
-" 2>/dev/null
-    echo "⚠️  ALERT QUEUED: $ALERTS"
+    # Send via openclaw message CLI (direct, not dead-letter file)
+    openclaw message send --channel telegram --target "7991290678" --message "$ALERTS" 2>/dev/null \
+        && echo "✅ OAuth alert sent via Telegram" \
+        || { echo "⚠️  Telegram send failed — writing fallback file"; echo "$ALERTS" > /Users/mfethe/openclaw-shared/workspace/agents/macklemore/oauth_pending_alert.txt; }
 else
     echo "✅ OAuth alert dedup — already sent today or no alerts"
+    # Clean up any stale pending alert file
+    rm -f /Users/mfethe/openclaw-shared/workspace/agents/macklemore/oauth_pending_alert.txt
 fi
 
 cat "$FLAG_FILE"
