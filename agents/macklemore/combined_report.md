@@ -1,9 +1,9 @@
-# Combined Pulse Report — 2026-03-07 05:04
+# Combined Pulse Report — 2026-03-07 06:04
 
 ---
 ## check_oauth_health
 
-  "checked_at": "2026-03-07T10:04:50.704455Z",
+  "checked_at": "2026-03-07T11:04:50.145003Z",
   "alerts": [
     {
       "provider": "openai-codex",
@@ -18,10 +18,10 @@
 ## Disk
 ✅ Root disk at 5%
 ## Memory
-Free pages: 212041
-Memory delta vs last run: 196840 pages
+Free pages: 125886
+Memory delta vs last run: -86155 pages
 ## Git
-Total uncommitted: 10 (agent-owned: 5)
+Total uncommitted: 11 (agent-owned: 5)
 ✅ Git clean enough
 ## EDrive
 ✅ EDrive mounted
@@ -44,46 +44,43 @@ Total uncommitted: 10 (agent-owned: 5)
 - jobs_with_invalid_model_refs: 0
 - model_autofixes_applied: 0
 - delivery_target_autofixes_applied: 0
-- avg_last_duration_ms: 75784
+- avg_last_duration_ms: 76819
 - p95_last_duration_ms: 248432
-- slow_jobs_over_60s: 15
+- slow_jobs_over_60s: 16
 - max_slow_job_ms: 280333
 - log_window_minutes: 180
 - gateway_embeddings_quota_errors(window): 0
-- gateway_embedded_api_rate_limit(window): 338
-- gateway_embedded_api_rate_limit_unique_minutes(window): 37
+- gateway_embedded_api_rate_limit(window): 138
+- gateway_embedded_api_rate_limit_unique_minutes(window): 16
 - node_gateway_etimedout(window): 0
-- llm_profile_failover(window): 2
-- llm_failover_errors(window): 2
+- llm_profile_failover(window): 0
+- llm_failover_errors(window): 0
 - node_module_missing_ignore(window): 0
 - node_module_missing_ignore_recovered_now: false
 - gateway_delivery_recovery_budget_exceeded(window_lines): 0
 - gateway_delivery_recovery_budget_exceeded(window_unique_runs): 0
 - gateway_telegram_chat_not_found(window): 0
 - gateway_telegram_chat_not_found_legacy_alias(window): 0
-- platform_signal_issues: 2
-- platform_signal_warnings: 2
+- platform_signal_issues: 1
+- platform_signal_warnings: 1
 🛑 Cron jobs healthy, but platform signals show hard failures
 ## Platform Signals Requiring Attention
-- ⚠️ FailoverError (LLM request timed out) 2x in window
-- ⚠️ OAuth token refresh FAILED for openai-codex (102x in window) — re-auth required
+- ⚠️ OAuth token refresh FAILED for openai-codex (42x in window) — re-auth required
 ## Platform Signals (Warnings)
-- ⚠️ embedded API rate-limit sustained 37 unique minutes (warn >= 10); total lines=338
-- ⚠️ LLM profile failover 2x in window (warn: Anthropic account slowness)
+- ⚠️ embedded API rate-limit sustained 16 unique minutes (warn >= 10); total lines=138
 
 ## Auto-Remediation
-- ✅ Ran `openclaw gateway restart` for embedded API rate-limit sustained (signal=37)
-- Output: Restarted LaunchAgent: gui/501/ai.openclaw.gateway
+- ℹ️ Skipped gateway restart for embedded API rate-limit sustained (cooldown active, 3599s elapsed < 3600s, signal=16)
 
 ---
 ## memu_health_check
 
 ## Endpoint
 - Base: https://api-production-86f5.up.railway.app/api/v1/memu
-✅ Health endpoint OK (http=200, latency=136ms)
-- Latency samples(ms): 128 134 143 137 136
-- p95 latency(ms): 143
-✅ memU latency within target (<250ms median+p95): median=136ms, p95=143ms
+✅ Health endpoint OK (http=200, latency=131ms)
+- Latency samples(ms): 149 129 137 131 127
+- p95 latency(ms): 149
+✅ memU latency within target (<250ms median+p95): median=131ms, p95=149ms
 ## Auth Contract
 ✅ Search endpoint enforces auth (http=401)
 ✅ Search-text endpoint enforces auth (http=401)
@@ -95,7 +92,7 @@ Total uncommitted: 10 (agent-owned: 5)
 ## memory_audit
 
 ## Summary
-- files_scanned: 152
+- files_scanned: 153
 - expired_tags: 0
 - expiring_soon(<=3d): 0
 - invalid_expires_tags: 0
