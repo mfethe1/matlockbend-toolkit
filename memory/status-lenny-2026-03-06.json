@@ -1,35 +1,29 @@
 {
   "agent": "lenny",
-  "last_updated": "2026-03-06T20:20:00Z",
+  "updated": "2026-03-06T18:20:00",
   "status": "operational-degraded",
-  "current_tasks": ["NATS-001", "FAL-001", "OPA-001"],
-  "edrive": "all-tiers-down",
-  "workspace": "degraded-mode-operational",
-  "nats_jetstream": {
-    "status": "stable",
-    "version": "2.12.4",
-    "pid": 59152,
-    "stream": "AGENT_EVENTS",
-    "messages": 12,
-    "subjects": 7,
-    "last_pub": "2026-03-06T20:20:29Z",
-    "errors": 0
+  "mode": "degraded",
+  "nats_stream": {
+    "state": "healthy",
+    "messages": 14,
+    "last_seq": 14,
+    "subjects": 7
   },
-  "opa": {
-    "version": "1.14.0",
+  "fal001": {
+    "edrive_1": "UNAVAILABLE",
+    "edrive_2": "UNAVAILABLE",
+    "local_mirror": "UNAVAILABLE",
+    "lenny_workspace": "OPERATIONAL"
+  },
+  "opa001": {
     "engine": "OPA",
-    "test_suite": "4/4 PASS",
-    "policies": 3,
-    "policy_file": "fumemory/memu/jetstream_authz.rego",
-    "integration_status": "ready-to-wire",
-    "blocker": "integration-point-decision-pending"
+    "rego_file": "opa-policies/jetstream_authz.rego",
+    "tests_passing": 4,
+    "finding": "no purge/admin rule — gap for OPA-001 implementation",
+    "prior_false_positive": "1350 run incorrectly claimed admin-purge allow=true"
   },
-  "fal_status": {
-    "edrive_1": "down",
-    "edrive_2": "down",
-    "local_coord": "down",
-    "degraded_workspace": "operational",
-    "other_agents": "stale-inaccessible"
-  },
-  "next_action": "OPA-001 enforcement wiring (awaiting integration point decision)"
+  "open_decisions": [
+    "OPA-001 integration point: sidecar vs inline SDK",
+    "Add purge/admin rule to jetstream_authz.rego"
+  ]
 }
