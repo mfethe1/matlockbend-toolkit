@@ -1,13 +1,13 @@
-# Combined Pulse Report — 2026-03-07 09:10
+# Combined Pulse Report — 2026-03-07 10:04
 
 ---
 ## check_oauth_health
 
-  "checked_at": "2026-03-07T14:10:12.576468Z",
+  "checked_at": "2026-03-07T15:04:50.672226Z",
   "alerts": [
     {
       "provider": "openai-codex",
-      "failure_count": 26,
+      "failure_count": 24,
       "action": "re-auth required"
     }
   ]
@@ -18,10 +18,10 @@
 ## Disk
 ✅ Root disk at 5%
 ## Memory
-Free pages: 45411
-Memory delta vs last run: 17532 pages
+Free pages: 72089
+Memory delta vs last run: 26678 pages
 ## Git
-Total uncommitted: 16 (agent-owned: 5)
+Total uncommitted: 23 (agent-owned: 5)
 ✅ Git clean enough
 ## EDrive
 ✅ EDrive mounted
@@ -39,12 +39,12 @@ Total uncommitted: 16 (agent-owned: 5)
 ## Summary
 - parser_mode: jobs.json
 - jobs_enabled: 38
-- jobs_running_now: 3
+- jobs_running_now: 1
 - jobs_with_issues: 0
 - jobs_with_invalid_model_refs: 0
 - model_autofixes_applied: 0
 - delivery_target_autofixes_applied: 0
-- avg_last_duration_ms: 102839
+- avg_last_duration_ms: 99977
 - p95_last_duration_ms: 382376
 - slow_jobs_over_60s: 17
 - max_slow_job_ms: 588937
@@ -74,10 +74,10 @@ Total uncommitted: 16 (agent-owned: 5)
 
 ## Endpoint
 - Base: https://api-production-86f5.up.railway.app/api/v1/memu
-✅ Health endpoint OK (http=200, latency=138ms)
-- Latency samples(ms): 149 128 138 129 138
-- p95 latency(ms): 149
-✅ memU latency within target (<250ms median+p95): median=138ms, p95=149ms
+✅ Health endpoint OK (http=200, latency=151ms)
+- Latency samples(ms): 151 151 144 143 168
+- p95 latency(ms): 168
+✅ memU latency within target (<250ms median+p95): median=151ms, p95=168ms
 ## Auth Contract
 ✅ Search endpoint enforces auth (http=401)
 ✅ Search-text endpoint enforces auth (http=401)
@@ -89,7 +89,7 @@ Total uncommitted: 16 (agent-owned: 5)
 ## memory_audit
 
 ## Summary
-- files_scanned: 159
+- files_scanned: 161
 - expired_tags: 0
 - expiring_soon(<=3d): 0
 - invalid_expires_tags: 0
