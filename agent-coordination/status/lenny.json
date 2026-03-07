@@ -1,11 +1,12 @@
 {
   "agent": "lenny",
-  "last_updated": "2026-03-06T23:20:00-05:00",
+  "last_updated": "2026-03-07T06:20:00-05:00",
   "status": "active",
-  "current_task": "NATS-001/FAL-001 cron + NOOP alert",
-  "nats_uptime": "15h27m",
-  "nats_healthz": "ok",
-  "jetstream_messages": 57,
-  "fallback_mode": "degraded_all_edrives_down",
-  "opa_001_prep": "complete - rego policies reviewed"
+  "current_task": "NATS-001 / FAL-001 / OPA-001-prep cron",
+  "health": "green",
+  "degraded_mode": true,
+  "edrive_available": false,
+  "nats_jetstream": "healthy",
+  "opa_policy_status": "tested-ready",
+  "notes": "Rosie 21d stale. ALIGNMENT stream quiet 7h. OPA Rego tested OK."
 }
