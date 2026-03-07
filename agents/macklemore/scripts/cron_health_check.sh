@@ -350,6 +350,21 @@ with open(report, "a") as out:
     out.write(f"- p95_last_duration_ms: {p95_dur if p95_dur is not None else 'null'}\n")
     out.write(f"- slow_jobs_over_60s: {slow_count if slow_count is not None else 'null'}\n")
     out.write(f"- max_slow_job_ms: {max_slow if max_slow is not None else 'null'}\n")
+
+# Build slow job breakdown list (top 10 by duration, >60s)
+slow_jobs_detail = []
+for j in jobs:
+    st = j.get("state", {}) or {}
+    dur = st.get("lastDurationMs")
+    if dur is not None and isinstance(dur, (int, float)) and dur > 60000:
+        slow_jobs_detail.append((int(dur), j.get("name", j.get("id", "unknown"))))
+slow_jobs_detail.sort(reverse=True)
+
+with open(report, "a") as out:
+    if slow_jobs_detail:
+        out.write("## Slow Job Breakdown (>60s, top 10)\n")
+        for dur_ms, name in slow_jobs_detail[:10]:
+            out.write(f"- {dur_ms // 1000}s  {name}\n")
     out.write(f"- log_window_minutes: {log_window_minutes}\n")
     out.write(f"- gateway_embeddings_quota_errors(window): {mem_quota_hits}\n")
     out.write(f"- gateway_embedded_api_rate_limit(window): {api_rate_limit_hits}\n")
