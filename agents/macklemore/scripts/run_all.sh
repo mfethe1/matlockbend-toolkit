@@ -79,6 +79,7 @@ PY
   echo "" >> "$REPORT"
 }
 
+run_script "agents/macklemore/scripts/check_oauth_health.sh" "agents/macklemore/oauth_alerts.json"
 run_script "agents/macklemore/scripts/pulse_check.sh" "agents/macklemore/pulse_report.md"
 run_script "agents/macklemore/scripts/cron_health_check.sh" "agents/macklemore/cron_health_report.md"
 run_script "agents/macklemore/scripts/memu_health_check.sh" "agents/macklemore/memu_health_report.md"
