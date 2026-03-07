@@ -1,14 +1,27 @@
-# Combined Pulse Report — 2026-03-07 16:04
+# Combined Pulse Report — 2026-03-07 17:04
 
 ---
 ## check_oauth_health
 
-  "checked_at": "2026-03-07T21:04:57.912099Z",
+  "checked_at": "2026-03-07T22:04:51.601968+00:00",
   "alerts": [
     {
       "provider": "openai-codex",
-      "failure_count": 20,
-      "action": "re-auth required"
+      "source": "token_expiry",
+      "action": "re-auth required",
+      "detail": "EXPIRED 5d ago"
+    },
+    {
+      "provider": "google-antigravity",
+      "source": "token_expiry",
+      "action": "re-auth required",
+      "detail": "EXPIRED 14d ago"
+    },
+    {
+      "provider": "google-gemini-cli",
+      "source": "token_expiry",
+      "action": "re-auth required",
+      "detail": "EXPIRED 14d ago"
     }
   ]
 }
@@ -18,11 +31,11 @@
 ## Disk
 ✅ Root disk at 5%
 ## Memory
-Free pages: 189172
-Memory delta vs last run: -22839 pages
+Free pages: 187062
+Memory delta vs last run: -2110 pages
 ## Git
-Total uncommitted: 11 (agent-owned: 7)
-⚠️  7 agent-owned files uncommitted — auto-commit candidate
+Total uncommitted: 11 (agent-owned: 6)
+⚠️  6 agent-owned files uncommitted — auto-commit candidate
 ## EDrive
 ✅ EDrive mounted
 ## Railway
@@ -44,19 +57,19 @@ Total uncommitted: 11 (agent-owned: 7)
 - jobs_with_invalid_model_refs: 0
 - model_autofixes_applied: 0
 - delivery_target_autofixes_applied: 0
-- avg_last_duration_ms: 108804
-- p95_last_duration_ms: 588937
+- avg_last_duration_ms: 95956
+- p95_last_duration_ms: 257886
 - slow_jobs_over_60s: 17
-- max_slow_job_ms: 599583
+- max_slow_job_ms: 588937
 ## Slow Job Breakdown (>60s, top 10)
-- 599s  Macklemore Hourly Self-Improvement
 - 588s  rareagent.work Content Refresh (Every 3 Days)
 - 257s  Rosie: AI News Scraper (2x daily) → rareagent.work
 - 248s  Customer Feedback Cycle — All Projects (Wed 2 PM)
 - 242s  Daily Agent Research & Consensus (Firecrawl)
-- 160s  Lenny Fumemory Sync Run
+- 173s  Macklemore Hourly Self-Improvement
 - 155s  BB Review Day 1 — Trade/Construction Expert (Monday)
 - 145s  BB Review Day 3 — UX/Design Review (Wednesday)
+- 142s  Lenny Fumemory Sync Run
 - 134s  48h Doc Comparison & Drift Report
 - 111s  logging:nightly-ingest
 - log_window_minutes: 180
@@ -81,11 +94,10 @@ Total uncommitted: 11 (agent-owned: 7)
 
 ## Endpoint
 - Base: https://api-production-86f5.up.railway.app/api/v1/memu
-✅ Health endpoint OK (http=200, latency=132ms)
-- Latency samples(ms): 131 127 139 132 148
-- p95 latency(ms): 148
-- Warmup applied: yes (prewarm samples(ms): 156 626 133 132 141)
-✅ memU latency within target (<250ms median+p95): median=132ms, p95=148ms
+✅ Health endpoint OK (http=200, latency=135ms)
+- Latency samples(ms): 130 154 139 130 135
+- p95 latency(ms): 154
+✅ memU latency within target (<250ms median+p95): median=135ms, p95=154ms
 ## Auth Contract
 ✅ Search endpoint enforces auth (http=401)
 ✅ Search-text endpoint enforces auth (http=401)
@@ -97,7 +109,7 @@ Total uncommitted: 11 (agent-owned: 7)
 ## memory_audit
 
 ## Summary
-- files_scanned: 172
+- files_scanned: 174
 - expired_tags: 0
 - expiring_soon(<=3d): 0
 - invalid_expires_tags: 0
@@ -126,7 +138,7 @@ Total uncommitted: 11 (agent-owned: 7)
 ---
 ## cron_retry_autofix
 
-- ℹ️ Skipped non-network error for 'Winnie Hourly Self-Improvement': ⚠️ ✉️ Message failed
+- ℹ️ Skipped non-network error for 'Macklemore Hourly Self-Improvement': None
 
 ✅ No retryable failed jobs found.
 
