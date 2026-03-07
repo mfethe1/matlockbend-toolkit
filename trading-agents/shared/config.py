@@ -49,3 +49,8 @@ AGENTS_ROOT  = Path(__file__).parent.parent
 PAPER_LOG    = AGENTS_ROOT / "paper_trading" / "paper_trades.jsonl"
 SIGNAL_LOG   = AGENTS_ROOT / "paper_trading" / "signals.jsonl"
 SENTINEL_LOG = AGENTS_ROOT / "paper_trading" / "sentinel_reviews.jsonl"
+
+# Ensure all log files exist so read-tool and jsonl appenders never get ENOENT
+for _log in (PAPER_LOG, SIGNAL_LOG, SENTINEL_LOG):
+    _log.parent.mkdir(parents=True, exist_ok=True)
+    _log.touch(exist_ok=True)
