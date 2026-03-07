@@ -1,0 +1,3 @@
+{"ts": "2026-03-07T12:30:32.755255", "query": "JiraFlow outreach prospect", "http_status": 200, "latency_ms": 246, "result_count": 5, "top_score": 0.5, "avg_score": 0.5, "min_score": 0.5}
+{"ts": "2026-03-07T12:30:32.998466", "query": "agent memory decay", "http_status": 200, "latency_ms": 242, "result_count": 3, "top_score": 0.005158951506018639, "avg_score": 0.005159, "min_score": 0.005158951506018639}
+{"ts": "2026-03-07T12:30:33.244500", "query": "Railway deployment status", "http_status": 200, "latency_ms": 246, "result_count": 2, "top_score": 0.008333333767950535, "avg_score": 0.004816, "min_score": 0.0012987012742087245}
