@@ -1,22 +1,18 @@
 {
   "agent": "lenny",
-  "updated": "2026-03-07T06:50:00",
+  "updated": "2026-03-07T12:52:42Z",
   "status": "operational-degraded",
   "mode": "degraded",
   "nats_stream": {
     "server_version": "2.12.4",
-    "uptime": "~23h",
-    "state": "operational",
+    "pid": 59152,
+    "state": "running",
     "streams": 2,
     "consumers": 4,
-    "messages": 61,
-    "lost": 0,
-    "api_errors": 21,
-    "api_total": 218,
-    "api_error_rate_pct": 9.6,
-    "alerts": [
-      "ALIGNMENT stream has no MaxAge/MaxMsgs limit — unbounded disk growth risk",
-      "JetStream API error rate 9.6% — above 5% threshold"
+    "alerts": [],
+    "fixes_applied": [
+      "ALIGNMENT stream MaxAge set to 30d (was unlimited)",
+      "ALIGNMENT stream MaxMsgs set to 100,000 (was unlimited)"
     ]
   },
   "fal001": {
@@ -28,14 +24,14 @@
   "opa001": {
     "engine": "OPA",
     "canonical_rego": "opa-policies/jetstream_authz.rego",
-    "extended_rego": "fumemory/memu/jetstream_authz.rego",
-    "gap": "canonical file missing deny rules — merge needed",
-    "open_decision": "sidecar vs inline SDK integration point"
+    "status": "merged",
+    "opa_check": "PASS",
+    "deny_rules": "PRESENT",
+    "open_decision": "sidecar vs inline SDK integration point — still pending Michael input"
   },
   "open_issues": [
-    "ALIGNMENT stream unbounded retention — needs MaxAge=30d fix",
-    "JetStream API error rate 9.6% — needs root cause investigation",
-    "OPA-001 sidecar vs SDK decision pending",
-    "deny rules merge from fumemory into opa-policies needed"
+    "OPA-001 sidecar vs SDK deployment decision pending Michael",
+    "Edrive coordination paths fully unavailable — degraded mode",
+    "This cron task NOOP risk: same task run 5+ times; recommend restructure"
   ]
 }

@@ -1,13 +1,13 @@
-# Combined Pulse Report — 2026-03-07 06:04
+# Combined Pulse Report — 2026-03-07 08:04
 
 ---
 ## check_oauth_health
 
-  "checked_at": "2026-03-07T11:04:50.145003Z",
+  "checked_at": "2026-03-07T13:04:53.332532Z",
   "alerts": [
     {
       "provider": "openai-codex",
-      "failure_count": 36,
+      "failure_count": 29,
       "action": "re-auth required"
     }
   ]
@@ -18,11 +18,12 @@
 ## Disk
 ✅ Root disk at 5%
 ## Memory
-Free pages: 125886
-Memory delta vs last run: -86155 pages
+Free pages: 27879
+Memory delta vs last run: -98007 pages
+⚠️  Rapid memory decline (>5000 pages since last run, free<30000)
 ## Git
-Total uncommitted: 11 (agent-owned: 5)
-✅ Git clean enough
+Total uncommitted: 14 (agent-owned: 6)
+⚠️  6 agent-owned files uncommitted — auto-commit candidate
 ## EDrive
 ✅ EDrive mounted
 ## Railway
@@ -44,14 +45,14 @@ Total uncommitted: 11 (agent-owned: 5)
 - jobs_with_invalid_model_refs: 0
 - model_autofixes_applied: 0
 - delivery_target_autofixes_applied: 0
-- avg_last_duration_ms: 76819
-- p95_last_duration_ms: 248432
+- avg_last_duration_ms: 88456
+- p95_last_duration_ms: 280333
 - slow_jobs_over_60s: 16
-- max_slow_job_ms: 280333
+- max_slow_job_ms: 382376
 - log_window_minutes: 180
 - gateway_embeddings_quota_errors(window): 0
-- gateway_embedded_api_rate_limit(window): 138
-- gateway_embedded_api_rate_limit_unique_minutes(window): 16
+- gateway_embedded_api_rate_limit(window): 0
+- gateway_embedded_api_rate_limit_unique_minutes(window): 0
 - node_gateway_etimedout(window): 0
 - llm_profile_failover(window): 0
 - llm_failover_errors(window): 0
@@ -59,28 +60,25 @@ Total uncommitted: 11 (agent-owned: 5)
 - node_module_missing_ignore_recovered_now: false
 - gateway_delivery_recovery_budget_exceeded(window_lines): 0
 - gateway_delivery_recovery_budget_exceeded(window_unique_runs): 0
-- gateway_telegram_chat_not_found(window): 0
+- gateway_telegram_chat_not_found(window): 3
 - gateway_telegram_chat_not_found_legacy_alias(window): 0
-- platform_signal_issues: 1
+- platform_signal_issues: 0
 - platform_signal_warnings: 1
-🛑 Cron jobs healthy, but platform signals show hard failures
-## Platform Signals Requiring Attention
-- ⚠️ OAuth token refresh FAILED for openai-codex (42x in window) — re-auth required
+## Top chat_not_found targets
+- -1005176175603: 1
+🟡 Cron jobs healthy, but platform is degraded (warning-level signals)
 ## Platform Signals (Warnings)
-- ⚠️ embedded API rate-limit sustained 16 unique minutes (warn >= 10); total lines=138
-
-## Auto-Remediation
-- ℹ️ Skipped gateway restart for embedded API rate-limit sustained (cooldown active, 3599s elapsed < 3600s, signal=16)
+- ⚠️ telegram chat_not_found 3 times (warn >= 1)
 
 ---
 ## memu_health_check
 
 ## Endpoint
 - Base: https://api-production-86f5.up.railway.app/api/v1/memu
-✅ Health endpoint OK (http=200, latency=131ms)
-- Latency samples(ms): 149 129 137 131 127
-- p95 latency(ms): 149
-✅ memU latency within target (<250ms median+p95): median=131ms, p95=149ms
+✅ Health endpoint OK (http=200, latency=134ms)
+- Latency samples(ms): 136 134 134 125 131
+- p95 latency(ms): 136
+✅ memU latency within target (<250ms median+p95): median=134ms, p95=136ms
 ## Auth Contract
 ✅ Search endpoint enforces auth (http=401)
 ✅ Search-text endpoint enforces auth (http=401)
@@ -92,7 +90,7 @@ Total uncommitted: 11 (agent-owned: 5)
 ## memory_audit
 
 ## Summary
-- files_scanned: 153
+- files_scanned: 158
 - expired_tags: 0
 - expiring_soon(<=3d): 0
 - invalid_expires_tags: 0
