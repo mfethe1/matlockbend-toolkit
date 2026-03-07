@@ -1,4 +1,4 @@
-# Combined Pulse Report — 2026-03-06 19:04
+# Combined Pulse Report — 2026-03-06 20:04
 
 ---
 ## pulse_check
@@ -6,11 +6,11 @@
 ## Disk
 ✅ Root disk at 5%
 ## Memory
-Free pages: 208748
-Memory delta vs last run: 203998 pages
+Free pages: 192628
+Memory delta vs last run: -16120 pages
 ## Git
-Total uncommitted: 17 (agent-owned: 12)
-⚠️  12 agent-owned files uncommitted — auto-commit candidate
+Total uncommitted: 13 (agent-owned: 4)
+✅ Git clean enough
 ## EDrive
 ✅ EDrive mounted
 ## Railway
@@ -32,45 +32,41 @@ Total uncommitted: 17 (agent-owned: 12)
 - jobs_with_invalid_model_refs: 0
 - model_autofixes_applied: 0
 - delivery_target_autofixes_applied: 0
-- avg_last_duration_ms: 113128
+- avg_last_duration_ms: 117654
 - p95_last_duration_ms: 280333
-- slow_jobs_over_60s: 15
+- slow_jobs_over_60s: 16
 - max_slow_job_ms: 1200033
 - log_window_minutes: 180
 - gateway_embeddings_quota_errors(window): 0
-- gateway_embedded_api_rate_limit(window): 799
-- gateway_embedded_api_rate_limit_unique_minutes(window): 71
+- gateway_embedded_api_rate_limit(window): 184
+- gateway_embedded_api_rate_limit_unique_minutes(window): 23
 - node_gateway_etimedout(window): 0
-- llm_profile_failover(window): 2
-- llm_failover_errors(window): 4
+- llm_profile_failover(window): 0
+- llm_failover_errors(window): 0
 - node_module_missing_ignore(window): 0
 - node_module_missing_ignore_recovered_now: false
 - gateway_delivery_recovery_budget_exceeded(window_lines): 0
 - gateway_delivery_recovery_budget_exceeded(window_unique_runs): 0
 - gateway_telegram_chat_not_found(window): 0
 - gateway_telegram_chat_not_found_legacy_alias(window): 0
-- platform_signal_issues: 2
+- platform_signal_issues: 0
 - platform_signal_warnings: 1
-🛑 Cron jobs healthy, but platform signals show hard failures
-## Platform Signals Requiring Attention
-- ⚠️ embedded API rate-limit sustained 71 unique minutes (> 50); total lines=799
-- ⚠️ FailoverError (LLM request timed out) 4x in window
+🟡 Cron jobs healthy, but platform is degraded (warning-level signals)
 ## Platform Signals (Warnings)
-- ⚠️ LLM profile failover 2x in window (warn: Anthropic account slowness)
+- ⚠️ embedded API rate-limit sustained 23 unique minutes (warn >= 10); total lines=184
 
 ## Auto-Remediation
-- ✅ Ran `openclaw gateway restart` for embedded API rate-limit sustained (signal=71)
-- Output: Restarted LaunchAgent: gui/501/ai.openclaw.gateway
+- ℹ️ Skipped gateway restart for embedded API rate-limit sustained (cooldown active, 3598s elapsed < 3600s, signal=23)
 
 ---
 ## memu_health_check
 
 ## Endpoint
 - Base: https://api-production-86f5.up.railway.app/api/v1/memu
-✅ Health endpoint OK (http=200, latency=130ms)
-- Latency samples(ms): 123 139 153 130 129
-- p95 latency(ms): 153
-✅ memU latency within target (<250ms median+p95): median=130ms, p95=153ms
+✅ Health endpoint OK (http=200, latency=134ms)
+- Latency samples(ms): 140 127 134 131 251
+- p95 latency(ms): 251
+ℹ️  Isolated tail-latency spike (median=134ms, p95=251ms, samples>=250ms=1/5); not paging
 ## Auth Contract
 ✅ Search endpoint enforces auth (http=401)
 ✅ Search-text endpoint enforces auth (http=401)
@@ -82,7 +78,7 @@ Total uncommitted: 17 (agent-owned: 12)
 ## memory_audit
 
 ## Summary
-- files_scanned: 134
+- files_scanned: 136
 - expired_tags: 0
 - expiring_soon(<=3d): 0
 - invalid_expires_tags: 0
