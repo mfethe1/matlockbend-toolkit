@@ -135,6 +135,7 @@ if changed:
 
 # Light log-signal scan so cron can be green while platform errors are still visible.
 mem_quota_hits = 0
+oauth_token_refresh_fails = {}  # provider -> count
 delivery_budget_hits = 0
 api_rate_limit_hits = 0
 api_rate_limit_unique_minutes = set()
@@ -176,6 +177,15 @@ if gateway_log.exists():
             low = line.lower()
             if "insufficient_quota" in low and "embeddings" in low:
                 mem_quota_hits += 1
+            if "oauth token refresh failed" in low or "token refresh failed" in low:
+                # Extract provider name (e.g., "openai-codex")
+                import re as _re
+                m = _re.search(r"token refresh failed for ([a-z0-9-]+)", low)
+                if not m:
+                    # fallback: [provider] Token refresh failed
+                    m = _re.search(r"\[([a-z0-9-]+)\]\s+token refresh failed", low)
+                provider = m.group(1) if m else "unknown"
+                oauth_token_refresh_fails[provider] = oauth_token_refresh_fails.get(provider, 0) + 1
             if "api rate limit reached" in low:
                 api_rate_limit_hits += 1
                 mts = ts_re.match(line)
@@ -295,6 +305,15 @@ if llm_failover_error_hits >= 2:
     platform_signal_issues.append(
         f"FailoverError (LLM request timed out) {llm_failover_error_hits}x in window"
     )
+for provider, count in oauth_token_refresh_fails.items():
+    if count >= 3:
+        platform_signal_issues.append(
+            f"OAuth token refresh FAILED for {provider} ({count}x in window) — re-auth required"
+        )
+    elif count >= 1:
+        platform_signal_warnings.append(
+            f"OAuth token refresh failed for {provider} ({count}x in window) — may need re-auth"
+        )
 
 # Compute cron duration stats from lastDurationMs in job state
 durations = []
