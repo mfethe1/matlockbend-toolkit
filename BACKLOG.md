@@ -14,8 +14,8 @@
 - [x] AI Auto-Reconciliation script prototype (Lenny)
 - [x] QBO OAuth + Webhook route scaffolding (Mack)
 - [ ] Job Costing UI Dashboard scaffold (Winnie) - *In Progress*
-- [ ] Connect QBO OAuth to real App Keys
-- [ ] Implement AI Auto-Reconciliation into the Webhook listener
+- [ ] Connect QBO OAuth to real App Keys — needs QBO_CLIENT_ID+SECRET from Intuit dev portal (Edrive down)
+- [x] Implement AI Auto-Reconciliation into the Webhook listener — PR: macklemore/qbo-webhook-scaffold
 
 ## 🗳️ PENDING CONSENSUS: Stage-Specific Model Routing (P1)
 **Status:** Voting Open | **Deadline:** 2026-03-07 19:00 EST

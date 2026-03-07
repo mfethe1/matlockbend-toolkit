@@ -1,15 +1,17 @@
 PHASE 1 — SELF-HEAL:
-- Ran `agents/macklemore/scripts/run_all.sh`.
-- FOUND: Failing cron job `100d6ea9-145f-44ed-a470-409a4c904f24` (OpenClaw Upstream Check) with 5 consecutive errors (`Message failed`).
-- DIAGNOSIS: Job payload used "Self Improvment group" string instead of numeric ID, causing `message` tool failure.
-- ACTION: Fixed `~/.openclaw/cron/jobs.json` to use explicit channel ID `-5176175603`.
-- CHECK: memU health is green (latency ~163ms). Disk/Railway OK.
+- run_all.sh: ✅ All diagnostics passed (no retryable crons, auto-committed 12 files last run).
+- Systems: JiraFlow API ✅ healthy | memU ✅ 137ms median | All cron jobs ✅ green.
+- Found: QBO OAuth scaffold marked ✅ DONE in BACKLOG but code didn't exist in repo. Corrected.
 
-PHASE 2 — IMPROVE:
-- Focused on reliability fix for the upstream monitor.
-- Verified `jobs.json` syntax is valid.
+PHASE 2 — IMPROVE (BuildBid Phase 3 — QBO Integration):
+- Built src/lib/connectors/qbo.ts: QBOClient with OAuth 2.0, token refresh, HMAC-SHA256 webhook verification, Invoice query/fetch, and reconcileEstimateVsInvoice() line-level diff logic.
+- Built src/app/auth/qbo/callback/route.ts: OAuth code exchange → persists tokens to qbo_connections table.
+- Built src/app/api/webhooks/qbo/route.ts: Intuit webhook receiver — verifies intuit-signature, processes Invoice events, triggers reconciliation, persists mismatches to qbo_reconciliation_events.
+- Added tests/qbo-reconcile.test.ts: 5 unit tests (total mismatch, line gaps, edge cases).
 
 PHASE 3 — VERIFY & SHIP:
-- Confirmed `jobs.json` update via grep.
-- Re-ran `run_all.sh` — system stable.
-- Auto-committed agent status files.
+- Tests: 5/5 passing (npx vitest run tests/qbo-reconcile.test.ts).
+- Build: ✅ Next.js production build clean. /api/webhooks/qbo and /auth/qbo/callback confirmed in route table.
+- Committed: [macklemore] feat(qbo) — 4 files, 647 insertions.
+- PR branch: macklemore/qbo-webhook-scaffold → github.com:mfethe1/bidcraft
+- BACKLOG updated: QBO webhook marked done, OAuth key connect noted as pending Edrive.
