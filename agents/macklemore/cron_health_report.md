@@ -1,4 +1,4 @@
-# Cron Health Check — 2026-03-06 21:04
+# Cron Health Check — 2026-03-06 22:04
 
 ## Summary
 - parser_mode: jobs.json
@@ -8,8 +8,8 @@
 - jobs_with_invalid_model_refs: 0
 - model_autofixes_applied: 0
 - delivery_target_autofixes_applied: 0
-- avg_last_duration_ms: 109269
-- p95_last_duration_ms: 280333
+- avg_last_duration_ms: 116819
+- p95_last_duration_ms: 291929
 - slow_jobs_over_60s: 15
 - max_slow_job_ms: 1200033
 - log_window_minutes: 180

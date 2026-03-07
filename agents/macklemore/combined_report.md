@@ -1,4 +1,4 @@
-# Combined Pulse Report — 2026-03-06 21:04
+# Combined Pulse Report — 2026-03-06 22:04
 
 ---
 ## pulse_check
@@ -6,8 +6,16 @@
 ## Disk
 ✅ Root disk at 5%
 ## Memory
-Free pages: 200237
-Memory delta vs last run: 7609 pages
+Free pages: 84421
+Memory delta vs last run: -115816 pages
+⚠️  Severe memory drop (>100000 pages since last run)
+### Top Memory Processes
+- 27151 openclaw-gateway  8.9 2248400
+-   657 /System/Library/  2.2 555360
+- 30268 /System/Library/  2.0 495408
+-  5971 /System/Library/  1.5 372864
+-   559 /System/Library/  1.4 348224
+-   683 /System/Library/  0.9 232624
 ## Git
 Total uncommitted: 9 (agent-owned: 4)
 ✅ Git clean enough
@@ -32,8 +40,8 @@ Total uncommitted: 9 (agent-owned: 4)
 - jobs_with_invalid_model_refs: 0
 - model_autofixes_applied: 0
 - delivery_target_autofixes_applied: 0
-- avg_last_duration_ms: 109269
-- p95_last_duration_ms: 280333
+- avg_last_duration_ms: 116819
+- p95_last_duration_ms: 291929
 - slow_jobs_over_60s: 15
 - max_slow_job_ms: 1200033
 - log_window_minutes: 180
@@ -58,10 +66,11 @@ Total uncommitted: 9 (agent-owned: 4)
 
 ## Endpoint
 - Base: https://api-production-86f5.up.railway.app/api/v1/memu
-✅ Health endpoint OK (http=200, latency=142ms)
-- Latency samples(ms): 142 151 147 142 141
-- p95 latency(ms): 151
-✅ memU latency within target (<250ms median+p95): median=142ms, p95=151ms
+✅ Health endpoint OK (http=200, latency=147ms)
+- Latency samples(ms): 260 147 135 150 139
+- p95 latency(ms): 260
+- Warmup applied: yes (prewarm samples(ms): 135 140 815 565 156)
+ℹ️  Isolated tail-latency spike (median=147ms, p95=260ms, samples>=250ms=1/5); not paging
 ## Auth Contract
 ✅ Search endpoint enforces auth (http=401)
 ✅ Search-text endpoint enforces auth (http=401)
@@ -73,7 +82,7 @@ Total uncommitted: 9 (agent-owned: 4)
 ## memory_audit
 
 ## Summary
-- files_scanned: 138
+- files_scanned: 140
 - expired_tags: 0
 - expiring_soon(<=3d): 0
 - invalid_expires_tags: 0
