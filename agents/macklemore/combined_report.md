@@ -1,4 +1,4 @@
-# Combined Pulse Report — 2026-03-06 22:04
+# Combined Pulse Report — 2026-03-06 23:04
 
 ---
 ## pulse_check
@@ -6,18 +6,10 @@
 ## Disk
 ✅ Root disk at 5%
 ## Memory
-Free pages: 84421
-Memory delta vs last run: -115816 pages
-⚠️  Severe memory drop (>100000 pages since last run)
-### Top Memory Processes
-- 27151 openclaw-gateway  8.9 2248400
--   657 /System/Library/  2.2 555360
-- 30268 /System/Library/  2.0 495408
--  5971 /System/Library/  1.5 372864
--   559 /System/Library/  1.4 348224
--   683 /System/Library/  0.9 232624
+Free pages: 231200
+Memory delta vs last run: 146779 pages
 ## Git
-Total uncommitted: 9 (agent-owned: 4)
+Total uncommitted: 13 (agent-owned: 3)
 ✅ Git clean enough
 ## EDrive
 ✅ EDrive mounted
@@ -40,14 +32,14 @@ Total uncommitted: 9 (agent-owned: 4)
 - jobs_with_invalid_model_refs: 0
 - model_autofixes_applied: 0
 - delivery_target_autofixes_applied: 0
-- avg_last_duration_ms: 116819
+- avg_last_duration_ms: 124087
 - p95_last_duration_ms: 291929
-- slow_jobs_over_60s: 15
+- slow_jobs_over_60s: 16
 - max_slow_job_ms: 1200033
 - log_window_minutes: 180
 - gateway_embeddings_quota_errors(window): 0
-- gateway_embedded_api_rate_limit(window): 0
-- gateway_embedded_api_rate_limit_unique_minutes(window): 0
+- gateway_embedded_api_rate_limit(window): 94
+- gateway_embedded_api_rate_limit_unique_minutes(window): 12
 - node_gateway_etimedout(window): 0
 - llm_profile_failover(window): 0
 - llm_failover_errors(window): 0
@@ -58,19 +50,20 @@ Total uncommitted: 9 (agent-owned: 4)
 - gateway_telegram_chat_not_found(window): 0
 - gateway_telegram_chat_not_found_legacy_alias(window): 0
 - platform_signal_issues: 0
-- platform_signal_warnings: 0
-✅ No cron failures/stale jobs detected
+- platform_signal_warnings: 1
+🟡 Cron jobs healthy, but platform is degraded (warning-level signals)
+## Platform Signals (Warnings)
+- ⚠️ embedded API rate-limit sustained 12 unique minutes (warn >= 10); total lines=94
 
 ---
 ## memu_health_check
 
 ## Endpoint
 - Base: https://api-production-86f5.up.railway.app/api/v1/memu
-✅ Health endpoint OK (http=200, latency=147ms)
-- Latency samples(ms): 260 147 135 150 139
-- p95 latency(ms): 260
-- Warmup applied: yes (prewarm samples(ms): 135 140 815 565 156)
-ℹ️  Isolated tail-latency spike (median=147ms, p95=260ms, samples>=250ms=1/5); not paging
+✅ Health endpoint OK (http=200, latency=134ms)
+- Latency samples(ms): 134 143 133 133 157
+- p95 latency(ms): 157
+✅ memU latency within target (<250ms median+p95): median=134ms, p95=157ms
 ## Auth Contract
 ✅ Search endpoint enforces auth (http=401)
 ✅ Search-text endpoint enforces auth (http=401)
@@ -82,7 +75,7 @@ Total uncommitted: 9 (agent-owned: 4)
 ## memory_audit
 
 ## Summary
-- files_scanned: 140
+- files_scanned: 141
 - expired_tags: 0
 - expiring_soon(<=3d): 0
 - invalid_expires_tags: 0
