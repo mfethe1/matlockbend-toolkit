@@ -1,10 +1,10 @@
 {
   "status": "degraded",
-  "checked_at": "2026-03-07T13:04:53.332532Z",
+  "checked_at": "2026-03-07T14:10:12.576468Z",
   "alerts": [
     {
       "provider": "openai-codex",
-      "failure_count": 29,
+      "failure_count": 26,
       "action": "re-auth required"
     }
   ]

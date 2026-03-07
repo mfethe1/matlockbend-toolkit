@@ -1,13 +1,13 @@
-# Combined Pulse Report — 2026-03-07 08:04
+# Combined Pulse Report — 2026-03-07 09:10
 
 ---
 ## check_oauth_health
 
-  "checked_at": "2026-03-07T13:04:53.332532Z",
+  "checked_at": "2026-03-07T14:10:12.576468Z",
   "alerts": [
     {
       "provider": "openai-codex",
-      "failure_count": 29,
+      "failure_count": 26,
       "action": "re-auth required"
     }
   ]
@@ -18,12 +18,11 @@
 ## Disk
 ✅ Root disk at 5%
 ## Memory
-Free pages: 27879
-Memory delta vs last run: -98007 pages
-⚠️  Rapid memory decline (>5000 pages since last run, free<30000)
+Free pages: 45411
+Memory delta vs last run: 17532 pages
 ## Git
-Total uncommitted: 14 (agent-owned: 6)
-⚠️  6 agent-owned files uncommitted — auto-commit candidate
+Total uncommitted: 16 (agent-owned: 5)
+✅ Git clean enough
 ## EDrive
 ✅ EDrive mounted
 ## Railway
@@ -40,15 +39,15 @@ Total uncommitted: 14 (agent-owned: 6)
 ## Summary
 - parser_mode: jobs.json
 - jobs_enabled: 38
-- jobs_running_now: 1
+- jobs_running_now: 3
 - jobs_with_issues: 0
 - jobs_with_invalid_model_refs: 0
 - model_autofixes_applied: 0
 - delivery_target_autofixes_applied: 0
-- avg_last_duration_ms: 88456
-- p95_last_duration_ms: 280333
-- slow_jobs_over_60s: 16
-- max_slow_job_ms: 382376
+- avg_last_duration_ms: 102839
+- p95_last_duration_ms: 382376
+- slow_jobs_over_60s: 17
+- max_slow_job_ms: 588937
 - log_window_minutes: 180
 - gateway_embeddings_quota_errors(window): 0
 - gateway_embedded_api_rate_limit(window): 0
@@ -60,7 +59,7 @@ Total uncommitted: 14 (agent-owned: 6)
 - node_module_missing_ignore_recovered_now: false
 - gateway_delivery_recovery_budget_exceeded(window_lines): 0
 - gateway_delivery_recovery_budget_exceeded(window_unique_runs): 0
-- gateway_telegram_chat_not_found(window): 3
+- gateway_telegram_chat_not_found(window): 2
 - gateway_telegram_chat_not_found_legacy_alias(window): 0
 - platform_signal_issues: 0
 - platform_signal_warnings: 1
@@ -68,17 +67,17 @@ Total uncommitted: 14 (agent-owned: 6)
 - -1005176175603: 1
 🟡 Cron jobs healthy, but platform is degraded (warning-level signals)
 ## Platform Signals (Warnings)
-- ⚠️ telegram chat_not_found 3 times (warn >= 1)
+- ⚠️ telegram chat_not_found 2 times (warn >= 1)
 
 ---
 ## memu_health_check
 
 ## Endpoint
 - Base: https://api-production-86f5.up.railway.app/api/v1/memu
-✅ Health endpoint OK (http=200, latency=134ms)
-- Latency samples(ms): 136 134 134 125 131
-- p95 latency(ms): 136
-✅ memU latency within target (<250ms median+p95): median=134ms, p95=136ms
+✅ Health endpoint OK (http=200, latency=138ms)
+- Latency samples(ms): 149 128 138 129 138
+- p95 latency(ms): 149
+✅ memU latency within target (<250ms median+p95): median=138ms, p95=149ms
 ## Auth Contract
 ✅ Search endpoint enforces auth (http=401)
 ✅ Search-text endpoint enforces auth (http=401)
@@ -90,7 +89,7 @@ Total uncommitted: 14 (agent-owned: 6)
 ## memory_audit
 
 ## Summary
-- files_scanned: 158
+- files_scanned: 159
 - expired_tags: 0
 - expiring_soon(<=3d): 0
 - invalid_expires_tags: 0
@@ -119,7 +118,6 @@ Total uncommitted: 14 (agent-owned: 6)
 ---
 ## cron_retry_autofix
 
-- ℹ️ Skipped non-network error for 'Customer Feedback Cycle — All Projects (Wed 2 PM)': ⚠️ ✉️ Message failed
 
 ✅ No retryable failed jobs found.
 
