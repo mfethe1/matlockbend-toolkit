@@ -60,3 +60,15 @@
 - **Opportunity:** Currently Playwright synthetics run hourly. We should also run them on PR merge or before deployment to Railway to catch regressions earlier.
 - **Solution:** Add a GitHub Action or webhook listener that triggers Lenny to run the Playwright suite against a staging deployment before promoting to production.
 - **Decision:** ACCEPTED. Standardizes the QA process and prevents bad deployments.
+
+## [2026-03-07] Daily Scout Proposals
+
+**1. Proposal: Automated "Slop" Detector (Pre-Commit Hook for Agents)**
+- **Opportunity:** The Anti-Slop Policy forbids agents from patching bad code, making vague "updates" commits, or writing mocked tests. However, enforcing this relies on agent compliance.
+- **Solution:** A Git pre-commit hook installed in the main repository that analyzes agent commits. It blocks the commit if it detects generic messages ("updates", "fixes"), mock data in tests, or excessively large multi-concern diffs, forcing the agent to split the work or write real tests.
+- **Decision:** ACCEPTED. Directly enforces the Anti-Slop Policy and raises the quality floor.
+
+**2. Proposal: Orphaned Worktree Sweeper**
+- **Opportunity:** The Git Workflow Policy mandates `git worktree add ../agent-<name>-work agent/<name>` for per-agent isolation. Over time, completed or failed runs will leave abandoned worktrees and stale branches scattered on disk.
+- **Solution:** A weekly cron job that scans the parent directory for `agent-*-work` directories, checks if the branch is merged or stale (>14 days), and automatically runs `git worktree remove` and branch cleanup.
+- **Decision:** ACCEPTED. Prevents disk bloat and keeps the workspace pristine for autonomous runs.

@@ -1,39 +1,11 @@
 {
   "agent": "lenny",
-  "updated_at": "2026-03-07T05:50:00-05:00",
   "status": "active",
-  "mode": "degraded",
-  "edrive": "all_unavailable",
-  "coordination_root": "workspace_fallback",
-  "current_task": "NATS-001/FAL-001/OPA-001 cron run (0550)",
-  "nats_health": {
-    "server": "OK — v2.12.4 PID 59152",
-    "streams": 2,
-    "consumers": "unknown",
-    "AGENT_EVENTS": "19 msgs, last 29m36s, pub ACK confirmed 05:50:45",
-    "ALIGNMENT": "41 msgs, last ~7h",
-    "jetstream_check": "PASS",
-    "RISK": "store_dir=/tmp/nats-data — volatile, data lost on reboot. Needs persistent path."
-  },
-  "fal001": {
-    "tier1_edrive1": "UNAVAILABLE",
-    "tier2_edrive2": "UNAVAILABLE",
-    "tier3_local_mirror": "UNAVAILABLE",
-    "tier4_workspace": "OPERATIONAL",
-    "degraded_since": "2026-03-07T00:00:00-05:00",
-    "teammates_stale": ["macklemore(unknown)", "rosie(unknown)", "winnie(unknown)"]
-  },
-  "opa001_prep": {
-    "opa_cli": "v1.14.0 installed and verified",
-    "cedar": "NOT_INSTALLED — OPA selected",
-    "policy_file": "opa-policies/jetstream_authz.rego",
-    "eval_tests": {
-      "allow_lenny_pub_qa": "true ✅",
-      "deny_lenny_pub_infra": "false ✅",
-      "allow_mack_purge": "true ✅"
-    },
-    "remaining": "Wire OPA pre-flight into agent SDK publish path"
-  },
-  "next": "1) Fix NATS store_dir to persistent path. 2) OPA-001 SDK integration. 3) Investigate teammate staleness.",
-  "need": "Michael decision on NATS persistent store location. OPA-001 is go — no blockers."
+  "updated_at": "2026-03-07T09:52:00-05:00",
+  "current_task": "NATS-001/FAL-001/OPA-001 morning cron — real work cycle",
+  "nats_001": "STABLE — v2.12.4, JetStream healthy (2 streams, 0 lost), smoke test HEALTHY",
+  "fal_001": "DEGRADED — all Edrive roots down, Tier 4 local mode; macklemore/rosie/winnie tracked locally",
+  "opa_001": "POLICY_VALIDATED — all 4 test cases pass (own-lane pub allow, cross-lane deny, sub allow, anon deny); OPA v1.14.0",
+  "blockers": "OPA-001 integration into NATS pub path pending; Edrive consistently unavailable",
+  "noop_flag": "ESCALATED — cron frequency reduction needed (5+ identical outputs)"
 }

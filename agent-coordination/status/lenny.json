@@ -1,12 +1,21 @@
 {
   "agent": "lenny",
-  "last_updated": "2026-03-07T06:20:00-05:00",
+  "last_updated": "2026-03-07T09:20:00-05:00",
   "status": "active",
-  "current_task": "NATS-001 / FAL-001 / OPA-001-prep cron",
-  "health": "green",
+  "current_task": "NATS-001 / FAL-001 / OPA-001-prep cron (9:20 AM run)",
+  "health": "yellow",
   "degraded_mode": true,
   "edrive_available": false,
-  "nats_jetstream": "healthy",
-  "opa_policy_status": "tested-ready",
-  "notes": "Rosie 21d stale. ALIGNMENT stream quiet 7h. OPA Rego tested OK."
+  "nats_jetstream": "stable",
+  "opa_cli_installed": true,
+  "opa_policy_status": "tested-ready-4/4-pass",
+  "alerts": [
+    "CRON NOOP: This job has produced identical results for 2+ days. Recommend reduce to 2x/day or event-driven.",
+    "AGENT_EVENTS: health_adoption_consumer has 22 unprocessed msgs, never delivered — Macklemore action needed",
+    "ALIGNMENT consumers (Lenny/Rosie/Winnie): 0 lag but 'never delivered' — all are pull-mode, no active puller",
+    "FAL-001: All 3 Edrive tiers OFFLINE — degraded mode active (day 2)",
+    "rosie status: 21 days stale (2026-02-14)",
+    "macklemore/winnie status: missing last_updated field"
+  ],
+  "notes": "NATS server healthy (2 streams, JetStream OK, storage 0%). OPA v1.14.0 all 4 evals pass. OPA-001 implementation-ready. FAL-001 degraded same as yesterday — all Edrives offline."
 }
