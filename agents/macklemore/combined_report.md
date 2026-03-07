@@ -1,4 +1,4 @@
-# Combined Pulse Report — 2026-03-06 23:04
+# Combined Pulse Report — 2026-03-07 00:04
 
 ---
 ## pulse_check
@@ -6,11 +6,11 @@
 ## Disk
 ✅ Root disk at 5%
 ## Memory
-Free pages: 231200
-Memory delta vs last run: 146779 pages
+Free pages: 133045
+Memory delta vs last run: -98155 pages
 ## Git
-Total uncommitted: 13 (agent-owned: 3)
-✅ Git clean enough
+Total uncommitted: 17 (agent-owned: 6)
+⚠️  6 agent-owned files uncommitted — auto-commit candidate
 ## EDrive
 ✅ EDrive mounted
 ## Railway
@@ -26,14 +26,14 @@ Total uncommitted: 13 (agent-owned: 3)
 
 ## Summary
 - parser_mode: jobs.json
-- jobs_enabled: 37
+- jobs_enabled: 38
 - jobs_running_now: 1
 - jobs_with_issues: 0
 - jobs_with_invalid_model_refs: 0
 - model_autofixes_applied: 0
 - delivery_target_autofixes_applied: 0
-- avg_last_duration_ms: 124087
-- p95_last_duration_ms: 291929
+- avg_last_duration_ms: 112043
+- p95_last_duration_ms: 280333
 - slow_jobs_over_60s: 16
 - max_slow_job_ms: 1200033
 - log_window_minutes: 180
@@ -49,9 +49,11 @@ Total uncommitted: 13 (agent-owned: 3)
 - gateway_delivery_recovery_budget_exceeded(window_unique_runs): 0
 - gateway_telegram_chat_not_found(window): 0
 - gateway_telegram_chat_not_found_legacy_alias(window): 0
-- platform_signal_issues: 0
+- platform_signal_issues: 1
 - platform_signal_warnings: 1
-🟡 Cron jobs healthy, but platform is degraded (warning-level signals)
+🛑 Cron jobs healthy, but platform signals show hard failures
+## Platform Signals Requiring Attention
+- ⚠️ OAuth token refresh FAILED for openai-codex (42x in window) — re-auth required
 ## Platform Signals (Warnings)
 - ⚠️ embedded API rate-limit sustained 12 unique minutes (warn >= 10); total lines=94
 
@@ -60,10 +62,10 @@ Total uncommitted: 13 (agent-owned: 3)
 
 ## Endpoint
 - Base: https://api-production-86f5.up.railway.app/api/v1/memu
-✅ Health endpoint OK (http=200, latency=134ms)
-- Latency samples(ms): 134 143 133 133 157
-- p95 latency(ms): 157
-✅ memU latency within target (<250ms median+p95): median=134ms, p95=157ms
+✅ Health endpoint OK (http=200, latency=133ms)
+- Latency samples(ms): 127 131 133 136 137
+- p95 latency(ms): 137
+✅ memU latency within target (<250ms median+p95): median=133ms, p95=137ms
 ## Auth Contract
 ✅ Search endpoint enforces auth (http=401)
 ✅ Search-text endpoint enforces auth (http=401)
@@ -75,7 +77,7 @@ Total uncommitted: 13 (agent-owned: 3)
 ## memory_audit
 
 ## Summary
-- files_scanned: 141
+- files_scanned: 143
 - expired_tags: 0
 - expiring_soon(<=3d): 0
 - invalid_expires_tags: 0
