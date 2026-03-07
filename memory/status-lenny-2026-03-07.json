@@ -1,41 +1,60 @@
 {
   "agent": "lenny",
-  "updated": "2026-03-07T12:52:42Z",
+  "updated": "2026-03-07T19:50:00Z",
   "status": "operational-degraded",
   "mode": "degraded",
   "nats_stream": {
     "server_version": "2.12.4",
-    "pid": 59152,
-    "state": "running",
+    "pid": "running",
+    "state": "OK",
     "streams": 2,
     "consumers": 4,
-    "alerts": [],
-    "fixes_applied": [
-      "ALIGNMENT stream MaxAge set to 30d (was unlimited)",
-      "ALIGNMENT stream MaxMsgs set to 100,000 (was unlimited)"
-    ]
+    "jetstream_check": "PASS",
+    "AGENT_EVENTS": {
+      "messages": 26,
+      "consumers": 1,
+      "health_adoption_consumer": {
+        "unprocessed": 26,
+        "ack_pending": 0,
+        "last_delivery": "never",
+        "note": "Pull consumer — backlog accumulating (was 17 at 00:21, now 26). No active puller attached. ALERT: needs subscriber service wired up."
+      }
+    },
+    "ALIGNMENT": {
+      "messages": 41,
+      "consumers": 3,
+      "all_caught_up": true
+    }
   },
   "fal001": {
     "edrive_1": "UNAVAILABLE",
     "edrive_2": "UNAVAILABLE",
     "local_mirror": "UNAVAILABLE",
-    "lenny_workspace": "OPERATIONAL"
+    "lenny_workspace": "OPERATIONAL",
+    "note": "All Edrive tiers unavailable since 2026-03-06. Degraded mode stable."
   },
   "opa001": {
-    "engine": "OPA",
-    "canonical_rego": "opa-policies/jetstream_authz.rego",
-    "status": "merged",
+    "policy_file": "opa-policies/jetstream_authz.rego",
+    "status": "committed",
     "opa_check": "PASS",
     "deny_rules": "PRESENT",
-    "open_decision": "sidecar vs inline SDK integration point \u2014 still pending Michael input"
+    "integration_pattern": "sidecar (HTTP to localhost:8181)",
+    "client_path": "memu-oss/memu/policy/opa_client.py",
+    "fail_mode": "fail-open — RISK for JetStream authz",
+    "open_decision": "wire jetstream_authz into memu NATS publish path using existing OPAClient sidecar pattern",
+    "cedar_eval": "OPA sidecar already in use (docker-compose.opa.yml) — Cedar not needed; stick with OPA"
+  },
+  "noop_alert": {
+    "count": 6,
+    "recommendation": "CONVERT TO EVENT-DRIVEN — NATS-001/FAL-001 are stable. Cron producing identical output 6+ runs. Reduce to 1x/day or trigger only on NATS error events."
   },
   "open_issues": [
-    "OPA-001 sidecar vs SDK deployment decision pending Michael",
-    "Edrive coordination paths fully unavailable \u2014 degraded mode",
-    "This cron task NOOP risk: same task run 5+ times; recommend restructure"
+    "health_adoption_consumer: 26 unprocessed msgs, no puller — backlog growing",
+    "OPA fail-open mode is risk for JetStream authz — should fail-closed for purge/delete",
+    "Edrive all tiers unavailable — Macklemore needed for remount",
+    "NATS-001/FAL-001 cron is NOOP x6 — restructure required"
   ],
-  "last_heartbeat": "2026-03-07T11:20:00-05:00",
-  "nats_001": "stable",
-  "fal_001": "degraded-operational",
-  "opa_001": "policy-implemented-needs-tests"
+  "nats_001": "stable-with-alert",
+  "fal_001": "degraded-stable",
+  "opa_001": "policy-committed-ready-to-wire"
 }

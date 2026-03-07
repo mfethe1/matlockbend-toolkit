@@ -1,9 +1,9 @@
-# Combined Pulse Report — 2026-03-07 14:04
+# Combined Pulse Report — 2026-03-07 15:04
 
 ---
 ## check_oauth_health
 
-  "checked_at": "2026-03-07T19:04:52.243537Z",
+  "checked_at": "2026-03-07T20:04:52.522071Z",
   "alerts": [
     {
       "provider": "openai-codex",
@@ -18,8 +18,8 @@
 ## Disk
 ✅ Root disk at 5%
 ## Memory
-Free pages: 213091
-Memory delta vs last run: 10169 pages
+Free pages: 212011
+Memory delta vs last run: -1080 pages
 ## Git
 Total uncommitted: 9 (agent-owned: 5)
 ✅ Git clean enough
@@ -44,21 +44,21 @@ Total uncommitted: 9 (agent-owned: 5)
 - jobs_with_invalid_model_refs: 0
 - model_autofixes_applied: 0
 - delivery_target_autofixes_applied: 0
-- avg_last_duration_ms: 90362
-- p95_last_duration_ms: 382376
-- slow_jobs_over_60s: 14
+- avg_last_duration_ms: 90738
+- p95_last_duration_ms: 257886
+- slow_jobs_over_60s: 15
 - max_slow_job_ms: 588937
 ## Slow Job Breakdown (>60s, top 10)
 - 588s  rareagent.work Content Refresh (Every 3 Days)
-- 382s  Rosie: AI News Scraper (2x daily) → rareagent.work
+- 257s  Rosie: AI News Scraper (2x daily) → rareagent.work
 - 248s  Customer Feedback Cycle — All Projects (Wed 2 PM)
 - 242s  Daily Agent Research & Consensus (Firecrawl)
+- 175s  Lenny Fumemory Sync Run
 - 155s  BB Review Day 1 — Trade/Construction Expert (Monday)
 - 145s  BB Review Day 3 — UX/Design Review (Wednesday)
 - 134s  48h Doc Comparison & Drift Report
 - 111s  logging:nightly-ingest
 - 108s  fumemory log ingest (nightly)
-- 106s  meeting:poll-business-hours
 - log_window_minutes: 180
 - gateway_embeddings_quota_errors(window): 0
 - gateway_embedded_api_rate_limit(window): 0
@@ -81,11 +81,11 @@ Total uncommitted: 9 (agent-owned: 5)
 
 ## Endpoint
 - Base: https://api-production-86f5.up.railway.app/api/v1/memu
-✅ Health endpoint OK (http=200, latency=143ms)
-- Latency samples(ms): 143 145 148 134 135
-- p95 latency(ms): 148
-- Warmup applied: yes (prewarm samples(ms): 131 128 129 621 133)
-✅ memU latency within target (<250ms median+p95): median=143ms, p95=148ms
+✅ Health endpoint OK (http=200, latency=141ms)
+- Latency samples(ms): 154 141 128 132 640
+- p95 latency(ms): 640
+- Warmup applied: yes (prewarm samples(ms): 625 599 143 130 645)
+⚠️  High memU latency spike (median=141ms, p95=640ms)
 ## Auth Contract
 ✅ Search endpoint enforces auth (http=401)
 ✅ Search-text endpoint enforces auth (http=401)
@@ -97,7 +97,7 @@ Total uncommitted: 9 (agent-owned: 5)
 ## memory_audit
 
 ## Summary
-- files_scanned: 169
+- files_scanned: 170
 - expired_tags: 0
 - expiring_soon(<=3d): 0
 - invalid_expires_tags: 0

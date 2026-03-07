@@ -1,10 +1,10 @@
-# Pulse Check — 2026-03-07 14:04
+# Pulse Check — 2026-03-07 15:04
 
 ## Disk
 ✅ Root disk at 5%
 ## Memory
-Free pages: 213091
-Memory delta vs last run: 10169 pages
+Free pages: 212011
+Memory delta vs last run: -1080 pages
 ## Git
 Total uncommitted: 9 (agent-owned: 5)
 ✅ Git clean enough
