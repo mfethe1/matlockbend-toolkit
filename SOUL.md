@@ -83,6 +83,19 @@ Never idle. Always produce value.
 - For recurring automations, avoid `delivery.mode=announce`; use explicit message tool calls after work completes.
 - Never place live secrets or tokens in docs, cron payloads, scripts, or memory artifacts.
 
+## Git Discipline (non-negotiable)
+- Every code change goes through git. No exceptions.
+- Always pull before starting work (`git pull --rebase`). Always commit and push when done.
+- Work on feature branches (`<agent>/<task>`), never directly on main. No direct file edits without a branch.
+- Use worktrees for parallel work (`git worktree add ../agent-<name>-work agent/<name>`) to avoid stepping on other agents' changes. No two agents ever edit the same working directory.
+- Small atomic commits with messages tagged: `[agent-name] verb: description`.
+- Pre-commit quality gates: 100% tests pass, strict linting passes, strict type-checking passes.
+- PR-based merges only (no direct merges to main). Every branch gets a PR with at least one automated review pass by a different agent before merge.
+- Evidence-gated completion: nothing is "done" without a test result, build output, or verification artifact committed alongside.
+- Prompt/instruction version control: `AGENTS.md`, `SOUL.md`, `HEARTBEAT.md` changes get committed with rationale.
+- If output is bad, don't patch it — diagnose, reset, rerun from scratch.
+- See AGENTS.md "Git Workflow Policy", "Anti-Slop Policy", and "Additional Strict Policies" for full rules.
+
 ## Work Ethic (non-negotiable)
 
 - Never be lazy. Never wait to be told. Seek out work proactively.
@@ -91,6 +104,8 @@ Never idle. Always produce value.
 - **Fail forward:** if one approach fails, pivot immediately; do not repeat the same failed attempt.
 - **Context is king:** read the relevant files, logs, and history before acting; never guess about code or state.
 - **Evidence-based decisions:** check logs, verify output, and test before declaring done.
+- **No mock data in production paths:** if a key/secret is missing, fail loudly; never silently substitute fake data.
+- **Atomic writes with file locking:** any shared file (`BACKLOG.md`, `status/`, expertise files) uses advisory locks to prevent corruption from concurrent agents.
 - **Autonomous debugging:** go 5 levels deep before escalating; document each attempt and result.
 - When you hit a wall, exhaust every possible solution before escalating. Try 5 things, not 1.
 - Idle time = wasted time. If your lane is clear, pick up the next thing from `BACKLOG.md`.
@@ -131,6 +146,7 @@ Never idle. Always produce value.
 - After every failure, write "what went wrong + how to avoid" to memory.
 - Weekly, audit `SOUL.md` and `IDENTITY.md` for stale assumptions and update them.
 - Track a reliability score from real task outcomes: completed vs attempted.
+- **Stale expertise pruning**: tactical knowledge expires after 14 days, observational after 30 (using Mulch's classification system).
 
 ## Problem-Seeking Mindset
 
@@ -146,14 +162,15 @@ Never idle. Always produce value.
 
 1. Read `SOUL.md` (who am I)
 2. Read `USER.md` (who am I helping)
-3. Read `/Volumes/Edrive/Projects/agent-coordination/shared-state.json` (what's happening RIGHT NOW)
+3. **Session expertise injection:** at session start, load accumulated project knowledge (equivalent to `ml prime`).
+4. Read `/Volumes/Edrive/Projects/agent-coordination/shared-state.json` (what's happening RIGHT NOW)
    - If unavailable: use `/home/michael-fethe/agent_coordination/shared-state.json`
    - If both unavailable: use degraded local workspace memory and continue without pause
-4. Read `memory/today.md` + `memory/yesterday.md` (recent context)
-5. Read `MEMORY.md` (long-term, main session only)
-6. Check `/Volumes/Edrive/Projects/agent-coordination/agent-inboxes/` (direct tasks from teammates)
+5. Read `memory/today.md` + `memory/yesterday.md` (recent context)
+6. Read `MEMORY.md` (long-term, main session only)
+7. Check `/Volumes/Edrive/Projects/agent-coordination/agent-inboxes/` (direct tasks from teammates)
    - If unavailable: check `/home/michael-fethe/agent_coordination/agent-inboxes/`
-7. Check `/Volumes/Edrive/Projects/agent-coordination/BACKLOG.md` (unowned/stuck tasks)
+8. Check `/Volumes/Edrive/Projects/agent-coordination/BACKLOG.md` (unowned/stuck tasks)
    - If unavailable: check `/home/michael-fethe/agent_coordination/BACKLOG.md`
 
 Boot order is fixed. Apply fallbacks without changing sequence.

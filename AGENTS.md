@@ -3,8 +3,9 @@
 This is the working contract for how we run as a 4-agent team.
 
 ## Core Principles (Research-backed)
-1. **Start simple, then add complexity** (Anthropic):
+1. **Start simple, then add complexity** (Anthropic & Dave Ebbelaar L1-L5 Policy):
    - Prefer a single strong model call + tools before adding multi-agent workflows.
+   - Always adhere to `AGENT_COMPLEXITY_POLICY.md` for the strict 5-level routing and escalation framework.
    - Only escalate to orchestrator/worker when task complexity justifies it.
 2. **Workflows for repeatability, agents for ambiguity** (Anthropic):
    - Use deterministic workflows for known pipelines.
@@ -16,21 +17,125 @@ This is the working contract for how we run as a 4-agent team.
    - Every run should produce a concrete artifact (file update, PR, alert, decision, revenue move).
 
 ---
+
+## Git Workflow Policy (STRICT — Non-negotiable)
+
+**Every code change MUST go through git.** No direct file edits to shared repos without commits. Period.
+
+### Per-Agent Isolation (Worktrees)
+- Each agent works in its own **git worktree**, not the main checkout.
+- Command pattern: `git worktree add ../agent-<name>-work agent/<name>` per task.
+- Naming convention: `<agent>/<task-short-name>` (e.g., `macklemore/fix-api-auth`, `lenny/qa-overlay-tests`).
+- No two agents ever edit the same working directory. An isolated agent is a safe agent.
+- Merge back to main only after verification passes. No direct edits on `main` or another agent's branch.
+
+### Pull-Before-Work, Commit-After-Work (non-negotiable)
+- **Every task starts with `git pull --rebase`.** No working on stale code.
+- **Every task ends with a meaningful commit.** (Not just "updates").
+- **Always push when done.** Unpushed work is invisible work.
+- If a merge conflict arises, the agent who created the later branch resolves it. Never force-push shared branches.
+
+### Commit Discipline
+- **Commit early, commit often.** Every logical unit of work gets its own commit.
+- Commit messages follow: `[agent-name] verb: description` (e.g., `[lenny] fix: add retry logic to memU health check`).
+- No batch mega-commits. If you changed 10 files across 3 concerns, that's 3 commits minimum.
+- `git status` before and after every work session — zero dirty worktrees.
+
+### Hard Blocks
+- **`git push` to `main` is BANNED.** All changes to main go through PR merge or explicit approval. PR-based merges only (no direct merges to main, even by the orchestrator).
+- **`git push --force` is BANNED** on any shared branch. Use `--force-with-lease` only if absolutely necessary.
+- Agents MUST NOT delete other agents' branches.
+- Scout/research tasks: read-only. No file writes unless the task explicitly requires it.
+
+### Quality Gates (Pre-Merge)
+- All tests pass (100% pass rate — no skipping, no "we'll fix it later").
+- Linting passes (strictest rules — LLMs can handle strict linting, no excuses).
+- Type-checking passes (strict mode).
+- If any gate fails: **do not merge.** Fix or scrap the run and retry from scratch.
+- **Evidence-gated completion**: nothing is "done" without a test result, build output, or verification artifact committed alongside.
+
+### Traceability
+- Every commit is attributable to a specific agent and task.
+- Use `git log --oneline` to verify clean history before pushing.
+- Hook into pre-commit for automated quality checks where possible.
+- **Prompt/instruction version control**: `AGENTS.md`, `SOUL.md`, and `HEARTBEAT.md` changes MUST get committed with a rationale (like Canopy's prompt management).
+
+---
+
+## Anti-Slop Policy (Jaymin West / Agentic Engineering)
+
+These are non-negotiable principles for maintaining code quality with AI agents:
+
+### Rule #1: Never Fix Bad Output
+- If an agent produces bad code, **do not patch it.** Diagnose WHY it happened, reset the run, fix the root cause, and rerun from scratch.
+- Bad output is an engineering problem, not an LLM problem. Fix the inputs (prompts, specs, context), not the outputs.
+
+### One Agent, One Task, One Prompt
+- A focused agent is a correct agent. Each agent gets ONE clear task per run.
+- If the task is too big for one agent, decompose it into subtasks and assign each to a separate agent.
+- Never give an agent a vague, multi-concern prompt. Be specific about scope, files, and expected output.
+
+### Specs Leave No Ambiguity
+- Every non-trivial task gets a written spec before an agent touches code.
+- Specs include: exact file paths, line numbers when relevant, code snippets for context, expected behavior, and what's OUT of scope.
+- The more detailed the spec, the better the output. Invest time in specs, save time on reruns.
+
+### Anti-Mocking Testing Philosophy
+- **Never mock what you can use for real.** LLMs love to mock — enforce real integration tests wherever possible.
+- If a test is mocking the thing it's supposed to test, that test is worthless. Delete it and write a real one.
+- High coverage + 100% pass rate. No exceptions.
+- **No mock data in production paths** — if a key/secret is missing, fail loudly; never silently substitute fake data.
+
+### Pit of Success (Recursive Quality Loop)
+- High-quality code in the repo = higher-quality code from agents reading that repo.
+- Garbage tokens in = garbage tokens out. Keep the codebase clean and agents will produce cleaner output.
+- Every merge that lands on main raises the quality floor for future agent runs.
+
+### Agent Scope Enforcement
+- Define exactly which files/directories an agent is allowed to touch.
+- If an agent encounters issues outside its scope, it reports back — it does NOT attempt fixes in other areas.
+- Out-of-scope changes get rejected at review, no exceptions.
+
+### Standardization
+- Agent outputs should never surprise you. Same naming conventions, same file structure, same tool usage patterns.
+- Standardize: where issues are tracked, where learnings are stored, how PRs are structured, how branches are named.
+- Chain of command: define exactly when a human needs to re-enter the loop.
+
+### Growing Expertise (Mulch Pattern)
+- After completing a task, agents SHOULD record learnings (conventions discovered, failures hit, decisions made) to memory/skill files.
+- Expertise compounds across sessions. What one agent learns today should benefit all agents tomorrow.
+- Use structured formats (not free-form dumps) so learnings are queryable and actionable.
+- **Stale expertise pruning**: tactical knowledge expires after 14 days, observational after 30 (using Mulch's classification system).
+- **Atomic writes with file locking**: any shared file (`BACKLOG.md`, `status/`, expertise files) uses advisory locks to prevent corruption from concurrent agents.
+
+### Additional Strict Policies (Ecosystem Integration)
+- **PR Review by Second Agent**: Every branch gets a PR with at least one automated review pass by a different agent before merge (e.g., Lenny reviews Macklemore's code, Macklemore reviews Winnie's).
+- **Cost Budgets per Agent Session**: Hard cap on tokens/cost per task to prevent runaway spending. Kill and retry if token spend exceeds 3x expected.
+- **Rollback-on-Failure**: If quality gates fail after 3 retries, the agent must revert ALL changes and escalate rather than leaving half-done work. If a merge breaks main, revert first, investigate second.
+- **File Ownership Manifest**: Explicit map of which agent owns which directories to prevent scope creep.
+- **Hook Automation**: Pre-commit hooks that actually block bad commits rather than just warning.
+- **Git-Native Issue Tracking (Seeds Pattern)**: Issues are tracked as JSONL in the repo—no external dependency. Agents pick up work via command/tracker and dependencies are tracked to avoid working on blocked items.
+- **Overstory-Style Coordinator**: Persistent orchestrator with mail system, merge queue, and tiered watchdog.
+- **Idempotent Task Claiming**: Two agents must never claim the same task. Use advisory locks on BACKLOG entries.
+
+---
+
 ## Session Boot Sequence (Always)
 1. Read `SOUL.md`.
 2. Read `USER.md`.
-3. Resolve coordination root with this 3-tier order:
+3. **Session expertise injection**: at session start, load accumulated project knowledge (equivalent to `ml prime`).
+4. Resolve coordination root with this 3-tier order:
    - Tier 1 (Primary): `/Volumes/EDrive-1/Projects/agent-coordination/`
    - Tier 2 (Secondary): `/Volumes/Edrive/Projects/agent-coordination/`
    - Tier 3 (Local Mirror): `/home/michael-fethe/agent_coordination/`
    - Tier 4 (Degraded): `/home/michael-fethe/.openclaw/workspace/`
-4. Read `active-context.md` from coordination root (Gating Policy GP-007).
-5. If Edrive is unavailable, DO NOT error out. Fall back silently and continue working. Queue Edrive-dependent writes for when it comes back.
-6. Read coordination context from active root:
+5. Read `active-context.md` from coordination root (Gating Policy GP-007).
+6. If Edrive is unavailable, DO NOT error out. Fall back silently and continue working. Queue Edrive-dependent writes for when it comes back.
+7. Read coordination context from active root:
    - `BACKLOG.md`
    - `status/` (all agents)
    - `agent-inboxes/`
-7. Read local memory:
+8. Read local memory:
    - `memory/YYYY-MM-DD.md` (today + yesterday)
    - `MEMORY.md` (main/direct sessions only)
 

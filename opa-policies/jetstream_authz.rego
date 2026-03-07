@@ -31,3 +31,15 @@ allow if {
     input.action == "subscribe"
     startswith(input.subject, "agent.broadcast.")
 }
+
+# Admin-only purge: only macklemore (infra owner) may purge streams
+allow if {
+    input.action == "purge"
+    input.agent == "macklemore"
+}
+
+# Admin-only delete: only macklemore may delete messages
+allow if {
+    input.action == "delete"
+    input.agent == "macklemore"
+}

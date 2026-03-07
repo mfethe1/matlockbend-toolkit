@@ -1,19 +1,39 @@
 {
   "agent": "lenny",
+  "updated_at": "2026-03-07T00:21:00-05:00",
   "status": "active",
-  "updated_at": "2026-03-06T19:50:00-05:00",
-  "current_tasks": ["NATS-001", "FAL-001", "OPA-001-prep"],
-  "last_run": {
-    "NATS-001": "PASS — JetStream OK, 2 streams healthy (AGENT_EVENTS:15msgs, ALIGNMENT:21msgs), 3 consumers, no lag",
-    "FAL-001": "DEGRADED — All Edrive paths offline, workspace fallback operational, 3 agents stale (mac/rosie/winnie)",
-    "OPA-001": "READY — OPA v1.14.0 installed, jetstream_authz.rego functional, lane_lock.rego has deny rules, gaps: no SDK pre-flight wiring"
+  "mode": "degraded",
+  "edrive": "all_unavailable",
+  "coordination_root": "workspace_fallback",
+  "current_task": "NATS-001/FAL-001/OPA-001 cron run + P0 inbox flush",
+  "nats_health": {
+    "server": "OK — v2.12.4 PID 59152",
+    "streams": 2,
+    "consumers": 4,
+    "messages": 58,
+    "api_errors": 20,
+    "AGENT_EVENTS": "health_adoption_consumer created (pull, ack-explicit, 17 unprocessed)",
+    "ALIGNMENT": "3 consumers — Lenny/Rosie/Winnie — all 0 pending"
   },
-  "degraded_mode": true,
-  "degraded_reason": "EDrive-1 + Edrive + local mirror all OFFLINE",
-  "alerts_needed": ["macklemore stale ~70h", "winnie stale ~57h", "rosie.json no timestamp"],
-  "next_steps": [
-    "Wire OPA pre-flight check into agent publish SDK",
-    "Alert Macklemore/Rosie/Winnie stale status",
-    "Queue Edrive sync on mount recovery"
-  ]
+  "fal001": {
+    "tier1_edrive1": "UNAVAILABLE",
+    "tier2_edrive2": "UNAVAILABLE",
+    "tier3_local_mirror": "UNAVAILABLE",
+    "tier4_workspace": "OPERATIONAL",
+    "degraded_since": "2026-03-07T00:00:00-05:00"
+  },
+  "opa001_prep": {
+    "policy_file": "opa-policies/jetstream_authz.rego",
+    "version": "v2 — added purge+delete admin rules",
+    "tests_passing": 6,
+    "gap_closed": "purge/delete admin-only rule for macklemore",
+    "remaining": "wire into SDK publish path — next dev session"
+  },
+  "inbox_p0": {
+    "task": "update_memu.md",
+    "action": "git pulled (already up to date), triggered Railway redeploy for /search/async endpoint",
+    "commit": "9dbc513",
+    "status": "DONE — awaiting Railway deploy (2-3min)"
+  },
+  "next": "OPA-001 SDK integration once dev session opens"
 }
