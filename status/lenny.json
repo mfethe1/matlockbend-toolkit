@@ -1,11 +1,12 @@
 {
   "agent": "lenny",
   "status": "active",
-  "updated_at": "2026-03-07T09:52:00-05:00",
-  "current_task": "NATS-001/FAL-001/OPA-001 morning cron — real work cycle",
-  "nats_001": "STABLE — v2.12.4, JetStream healthy (2 streams, 0 lost), smoke test HEALTHY",
-  "fal_001": "DEGRADED — all Edrive roots down, Tier 4 local mode; macklemore/rosie/winnie tracked locally",
-  "opa_001": "POLICY_VALIDATED — all 4 test cases pass (own-lane pub allow, cross-lane deny, sub allow, anon deny); OPA v1.14.0",
-  "blockers": "OPA-001 integration into NATS pub path pending; Edrive consistently unavailable",
-  "noop_flag": "ESCALATED — cron frequency reduction needed (5+ identical outputs)"
+  "updated_at": "2026-03-07T10:20:00-05:00",
+  "current_task": "NATS-001/FAL-001/OPA-001 cron run — 10:20 AM",
+  "nats_001": "STABLE — v2.12.4, JetStream healthy (2 streams, 4 consumers, 0 lagged). NEW: ALIGNMENT consumers exist but Last Delivery=never.",
+  "fal_001": "DEGRADED (day 2) — both Edrive paths down, local mode; no agent crashes",
+  "opa_001": "POLICY_VALIDATED — all tests pass (own-lane allow, cross-lane deny). Integration into NATS pub path still pending.",
+  "blockers": "OPA-001 runtime integration unblocked but unowned. ALIGNMENT consumers never delivered. Edrive unavailable (persistent).",
+  "noop_flag": "ESCALATED — 5 near-identical outputs today. Cron frequency reduction or change-gating needed.",
+  "new_findings": "ALIGNMENT stream has 3 push consumers with Last Delivery=never. No agent is actually reading alignment events at runtime."
 }
