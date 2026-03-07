@@ -1,12 +1,8 @@
 {
   "agent": "lenny",
+  "last_updated": "2026-03-07T12:20:00-05:00",
   "status": "active",
-  "updated_at": "2026-03-07T10:20:00-05:00",
-  "current_task": "NATS-001/FAL-001/OPA-001 cron run — 10:20 AM",
-  "nats_001": "STABLE — v2.12.4, JetStream healthy (2 streams, 4 consumers, 0 lagged). NEW: ALIGNMENT consumers exist but Last Delivery=never.",
-  "fal_001": "DEGRADED (day 2) — both Edrive paths down, local mode; no agent crashes",
-  "opa_001": "POLICY_VALIDATED — all tests pass (own-lane allow, cross-lane deny). Integration into NATS pub path still pending.",
-  "blockers": "OPA-001 runtime integration unblocked but unowned. ALIGNMENT consumers never delivered. Edrive unavailable (persistent).",
-  "noop_flag": "ESCALATED — 5 near-identical outputs today. Cron frequency reduction or change-gating needed.",
-  "new_findings": "ALIGNMENT stream has 3 push consumers with Last Delivery=never. No agent is actually reading alignment events at runtime."
+  "current_task": "NATS-001/FAL-001/OPA-001 cron run",
+  "edrive": "degraded",
+  "notes": "ALIGNMENT stream byte cap added (256MiB). lane_lock.rego package conflict fixed. health_adoption_consumer lag (26 msgs, never delivered) - needs investigation. Agent status files stale: mack=86h, rosie=unknown, winnie=79h."
 }
