@@ -38,6 +38,27 @@ CRON_MAX_SLOW_JOB_MS=$(grep -oE 'max_slow_job_ms: [0-9]+' "$WORKSPACE/agents/mac
 PREV_CRON_SLOW=$(grep -oE '"cron_slow_jobs_over_60s": [0-9]+' "$JSON_OUT" 2>/dev/null | head -n1 | sed -E 's/.*: *([0-9]+).*/\1/' || echo "-1")
 CRON_SLOW_JOBS_INCREASING=$( [ "${CRON_SLOW_JOBS:-0}" != "null" ] && [ "$PREV_CRON_SLOW" -ge 0 ] && [ "${CRON_SLOW_JOBS:-0}" -gt "$PREV_CRON_SLOW" ] && echo "true" || echo "false")
 
+# Extract top 5 slow jobs as JSON array from cron_health_report.md
+CRON_TOP_SLOW_JOBS=$(python3 - <<'PYEOF'
+import re, json
+try:
+    with open("/Users/mfethe/openclaw-shared/workspace/agents/macklemore/cron_health_report.md") as f:
+        content = f.read()
+    m = re.search(r"## Slow Job Breakdown.*?\n((?:- \d+s  .+\n){1,5})", content, re.DOTALL)
+    if m:
+        entries = []
+        for line in m.group(1).strip().split("\n")[:5]:
+            parts = line.lstrip("- ").split("s  ", 1)
+            if len(parts) == 2:
+                entries.append({"secs": int(parts[0]), "name": parts[1].strip()})
+        print(json.dumps(entries))
+    else:
+        print("[]")
+except Exception as e:
+    print("[]")
+PYEOF
+)
+
 cat <<EOF > "$JSON_OUT"
 {
   "timestamp": "$(date -u +'%Y-%m-%dT%H:%M:%SZ')",
@@ -59,7 +80,8 @@ cat <<EOF > "$JSON_OUT"
   "cron_slow_jobs_over_60s": ${CRON_SLOW_JOBS:-null},
   "cron_max_slow_job_ms": ${CRON_MAX_SLOW_JOB_MS:-null},
   "cron_slow_jobs_increasing": ${CRON_SLOW_JOBS_INCREASING},
-  "cron_performance_degraded": ${CRON_PERF_DEGRADED}
+  "cron_performance_degraded": ${CRON_PERF_DEGRADED},
+  "cron_top_slow_jobs": ${CRON_TOP_SLOW_JOBS}
 }
 EOF
 
