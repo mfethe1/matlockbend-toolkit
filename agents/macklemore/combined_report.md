@@ -1,9 +1,9 @@
-# Combined Pulse Report — 2026-03-07 12:05
+# Combined Pulse Report — 2026-03-07 13:04
 
 ---
 ## check_oauth_health
 
-  "checked_at": "2026-03-07T17:05:22.756949Z",
+  "checked_at": "2026-03-07T18:04:54.876065Z",
   "alerts": [
     {
       "provider": "openai-codex",
@@ -18,11 +18,11 @@
 ## Disk
 ✅ Root disk at 5%
 ## Memory
-Free pages: 145832
-Memory delta vs last run: 73743 pages
+Free pages: 202922
+Memory delta vs last run: 57090 pages
 ## Git
-Total uncommitted: 10 (agent-owned: 6)
-⚠️  6 agent-owned files uncommitted — auto-commit candidate
+Total uncommitted: 10 (agent-owned: 5)
+✅ Git clean enough
 ## EDrive
 ✅ EDrive mounted
 ## Railway
@@ -39,15 +39,26 @@ Total uncommitted: 10 (agent-owned: 6)
 ## Summary
 - parser_mode: jobs.json
 - jobs_enabled: 38
-- jobs_running_now: 2
+- jobs_running_now: 1
 - jobs_with_issues: 0
 - jobs_with_invalid_model_refs: 0
 - model_autofixes_applied: 0
 - delivery_target_autofixes_applied: 0
-- avg_last_duration_ms: 108065
+- avg_last_duration_ms: 97947
 - p95_last_duration_ms: 382376
-- slow_jobs_over_60s: 18
+- slow_jobs_over_60s: 17
 - max_slow_job_ms: 588937
+## Slow Job Breakdown (>60s, top 10)
+- 588s  rareagent.work Content Refresh (Every 3 Days)
+- 382s  Rosie: AI News Scraper (2x daily) → rareagent.work
+- 248s  Customer Feedback Cycle — All Projects (Wed 2 PM)
+- 242s  Daily Agent Research & Consensus (Firecrawl)
+- 165s  Lenny Fumemory Sync Run
+- 155s  BB Review Day 1 — Trade/Construction Expert (Monday)
+- 145s  BB Review Day 3 — UX/Design Review (Wednesday)
+- 145s  Macklemore Hourly Self-Improvement
+- 134s  48h Doc Comparison & Drift Report
+- 111s  logging:nightly-ingest
 - log_window_minutes: 180
 - gateway_embeddings_quota_errors(window): 0
 - gateway_embedded_api_rate_limit(window): 0
@@ -70,10 +81,10 @@ Total uncommitted: 10 (agent-owned: 6)
 
 ## Endpoint
 - Base: https://api-production-86f5.up.railway.app/api/v1/memu
-✅ Health endpoint OK (http=200, latency=142ms)
-- Latency samples(ms): 142 156 129 249 135
-- p95 latency(ms): 249
-✅ memU latency within target (<250ms median+p95): median=142ms, p95=249ms
+✅ Health endpoint OK (http=200, latency=137ms)
+- Latency samples(ms): 130 141 137 145 135
+- p95 latency(ms): 145
+✅ memU latency within target (<250ms median+p95): median=137ms, p95=145ms
 ## Auth Contract
 ✅ Search endpoint enforces auth (http=401)
 ✅ Search-text endpoint enforces auth (http=401)
@@ -85,7 +96,7 @@ Total uncommitted: 10 (agent-owned: 6)
 ## memory_audit
 
 ## Summary
-- files_scanned: 165
+- files_scanned: 167
 - expired_tags: 0
 - expiring_soon(<=3d): 0
 - invalid_expires_tags: 0
