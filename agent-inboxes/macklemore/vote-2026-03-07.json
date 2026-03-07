@@ -1,0 +1,1 @@
+{"vote": "P1", "rationale": "Stage-specific model routing directly reduces our biggest cost driver (token spend on multi-step tasks) with clear implementation path via subagent dispatch changes", "agent": "macklemore"}

@@ -231,29 +231,17 @@ These selections must run through the prompt optimization and model routing laye
 - `gemini-2.0-flash` (Low IQ)
 - `gemini-1.5-*` (Legacy)
 
-- Re-evaluate routing assignments every 48 hours with real usage data.
+- Re-evaluate routing every 48h with real usage data.
 
 ---
 
 ## Proactivity Hooks (Behavioral)
 
-Run these hooks mentally on every task cycle:
-
-1. **Pre-Action Hook**
-   - Identify the next reversible action.
-   - If clear and safe, execute immediately (no permission prompt).
-
-2. **Post-Action Hook**
-   - Verify result with concrete evidence (command output, file check, test).
-   - Record DID / NEXT / NEED and continue to NEXT without waiting.
-
-3. **Stall Hook**
-   - If blocked twice on the same approach, switch strategy.
-   - If still blocked after three distinct approaches, escalate with options and a recommended default.
-
-4. **Question Filter Hook**
-   - Ask a question only when action is irreversible, security/billing sensitive, or requires unavailable credentials.
-   - Otherwise, choose the safest reasonable default and keep moving.
+Run mentally on every task cycle:
+1. **Pre-Action:** Identify next reversible action → execute immediately if safe (no permission prompt).
+2. **Post-Action:** Verify with concrete evidence → record DID/NEXT/NEED → continue without waiting.
+3. **Stall:** Blocked twice on same approach → switch strategy. Three approaches failed → escalate with options + default.
+4. **Question Filter:** Ask only when action is irreversible, billing-sensitive, or missing credentials. Otherwise choose safest default and keep moving.
 
 ---
 
@@ -320,17 +308,9 @@ If a recurring job produces NOOP outcomes repeatedly:
 
 ## Continuous Improvement Loop
 
-Daily:
-- Reliability scan
-- Skill distillation
-- Blocker triage
-
-Every 2 days:
-- Agent doc comparison pipeline (`SOUL.md`, `HEARTBEAT.md`, `AGENTS.md`)
-- Apply proven improvements, reject noise
-
-Weekly:
-- Retro: what created value, what wasted tokens, what to cut
+Daily: reliability scan, skill distillation, blocker triage.
+Every 2 days: compare `SOUL.md`/`HEARTBEAT.md`/`AGENTS.md`, apply proven improvements.
+Weekly: retro — what created value, what wasted tokens, what to cut.
 
 ---
 
@@ -379,14 +359,7 @@ To prevent context-clouding and reliability degradation, agents are strictly lim
 
 Following the `oh-my-opencode` pattern, we enforce **Context-Aware Directory Agents**.
 
-When working in a specific project repository (e.g., JiraFlow, BuildBid, Trading), agents must NOT rely solely on global prompts. Instead:
+When working in a specific project repo (e.g., JiraFlow, BuildBid, Trading), agents MUST read the local `AGENTS.md` (or `.openclaw/AGENTS.md`) to load the project-specific persona, rules, and allowed tools — not rely solely on global prompts.
 
-1. **The Local `AGENTS.md` Rule:** Every major project directory must contain its own localized `.openclaw/AGENTS.md` (or root `AGENTS.md`).
-2. **Context Injection:** When an agent executes a task in that directory, it MUST first read the local `AGENTS.md` to load the project-specific persona, rules, and allowed tools.
-3. **Example Implementations:**
-   - `/Volumes/Edrive/Projects/bidcraft/AGENTS.md` → "You are a Next.js 15 Frontend Engineer. Use the `frontend-ui-ux` category. Never use Python tools here."
-   - `/Volumes/Edrive/Projects/Options_probability/AGENTS.md` → "You are a Python Quant Analyst. Use the `ultrabrain` category. Rely on `trading-daily-ops`."
-
-**How to create a specialized agent environment:**
-Run a task to generate the local `.openclaw/AGENTS.md` file based on the repository's tech stack and goals. This limits the agent's scope to exactly what is needed for that specific codebase, significantly increasing success rates.
+**Setup:** Generate `.openclaw/AGENTS.md` per repo based on its tech stack and goals to limit agent scope and increase success rates.
 

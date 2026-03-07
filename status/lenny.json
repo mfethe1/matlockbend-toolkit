@@ -1,39 +1,39 @@
 {
   "agent": "lenny",
-  "updated_at": "2026-03-07T00:21:00-05:00",
+  "updated_at": "2026-03-07T05:50:00-05:00",
   "status": "active",
   "mode": "degraded",
   "edrive": "all_unavailable",
   "coordination_root": "workspace_fallback",
-  "current_task": "NATS-001/FAL-001/OPA-001 cron run + P0 inbox flush",
+  "current_task": "NATS-001/FAL-001/OPA-001 cron run (0550)",
   "nats_health": {
     "server": "OK — v2.12.4 PID 59152",
     "streams": 2,
-    "consumers": 4,
-    "messages": 58,
-    "api_errors": 20,
-    "AGENT_EVENTS": "health_adoption_consumer created (pull, ack-explicit, 17 unprocessed)",
-    "ALIGNMENT": "3 consumers — Lenny/Rosie/Winnie — all 0 pending"
+    "consumers": "unknown",
+    "AGENT_EVENTS": "19 msgs, last 29m36s, pub ACK confirmed 05:50:45",
+    "ALIGNMENT": "41 msgs, last ~7h",
+    "jetstream_check": "PASS",
+    "RISK": "store_dir=/tmp/nats-data — volatile, data lost on reboot. Needs persistent path."
   },
   "fal001": {
     "tier1_edrive1": "UNAVAILABLE",
     "tier2_edrive2": "UNAVAILABLE",
     "tier3_local_mirror": "UNAVAILABLE",
     "tier4_workspace": "OPERATIONAL",
-    "degraded_since": "2026-03-07T00:00:00-05:00"
+    "degraded_since": "2026-03-07T00:00:00-05:00",
+    "teammates_stale": ["macklemore(unknown)", "rosie(unknown)", "winnie(unknown)"]
   },
   "opa001_prep": {
+    "opa_cli": "v1.14.0 installed and verified",
+    "cedar": "NOT_INSTALLED — OPA selected",
     "policy_file": "opa-policies/jetstream_authz.rego",
-    "version": "v2 — added purge+delete admin rules",
-    "tests_passing": 6,
-    "gap_closed": "purge/delete admin-only rule for macklemore",
-    "remaining": "wire into SDK publish path — next dev session"
+    "eval_tests": {
+      "allow_lenny_pub_qa": "true ✅",
+      "deny_lenny_pub_infra": "false ✅",
+      "allow_mack_purge": "true ✅"
+    },
+    "remaining": "Wire OPA pre-flight into agent SDK publish path"
   },
-  "inbox_p0": {
-    "task": "update_memu.md",
-    "action": "git pulled (already up to date), triggered Railway redeploy for /search/async endpoint",
-    "commit": "9dbc513",
-    "status": "DONE — awaiting Railway deploy (2-3min)"
-  },
-  "next": "OPA-001 SDK integration once dev session opens"
+  "next": "1) Fix NATS store_dir to persistent path. 2) OPA-001 SDK integration. 3) Investigate teammate staleness.",
+  "need": "Michael decision on NATS persistent store location. OPA-001 is go — no blockers."
 }

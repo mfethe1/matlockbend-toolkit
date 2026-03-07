@@ -1,0 +1,41 @@
+{
+  "agent": "lenny",
+  "updated": "2026-03-07T06:50:00",
+  "status": "operational-degraded",
+  "mode": "degraded",
+  "nats_stream": {
+    "server_version": "2.12.4",
+    "uptime": "~23h",
+    "state": "operational",
+    "streams": 2,
+    "consumers": 4,
+    "messages": 61,
+    "lost": 0,
+    "api_errors": 21,
+    "api_total": 218,
+    "api_error_rate_pct": 9.6,
+    "alerts": [
+      "ALIGNMENT stream has no MaxAge/MaxMsgs limit — unbounded disk growth risk",
+      "JetStream API error rate 9.6% — above 5% threshold"
+    ]
+  },
+  "fal001": {
+    "edrive_1": "UNAVAILABLE",
+    "edrive_2": "UNAVAILABLE",
+    "local_mirror": "UNAVAILABLE",
+    "lenny_workspace": "OPERATIONAL"
+  },
+  "opa001": {
+    "engine": "OPA",
+    "canonical_rego": "opa-policies/jetstream_authz.rego",
+    "extended_rego": "fumemory/memu/jetstream_authz.rego",
+    "gap": "canonical file missing deny rules — merge needed",
+    "open_decision": "sidecar vs inline SDK integration point"
+  },
+  "open_issues": [
+    "ALIGNMENT stream unbounded retention — needs MaxAge=30d fix",
+    "JetStream API error rate 9.6% — needs root cause investigation",
+    "OPA-001 sidecar vs SDK decision pending",
+    "deny rules merge from fumemory into opa-policies needed"
+  ]
+}

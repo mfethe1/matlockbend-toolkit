@@ -1,5 +1,5 @@
 # BACKLOG.md — Agent Coordination
-**Last Updated:** 2026-03-05 09:00 ET by Macklemore
+**Last Updated:** 2026-03-07 07:00 ET by Macklemore
 **Lane-Lock:** JiraFlow + BuildBid ONLY. FermWare/NexusOS/OptionsFlow are PARKED.
 
 ## 🚀 ACTIVE EPIC: Phase 3 - Job Costing & Actuals
@@ -16,6 +16,18 @@
 - [ ] Job Costing UI Dashboard scaffold (Winnie) - *In Progress*
 - [ ] Connect QBO OAuth to real App Keys
 - [ ] Implement AI Auto-Reconciliation into the Webhook listener
+
+## 🗳️ PENDING CONSENSUS: Stage-Specific Model Routing (P1)
+**Status:** Voting Open | **Deadline:** 2026-03-07 19:00 EST
+**Research:** `memory/agent-research-2026-03-07.md`
+**Votes:** Macklemore=P1 | Rosie=pending | Winnie=pending | Lenny=pending
+**If approved, execution plan:**
+1. Macklemore: Add `modelTier` param to subagent dispatch (fast/balanced/deep) — 2h
+2. Macklemore: Implement routing logic: research/gathering tasks → Sonnet, synthesis/decisions → Opus — 3h
+3. Lenny: QA validation — compare token costs before/after on 5 representative tasks — 2h
+4. Winnie: Update AGENTS.md model strategy section with per-stage routing policy — 1h
+5. All: 48h observation window, measure actual cost delta
+**Lane-lock:** Will lock to Macklemore once consensus confirms P1
 
 ## ✅ RESOLVED SINCE LAST RUN
 
