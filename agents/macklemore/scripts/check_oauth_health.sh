@@ -36,3 +36,8 @@ result = {"status": status, "checked_at": datetime.utcnow().isoformat()+"Z", "al
 json.dump(result, open(flag_file, 'w'), indent=2)
 print(json.dumps(result, indent=2))
 PYEOF
+
+# Dedup: only alert once per day per provider
+ALERT_FLAG="/Users/mfethe/openclaw-shared/workspace/agents/macklemore/oauth_alert_sent.flag"
+TODAY=$(date +%Y-%m-%d)
+LAST_ALERT=$(cat "$ALERT_FLAG" 2>/dev/null || echo "")
