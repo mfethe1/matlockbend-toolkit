@@ -27,11 +27,15 @@
     "status": "merged",
     "opa_check": "PASS",
     "deny_rules": "PRESENT",
-    "open_decision": "sidecar vs inline SDK integration point — still pending Michael input"
+    "open_decision": "sidecar vs inline SDK integration point \u2014 still pending Michael input"
   },
   "open_issues": [
     "OPA-001 sidecar vs SDK deployment decision pending Michael",
-    "Edrive coordination paths fully unavailable — degraded mode",
+    "Edrive coordination paths fully unavailable \u2014 degraded mode",
     "This cron task NOOP risk: same task run 5+ times; recommend restructure"
-  ]
+  ],
+  "last_heartbeat": "2026-03-07T11:20:00-05:00",
+  "nats_001": "stable",
+  "fal_001": "degraded-operational",
+  "opa_001": "policy-implemented-needs-tests"
 }
