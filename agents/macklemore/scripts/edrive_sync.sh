@@ -18,8 +18,8 @@ log() {
 }
 
 if [ ! -d "$EDRIVE_COORD" ]; then
-    log "❌ Edrive path not found or unreadable: $EDRIVE_COORD"
-    exit 1
+    log "⚠️ Edrive path not found or unreadable: $EDRIVE_COORD — degraded mode, skipping sync."
+    exit 0  # Expected: Edrive not always mounted; do not fail cron
 fi
 
 if [ ! -d "$WORKSPACE_COORD" ]; then
