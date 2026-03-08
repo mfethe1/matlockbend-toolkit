@@ -1,9 +1,9 @@
-# Combined Pulse Report — 2026-03-08 05:06
+# Combined Pulse Report — 2026-03-08 06:02
 
 ---
 ## check_oauth_health
 
-  "checked_at": "2026-03-08T09:06:49.613371+00:00",
+  "checked_at": "2026-03-08T10:02:25.051159+00:00",
   "alerts": [
     {
       "provider": "openai-codex",
@@ -15,13 +15,13 @@
       "provider": "google-antigravity",
       "source": "token_expiry",
       "action": "re-auth required",
-      "detail": "EXPIRED 9d ago"
+      "detail": "EXPIRED 14d ago"
     },
     {
       "provider": "google-gemini-cli",
       "source": "token_expiry",
       "action": "re-auth required",
-      "detail": "EXPIRED 9d ago"
+      "detail": "EXPIRED 14d ago"
     }
   ]
 }
@@ -31,11 +31,11 @@
 ## Disk
 ✅ Root disk at 5%
 ## Memory
-Free pages: 166748
-Memory delta vs last run: -4920 pages
+Free pages: 167348
+Memory delta vs last run: -4320 pages
 ## Git
-Total uncommitted: 21 (agent-owned: 7)
-⚠️  7 agent-owned files uncommitted — auto-commit candidate
+Total uncommitted: 8 (agent-owned: 4)
+✅ Git clean enough
 ## EDrive
 ✅ EDrive mounted
 ## Railway
@@ -49,55 +49,116 @@ Total uncommitted: 21 (agent-owned: 7)
 ---
 ## cron_health_check
 
-⚠️  cron_health_check failed after 3 attempts (timeout=45s)
+## Summary
+- parser_mode: jobs.json
+- jobs_enabled: 39
+- jobs_running_now: 1
+- jobs_with_issues: 0
+- jobs_with_invalid_model_refs: 0
+- model_autofixes_applied: 0
+- delivery_target_autofixes_applied: 0
+- avg_last_duration_ms: 103093
+- p95_last_duration_ms: 257886
+- slow_jobs_over_60s: 20
+- max_slow_job_ms: 588937
+## Slow Job Breakdown (>60s, top 10)
+- 588s  rareagent.work Content Refresh (Every 3 Days)
+- 257s  Rosie: AI News Scraper (2x daily) → rareagent.work
+- 248s  Customer Feedback Cycle — All Projects (Wed 2 PM)
+- 242s  Daily Agent Research & Consensus (Firecrawl)
+- 166s  Macklemore Hourly Self-Improvement
+- 155s  BB Review Day 1 — Trade/Construction Expert (Monday)
+- 145s  BB Review Day 3 — UX/Design Review (Wednesday)
+- 134s  48h Doc Comparison & Drift Report
+- 131s  Lenny Fumemory Sync Run
+- 127s  Macklemore Pulse (:00)
+- log_window_minutes: 180
+- gateway_embeddings_quota_errors(window): 0
+- gateway_embedded_api_rate_limit(window): 457
+- gateway_embedded_api_rate_limit_unique_minutes(window): 51
+- node_gateway_etimedout(window): 0
+- llm_profile_failover(window): 1
+- llm_failover_errors(window): 2
+- node_module_missing_ignore(window): 0
+- node_module_missing_ignore_recovered_now: false
+- gateway_delivery_recovery_budget_exceeded(window_lines): 0
+- gateway_delivery_recovery_budget_exceeded(window_unique_runs): 0
+- gateway_telegram_chat_not_found(window): 0
+- gateway_telegram_chat_not_found_legacy_alias(window): 0
+- platform_signal_issues: 3
+- platform_signal_warnings: 1
+🛑 Cron jobs healthy, but platform signals show hard failures
+## Platform Signals Requiring Attention
+- ⚠️ embedded API rate-limit sustained 51 unique minutes (> 50); total lines=457
+- ⚠️ FailoverError (LLM request timed out) 2x in window
+- ⚠️ OAuth token refresh FAILED for openai-codex (150x in window) — re-auth required
+## Platform Signals (Warnings)
+- ⚠️ LLM profile failover 1x in window (warn: Anthropic account slowness)
 
-Failure tail:
-```
-Cron health check complete. Report: agents/macklemore/cron_health_report.md
-```
+## Auto-Remediation
+- ℹ️ Skipped gateway restart for embedded API rate-limit sustained (cooldown active, 3335s elapsed < 3600s, signal=51)
 
 ---
 ## memu_health_check
 
-⚠️  memu_health_check failed after 3 attempts (timeout=45s)
-
-Failure tail:
-```
-
-```
+## Endpoint
+- Base: https://api-production-86f5.up.railway.app/api/v1/memu
+✅ Health endpoint OK (http=200, latency=133ms)
+- Latency samples(ms): 142 129 130 145 133
+- p95 latency(ms): 145
+✅ memU latency within target (<250ms median+p95): median=133ms, p95=145ms
+## Auth Contract
+✅ Search endpoint enforces auth (http=401)
+✅ Search-text endpoint enforces auth (http=401)
+✅ Add endpoint enforces auth (http=401)
+## Authenticated Roundtrip
+✅ Authenticated add+search roundtrip OK (auth_mode=x-memu-key)
 
 ---
 ## memory_audit
 
-⚠️  memory_audit failed after 3 attempts (timeout=45s)
+## Summary
+- files_scanned: 193
+- expired_tags: 0
+- expiring_soon(<=3d): 0
+- invalid_expires_tags: 0
+- low_confidence_entries: 0
+- missing_confidence_candidates: 0
+- missing_supersedes_candidates: 0
 
-Failure tail:
-```
-Audit complete. Report generated at agents/macklemore/memory_audit_report.md
-```
+## Expired Tags
+- none
+
+## Expiring Soon (<=3 days)
+- none
+
+## Invalid [EXPIRES] Tags
+- none
+
+## Low Confidence Entries
+- none
+
+## Missing Confidence Tag (Candidates)
+- none
+
+## Missing [SUPERSEDES] Tag (Candidates)
+- none
 
 ---
 ## cron_retry_autofix
 
-⚠️  cron_retry_autofix failed after 3 attempts (timeout=45s)
+- ℹ️ Skipped non-network error for 'JiraFlow Hourly Synthetics (Lenny)': None
+- ℹ️ Skipped non-network error for 'Winnie Hourly Self-Improvement': ⚠️ ✉️ Message failed
 
-Failure tail:
-```
-Starting cron_retry_debug.py...
-Report file: /Users/mfethe/openclaw-shared/workspace/agents/macklemore/scripts/../cron_retry_report.md
-Running: /opt/homebrew/bin/openclaw cron list --json
-```
+✅ No retryable failed jobs found.
 
 ---
 ## delivery_queue_cleanup
 
-⚠️  delivery_queue_cleanup failed after 3 attempts (timeout=45s)
 
-Failure tail:
-```
-✅ No permanently-failed items found.
-```
+## Summary
+- Purged: 0 | Kept: 0 | Archived to: /Users/mfethe/.openclaw/delivery-queue/archived
 
 ---
-❌ Summary: 5 diagnostic script(s) failed: cron_health_check memu_health_check memory_audit cron_retry_autofix delivery_queue_cleanup
+✅ Summary: all diagnostic scripts passed
 _Generated by run_all.sh_
