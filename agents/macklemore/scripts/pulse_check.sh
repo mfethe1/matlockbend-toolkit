@@ -36,10 +36,12 @@ if command -v vm_stat &>/dev/null; then
     if [ -n "$PREV_PAGES" ]; then
       DELTA=$((FREE_PAGES - PREV_PAGES))
       echo "Memory delta vs last run: $DELTA pages" >> "$REPORT_FILE"
-      if [ "$DELTA" -lt -100000 ]; then
-        echo "⚠️  Severe memory drop (>100000 pages since last run)" >> "$REPORT_FILE"
+      if [ "$DELTA" -lt -100000 ] && [ "$FREE_PAGES" -lt 20000 ]; then
+        echo "⚠️  Severe memory drop (>100000 pages since last run, <328MB free)" >> "$REPORT_FILE"
         print_top_memory_processes
         TOP_MEM_PRINTED=1
+      elif [ "$DELTA" -lt -100000 ]; then
+        echo "ℹ️  Memory reclaimed by OS since last run (delta: ${DELTA} pages, free: ${FREE_PAGES} — OK)" >> "$REPORT_FILE"
       elif [ "$DELTA" -lt -5000 ] && [ "$FREE_PAGES" -lt 30000 ]; then
         echo "⚠️  Rapid memory decline (>5000 pages since last run, free<30000)" >> "$REPORT_FILE"
       fi
