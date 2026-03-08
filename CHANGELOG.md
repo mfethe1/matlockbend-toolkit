@@ -1,1 +1,2 @@
 - Added memu_refine.py prototype for sleep-time memory compression (Letta pattern).
+- Added agent_memory_compressor.py implementing SimpleMem entropy filtering for novel facts.
