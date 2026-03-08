@@ -1,4 +1,4 @@
-# Cron Health Check — 2026-03-07 20:04
+# Cron Health Check — 2026-03-07 21:04
 
 ## Summary
 - parser_mode: jobs.json
@@ -8,9 +8,9 @@
 - jobs_with_invalid_model_refs: 0
 - model_autofixes_applied: 0
 - delivery_target_autofixes_applied: 0
-- avg_last_duration_ms: 90732
+- avg_last_duration_ms: 90190
 - p95_last_duration_ms: 257886
-- slow_jobs_over_60s: 17
+- slow_jobs_over_60s: 16
 - max_slow_job_ms: 588937
 ## Slow Job Breakdown (>60s, top 10)
 - 588s  rareagent.work Content Refresh (Every 3 Days)
@@ -20,9 +20,9 @@
 - 155s  BB Review Day 1 — Trade/Construction Expert (Monday)
 - 145s  BB Review Day 3 — UX/Design Review (Wednesday)
 - 134s  48h Doc Comparison & Drift Report
+- 131s  Lenny Fumemory Sync Run
 - 111s  logging:nightly-ingest
 - 108s  fumemory log ingest (nightly)
-- 106s  meeting:poll-business-hours
 - log_window_minutes: 180
 - gateway_embeddings_quota_errors(window): 0
 - gateway_embedded_api_rate_limit(window): 0
