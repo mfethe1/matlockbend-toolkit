@@ -1,4 +1,3 @@
-# Cron Retry Report — 2026-03-08 00:07
+# Cron Retry Report — 2026-03-08 03:06
 ## Retry Analysis
-
-✅ No retryable failed jobs found.
+❌ Critical script failure: [Errno 32] Broken pipe

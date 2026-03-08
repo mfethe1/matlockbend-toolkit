@@ -1,4 +1,4 @@
-# Cron Health Check — 2026-03-08 00:07
+# Cron Health Check — 2026-03-08 03:06
 
 ## Summary
 - parser_mode: jobs.json
@@ -8,25 +8,25 @@
 - jobs_with_invalid_model_refs: 0
 - model_autofixes_applied: 0
 - delivery_target_autofixes_applied: 0
-- avg_last_duration_ms: 91887
+- avg_last_duration_ms: 100438
 - p95_last_duration_ms: 257886
-- slow_jobs_over_60s: 16
+- slow_jobs_over_60s: 19
 - max_slow_job_ms: 588937
 ## Slow Job Breakdown (>60s, top 10)
 - 588s  rareagent.work Content Refresh (Every 3 Days)
 - 257s  Rosie: AI News Scraper (2x daily) → rareagent.work
 - 248s  Customer Feedback Cycle — All Projects (Wed 2 PM)
 - 242s  Daily Agent Research & Consensus (Firecrawl)
-- 192s  Macklemore Pulse (:00)
+- 160s  Macklemore Hourly Self-Improvement
 - 155s  BB Review Day 1 — Trade/Construction Expert (Monday)
 - 145s  BB Review Day 3 — UX/Design Review (Wednesday)
 - 134s  48h Doc Comparison & Drift Report
-- 111s  logging:nightly-ingest
-- 108s  fumemory log ingest (nightly)
+- 121s  Rosie Hourly Self-Improvement
+- 115s  Lenny Fumemory Sync Run
 - log_window_minutes: 180
 - gateway_embeddings_quota_errors(window): 0
-- gateway_embedded_api_rate_limit(window): 99
-- gateway_embedded_api_rate_limit_unique_minutes(window): 11
+- gateway_embedded_api_rate_limit(window): 509
+- gateway_embedded_api_rate_limit_unique_minutes(window): 49
 - node_gateway_etimedout(window): 0
 - llm_profile_failover(window): 0
 - llm_failover_errors(window): 0
@@ -40,6 +40,9 @@
 - platform_signal_warnings: 1
 🛑 Cron jobs healthy, but platform signals show hard failures
 ## Platform Signals Requiring Attention
-- ⚠️ OAuth token refresh FAILED for openai-codex (30x in window) — re-auth required
+- ⚠️ OAuth token refresh FAILED for openai-codex (156x in window) — re-auth required
 ## Platform Signals (Warnings)
-- ⚠️ embedded API rate-limit sustained 11 unique minutes (warn >= 10); total lines=99
+- ⚠️ embedded API rate-limit sustained 49 unique minutes (warn >= 10); total lines=509
+
+## Auto-Remediation
+- ℹ️ Skipped gateway restart for embedded API rate-limit sustained (cooldown active, 7s elapsed < 3600s, signal=49)
