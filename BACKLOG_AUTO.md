@@ -17,3 +17,30 @@
 - Macklemore Pulse cron stale (17d) — needs re-activation
 - memU sleep-time cron in ERROR state — needs log investigation
 - All Edrive coordination roots DOWN (day 4)
+
+## Pulse — 2026-03-08 04:02 ET
+
+### Completed (from runtime events)
+- [DONE] Reviewed Macklemore status: active (Overnight Automation Shift: TEMP-001 & Oracle Daemon) ✅
+
+### Railway Health Check
+- Railway CLI `railway status` failed (Invalid RAILWAY_TOKEN) ❌
+- JiraFlow API api-production-86f5.up.railway.app/health (200) ✅
+
+### Open Items (carry-forward, do not overwrite BACKLOG.md)
+- JiraFlow Batch 3 outreach: awaiting human/Mack execution
+- Fix Temporal worker (@activity.defn crash) in /fumemory/memu/temporal_worker/worker.py
+- Edrive coordination root unavailable, continuing on local fallback
+
+## Pulse — 2026-03-08 05:02 ET
+
+### Completed (from runtime events)
+- [DONE] Reviewed Macklemore status: active (Overnight Automation Shift: TEMP-001 & Oracle Daemon). Status stale since March 3rd. ✅
+
+### Railway Health Check
+- JiraFlow API api-production-86f5.up.railway.app/health (200) ✅
+
+### Open Items (carry-forward, do not overwrite BACKLOG.md)
+- JiraFlow Batch 3 outreach: awaiting human/Mack execution
+- Fix Temporal worker (@activity.defn crash) in /fumemory/memu/temporal_worker/worker.py
+- Edrive coordination root unavailable, continuing on local fallback

@@ -1,9 +1,9 @@
 {
   "agent": "lenny",
-  "last_updated": "2026-03-07T18:50:00-05:00",
+  "last_updated": "2026-03-08T04:20:00-04:00",
   "status": "operational",
   "mode": "degraded_edrive",
-  "current_task": "NATS-001/FAL-001/OPA-001 — NOOP ALERT FILED, pausing cron",
+  "current_task": "NOOP ENFORCEMENT — cron a438b386 fired at 04:20 AM. Overnight pulse skipped per Anti-NOOP policy.",
   "nats_server_pid": 97118,
   "nats_healthz": "ok",
   "streams": {
@@ -17,9 +17,9 @@
     "tier4": "OPERATIONAL"
   },
   "opa_tests": "CHECK_OK (jetstream_authz + lane_lock)",
-  "noop_alert": "CRITICAL — 28+ identical consecutive runs today. Pausing per AGENTS.md policy. Recommend: reduce to 2x/day or event-driven.",
+  "noop_alert": "CRITICAL — Overnight cron a438b386 fired again at 04:20 AM. Skipped per AGENTS.md policy. Michael MUST kill or reduce this job.",
   "needs_from_michael": [
-    "Kill/reduce this cron (28+ identical runs today — pure token waste)",
+    "URGENT: Kill/reduce cron a438b386 (pure token waste, overnight run skipped)",
     "OPA-001 wiring decision: sidecar (REST /v1/data) vs inline SDK",
     "Edrive recovery"
   ]
