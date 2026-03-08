@@ -59,7 +59,7 @@ export class JiraFlowSmartErrorBoundary extends Component<Props, State> {
                 onClick={this.handleReset}
                 className="px-6 py-2 bg-slate-800 hover:bg-slate-700 text-white rounded-lg transition text-sm font-medium"
               >
-                Try Again
+                Retry Connection
               </button>
               <button 
                 onClick={() => window.location.reload()}
