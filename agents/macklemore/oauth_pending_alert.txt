@@ -1,5 +1,0 @@
-🔑 *OAuth Alert* — re-auth needed:
-  • openai-codex: re-auth required (EXPIRED 5d ago)
-  • google-antigravity: re-auth required (EXPIRED 8d ago)
-  • google-gemini-cli: re-auth required (EXPIRED 8d ago)
-Run: openclaw auth login <provider>
