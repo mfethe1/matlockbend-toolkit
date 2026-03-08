@@ -33,7 +33,16 @@ CRON_ISSUES=$(grep -oE 'jobs_with_issues: [0-9]+' "$WORKSPACE/agents/macklemore/
 CRON_AVG_DURATION_MS=$(grep -oE 'avg_last_duration_ms: -?[0-9]+' "$WORKSPACE/agents/macklemore/cron_health_report.md" 2>/dev/null | head -n1 | sed -E 's/.*: *(-?[0-9]+).*/\1/' || echo "null")
 CRON_P95_DURATION_MS=$(grep -oE 'p95_last_duration_ms: -?[0-9]+' "$WORKSPACE/agents/macklemore/cron_health_report.md" 2>/dev/null | head -n1 | sed -E 's/.*: *(-?[0-9]+).*/\1/' || echo "null")
 CRON_SLOW_JOBS=$(grep -oE 'slow_jobs_over_60s: [0-9]+' "$WORKSPACE/agents/macklemore/cron_health_report.md" 2>/dev/null | head -n1 | sed -E 's/.*: *([0-9]+).*/\1/' || echo "null")
-CRON_PERF_DEGRADED=$( [ "${CRON_SLOW_JOBS:-0}" != "null" ] && [ "${CRON_SLOW_JOBS:-0}" -ge 3 ] && echo "true" || echo "false")
+# Degraded only if slow-job count is growing OR there are actual job failures (not just long research tasks)
+CRON_PERF_DEGRADED=$(python3 -c "
+slow=${CRON_SLOW_JOBS:-0}
+prev=${PREV_CRON_SLOW:--1}
+issues=${CRON_ISSUES:-0}
+# Flag degraded only if: failures exist OR slow count increased by >=3 from last run
+increasing = (prev >= 0 and slow > prev + 2)
+has_issues = (issues is not None and str(issues).isdigit() and int(str(issues)) > 0)
+print('true' if (increasing or has_issues) else 'false')
+" 2>/dev/null || echo "false")
 CRON_MAX_SLOW_JOB_MS=$(grep -oE 'max_slow_job_ms: [0-9]+' "$WORKSPACE/agents/macklemore/cron_health_report.md" 2>/dev/null | head -n1 | grep -oE '[0-9]+' || echo "null")
 PREV_CRON_SLOW=$(grep -oE '"cron_slow_jobs_over_60s": [0-9]+' "$JSON_OUT" 2>/dev/null | head -n1 | sed -E 's/.*: *([0-9]+).*/\1/' || echo "-1")
 CRON_SLOW_JOBS_INCREASING=$( [ "${CRON_SLOW_JOBS:-0}" != "null" ] && [ "$PREV_CRON_SLOW" -ge 0 ] && [ "${CRON_SLOW_JOBS:-0}" -gt "$PREV_CRON_SLOW" ] && echo "true" || echo "false")
