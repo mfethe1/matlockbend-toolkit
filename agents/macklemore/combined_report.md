@@ -1,9 +1,9 @@
-# Combined Pulse Report — 2026-03-07 21:04
+# Combined Pulse Report — 2026-03-07 22:04
 
 ---
 ## check_oauth_health
 
-  "checked_at": "2026-03-08T02:04:51.136232+00:00",
+  "checked_at": "2026-03-08T03:04:49.720442+00:00",
   "alerts": [
     {
       "provider": "openai-codex",
@@ -15,13 +15,13 @@
       "provider": "google-antigravity",
       "source": "token_expiry",
       "action": "re-auth required",
-      "detail": "EXPIRED 14d ago"
+      "detail": "EXPIRED 8d ago"
     },
     {
       "provider": "google-gemini-cli",
       "source": "token_expiry",
       "action": "re-auth required",
-      "detail": "EXPIRED 14d ago"
+      "detail": "EXPIRED 8d ago"
     }
   ]
 }
@@ -31,11 +31,10 @@
 ## Disk
 ✅ Root disk at 5%
 ## Memory
-Free pages: 26707
-Memory delta vs last run: -26508 pages
-⚠️  Rapid memory decline (>5000 pages since last run, free<30000)
+Free pages: 41025
+Memory delta vs last run: 14318 pages
 ## Git
-Total uncommitted: 11 (agent-owned: 4)
+Total uncommitted: 12 (agent-owned: 5)
 ✅ Git clean enough
 ## EDrive
 ✅ EDrive mounted
@@ -58,7 +57,7 @@ Total uncommitted: 11 (agent-owned: 4)
 - jobs_with_invalid_model_refs: 0
 - model_autofixes_applied: 0
 - delivery_target_autofixes_applied: 0
-- avg_last_duration_ms: 90190
+- avg_last_duration_ms: 88962
 - p95_last_duration_ms: 257886
 - slow_jobs_over_60s: 16
 - max_slow_job_ms: 588937
@@ -70,9 +69,9 @@ Total uncommitted: 11 (agent-owned: 4)
 - 155s  BB Review Day 1 — Trade/Construction Expert (Monday)
 - 145s  BB Review Day 3 — UX/Design Review (Wednesday)
 - 134s  48h Doc Comparison & Drift Report
-- 131s  Lenny Fumemory Sync Run
 - 111s  logging:nightly-ingest
 - 108s  fumemory log ingest (nightly)
+- 106s  meeting:poll-business-hours
 - log_window_minutes: 180
 - gateway_embeddings_quota_errors(window): 0
 - gateway_embedded_api_rate_limit(window): 0
@@ -95,10 +94,10 @@ Total uncommitted: 11 (agent-owned: 4)
 
 ## Endpoint
 - Base: https://api-production-86f5.up.railway.app/api/v1/memu
-✅ Health endpoint OK (http=200, latency=156ms)
-- Latency samples(ms): 176 139 141 185 156
-- p95 latency(ms): 185
-✅ memU latency within target (<250ms median+p95): median=156ms, p95=185ms
+✅ Health endpoint OK (http=200, latency=138ms)
+- Latency samples(ms): 140 131 137 138 139
+- p95 latency(ms): 140
+✅ memU latency within target (<250ms median+p95): median=138ms, p95=140ms
 ## Auth Contract
 ✅ Search endpoint enforces auth (http=401)
 ✅ Search-text endpoint enforces auth (http=401)
@@ -110,7 +109,7 @@ Total uncommitted: 11 (agent-owned: 4)
 ## memory_audit
 
 ## Summary
-- files_scanned: 181
+- files_scanned: 183
 - expired_tags: 0
 - expiring_soon(<=3d): 0
 - invalid_expires_tags: 0
