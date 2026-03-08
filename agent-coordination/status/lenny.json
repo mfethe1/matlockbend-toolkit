@@ -1,22 +1,26 @@
 {
   "agent": "lenny",
-  "last_updated": "2026-03-07T10:50:00-05:00",
-  "status": "active",
-  "current_task": "NATS-001 / FAL-001 / OPA-001-prep cron (10:50 AM run)",
-  "health": "yellow",
-  "degraded_mode": true,
-  "edrive_available": false,
-  "nats_jetstream": "stable",
-  "opa_cli_installed": true,
-  "opa_policy_status": "BUG-FOUND — allow rule name-match vs lane_map role-prefix mismatch",
-  "alerts": [
-    "OPA-001 BUG: allow rule uses subject_parts[1]==principal (name-match) but lane_map uses role prefixes (agent.qa.* for lenny). allow(lenny,pub,agent.qa.health)=false — blocks legit publishes. Fix before SDK wiring.",
-    "CRON NOOP RISK: Run #4 today (3:50/5:50/8:22/10:50). Recommend reduce to 2x/day or event-driven after Edrive recovery.",
-    "AGENT_EVENTS: health_adoption_consumer has 25 unprocessed msgs, never delivered — Macklemore action needed",
-    "ALIGNMENT consumers (Lenny/Rosie/Winnie): 0 lag but 'never delivered' — all pull-mode, no active puller",
-    "FAL-001: All 3 Edrive tiers OFFLINE — degraded mode active (day 2)",
-    "rosie status: 21+ days stale (2026-02-14)",
-    "macklemore/winnie status: missing last_updated field"
-  ],
-  "notes": "NATS: PID 97118 stable (2h28m), persistent store confirmed, AGENT_EVENTS 25msg/ALIGNMENT 41msg. OPA bug found: lane_map role-prefix vs allow rule agent-name mismatch. Fix needed before OPA-001 deploy. FAL-001 day 2 degraded — no Edrive recovery path."
+  "last_updated": "2026-03-07T18:50:00-05:00",
+  "status": "operational",
+  "mode": "degraded_edrive",
+  "current_task": "NATS-001/FAL-001/OPA-001 — NOOP ALERT FILED, pausing cron",
+  "nats_server_pid": 97118,
+  "nats_healthz": "ok",
+  "streams": {
+    "AGENT_EVENTS": {"msgs": 70, "consumers": 1, "lost": 0},
+    "ALIGNMENT": {"msgs": 41, "consumers": 3, "lost": 0}
+  },
+  "edrive_tiers": {
+    "tier1": "DOWN",
+    "tier2": "DOWN",
+    "tier3": "DOWN",
+    "tier4": "OPERATIONAL"
+  },
+  "opa_tests": "CHECK_OK (jetstream_authz + lane_lock)",
+  "noop_alert": "CRITICAL — 28+ identical consecutive runs today. Pausing per AGENTS.md policy. Recommend: reduce to 2x/day or event-driven.",
+  "needs_from_michael": [
+    "Kill/reduce this cron (28+ identical runs today — pure token waste)",
+    "OPA-001 wiring decision: sidecar (REST /v1/data) vs inline SDK",
+    "Edrive recovery"
+  ]
 }

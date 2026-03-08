@@ -1,9 +1,7 @@
 {
-  "last_updated": "2026-03-04T10:15:00Z",
+  "last_updated": "2026-03-07T18:15:00Z",
   "status": "healthy",
-  "memu_gate": {
-    "store_status_code": 200,
-    "request_ids": ["2703"],
-    "memu_key_used": "memu_YTwYX33NfIWYU33B1ixyOGA_JajxPohd3ftPWH4pcCc"
-  }
+  "frontend_health": 200,
+  "memu_backend_health": 200,
+  "active_task": "Job Costing UI Dashboard scaffold"
 }
