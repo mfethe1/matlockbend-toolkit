@@ -58,14 +58,20 @@ try:
 
     # 2. Identify retryable jobs
     retryable_patterns = [
-        "network request", "connection error", "econnrefused", "etimedout", 
+        "network request", "connection error", "econnrefused", "etimedout",
         "enotfound", "sendmessage", "fetch failed", "socket hang up",
         "api rate limit reached", "llm request timed out", "insufficient_quota",
         "failovererror", "gateway error", "upstream error", "cron: job execution timed out",
-        "job execution timed out"
+        "job execution timed out", "message failed", "delivery failed", "http 429", "too many requests"
+    ]
+    non_retryable_patterns = [
+        "chat not found", "unauthorized", "forbidden", "invalid api key",
+        "permission denied", "not configured", "unknown channel"
     ]
 
     retried_count = 0
+    retry_attempts = 0
+    retry_failures = 0
 
     append_report("## Retry Analysis")
 
@@ -87,11 +93,14 @@ try:
             continue
 
         # Check error patterns
-        is_retryable = any(p in last_error for p in retryable_patterns)
+        has_retryable_signal = any(p in last_error for p in retryable_patterns)
+        has_non_retryable_signal = any(p in last_error for p in non_retryable_patterns)
+        is_retryable = has_retryable_signal and not has_non_retryable_signal
         
         if is_retryable:
             append_report(f"- 🔄 Retrying job '{name}' ({jid}) due to error: {state.get('lastError')}")
-            
+            retry_attempts += 1
+
             # 3. Trigger retry
             r_out, r_err, r_code = run_openclaw(["cron", "run", "--timeout", str(CRON_RETRY_TIMEOUT_MS), str(jid)])
             if r_code == 0:
@@ -99,15 +108,16 @@ try:
                 retried_count += 1
             else:
                 append_report(f"  ❌ Retry trigger failed: {r_err}")
+                retry_failures += 1
         else:
             # Log non-retryable for visibility
             if last_status == "error":
                  append_report(f"- ℹ️ Skipped non-network error for '{name}': {state.get('lastError')}")
 
-    if retried_count == 0:
+    if retry_attempts == 0:
         append_report("\n✅ No retryable failed jobs found.")
     else:
-        append_report(f"\n🚀 Retried {retried_count} jobs.")
+        append_report(f"\n📊 Retry summary: attempts={retry_attempts}, succeeded={retried_count}, failed={retry_failures}")
 
 except Exception as e:
     append_report(f"❌ Critical script failure: {e}")
