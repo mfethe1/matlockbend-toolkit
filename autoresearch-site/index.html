@@ -1,0 +1,38 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Autoresearch Loop Test Console</title>
+  <style>
+    body{font-family:Inter,system-ui,Arial,sans-serif;background:#0b1220;color:#e5e7eb;margin:0;padding:24px}
+    .card{max-width:920px;margin:0 auto;background:#111827;border:1px solid #1f2937;border-radius:12px;padding:24px}
+    h1{margin-top:0}
+    code,pre{background:#0f172a;color:#93c5fd;padding:8px;border-radius:8px;display:block;overflow:auto}
+    .ok{color:#34d399;font-weight:600}
+    .warn{color:#fbbf24;font-weight:600}
+    a{color:#60a5fa}
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Autoresearch Integration — Test Page</h1>
+    <p class="ok">Setup status: Core integration complete.</p>
+    <ul>
+      <li>karpathy/autoresearch cloned + updated</li>
+      <li>Reusable loop skill installed in <code>skills/autoresearch-project-loop/</code></li>
+      <li>Workspace charter added: <code>AUTORESEARCH.md</code></li>
+      <li>Run logs enabled at <code>.autoresearch/runs/*.jsonl</code></li>
+    </ul>
+
+    <h3>Run command</h3>
+    <pre>python3 /Users/mfethe/openclaw-shared/workspace/skills/autoresearch-project-loop/autoresearch_loop.py \
+  --repo /path/to/project \
+  --agent codex \
+  --iterations 5 \
+  --verify "npm run test:ci"</pre>
+
+    <p class="warn">This page is a live test endpoint for validation. Full dashboard (run history + status cards) is next.</p>
+  </div>
+</body>
+</html>
