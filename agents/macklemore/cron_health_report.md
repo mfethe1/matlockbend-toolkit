@@ -1,4 +1,4 @@
-# Cron Health Check — 2026-03-08 23:05
+# Cron Health Check — 2026-03-08 23:07
 
 ## Summary
 - parser_mode: jobs.json
@@ -7,6 +7,7 @@
 - jobs_with_issues: 1
 - jobs_with_invalid_model_refs: 0
 - model_autofixes_applied: 0
+- oauth_failover_model_autofixes_applied: 0
 - delivery_target_autofixes_applied: 0
 - avg_last_duration_ms: 100936
 - p95_last_duration_ms: 258187
@@ -49,4 +50,4 @@
 - ⚠️ embedded API rate-limit sustained 41 unique minutes (warn >= 10); total lines=851
 
 ## Auto-Remediation
-- ℹ️ Skipped gateway restart for embedded API rate-limit sustained (cooldown active, 2611s elapsed < 3600s, signal=41)
+- ℹ️ Skipped gateway restart for embedded API rate-limit sustained (cooldown active, 2684s elapsed < 3600s, signal=41)

@@ -54,6 +54,7 @@ jobs = [j for j in data.get("jobs", []) if j.get("enabled", True)]
 issues = []
 model_issues = []
 model_fixes = []
+oauth_model_fixes = []
 delivery_target_fixes = []
 running = 0
 model_pattern = re.compile(r"^[a-z0-9-]+/[A-Za-z0-9._-]+$")
@@ -67,6 +68,9 @@ MODEL_ALIASES = {
     "gemini-2.5-pro": "google/gemini-2.5-pro",
 }
 DEFAULT_MODEL = "openai-codex/gpt-5.3-codex"
+OAUTH_FAILOVER_PROVIDER = "openai-codex"
+OAUTH_FAILOVER_THRESHOLD = 10
+OAUTH_FAILOVER_MODEL = "anthropic/claude-sonnet-4-6"
 KNOWN_GOOD_CHAT = "-1003259411852"
 DELIVERY_TARGET_ALIASES = {
     "-5257540090": KNOWN_GOOD_CHAT,
@@ -315,6 +319,18 @@ for provider, count in oauth_token_refresh_fails.items():
             f"OAuth token refresh failed for {provider} ({count}x in window) — may need re-auth"
         )
 
+# Auto-remediate repeated provider auth failures by switching affected cron jobs
+# to a stable fallback model (prevents repeated fail loops during outages).
+if oauth_token_refresh_fails.get(OAUTH_FAILOVER_PROVIDER, 0) >= OAUTH_FAILOVER_THRESHOLD:
+    for j in jobs:
+        payload = j.get("payload", {}) or {}
+        model = str(payload.get("model") or "").strip()
+        if model.startswith(f"{OAUTH_FAILOVER_PROVIDER}/"):
+            payload["model"] = OAUTH_FAILOVER_MODEL
+            j["payload"] = payload
+            oauth_model_fixes.append((j.get("id", "unknown"), j.get("name", j.get("id", "unknown")), model, OAUTH_FAILOVER_MODEL))
+            changed = True
+
 # Compute cron duration stats from lastDurationMs in job state
 durations = []
 for j in jobs:
@@ -345,6 +361,7 @@ with open(report, "a") as out:
     out.write(f"- jobs_with_issues: {len(issues)}\n")
     out.write(f"- jobs_with_invalid_model_refs: {len(model_issues)}\n")
     out.write(f"- model_autofixes_applied: {len(model_fixes)}\n")
+    out.write(f"- oauth_failover_model_autofixes_applied: {len(oauth_model_fixes)}\n")
     out.write(f"- delivery_target_autofixes_applied: {len(delivery_target_fixes)}\n")
     out.write(f"- avg_last_duration_ms: {avg_dur if avg_dur is not None else 'null'}\n")
     out.write(f"- p95_last_duration_ms: {p95_dur if p95_dur is not None else 'null'}\n")
@@ -421,10 +438,12 @@ with open(report, "a") as out:
         for jid, name, model in model_issues[:20]:
             out.write(f"- {jid} | {name} | model={model}\n")
 
-    if model_fixes or delivery_target_fixes:
+    if model_fixes or oauth_model_fixes or delivery_target_fixes:
         out.write("## Auto-Fixes Applied\n")
         for jid, name, before, after in model_fixes[:20]:
             out.write(f"- model | {jid} | {name} | {before} -> {after}\n")
+        for jid, name, before, after in oauth_model_fixes[:20]:
+            out.write(f"- oauth-failover-model | {jid} | {name} | {before} -> {after}\n")
         for jid, name, before, after in delivery_target_fixes[:20]:
             out.write(f"- delivery.to | {jid} | {name} | {before} -> {after}\n")
 PY
