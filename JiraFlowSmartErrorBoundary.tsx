@@ -22,6 +22,22 @@ export class JiraFlowSmartErrorBoundary extends Component<Props, State> {
 
   public componentDidCatch(error: Error, errorInfo: ErrorInfo) {
     console.error('Uncaught error:', error, errorInfo);
+    
+    // Auto-recover from chunk load errors (often caused by new deployments)
+    const isChunkLoadError = error.message.toLowerCase().includes('chunk') || 
+                             error.message.toLowerCase().includes('dynamically imported module');
+    
+    if (isChunkLoadError) {
+      const hasReloaded = sessionStorage.getItem('jiraflow_chunk_reload');
+      if (!hasReloaded) {
+        sessionStorage.setItem('jiraflow_chunk_reload', 'true');
+        window.location.reload();
+        return; // Skip telemetry on auto-recover
+      }
+    } else {
+      sessionStorage.removeItem('jiraflow_chunk_reload');
+    }
+
     // Automatically log error to JiraFlow telemetry for agent triage
     fetch('/api/v1/telemetry/error', {
       method: 'POST',
