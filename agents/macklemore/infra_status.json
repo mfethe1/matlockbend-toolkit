@@ -1,7 +1,7 @@
 {
-  "timestamp": "2026-03-09T13:07:00Z",
+  "timestamp": "2026-03-09T15:08:52Z",
   "disk_percent": 5,
-  "memory_free_pages": 48317,
+  "memory_free_pages": 180383,
   "gateway_running": true,
   "edrive_mounted": true,
   "memu_health_ok": true,
@@ -9,15 +9,15 @@
   "memu_auth_ok_endpoints": 3,
   "memu_auth_expected_endpoints": 3,
   "memu_auth_partial_degraded": false,
-  "memu_latency_ms": 147,
+  "memu_latency_ms": 156,
   "memu_latency_degraded": false,
   "cron_jobs_total": 38,
-  "cron_jobs_with_issues": 2,
-  "cron_avg_last_duration_ms": 123203,
-  "cron_p95_last_duration_ms": 300155,
-  "cron_slow_jobs_over_60s": 20,
-  "cron_max_slow_job_ms": 588937,
-  "cron_slow_jobs_increasing": false,
+  "cron_jobs_with_issues": 3,
+  "cron_avg_last_duration_ms": 200386,
+  "cron_p95_last_duration_ms": 600026,
+  "cron_slow_jobs_over_60s": 25,
+  "cron_max_slow_job_ms": 900012,
+  "cron_slow_jobs_increasing": true,
   "cron_performance_degraded": true,
-  "cron_top_slow_jobs": [{"secs": 588, "name": "rareagent.work Content Refresh (Every 3 Days)"}, {"secs": 300, "name": "Daily Innovation Scout Council"}, {"secs": 284, "name": "Rosie: AI News Scraper (2x daily) \u2192 rareagent.work"}, {"secs": 254, "name": "logging:nightly-ingest"}, {"secs": 248, "name": "Customer Feedback Cycle \u2014 All Projects (Wed 2 PM)"}]
+  "cron_top_slow_jobs": [{"secs": 900, "name": "Daily Innovation Scout Council"}, {"secs": 600, "name": "Lenny Fumemory Sync Run"}, {"secs": 600, "name": "Macklemore Edrive Sync"}, {"secs": 588, "name": "rareagent.work Content Refresh (Every 3 Days)"}, {"secs": 420, "name": "48h Doc Comparison & Drift Report"}]
 }
