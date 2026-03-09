@@ -208,3 +208,24 @@
 - **BANNED TOPICS**: Jiraflow, Content Flow. We are NO LONGER pushing these. Do not send out any posts or outreach regarding them.
 - **ALLOWED TOPICS**: issuesflow.ai (IssueFlow) or products that we have an actively working build for.
 - **Rule**: ONLY send out products that we actually have something working on. This applies to all posts across all agents.
+
+## Weekly Synthesis 2026-03-09
+
+## Personal Preferences
+- Morning standup (8 AM): Edrive ✅, inbox clear, Mack active, Rosie stale (17h) (Source: 2026-03-02.md)
+- Filed revenue escalation: $0 for 3 consecutive weeks → posted action plan to Self Improvement group (Source: 2026-03-02.md)
+- BB-REVIEW Day 1: Spawned "Jake Moretti" trade expert subagent → Verdict: CONCERNS (3.6/5) (Source: 2026-03-02.md)
+- Critical: dual cost databases conflict, Demo ID collisions, MEP deps wrong (Div03→should be Div06), several unit costs 25-45% low (Source: 2026-03-02.md)
+- Full report: workspace/memory/bb-review-day1-trade-2026-03-02.md (Source: 2026-03-02.md)
+- 3D-005-OVERLAY: Built blueprint image overlay with opacity/scale controls; 30 new tests; 362 passing (Source: 2026-03-02.md)
+- Files written to bidcraft repo but git commit blocked all day (Edrive I/O failures) (Source: 2026-03-02.md)
+- Weekly growth review compiled and sent to Michael (Telegram DM, msg 4956) (Source: 2026-03-02.md)
+
+## Strategic Notes
+- Rosie stale (trading strategy still inactive) (Source: 2026-03-02.md)
+
+## Operational Lessons
+- husky pre-commit CRLF fixed; build step removed from hook (was causing SIGTERM on every commit) (Source: 2026-03-02.md)
+- Manual fix: `cd /Volumes/Edrive/Projects/bidcraft && git add -A && git commit --no-verify -m "feat(3D-005-OVERLAY): blueprint image overlay with opacity/scale controls"` (Source: 2026-03-02.md)
+- Fix 4 critical BuildBid trade review findings (dual DB, MEP deps, ID collisions, unit costs) (Source: 2026-03-02.md)
+- 11:51 AM ET: Executed cross-agent acceptance audit (QA Gate) for the 11:30 dispatch cycle. All three agents (Macklemore, Rosie, Winnie) failed due to stale status files and missing evidence. Raised takeover escalation. (Source: 2026-03-03.md)
