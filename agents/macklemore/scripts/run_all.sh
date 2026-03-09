@@ -9,8 +9,34 @@ REPORT="$WORKSPACE/agents/macklemore/combined_report.md"
 NOW=$(date '+%Y-%m-%d %H:%M')
 FAILED_COUNT=0
 FAILED_SCRIPTS=()
+LOCK_DIR="/tmp/macklemore-run-all.lock"
+LAST_RUN_FILE="/tmp/macklemore-run-all.last"
+MIN_INTERVAL_SEC=1200
+
+# Prevent duplicate overlapping runs from cron bursts.
+if ! mkdir "$LOCK_DIR" 2>/dev/null; then
+  echo "ℹ️ run_all already in progress; skipping duplicate invocation"
+  exit 0
+fi
+cleanup_lock() {
+  rmdir "$LOCK_DIR" 2>/dev/null || true
+}
+trap cleanup_lock EXIT
+
+# Rate-limit repeated invocations (e.g., duplicate cron deliveries).
+if [ -f "$LAST_RUN_FILE" ]; then
+  last_run_epoch=$(cat "$LAST_RUN_FILE" 2>/dev/null || echo 0)
+  now_epoch=$(date +%s)
+  elapsed=$((now_epoch - last_run_epoch))
+  if [ "$elapsed" -lt "$MIN_INTERVAL_SEC" ]; then
+    echo "ℹ️ run_all ran ${elapsed}s ago (<${MIN_INTERVAL_SEC}s); skipping"
+    exit 0
+  fi
+fi
 
 cd "$WORKSPACE"
+
+date +%s > "$LAST_RUN_FILE"
 
 echo "# Combined Pulse Report — $NOW" > "$REPORT"
 echo "" >> "$REPORT"

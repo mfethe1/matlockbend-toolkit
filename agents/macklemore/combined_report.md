@@ -1,9 +1,9 @@
-# Combined Pulse Report — 2026-03-09 04:06
+# Combined Pulse Report — 2026-03-09 05:06
 
 ---
 ## check_oauth_health
 
-  "checked_at": "2026-03-09T08:06:36.417366+00:00",
+  "checked_at": "2026-03-09T09:06:41.973018+00:00",
   "alerts": [
     {
       "provider": "google-antigravity",
@@ -25,10 +25,10 @@
 ## Disk
 ✅ Root disk at 5%
 ## Memory
-Free pages: 154046
-Memory delta vs last run: -36492 pages
+Free pages: 150390
+Memory delta vs last run: -3656 pages
 ## Git
-Total uncommitted: 84 (agent-owned: 6)
+Total uncommitted: 88 (agent-owned: 6)
 ⚠️  6 agent-owned files uncommitted — auto-commit candidate
 ## EDrive
 ✅ EDrive mounted
@@ -46,31 +46,31 @@ Total uncommitted: 84 (agent-owned: 6)
 ## Summary
 - parser_mode: jobs.json
 - jobs_enabled: 38
-- jobs_running_now: 1
+- jobs_running_now: 2
 - jobs_with_issues: 1
 - jobs_with_invalid_model_refs: 0
 - model_autofixes_applied: 0
 - oauth_failover_model_autofixes_applied: 0
 - delivery_target_autofixes_applied: 0
-- avg_last_duration_ms: 132465
-- p95_last_duration_ms: 557226
+- avg_last_duration_ms: 124480
+- p95_last_duration_ms: 443336
 - slow_jobs_over_60s: 20
 - max_slow_job_ms: 588937
 ## Slow Job Breakdown (>60s, top 10)
 - 588s  rareagent.work Content Refresh (Every 3 Days)
-- 557s  Lenny Fumemory Sync Run
 - 443s  Macklemore Hourly Self-Improvement
 - 300s  Daily Innovation Scout Council
 - 258s  Rosie: AI News Scraper (2x daily) → rareagent.work
 - 254s  logging:nightly-ingest
 - 248s  Customer Feedback Cycle — All Projects (Wed 2 PM)
-- 166s  Rosie Hourly Self-Improvement
+- 233s  Rosie Hourly Self-Improvement
+- 166s  Lenny Fumemory Sync Run
 - 155s  BB Review Day 1 — Trade/Construction Expert (Monday)
 - 145s  BB Review Day 3 — UX/Design Review (Wednesday)
 - log_window_minutes: 180
 - gateway_embeddings_quota_errors(window): 0
-- gateway_embedded_api_rate_limit(window): 430
-- gateway_embedded_api_rate_limit_unique_minutes(window): 42
+- gateway_embedded_api_rate_limit(window): 446
+- gateway_embedded_api_rate_limit_unique_minutes(window): 40
 - node_gateway_etimedout(window): 0
 - llm_profile_failover(window): 1
 - llm_failover_errors(window): 2
@@ -87,21 +87,21 @@ Total uncommitted: 84 (agent-owned: 6)
 ## Platform Signals Requiring Attention
 - ⚠️ FailoverError (LLM request timed out) 2x in window
 ## Platform Signals (Warnings)
-- ⚠️ embedded API rate-limit sustained 42 unique minutes (warn >= 10); total lines=430
+- ⚠️ embedded API rate-limit sustained 40 unique minutes (warn >= 10); total lines=446
 - ⚠️ LLM profile failover 1x in window (warn: Anthropic account slowness)
 
 ## Auto-Remediation
-- ℹ️ Skipped gateway restart for embedded API rate-limit sustained (cooldown active, 3596s elapsed < 3600s, signal=42)
+- ℹ️ Skipped gateway restart for embedded API rate-limit sustained (cooldown active, 3518s elapsed < 3600s, signal=40)
 
 ---
 ## memu_health_check
 
 ## Endpoint
 - Base: https://api-production-86f5.up.railway.app/api/v1/memu
-✅ Health endpoint OK (http=200, latency=124ms)
-- Latency samples(ms): 124 131 128 124 122
-- p95 latency(ms): 131
-✅ memU latency within target (<250ms median+p95): median=124ms, p95=131ms
+✅ Health endpoint OK (http=200, latency=131ms)
+- Latency samples(ms): 131 133 130 128 133
+- p95 latency(ms): 133
+✅ memU latency within target (<250ms median+p95): median=131ms, p95=133ms
 ## Auth Contract
 ✅ Search endpoint enforces auth (http=401)
 ✅ Search-text endpoint enforces auth (http=401)
