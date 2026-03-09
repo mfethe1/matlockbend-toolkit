@@ -8,8 +8,9 @@ import json
 import re
 
 LOG_GLOB = 'send_log_*.txt'
-LOG_DIR = Path('outreach')
-OUT = Path('outreach/pipeline_health_snapshot.json')
+ROOT = Path(__file__).resolve().parents[1]
+LOG_DIR = ROOT / 'outreach'
+OUT = ROOT / 'outreach' / 'pipeline_health_snapshot.json'
 FOLLOWUP_DAYS = 3
 
 
