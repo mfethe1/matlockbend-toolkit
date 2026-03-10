@@ -1,11 +1,10 @@
-# Cron Retry Report — 2026-03-10 13:20
+# Cron Retry Report — 2026-03-10 15:09
 ## Retry Analysis
-- ℹ️ Skipped non-network error for 'Macklemore Pulse (:00)': 
+- ℹ️ Skipped non-network error for 'JiraFlow Hourly Synthetics (Lenny)': 
 - 🔄 Retrying job 'Macklemore Daily Config & Memory Backup' (0159b5d7-5149-45f7-87f6-e906db57e5b6) due to error: Error: cron: job execution timed out
   ✅ Triggered successfully
 - 🔄 Retrying job '48h Doc Comparison & Drift Report' (d52fd5bb-ceef-4df9-a27c-cd485ad4d2c5) due to error: Error: cron: job execution timed out
   ✅ Triggered successfully
-- ℹ️ Skipped non-network error for 'Daily Innovation Scout Council': 
 - 🔄 Retrying job 'memory:weekly-synthesis' (d6d1dec0-74e4-4495-9254-b700122aad06) due to error: Error: cron: job execution timed out
   ✅ Triggered successfully
 - ℹ️ Skipped non-network error for 'Tier2 Weekly Live LLM Tests': 
