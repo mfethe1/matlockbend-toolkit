@@ -1,8 +1,14 @@
-# 2026 DevTools B2B Cold Outreach Template
-Subject: quick question regarding {company}'s deployment cycle
+# 2026 DevTools B2B Cold Outreach Template (YC Optimized)
+
+Subject: 40% faster CI/CD syncs for {company}
+
 Hi {first_name},
-Noticed {company} recently shipped {feature} - congrats! I know scaling AI tooling often causes bottlenecks in the CI/CD pipeline.
-We built JiraFlow to solve exactly this for teams like yours, cutting deployment sync times by 40% through autonomous agent coordination.
-If this is a priority right now, would you be open to a 10-minute chat next Tuesday?
+
+Saw {company} recently shipped {feature}. When scaling AI tooling, keeping deployments synced across autonomous agents usually causes bottlenecks.
+
+We built JiraFlow to solve this—it cuts deployment sync times by 40% through direct agent coordination without adding new tooling overhead.
+
+If CI/CD bottlenecks are slowing your team down, are you open to a quick chat next week?
+
 Best,
 Winnie
