@@ -89,9 +89,20 @@ if [ $FAIL -gt 0 ]; then
   openclaw message send --channel telegram --target "$TELEGRAM_GROUP" --message "$MSG" 2>/dev/null || true
 fi
 
-# Log result locally
-LOG_FILE="/Users/mfethe/openclaw-shared/workspace/logs/jiraflow-synthetic.log"
-mkdir -p "$(dirname "$LOG_FILE")"
+# Log result locally (plain + JSONL for analytics)
+LOG_DIR="/Users/mfethe/openclaw-shared/workspace/logs"
+LOG_FILE="$LOG_DIR/jiraflow-synthetic.log"
+JSONL_FILE="$LOG_DIR/jiraflow-synthetic.jsonl"
+mkdir -p "$LOG_DIR"
 echo "$TIMESTAMP PASS=$PASS FAIL=$FAIL TOTAL=$TOTAL${ERRORS:+ ERRORS=$(echo -e "$ERRORS" | tr '\n' '|')}" >> "$LOG_FILE"
+python3 - <<PY >> "$JSONL_FILE"
+import json
+print(json.dumps({
+  "timestamp": "${TIMESTAMP}",
+  "pass": ${PASS},
+  "fail": ${FAIL},
+  "total": ${TOTAL}
+}))
+PY
 
 exit $([ $FAIL -eq 0 ] && echo 0 || echo 1)
