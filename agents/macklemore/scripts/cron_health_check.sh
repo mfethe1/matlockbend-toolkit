@@ -71,6 +71,9 @@ DEFAULT_MODEL = "openai-codex/gpt-5.3-codex"
 OAUTH_FAILOVER_PROVIDER = "openai-codex"
 OAUTH_FAILOVER_THRESHOLD = 10
 OAUTH_FAILOVER_MODEL = "anthropic/claude-sonnet-4-6"
+API_RATE_LIMIT_FAILOVER_PROVIDER = "openai-codex"
+API_RATE_LIMIT_FAILOVER_THRESHOLD = max(3, api_rate_limit_warn_threshold)
+API_RATE_LIMIT_FAILOVER_MODEL = "anthropic/claude-sonnet-4-6"
 KNOWN_GOOD_CHAT = "-1003259411852"
 DELIVERY_TARGET_ALIASES = {
     "-5257540090": KNOWN_GOOD_CHAT,
@@ -130,12 +133,15 @@ for j in jobs:
     if failed or stale or never_ran:
         issues.append((jid, name, status, ce, stale, never_ran))
 
+persisted_changes = False
+
 if changed:
     cron_path = Path(cron_file)
     backup_path = cron_path.with_suffix(cron_path.suffix + f".bak.{int(time.time())}")
     backup_path.write_text(json.dumps(original_data, indent=2))
     with open(cron_file, "w") as out_json:
         json.dump(data, out_json, indent=2)
+    persisted_changes = True
 
 # Light log-signal scan so cron can be green while platform errors are still visible.
 mem_quota_hits = 0
@@ -309,6 +315,24 @@ if llm_failover_error_hits >= 2:
     platform_signal_issues.append(
         f"FailoverError (LLM request timed out) {llm_failover_error_hits}x in window"
     )
+
+# Auto-remediate sustained embedded provider rate limits by switching affected cron jobs
+# off the overloaded provider instead of only restarting the gateway.
+if api_rate_limit_unique_min_count >= API_RATE_LIMIT_FAILOVER_THRESHOLD:
+    for j in jobs:
+        payload = j.get("payload", {}) or {}
+        model = str(payload.get("model") or "").strip()
+        if model.startswith(f"{API_RATE_LIMIT_FAILOVER_PROVIDER}/"):
+            payload["model"] = API_RATE_LIMIT_FAILOVER_MODEL
+            j["payload"] = payload
+            oauth_model_fixes.append((
+                j.get("id", "unknown"),
+                j.get("name", j.get("id", "unknown")),
+                model,
+                API_RATE_LIMIT_FAILOVER_MODEL,
+            ))
+            changed = True
+
 for provider, count in oauth_token_refresh_fails.items():
     if count >= 3:
         platform_signal_issues.append(
@@ -330,6 +354,14 @@ if oauth_token_refresh_fails.get(OAUTH_FAILOVER_PROVIDER, 0) >= OAUTH_FAILOVER_T
             j["payload"] = payload
             oauth_model_fixes.append((j.get("id", "unknown"), j.get("name", j.get("id", "unknown")), model, OAUTH_FAILOVER_MODEL))
             changed = True
+
+if changed and not persisted_changes:
+    cron_path = Path(cron_file)
+    backup_path = cron_path.with_suffix(cron_path.suffix + f".bak.{int(time.time())}")
+    backup_path.write_text(json.dumps(original_data, indent=2))
+    with open(cron_file, "w") as out_json:
+        json.dump(data, out_json, indent=2)
+    persisted_changes = True
 
 # Compute cron duration stats from lastDurationMs in job state
 durations = []
