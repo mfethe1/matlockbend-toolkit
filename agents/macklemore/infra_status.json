@@ -1,7 +1,7 @@
 {
-  "timestamp": "2026-03-10T19:09:08Z",
+  "timestamp": "2026-03-10T21:07:09Z",
   "disk_percent": 5,
-  "memory_free_pages": 20246,
+  "memory_free_pages": 41708,
   "gateway_running": true,
   "edrive_mounted": true,
   "memu_health_ok": true,
@@ -9,15 +9,15 @@
   "memu_auth_ok_endpoints": 3,
   "memu_auth_expected_endpoints": 3,
   "memu_auth_partial_degraded": false,
-  "memu_latency_ms": 163,
+  "memu_latency_ms": 130,
   "memu_latency_degraded": false,
-  "cron_jobs_total": 37,
-  "cron_jobs_with_issues": 5,
-  "cron_avg_last_duration_ms": 183559,
-  "cron_p95_last_duration_ms": 600007,
-  "cron_slow_jobs_over_60s": 26,
-  "cron_max_slow_job_ms": 600042,
+  "cron_jobs_total": 34,
+  "cron_jobs_with_issues": 2,
+  "cron_avg_last_duration_ms": 135952,
+  "cron_p95_last_duration_ms": 299988,
+  "cron_slow_jobs_over_60s": 21,
+  "cron_max_slow_job_ms": 600013,
   "cron_slow_jobs_increasing": false,
   "cron_performance_degraded": true,
-  "cron_top_slow_jobs": [{"secs": 600, "name": "PM Review \u2014 BuildBid (Weekly Monday 10 AM)"}, {"secs": 600, "name": "48h Doc Comparison & Drift Report"}, {"secs": 600, "name": "JiraFlow Hourly Synthetics (Lenny)"}, {"secs": 308, "name": "Winnie Hourly Self-Improvement"}, {"secs": 301, "name": "Macklemore Hourly Self-Improvement"}]
+  "cron_top_slow_jobs": [{"secs": 600, "name": "PM Review \u2014 BuildBid (Weekly Monday 10 AM)"}, {"secs": 299, "name": "Tier3 Weekly End-to-End Messaging Tests"}, {"secs": 293, "name": "Macklemore Hourly Self-Improvement"}, {"secs": 261, "name": "Lenny Fumemory Sync Run"}, {"secs": 257, "name": "Rosie Hourly Self-Improvement"}]
 }
