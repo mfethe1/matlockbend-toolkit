@@ -25,6 +25,7 @@ def append_report(msg):
 
 
 CRON_RETRY_TIMEOUT_MS = int(os.environ.get("CRON_RETRY_TIMEOUT_MS", "120000"))
+CRON_RETRY_TIMEOUT_SLOW_MS = int(os.environ.get("CRON_RETRY_TIMEOUT_SLOW_MS", "600000"))
 BASE_RATE_LIMIT_COOLDOWN_SEC = int(os.environ.get("CRON_RATE_LIMIT_COOLDOWN_SEC", "900"))
 MAX_RATE_LIMIT_COOLDOWN_SEC = int(os.environ.get("CRON_MAX_RATE_LIMIT_COOLDOWN_SEC", "3600"))
 COOLDOWN_STATE_PATH = Path(
@@ -82,6 +83,20 @@ def is_rate_limited_error(err_text):
 def next_rate_limit_cooldown_sec(previous_count):
     # 15m, 30m, 60m (cap)
     return min(BASE_RATE_LIMIT_COOLDOWN_SEC * (2 ** max(previous_count - 1, 0)), MAX_RATE_LIMIT_COOLDOWN_SEC)
+
+
+def select_retry_timeout_ms(last_error_text, job_name):
+    text = f"{(last_error_text or '').lower()} {(job_name or '').lower()}"
+    slow_markers = [
+        "job execution timed out",
+        "llm request timed out",
+        "weekly",
+        "end-to-end",
+        "e2e",
+        "pressure test",
+        "pm review",
+    ]
+    return CRON_RETRY_TIMEOUT_SLOW_MS if any(m in text for m in slow_markers) else CRON_RETRY_TIMEOUT_MS
 
 
 try:
@@ -160,10 +175,13 @@ try:
                 )
                 continue
 
-        append_report(f"- 🔄 Retrying job '{name}' ({jid}) due to error: {raw_last_error}")
+        timeout_ms = select_retry_timeout_ms(raw_last_error, name)
+        append_report(
+            f"- 🔄 Retrying job '{name}' ({jid}) due to error: {raw_last_error} (timeout={timeout_ms}ms)"
+        )
         retry_attempts += 1
 
-        r_out, r_err, r_code = run_openclaw(["cron", "run", "--timeout", str(CRON_RETRY_TIMEOUT_MS), str(jid)])
+        r_out, r_err, r_code = run_openclaw(["cron", "run", "--timeout", str(timeout_ms), str(jid)])
 
         combined_err = f"{(r_out or '').lower()} {(r_err or '').lower()}"
         retry_hit_rate_limit = is_rate_limited_error(combined_err)
