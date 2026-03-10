@@ -18,7 +18,8 @@ import uuid
 import argparse
 
 # Configuration
-API_BASE = "https://api-production-86f5.up.railway.app/api/v1/memu"
+DEFAULT_API_BASE = "https://api-production-86f5.up.railway.app/api/v1/memu"
+API_BASE = os.environ.get("MEMU_API_BASE", DEFAULT_API_BASE).rstrip("/")
 MEMU_KEY_PATH = os.path.expanduser("~/.openclaw/secrets/memu_api_key")
 
 def get_api_key():
@@ -31,19 +32,33 @@ def get_api_key():
             pass
     return key
 
-def check_endpoint(url, method="GET", payload=None, headers=None, timeout=10):
-    try:
-        start = time.time()
-        if method == "GET":
-            resp = requests.get(url, headers=headers, timeout=timeout)
-        elif method == "DELETE":
-            resp = requests.delete(url, headers=headers, timeout=timeout)
-        else:
-            resp = requests.post(url, json=payload, headers=headers, timeout=timeout)
-        duration_ms = int((time.time() - start) * 1000)
-        return resp.status_code, duration_ms, None, resp
-    except Exception as e:
-        return 0, 0, str(e), None
+def check_endpoint(url, method="GET", payload=None, headers=None, timeout=10, retries=3):
+    last_err = None
+    for attempt in range(1, retries + 1):
+        try:
+            start = time.time()
+            if method == "GET":
+                resp = requests.get(url, headers=headers, timeout=timeout)
+            elif method == "DELETE":
+                resp = requests.delete(url, headers=headers, timeout=timeout)
+            else:
+                resp = requests.post(url, json=payload, headers=headers, timeout=timeout)
+            duration_ms = int((time.time() - start) * 1000)
+
+            # Retry transient server-side errors.
+            if resp.status_code >= 500 and attempt < retries:
+                time.sleep(min(2 ** (attempt - 1), 3))
+                continue
+
+            return resp.status_code, duration_ms, None, resp
+        except Exception as e:
+            last_err = str(e)
+            if attempt < retries:
+                time.sleep(min(2 ** (attempt - 1), 3))
+                continue
+            return 0, 0, last_err, None
+
+    return 0, 0, last_err or "unknown error", None
 
 def main():
     parser = argparse.ArgumentParser(description="memU Watchdog")
@@ -63,6 +78,7 @@ def main():
     report = {
         "timestamp": int(time.time()),
         "status": "ok",
+        "base_url": API_BASE,
         "checks": [],
         "latency": {}
     }
