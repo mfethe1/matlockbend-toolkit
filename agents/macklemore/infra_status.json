@@ -1,7 +1,7 @@
 {
-  "timestamp": "2026-03-11T16:07:09Z",
+  "timestamp": "2026-03-11T19:07:00Z",
   "disk_percent": 6,
-  "memory_free_pages": 307095,
+  "memory_free_pages": 207433,
   "gateway_running": true,
   "edrive_mounted": true,
   "memu_health_ok": true,
@@ -9,15 +9,15 @@
   "memu_auth_ok_endpoints": 3,
   "memu_auth_expected_endpoints": 3,
   "memu_auth_partial_degraded": false,
-  "memu_latency_ms": 143,
+  "memu_latency_ms": 136,
   "memu_latency_degraded": false,
-  "cron_jobs_total": 34,
+  "cron_jobs_total": 35,
   "cron_jobs_with_issues": 10,
-  "cron_avg_last_duration_ms": 532656,
+  "cron_avg_last_duration_ms": 459831,
   "cron_p95_last_duration_ms": 3600042,
-  "cron_slow_jobs_over_60s": 25,
+  "cron_slow_jobs_over_60s": 24,
   "cron_max_slow_job_ms": 3600091,
-  "cron_slow_jobs_increasing": true,
+  "cron_slow_jobs_increasing": false,
   "cron_performance_degraded": true,
-  "cron_top_slow_jobs": [{"secs": 3600, "name": "Tier3 Weekly End-to-End Messaging Tests"}, {"secs": 3600, "name": "PM Review \u2014 BuildBid (Weekly Monday 10 AM)"}, {"secs": 1800, "name": "Winnie Hourly Self-Improvement"}, {"secs": 1800, "name": "Rosie: AI News Scraper (2x daily) \u2192 rareagent.work"}, {"secs": 1200, "name": "Lenny Fumemory Sync Run"}]
+  "cron_top_slow_jobs": [{"secs": 3600, "name": "Tier3 Weekly End-to-End Messaging Tests"}, {"secs": 3600, "name": "PM Review \u2014 BuildBid (Weekly Monday 10 AM)"}, {"secs": 1800, "name": "Winnie Hourly Self-Improvement"}, {"secs": 900, "name": "Rosie: AI News Scraper (2x daily) \u2192 rareagent.work"}, {"secs": 900, "name": "JiraFlow Hourly Synthetics (Lenny)"}]
 }
