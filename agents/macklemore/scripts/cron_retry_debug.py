@@ -28,6 +28,8 @@ CRON_RETRY_TIMEOUT_MS = int(os.environ.get("CRON_RETRY_TIMEOUT_MS", "120000"))
 CRON_RETRY_TIMEOUT_SLOW_MS = int(os.environ.get("CRON_RETRY_TIMEOUT_SLOW_MS", "600000"))
 BASE_RATE_LIMIT_COOLDOWN_SEC = int(os.environ.get("CRON_RATE_LIMIT_COOLDOWN_SEC", "900"))
 MAX_RATE_LIMIT_COOLDOWN_SEC = int(os.environ.get("CRON_MAX_RATE_LIMIT_COOLDOWN_SEC", "3600"))
+BASE_TIMEOUT_COOLDOWN_SEC = int(os.environ.get("CRON_TIMEOUT_COOLDOWN_SEC", "3600"))
+MAX_TIMEOUT_COOLDOWN_SEC = int(os.environ.get("CRON_MAX_TIMEOUT_COOLDOWN_SEC", "21600"))
 COOLDOWN_STATE_PATH = Path(
     os.environ.get(
         "CRON_RETRY_COOLDOWN_STATE",
@@ -83,6 +85,19 @@ def is_rate_limited_error(err_text):
 def next_rate_limit_cooldown_sec(previous_count):
     # 15m, 30m, 60m (cap)
     return min(BASE_RATE_LIMIT_COOLDOWN_SEC * (2 ** max(previous_count - 1, 0)), MAX_RATE_LIMIT_COOLDOWN_SEC)
+
+
+def is_timeout_error(err_text):
+    low = (err_text or "").lower()
+    return "timed out" in low or "timeout" in low
+
+
+def next_timeout_cooldown_sec(previous_count, job_name):
+    # Back off retries for heavy timeout-prone jobs: 1h,2h,4h,6h(cap), doubled again for weekly jobs.
+    base = BASE_TIMEOUT_COOLDOWN_SEC * (2 ** max(previous_count - 1, 0))
+    if "weekly" in (job_name or "").lower():
+        base *= 2
+    return min(base, MAX_TIMEOUT_COOLDOWN_SEC)
 
 
 def select_retry_timeout_ms(last_error_text, job_name):
@@ -164,14 +179,25 @@ try:
             continue
 
         is_rl = is_rate_limited_error(raw_last_error)
+        is_timeout = is_timeout_error(raw_last_error)
+
+        entry = cooldowns.get(jid, {})
         if is_rl:
-            entry = cooldowns.get(jid, {})
             retry_after = int(entry.get("retry_after", 0) or 0)
             if retry_after > now_sec:
                 remaining = retry_after - now_sec
                 skipped_rate_limit_cooldown += 1
                 append_report(
                     f"- ⏳ Cooldown active for '{name}' ({jid}) after rate-limit; retry in {remaining}s"
+                )
+                continue
+
+        if is_timeout:
+            timeout_retry_after = int(entry.get("timeout_retry_after", 0) or 0)
+            if timeout_retry_after > now_sec:
+                remaining = timeout_retry_after - now_sec
+                append_report(
+                    f"- ⏳ Cooldown active for '{name}' ({jid}) after timeout; retry in {remaining}s"
                 )
                 continue
 
@@ -189,20 +215,47 @@ try:
         if r_code == 0 and not retry_hit_rate_limit:
             append_report("  ✅ Triggered successfully")
             retried_count += 1
-            cooldowns.pop(jid, None)
+            state_entry = cooldowns.get(jid, {})
+            # Clear backoff on successful trigger.
+            state_entry.pop("count", None)
+            state_entry.pop("retry_after", None)
+            state_entry.pop("timeout_count", None)
+            state_entry.pop("timeout_retry_after", None)
+            if state_entry:
+                state_entry["job_name"] = name
+                state_entry["updated_at"] = now_sec
+                cooldowns[jid] = state_entry
+            else:
+                cooldowns.pop(jid, None)
         else:
             retry_failures += 1
             if retry_hit_rate_limit or is_rl:
                 prev = int((cooldowns.get(jid) or {}).get("count", 0) or 0) + 1
                 delay = next_rate_limit_cooldown_sec(prev)
-                cooldowns[jid] = {
+                state_entry = cooldowns.get(jid, {})
+                state_entry.update({
                     "job_name": name,
                     "count": prev,
                     "retry_after": now_sec + delay,
                     "updated_at": now_sec,
-                }
+                })
+                cooldowns[jid] = state_entry
                 append_report(
                     f"  ⚠️ Rate-limit detected; set cooldown {delay}s (count={prev}) before next retry"
+                )
+            elif is_timeout:
+                prev = int((cooldowns.get(jid) or {}).get("timeout_count", 0) or 0) + 1
+                delay = next_timeout_cooldown_sec(prev, name)
+                state_entry = cooldowns.get(jid, {})
+                state_entry.update({
+                    "job_name": name,
+                    "timeout_count": prev,
+                    "timeout_retry_after": now_sec + delay,
+                    "updated_at": now_sec,
+                })
+                cooldowns[jid] = state_entry
+                append_report(
+                    f"  ⚠️ Timeout detected; set cooldown {delay}s (timeout_count={prev}) before next retry"
                 )
             else:
                 append_report(f"  ❌ Retry trigger failed: {r_err or r_out}")
