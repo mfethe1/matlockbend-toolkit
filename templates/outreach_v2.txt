@@ -1,0 +1,10 @@
+Subject: Quick question about your construction bidding process
+
+Hi {{name}},
+
+I noticed {{company}} has been taking on more commercial projects recently. We built BuildBid to help GCs cut estimating time in half, and I thought it might be relevant as you scale.
+
+Are you open to a quick 5-min chat next week to see if it makes sense for your workflow?
+
+Best,
+Michael
