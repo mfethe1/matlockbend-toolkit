@@ -1,12 +1,12 @@
-# Pulse Check — 2026-03-10 17:07
+# Pulse Check — 2026-03-11 00:03
 
 ## Disk
 ✅ Root disk at 5%
 ## Memory
-Free pages: 41708
-Memory delta vs last run: 21462 pages
+Free pages: 248155
+Memory delta vs last run: 206447 pages
 ## Git
-Total uncommitted: 149 (agent-owned: 8)
+Total uncommitted: 160 (agent-owned: 8)
 ⚠️  8 agent-owned files uncommitted — auto-commit candidate
 ## EDrive
 ✅ EDrive mounted
@@ -14,6 +14,6 @@ Total uncommitted: 149 (agent-owned: 8)
 ✅ Railway reachable
 - Project: issueflow-backend
 - Environment: production
-- Service: ollama
+- Service: frontend
 ## Gateway
 ✅ OpenClaw process running

@@ -1,21 +1,21 @@
-# Combined Pulse Report — 2026-03-10 17:07
+# Combined Pulse Report — 2026-03-11 00:03
 
 ---
 ## check_oauth_health
 
-  "checked_at": "2026-03-10T21:07:01.632941+00:00",
+  "checked_at": "2026-03-11T04:03:09.507989+00:00",
   "alerts": [
     {
       "provider": "google-antigravity",
       "source": "token_expiry",
       "action": "re-auth required",
-      "detail": "EXPIRED 17d ago"
+      "detail": "EXPIRED 12d ago"
     },
     {
       "provider": "google-gemini-cli",
       "source": "token_expiry",
       "action": "re-auth required",
-      "detail": "EXPIRED 17d ago"
+      "detail": "EXPIRED 11d ago"
     }
   ]
 }
@@ -25,10 +25,10 @@
 ## Disk
 ✅ Root disk at 5%
 ## Memory
-Free pages: 41708
-Memory delta vs last run: 21462 pages
+Free pages: 248155
+Memory delta vs last run: 206447 pages
 ## Git
-Total uncommitted: 149 (agent-owned: 8)
+Total uncommitted: 160 (agent-owned: 8)
 ⚠️  8 agent-owned files uncommitted — auto-commit candidate
 ## EDrive
 ✅ EDrive mounted
@@ -36,7 +36,7 @@ Total uncommitted: 149 (agent-owned: 8)
 ✅ Railway reachable
 - Project: issueflow-backend
 - Environment: production
-- Service: ollama
+- Service: frontend
 ## Gateway
 ✅ OpenClaw process running
 
@@ -52,58 +52,58 @@ Total uncommitted: 149 (agent-owned: 8)
 - model_autofixes_applied: 0
 - oauth_failover_model_autofixes_applied: 0
 - delivery_target_autofixes_applied: 0
-- avg_last_duration_ms: 135952
-- p95_last_duration_ms: 299988
+- avg_last_duration_ms: 260061
+- p95_last_duration_ms: 899993
 - slow_jobs_over_60s: 21
-- max_slow_job_ms: 600013
+- max_slow_job_ms: 3600176
 ## Slow Job Breakdown (>60s, top 10)
-- 600s  PM Review — BuildBid (Weekly Monday 10 AM)
-- 299s  Tier3 Weekly End-to-End Messaging Tests
-- 293s  Macklemore Hourly Self-Improvement
-- 261s  Lenny Fumemory Sync Run
-- 257s  Rosie Hourly Self-Improvement
+- 3600s  PM Review — BuildBid (Weekly Monday 10 AM)
+- 899s  Macklemore Hourly Self-Improvement
+- 899s  Tier3 Weekly End-to-End Messaging Tests
 - 250s  BuildBid Daily Pressure Test
 - 248s  Customer Feedback Cycle — All Projects (Wed 2 PM)
 - 240s  Rosie: AI News Scraper (2x daily) → rareagent.work
+- 235s  Rosie Hourly Self-Improvement
 - 235s  Model Leaderboard Updater (Weekly)
+- 200s  Lenny Fumemory Sync Run
 - 169s  rareagent.work Content Refresh (Every 3 Days)
 - log_window_minutes: 180
 - gateway_embeddings_quota_errors(window): 0
-- gateway_embedded_api_rate_limit(window): 414
-- gateway_embedded_api_rate_limit_unique_minutes(window): 44
+- gateway_embedded_api_rate_limit(window): 542
+- gateway_embedded_api_rate_limit_unique_minutes(window): 52
 - node_gateway_etimedout(window): 10
-- llm_profile_failover(window): 4
-- llm_failover_errors(window): 4
+- llm_profile_failover(window): 11
+- llm_failover_errors(window): 16
 - node_module_missing_ignore(window): 0
 - node_module_missing_ignore_recovered_now: false
 - gateway_delivery_recovery_budget_exceeded(window_lines): 0
 - gateway_delivery_recovery_budget_exceeded(window_unique_runs): 0
 - gateway_telegram_chat_not_found(window): 0
 - gateway_telegram_chat_not_found_legacy_alias(window): 0
-- platform_signal_issues: 2
-- platform_signal_warnings: 2
+- platform_signal_issues: 3
+- platform_signal_warnings: 1
 ## Issues
-- ca106b60-5335-4116-b729-35ba1ff976e0 | Tier3 Weekly End-to-End Messaging Tests | status=error | consecutiveErrors=4 | stale=false | neverRan=false
-- fd863934-8d5d-4949-a824-635587d90d7b | PM Review — BuildBid (Weekly Monday 10 AM) | status=error | consecutiveErrors=4 | stale=false | neverRan=false
+- ca106b60-5335-4116-b729-35ba1ff976e0 | Tier3 Weekly End-to-End Messaging Tests | status=error | consecutiveErrors=5 | stale=false | neverRan=false
+- fd863934-8d5d-4949-a824-635587d90d7b | PM Review — BuildBid (Weekly Monday 10 AM) | status=error | consecutiveErrors=6 | stale=false | neverRan=false
 ## Platform Signals Requiring Attention
-- ⚠️ LLM profile failover 4x in window (Anthropic accounts timing out; check API status)
-- ⚠️ FailoverError (LLM request timed out) 4x in window
+- ⚠️ embedded API rate-limit sustained 52 unique minutes (> 50); total lines=542
+- ⚠️ LLM profile failover 11x in window (Anthropic accounts timing out; check API status)
+- ⚠️ FailoverError (LLM request timed out) 16x in window
 ## Platform Signals (Warnings)
-- ⚠️ embedded API rate-limit sustained 44 unique minutes (warn >= 10); total lines=414
 - ⚠️ node host gateway ETIMEDOUT events 10 (warn >= 10)
 
 ## Auto-Remediation
-- ℹ️ Skipped gateway restart for embedded API rate-limit sustained (cooldown active, 3127s elapsed < 3600s, signal=44)
+- ℹ️ Skipped gateway restart for embedded API rate-limit sustained (cooldown active, 3380s elapsed < 3600s, signal=52)
 
 ---
 ## memu_health_check
 
 ## Endpoint
 - Base: https://api-production-86f5.up.railway.app/api/v1/memu
-✅ Health endpoint OK (http=200, latency=130ms)
-- Latency samples(ms): 123 158 130 128 130
-- p95 latency(ms): 158
-✅ memU latency within target (<250ms median+p95): median=130ms, p95=158ms
+✅ Health endpoint OK (http=200, latency=133ms)
+- Latency samples(ms): 127 163 128 139 133
+- p95 latency(ms): 163
+✅ memU latency within target (<250ms median+p95): median=133ms, p95=163ms
 ## Auth Contract
 ✅ Search endpoint enforces auth (http=401)
 ✅ Search-text endpoint enforces auth (http=401)
@@ -115,7 +115,7 @@ Total uncommitted: 149 (agent-owned: 8)
 ## memory_audit
 
 ## Summary
-- files_scanned: 209
+- files_scanned: 210
 - expired_tags: 0
 - expiring_soon(<=3d): 0
 - invalid_expires_tags: 0
@@ -144,10 +144,11 @@ Total uncommitted: 149 (agent-owned: 8)
 ---
 ## cron_retry_autofix
 
+- ℹ️ Skipped non-network error for 'Macklemore Hourly Self-Improvement': 
 - ℹ️ Skipped non-network error for 'Tier2 Weekly Live LLM Tests': 
-- 🔄 Retrying job 'PM Review — BuildBid (Weekly Monday 10 AM)' (fd863934-8d5d-4949-a824-635587d90d7b) due to error: Error: cron: job execution timed out
+- 🔄 Retrying job 'PM Review — BuildBid (Weekly Monday 10 AM)' (fd863934-8d5d-4949-a824-635587d90d7b) due to error: Error: cron: job execution timed out (timeout=600000ms)
   ✅ Triggered successfully
-- 🔄 Retrying job 'Tier3 Weekly End-to-End Messaging Tests' (ca106b60-5335-4116-b729-35ba1ff976e0) due to error: Error: cron: job execution timed out
+- 🔄 Retrying job 'Tier3 Weekly End-to-End Messaging Tests' (ca106b60-5335-4116-b729-35ba1ff976e0) due to error: Error: cron: job execution timed out (timeout=600000ms)
   ✅ Triggered successfully
 
 📊 Retry summary: attempts=2, succeeded=2, failed=0, cooldown_skips=0

@@ -1,18 +1,18 @@
 {
   "status": "degraded",
-  "checked_at": "2026-03-10T21:07:01.632941+00:00",
+  "checked_at": "2026-03-11T04:03:09.507989+00:00",
   "alerts": [
     {
       "provider": "google-antigravity",
       "source": "token_expiry",
       "action": "re-auth required",
-      "detail": "EXPIRED 17d ago"
+      "detail": "EXPIRED 12d ago"
     },
     {
       "provider": "google-gemini-cli",
       "source": "token_expiry",
       "action": "re-auth required",
-      "detail": "EXPIRED 17d ago"
+      "detail": "EXPIRED 11d ago"
     }
   ]
 }
