@@ -1,35 +1,40 @@
 {
-  "generated_at": "2026-02-28T15:31:32.563131+00:00",
+  "generated_at": "2026-03-11T03:33:26.720476+00:00",
   "log_files_used": [
-    "outreach/send_log_2026-02-16.txt",
-    "outreach/send_log_2026-02-27.txt"
+    "/Users/mfethe/openclaw-shared/workspace/outreach/send_log_2026-02-16.txt",
+    "/Users/mfethe/openclaw-shared/workspace/outreach/send_log_2026-02-27.txt",
+    "/Users/mfethe/openclaw-shared/workspace/outreach/send_log_2026-03-02.txt",
+    "/Users/mfethe/openclaw-shared/workspace/outreach/send_log_2026-03-05.txt",
+    "/Users/mfethe/openclaw-shared/workspace/outreach/send_log_2026-03-06.txt",
+    "/Users/mfethe/openclaw-shared/workspace/outreach/send_log_2026-03-07.txt"
   ],
-  "total_sent": 5,
+  "total_sent": 67,
   "status_counts": {
-    "SENT": 5
+    "SENT": 47,
+    "ERROR": 20
   },
-  "sent_rate": 1.0,
-  "followups_due": 5,
+  "sent_rate": 0.7014925373134329,
+  "followups_due": 67,
   "top_domains": [
     [
       "morelandconnect.com",
-      1
+      9
     ],
     [
       "markmurphy.io",
-      1
+      9
     ],
     [
       "kingsmendv.com",
-      1
+      9
     ],
     [
       "clearobject.com",
-      1
+      9
     ],
     [
       "appfire.com",
-      1
+      9
     ]
   ],
   "due_recipients": [
@@ -57,6 +62,81 @@
       "recipient": "solutions@appfire.com",
       "company": "Appfire",
       "due_at": "2026-02-19T05:42:37+00:00"
+    },
+    {
+      "recipient": "jeff.kavlick@morelandconnect.com",
+      "company": "MorelandConnect",
+      "due_at": "2026-03-05T14:00:51+00:00"
+    },
+    {
+      "recipient": "contact@markmurphy.io",
+      "company": "MorelandConnect",
+      "due_at": "2026-03-05T14:00:51+00:00"
+    },
+    {
+      "recipient": "hello@kingsmendv.com",
+      "company": "Kingsmen Digital Ventures",
+      "due_at": "2026-03-05T14:00:51+00:00"
+    },
+    {
+      "recipient": "iot@clearobject.com",
+      "company": "ClearObject",
+      "due_at": "2026-03-05T14:00:51+00:00"
+    },
+    {
+      "recipient": "solutions@appfire.com",
+      "company": "Appfire",
+      "due_at": "2026-03-05T14:00:51+00:00"
+    },
+    {
+      "recipient": "jeff.kavlick@morelandconnect.com",
+      "company": "MorelandConnect",
+      "due_at": "2026-03-05T14:02:07+00:00"
+    },
+    {
+      "recipient": "contact@markmurphy.io",
+      "company": "MorelandConnect",
+      "due_at": "2026-03-05T14:02:07+00:00"
+    },
+    {
+      "recipient": "hello@kingsmendv.com",
+      "company": "Kingsmen Digital Ventures",
+      "due_at": "2026-03-05T14:02:07+00:00"
+    },
+    {
+      "recipient": "iot@clearobject.com",
+      "company": "ClearObject",
+      "due_at": "2026-03-05T14:02:07+00:00"
+    },
+    {
+      "recipient": "solutions@appfire.com",
+      "company": "Appfire",
+      "due_at": "2026-03-05T14:02:07+00:00"
+    },
+    {
+      "recipient": "info@releaseteam.com",
+      "company": "ReleaseTEAM",
+      "due_at": "2026-03-05T14:04:03+00:00"
+    },
+    {
+      "recipient": "marketing@moserit.com",
+      "company": "Moser Consulting",
+      "due_at": "2026-03-05T14:04:03+00:00"
+    },
+    {
+      "recipient": "hello@tsh.io",
+      "company": "The Software House",
+      "due_at": "2026-03-05T14:04:03+00:00"
+    },
+    {
+      "recipient": "contact@praecipio.com",
+      "company": "Praecipio",
+      "due_at": "2026-03-05T14:04:03+00:00"
+    },
+    {
+      "recipient": "info@releaseteam.com",
+      "company": "ReleaseTEAM",
+      "due_at": "2026-03-08T19:25:00+00:00"
     }
   ]
 }
