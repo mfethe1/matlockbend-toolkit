@@ -147,6 +147,7 @@ try:
     retry_attempts = 0
     retry_failures = 0
     skipped_rate_limit_cooldown = 0
+    skipped_timeout_cooldown = 0
     now_ms = int(time.time() * 1000)
     now_sec = int(time.time())
 
@@ -196,6 +197,7 @@ try:
             timeout_retry_after = int(entry.get("timeout_retry_after", 0) or 0)
             if timeout_retry_after > now_sec:
                 remaining = timeout_retry_after - now_sec
+                skipped_timeout_cooldown += 1
                 append_report(
                     f"- ⏳ Cooldown active for '{name}' ({jid}) after timeout; retry in {remaining}s"
                 )
@@ -266,7 +268,7 @@ try:
         append_report("\n✅ No retryable failed jobs found.")
     else:
         append_report(
-            f"\n📊 Retry summary: attempts={retry_attempts}, succeeded={retried_count}, failed={retry_failures}, cooldown_skips={skipped_rate_limit_cooldown}"
+            f"\n📊 Retry summary: attempts={retry_attempts}, succeeded={retried_count}, failed={retry_failures}, cooldown_skips_rate_limit={skipped_rate_limit_cooldown}, cooldown_skips_timeout={skipped_timeout_cooldown}"
         )
 
 except Exception as e:
