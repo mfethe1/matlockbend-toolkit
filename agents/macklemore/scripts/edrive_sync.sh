@@ -38,7 +38,7 @@ sync_dir() {
     log "🔄 Syncing $name ($src -> $dest)..."
     
     if command -v rsync >/dev/null 2>&1; then
-        rsync -av --update --no-perms --exclude '.DS_Store' "$src/" "$dest/" >> "$LOG_FILE" 2>&1
+        timeout 120 rsync -av --update --no-perms --exclude '.DS_Store' "$src/" "$dest/" >> "$LOG_FILE" 2>&1
         if [ $? -eq 0 ]; then
             log "✅ Rsync success."
             return 0
