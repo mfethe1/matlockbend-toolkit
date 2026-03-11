@@ -30,6 +30,7 @@ BASE_RATE_LIMIT_COOLDOWN_SEC = int(os.environ.get("CRON_RATE_LIMIT_COOLDOWN_SEC"
 MAX_RATE_LIMIT_COOLDOWN_SEC = int(os.environ.get("CRON_MAX_RATE_LIMIT_COOLDOWN_SEC", "3600"))
 BASE_TIMEOUT_COOLDOWN_SEC = int(os.environ.get("CRON_TIMEOUT_COOLDOWN_SEC", "3600"))
 MAX_TIMEOUT_COOLDOWN_SEC = int(os.environ.get("CRON_MAX_TIMEOUT_COOLDOWN_SEC", "21600"))
+MAX_RETRIES_PER_RUN = int(os.environ.get("CRON_MAX_RETRIES_PER_RUN", "4"))
 COOLDOWN_STATE_PATH = Path(
     os.environ.get(
         "CRON_RETRY_COOLDOWN_STATE",
@@ -127,6 +128,7 @@ try:
     try:
         data = json.loads(stdout)
         jobs = data.get("jobs", [])
+        jobs.sort(key=lambda j: int((j.get("state") or {}).get("consecutiveErrors", 0) or 0), reverse=True)
     except json.JSONDecodeError as e:
         append_report(f"❌ Failed to parse cron list output: {e}. Output: {stdout[:100]}...")
         sys.exit(1)
@@ -203,6 +205,12 @@ try:
                 )
                 continue
 
+        if retry_attempts >= MAX_RETRIES_PER_RUN:
+            append_report(
+                f"- ⏸️ Reached CRON_MAX_RETRIES_PER_RUN={MAX_RETRIES_PER_RUN}; deferring remaining retryable jobs to next cycle"
+            )
+            break
+
         timeout_ms = select_retry_timeout_ms(raw_last_error, name)
         append_report(
             f"- 🔄 Retrying job '{name}' ({jid}) due to error: {raw_last_error} (timeout={timeout_ms}ms)"
@@ -268,7 +276,7 @@ try:
         append_report("\n✅ No retryable failed jobs found.")
     else:
         append_report(
-            f"\n📊 Retry summary: attempts={retry_attempts}, succeeded={retried_count}, failed={retry_failures}, cooldown_skips_rate_limit={skipped_rate_limit_cooldown}, cooldown_skips_timeout={skipped_timeout_cooldown}"
+            f"\n📊 Retry summary: attempts={retry_attempts}, succeeded={retried_count}, failed={retry_failures}, cooldown_skips_rate_limit={skipped_rate_limit_cooldown}, cooldown_skips_timeout={skipped_timeout_cooldown}, max_retries_per_run={MAX_RETRIES_PER_RUN}"
         )
 
 except Exception as e:
