@@ -1,5 +1,5 @@
 # Growth KPI Dashboard
-- Generated: 2026-03-12T10:32:59.556127+00:00
+- Generated: 2026-03-12T11:32:58.879780+00:00
 - Outreach health: AT_RISK
 - Pipeline risk: HIGH
 - Total sent: 67
@@ -18,7 +18,7 @@
 - Execution coverage: 2.15x (gap +3.21/h)
 - Time until oldest item hits 7d overdue: 0.00h
 - Last-send recency: 73.02h (STALE)
-- X recommended slot: weekend
+- X recommended slot: midday
 
 ## Next Actions
 - Clear P1 follow-up queue (5 due, avg overdue 508.8h, max 508.9h); ETA 11.2h at 6/h throughput (min 2.79/h needed for <=24h).

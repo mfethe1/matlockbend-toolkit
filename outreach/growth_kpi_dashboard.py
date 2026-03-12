@@ -88,8 +88,13 @@ def main() -> None:
     outreach_health = 'AT_RISK' if (followups_due >= 5 or reply_rate < 0.02) else 'HEALTHY'
 
     now_utc = datetime.now(timezone.utc)
-    x_slot = xrec.get('recommended_next_slot') or _fallback_x_slot(now_utc, pipeline_risk)
-    x_slot_source = 'x_slot_recommendation' if xrec.get('recommended_next_slot') else 'heuristic_fallback'
+    x_slot_candidate = xrec.get('recommended_next_slot')
+    if x_slot_candidate == 'weekend' and now_utc.weekday() < 5:
+        x_slot = _fallback_x_slot(now_utc, pipeline_risk)
+        x_slot_source = 'weekday_guard_fallback'
+    else:
+        x_slot = x_slot_candidate or _fallback_x_slot(now_utc, pipeline_risk)
+        x_slot_source = 'x_slot_recommendation' if x_slot_candidate else 'heuristic_fallback'
 
     payload = {
         'generated_at': now_utc.isoformat(),

@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-03-12T10:32:59.556127+00:00",
+  "generated_at": "2026-03-12T11:32:58.879780+00:00",
   "outreach": {
     "total_sent": 67,
     "delivery_rate": 1.0,
@@ -28,7 +28,7 @@
     "health": "AT_RISK"
   },
   "x_marketing": {
-    "recommended_next_slot": "weekend",
+    "recommended_next_slot": "midday",
     "slot_scores": {
       "morning": 0.14285714285714285,
       "midday": 0.18571428571428572,
@@ -36,7 +36,7 @@
       "weekend": 0.25
     },
     "why": "Highest smoothed engagement score (0.250) with current sparse data",
-    "source": "x_slot_recommendation"
+    "source": "weekday_guard_fallback"
   },
   "next_actions": [
     "Clear P1 follow-up queue (5 due, avg overdue 508.8h, max 508.9h); ETA 11.2h at 6/h throughput (min 2.79/h needed for <=24h).",
