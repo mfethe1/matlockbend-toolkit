@@ -10,7 +10,8 @@ import re
 LOG_GLOB = 'send_log_*.txt'
 ROOT = Path(__file__).resolve().parents[1]
 LOG_DIR = ROOT / 'outreach'
-OUT = ROOT / 'outreach' / 'pipeline_health_snapshot.json'
+OUT_JSON = ROOT / 'outreach' / 'pipeline_health_snapshot.json'
+OUT_MD = ROOT / 'outreach' / 'pipeline_health_snapshot.md'
 FOLLOWUP_DAYS = 3
 
 
@@ -42,14 +43,58 @@ def parse_rows() -> tuple[list[dict], list[Path]]:
     return rows, log_files
 
 
+def risk_level(total: int, due_count: int, max_overdue_days: int) -> str:
+    if total == 0:
+        return 'LOW'
+    due_ratio = due_count / total
+    if due_ratio >= 0.40 or max_overdue_days >= 7:
+        return 'HIGH'
+    if due_ratio >= 0.15 or max_overdue_days >= 3:
+        return 'MEDIUM'
+    return 'LOW'
+
+
+def render_markdown(payload: dict) -> str:
+    top_domains = payload.get('top_domains', [])
+    due_recipients = payload.get('due_recipients', [])
+    lines = [
+        '# Outreach Pipeline Health Snapshot',
+        f"- Generated: {payload['generated_at']}",
+        f"- Total sent: {payload.get('total_sent', 0)}",
+        f"- Sent rate: {float(payload.get('sent_rate', 0.0)):.2%}",
+        f"- Follow-ups due: {payload.get('followups_due', 0)}",
+        f"- Max overdue days: {payload.get('max_overdue_days', 0)}",
+        f"- Risk level: {payload.get('risk_level', 'LOW')}",
+        '- Top domains: ' + (', '.join(f"{d}({c})" for d, c in top_domains) if top_domains else 'none'),
+        '',
+        '## Due Recipients',
+    ]
+    if not due_recipients:
+        lines.append('- none')
+    else:
+        for r in due_recipients:
+            lines.append(
+                f"- {r['recipient']} | {r['company']} | due_at={r['due_at']} | overdue_days={r['overdue_days']}"
+            )
+    return '\n'.join(lines) + '\n'
+
+
 def main() -> None:
     now = datetime.now(timezone.utc)
     rows, log_files = parse_rows()
     status_counts = Counter(r['status'] for r in rows)
     domains = Counter(r['recipient'].split('@')[-1].lower() for r in rows)
-    due = [
-        r for r in rows if now >= (r['sent_at'] + timedelta(days=FOLLOWUP_DAYS))
-    ]
+
+    due = []
+    for r in rows:
+        due_at = r['sent_at'] + timedelta(days=FOLLOWUP_DAYS)
+        if now >= due_at:
+            overdue_days = int((now - due_at).total_seconds() // 86400)
+            due.append({**r, 'due_at': due_at, 'overdue_days': overdue_days})
+
+    due_sorted = sorted(due, key=lambda r: r['overdue_days'], reverse=True)
+    max_overdue_days = max((r['overdue_days'] for r in due_sorted), default=0)
+    risk = risk_level(len(rows), len(due_sorted), max_overdue_days)
 
     payload = {
         'generated_at': now.isoformat(),
@@ -57,21 +102,32 @@ def main() -> None:
         'total_sent': len(rows),
         'status_counts': dict(status_counts),
         'sent_rate': (status_counts.get('SENT', 0) / len(rows)) if rows else 0.0,
-        'followups_due': len(due),
+        'followups_due': len(due_sorted),
+        'max_overdue_days': max_overdue_days,
+        'risk_level': risk,
         'top_domains': domains.most_common(5),
         'due_recipients': [
             {
                 'recipient': r['recipient'],
                 'company': r['company'],
-                'due_at': (r['sent_at'] + timedelta(days=FOLLOWUP_DAYS)).isoformat(),
+                'due_at': r['due_at'].isoformat(),
+                'overdue_days': r['overdue_days'],
             }
-            for r in due[:20]
+            for r in due_sorted[:20]
         ],
     }
-    OUT.write_text(json.dumps(payload, indent=2))
-    print(f'wrote={OUT}')
+
+    OUT_JSON.write_text(json.dumps(payload, indent=2))
+    OUT_MD.write_text(render_markdown(payload))
+
+    print(f'wrote_json={OUT_JSON}')
+    print(f'wrote_md={OUT_MD}')
     print(f'log_files={len(log_files)}')
-    print(f"total_sent={payload['total_sent']} followups_due={payload['followups_due']} sent_rate={payload['sent_rate']:.2%}")
+    print(
+        f"total_sent={payload['total_sent']} followups_due={payload['followups_due']} "
+        f"max_overdue_days={payload['max_overdue_days']} risk={payload['risk_level']} "
+        f"sent_rate={payload['sent_rate']:.2%}"
+    )
 
 
 if __name__ == '__main__':
