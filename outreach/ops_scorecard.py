@@ -5,12 +5,13 @@ from datetime import datetime, timezone
 from pathlib import Path
 import json
 
-ROLLUP = Path('outreach/hourly_health_rollup.json')
-ALERTS = Path('outreach/health_alerts.json')
-TREND = Path('outreach/kpi_trend_report.json')
-FOLLOWUP = Path('outreach/followup_schedule_snapshot.json')
-OUT = Path('outreach/ops_scorecard.json')
-OUT_MD = Path('outreach/ops_scorecard.md')
+BASE_DIR = Path(__file__).resolve().parent
+ROLLUP = BASE_DIR / 'hourly_health_rollup.json'
+ALERTS = BASE_DIR / 'health_alerts.json'
+TREND = BASE_DIR / 'kpi_trend_report.json'
+FOLLOWUP = BASE_DIR / 'followup_schedule_snapshot.json'
+OUT = BASE_DIR / 'ops_scorecard.json'
+OUT_MD = BASE_DIR / 'ops_scorecard.md'
 
 
 def clamp(x: float, lo: float, hi: float) -> float:

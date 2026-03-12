@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-03-12T04:07:45.122418+00:00",
+  "generated_at": "2026-03-12T06:32:40.318434+00:00",
   "log_files_used": [
     "/Users/mfethe/openclaw-shared/workspace/outreach/send_log_2026-02-16.txt",
     "/Users/mfethe/openclaw-shared/workspace/outreach/send_log_2026-02-27.txt",
@@ -15,7 +15,7 @@
   },
   "sent_rate": 0.7014925373134329,
   "followups_due": 67,
-  "max_overdue_days": 20,
+  "max_overdue_days": 21,
   "risk_level": "HIGH",
   "top_domains": [
     [
@@ -44,31 +44,31 @@
       "recipient": "jeff.kavlick@morelandconnect.com",
       "company": "MorelandConnect",
       "due_at": "2026-02-19T05:42:03+00:00",
-      "overdue_days": 20
+      "overdue_days": 21
     },
     {
       "recipient": "contact@markmurphy.io",
       "company": "MorelandConnect",
       "due_at": "2026-02-19T05:42:11+00:00",
-      "overdue_days": 20
+      "overdue_days": 21
     },
     {
       "recipient": "hello@kingsmendv.com",
       "company": "Kingsmen Digital Ventures",
       "due_at": "2026-02-19T05:42:19+00:00",
-      "overdue_days": 20
+      "overdue_days": 21
     },
     {
       "recipient": "iot@clearobject.com",
       "company": "ClearObject",
       "due_at": "2026-02-19T05:42:28+00:00",
-      "overdue_days": 20
+      "overdue_days": 21
     },
     {
       "recipient": "solutions@appfire.com",
       "company": "Appfire",
       "due_at": "2026-02-19T05:42:37+00:00",
-      "overdue_days": 20
+      "overdue_days": 21
     },
     {
       "recipient": "jeff.kavlick@morelandconnect.com",

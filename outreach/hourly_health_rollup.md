@@ -1,20 +1,20 @@
 # Hourly Outreach Health Rollup
-- Generated: 2026-02-25T22:31:55.205146+00:00
+- Generated: 2026-03-12T06:32:44.106313+00:00
 - Status: OK
 - Core pipeline ok: True
 - Outreach health: AT_RISK
 - Pipeline risk: HIGH
-- Follow-ups due: 5
-- Severe overdue follow-ups: 5
-- Send recency hours: 232.82
+- Follow-ups due: 67
+- Severe overdue follow-ups: 19
+- Send recency hours: 73.02
 - Email send health: stale
 - Reply rate: 0.0
-- Trend: flat
-- High-risk ratio: 1.0
+- Trend: worsening
+- High-risk ratio: 0.7917
 - Alert count: 3
 - Top alert severity: high
-- Escalate: True
-- Escalation reason: Sustained high risk + backlog >=5 for 3+ runs
+- Escalate: False
+- Escalation reason: No escalation trigger
 - memU auth ok: True
 - Ops score: 0 (RED)
 - Ops score trend: flat (delta=0.0)
