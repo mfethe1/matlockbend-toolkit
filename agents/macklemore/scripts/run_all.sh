@@ -15,16 +15,41 @@ NOW=$(date '+%Y-%m-%d %H:%M')
 FAILED_COUNT=0
 FAILED_SCRIPTS=()
 LOCK_DIR="/tmp/macklemore-run-all.lock"
+LOCK_PID_FILE="$LOCK_DIR/pid"
+LOCK_STARTED_FILE="$LOCK_DIR/started_epoch"
 LAST_RUN_FILE="/tmp/macklemore-run-all.last"
 MIN_INTERVAL_SEC=1200
+MAX_LOCK_AGE_SEC=3600
 
 # Prevent duplicate overlapping runs from cron bursts.
 if ! mkdir "$LOCK_DIR" 2>/dev/null; then
-  echo "ℹ️ run_all already in progress; skipping duplicate invocation"
-  exit 0
+  # Recover from stale locks (e.g., hard-killed previous run).
+  existing_pid=""
+  existing_started="0"
+  if [ -f "$LOCK_PID_FILE" ]; then
+    existing_pid=$(cat "$LOCK_PID_FILE" 2>/dev/null || echo "")
+  fi
+  if [ -f "$LOCK_STARTED_FILE" ]; then
+    existing_started=$(cat "$LOCK_STARTED_FILE" 2>/dev/null || echo "0")
+  fi
+  now_epoch=$(date +%s)
+  lock_age=$((now_epoch - existing_started))
+
+  if { [ -n "$existing_pid" ] && ! kill -0 "$existing_pid" 2>/dev/null; } || [ "$lock_age" -gt "$MAX_LOCK_AGE_SEC" ]; then
+    rm -rf "$LOCK_DIR"
+    mkdir "$LOCK_DIR"
+    echo "ℹ️ recovered stale run_all lock (pid=${existing_pid:-unknown}, age=${lock_age}s)"
+  else
+    echo "ℹ️ run_all already in progress; skipping duplicate invocation"
+    exit 0
+  fi
 fi
+
+echo $$ > "$LOCK_PID_FILE"
+date +%s > "$LOCK_STARTED_FILE"
+
 cleanup_lock() {
-  rmdir "$LOCK_DIR" 2>/dev/null || true
+  rm -rf "$LOCK_DIR" 2>/dev/null || true
 }
 trap cleanup_lock EXIT
 
