@@ -47,6 +47,8 @@ td.time { color:#666; font-size:12px; white-space:nowrap; }
 .modal { background:#12121f; border:1px solid #2a2a4a; border-radius:12px; padding:24px; max-width:700px; width:90%; max-height:80vh; overflow-y:auto; }
 .modal h3 { color:#fff; margin-bottom:12px; }
 .modal pre { background:#0a0a0f; padding:12px; border-radius:8px; font-size:13px; white-space:pre-wrap; word-break:break-all; color:#a5b4fc; }
+.modal .copy-btn { float:right; background:#4f46e5; color:white; border:none; padding:4px 10px; border-radius:4px; cursor:pointer; font-size:12px; margin-right:12px; }
+.modal .copy-btn:hover { background:#4338ca; }
 .modal .close { float:right; cursor:pointer; color:#888; font-size:20px; }
 </style>
 </head>
@@ -113,6 +115,7 @@ td.time { color:#666; font-size:12px; white-space:nowrap; }
 <div class="modal-overlay" id="modal" onclick="if(event.target===this)closeModal()">
   <div class="modal">
     <span class="close" onclick="closeModal()">✕</span>
+    <button class="copy-btn" onclick="copyMemory()">Copy</button>
     <h3 id="modal-title"></h3>
     <pre id="modal-content"></pre>
   </div>
@@ -226,7 +229,17 @@ async function showMemory(id) {
   } catch(e) { alert(e.message); }
 }
 
+
+function copyMemory() {
+  const content = document.getElementById('modal-content').textContent;
+  navigator.clipboard.writeText(content).then(() => {
+    const btn = document.querySelector('.copy-btn');
+    btn.textContent = 'Copied!';
+    setTimeout(() => btn.textContent = 'Copy', 2000);
+  });
+}
 function closeModal() { document.getElementById('modal').classList.remove('active'); }
+
 function esc(s) { const d=document.createElement('div'); d.textContent=s; return d.innerHTML; }
 function timeAgo(d) {
   const s=Math.floor((Date.now()-d)/1000);
