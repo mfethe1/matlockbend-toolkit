@@ -31,6 +31,7 @@ MAX_RATE_LIMIT_COOLDOWN_SEC = int(os.environ.get("CRON_MAX_RATE_LIMIT_COOLDOWN_S
 BASE_TIMEOUT_COOLDOWN_SEC = int(os.environ.get("CRON_TIMEOUT_COOLDOWN_SEC", "3600"))
 MAX_TIMEOUT_COOLDOWN_SEC = int(os.environ.get("CRON_MAX_TIMEOUT_COOLDOWN_SEC", "21600"))
 MAX_RETRIES_PER_RUN = int(os.environ.get("CRON_MAX_RETRIES_PER_RUN", "4"))
+MIN_RETRY_INTERVAL_SEC = int(os.environ.get("CRON_MIN_RETRY_INTERVAL_SEC", "1800"))
 COOLDOWN_STATE_PATH = Path(
     os.environ.get(
         "CRON_RETRY_COOLDOWN_STATE",
@@ -205,6 +206,14 @@ try:
                 )
                 continue
 
+        last_triggered_at = int(entry.get("last_triggered_at", 0) or 0)
+        if last_triggered_at and (now_sec - last_triggered_at) < MIN_RETRY_INTERVAL_SEC:
+            remaining = MIN_RETRY_INTERVAL_SEC - (now_sec - last_triggered_at)
+            append_report(
+                f"- ⏱️ Min retry interval active for '{name}' ({jid}); retry in {remaining}s"
+            )
+            continue
+
         if retry_attempts >= MAX_RETRIES_PER_RUN:
             append_report(
                 f"- ⏸️ Reached CRON_MAX_RETRIES_PER_RUN={MAX_RETRIES_PER_RUN}; deferring remaining retryable jobs to next cycle"
@@ -231,12 +240,10 @@ try:
             state_entry.pop("retry_after", None)
             state_entry.pop("timeout_count", None)
             state_entry.pop("timeout_retry_after", None)
-            if state_entry:
-                state_entry["job_name"] = name
-                state_entry["updated_at"] = now_sec
-                cooldowns[jid] = state_entry
-            else:
-                cooldowns.pop(jid, None)
+            state_entry["job_name"] = name
+            state_entry["last_triggered_at"] = now_sec
+            state_entry["updated_at"] = now_sec
+            cooldowns[jid] = state_entry
         else:
             retry_failures += 1
             if retry_hit_rate_limit or is_rl:
