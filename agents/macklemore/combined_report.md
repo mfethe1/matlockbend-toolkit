@@ -1,9 +1,11 @@
-# Combined Pulse Report — 2026-03-12 12:02
+# Combined Pulse Report — 2026-03-12 12:04
+
+- run_mode: hourly
 
 ---
 ## check_oauth_health
 
-  "checked_at": "2026-03-12T16:02:36.322377+00:00",
+  "checked_at": "2026-03-12T16:04:02.200729+00:00",
   "alerts": [
     {
       "provider": "openai-codex",
@@ -31,11 +33,11 @@
 ## Disk
 ✅ Root disk at 6%
 ## Memory
-Free pages: 301469
-Memory delta vs last run: 54146 pages
+Free pages: 299859
+Memory delta vs last run: -1610 pages
 ## Git
-Total uncommitted: 220 (agent-owned: 8)
-⚠️  8 agent-owned files uncommitted — auto-commit candidate
+Total uncommitted: 216 (agent-owned: 4)
+ℹ️  216 total changes (mostly non-agent files, likely Mike's WIP)
 ## EDrive
 ✅ EDrive mounted
 ## Railway
@@ -75,8 +77,8 @@ Total uncommitted: 220 (agent-owned: 8)
 - 185s  Lenny Fumemory Sync Run
 - log_window_minutes: 180
 - gateway_embeddings_quota_errors(window): 0
-- gateway_embedded_api_rate_limit(window): 581
-- gateway_embedded_api_rate_limit_unique_minutes(window): 56
+- gateway_embedded_api_rate_limit(window): 565
+- gateway_embedded_api_rate_limit_unique_minutes(window): 54
 - node_gateway_etimedout(window): 10
 - llm_profile_failover(window): 0
 - llm_failover_errors(window): 0
@@ -90,58 +92,28 @@ Total uncommitted: 220 (agent-owned: 8)
 - platform_signal_warnings: 1
 🛑 Cron jobs healthy, but platform signals show hard failures
 ## Platform Signals Requiring Attention
-- ⚠️ embedded API rate-limit sustained 56 unique minutes (> 50); total lines=581
+- ⚠️ embedded API rate-limit sustained 54 unique minutes (> 50); total lines=565
 ## Platform Signals (Warnings)
 - ⚠️ node host gateway ETIMEDOUT events 10 (warn >= 10)
 
 ## Auto-Remediation
-- ℹ️ Skipped gateway restart for embedded API rate-limit sustained (cooldown active, 3340s elapsed < 3600s, signal=56)
+- ℹ️ Skipped gateway restart for embedded API rate-limit sustained (cooldown active, 3426s elapsed < 3600s, signal=54)
 
 ---
 ## memu_health_check
 
 ## Endpoint
 - Base: https://api-production-86f5.up.railway.app/api/v1/memu
-✅ Health endpoint OK (http=200, latency=143ms)
-- Latency samples(ms): 135 149 151 138 143
-- p95 latency(ms): 151
-✅ memU latency within target (<250ms median+p95): median=143ms, p95=151ms
+✅ Health endpoint OK (http=200, latency=154ms)
+- Latency samples(ms): 138 154 145 422 162
+- p95 latency(ms): 422
+ℹ️  Isolated tail-latency spike (median=154ms, p95=422ms, samples>=250ms=1/5); not paging
 ## Auth Contract
 ✅ Search endpoint enforces auth (http=401)
 ✅ Search-text endpoint enforces auth (http=401)
 ✅ Add endpoint enforces auth (http=401)
 ## Authenticated Roundtrip
 ✅ Authenticated add+search roundtrip OK (auth_mode=x-memu-key)
-
----
-## memory_audit
-
-## Summary
-- files_scanned: 215
-- expired_tags: 0
-- expiring_soon(<=3d): 0
-- invalid_expires_tags: 0
-- low_confidence_entries: 0
-- missing_confidence_candidates: 0
-- missing_supersedes_candidates: 0
-
-## Expired Tags
-- none
-
-## Expiring Soon (<=3 days)
-- none
-
-## Invalid [EXPIRES] Tags
-- none
-
-## Low Confidence Entries
-- none
-
-## Missing Confidence Tag (Candidates)
-- none
-
-## Missing [SUPERSEDES] Tag (Candidates)
-- none
 
 ---
 ## cron_retry_autofix

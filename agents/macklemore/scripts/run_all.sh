@@ -40,14 +40,16 @@ date +%s > "$LAST_RUN_FILE"
 
 echo "# Combined Pulse Report — $NOW" > "$REPORT"
 echo "" >> "$REPORT"
+echo "- run_mode: ${MACKLEMORE_RUN_MODE:-hourly}" >> "$REPORT"
+echo "" >> "$REPORT"
 
 run_script() {
   local script="$1"
   local output_file="$2"
+  local timeout_sec="${3:-45}"
+  local max_attempts="${4:-2}"
   local name=$(basename "$script" .sh)
   local attempts=0
-  local max_attempts=3
-  local timeout_sec=45
   local log_file
   log_file=$(mktemp -t "${name}.XXXX.log")
   trap 'rm -f "$log_file"' RETURN
@@ -105,13 +107,26 @@ PY
   echo "" >> "$REPORT"
 }
 
-run_script "agents/macklemore/scripts/check_oauth_health.sh" "agents/macklemore/oauth_alerts.json"
-run_script "agents/macklemore/scripts/pulse_check.sh" "agents/macklemore/pulse_report.md"
-run_script "agents/macklemore/scripts/cron_health_check.sh" "agents/macklemore/cron_health_report.md"
-run_script "agents/macklemore/scripts/memu_health_check.sh" "agents/macklemore/memu_health_report.md"
-run_script "agents/macklemore/scripts/memory_audit.sh" "agents/macklemore/memory_audit_report.md"
-run_script "agents/macklemore/scripts/cron_retry_autofix.sh" "agents/macklemore/cron_retry_report.md"
-run_script "agents/macklemore/scripts/delivery_queue_cleanup.sh" "agents/macklemore/delivery_cleanup_report.md"
+RUN_MODE="${MACKLEMORE_RUN_MODE:-hourly}"
+if [ "$RUN_MODE" = "hourly" ]; then
+  DEFAULT_TIMEOUT=35
+  DEFAULT_ATTEMPTS=1
+  RUN_MEMORY_AUDIT=0
+else
+  DEFAULT_TIMEOUT=60
+  DEFAULT_ATTEMPTS=2
+  RUN_MEMORY_AUDIT=1
+fi
+
+run_script "agents/macklemore/scripts/check_oauth_health.sh" "agents/macklemore/oauth_alerts.json" "$DEFAULT_TIMEOUT" "$DEFAULT_ATTEMPTS"
+run_script "agents/macklemore/scripts/pulse_check.sh" "agents/macklemore/pulse_report.md" "$DEFAULT_TIMEOUT" "$DEFAULT_ATTEMPTS"
+run_script "agents/macklemore/scripts/cron_health_check.sh" "agents/macklemore/cron_health_report.md" "$DEFAULT_TIMEOUT" "$DEFAULT_ATTEMPTS"
+run_script "agents/macklemore/scripts/memu_health_check.sh" "agents/macklemore/memu_health_report.md" "$DEFAULT_TIMEOUT" "$DEFAULT_ATTEMPTS"
+if [ "$RUN_MEMORY_AUDIT" -eq 1 ]; then
+  run_script "agents/macklemore/scripts/memory_audit.sh" "agents/macklemore/memory_audit_report.md" "$DEFAULT_TIMEOUT" "$DEFAULT_ATTEMPTS"
+fi
+run_script "agents/macklemore/scripts/cron_retry_autofix.sh" "agents/macklemore/cron_retry_report.md" "$DEFAULT_TIMEOUT" "$DEFAULT_ATTEMPTS"
+run_script "agents/macklemore/scripts/delivery_queue_cleanup.sh" "agents/macklemore/delivery_cleanup_report.md" "$DEFAULT_TIMEOUT" "$DEFAULT_ATTEMPTS"
 
 echo "---" >> "$REPORT"
 if [ "$FAILED_COUNT" -eq 0 ]; then

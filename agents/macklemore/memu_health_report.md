@@ -1,11 +1,11 @@
-# memU Health Check — 2026-03-12 12:02
+# memU Health Check — 2026-03-12 12:04
 
 ## Endpoint
 - Base: https://api-production-86f5.up.railway.app/api/v1/memu
-✅ Health endpoint OK (http=200, latency=143ms)
-- Latency samples(ms): 135 149 151 138 143
-- p95 latency(ms): 151
-✅ memU latency within target (<250ms median+p95): median=143ms, p95=151ms
+✅ Health endpoint OK (http=200, latency=154ms)
+- Latency samples(ms): 138 154 145 422 162
+- p95 latency(ms): 422
+ℹ️  Isolated tail-latency spike (median=154ms, p95=422ms, samples>=250ms=1/5); not paging
 ## Auth Contract
 ✅ Search endpoint enforces auth (http=401)
 ✅ Search-text endpoint enforces auth (http=401)
