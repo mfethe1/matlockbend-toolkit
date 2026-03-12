@@ -7,12 +7,14 @@ import json
 import math
 import os
 
-PIPE = Path('outreach/pipeline_health_snapshot.json')
-FOLLOWUP_SNAPSHOT = Path('outreach/followup_schedule_snapshot.json')
-CONV = Path('outreach/conversion_metrics.json')
-XREC = Path('marketing/x_slot_recommendation.json')
-OUT_JSON = Path('outreach/growth_kpi_dashboard.json')
-OUT_MD = Path('outreach/growth_kpi_dashboard.md')
+BASE_DIR = Path(__file__).resolve().parent
+ROOT_DIR = BASE_DIR.parent
+PIPE = BASE_DIR / 'pipeline_health_snapshot.json'
+FOLLOWUP_SNAPSHOT = BASE_DIR / 'followup_schedule_snapshot.json'
+CONV = BASE_DIR / 'conversion_metrics.json'
+XREC = ROOT_DIR / 'marketing' / 'x_slot_recommendation.json'
+OUT_JSON = BASE_DIR / 'growth_kpi_dashboard.json'
+OUT_MD = BASE_DIR / 'growth_kpi_dashboard.md'
 
 
 def load(path: Path, default: dict) -> dict:
