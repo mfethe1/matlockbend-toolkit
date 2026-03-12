@@ -1,9 +1,9 @@
-# Combined Pulse Report — 2026-03-12 10:07
+# Combined Pulse Report — 2026-03-12 12:02
 
 ---
 ## check_oauth_health
 
-  "checked_at": "2026-03-12T14:07:07.192611+00:00",
+  "checked_at": "2026-03-12T16:02:36.322377+00:00",
   "alerts": [
     {
       "provider": "openai-codex",
@@ -31,11 +31,11 @@
 ## Disk
 ✅ Root disk at 6%
 ## Memory
-Free pages: 247323
-Memory delta vs last run: 191626 pages
+Free pages: 301469
+Memory delta vs last run: 54146 pages
 ## Git
-Total uncommitted: 217 (agent-owned: 6)
-⚠️  6 agent-owned files uncommitted — auto-commit candidate
+Total uncommitted: 220 (agent-owned: 8)
+⚠️  8 agent-owned files uncommitted — auto-commit candidate
 ## EDrive
 ✅ EDrive mounted
 ## Railway
@@ -53,62 +53,59 @@ Total uncommitted: 217 (agent-owned: 6)
 - parser_mode: jobs.json
 - jobs_enabled: 35
 - jobs_running_now: 1
-- jobs_with_issues: 2
+- jobs_with_issues: 0
 - jobs_with_invalid_model_refs: 0
 - model_autofixes_applied: 0
 - oauth_failover_model_autofixes_applied: 0
 - delivery_target_autofixes_applied: 0
-- avg_last_duration_ms: 330558
-- p95_last_duration_ms: 3600042
-- slow_jobs_over_60s: 25
-- max_slow_job_ms: 3600091
+- avg_last_duration_ms: 141045
+- p95_last_duration_ms: 430472
+- slow_jobs_over_60s: 26
+- max_slow_job_ms: 435968
 ## Slow Job Breakdown (>60s, top 10)
-- 3600s  Tier3 Weekly End-to-End Messaging Tests
-- 3600s  PM Review — BuildBid (Weekly Monday 10 AM)
+- 435s  Macklemore Hourly Self-Improvement
 - 430s  prompt-stacks:nightly-sync-review
+- 309s  PM Review — BuildBid (Weekly Monday 10 AM)
 - 306s  logging:daily-rotation
-- 301s  Lenny Fumemory Sync Run
 - 243s  Tier2 Weekly Live LLM Tests
-- 237s  Macklemore Hourly Self-Improvement
 - 235s  Model Leaderboard Updater (Weekly)
-- 226s  Rosie Hourly Self-Improvement
 - 215s  Customer Feedback Cycle — All Projects (Wed 2 PM)
+- 200s  BuildBid Daily Pressure Test
+- 200s  Winnie Hourly Self-Improvement
+- 185s  Lenny Fumemory Sync Run
 - log_window_minutes: 180
 - gateway_embeddings_quota_errors(window): 0
-- gateway_embedded_api_rate_limit(window): 735
-- gateway_embedded_api_rate_limit_unique_minutes(window): 66
+- gateway_embedded_api_rate_limit(window): 581
+- gateway_embedded_api_rate_limit_unique_minutes(window): 56
 - node_gateway_etimedout(window): 10
 - llm_profile_failover(window): 0
-- llm_failover_errors(window): 2
+- llm_failover_errors(window): 0
 - node_module_missing_ignore(window): 0
 - node_module_missing_ignore_recovered_now: false
 - gateway_delivery_recovery_budget_exceeded(window_lines): 0
 - gateway_delivery_recovery_budget_exceeded(window_unique_runs): 0
 - gateway_telegram_chat_not_found(window): 0
 - gateway_telegram_chat_not_found_legacy_alias(window): 0
-- platform_signal_issues: 2
+- platform_signal_issues: 1
 - platform_signal_warnings: 1
-## Issues
-- ca106b60-5335-4116-b729-35ba1ff976e0 | Tier3 Weekly End-to-End Messaging Tests | status=error | consecutiveErrors=7 | stale=false | neverRan=false
-- fd863934-8d5d-4949-a824-635587d90d7b | PM Review — BuildBid (Weekly Monday 10 AM) | status=error | consecutiveErrors=9 | stale=false | neverRan=false
+🛑 Cron jobs healthy, but platform signals show hard failures
 ## Platform Signals Requiring Attention
-- ⚠️ embedded API rate-limit sustained 66 unique minutes (> 50); total lines=735
-- ⚠️ FailoverError (LLM request timed out) 2x in window
+- ⚠️ embedded API rate-limit sustained 56 unique minutes (> 50); total lines=581
 ## Platform Signals (Warnings)
 - ⚠️ node host gateway ETIMEDOUT events 10 (warn >= 10)
 
 ## Auto-Remediation
-- ℹ️ Skipped gateway restart for embedded API rate-limit sustained (cooldown active, 3466s elapsed < 3600s, signal=66)
+- ℹ️ Skipped gateway restart for embedded API rate-limit sustained (cooldown active, 3340s elapsed < 3600s, signal=56)
 
 ---
 ## memu_health_check
 
 ## Endpoint
 - Base: https://api-production-86f5.up.railway.app/api/v1/memu
-✅ Health endpoint OK (http=200, latency=154ms)
-- Latency samples(ms): 164 143 151 160 154
-- p95 latency(ms): 164
-✅ memU latency within target (<250ms median+p95): median=154ms, p95=164ms
+✅ Health endpoint OK (http=200, latency=143ms)
+- Latency samples(ms): 135 149 151 138 143
+- p95 latency(ms): 151
+✅ memU latency within target (<250ms median+p95): median=143ms, p95=151ms
 ## Auth Contract
 ✅ Search endpoint enforces auth (http=401)
 ✅ Search-text endpoint enforces auth (http=401)
@@ -120,7 +117,7 @@ Total uncommitted: 217 (agent-owned: 6)
 ## memory_audit
 
 ## Summary
-- files_scanned: 214
+- files_scanned: 215
 - expired_tags: 0
 - expiring_soon(<=3d): 0
 - invalid_expires_tags: 0
@@ -149,8 +146,6 @@ Total uncommitted: 217 (agent-owned: 6)
 ---
 ## cron_retry_autofix
 
-- ℹ️ Skipped non-network error for 'PM Review — BuildBid (Weekly Monday 10 AM)': 
-- ℹ️ Skipped non-network error for 'Tier3 Weekly End-to-End Messaging Tests': 
 
 ✅ No retryable failed jobs found.
 
