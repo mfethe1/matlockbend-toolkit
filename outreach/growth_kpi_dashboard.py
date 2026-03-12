@@ -62,6 +62,10 @@ def main() -> None:
     avg_overdue_hours = (sum(overdue_hours) / len(overdue_hours)) if overdue_hours else 0.0
     max_overdue_hours = max(overdue_hours) if overdue_hours else 0.0
     sorted_overdue_hours = sorted(overdue_hours)
+    median_overdue_hours = (
+        sorted_overdue_hours[len(sorted_overdue_hours) // 2]
+        if sorted_overdue_hours else 0.0
+    )
     p95_overdue_hours = (
         sorted_overdue_hours[max(0, min(len(sorted_overdue_hours) - 1, int(0.95 * (len(sorted_overdue_hours) - 1))))]
         if sorted_overdue_hours else 0.0
@@ -106,6 +110,7 @@ def main() -> None:
             'followups_due': followups_due,
             'followup_ratio': round(followup_ratio, 4),
             'avg_overdue_hours': round(avg_overdue_hours, 2),
+            'median_overdue_hours': round(median_overdue_hours, 2),
             'p95_overdue_hours': round(p95_overdue_hours, 2),
             'max_overdue_hours': round(max_overdue_hours, 2),
             'sla_breach_count': sla_breach_count,
@@ -162,6 +167,7 @@ def main() -> None:
         f"- Bounce rate: {bounce_rate:.2%}",
         f"- Follow-ups due: {followups_due} ({followup_ratio:.2%} of sent)",
         f"- Avg follow-up overdue: {avg_overdue_hours:.2f}h",
+        f"- Median follow-up overdue: {median_overdue_hours:.2f}h",
         f"- P95 follow-up overdue: {p95_overdue_hours:.2f}h",
         f"- Max follow-up overdue: {max_overdue_hours:.2f}h",
         f"- SLA breaches (>=72h): {sla_breach_count} ({sla_breach_rate:.2%})",

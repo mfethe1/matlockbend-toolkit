@@ -1,5 +1,5 @@
 # Outreach Pipeline Health Snapshot
-- Generated: 2026-03-12T10:32:59.510663+00:00
+- Generated: 2026-03-12T12:33:21.986449+00:00
 - Total sent: 67
 - Sent rate: 70.15%
 - Follow-ups due: 67

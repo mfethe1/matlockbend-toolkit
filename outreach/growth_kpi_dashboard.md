@@ -1,5 +1,5 @@
 # Growth KPI Dashboard
-- Generated: 2026-03-12T11:32:58.879780+00:00
+- Generated: 2026-03-12T12:33:43.251118+00:00
 - Outreach health: AT_RISK
 - Pipeline risk: HIGH
 - Total sent: 67
@@ -8,6 +8,7 @@
 - Bounce rate: 0.00%
 - Follow-ups due: 67 (100.00% of sent)
 - Avg follow-up overdue: 508.84h
+- Median follow-up overdue: 508.84h
 - P95 follow-up overdue: 508.85h
 - Max follow-up overdue: 508.85h
 - SLA breaches (>=72h): 5 (100.00%)

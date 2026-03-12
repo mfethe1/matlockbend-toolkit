@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-03-12T11:32:58.879780+00:00",
+  "generated_at": "2026-03-12T12:33:43.251118+00:00",
   "outreach": {
     "total_sent": 67,
     "delivery_rate": 1.0,
@@ -8,6 +8,7 @@
     "followups_due": 67,
     "followup_ratio": 1.0,
     "avg_overdue_hours": 508.84,
+    "median_overdue_hours": 508.84,
     "p95_overdue_hours": 508.85,
     "max_overdue_hours": 508.85,
     "sla_breach_count": 5,
