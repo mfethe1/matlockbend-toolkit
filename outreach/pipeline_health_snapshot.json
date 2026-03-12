@@ -1,42 +1,43 @@
 {
-  "generated_at": "2026-03-12T15:32:17.510545+00:00",
+  "generated_at": "2026-03-12T18:40:16.249453+00:00",
   "log_files_used": [
     "/Users/mfethe/openclaw-shared/workspace/outreach/send_log_2026-02-16.txt",
     "/Users/mfethe/openclaw-shared/workspace/outreach/send_log_2026-02-27.txt",
     "/Users/mfethe/openclaw-shared/workspace/outreach/send_log_2026-03-02.txt",
     "/Users/mfethe/openclaw-shared/workspace/outreach/send_log_2026-03-05.txt",
     "/Users/mfethe/openclaw-shared/workspace/outreach/send_log_2026-03-06.txt",
-    "/Users/mfethe/openclaw-shared/workspace/outreach/send_log_2026-03-07.txt"
+    "/Users/mfethe/openclaw-shared/workspace/outreach/send_log_2026-03-07.txt",
+    "/Users/mfethe/openclaw-shared/workspace/outreach/send_log_2026-03-12.txt"
   ],
-  "total_sent": 67,
+  "total_sent": 72,
   "status_counts": {
-    "SENT": 47,
+    "SENT": 52,
     "ERROR": 20
   },
-  "sent_rate": 0.7014925373134329,
+  "sent_rate": 0.7222222222222222,
   "followups_due": 67,
   "max_overdue_days": 21,
   "risk_level": "HIGH",
   "top_domains": [
     [
       "morelandconnect.com",
-      9
+      10
     ],
     [
       "markmurphy.io",
-      9
+      10
     ],
     [
       "kingsmendv.com",
-      9
+      10
     ],
     [
       "clearobject.com",
-      9
+      10
     ],
     [
       "appfire.com",
-      9
+      10
     ]
   ],
   "due_recipients": [

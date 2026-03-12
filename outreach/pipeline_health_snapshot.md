@@ -1,11 +1,11 @@
 # Outreach Pipeline Health Snapshot
-- Generated: 2026-03-12T15:32:17.510545+00:00
-- Total sent: 67
-- Sent rate: 70.15%
+- Generated: 2026-03-12T18:40:16.249453+00:00
+- Total sent: 72
+- Sent rate: 72.22%
 - Follow-ups due: 67
 - Max overdue days: 21
 - Risk level: HIGH
-- Top domains: morelandconnect.com(9), markmurphy.io(9), kingsmendv.com(9), clearobject.com(9), appfire.com(9)
+- Top domains: morelandconnect.com(10), markmurphy.io(10), kingsmendv.com(10), clearobject.com(10), appfire.com(10)
 
 ## Due Recipients
 - jeff.kavlick@morelandconnect.com | MorelandConnect | due_at=2026-02-19T05:42:03+00:00 | overdue_days=21

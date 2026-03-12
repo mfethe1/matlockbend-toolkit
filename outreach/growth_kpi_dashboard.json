@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-03-12T15:32:36.468627+00:00",
+  "generated_at": "2026-03-12T18:40:16.278640+00:00",
   "outreach": {
     "total_sent": 67,
     "delivery_rate": 1.0,
@@ -7,10 +7,10 @@
     "bounce_rate": 0.0,
     "followups_due": 67,
     "followup_ratio": 1.0,
-    "avg_overdue_hours": 508.84,
-    "median_overdue_hours": 508.84,
-    "p95_overdue_hours": 508.85,
-    "max_overdue_hours": 508.85,
+    "avg_overdue_hours": 515.83,
+    "median_overdue_hours": 515.83,
+    "p95_overdue_hours": 515.83,
+    "max_overdue_hours": 515.84,
     "sla_breach_count": 5,
     "sla_breach_rate": 1.0,
     "severe_breach_count_7d": 5,
@@ -29,7 +29,7 @@
     "health": "AT_RISK"
   },
   "x_marketing": {
-    "recommended_next_slot": "midday",
+    "recommended_next_slot": "afternoon",
     "slot_scores": {
       "morning": 0.14285714285714285,
       "midday": 0.18571428571428572,
@@ -40,8 +40,8 @@
     "source": "weekday_guard_fallback"
   },
   "next_actions": [
-    "Clear P1 follow-up queue (5 due, avg overdue 508.8h, max 508.9h); ETA 11.2h at 6/h throughput (min 2.79/h needed for <=24h).",
-    "Escalate outreach owner now: 5/5 follow-ups breached 72h SLA; 5 are already >=7d overdue (p95=508.9h, max=508.9h, 7d breach in 0.0h).",
+    "Clear P1 follow-up queue (5 due, avg overdue 515.8h, max 515.8h); ETA 11.2h at 6/h throughput (min 2.79/h needed for <=24h).",
+    "Escalate outreach owner now: 5/5 follow-ups breached 72h SLA; 5 are already >=7d overdue (p95=515.8h, max=515.8h, 7d breach in 0.0h).",
     "Execution capacity check: 6/h assumed vs 2.79/h required (2.1x coverage, gap +3.21/h).",
     "Run X auto-poster in recommended slot and log metrics in x_engagement_log.json.",
     "memU auth is healthy; keep diagnostics in hourly rollup to catch future key drift."
