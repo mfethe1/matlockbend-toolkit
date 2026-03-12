@@ -24,6 +24,19 @@ def load(path: Path, default: dict) -> dict:
         return default
 
 
+def _fallback_x_slot(now_utc: datetime, pipeline_risk: str) -> str:
+    hour = now_utc.hour
+    if pipeline_risk == 'HIGH':
+        return 'afternoon' if 16 <= hour <= 21 else 'midday'
+    if 6 <= hour < 12:
+        return 'morning'
+    if 12 <= hour < 17:
+        return 'midday'
+    if 17 <= hour < 22:
+        return 'afternoon'
+    return 'evening'
+
+
 def main() -> None:
     pipe = load(PIPE, {})
     follow = load(FOLLOWUP_SNAPSHOT, {})
@@ -72,8 +85,12 @@ def main() -> None:
     pipeline_risk = 'HIGH' if followup_ratio >= 0.6 else ('MEDIUM' if followup_ratio >= 0.25 else 'LOW')
     outreach_health = 'AT_RISK' if (followups_due >= 5 or reply_rate < 0.02) else 'HEALTHY'
 
+    now_utc = datetime.now(timezone.utc)
+    x_slot = xrec.get('recommended_next_slot') or _fallback_x_slot(now_utc, pipeline_risk)
+    x_slot_source = 'x_slot_recommendation' if xrec.get('recommended_next_slot') else 'heuristic_fallback'
+
     payload = {
-        'generated_at': datetime.now(timezone.utc).isoformat(),
+        'generated_at': now_utc.isoformat(),
         'outreach': {
             'total_sent': total_sent,
             'delivery_rate': delivery_rate,
@@ -100,9 +117,10 @@ def main() -> None:
             'health': outreach_health,
         },
         'x_marketing': {
-            'recommended_next_slot': xrec.get('recommended_next_slot', 'midday'),
+            'recommended_next_slot': x_slot,
             'slot_scores': xrec.get('scores', {}),
             'why': xrec.get('why', 'n/a'),
+            'source': x_slot_source,
         },
         'next_actions': [
             (
