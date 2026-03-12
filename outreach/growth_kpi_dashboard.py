@@ -67,7 +67,9 @@ def main() -> None:
         if sorted_overdue_hours else 0.0
     )
     sla_breach_count = sum(1 for h in overdue_hours if h >= 72.0)
+    severe_breach_count_7d = sum(1 for h in overdue_hours if h >= 168.0)
     sla_breach_rate = (sla_breach_count / len(overdue_hours)) if overdue_hours else 0.0
+    severe_breach_rate_7d = (severe_breach_count_7d / len(overdue_hours)) if overdue_hours else 0.0
     p1_due_count = sum(1 for r in queue if str(r.get('priority', '')).upper() == 'P1')
 
     followups_per_hour = max(1, int(os.getenv('FOLLOWUPS_PER_HOUR', '6') or 6))
@@ -103,6 +105,8 @@ def main() -> None:
             'max_overdue_hours': round(max_overdue_hours, 2),
             'sla_breach_count': sla_breach_count,
             'sla_breach_rate': round(sla_breach_rate, 4),
+            'severe_breach_count_7d': severe_breach_count_7d,
+            'severe_breach_rate_7d': round(severe_breach_rate_7d, 4),
             'p1_due_count': p1_due_count,
             'followups_per_hour_assumed': followups_per_hour,
             'followups_per_hour_required_24h': round(followups_per_hour_required, 2),
@@ -128,7 +132,7 @@ def main() -> None:
                 if followups_due else 'No overdue follow-ups.'
             ),
             (
-                f"Escalate outreach owner now: {sla_breach_count}/{len(overdue_hours) if overdue_hours else 0} follow-ups breached 72h SLA (p95={p95_overdue_hours:.1f}h, max={max_overdue_hours:.1f}h, 7d breach in {hours_until_7d_breach:.1f}h)."
+                f"Escalate outreach owner now: {sla_breach_count}/{len(overdue_hours) if overdue_hours else 0} follow-ups breached 72h SLA; {severe_breach_count_7d} are already >=7d overdue (p95={p95_overdue_hours:.1f}h, max={max_overdue_hours:.1f}h, 7d breach in {hours_until_7d_breach:.1f}h)."
                 if max_overdue_hours >= 72 else 'Follow-up SLA healthy (<72h oldest overdue).'
             ),
             (
@@ -156,6 +160,7 @@ def main() -> None:
         f"- P95 follow-up overdue: {p95_overdue_hours:.2f}h",
         f"- Max follow-up overdue: {max_overdue_hours:.2f}h",
         f"- SLA breaches (>=72h): {sla_breach_count} ({sla_breach_rate:.2%})",
+        f"- Severe breaches (>=7d): {severe_breach_count_7d} ({severe_breach_rate_7d:.2%})",
         f"- P1 follow-ups due: {p1_due_count}",
         f"- Backlog clearance ETA: {backlog_clearance_hours:.2f}h (assumes {followups_per_hour}/h)",
         f"- Throughput needed for <={target_clearance_hours}h: {followups_per_hour_required:.2f}/h",

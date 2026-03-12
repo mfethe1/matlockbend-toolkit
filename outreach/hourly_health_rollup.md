@@ -1,5 +1,5 @@
 # Hourly Outreach Health Rollup
-- Generated: 2026-03-12T06:32:44.106313+00:00
+- Generated: 2026-03-12T10:33:02.795200+00:00
 - Status: OK
 - Core pipeline ok: True
 - Outreach health: AT_RISK
@@ -13,8 +13,8 @@
 - High-risk ratio: 0.7917
 - Alert count: 3
 - Top alert severity: high
-- Escalate: False
-- Escalation reason: No escalation trigger
+- Escalate: True
+- Escalation reason: Sustained high risk + backlog >=5 for 3+ runs
 - memU auth ok: True
 - Ops score: 0 (RED)
 - Ops score trend: flat (delta=0.0)

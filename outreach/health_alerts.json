@@ -1,17 +1,17 @@
 {
-  "generated_at": "2026-02-27T14:30:37.515364+00:00",
+  "generated_at": "2026-03-12T10:32:59.622655+00:00",
   "count": 3,
   "top_severity": "high",
   "alerts": [
     {
       "severity": "high",
       "code": "FOLLOWUP_BACKLOG",
-      "msg": "5 follow-ups overdue"
+      "msg": "67 follow-ups overdue"
     },
     {
       "severity": "high",
-      "code": "SUSTAINED_HIGH_RISK",
-      "msg": "high_risk_ratio=100.00%"
+      "code": "TREND_WORSENING",
+      "msg": "followups trend worsening"
     },
     {
       "severity": "medium",

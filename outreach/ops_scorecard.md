@@ -1,4 +1,4 @@
 # Outreach Ops Scorecard
-- Generated: 2026-03-12T06:32:44.125201+00:00
+- Generated: 2026-03-12T10:33:02.748958+00:00
 - Score: 0/100 (RED)
 - Inputs: followups_due=67.0, reply_rate=0.00%, high_risk_ratio=79.17%, alerts=3, send_recency_hours=73.02, send_drought_days=3.04, required_followups_per_hour=2.79, weighted_required_followups_per_hour=12.33, weighted_required_followups_per_hour_48h=6.16, overdue_load_days=228.83, followup_sla_breach_rate=100.00%, median_overdue_days=1.56, sends_last_6h=0, sends_last_12h=0, sends_last_24h=0, sends_prev_24h=0, send_velocity_delta_24h=0, send_velocity_ratio_24h=0.000, send_cadence_gap_max_hours_7d=73.02, required_sends_next_6h_48h_clear=9, required_sends_next_12h_48h_clear=17, required_sends_next_24h_48h_clear=34, capacity_gap_sends_next_6h=9, capacity_gap_sends_next_12h=17, capacity_gap_sends_next_24h=34, capacity_gap_sends_per_day=2.71, capacity_gap_sends_per_day_48h=26.64, clearance_feasibility_48h=0.205, recovery_pace_ratio_24h=1.000, recovery_mode=stalled, seven_day_breached=19, seven_day_breach_within_24h=0, urgency_index=95.2, send_stall_risk_tier=high, memu_auth_ok=True
