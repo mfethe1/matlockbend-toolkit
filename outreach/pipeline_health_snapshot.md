@@ -1,6 +1,9 @@
 # Outreach Pipeline Health Snapshot
-- Generated: 2026-03-12T18:40:16.249453+00:00
+- Generated: 2026-03-12T19:33:08.568202+00:00
 - Total sent: 72
+- Last sent at: 2026-03-12T17:32:54+00:00
+- Hours since last send: 2.0
+- Activity status: ACTIVE
 - Sent rate: 72.22%
 - Follow-ups due: 67
 - Max overdue days: 21
@@ -27,4 +30,4 @@
 - marketing@moserit.com | Moser Consulting | due_at=2026-03-05T14:04:03+00:00 | overdue_days=7
 - hello@tsh.io | The Software House | due_at=2026-03-05T14:04:03+00:00 | overdue_days=7
 - contact@praecipio.com | Praecipio | due_at=2026-03-05T14:04:03+00:00 | overdue_days=7
-- info@releaseteam.com | ReleaseTEAM | due_at=2026-03-08T19:25:00+00:00 | overdue_days=3
+- info@releaseteam.com | ReleaseTEAM | due_at=2026-03-08T19:25:00+00:00 | overdue_days=4

@@ -61,6 +61,9 @@ def render_markdown(payload: dict) -> str:
         '# Outreach Pipeline Health Snapshot',
         f"- Generated: {payload['generated_at']}",
         f"- Total sent: {payload.get('total_sent', 0)}",
+        f"- Last sent at: {payload.get('last_sent_at', 'none')}",
+        f"- Hours since last send: {payload.get('hours_since_last_send', 'n/a')}",
+        f"- Activity status: {payload.get('activity_status', 'UNKNOWN')}",
         f"- Sent rate: {float(payload.get('sent_rate', 0.0)):.2%}",
         f"- Follow-ups due: {payload.get('followups_due', 0)}",
         f"- Max overdue days: {payload.get('max_overdue_days', 0)}",
@@ -96,10 +99,26 @@ def main() -> None:
     max_overdue_days = max((r['overdue_days'] for r in due_sorted), default=0)
     risk = risk_level(len(rows), len(due_sorted), max_overdue_days)
 
+    last_sent_at = max((r['sent_at'] for r in rows), default=None)
+    if last_sent_at is None:
+        hours_since_last_send = None
+        activity_status = 'NO_ACTIVITY'
+    else:
+        hours_since_last_send = round((now - last_sent_at).total_seconds() / 3600, 2)
+        if hours_since_last_send <= 24:
+            activity_status = 'ACTIVE'
+        elif hours_since_last_send <= 72:
+            activity_status = 'IDLE_1_TO_3_DAYS'
+        else:
+            activity_status = 'STALE_OVER_3_DAYS'
+
     payload = {
         'generated_at': now.isoformat(),
         'log_files_used': [str(p) for p in log_files],
         'total_sent': len(rows),
+        'last_sent_at': (last_sent_at.isoformat() if last_sent_at else None),
+        'hours_since_last_send': hours_since_last_send,
+        'activity_status': activity_status,
         'status_counts': dict(status_counts),
         'sent_rate': (status_counts.get('SENT', 0) / len(rows)) if rows else 0.0,
         'followups_due': len(due_sorted),
@@ -126,7 +145,8 @@ def main() -> None:
     print(
         f"total_sent={payload['total_sent']} followups_due={payload['followups_due']} "
         f"max_overdue_days={payload['max_overdue_days']} risk={payload['risk_level']} "
-        f"sent_rate={payload['sent_rate']:.2%}"
+        f"sent_rate={payload['sent_rate']:.2%} activity={payload['activity_status']} "
+        f"hours_since_last_send={payload['hours_since_last_send']}"
     )
 
 
