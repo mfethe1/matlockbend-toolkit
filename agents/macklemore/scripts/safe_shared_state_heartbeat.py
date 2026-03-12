@@ -12,13 +12,29 @@ def load_json(path: Path):
     return json.loads(raw)
 
 def update_payload(data, agent: str, status: str, task: str):
+    heartbeat = utc_now_iso()
     payload = {
-        'last_heartbeat': utc_now_iso(),
+        'last_heartbeat': heartbeat,
         'status': status,
         'current_task': task,
     }
     if not isinstance(data, dict):
         raise ValueError('shared-state root must be an object')
+
+    def update_named_map(container, key):
+        if not isinstance(container, dict):
+            return False
+        entry = container.get(key)
+        if entry is None:
+            return False
+        if not isinstance(entry, dict):
+            raise ValueError(f'invalid state object at key: {key}')
+        entry.update(payload)
+        return True
+
+    updated_any = False
+
+    # Preferred structure: agents map/list
     agents = data.get('agents')
     if isinstance(agents, dict):
         entry = agents.get(agent)
@@ -28,15 +44,34 @@ def update_payload(data, agent: str, status: str, task: str):
             raise ValueError(f'agents.{agent} is not an object')
         entry.update(payload)
         agents[agent] = entry
-        return data
-    if isinstance(agents, list):
+        updated_any = True
+    elif isinstance(agents, list):
+        found = False
         for item in agents:
-            if isinstance(item, dict) and str(item.get('name','')).lower() == agent.lower():
+            if isinstance(item, dict) and str(item.get('name', '')).lower() == agent.lower():
                 item.update(payload)
-                return data
-        agents.append({'name': agent, **payload})
-        return data
-    raise ValueError("shared-state.json missing supported 'agents' structure")
+                found = True
+                break
+        if not found:
+            agents.append({'name': agent, **payload})
+        updated_any = True
+
+    # Legacy mirrored layouts still used by existing automation.
+    agent_states = data.get('agent_states')
+    if isinstance(agent_states, dict):
+        updated_any = update_named_map(agent_states, agent) or updated_any
+        if agent.lower() == 'macklemore':
+            updated_any = update_named_map(agent_states, 'mack') or updated_any
+
+    # Some files keep top-level aliases (e.g., "Macklemore": {...}).
+    for top_key in (agent, agent.lower(), agent.capitalize()):
+        updated_any = update_named_map(data, top_key) or updated_any
+
+    if not updated_any:
+        raise ValueError("shared-state.json missing supported agent structures for heartbeat update")
+
+    data['last_updated'] = heartbeat
+    return data
 
 def main():
     ap = argparse.ArgumentParser()
