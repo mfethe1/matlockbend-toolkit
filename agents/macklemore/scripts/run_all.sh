@@ -1,8 +1,13 @@
 #!/usr/bin/env bash
 # Macklemore - Unified Pulse Runner
 # Runs all diagnostic scripts and produces a combined report.
-# Usage: bash agents/macklemore/scripts/run_all.sh
+# Usage: bash agents/macklemore/scripts/run_all.sh [--force]
 set -euo pipefail
+
+FORCE_RUN=0
+if [[ "${1:-}" == "--force" ]]; then
+  FORCE_RUN=1
+fi
 
 WORKSPACE="/Users/mfethe/openclaw-shared/workspace"
 REPORT="$WORKSPACE/agents/macklemore/combined_report.md"
@@ -24,12 +29,13 @@ cleanup_lock() {
 trap cleanup_lock EXIT
 
 # Rate-limit repeated invocations (e.g., duplicate cron deliveries).
-if [ -f "$LAST_RUN_FILE" ]; then
+if [ "$FORCE_RUN" -eq 0 ] && [ -f "$LAST_RUN_FILE" ]; then
   last_run_epoch=$(cat "$LAST_RUN_FILE" 2>/dev/null || echo 0)
   now_epoch=$(date +%s)
   elapsed=$((now_epoch - last_run_epoch))
   if [ "$elapsed" -lt "$MIN_INTERVAL_SEC" ]; then
     echo "ℹ️ run_all ran ${elapsed}s ago (<${MIN_INTERVAL_SEC}s); skipping"
+    echo "ℹ️ use --force to bypass cooldown"
     exit 0
   fi
 fi
