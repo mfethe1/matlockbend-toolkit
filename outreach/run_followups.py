@@ -8,13 +8,21 @@ Usage:
 Follow-up template: brief 2-line check-in referencing initial JiraFlow intro.
 Logs each send to send_log_YYYY-MM-DD.txt.
 """
-import csv, os, subprocess, sys, datetime, pathlib
+import csv, os, subprocess, sys, datetime, pathlib, json
 
 QUEUE_CSV = pathlib.Path(__file__).parent / "followup_execution_queue.csv"
 LOG_DIR = pathlib.Path(__file__).parent
 FROM_ACCOUNT = "protelynx"
 FROM_EMAIL = "michael.fethe@protelynx.ai"
 DRY_RUN = "--send" not in sys.argv
+JSON_OUTPUT = "--json" in sys.argv
+MAX_SEND = None
+if "--max" in sys.argv:
+    try:
+        MAX_SEND = max(0, int(sys.argv[sys.argv.index("--max") + 1]))
+    except Exception:
+        print("invalid --max value")
+        sys.exit(2)
 
 FOLLOWUP_SUBJECT = "Re: JiraFlow for {company}"
 
@@ -86,11 +94,12 @@ def main():
         rows = list(csv.DictReader(f))
 
     mode = "DRY-RUN" if DRY_RUN else "LIVE"
-    print(f"mode={mode} queue={len(rows)}")
+    selected = rows if MAX_SEND is None else rows[:MAX_SEND]
+    print(f"mode={mode} queue={len(rows)} selected={len(selected)}")
 
     sent = 0
     errors = 0
-    for row in rows:
+    for row in selected:
         recipient = row["recipient"]
         company = row["company"]
         result = send_followup(recipient, company, DRY_RUN)
@@ -105,7 +114,18 @@ def main():
             errors += 1
             print(f"    error: {result.get('error')}")
 
+    summary = {
+        "mode": mode,
+        "queue": len(rows),
+        "selected": len(selected),
+        "sent": sent,
+        "errors": errors,
+        "dry_run": DRY_RUN,
+        "timestamp_utc": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+    }
     print(f"done: sent={sent} errors={errors} dry_run={DRY_RUN}")
+    if JSON_OUTPUT:
+        print(json.dumps(summary))
 
 if __name__ == "__main__":
     main()
