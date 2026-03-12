@@ -1,10 +1,13 @@
-Subject: Quick question about your construction bidding process
+Subject: estimating time / BuildBid
 
 Hi {{name}},
 
-I noticed {{company}} has been taking on more commercial projects recently. We built BuildBid to help GCs cut estimating time in half, and I thought it might be relevant as you scale.
+I saw {{company}} is taking on more commercial work. Most GCs we talk to tell us their estimators are drowning in plans and spending too much time on manual takeoffs.
 
-Are you open to a quick 5-min chat next week to see if it makes sense for your workflow?
+We built BuildBid to automate plan processing and cut estimating time in half so you can bid more jobs without adding headcount.
 
-Best,
+Would you be open to a 5-minute chat next week to see if this could save your team time?
+
+Thanks,
 Michael
+Founder, BuildBid
