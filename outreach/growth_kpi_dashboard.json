@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-03-12T18:40:16.278640+00:00",
+  "generated_at": "2026-03-12T21:32:52.148147+00:00",
   "outreach": {
     "total_sent": 67,
     "delivery_rate": 1.0,
@@ -23,6 +23,8 @@
     "backlog_clearance_hours": 11.17,
     "backlog_clearance_eta_hours_ceiling": 12,
     "hours_until_7d_breach": 0.0,
+    "immediate_burst_size": 10,
+    "required_daily_volume": 67,
     "send_recency_hours": 73.02,
     "send_activity": "STALE",
     "pipeline_risk": "HIGH",
@@ -40,7 +42,7 @@
     "source": "weekday_guard_fallback"
   },
   "next_actions": [
-    "Clear P1 follow-up queue (5 due, avg overdue 515.8h, max 515.8h); ETA 11.2h at 6/h throughput (min 2.79/h needed for <=24h).",
+    "Clear P1 follow-up queue (5 due, avg overdue 515.8h, max 515.8h); run immediate burst of 10 sends, then sustain 2.79/h (\u224867/day) to hit <= 24h clearance (current ETA 11.2h at 6/h).",
     "Escalate outreach owner now: 5/5 follow-ups breached 72h SLA; 5 are already >=7d overdue (p95=515.8h, max=515.8h, 7d breach in 0.0h).",
     "Execution capacity check: 6/h assumed vs 2.79/h required (2.1x coverage, gap +3.21/h).",
     "Run X auto-poster in recommended slot and log metrics in x_engagement_log.json.",

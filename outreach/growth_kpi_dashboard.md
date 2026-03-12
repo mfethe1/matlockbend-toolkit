@@ -1,5 +1,5 @@
 # Growth KPI Dashboard
-- Generated: 2026-03-12T18:40:16.278640+00:00
+- Generated: 2026-03-12T21:32:52.148147+00:00
 - Outreach health: AT_RISK
 - Pipeline risk: HIGH
 - Total sent: 67
@@ -18,11 +18,13 @@
 - Throughput needed for <=24h: 2.79/h
 - Execution coverage: 2.15x (gap +3.21/h)
 - Time until oldest item hits 7d overdue: 0.00h
+- Immediate burst size recommendation: 10
+- Required daily follow-up volume: 67
 - Last-send recency: 73.02h (STALE)
 - X recommended slot: afternoon
 
 ## Next Actions
-- Clear P1 follow-up queue (5 due, avg overdue 515.8h, max 515.8h); ETA 11.2h at 6/h throughput (min 2.79/h needed for <=24h).
+- Clear P1 follow-up queue (5 due, avg overdue 515.8h, max 515.8h); run immediate burst of 10 sends, then sustain 2.79/h (≈67/day) to hit <= 24h clearance (current ETA 11.2h at 6/h).
 - Escalate outreach owner now: 5/5 follow-ups breached 72h SLA; 5 are already >=7d overdue (p95=515.8h, max=515.8h, 7d breach in 0.0h).
 - Execution capacity check: 6/h assumed vs 2.79/h required (2.1x coverage, gap +3.21/h).
 - Run X auto-poster in recommended slot and log metrics in x_engagement_log.json.
