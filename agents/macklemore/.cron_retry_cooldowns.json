@@ -1,8 +1,8 @@
 {
   "0bd7e1e3-7259-4252-8640-4c8ce91d1451": {
     "job_name": "meeting:poll-business-hours",
-    "last_triggered_at": 1773276566,
-    "updated_at": 1773276566
+    "last_triggered_at": 1773299215,
+    "updated_at": 1773299215
   },
   "5e27b6d7-aae3-44d1-9ab0-b59ba65db451": {
     "job_name": "logging:daily-rotation",
@@ -21,13 +21,13 @@
   },
   "9e1affda-5cb2-4b64-8c42-98b309b8a572": {
     "job_name": "health:morning-pipeline",
-    "last_triggered_at": 1773276566,
-    "updated_at": 1773276566
+    "last_triggered_at": 1773299215,
+    "updated_at": 1773299215
   },
   "a4c2eb9d-68fc-4f6d-9454-8c91a1a0183a": {
     "job_name": "Rosie: AI News Scraper (2x daily) \u2192 rareagent.work",
-    "last_triggered_at": 1773284824,
-    "updated_at": 1773284824
+    "last_triggered_at": 1773299215,
+    "updated_at": 1773299215
   },
   "ebdbfc4a-45a2-4871-b579-dd8f26495679": {
     "job_name": "Macklemore Edrive Sync",
