@@ -18,3 +18,11 @@ rank,priority,urgency_score,overdue_hours,age_days_overdue,sla_breach_level,due_
 17,P1,100.0,95.53,3,SEV-2,2026-03-09T09:00:00+00:00,unknown,info@fueled.com,Send follow-up now
 18,P1,100.0,95.53,3,SEV-2,2026-03-09T09:00:00+00:00,unknown,sales@txidigital.com,Send follow-up now
 19,P1,100.0,95.53,3,SEV-2,2026-03-09T09:00:00+00:00,unknown,contact@metalab.com,Send follow-up now
+20,P1,85.0,0,0,NEW,2026-03-13T18:33:07+00:00,"Trundl, Inc.",hello@trundl.com,Send initial outreach now
+21,P1,85.0,0,0,NEW,2026-03-13T18:33:07+00:00,Cprime,info@cprime.com,Send initial outreach now
+22,P1,85.0,0,0,NEW,2026-03-13T18:33:07+00:00,K15t,info@k15t.com,Send initial outreach now
+23,P1,85.0,0,0,NEW,2026-03-13T18:33:07+00:00,Clearvision,info@clearvision-cm.com,Send initial outreach now
+24,P1,85.0,0,0,NEW,2026-03-13T18:33:07+00:00,BigBang,info@bigbang.agency,Send initial outreach now
+25,P1,85.0,0,0,NEW,2026-03-13T18:33:07+00:00,Arzion,contact@arzion.com,Send initial outreach now
+26,P1,85.0,0,0,NEW,2026-03-13T18:33:07+00:00,Communardo,info@communardo.de,Send initial outreach now
+27,P1,85.0,0,0,NEW,2026-03-13T18:33:07+00:00,Go2Group,info@go2group.com,Send initial outreach now

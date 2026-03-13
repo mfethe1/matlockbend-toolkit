@@ -52,3 +52,18 @@ Top Jira pain points (r/agile, r/devops, 2025):
 4. **Praecipio** | contact@praecipio.com | Atlassian Platinum Partner, Austin TX, 2025 Partner of Year | ICP: HIGH
 
 **All 4 sent 2026-03-02. Follow-up window: 2026-03-07 (5 business days)**
+
+## 2026-03-13 New Prospect Batch (Atlassian Partner Directory)
+**Source:** Atlassian Partner Directory + known ecosystem research
+**Added:** 8 new prospects to followup_execution_queue.csv (total queue now 27)
+
+1. **Trundl, Inc.** | hello@trundl.com | Platinum Atlassian partner, rapid Jira/SaaS deployments | ICP: HIGH
+2. **Cprime** | info@cprime.com | Large SAFe + Atlassian consultancy, 500+ clients | ICP: HIGH
+3. **K15t** | info@k15t.com | Jira/Confluence app maker, 40+ person team | ICP: MEDIUM
+4. **Clearvision** | info@clearvision-cm.com | UK Atlassian Platinum partner, Jira + DevOps | ICP: HIGH
+5. **BigBang** | info@bigbang.agency | Atlassian + Salesforce SI partner | ICP: MEDIUM
+6. **Arzion** | contact@arzion.com | Atlassian Gold partner, custom Jira solutions | ICP: HIGH
+7. **Communardo** | info@communardo.de | German Atlassian Platinum, 200+ employees | ICP: MEDIUM
+8. **Go2Group** | info@go2group.com | Atlassian Platinum partner, DevOps focus | ICP: HIGH
+
+**Status:** Added to queue — pending send approval (run_followups.py --send)
