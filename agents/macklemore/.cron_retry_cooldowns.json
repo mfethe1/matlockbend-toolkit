@@ -26,8 +26,8 @@
   },
   "9e1affda-5cb2-4b64-8c42-98b309b8a572": {
     "job_name": "health:morning-pipeline",
-    "last_triggered_at": 1773399937,
-    "updated_at": 1773399937
+    "last_triggered_at": 1773407505,
+    "updated_at": 1773407505
   },
   "a4c2eb9d-68fc-4f6d-9454-8c91a1a0183a": {
     "job_name": "Rosie: AI News Scraper (2x daily) \u2192 rareagent.work",
