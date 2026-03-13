@@ -60,10 +60,26 @@ def main() -> None:
     replied = status.get("REPLIED", 0) + status.get("REPLY", 0)
     bounced = status.get("BOUNCED", 0) + status.get("FAILED", 0)
 
+    # Build per-recipient latest send timestamp (for dedup: skip if already followed up)
+    latest_sent: dict[str, float] = {}
+    for r in rows:
+        if r["status"] == "SENT":
+            ts = r["sent_at"].timestamp()
+            if ts > latest_sent.get(r["recipient"], 0):
+                latest_sent[r["recipient"]] = ts
+
     overdue = []
+    seen_overdue: set[str] = set()
     for r in rows:
         due = r["sent_at"].timestamp() + FOLLOWUP_DAYS * 86400
         if now.timestamp() >= due and r["status"] == "SENT":
+            # Skip if a more recent send for this recipient already covers follow-up
+            if latest_sent.get(r["recipient"], 0) > due:
+                continue
+            # Dedup: only one entry per recipient in the overdue queue
+            if r["recipient"] in seen_overdue:
+                continue
+            seen_overdue.add(r["recipient"])
             age_days = int((now.timestamp() - due) // 86400)
             priority = "P1" if age_days >= 2 else "P2"
             overdue_seconds = max(0, now.timestamp() - due)
