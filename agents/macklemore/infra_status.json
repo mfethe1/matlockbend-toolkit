@@ -1,7 +1,7 @@
 {
-  "timestamp": "2026-03-13T22:06:44Z",
+  "timestamp": "2026-03-13T23:05:12Z",
   "disk_percent": 6,
-  "memory_free_pages": 183764,
+  "memory_free_pages": 231650,
   "gateway_running": true,
   "edrive_mounted": true,
   "memu_health_ok": true,
@@ -9,15 +9,15 @@
   "memu_auth_ok_endpoints": 3,
   "memu_auth_expected_endpoints": 3,
   "memu_auth_partial_degraded": false,
-  "memu_latency_ms": 135,
+  "memu_latency_ms": 127,
   "memu_latency_degraded": false,
   "cron_jobs_total": 34,
   "cron_jobs_with_issues": 0,
-  "cron_avg_last_duration_ms": 93526,
-  "cron_p95_last_duration_ms": 446544,
+  "cron_avg_last_duration_ms": 87358,
+  "cron_p95_last_duration_ms": 309799,
   "cron_slow_jobs_over_60s": 14,
   "cron_max_slow_job_ms": 583436,
   "cron_slow_jobs_increasing": false,
   "cron_performance_degraded": false,
-  "cron_top_slow_jobs": [{"secs": 583, "name": "rareagent.work Content Refresh (Every 3 Days)"}, {"secs": 446, "name": "Rosie Hourly Self-Improvement"}, {"secs": 309, "name": "PM Review \u2014 BuildBid (Weekly Monday 10 AM)"}, {"secs": 243, "name": "Tier2 Weekly Live LLM Tests"}, {"secs": 235, "name": "Model Leaderboard Updater (Weekly)"}]
+  "cron_top_slow_jobs": [{"secs": 583, "name": "rareagent.work Content Refresh (Every 3 Days)"}, {"secs": 309, "name": "PM Review \u2014 BuildBid (Weekly Monday 10 AM)"}, {"secs": 243, "name": "Tier2 Weekly Live LLM Tests"}, {"secs": 235, "name": "Model Leaderboard Updater (Weekly)"}, {"secs": 215, "name": "Customer Feedback Cycle \u2014 All Projects (Wed 2 PM)"}]
 }
