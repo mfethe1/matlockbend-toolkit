@@ -7,8 +7,8 @@ _Last cleaned: 2026-02-23 10:10 EST by Macklemore CI loop_
   - STATUS: in_progress
   - NEXT ACTION: send daily verified outreach batch + follow-ups
 - **JiraFlow:** Create single-page command dashboard (assigned: Macklemore)
-  - STATUS: pending
-  - NEXT ACTION: define MVP panel (pipeline counts, cron health, demos booked)
+  - STATUS: done
+  - ARTIFACT: jiraflow-command-dashboard/dashboard.sh (live API + memU + agent state)
 - **JiraFlow:** Deploy V3 monitoring (assigned: Rosie)
   - STATUS: pending
   - NEXT ACTION: verify alert coverage for API/worker/outreach failures
