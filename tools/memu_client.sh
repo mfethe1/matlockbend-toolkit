@@ -291,8 +291,90 @@ PY
     fi
     ;;
 
+  delete)
+    # Usage: memu_client.sh delete <id>
+    # Deletes a single memory entry by numeric ID (C7 delete endpoint).
+    ensure_api_key || { echo "ERROR: MEMU_API_KEY is not set and Railway key lookup failed" >&2; exit 2; }
+    build_headers
+    mem_id="${2:?memory id required}"
+    del_code=$(curl_with_retry /tmp/memu_delete.out -X DELETE "${headers[@]}" "$API_BASE/memories/$mem_id")
+    echo "delete id=$mem_id status=$del_code body=$(cat /tmp/memu_delete.out)"
+    if [[ "$del_code" =~ ^2 ]]; then exit 0; fi
+    # Try alternate endpoint format
+    del_code2=$(curl_with_retry /tmp/memu_delete2.out -X DELETE "${headers[@]}" "$API_BASE/$mem_id")
+    echo "delete(alt) id=$mem_id status=$del_code2 body=$(cat /tmp/memu_delete2.out)"
+    if [[ "$del_code2" =~ ^2 ]]; then exit 0; fi
+    exit 1
+    ;;
+
+  dedup)
+    # Usage: memu_client.sh dedup [--dry-run]
+    # Finds duplicate entries by source_file metadata and deletes excess copies.
+    # Keeps the entry with the lowest ID per source_file (first write wins).
+    ensure_api_key || { echo "ERROR: MEMU_API_KEY is not set and Railway key lookup failed" >&2; exit 2; }
+    DRY_RUN=false
+    [ "${2:-}" = "--dry-run" ] && DRY_RUN=true
+
+    echo "=== memU Dedup (C7) ==="
+    SCRIPT_SELF="$(cd "$(dirname "$0")" && pwd)/$(basename "$0")"
+    python3 - "$DRY_RUN" "$SCRIPT_SELF" <<'PY'
+import subprocess, json, sys, os
+dry_run = sys.argv[1] == "true"
+script_dir = os.path.dirname(os.path.abspath(sys.argv[2]))
+
+QUERIES = [
+    'BACKLOG', 'agent-coordination', 'self improvement',
+    'outreach pipeline', 'memory', 'status', 'cron health',
+    'JiraFlow', 'coordination root', 'trajectory'
+]
+
+def memu_search(q):
+    r = subprocess.run(['bash', os.path.join(script_dir, 'memu_client.sh'), 'search', q],
+                       capture_output=True, text=True)
+    try: return json.loads(r.stdout).get('results', [])
+    except: return []
+
+def memu_delete(mem_id):
+    r = subprocess.run(['bash', os.path.join(script_dir, 'memu_client.sh'), 'delete', str(mem_id)],
+                       capture_output=True, text=True)
+    return r.returncode == 0
+
+from collections import defaultdict
+all_entries = {}
+for q in QUERIES:
+    for r in memu_search(q):
+        all_entries[r['id']] = r
+
+groups = defaultdict(list)
+for id_, r in all_entries.items():
+    src = r.get('metadata', {}).get('source_file', 'no-source')
+    groups[src].append(id_)
+
+to_delete = []
+for src, ids in groups.items():
+    if len(ids) > 1:
+        keep = min(ids)
+        excess = [i for i in ids if i != keep]
+        to_delete.extend(excess)
+
+print(f"Sampled: {len(all_entries)} | Duplicates to remove: {len(to_delete)} | Dry-run: {dry_run}")
+
+deleted, failed = 0, 0
+for mem_id in to_delete:
+    if dry_run:
+        print(f"  [dry-run] would delete id={mem_id}")
+    else:
+        ok = memu_delete(mem_id)
+        if ok: deleted += 1; print(f"  ✅ deleted id={mem_id}")
+        else:  failed += 1;  print(f"  ❌ failed  id={mem_id}")
+
+if not dry_run:
+    print(f"Done: {deleted} deleted, {failed} failed")
+PY
+    ;;
+
   *)
-    echo "Usage: $0 {health|auth-check|store|add|search-text|search|recent}" >&2
+    echo "Usage: $0 {health|auth-check|store|add|search-text|search|recent|delete|dedup}" >&2
     exit 1
     ;;
 esac
