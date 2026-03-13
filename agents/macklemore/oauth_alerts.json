@@ -1,13 +1,7 @@
 {
   "status": "degraded",
-  "checked_at": "2026-03-13T18:06:54.585569+00:00",
+  "checked_at": "2026-03-13T22:06:36.601996+00:00",
   "alerts": [
-    {
-      "provider": "openai-codex",
-      "source": "token_expiry",
-      "action": "refresh soon",
-      "detail": "expires in 5d"
-    },
     {
       "provider": "google-antigravity",
       "source": "token_expiry",

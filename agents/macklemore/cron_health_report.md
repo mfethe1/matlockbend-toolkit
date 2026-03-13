@@ -1,29 +1,29 @@
-# Cron Health Check — 2026-03-13 14:06
+# Cron Health Check — 2026-03-13 18:06
 
 ## Summary
 - parser_mode: jobs.json
-- jobs_enabled: 35
-- jobs_running_now: 1
+- jobs_enabled: 34
+- jobs_running_now: 0
 - jobs_with_issues: 0
 - jobs_with_invalid_model_refs: 0
 - model_autofixes_applied: 0
 - oauth_failover_model_autofixes_applied: 0
 - delivery_target_autofixes_applied: 0
-- avg_last_duration_ms: 88247
-- p95_last_duration_ms: 309799
+- avg_last_duration_ms: 93526
+- p95_last_duration_ms: 446544
 - slow_jobs_over_60s: 14
 - max_slow_job_ms: 583436
 ## Slow Job Breakdown (>60s, top 10)
 - 583s  rareagent.work Content Refresh (Every 3 Days)
+- 446s  Rosie Hourly Self-Improvement
 - 309s  PM Review — BuildBid (Weekly Monday 10 AM)
 - 243s  Tier2 Weekly Live LLM Tests
 - 235s  Model Leaderboard Updater (Weekly)
 - 215s  Customer Feedback Cycle — All Projects (Wed 2 PM)
 - 200s  health:morning-pipeline
-- 191s  Rosie Hourly Self-Improvement
-- 170s  Trading: EOD Paper P&L Review
-- 124s  Macklemore Hourly Self-Improvement
 - 115s  AgenticEdge Weekly Digest
+- 99s  BB Review Day 3 — UX/Design Review (Wednesday)
+- 91s  BuildBid Daily Pressure Test
 - log_window_minutes: 180
 - gateway_embeddings_quota_errors(window): 0
 - gateway_embedded_api_rate_limit(window): 0
