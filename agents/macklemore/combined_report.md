@@ -1,11 +1,11 @@
-# Combined Pulse Report — 2026-03-12 17:07
+# Combined Pulse Report — 2026-03-12 21:07
 
 - run_mode: hourly
 
 ---
 ## check_oauth_health
 
-  "checked_at": "2026-03-12T21:07:01.316676+00:00",
+  "checked_at": "2026-03-13T01:07:12.244165+00:00",
   "alerts": [
     {
       "provider": "openai-codex",
@@ -17,13 +17,13 @@
       "provider": "google-antigravity",
       "source": "token_expiry",
       "action": "re-auth required",
-      "detail": "EXPIRED 19d ago"
+      "detail": "EXPIRED 13d ago"
     },
     {
       "provider": "google-gemini-cli",
       "source": "token_expiry",
       "action": "re-auth required",
-      "detail": "EXPIRED 19d ago"
+      "detail": "EXPIRED 13d ago"
     }
   ]
 }
@@ -33,11 +33,11 @@
 ## Disk
 ✅ Root disk at 6%
 ## Memory
-Free pages: 109614
-Memory delta vs last run: -66845 pages
+Free pages: 69529
+Memory delta vs last run: -40085 pages
 ## Git
-Total uncommitted: 241 (agent-owned: 7)
-⚠️  7 agent-owned files uncommitted — auto-commit candidate
+Total uncommitted: 237 (agent-owned: 5)
+ℹ️  237 total changes (mostly non-agent files, likely Mike's WIP)
 ## EDrive
 ✅ EDrive mounted
 ## Railway
@@ -60,25 +60,25 @@ Total uncommitted: 241 (agent-owned: 7)
 - model_autofixes_applied: 0
 - oauth_failover_model_autofixes_applied: 0
 - delivery_target_autofixes_applied: 0
-- avg_last_duration_ms: 135724
-- p95_last_duration_ms: 426994
-- slow_jobs_over_60s: 26
+- avg_last_duration_ms: 136587
+- p95_last_duration_ms: 380363
+- slow_jobs_over_60s: 25
 - max_slow_job_ms: 430472
 ## Slow Job Breakdown (>60s, top 10)
 - 430s  prompt-stacks:nightly-sync-review
-- 426s  Lenny Fumemory Sync Run
+- 380s  Lenny Fumemory Sync Run
 - 309s  PM Review — BuildBid (Weekly Monday 10 AM)
 - 306s  logging:daily-rotation
 - 243s  Tier2 Weekly Live LLM Tests
 - 235s  Model Leaderboard Updater (Weekly)
+- 230s  Macklemore Hourly Self-Improvement
 - 215s  Customer Feedback Cycle — All Projects (Wed 2 PM)
 - 200s  BuildBid Daily Pressure Test
-- 183s  Macklemore Hourly Self-Improvement
 - 170s  Trading: EOD Paper P&L Review
 - log_window_minutes: 180
 - gateway_embeddings_quota_errors(window): 0
-- gateway_embedded_api_rate_limit(window): 532
-- gateway_embedded_api_rate_limit_unique_minutes(window): 53
+- gateway_embedded_api_rate_limit(window): 409
+- gateway_embedded_api_rate_limit_unique_minutes(window): 39
 - node_gateway_etimedout(window): 10
 - llm_profile_failover(window): 0
 - llm_failover_errors(window): 0
@@ -88,26 +88,25 @@ Total uncommitted: 241 (agent-owned: 7)
 - gateway_delivery_recovery_budget_exceeded(window_unique_runs): 0
 - gateway_telegram_chat_not_found(window): 0
 - gateway_telegram_chat_not_found_legacy_alias(window): 0
-- platform_signal_issues: 1
-- platform_signal_warnings: 1
-🛑 Cron jobs healthy, but platform signals show hard failures
-## Platform Signals Requiring Attention
-- ⚠️ embedded API rate-limit sustained 53 unique minutes (> 50); total lines=532
+- platform_signal_issues: 0
+- platform_signal_warnings: 2
+🟡 Cron jobs healthy, but platform is degraded (warning-level signals)
 ## Platform Signals (Warnings)
+- ⚠️ embedded API rate-limit sustained 39 unique minutes (warn >= 10); total lines=409
 - ⚠️ node host gateway ETIMEDOUT events 10 (warn >= 10)
 
 ## Auto-Remediation
-- ℹ️ Skipped gateway restart for embedded API rate-limit sustained (cooldown active, 3548s elapsed < 3600s, signal=53)
+- ℹ️ Skipped gateway restart for embedded API rate-limit sustained (cooldown active, 3549s elapsed < 3600s, signal=39)
 
 ---
 ## memu_health_check
 
 ## Endpoint
 - Base: https://api-production-86f5.up.railway.app/api/v1/memu
-✅ Health endpoint OK (http=200, latency=142ms)
-- Latency samples(ms): 308 156 142 137 132
-- p95 latency(ms): 308
-ℹ️  Isolated tail-latency spike (median=142ms, p95=308ms, samples>=250ms=1/5); not paging
+✅ Health endpoint OK (http=200, latency=149ms)
+- Latency samples(ms): 181 149 139 130 381
+- p95 latency(ms): 381
+ℹ️  Isolated tail-latency spike (median=149ms, p95=381ms, samples>=250ms=1/5); not paging
 ## Auth Contract
 ✅ Search endpoint enforces auth (http=401)
 ✅ Search-text endpoint enforces auth (http=401)
@@ -118,7 +117,6 @@ Total uncommitted: 241 (agent-owned: 7)
 ---
 ## cron_retry_autofix
 
-- ℹ️ Skipped non-network error for 'Lenny Fumemory Sync Run': ⚠️ 📝 Edit: `in ~/openclaw-shared/workspace/memory/2026-03-12.md (1532 chars)` failed
 
 ✅ No retryable failed jobs found.
 
