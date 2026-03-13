@@ -24,3 +24,8 @@
 - **Fixed:** Hardened cron retry execution path by forcing `openclaw cron run` to use configurable timeout (`CRON_RETRY_TIMEOUT_MS`, default 120000ms) in `cron_retry_debug.py`, eliminating false gateway-timeout retry failures.
 - **Improved:** Upgraded `memu_fusion.py` to production-style resilient hybrid retrieval (rate-limit/5xx retries with backoff + keyword-only fallback on semantic throttling) for better memU recall under pressure.
 - **Verified:** Ran `cron_retry_autofix.sh` and `run_all.sh`; both report clean health/crons and memU healthy.
+
+## 2026-03-13 06:05 — acpx PATH fix
+- Problem: Gateway logs showed `acpx command not found` on EVERY boot → triggered plugin-local reinstall each time
+- Fix: Symlinked `/opt/homebrew/lib/node_modules/openclaw/extensions/acpx/node_modules/.bin/acpx` → `/opt/homebrew/bin/acpx`
+- Result: `acpx --version` = 0.1.16 from PATH; no more reinstall on boot
