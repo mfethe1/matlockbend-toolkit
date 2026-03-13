@@ -1,11 +1,11 @@
-# Combined Pulse Report — 2026-03-13 02:05
+# Combined Pulse Report — 2026-03-13 03:05
 
 - run_mode: hourly
 
 ---
 ## check_oauth_health
 
-  "checked_at": "2026-03-13T06:05:58.312695+00:00",
+  "checked_at": "2026-03-13T07:05:09.254647+00:00",
   "alerts": [
     {
       "provider": "openai-codex",
@@ -17,13 +17,13 @@
       "provider": "google-antigravity",
       "source": "token_expiry",
       "action": "re-auth required",
-      "detail": "EXPIRED 14d ago"
+      "detail": "EXPIRED 19d ago"
     },
     {
       "provider": "google-gemini-cli",
       "source": "token_expiry",
       "action": "re-auth required",
-      "detail": "EXPIRED 14d ago"
+      "detail": "EXPIRED 19d ago"
     }
   ]
 }
@@ -33,11 +33,11 @@
 ## Disk
 ✅ Root disk at 6%
 ## Memory
-Free pages: 148992
-Memory delta vs last run: 98819 pages
+Free pages: 217200
+Memory delta vs last run: 68208 pages
 ## Git
-Total uncommitted: 258 (agent-owned: 3)
-ℹ️  258 total changes (mostly non-agent files, likely Mike's WIP)
+Total uncommitted: 260 (agent-owned: 3)
+ℹ️  260 total changes (mostly non-agent files, likely Mike's WIP)
 ## EDrive
 ✅ EDrive mounted
 ## Railway
@@ -60,12 +60,12 @@ Total uncommitted: 258 (agent-owned: 3)
 - model_autofixes_applied: 0
 - oauth_failover_model_autofixes_applied: 0
 - delivery_target_autofixes_applied: 0
-- avg_last_duration_ms: 102360
+- avg_last_duration_ms: 101432
 - p95_last_duration_ms: 309799
-- slow_jobs_over_60s: 19
-- max_slow_job_ms: 430472
+- slow_jobs_over_60s: 16
+- max_slow_job_ms: 740640
 ## Slow Job Breakdown (>60s, top 10)
-- 430s  prompt-stacks:nightly-sync-review
+- 740s  Macklemore Hourly Self-Improvement
 - 309s  PM Review — BuildBid (Weekly Monday 10 AM)
 - 243s  Tier2 Weekly Live LLM Tests
 - 235s  Model Leaderboard Updater (Weekly)
@@ -73,8 +73,8 @@ Total uncommitted: 258 (agent-owned: 3)
 - 200s  BuildBid Daily Pressure Test
 - 170s  Trading: EOD Paper P&L Review
 - 169s  rareagent.work Content Refresh (Every 3 Days)
-- 159s  Macklemore Hourly Self-Improvement
 - 137s  health:morning-pipeline
+- 121s  Trading: SCOUT Pre-Market Sweep
 - log_window_minutes: 180
 - gateway_embeddings_quota_errors(window): 0
 - gateway_embedded_api_rate_limit(window): 0
@@ -99,10 +99,10 @@ Total uncommitted: 258 (agent-owned: 3)
 
 ## Endpoint
 - Base: https://api-production-86f5.up.railway.app/api/v1/memu
-✅ Health endpoint OK (http=200, latency=135ms)
-- Latency samples(ms): 130 138 138 135 132
-- p95 latency(ms): 138
-✅ memU latency within target (<250ms median+p95): median=135ms, p95=138ms
+✅ Health endpoint OK (http=200, latency=131ms)
+- Latency samples(ms): 126 135 131 148 131
+- p95 latency(ms): 148
+✅ memU latency within target (<250ms median+p95): median=131ms, p95=148ms
 ## Auth Contract
 ✅ Search endpoint enforces auth (http=401)
 ✅ Search-text endpoint enforces auth (http=401)
