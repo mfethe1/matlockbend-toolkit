@@ -30,6 +30,9 @@ AGENT_FILES="agents/ memory/ MEMORY.md TOOLS.md"
 DIRTY=$(git status --porcelain $AGENT_FILES 2>/dev/null | wc -l | tr -d ' ')
 
 if [ "$DIRTY" -gt 0 ]; then
+  # Always reset staged index first to prevent pre-commit hook false positives
+  # from other agents' files or unrelated staged changes.
+  git restore --staged . 2>/dev/null || git reset HEAD 2>/dev/null || true
   git add $AGENT_FILES
   git commit -m "macklemore(auto): commit $DIRTY agent-owned files (pulse check)"
   git push origin "$CURRENT_BRANCH" 2>/dev/null || true
