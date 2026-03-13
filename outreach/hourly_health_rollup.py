@@ -63,6 +63,8 @@ def main() -> None:
     followup_path = ROOT / 'outreach' / 'followup_schedule_snapshot.json'
     followup = json.loads(followup_path.read_text()) if followup_path.exists() else {}
 
+    followups_due = followup.get('followups_due', outreach.get('followups_due', None))
+
     payload = {
         'generated_at': datetime.now(timezone.utc).isoformat(),
         'ok': ok,
@@ -71,7 +73,7 @@ def main() -> None:
         'summary': {
             'health': outreach.get('health', 'unknown'),
             'pipeline_risk': outreach.get('pipeline_risk', 'unknown'),
-            'followups_due': outreach.get('followups_due', None),
+            'followups_due': followups_due,
             'severe_overdue': followup.get('severe_overdue', None),
             'send_recency_hours': followup.get('send_recency_hours', None),
             'email_send_health': followup.get('email_send_health', 'unknown'),

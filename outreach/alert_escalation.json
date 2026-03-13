@@ -1,8 +1,8 @@
 {
   "samples_considered": 6,
-  "sustained_high_risk": true,
+  "sustained_high_risk": false,
   "sustained_backlog": true,
-  "escalate": true,
-  "reason": "Sustained high risk + backlog >=5 for 3+ runs",
+  "escalate": false,
+  "reason": "No escalation trigger",
   "active_alert_count": 3
 }

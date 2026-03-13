@@ -1,7 +1,7 @@
 # Alert Escalation Check
 - Samples considered: 6
-- Sustained high risk: True
+- Sustained high risk: False
 - Sustained backlog: True
-- Escalate: True
-- Reason: Sustained high risk + backlog >=5 for 3+ runs
+- Escalate: False
+- Reason: No escalation trigger
 - Active alert count: 3

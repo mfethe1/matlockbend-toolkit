@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-03-12T21:32:18.421197+00:00",
+  "generated_at": "2026-03-13T02:32:54.084366+00:00",
   "log_files_used": [
     "/Users/mfethe/openclaw-shared/workspace/outreach/send_log_2026-02-16.txt",
     "/Users/mfethe/openclaw-shared/workspace/outreach/send_log_2026-02-27.txt",
@@ -11,7 +11,7 @@
   ],
   "total_sent": 72,
   "last_sent_at": "2026-03-12T17:32:54+00:00",
-  "hours_since_last_send": 3.99,
+  "hours_since_last_send": 9.0,
   "activity_status": "ACTIVE",
   "status_counts": {
     "SENT": 52,

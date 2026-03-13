@@ -1,31 +1,31 @@
 # Growth KPI Dashboard
-- Generated: 2026-03-12T21:32:52.148147+00:00
+- Generated: 2026-03-13T02:32:54.122145+00:00
 - Outreach health: AT_RISK
-- Pipeline risk: HIGH
-- Total sent: 67
+- Pipeline risk: LOW
+- Total sent: 72
 - Delivery rate: 100.00%
 - Reply rate: 0.00%
 - Bounce rate: 0.00%
-- Follow-ups due: 67 (100.00% of sent)
-- Avg follow-up overdue: 515.83h
-- Median follow-up overdue: 515.83h
-- P95 follow-up overdue: 515.83h
-- Max follow-up overdue: 515.84h
+- Follow-ups due: 14 (19.44% of sent)
+- Avg follow-up overdue: 524.84h
+- Median follow-up overdue: 524.84h
+- P95 follow-up overdue: 524.85h
+- Max follow-up overdue: 524.85h
 - SLA breaches (>=72h): 5 (100.00%)
 - Severe breaches (>=7d): 5 (100.00%)
 - P1 follow-ups due: 5
-- Backlog clearance ETA: 11.17h (assumes 6/h)
-- Throughput needed for <=24h: 2.79/h
-- Execution coverage: 2.15x (gap +3.21/h)
+- Backlog clearance ETA: 2.33h (assumes 6/h)
+- Throughput needed for <=24h: 0.58/h
+- Execution coverage: 10.29x (gap +5.42/h)
 - Time until oldest item hits 7d overdue: 0.00h
 - Immediate burst size recommendation: 10
-- Required daily follow-up volume: 67
-- Last-send recency: 73.02h (STALE)
-- X recommended slot: afternoon
+- Required daily follow-up volume: 14
+- Last-send recency: 9.00h (FRESH)
+- X recommended slot: evening
 
 ## Next Actions
-- Clear P1 follow-up queue (5 due, avg overdue 515.8h, max 515.8h); run immediate burst of 10 sends, then sustain 2.79/h (≈67/day) to hit <= 24h clearance (current ETA 11.2h at 6/h).
-- Escalate outreach owner now: 5/5 follow-ups breached 72h SLA; 5 are already >=7d overdue (p95=515.8h, max=515.8h, 7d breach in 0.0h).
-- Execution capacity check: 6/h assumed vs 2.79/h required (2.1x coverage, gap +3.21/h).
+- Clear P1 follow-up queue (5 due, avg overdue 524.8h, max 524.9h); run immediate burst of 10 sends, then sustain 0.58/h (≈14/day) to hit <= 24h clearance (current ETA 2.3h at 6/h).
+- Escalate outreach owner now: 5/5 follow-ups breached 72h SLA; 5 are already >=7d overdue (p95=524.9h, max=524.9h, 7d breach in 0.0h).
+- Execution capacity check: 6/h assumed vs 0.58/h required (10.3x coverage, gap +5.42/h).
 - Run X auto-poster in recommended slot and log metrics in x_engagement_log.json.
 - memU auth is healthy; keep diagnostics in hourly rollup to catch future key drift.
