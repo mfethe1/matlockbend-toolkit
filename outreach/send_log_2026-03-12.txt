@@ -1,0 +1,5 @@
+2026-03-12T17:32:45Z / channel=email / recipient=jeff.kavlick@morelandconnect.com / status=SENT / company=MorelandConnect / type=followup
+2026-03-12T17:32:47Z / channel=email / recipient=contact@markmurphy.io / status=SENT / company=MorelandConnect / type=followup
+2026-03-12T17:32:49Z / channel=email / recipient=hello@kingsmendv.com / status=SENT / company=Kingsmen Digital Ventures / type=followup
+2026-03-12T17:32:51Z / channel=email / recipient=iot@clearobject.com / status=SENT / company=ClearObject / type=followup
+2026-03-12T17:32:54Z / channel=email / recipient=solutions@appfire.com / status=SENT / company=Appfire / type=followup

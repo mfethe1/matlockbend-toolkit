@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-03-13T02:32:57.662018+00:00",
+  "generated_at": "2026-03-13T14:30:59.295461+00:00",
   "score": 0,
   "band": "RED",
   "inputs": {
-    "followups_due": 67.0,
+    "followups_due": 14.0,
     "reply_rate": 0.0,
-    "high_risk_ratio": 0.7917,
+    "high_risk_ratio": 0.7083,
     "alert_count": 3.0,
     "send_recency_hours": 9.0,
     "send_drought_days": 0.38,

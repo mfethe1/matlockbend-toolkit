@@ -1,5 +1,5 @@
 # Hourly Outreach Health Rollup
-- Generated: 2026-03-13T02:32:57.704718+00:00
+- Generated: 2026-03-13T04:30:29.608991+00:00
 - Status: OK
 - Core pipeline ok: True
 - Outreach health: AT_RISK
@@ -10,7 +10,7 @@
 - Email send health: ok
 - Reply rate: 0.0
 - Trend: worsening
-- High-risk ratio: 0.75
+- High-risk ratio: 0.7083
 - Alert count: 3
 - Top alert severity: high
 - Escalate: False

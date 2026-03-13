@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-03-13T08:31:42.402292+00:00",
+  "generated_at": "2026-03-13T15:32:34.859640+00:00",
   "outreach": {
     "total_sent": 72,
     "delivery_rate": 0.7222,
@@ -31,7 +31,7 @@
     "health": "AT_RISK"
   },
   "x_marketing": {
-    "recommended_next_slot": "morning",
+    "recommended_next_slot": "midday",
     "slot_scores": {
       "morning": 0.14285714285714285,
       "midday": 0.18571428571428572,

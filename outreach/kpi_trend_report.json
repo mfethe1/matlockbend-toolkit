@@ -1,7 +1,7 @@
 {
   "samples": 24,
   "latest": {
-    "ts": "2026-03-13T02:32:54.171711+00:00",
+    "ts": "2026-03-13T04:30:25.828912+00:00",
     "health": "AT_RISK",
     "pipeline_risk": "LOW",
     "total_sent": 72,
@@ -11,8 +11,8 @@
     "x_slot": "evening"
   },
   "avg_reply_rate": 0.0,
-  "avg_followups_due": 30.12,
-  "high_risk_ratio": 0.75,
+  "avg_followups_due": 30.5,
+  "high_risk_ratio": 0.7083,
   "followups_delta": 9,
   "trend": "worsening"
 }

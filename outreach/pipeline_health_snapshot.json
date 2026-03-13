@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-03-13T02:32:54.084366+00:00",
+  "generated_at": "2026-03-13T14:30:35.008268+00:00",
   "log_files_used": [
     "/Users/mfethe/openclaw-shared/workspace/outreach/send_log_2026-02-16.txt",
     "/Users/mfethe/openclaw-shared/workspace/outreach/send_log_2026-02-27.txt",
@@ -11,7 +11,7 @@
   ],
   "total_sent": 72,
   "last_sent_at": "2026-03-12T17:32:54+00:00",
-  "hours_since_last_send": 9.0,
+  "hours_since_last_send": 20.96,
   "activity_status": "ACTIVE",
   "status_counts": {
     "SENT": 52,
@@ -19,7 +19,7 @@
   },
   "sent_rate": 0.7222222222222222,
   "followups_due": 67,
-  "max_overdue_days": 21,
+  "max_overdue_days": 22,
   "risk_level": "HIGH",
   "top_domains": [
     [
@@ -48,115 +48,115 @@
       "recipient": "jeff.kavlick@morelandconnect.com",
       "company": "MorelandConnect",
       "due_at": "2026-02-19T05:42:03+00:00",
-      "overdue_days": 21
+      "overdue_days": 22
     },
     {
       "recipient": "contact@markmurphy.io",
       "company": "MorelandConnect",
       "due_at": "2026-02-19T05:42:11+00:00",
-      "overdue_days": 21
+      "overdue_days": 22
     },
     {
       "recipient": "hello@kingsmendv.com",
       "company": "Kingsmen Digital Ventures",
       "due_at": "2026-02-19T05:42:19+00:00",
-      "overdue_days": 21
+      "overdue_days": 22
     },
     {
       "recipient": "iot@clearobject.com",
       "company": "ClearObject",
       "due_at": "2026-02-19T05:42:28+00:00",
-      "overdue_days": 21
+      "overdue_days": 22
     },
     {
       "recipient": "solutions@appfire.com",
       "company": "Appfire",
       "due_at": "2026-02-19T05:42:37+00:00",
-      "overdue_days": 21
+      "overdue_days": 22
     },
     {
       "recipient": "jeff.kavlick@morelandconnect.com",
       "company": "MorelandConnect",
       "due_at": "2026-03-05T14:00:51+00:00",
-      "overdue_days": 7
+      "overdue_days": 8
     },
     {
       "recipient": "contact@markmurphy.io",
       "company": "MorelandConnect",
       "due_at": "2026-03-05T14:00:51+00:00",
-      "overdue_days": 7
+      "overdue_days": 8
     },
     {
       "recipient": "hello@kingsmendv.com",
       "company": "Kingsmen Digital Ventures",
       "due_at": "2026-03-05T14:00:51+00:00",
-      "overdue_days": 7
+      "overdue_days": 8
     },
     {
       "recipient": "iot@clearobject.com",
       "company": "ClearObject",
       "due_at": "2026-03-05T14:00:51+00:00",
-      "overdue_days": 7
+      "overdue_days": 8
     },
     {
       "recipient": "solutions@appfire.com",
       "company": "Appfire",
       "due_at": "2026-03-05T14:00:51+00:00",
-      "overdue_days": 7
+      "overdue_days": 8
     },
     {
       "recipient": "jeff.kavlick@morelandconnect.com",
       "company": "MorelandConnect",
       "due_at": "2026-03-05T14:02:07+00:00",
-      "overdue_days": 7
+      "overdue_days": 8
     },
     {
       "recipient": "contact@markmurphy.io",
       "company": "MorelandConnect",
       "due_at": "2026-03-05T14:02:07+00:00",
-      "overdue_days": 7
+      "overdue_days": 8
     },
     {
       "recipient": "hello@kingsmendv.com",
       "company": "Kingsmen Digital Ventures",
       "due_at": "2026-03-05T14:02:07+00:00",
-      "overdue_days": 7
+      "overdue_days": 8
     },
     {
       "recipient": "iot@clearobject.com",
       "company": "ClearObject",
       "due_at": "2026-03-05T14:02:07+00:00",
-      "overdue_days": 7
+      "overdue_days": 8
     },
     {
       "recipient": "solutions@appfire.com",
       "company": "Appfire",
       "due_at": "2026-03-05T14:02:07+00:00",
-      "overdue_days": 7
+      "overdue_days": 8
     },
     {
       "recipient": "info@releaseteam.com",
       "company": "ReleaseTEAM",
       "due_at": "2026-03-05T14:04:03+00:00",
-      "overdue_days": 7
+      "overdue_days": 8
     },
     {
       "recipient": "marketing@moserit.com",
       "company": "Moser Consulting",
       "due_at": "2026-03-05T14:04:03+00:00",
-      "overdue_days": 7
+      "overdue_days": 8
     },
     {
       "recipient": "hello@tsh.io",
       "company": "The Software House",
       "due_at": "2026-03-05T14:04:03+00:00",
-      "overdue_days": 7
+      "overdue_days": 8
     },
     {
       "recipient": "contact@praecipio.com",
       "company": "Praecipio",
       "due_at": "2026-03-05T14:04:03+00:00",
-      "overdue_days": 7
+      "overdue_days": 8
     },
     {
       "recipient": "info@releaseteam.com",

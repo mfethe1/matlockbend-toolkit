@@ -1,5 +1,5 @@
 # Growth KPI Dashboard
-- Generated: 2026-03-13T08:31:42.402292+00:00
+- Generated: 2026-03-13T15:32:34.859640+00:00
 - Outreach health: AT_RISK
 - Pipeline risk: LOW
 - Total sent: 72
@@ -21,7 +21,7 @@
 - Immediate burst size recommendation: 14
 - Required daily follow-up volume: 14
 - Last-send recency: 9.00h (FRESH)
-- X recommended slot: morning
+- X recommended slot: midday
 
 ## Next Actions
 - Clear P1 follow-up queue (47 due, avg overdue 154.1h, max 530.8h); run immediate burst of 14 sends, then sustain 0.58/h (≈14/day) to hit <= 24h clearance (current ETA 2.3h at 6/h).
