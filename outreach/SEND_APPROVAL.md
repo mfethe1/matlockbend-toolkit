@@ -9,24 +9,19 @@ cd /Users/mfethe/openclaw-shared/workspace
 python3 outreach/run_followups.py --send
 ```
 
-## Status (2026-03-13 14:30 UTC)
-- Follow-ups due: 67
-- Max overdue: 22 days
+## Status (2026-03-13 20:32 UTC)
+- Follow-ups due: 14
 - Reply rate: 0% (72 sent total)
-- Last send: ~21h ago
-- Risk: HIGH
+- Sends last 24h: 43
+- Risk: HIGH (0.71 high-risk ratio)
+- Alerts: FOLLOWUP_BACKLOG, TREND_WORSENING, LOW_REPLY_RATE
 
-## Recommended Recipients (most overdue)
-- jeff.kavlick@morelandconnect.com
-- contact@markmurphy.io
-- hello@kingsmendv.com
-- iot@clearobject.com
-- solutions@appfire.com
-- hello@thoughtbot.com
-- info@fueled.com
-- sales@txidigital.com
-- contact@metalab.com
-- info@catworkx.com
-
-## Action Required
-Michael: approve send by running the command above, or reply "send followups" to Rosie.
+## Next recipients (dry-run confirmed):
+- info@bigbang.agency (BigBang)
+- contact@arzion.com (Arzion)
+- info@communardo.de (Communardo)
+- info@go2group.com (Go2Group)
+- info@k15t.com (K15t)
+- info@clearvision-cm.com (Clearvision)
+- info@cprime.com (Cprime)
+- hello@trundl.com (Trundl)

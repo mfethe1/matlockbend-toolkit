@@ -1,31 +1,31 @@
 # Growth KPI Dashboard
-- Generated: 2026-03-13T15:32:34.859640+00:00
+- Generated: 2026-03-13T20:32:00.241950+00:00
 - Outreach health: AT_RISK
 - Pipeline risk: LOW
-- Total sent: 72
-- Delivery rate: 72.22%
+- Total sent: 110
+- Delivery rate: 81.82%
 - Reply rate: 0.00%
 - Bounce rate: 0.00%
-- Follow-ups due: 14 (19.44% of sent)
-- Avg follow-up overdue: 154.13h
-- Median follow-up overdue: 95.53h
-- P95 follow-up overdue: 530.82h
-- Max follow-up overdue: 530.83h
+- Follow-ups due: 0 (0.00% of sent)
+- Avg follow-up overdue: 163.12h
+- Median follow-up overdue: 104.52h
+- P95 follow-up overdue: 539.81h
+- Max follow-up overdue: 539.82h
 - SLA breaches (>=72h): 42 (89.36%)
 - Severe breaches (>=7d): 14 (29.79%)
 - P1 follow-ups due: 47
-- Backlog clearance ETA: 2.33h (assumes 6/h)
-- Throughput needed for <=24h: 0.58/h
-- Execution coverage: 10.29x (gap +5.42/h)
+- Backlog clearance ETA: 0.00h (assumes 6/h)
+- Throughput needed for <=24h: 0.00/h
+- Execution coverage: 0.00x (gap +6.00/h)
 - Time until oldest item hits 7d overdue: 0.00h
-- Immediate burst size recommendation: 14
-- Required daily follow-up volume: 14
-- Last-send recency: 9.00h (FRESH)
-- X recommended slot: midday
+- Immediate burst size recommendation: 0
+- Required daily follow-up volume: 0
+- Last-send recency: 0.97h (FRESH)
+- X recommended slot: afternoon
 
 ## Next Actions
-- Clear P1 follow-up queue (47 due, avg overdue 154.1h, max 530.8h); run immediate burst of 14 sends, then sustain 0.58/h (≈14/day) to hit <= 24h clearance (current ETA 2.3h at 6/h).
-- Escalate outreach owner now: 42/47 follow-ups breached 72h SLA; 14 are already >=7d overdue (p95=530.8h, max=530.8h, 7d breach in 0.0h).
-- Execution capacity check: 6/h assumed vs 0.58/h required (10.3x coverage, gap +5.42/h).
+- No overdue follow-ups.
+- Escalate outreach owner now: 42/47 follow-ups breached 72h SLA; 14 are already >=7d overdue (p95=539.8h, max=539.8h, 7d breach in 0.0h).
+- No backlog pressure; capacity check nominal.
 - Run X auto-poster in recommended slot and log metrics in x_engagement_log.json.
 - memU auth is healthy; keep diagnostics in hourly rollup to catch future key drift.
