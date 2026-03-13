@@ -43,6 +43,16 @@ def overdue_bucket(days_overdue: float) -> str:
     return '7d+'
 
 
+def latest_touch_by_recipient(rows: list[dict]) -> list[dict]:
+    latest: dict[str, dict] = {}
+    for row in rows:
+        recipient = row['recipient']
+        prev = latest.get(recipient)
+        if prev is None or row['sent_at'] > prev['sent_at']:
+            latest[recipient] = row
+    return list(latest.values())
+
+
 def main() -> None:
     log_files = iter_log_files()
     if not log_files:
@@ -55,9 +65,11 @@ def main() -> None:
         rows.extend(parse_line(l) for l in log_file.read_text().splitlines() if l.strip())
     rows = [r for r in rows if r]
 
+    rows_latest = latest_touch_by_recipient(rows)
+
     overdue = []
     upcoming = []
-    for r in rows:
+    for r in rows_latest:
         due = r['sent_at'] + timedelta(days=FOLLOWUP_DAYS)
         if now >= due:
             overdue_days = (now - due).total_seconds() / 86400
@@ -130,7 +142,7 @@ def main() -> None:
     oldest_due_at = min((due for _, due, _ in overdue), default=None)
     oldest_overdue_days = max((days for _, _, days in overdue), default=0.0)
     overdue_load_days = sum(days for _, _, days in overdue)
-    followup_sla_breach_rate = (len(overdue) / len(rows)) if rows else 0.0
+    followup_sla_breach_rate = (len(overdue) / len(rows_latest)) if rows_latest else 0.0
     hours_to_clear_24h_sla = 24.0
     required_followups_per_hour = (len(overdue) / hours_to_clear_24h_sla) if overdue else 0.0
     required_followups_per_hour_weighted = ((len(overdue) + overdue_load_days) / hours_to_clear_24h_sla) if overdue else 0.0
@@ -201,6 +213,7 @@ def main() -> None:
         'generated_at': now.isoformat(),
         'log_files_used': [str(p) for p in log_files],
         'total_sent': len(rows),
+        'unique_recipients': len(rows_latest),
         'followups_due': len(overdue),
         'followups_due_next_24h': len(upcoming),
         'overdue_buckets': dict(buckets),
@@ -255,6 +268,7 @@ def main() -> None:
 
     print(f'log_files={len(log_files)}')
     print(f'total_sent={len(rows)}')
+    print(f'unique_recipients={len(rows_latest)}')
     print(f'followups_due={len(overdue)}')
     print(f'followups_due_next_24h={len(upcoming)}')
     print(f'severe_overdue={severe_overdue}')
