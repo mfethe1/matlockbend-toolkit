@@ -1,11 +1,11 @@
-# Combined Pulse Report — 2026-03-13 13:05
+# Combined Pulse Report — 2026-03-13 14:06
 
 - run_mode: hourly
 
 ---
 ## check_oauth_health
 
-  "checked_at": "2026-03-13T17:05:08.306252+00:00",
+  "checked_at": "2026-03-13T18:06:54.585569+00:00",
   "alerts": [
     {
       "provider": "openai-codex",
@@ -17,13 +17,13 @@
       "provider": "google-antigravity",
       "source": "token_expiry",
       "action": "re-auth required",
-      "detail": "EXPIRED 19d ago"
+      "detail": "EXPIRED 14d ago"
     },
     {
       "provider": "google-gemini-cli",
       "source": "token_expiry",
       "action": "re-auth required",
-      "detail": "EXPIRED 19d ago"
+      "detail": "EXPIRED 14d ago"
     }
   ]
 }
@@ -33,11 +33,11 @@
 ## Disk
 ✅ Root disk at 6%
 ## Memory
-Free pages: 142761
-Memory delta vs last run: -70938 pages
+Free pages: 102919
+Memory delta vs last run: -39842 pages
 ## Git
-Total uncommitted: 268 (agent-owned: 3)
-ℹ️  268 total changes (mostly non-agent files, likely Mike's WIP)
+Total uncommitted: 272 (agent-owned: 3)
+ℹ️  272 total changes (mostly non-agent files, likely Mike's WIP)
 ## EDrive
 ✅ EDrive mounted
 ## Railway
@@ -59,8 +59,8 @@ Total uncommitted: 268 (agent-owned: 3)
 - jobs_with_invalid_model_refs: 0
 - model_autofixes_applied: 0
 - oauth_failover_model_autofixes_applied: 0
-- delivery_target_autofixes_applied: 1
-- avg_last_duration_ms: 89206
+- delivery_target_autofixes_applied: 0
+- avg_last_duration_ms: 88247
 - p95_last_duration_ms: 309799
 - slow_jobs_over_60s: 14
 - max_slow_job_ms: 583436
@@ -71,9 +71,9 @@ Total uncommitted: 268 (agent-owned: 3)
 - 235s  Model Leaderboard Updater (Weekly)
 - 215s  Customer Feedback Cycle — All Projects (Wed 2 PM)
 - 200s  health:morning-pipeline
+- 191s  Rosie Hourly Self-Improvement
 - 170s  Trading: EOD Paper P&L Review
-- 169s  Macklemore Hourly Self-Improvement
-- 164s  Rosie Hourly Self-Improvement
+- 124s  Macklemore Hourly Self-Improvement
 - 115s  AgenticEdge Weekly Digest
 - log_window_minutes: 180
 - gateway_embeddings_quota_errors(window): 0
@@ -93,18 +93,16 @@ Total uncommitted: 268 (agent-owned: 3)
 🟡 Cron jobs healthy, but platform is degraded (warning-level signals)
 ## Platform Signals (Warnings)
 - ⚠️ node host gateway ETIMEDOUT events 10 (warn >= 10)
-## Auto-Fixes Applied
-- delivery.to | f26d39b4-ff74-4423-9c01-2e5dc40dd5ba | TSLA 397.5 put monitor for Michael | telegram:-1003552020829 -> -1003552020829
 
 ---
 ## memu_health_check
 
 ## Endpoint
 - Base: https://api-production-86f5.up.railway.app/api/v1/memu
-✅ Health endpoint OK (http=200, latency=141ms)
-- Latency samples(ms): 139 162 142 141 138
-- p95 latency(ms): 162
-✅ memU latency within target (<250ms median+p95): median=141ms, p95=162ms
+✅ Health endpoint OK (http=200, latency=148ms)
+- Latency samples(ms): 148 156 138 146 213
+- p95 latency(ms): 213
+✅ memU latency within target (<250ms median+p95): median=148ms, p95=213ms
 ## Auth Contract
 ✅ Search endpoint enforces auth (http=401)
 ✅ Search-text endpoint enforces auth (http=401)
