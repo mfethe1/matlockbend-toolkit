@@ -1,4 +1,4 @@
-# Cron Health Check — 2026-03-13 03:05
+# Cron Health Check — 2026-03-13 05:05
 
 ## Summary
 - parser_mode: jobs.json
@@ -9,13 +9,13 @@
 - model_autofixes_applied: 0
 - oauth_failover_model_autofixes_applied: 0
 - delivery_target_autofixes_applied: 0
-- avg_last_duration_ms: 101432
-- p95_last_duration_ms: 309799
-- slow_jobs_over_60s: 16
-- max_slow_job_ms: 740640
+- avg_last_duration_ms: 90180
+- p95_last_duration_ms: 252205
+- slow_jobs_over_60s: 17
+- max_slow_job_ms: 309799
 ## Slow Job Breakdown (>60s, top 10)
-- 740s  Macklemore Hourly Self-Improvement
 - 309s  PM Review — BuildBid (Weekly Monday 10 AM)
+- 252s  Macklemore Hourly Self-Improvement
 - 243s  Tier2 Weekly Live LLM Tests
 - 235s  Model Leaderboard Updater (Weekly)
 - 215s  Customer Feedback Cycle — All Projects (Wed 2 PM)
