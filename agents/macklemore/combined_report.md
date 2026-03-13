@@ -1,11 +1,11 @@
-# Combined Pulse Report — 2026-03-13 06:05
+# Combined Pulse Report — 2026-03-13 07:05
 
 - run_mode: hourly
 
 ---
 ## check_oauth_health
 
-  "checked_at": "2026-03-13T10:05:11.939842+00:00",
+  "checked_at": "2026-03-13T11:05:26.287063+00:00",
   "alerts": [
     {
       "provider": "openai-codex",
@@ -33,12 +33,11 @@
 ## Disk
 ✅ Root disk at 6%
 ## Memory
-Free pages: 182216
-Memory delta vs last run: -296172 pages
-ℹ️  Memory reclaimed by OS since last run (delta: -296172 pages, free: 182216 — OK)
+Free pages: 316536
+Memory delta vs last run: 134320 pages
 ## Git
-Total uncommitted: 258 (agent-owned: 3)
-ℹ️  258 total changes (mostly non-agent files, likely Mike's WIP)
+Total uncommitted: 260 (agent-owned: 3)
+ℹ️  260 total changes (mostly non-agent files, likely Mike's WIP)
 ## EDrive
 ✅ EDrive mounted
 ## Railway
@@ -61,20 +60,20 @@ Total uncommitted: 258 (agent-owned: 3)
 - model_autofixes_applied: 0
 - oauth_failover_model_autofixes_applied: 0
 - delivery_target_autofixes_applied: 0
-- avg_last_duration_ms: 89879
-- p95_last_duration_ms: 289283
+- avg_last_duration_ms: 83324
+- p95_last_duration_ms: 243955
 - slow_jobs_over_60s: 17
 - max_slow_job_ms: 309799
 ## Slow Job Breakdown (>60s, top 10)
 - 309s  PM Review — BuildBid (Weekly Monday 10 AM)
-- 289s  Macklemore Hourly Self-Improvement
 - 243s  Tier2 Weekly Live LLM Tests
 - 235s  Model Leaderboard Updater (Weekly)
 - 215s  Customer Feedback Cycle — All Projects (Wed 2 PM)
 - 200s  BuildBid Daily Pressure Test
 - 170s  Trading: EOD Paper P&L Review
 - 169s  rareagent.work Content Refresh (Every 3 Days)
-- 137s  health:morning-pipeline
+- 134s  Rosie Hourly Self-Improvement
+- 130s  Lenny Fumemory Sync Run
 - 121s  Trading: SCOUT Pre-Market Sweep
 - log_window_minutes: 180
 - gateway_embeddings_quota_errors(window): 0
@@ -100,10 +99,10 @@ Total uncommitted: 258 (agent-owned: 3)
 
 ## Endpoint
 - Base: https://api-production-86f5.up.railway.app/api/v1/memu
-✅ Health endpoint OK (http=200, latency=138ms)
-- Latency samples(ms): 142 136 131 140 138
-- p95 latency(ms): 142
-✅ memU latency within target (<250ms median+p95): median=138ms, p95=142ms
+✅ Health endpoint OK (http=200, latency=141ms)
+- Latency samples(ms): 139 151 141 141 133
+- p95 latency(ms): 151
+✅ memU latency within target (<250ms median+p95): median=141ms, p95=151ms
 ## Auth Contract
 ✅ Search endpoint enforces auth (http=401)
 ✅ Search-text endpoint enforces auth (http=401)
@@ -114,8 +113,10 @@ Total uncommitted: 258 (agent-owned: 3)
 ---
 ## cron_retry_autofix
 
+- 🔄 Retrying job 'health:morning-pipeline' (9e1affda-5cb2-4b64-8c42-98b309b8a572) due to error: ⚠️ ✉️ Message failed (timeout=120000ms)
+  ✅ Triggered successfully
 
-✅ No retryable failed jobs found.
+📊 Retry summary: attempts=1, succeeded=1, failed=0, cooldown_skips_rate_limit=0, cooldown_skips_timeout=0, max_retries_per_run=4
 
 ---
 ## delivery_queue_cleanup

@@ -1,4 +1,4 @@
-# Cron Health Check — 2026-03-13 06:05
+# Cron Health Check — 2026-03-13 07:05
 
 ## Summary
 - parser_mode: jobs.json
@@ -9,20 +9,20 @@
 - model_autofixes_applied: 0
 - oauth_failover_model_autofixes_applied: 0
 - delivery_target_autofixes_applied: 0
-- avg_last_duration_ms: 89879
-- p95_last_duration_ms: 289283
+- avg_last_duration_ms: 83324
+- p95_last_duration_ms: 243955
 - slow_jobs_over_60s: 17
 - max_slow_job_ms: 309799
 ## Slow Job Breakdown (>60s, top 10)
 - 309s  PM Review — BuildBid (Weekly Monday 10 AM)
-- 289s  Macklemore Hourly Self-Improvement
 - 243s  Tier2 Weekly Live LLM Tests
 - 235s  Model Leaderboard Updater (Weekly)
 - 215s  Customer Feedback Cycle — All Projects (Wed 2 PM)
 - 200s  BuildBid Daily Pressure Test
 - 170s  Trading: EOD Paper P&L Review
 - 169s  rareagent.work Content Refresh (Every 3 Days)
-- 137s  health:morning-pipeline
+- 134s  Rosie Hourly Self-Improvement
+- 130s  Lenny Fumemory Sync Run
 - 121s  Trading: SCOUT Pre-Market Sweep
 - log_window_minutes: 180
 - gateway_embeddings_quota_errors(window): 0
