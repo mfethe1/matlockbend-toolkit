@@ -8,7 +8,7 @@ import json
 import math
 import re
 
-LOG = Path("outreach/send_log_2026-02-16.txt")
+LOG_GLOB = "outreach/send_log_*.txt"
 OUT = Path("outreach/conversion_metrics.json")
 FOLLOWUP_DAYS = 3
 
@@ -43,11 +43,16 @@ def percentile(values: list[float], p: float) -> float:
 
 
 def main() -> None:
-    if not LOG.exists():
+    import glob as _glob
+    log_files = sorted(_glob.glob(LOG_GLOB))
+    if not log_files:
         print("missing_log")
         return
 
-    rows = [r for r in (parse_row(l) for l in LOG.read_text().splitlines()) if r]
+    all_lines = []
+    for lf in log_files:
+        all_lines.extend(Path(lf).read_text().splitlines())
+    rows = [r for r in (parse_row(l) for l in all_lines) if r]
     now = datetime.now(timezone.utc)
     status = Counter(r["status"] for r in rows)
 

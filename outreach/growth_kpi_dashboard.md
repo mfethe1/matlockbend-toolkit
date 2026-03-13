@@ -1,31 +1,31 @@
 # Growth KPI Dashboard
-- Generated: 2026-03-13T02:32:54.122145+00:00
+- Generated: 2026-03-13T08:31:42.402292+00:00
 - Outreach health: AT_RISK
 - Pipeline risk: LOW
 - Total sent: 72
-- Delivery rate: 100.00%
+- Delivery rate: 72.22%
 - Reply rate: 0.00%
 - Bounce rate: 0.00%
 - Follow-ups due: 14 (19.44% of sent)
-- Avg follow-up overdue: 524.84h
-- Median follow-up overdue: 524.84h
-- P95 follow-up overdue: 524.85h
-- Max follow-up overdue: 524.85h
-- SLA breaches (>=72h): 5 (100.00%)
-- Severe breaches (>=7d): 5 (100.00%)
-- P1 follow-ups due: 5
+- Avg follow-up overdue: 154.13h
+- Median follow-up overdue: 95.53h
+- P95 follow-up overdue: 530.82h
+- Max follow-up overdue: 530.83h
+- SLA breaches (>=72h): 42 (89.36%)
+- Severe breaches (>=7d): 14 (29.79%)
+- P1 follow-ups due: 47
 - Backlog clearance ETA: 2.33h (assumes 6/h)
 - Throughput needed for <=24h: 0.58/h
 - Execution coverage: 10.29x (gap +5.42/h)
 - Time until oldest item hits 7d overdue: 0.00h
-- Immediate burst size recommendation: 10
+- Immediate burst size recommendation: 14
 - Required daily follow-up volume: 14
 - Last-send recency: 9.00h (FRESH)
-- X recommended slot: evening
+- X recommended slot: morning
 
 ## Next Actions
-- Clear P1 follow-up queue (5 due, avg overdue 524.8h, max 524.9h); run immediate burst of 10 sends, then sustain 0.58/h (≈14/day) to hit <= 24h clearance (current ETA 2.3h at 6/h).
-- Escalate outreach owner now: 5/5 follow-ups breached 72h SLA; 5 are already >=7d overdue (p95=524.9h, max=524.9h, 7d breach in 0.0h).
+- Clear P1 follow-up queue (47 due, avg overdue 154.1h, max 530.8h); run immediate burst of 14 sends, then sustain 0.58/h (≈14/day) to hit <= 24h clearance (current ETA 2.3h at 6/h).
+- Escalate outreach owner now: 42/47 follow-ups breached 72h SLA; 14 are already >=7d overdue (p95=530.8h, max=530.8h, 7d breach in 0.0h).
 - Execution capacity check: 6/h assumed vs 0.58/h required (10.3x coverage, gap +5.42/h).
 - Run X auto-poster in recommended slot and log metrics in x_engagement_log.json.
 - memU auth is healthy; keep diagnostics in hourly rollup to catch future key drift.

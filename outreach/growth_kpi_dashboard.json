@@ -1,21 +1,21 @@
 {
-  "generated_at": "2026-03-13T02:32:54.122145+00:00",
+  "generated_at": "2026-03-13T08:31:42.402292+00:00",
   "outreach": {
     "total_sent": 72,
-    "delivery_rate": 1.0,
+    "delivery_rate": 0.7222,
     "reply_rate": 0.0,
     "bounce_rate": 0.0,
     "followups_due": 14,
     "followup_ratio": 0.1944,
-    "avg_overdue_hours": 524.84,
-    "median_overdue_hours": 524.84,
-    "p95_overdue_hours": 524.85,
-    "max_overdue_hours": 524.85,
-    "sla_breach_count": 5,
-    "sla_breach_rate": 1.0,
-    "severe_breach_count_7d": 5,
-    "severe_breach_rate_7d": 1.0,
-    "p1_due_count": 5,
+    "avg_overdue_hours": 154.13,
+    "median_overdue_hours": 95.53,
+    "p95_overdue_hours": 530.82,
+    "max_overdue_hours": 530.83,
+    "sla_breach_count": 42,
+    "sla_breach_rate": 0.8936,
+    "severe_breach_count_7d": 14,
+    "severe_breach_rate_7d": 0.2979,
+    "p1_due_count": 47,
     "followups_per_hour_assumed": 6,
     "followups_per_hour_required_24h": 0.58,
     "followup_velocity_gap_per_hour": 5.42,
@@ -23,7 +23,7 @@
     "backlog_clearance_hours": 2.33,
     "backlog_clearance_eta_hours_ceiling": 3,
     "hours_until_7d_breach": 0.0,
-    "immediate_burst_size": 10,
+    "immediate_burst_size": 14,
     "required_daily_volume": 14,
     "send_recency_hours": 9.0,
     "send_activity": "FRESH",
@@ -31,7 +31,7 @@
     "health": "AT_RISK"
   },
   "x_marketing": {
-    "recommended_next_slot": "evening",
+    "recommended_next_slot": "morning",
     "slot_scores": {
       "morning": 0.14285714285714285,
       "midday": 0.18571428571428572,
@@ -42,8 +42,8 @@
     "source": "weekday_guard_fallback"
   },
   "next_actions": [
-    "Clear P1 follow-up queue (5 due, avg overdue 524.8h, max 524.9h); run immediate burst of 10 sends, then sustain 0.58/h (\u224814/day) to hit <= 24h clearance (current ETA 2.3h at 6/h).",
-    "Escalate outreach owner now: 5/5 follow-ups breached 72h SLA; 5 are already >=7d overdue (p95=524.9h, max=524.9h, 7d breach in 0.0h).",
+    "Clear P1 follow-up queue (47 due, avg overdue 154.1h, max 530.8h); run immediate burst of 14 sends, then sustain 0.58/h (\u224814/day) to hit <= 24h clearance (current ETA 2.3h at 6/h).",
+    "Escalate outreach owner now: 42/47 follow-ups breached 72h SLA; 14 are already >=7d overdue (p95=530.8h, max=530.8h, 7d breach in 0.0h).",
     "Execution capacity check: 6/h assumed vs 0.58/h required (10.3x coverage, gap +5.42/h).",
     "Run X auto-poster in recommended slot and log metrics in x_engagement_log.json.",
     "memU auth is healthy; keep diagnostics in hourly rollup to catch future key drift."
