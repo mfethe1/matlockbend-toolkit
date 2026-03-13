@@ -1,11 +1,11 @@
-# Combined Pulse Report — 2026-03-13 05:05
+# Combined Pulse Report — 2026-03-13 06:05
 
 - run_mode: hourly
 
 ---
 ## check_oauth_health
 
-  "checked_at": "2026-03-13T09:05:32.570263+00:00",
+  "checked_at": "2026-03-13T10:05:11.939842+00:00",
   "alerts": [
     {
       "provider": "openai-codex",
@@ -17,13 +17,13 @@
       "provider": "google-antigravity",
       "source": "token_expiry",
       "action": "re-auth required",
-      "detail": "EXPIRED 14d ago"
+      "detail": "EXPIRED 19d ago"
     },
     {
       "provider": "google-gemini-cli",
       "source": "token_expiry",
       "action": "re-auth required",
-      "detail": "EXPIRED 14d ago"
+      "detail": "EXPIRED 19d ago"
     }
   ]
 }
@@ -33,11 +33,12 @@
 ## Disk
 ✅ Root disk at 6%
 ## Memory
-Free pages: 478388
-Memory delta vs last run: 261188 pages
+Free pages: 182216
+Memory delta vs last run: -296172 pages
+ℹ️  Memory reclaimed by OS since last run (delta: -296172 pages, free: 182216 — OK)
 ## Git
-Total uncommitted: 254 (agent-owned: 3)
-ℹ️  254 total changes (mostly non-agent files, likely Mike's WIP)
+Total uncommitted: 258 (agent-owned: 3)
+ℹ️  258 total changes (mostly non-agent files, likely Mike's WIP)
 ## EDrive
 ✅ EDrive mounted
 ## Railway
@@ -60,13 +61,13 @@ Total uncommitted: 254 (agent-owned: 3)
 - model_autofixes_applied: 0
 - oauth_failover_model_autofixes_applied: 0
 - delivery_target_autofixes_applied: 0
-- avg_last_duration_ms: 90180
-- p95_last_duration_ms: 252205
+- avg_last_duration_ms: 89879
+- p95_last_duration_ms: 289283
 - slow_jobs_over_60s: 17
 - max_slow_job_ms: 309799
 ## Slow Job Breakdown (>60s, top 10)
 - 309s  PM Review — BuildBid (Weekly Monday 10 AM)
-- 252s  Macklemore Hourly Self-Improvement
+- 289s  Macklemore Hourly Self-Improvement
 - 243s  Tier2 Weekly Live LLM Tests
 - 235s  Model Leaderboard Updater (Weekly)
 - 215s  Customer Feedback Cycle — All Projects (Wed 2 PM)
@@ -99,10 +100,10 @@ Total uncommitted: 254 (agent-owned: 3)
 
 ## Endpoint
 - Base: https://api-production-86f5.up.railway.app/api/v1/memu
-✅ Health endpoint OK (http=200, latency=137ms)
-- Latency samples(ms): 137 128 130 141 137
-- p95 latency(ms): 141
-✅ memU latency within target (<250ms median+p95): median=137ms, p95=141ms
+✅ Health endpoint OK (http=200, latency=138ms)
+- Latency samples(ms): 142 136 131 140 138
+- p95 latency(ms): 142
+✅ memU latency within target (<250ms median+p95): median=138ms, p95=142ms
 ## Auth Contract
 ✅ Search endpoint enforces auth (http=401)
 ✅ Search-text endpoint enforces auth (http=401)
