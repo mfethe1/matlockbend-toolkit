@@ -1,31 +1,31 @@
 # Growth KPI Dashboard
-- Generated: 2026-03-13T20:32:00.241950+00:00
-- Outreach health: AT_RISK
+- Generated: 2026-03-14T12:31:45.620652+00:00
+- Outreach health: HEALTHY
 - Pipeline risk: LOW
-- Total sent: 110
-- Delivery rate: 81.82%
-- Reply rate: 0.00%
+- Total sent: 169
+- Delivery rate: 87.57%
+- Reply rate: 3.70%
 - Bounce rate: 0.00%
 - Follow-ups due: 0 (0.00% of sent)
-- Avg follow-up overdue: 163.12h
-- Median follow-up overdue: 104.52h
-- P95 follow-up overdue: 539.81h
-- Max follow-up overdue: 539.82h
-- SLA breaches (>=72h): 42 (89.36%)
-- Severe breaches (>=7d): 14 (29.79%)
-- P1 follow-ups due: 47
+- Avg follow-up overdue: 0.00h
+- Median follow-up overdue: 0.00h
+- P95 follow-up overdue: 0.00h
+- Max follow-up overdue: 0.00h
+- SLA breaches (>=72h): 0 (0.00%)
+- Severe breaches (>=7d): 0 (0.00%)
+- P1 follow-ups due: 0
 - Backlog clearance ETA: 0.00h (assumes 6/h)
 - Throughput needed for <=24h: 0.00/h
 - Execution coverage: 0.00x (gap +6.00/h)
 - Time until oldest item hits 7d overdue: 0.00h
 - Immediate burst size recommendation: 0
 - Required daily follow-up volume: 0
-- Last-send recency: 0.97h (FRESH)
-- X recommended slot: afternoon
+- Last-send recency: 9.85h (FRESH)
+- X recommended slot: weekend
 
 ## Next Actions
 - No overdue follow-ups.
-- Escalate outreach owner now: 42/47 follow-ups breached 72h SLA; 14 are already >=7d overdue (p95=539.8h, max=539.8h, 7d breach in 0.0h).
+- Follow-up SLA healthy (<72h oldest overdue).
 - No backlog pressure; capacity check nominal.
 - Run X auto-poster in recommended slot and log metrics in x_engagement_log.json.
 - memU auth is healthy; keep diagnostics in hourly rollup to catch future key drift.

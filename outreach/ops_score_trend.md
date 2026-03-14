@@ -1,5 +1,5 @@
 # Ops Score Trend
 - Samples: 24
-- Latest score: 0.0
-- Average score: 0.0
-- Delta: 0.0 (flat)
+- Latest score: 54.3
+- Average score: 8.93
+- Delta: 54.3 (improving)
