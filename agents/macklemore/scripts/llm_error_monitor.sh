@@ -56,9 +56,11 @@ fi
 if [[ "$ERROR_COUNT" -gt "$ALERT_THRESHOLD" ]]; then
   echo "  ⚠️  ABOVE THRESHOLD"
   if [[ "$ALERT" == "true" ]] && [[ "$ERROR_COUNT" -gt "$LAST_ALERTED" ]]; then
-    # Send Telegram alert via openclaw message tool (non-interactive — use curl to gateway)
     ALERT_MSG="🚨 LLM Error Spike: ${ERROR_COUNT} errors in last ${WINDOW_MINUTES}m (threshold: ${ALERT_THRESHOLD}). Models: ${TOP_ERRORS:-unknown}. Check gateway.err.log."
     echo "  Sending alert: $ALERT_MSG"
+    # Actually send via openclaw message tool
+    openclaw message send --channel telegram --message "$ALERT_MSG" 2>/dev/null || \
+      echo "  ⚠️  Alert send failed (openclaw message unavailable)"
     # Save state
     python3 -c "import json; json.dump({'last_alerted_count': ${ERROR_COUNT}, 'cutoff': '${CUTOFF}'}, open('$STATE_FILE','w'))"
   fi
