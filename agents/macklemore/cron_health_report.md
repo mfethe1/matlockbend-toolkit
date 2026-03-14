@@ -1,4 +1,4 @@
-# Cron Health Check — 2026-03-14 00:05
+# Cron Health Check — 2026-03-14 01:05
 
 ## Summary
 - parser_mode: jobs.json
@@ -9,9 +9,9 @@
 - model_autofixes_applied: 0
 - oauth_failover_model_autofixes_applied: 0
 - delivery_target_autofixes_applied: 0
-- avg_last_duration_ms: 82064
+- avg_last_duration_ms: 81561
 - p95_last_duration_ms: 309799
-- slow_jobs_over_60s: 13
+- slow_jobs_over_60s: 12
 - max_slow_job_ms: 583436
 ## Slow Job Breakdown (>60s, top 10)
 - 583s  rareagent.work Content Refresh (Every 3 Days)

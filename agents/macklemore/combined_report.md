@@ -1,11 +1,11 @@
-# Combined Pulse Report — 2026-03-14 00:05
+# Combined Pulse Report — 2026-03-14 01:04
 
 - run_mode: hourly
 
 ---
 ## check_oauth_health
 
-  "checked_at": "2026-03-14T04:05:00.908839+00:00",
+  "checked_at": "2026-03-14T05:04:59.679420+00:00",
   "alerts": [
     {
       "provider": "google-antigravity",
@@ -27,11 +27,12 @@
 ## Disk
 ✅ Root disk at 6%
 ## Memory
-Free pages: 224523
-Memory delta vs last run: -21448 pages
+Free pages: 48087
+Memory delta vs last run: -176436 pages
+ℹ️  Memory reclaimed by OS since last run (delta: -176436 pages, free: 48087 — OK)
 ## Git
-Total uncommitted: 295 (agent-owned: 4)
-ℹ️  295 total changes (mostly non-agent files, likely Mike's WIP)
+Total uncommitted: 294 (agent-owned: 3)
+ℹ️  294 total changes (mostly non-agent files, likely Mike's WIP)
 ## EDrive
 ✅ EDrive mounted
 ## Railway
@@ -54,9 +55,9 @@ Total uncommitted: 295 (agent-owned: 4)
 - model_autofixes_applied: 0
 - oauth_failover_model_autofixes_applied: 0
 - delivery_target_autofixes_applied: 0
-- avg_last_duration_ms: 82064
+- avg_last_duration_ms: 81561
 - p95_last_duration_ms: 309799
-- slow_jobs_over_60s: 13
+- slow_jobs_over_60s: 12
 - max_slow_job_ms: 583436
 ## Slow Job Breakdown (>60s, top 10)
 - 583s  rareagent.work Content Refresh (Every 3 Days)
@@ -93,10 +94,10 @@ Total uncommitted: 295 (agent-owned: 4)
 
 ## Endpoint
 - Base: https://api-production-86f5.up.railway.app/api/v1/memu
-✅ Health endpoint OK (http=200, latency=132ms)
-- Latency samples(ms): 129 146 132 134 128
-- p95 latency(ms): 146
-✅ memU latency within target (<250ms median+p95): median=132ms, p95=146ms
+✅ Health endpoint OK (http=200, latency=126ms)
+- Latency samples(ms): 140 137 123 126 124
+- p95 latency(ms): 140
+✅ memU latency within target (<250ms median+p95): median=126ms, p95=140ms
 ## Auth Contract
 ✅ Search endpoint enforces auth (http=401)
 ✅ Search-text endpoint enforces auth (http=401)
