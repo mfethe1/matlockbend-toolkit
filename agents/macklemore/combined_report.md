@@ -1,23 +1,23 @@
-# Combined Pulse Report — 2026-03-13 23:06
+# Combined Pulse Report — 2026-03-14 00:05
 
 - run_mode: hourly
 
 ---
 ## check_oauth_health
 
-  "checked_at": "2026-03-14T03:06:05.446930+00:00",
+  "checked_at": "2026-03-14T04:05:00.908839+00:00",
   "alerts": [
     {
       "provider": "google-antigravity",
       "source": "token_expiry",
       "action": "re-auth required",
-      "detail": "EXPIRED 14d ago"
+      "detail": "EXPIRED 20d ago"
     },
     {
       "provider": "google-gemini-cli",
       "source": "token_expiry",
       "action": "re-auth required",
-      "detail": "EXPIRED 14d ago"
+      "detail": "EXPIRED 20d ago"
     }
   ]
 }
@@ -27,11 +27,11 @@
 ## Disk
 ✅ Root disk at 6%
 ## Memory
-Free pages: 245971
-Memory delta vs last run: 38363 pages
+Free pages: 224523
+Memory delta vs last run: -21448 pages
 ## Git
-Total uncommitted: 294 (agent-owned: 3)
-ℹ️  294 total changes (mostly non-agent files, likely Mike's WIP)
+Total uncommitted: 295 (agent-owned: 4)
+ℹ️  295 total changes (mostly non-agent files, likely Mike's WIP)
 ## EDrive
 ✅ EDrive mounted
 ## Railway
@@ -54,21 +54,21 @@ Total uncommitted: 294 (agent-owned: 3)
 - model_autofixes_applied: 0
 - oauth_failover_model_autofixes_applied: 0
 - delivery_target_autofixes_applied: 0
-- avg_last_duration_ms: 87603
+- avg_last_duration_ms: 82064
 - p95_last_duration_ms: 309799
 - slow_jobs_over_60s: 13
 - max_slow_job_ms: 583436
 ## Slow Job Breakdown (>60s, top 10)
 - 583s  rareagent.work Content Refresh (Every 3 Days)
 - 309s  PM Review — BuildBid (Weekly Monday 10 AM)
-- 245s  Rosie Hourly Self-Improvement
 - 243s  Tier2 Weekly Live LLM Tests
 - 235s  Model Leaderboard Updater (Weekly)
 - 215s  Customer Feedback Cycle — All Projects (Wed 2 PM)
 - 200s  health:morning-pipeline
 - 115s  AgenticEdge Weekly Digest
+- 113s  Macklemore Hourly Self-Improvement
 - 99s  BB Review Day 3 — UX/Design Review (Wednesday)
-- 95s  Macklemore Hourly Self-Improvement
+- 91s  BuildBid Daily Pressure Test
 - log_window_minutes: 180
 - gateway_embeddings_quota_errors(window): 0
 - gateway_embedded_api_rate_limit(window): 0
@@ -93,10 +93,10 @@ Total uncommitted: 294 (agent-owned: 3)
 
 ## Endpoint
 - Base: https://api-production-86f5.up.railway.app/api/v1/memu
-✅ Health endpoint OK (http=200, latency=130ms)
-- Latency samples(ms): 139 137 129 130 128
-- p95 latency(ms): 139
-✅ memU latency within target (<250ms median+p95): median=130ms, p95=139ms
+✅ Health endpoint OK (http=200, latency=132ms)
+- Latency samples(ms): 129 146 132 134 128
+- p95 latency(ms): 146
+✅ memU latency within target (<250ms median+p95): median=132ms, p95=146ms
 ## Auth Contract
 ✅ Search endpoint enforces auth (http=401)
 ✅ Search-text endpoint enforces auth (http=401)
