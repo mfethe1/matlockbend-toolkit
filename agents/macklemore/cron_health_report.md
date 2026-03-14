@@ -1,4 +1,4 @@
-# Cron Health Check — 2026-03-14 01:05
+# Cron Health Check — 2026-03-14 02:05
 
 ## Summary
 - parser_mode: jobs.json
@@ -9,9 +9,9 @@
 - model_autofixes_applied: 0
 - oauth_failover_model_autofixes_applied: 0
 - delivery_target_autofixes_applied: 0
-- avg_last_duration_ms: 81561
+- avg_last_duration_ms: 85991
 - p95_last_duration_ms: 309799
-- slow_jobs_over_60s: 12
+- slow_jobs_over_60s: 14
 - max_slow_job_ms: 583436
 ## Slow Job Breakdown (>60s, top 10)
 - 583s  rareagent.work Content Refresh (Every 3 Days)
@@ -20,10 +20,10 @@
 - 235s  Model Leaderboard Updater (Weekly)
 - 215s  Customer Feedback Cycle — All Projects (Wed 2 PM)
 - 200s  health:morning-pipeline
+- 145s  Macklemore Hourly Self-Improvement
+- 116s  Rosie Hourly Self-Improvement
 - 115s  AgenticEdge Weekly Digest
-- 113s  Macklemore Hourly Self-Improvement
 - 99s  BB Review Day 3 — UX/Design Review (Wednesday)
-- 91s  BuildBid Daily Pressure Test
 - log_window_minutes: 180
 - gateway_embeddings_quota_errors(window): 0
 - gateway_embedded_api_rate_limit(window): 0

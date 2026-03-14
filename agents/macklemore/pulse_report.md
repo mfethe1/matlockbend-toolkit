@@ -1,11 +1,10 @@
-# Pulse Check — 2026-03-14 01:04
+# Pulse Check — 2026-03-14 02:05
 
 ## Disk
 ✅ Root disk at 6%
 ## Memory
-Free pages: 48087
-Memory delta vs last run: -176436 pages
-ℹ️  Memory reclaimed by OS since last run (delta: -176436 pages, free: 48087 — OK)
+Free pages: 252695
+Memory delta vs last run: 204608 pages
 ## Git
 Total uncommitted: 294 (agent-owned: 3)
 ℹ️  294 total changes (mostly non-agent files, likely Mike's WIP)
