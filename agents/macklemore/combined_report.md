@@ -1,23 +1,23 @@
-# Combined Pulse Report — 2026-03-14 03:05
+# Combined Pulse Report — 2026-03-14 04:05
 
 - run_mode: hourly
 
 ---
 ## check_oauth_health
 
-  "checked_at": "2026-03-14T07:05:33.305128+00:00",
+  "checked_at": "2026-03-14T08:05:44.183367+00:00",
   "alerts": [
     {
       "provider": "google-antigravity",
       "source": "token_expiry",
       "action": "re-auth required",
-      "detail": "EXPIRED 15d ago"
+      "detail": "EXPIRED 20d ago"
     },
     {
       "provider": "google-gemini-cli",
       "source": "token_expiry",
       "action": "re-auth required",
-      "detail": "EXPIRED 15d ago"
+      "detail": "EXPIRED 20d ago"
     }
   ]
 }
@@ -27,9 +27,8 @@
 ## Disk
 ✅ Root disk at 6%
 ## Memory
-Free pages: 133102
-Memory delta vs last run: -119593 pages
-ℹ️  Memory reclaimed by OS since last run (delta: -119593 pages, free: 133102 — OK)
+Free pages: 74506
+Memory delta vs last run: -58596 pages
 ## Git
 Total uncommitted: 296 (agent-owned: 3)
 ℹ️  296 total changes (mostly non-agent files, likely Mike's WIP)
@@ -55,18 +54,18 @@ Total uncommitted: 296 (agent-owned: 3)
 - model_autofixes_applied: 0
 - oauth_failover_model_autofixes_applied: 0
 - delivery_target_autofixes_applied: 0
-- avg_last_duration_ms: 87518
+- avg_last_duration_ms: 85028
 - p95_last_duration_ms: 309799
-- slow_jobs_over_60s: 13
+- slow_jobs_over_60s: 14
 - max_slow_job_ms: 583436
 ## Slow Job Breakdown (>60s, top 10)
 - 583s  rareagent.work Content Refresh (Every 3 Days)
 - 309s  PM Review — BuildBid (Weekly Monday 10 AM)
 - 243s  Tier2 Weekly Live LLM Tests
-- 240s  Winnie Hourly Self-Improvement
 - 235s  Model Leaderboard Updater (Weekly)
 - 215s  Customer Feedback Cycle — All Projects (Wed 2 PM)
 - 200s  health:morning-pipeline
+- 129s  Macklemore Pulse (:00)
 - 115s  AgenticEdge Weekly Digest
 - 99s  BB Review Day 3 — UX/Design Review (Wednesday)
 - 91s  BuildBid Daily Pressure Test
@@ -95,9 +94,9 @@ Total uncommitted: 296 (agent-owned: 3)
 ## Endpoint
 - Base: https://api-production-86f5.up.railway.app/api/v1/memu
 ✅ Health endpoint OK (http=200, latency=125ms)
-- Latency samples(ms): 133 116 129 125 125
-- p95 latency(ms): 133
-✅ memU latency within target (<250ms median+p95): median=125ms, p95=133ms
+- Latency samples(ms): 121 120 137 149 125
+- p95 latency(ms): 149
+✅ memU latency within target (<250ms median+p95): median=125ms, p95=149ms
 ## Auth Contract
 ✅ Search endpoint enforces auth (http=401)
 ✅ Search-text endpoint enforces auth (http=401)
