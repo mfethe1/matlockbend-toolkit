@@ -1,11 +1,11 @@
-# Combined Pulse Report — 2026-03-14 07:05
+# Combined Pulse Report — 2026-03-14 08:05
 
 - run_mode: hourly
 
 ---
 ## check_oauth_health
 
-  "checked_at": "2026-03-14T11:05:23.452087+00:00",
+  "checked_at": "2026-03-14T12:05:18.473822+00:00",
   "alerts": [
     {
       "provider": "google-antigravity",
@@ -27,11 +27,11 @@
 ## Disk
 ✅ Root disk at 6%
 ## Memory
-Free pages: 116916
-Memory delta vs last run: 46550 pages
+Free pages: 110957
+Memory delta vs last run: -5959 pages
 ## Git
-Total uncommitted: 299 (agent-owned: 3)
-ℹ️  299 total changes (mostly non-agent files, likely Mike's WIP)
+Total uncommitted: 301 (agent-owned: 3)
+ℹ️  301 total changes (mostly non-agent files, likely Mike's WIP)
 ## EDrive
 ✅ EDrive mounted
 ## Railway
@@ -54,7 +54,7 @@ Total uncommitted: 299 (agent-owned: 3)
 - model_autofixes_applied: 0
 - oauth_failover_model_autofixes_applied: 0
 - delivery_target_autofixes_applied: 0
-- avg_last_duration_ms: 82717
+- avg_last_duration_ms: 84056
 - p95_last_duration_ms: 309799
 - slow_jobs_over_60s: 13
 - max_slow_job_ms: 583436
@@ -64,11 +64,11 @@ Total uncommitted: 299 (agent-owned: 3)
 - 243s  Tier2 Weekly Live LLM Tests
 - 235s  Model Leaderboard Updater (Weekly)
 - 215s  Customer Feedback Cycle — All Projects (Wed 2 PM)
-- 200s  Rosie Hourly Self-Improvement
+- 207s  Rosie Hourly Self-Improvement
+- 134s  BuildBid Daily Pressure Test
 - 115s  AgenticEdge Weekly Digest
+- 108s  Macklemore Hourly Self-Improvement
 - 99s  BB Review Day 3 — UX/Design Review (Wednesday)
-- 96s  Macklemore Hourly Self-Improvement
-- 91s  BuildBid Daily Pressure Test
 - log_window_minutes: 180
 - gateway_embeddings_quota_errors(window): 0
 - gateway_embedded_api_rate_limit(window): 0
@@ -93,10 +93,10 @@ Total uncommitted: 299 (agent-owned: 3)
 
 ## Endpoint
 - Base: https://api-production-86f5.up.railway.app/api/v1/memu
-✅ Health endpoint OK (http=200, latency=129ms)
-- Latency samples(ms): 124 133 125 129 134
-- p95 latency(ms): 134
-✅ memU latency within target (<250ms median+p95): median=129ms, p95=134ms
+✅ Health endpoint OK (http=200, latency=122ms)
+- Latency samples(ms): 121 139 121 122 125
+- p95 latency(ms): 139
+✅ memU latency within target (<250ms median+p95): median=122ms, p95=139ms
 ## Auth Contract
 ✅ Search endpoint enforces auth (http=401)
 ✅ Search-text endpoint enforces auth (http=401)
