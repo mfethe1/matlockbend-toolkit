@@ -6,7 +6,7 @@
     "ERROR": 21
   },
   "delivery_rate": 0.8757,
-  "reply_rate": 0.0,
+  "reply_rate": 0.037037037037037035,
   "bounce_rate": 0.0,
   "send_recency_hours": 3.9,
   "followup_pressure_index": 0.0,
@@ -19,7 +19,14 @@
   "followup_overdue_hours_p90": 0.0,
   "followup_overdue_hours_max": 0.0,
   "followup_queue": [],
-  "reply_count": 0,
-  "reply_emails": [],
-  "reply_checked_at": "2026-03-14T09:32:29.706397+00:00"
+  "reply_count": 1,
+  "reply_emails": [
+    "cprime.com"
+  ],
+  "reply_checked_at": "2026-03-14T10:32:58.824165+00:00",
+  "bounce_count_inbox": 29,
+  "reply_domains": [
+    "cprime.com"
+  ],
+  "reply_match_method": "domain"
 }

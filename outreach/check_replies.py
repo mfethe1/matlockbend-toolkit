@@ -24,7 +24,7 @@ def get_inbox_senders():
     """Pull last 200 inbox envelopes from protelynx via himalaya."""
     result = subprocess.run(
         ["himalaya", "envelope", "list", "-a", "protelynx", "-f", "INBOX",
-         "-o", "json", "-s", "200"],
+         "-o", "json", "-s", "500"],
         capture_output=True, text=True, timeout=30
     )
     if result.returncode != 0 or not result.stdout.strip():
@@ -51,8 +51,12 @@ def main():
     sent = get_sent_emails()
     inbox = get_inbox_senders()
     
-    # Find overlap: anyone who replied is in both sets
-    replied = sent & inbox
+    # Find overlap by DOMAIN (catches replies from different addresses at same company)
+    sent_domains = {addr.split("@")[1] for addr in sent if "@" in addr}
+    inbox_domains = {addr.split("@")[1] for addr in inbox if "@" in addr
+                     and "mailer-daemon" not in addr and "postmaster" not in addr}
+    replied_domains = sent_domains & inbox_domains
+    replied = replied_domains  # use domains for reply tracking
     reply_count = len(replied)
     total_sent = len(sent)
     reply_rate = reply_count / total_sent if total_sent > 0 else 0.0
