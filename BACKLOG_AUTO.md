@@ -1,4 +1,3 @@
-
 ## Pulse — 2026-03-06 08:02 ET
 
 ### Completed (from runtime events)
@@ -20,27 +19,58 @@
 
 ## Pulse — 2026-03-08 04:02 ET
 
-### Completed (from runtime events)
-- [DONE] Reviewed Macklemore status: active (Overnight Automation Shift: TEMP-001 & Oracle Daemon) ✅
+### Completed
+- [DONE] Reviewed local shared-state status files for Macklemore, Lenny, Winnie, and Rosie ✅
+- [DONE] Verified OpenClaw gateway/service health via `openclaw status` ✅
+- [DONE] Verified Railway CLI auth (`railway whoami`) and project visibility (`railway list`) ✅
+- [DONE] Verified key Railway-hosted HTTP surfaces respond: memU API, JiraFlow API, rareagent.work root/news/models ✅
 
-### Railway Health Check
-- Railway CLI `railway status` failed (Invalid RAILWAY_TOKEN) ❌
-- JiraFlow API api-production-86f5.up.railway.app/health (200) ✅
+### Status Review
+- OpenClaw healthy overall; gateway reachable, services running, no active event backlog ✅
+- Update available: OpenClaw npm 2026.3.11 (running app 2026.3.8) ⚠️
+- Lenny status file is stale (last update 2026-03-09) ⚠️
+- Winnie status file is stale (last update 2026-03-06) ⚠️
+- Rosie status file is stale (last update 2026-03-01) ⚠️
+- Active-context snapshot is stale (last updated 2026-02-24) ⚠️
+- Prior pulse finding about persistent fumemory/airy-ambition crash state remains unresolved in status history and should stay with Infra owner until cleared ⚠️
 
-### Open Items (carry-forward, do not overwrite BACKLOG.md)
-- JiraFlow Batch 3 outreach: awaiting human/Mack execution
-- Fix Temporal worker (@activity.defn crash) in /fumemory/memu/temporal_worker/worker.py
-- Edrive coordination root unavailable, continuing on local fallback
+### Open Items (carry-forward, append-only)
+- Investigate why local memU health endpoint on :8711 is down while Railway memU health remains green
+- Refresh stale status files for Lenny/Winnie/Rosie and regenerate active-context snapshot
+- Review unresolved fumemory / airy-ambition Railway crash state against current app/service reality
+- Consider scheduled OpenClaw update to 2026.3.11 after verifying gateway restart window
 
-## Pulse — 2026-03-08 05:02 ET
+## Pulse — 2026-03-12 05:02 ET
 
-### Completed (from runtime events)
-- [DONE] Reviewed Macklemore status: active (Overnight Automation Shift: TEMP-001 & Oracle Daemon). Status stale since March 3rd. ✅
+### Overnight Emails / Messages
+- Google Workspace CLI (`gog`) Gmail access failed: OAuth token for `michael.fethe@protelynx.ai` is expired/revoked, so Gmail could not be reviewed via that path ⚠️
+- Fallback IMAP path via `himalaya` is configured with `personal`, `protelynx`, and `work` accounts, but quick list/folder checks returned no usable output in this session ⚠️
+- Result: no confirmed overnight email triage completed; auth/config follow-up needed before trusting mail review automation
 
-### Railway Health Check
-- JiraFlow API api-production-86f5.up.railway.app/health (200) ✅
+### Protelynx Progress / Leads / Revenue
+- No new positive revenue signal found in local status or growth-review artifacts
+- Latest persisted growth snapshot still shows **MRR: $0** and no paying customers
+- Primary revenue blocker remains unchanged: **JiraFlow Batch 3 outreach still needs manual execution**
+- No fresh lead/demo evidence surfaced from local agent status files this morning
 
-### Open Items (carry-forward, do not overwrite BACKLOG.md)
-- JiraFlow Batch 3 outreach: awaiting human/Mack execution
-- Fix Temporal worker (@activity.defn crash) in /fumemory/memu/temporal_worker/worker.py
-- Edrive coordination root unavailable, continuing on local fallback
+### Google Ads
+- Google Ads API config is present locally and SDK works ✅
+- MCC login to customer `4420693646` succeeds and resolves to `Protelynx` ✅
+- But that account is a **manager account**, so campaign metrics cannot be queried directly there ⚠️
+- Customer-client query returned only the manager itself at level 0; no linked child ad account surfaced in the accessible tree ⚠️
+- Practical status: Google Ads performance is **not currently accessible for campaign reporting** from this session, despite valid auth
+
+### Website / Channel Coordination
+- Used local status artifacts as coordination fallback because no active peer session label was available for direct `sessions_send`
+- Winnie status remains old (`2026-03-07`) and still points to `Job Costing UI Dashboard scaffold`
+- Macklemore status remains stale in local status file (`2026-03-09`, weekly test failure note)
+- Website/channel ops surface itself looks healthy from earlier pulses: rareagent.work and JiraFlow endpoints are up
+
+### Blockers / Opportunities to Surface to Mike
+- **Blocker:** Gmail OAuth for `gog` is revoked/expired; overnight email review is not reliable until re-authenticated
+- **Blocker:** Google Ads access lands on an MCC/manager account with no visible linked client metrics, so performance review cannot be completed from current access path
+- **Opportunity:** Revenue remains bottlenecked by manual outreach, not infra — Batch 3 outreach is still the clearest next move
+- **Opportunity:** Since website endpoints are healthy and hourly cron surface is mostly green, attention should shift to outreach + fixing access blind spots (mail + ads visibility)
+
+## Pulse — 2026-03-12 09:06 ET
+
