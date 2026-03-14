@@ -1,4 +1,4 @@
-# Cron Health Check — 2026-03-14 04:05
+# Cron Health Check — 2026-03-14 05:05
 
 ## Summary
 - parser_mode: jobs.json
@@ -9,7 +9,7 @@
 - model_autofixes_applied: 0
 - oauth_failover_model_autofixes_applied: 0
 - delivery_target_autofixes_applied: 0
-- avg_last_duration_ms: 85028
+- avg_last_duration_ms: 85100
 - p95_last_duration_ms: 309799
 - slow_jobs_over_60s: 14
 - max_slow_job_ms: 583436
@@ -20,7 +20,7 @@
 - 235s  Model Leaderboard Updater (Weekly)
 - 215s  Customer Feedback Cycle — All Projects (Wed 2 PM)
 - 200s  health:morning-pipeline
-- 129s  Macklemore Pulse (:00)
+- 143s  Macklemore Hourly Self-Improvement
 - 115s  AgenticEdge Weekly Digest
 - 99s  BB Review Day 3 — UX/Design Review (Wednesday)
 - 91s  BuildBid Daily Pressure Test
