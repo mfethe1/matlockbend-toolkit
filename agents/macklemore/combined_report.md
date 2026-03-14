@@ -1,11 +1,11 @@
-# Combined Pulse Report — 2026-03-13 22:05
+# Combined Pulse Report — 2026-03-13 23:06
 
 - run_mode: hourly
 
 ---
 ## check_oauth_health
 
-  "checked_at": "2026-03-14T02:05:24.668239+00:00",
+  "checked_at": "2026-03-14T03:06:05.446930+00:00",
   "alerts": [
     {
       "provider": "google-antigravity",
@@ -27,11 +27,11 @@
 ## Disk
 ✅ Root disk at 6%
 ## Memory
-Free pages: 207608
-Memory delta vs last run: 117027 pages
+Free pages: 245971
+Memory delta vs last run: 38363 pages
 ## Git
-Total uncommitted: 293 (agent-owned: 3)
-ℹ️  293 total changes (mostly non-agent files, likely Mike's WIP)
+Total uncommitted: 294 (agent-owned: 3)
+ℹ️  294 total changes (mostly non-agent files, likely Mike's WIP)
 ## EDrive
 ✅ EDrive mounted
 ## Railway
@@ -54,18 +54,18 @@ Total uncommitted: 293 (agent-owned: 3)
 - model_autofixes_applied: 0
 - oauth_failover_model_autofixes_applied: 0
 - delivery_target_autofixes_applied: 0
-- avg_last_duration_ms: 84913
+- avg_last_duration_ms: 87603
 - p95_last_duration_ms: 309799
 - slow_jobs_over_60s: 13
 - max_slow_job_ms: 583436
 ## Slow Job Breakdown (>60s, top 10)
 - 583s  rareagent.work Content Refresh (Every 3 Days)
 - 309s  PM Review — BuildBid (Weekly Monday 10 AM)
+- 245s  Rosie Hourly Self-Improvement
 - 243s  Tier2 Weekly Live LLM Tests
 - 235s  Model Leaderboard Updater (Weekly)
 - 215s  Customer Feedback Cycle — All Projects (Wed 2 PM)
 - 200s  health:morning-pipeline
-- 131s  Rosie Hourly Self-Improvement
 - 115s  AgenticEdge Weekly Digest
 - 99s  BB Review Day 3 — UX/Design Review (Wednesday)
 - 95s  Macklemore Hourly Self-Improvement
@@ -93,10 +93,10 @@ Total uncommitted: 293 (agent-owned: 3)
 
 ## Endpoint
 - Base: https://api-production-86f5.up.railway.app/api/v1/memu
-✅ Health endpoint OK (http=200, latency=140ms)
-- Latency samples(ms): 143 140 176 133 137
-- p95 latency(ms): 176
-✅ memU latency within target (<250ms median+p95): median=140ms, p95=176ms
+✅ Health endpoint OK (http=200, latency=130ms)
+- Latency samples(ms): 139 137 129 130 128
+- p95 latency(ms): 139
+✅ memU latency within target (<250ms median+p95): median=130ms, p95=139ms
 ## Auth Contract
 ✅ Search endpoint enforces auth (http=401)
 ✅ Search-text endpoint enforces auth (http=401)
