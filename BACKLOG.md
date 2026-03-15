@@ -13,9 +13,94 @@
 - [x] QBO Architecture Spec (Mack)
 - [x] AI Auto-Reconciliation script prototype (Lenny)
 - [x] QBO OAuth + Webhook route scaffolding (Mack)
-- [ ] Job Costing UI Dashboard scaffold (Winnie) - *In Progress*
+- [x] Job Costing UI Dashboard scaffold (Winnie) - *Done*
 - [ ] Connect QBO OAuth to real App Keys — needs QBO_CLIENT_ID+SECRET from Intuit dev portal (Edrive down)
 - [x] Implement AI Auto-Reconciliation into the Webhook listener — PR: macklemore/qbo-webhook-scaffold
+
+## 🎯 PROJECT MANAGER PIPELINE — BuildBid Finish-Up Sequence (Created 2026-03-08 16:15 ET)
+**Program Owner:** Lenny (QA PM Orchestration)
+**Execution Mode:** parallel subagents + NATS updates + evidence-gated merges
+
+### Phase A (P0): Subcontractor Outreach Productionization
+- [ ] A1: Wire estimate page invite action into active flow (remove disconnected local-only path)
+- [ ] A2: Persist outreach to server DB (replace localStorage placeholder)
+- [ ] A3: Add outreach status history timeline + query endpoints
+- [ ] A4: Replace "Sub-Contractor ITB Management" Coming Soon with live panel
+
+### Phase B (P0): HITL Agent Control
+- [ ] B1: Add proposal envelope for estimate mutations (no direct write)
+- [ ] B2: Add approve/reject UX + API gates
+- [ ] B3: Execute only approved actions with full audit log
+
+### Phase C (P1): New Product Requirements
+- [ ] C1: Customer page supporting multiple jobs per contractor
+- [ ] C2: QuickBooks invoice + bill sync and outbound invoice send path
+- [ ] C3: Pricing mode engine (per man-hour / per square-foot)
+- [ ] C4: Sequential dependency job graph (predecessor/successor)
+- [ ] C5: Competitive matrix vs SynkedUp / SimplyWise / JobTread
+
+### Subagent Dispatch Plan
+- **DEV-1 (feature-dev-developer):** Phase A wiring + server persistence
+- **DEV-2 (feature-dev-developer):** Phase B HITL approval gates
+- **DEV-3 (feature-dev-developer):** Phase C2 QBO invoice/bill path scaffold
+- **ANALYST-1 (feature-dev-planner):** Phase C5 competitive matrix + recommendations
+- **QA-1 (feature-dev-tester):** test plan + regression verification for A/B slices
+
+
+
+## 🧭 CAB ALIGNMENT — 2026-03-11 EXECUTION ORDER (Additive)
+**Context:** This section reorders near-term BuildBid execution according to CAB risk posture **without deleting historical backlog context below**.
+**Operating rule:** trust boundary + workflow completeness + revision traceability before expansion.
+
+### Ordered Wave Priorities
+1. **Wave 0 (P0): Security + release control hardening**
+   - Reconfirm subcontractor/share-token/auth boundary enforcement
+   - Enforce HITL proposal/approval path for estimate mutations
+   - Define blocking release gate criteria for CAB sign-off
+2. **Wave 1 (P0): Subcontractor workflow closure**
+   - A1: Wire estimate page invite action into active flow
+   - A2: Persist outreach to server DB
+   - A3: Add outreach status history timeline + query endpoints
+   - A4: Replace “Sub-Contractor ITB Management” Coming Soon with live panel
+3. **Wave 2 (P0): Packet versioning + revision auditability**
+   - Add stable packet version IDs
+   - Capture revision reason / actor / timestamp
+   - Build packet issue ledger for recipient traceability
+4. **Wave 2B (P0): Revision diff + traceability surfaces**
+   - Diff current vs prior packet/scope version
+   - Produce scoped delta visibility for impacted downstream parties
+5. **Wave 3 (P1): Connector loop closure**
+   - Promote connectors based on health, sync logging, and reconciliation evidence
+   - Prioritize QBO/Outlook/Procore loop closure over connector surface-area expansion
+6. **Wave 4 (Release Gate): QA + launch evidence**
+   - Security regression gate
+   - Subcontractor end-to-end workflow gate
+   - Packet integrity / revision traceability gate
+   - Connector loop-closure gate
+   - Manual operator smoke evidence
+
+### CAB-Driven Top Priority Reorder
+- **Move up / treat as immediate:**
+  - Phase A (Subcontractor Outreach Productionization)
+  - Phase B (HITL Agent Control)
+  - packet versioning / audit / revision traceability work
+  - connector loop-closure verification
+  - QA release-gate formalization
+- **Hold behind CAB foundations:**
+  - New product expansion items that do not close trust, workflow, or audit gaps first
+  - Additional connector breadth before current connectors prove loop closure
+
+### CAB Release Gates (must all pass before broad rollout)
+- **Gate A:** security / scope control
+- **Gate B:** subcontractor workflow completion
+- **Gate C:** packet integrity + revision auditability
+- **Gate D:** connector loop closure
+- **Gate E:** QA evidence + operator smoke
+
+**Artifacts:**
+- `docs/cab-execution-roadmap-2026-03-11.md`
+- `docs/swarm-prompts/cab-wave-prompts.md`
+
 
 ## 🗳️ PENDING CONSENSUS: Stage-Specific Model Routing (P1)
 **Status:** Voting Open | **Deadline:** 2026-03-07 19:00 EST
@@ -139,6 +224,26 @@
 - Owner: Macklemore
 - Blocked: email provider setup needed
 
+### BB-P0-2026-03-08: Multi-Job Customer Page (Contractor CRM)
+- Owner: Winnie + Macklemore
+- Scope: customer profile with all linked jobs, statuses, totals, and job-level drilldown.
+
+### BB-P0-2026-03-08: QuickBooks Invoice + Bill Sync (Outbound Invoicing)
+- Owner: Macklemore
+- Scope: create/send invoices and vendor bills in QBO from BuildBid job/estimate context.
+
+### BB-P1-2026-03-08: Pricing Mode Engine (Per Man-Hour / Per Sq Ft)
+- Owner: Rosie + Lenny
+- Scope: configurable unit pricing models with estimator-side switching and audit trail.
+
+### BB-P1-2026-03-08: Sequential Dependency Scheduler
+- Owner: Rosie
+- Scope: define predecessor/successor tasks and enforce dependency order in execution plans.
+
+### BB-P1-2026-03-08: Competitive Teardown Refresh (SynkedUp, SimplyWise, JobTread)
+- Owner: Rosie + Winnie + Lenny
+- Scope: feature gap matrix + pricing/positioning comparison + must-ship recommendations.
+
 ### ANALYTICS-001: Contractor Analytics Dashboard 🔄 IN PROGRESS
 - Owner: Macklemore (subagent dispatched 22:36 ET)
 - Agent: 73cb3d49
@@ -159,3 +264,26 @@
 ## MARKETING RESTRICTIONS (Added 2026-03-06)
 - **STOPPED**: All outreach and social posting for Jiraflow and Content Flow.
 - **NEW DIRECTIVE**: We are now pushing issuesflow.ai. Do not post or market anything we do not have an actively working build for.
+
+### Tier2 Weekly Live LLM Tests - Import Error (2026-03-09)
+**Status:** DONE
+**Assignee:** macklemore
+**Task:**
+The weekly `pnpm run test:live` cron test failed due to a missing import module in `openclaw-source`.
+**Error details:** `Cannot find module '../architecture/router/index.js'` in `src/auto-reply/reply/commands-system-prompt.ts`.
+**Remediation:** Fixed the import path to `../../gateway/architecture/router/index.js`.
+
+### Tier2 Weekly Live LLM Tests - Gateway Pairing Required (2026-03-12)
+**Status:** BACKLOG
+**Assignee:** unassigned
+**Task:**
+The weekly `pnpm run test:live` cron now gets past the broken import, but still fails in the gateway live profile test because the gateway client is not paired.
+**Error details:** `Error: pairing required` in `src/gateway/client.ts:397:26` during `src/gateway/gateway-models.profiles.live.test.ts`.
+**Remediation options:**
+- Restore/pair the gateway used by the test on this host.
+- Or add a pairing precheck / graceful skip so cron only fails on product regressions, not missing local gateway state.
+
+**Remediation Steps:**
+1. Check `src/auto-reply/reply/commands-system-prompt.ts` line 9.
+2. Verify if `../architecture/router/index.js` exists or was renamed/moved.
+3. Update the import path and ensure all 3 failed live suites pass.
