@@ -83,27 +83,67 @@ echo "  Rate limit fallbacks: ${RATE_LIMIT_COUNT}"
 echo "  By provider: ${TOP_ERRORS:-none}"
 echo "  Cutoff: ${CUTOFF} UTC"
 
-# Load prior alert state to avoid repeat alerts
-LAST_ALERTED=0
-if [[ -f "$STATE_FILE" ]]; then
-  LAST_ALERTED=$(python3 -c "import json; d=json.load(open('$STATE_FILE')); print(d.get('last_alerted_count',0))" 2>/dev/null || echo 0)
-fi
+# Load prior alert state to avoid repeat alerts (4hr cooldown + 2x count threshold)
+ALERT_COOLDOWN_HOURS=4
+SHOULD_ALERT=$(python3 - <<PYEOF
+import json, os, sys
+from datetime import datetime, timezone, timedelta
+
+state_file = "$STATE_FILE"
+error_count = int("$ERROR_COUNT")
+threshold = int("$ALERT_THRESHOLD")
+cooldown_hours = $ALERT_COOLDOWN_HOURS
+
+if error_count <= threshold:
+    print("below_threshold")
+    sys.exit(0)
+
+state = {}
+if os.path.exists(state_file):
+    try:
+        with open(state_file) as f:
+            state = json.load(f)
+    except Exception:
+        pass
+
+last_alerted_count = state.get("last_alerted_count", 0)
+last_alerted_ts = state.get("last_alerted_ts", "")
+
+# Check cooldown window
+in_cooldown = False
+if last_alerted_ts:
+    try:
+        last_ts = datetime.fromisoformat(last_alerted_ts)
+        age = datetime.now(timezone.utc) - last_ts
+        if age < timedelta(hours=cooldown_hours):
+            in_cooldown = True
+    except Exception:
+        pass
+
+# Alert if: not in cooldown, OR count has doubled since last alert
+if not in_cooldown or (last_alerted_count > 0 and error_count >= last_alerted_count * 2):
+    print("alert")
+else:
+    print(f"suppressed (cooldown: {int(age.total_seconds()/3600)}h ago, count: {last_alerted_count}→{error_count})")
+PYEOF
+)
 
 if [[ "$ERROR_COUNT" -gt "$ALERT_THRESHOLD" ]]; then
   echo "  ⚠️  ABOVE THRESHOLD"
-  if [[ "$ALERT" == "true" ]] && [[ "$ERROR_COUNT" -gt "$LAST_ALERTED" ]]; then
+  if [[ "$ALERT" == "true" ]] && [[ "$SHOULD_ALERT" == "alert" ]]; then
     ALERT_MSG="🚨 LLM Error Spike: ${ERROR_COUNT} errors in last ${WINDOW_MINUTES}m (threshold: ${ALERT_THRESHOLD}). Models: ${TOP_ERRORS:-unknown}. Check gateway.err.log."
     echo "  Sending alert: $ALERT_MSG"
-    # Actually send via openclaw message tool
     openclaw message send --channel telegram --target "7991290678" --message "$ALERT_MSG" 2>/dev/null || \
       echo "  ⚠️  Alert send failed (openclaw message unavailable)"
-    # Save state
-    python3 -c "import json; json.dump({'last_alerted_count': ${ERROR_COUNT}, 'cutoff': '${CUTOFF}'}, open('$STATE_FILE','w'))"
+    # Save state with timestamp
+    NOW_ISO=$(python3 -c "from datetime import datetime,timezone; print(datetime.now(timezone.utc).isoformat())")
+    python3 -c "import json; json.dump({'last_alerted_count': ${ERROR_COUNT}, 'last_alerted_ts': '${NOW_ISO}', 'cutoff': '${CUTOFF}'}, open('$STATE_FILE','w'))"
+  else
+    echo "  Alert: ${SHOULD_ALERT}"
   fi
 else
   echo "  ✅ Within normal range"
-  # Reset state if below threshold
-  python3 -c "import json; json.dump({'last_alerted_count': 0, 'cutoff': '${CUTOFF}'}, open('$STATE_FILE','w'))" 2>/dev/null || true
+  python3 -c "import json; json.dump({'last_alerted_count': 0, 'last_alerted_ts': '', 'cutoff': '${CUTOFF}'}, open('$STATE_FILE','w'))" 2>/dev/null || true
 fi
 
 exit 0
