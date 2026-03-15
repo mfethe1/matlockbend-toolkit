@@ -1,23 +1,23 @@
-# Combined Pulse Report — 2026-03-15 17:35
+# Combined Pulse Report — 2026-03-15 18:04
 
 - run_mode: hourly
 
 ---
 ## check_oauth_health
 
-  "checked_at": "2026-03-15T21:35:23.234920+00:00",
+  "checked_at": "2026-03-15T22:04:57.595065+00:00",
   "alerts": [
     {
       "provider": "google-antigravity",
       "source": "token_expiry",
       "action": "re-auth required",
-      "detail": "EXPIRED 22d ago"
+      "detail": "EXPIRED 16d ago"
     },
     {
       "provider": "google-gemini-cli",
       "source": "token_expiry",
       "action": "re-auth required",
-      "detail": "EXPIRED 22d ago"
+      "detail": "EXPIRED 16d ago"
     }
   ]
 }
@@ -27,11 +27,11 @@
 ## Disk
 ✅ Root disk at 6%
 ## Memory
-Free pages: 108768
-Memory delta vs last run: -38568 pages
+Free pages: 134906
+Memory delta vs last run: 26138 pages
 ## Git
-Total uncommitted: 220 (agent-owned: 5)
-ℹ️  220 total changes (mostly non-agent files, likely Mike's WIP)
+Total uncommitted: 218 (agent-owned: 3)
+ℹ️  218 total changes (mostly non-agent files, likely Mike's WIP)
 ## EDrive
 ✅ EDrive mounted
 ## Railway
@@ -54,7 +54,7 @@ Total uncommitted: 220 (agent-owned: 5)
 - model_autofixes_applied: 0
 - oauth_failover_model_autofixes_applied: 0
 - delivery_target_autofixes_applied: 0
-- avg_last_duration_ms: 80189
+- avg_last_duration_ms: 78374
 - p95_last_duration_ms: 309799
 - slow_jobs_over_60s: 13
 - max_slow_job_ms: 583436
@@ -65,14 +65,14 @@ Total uncommitted: 220 (agent-owned: 5)
 - 235s  Model Leaderboard Updater (Weekly)
 - 215s  Customer Feedback Cycle — All Projects (Wed 2 PM)
 - 194s  AgenticEdge Weekly Digest
-- 161s  Macklemore Hourly Self-Improvement
+- 115s  Macklemore Hourly Self-Improvement
 - 112s  Rosie Hourly Self-Improvement
 - 99s  BB Review Day 3 — UX/Design Review (Wednesday)
 - 93s  BuildBid Daily Pressure Test
 - log_window_minutes: 180
 - gateway_embeddings_quota_errors(window): 0
-- gateway_embedded_api_rate_limit(window): 45
-- gateway_embedded_api_rate_limit_unique_minutes(window): 14
+- gateway_embedded_api_rate_limit(window): 42
+- gateway_embedded_api_rate_limit_unique_minutes(window): 13
 - node_gateway_etimedout(window): 10
 - llm_profile_failover(window): 0
 - llm_failover_errors(window): 0
@@ -80,13 +80,16 @@ Total uncommitted: 220 (agent-owned: 5)
 - node_module_missing_ignore_recovered_now: false
 - gateway_delivery_recovery_budget_exceeded(window_lines): 0
 - gateway_delivery_recovery_budget_exceeded(window_unique_runs): 0
-- gateway_telegram_chat_not_found(window): 0
+- gateway_telegram_chat_not_found(window): 3
 - gateway_telegram_chat_not_found_legacy_alias(window): 0
 - platform_signal_issues: 0
-- platform_signal_warnings: 2
+- platform_signal_warnings: 3
+## Top chat_not_found targets
+- -1002361730043: 1
 🟡 Cron jobs healthy, but platform is degraded (warning-level signals)
 ## Platform Signals (Warnings)
-- ⚠️ embedded API rate-limit sustained 14 unique minutes (warn >= 10); total lines=45
+- ⚠️ telegram chat_not_found 3 times (warn >= 1)
+- ⚠️ embedded API rate-limit sustained 13 unique minutes (warn >= 10); total lines=42
 - ⚠️ node host gateway ETIMEDOUT events 10 (warn >= 10)
 
 ---
@@ -94,10 +97,10 @@ Total uncommitted: 220 (agent-owned: 5)
 
 ## Endpoint
 - Base: https://api-production-86f5.up.railway.app/api/v1/memu
-✅ Health endpoint OK (http=200, latency=157ms)
-- Latency samples(ms): 131 179 157 137 181
-- p95 latency(ms): 181
-✅ memU latency within target (<250ms median+p95): median=157ms, p95=181ms
+✅ Health endpoint OK (http=200, latency=172ms)
+- Latency samples(ms): 172 181 217 150 140
+- p95 latency(ms): 217
+✅ memU latency within target (<250ms median+p95): median=172ms, p95=217ms
 ## Auth Contract
 ✅ Search endpoint enforces auth (http=401)
 ✅ Search-text endpoint enforces auth (http=401)
@@ -108,8 +111,10 @@ Total uncommitted: 220 (agent-owned: 5)
 ---
 ## cron_retry_autofix
 
+- 🔄 Retrying job 'Weekly Strategy Optimization & Thesis Validation' (327db588-0b8c-4567-9324-809fd8998f32) due to error: ⚠️ ✉️ Message failed (timeout=600000ms)
+  ✅ Triggered successfully
 
-✅ No retryable failed jobs found.
+📊 Retry summary: attempts=1, succeeded=1, failed=0, cooldown_skips_rate_limit=0, cooldown_skips_timeout=0, max_retries_per_run=4
 
 ---
 ## delivery_queue_cleanup
