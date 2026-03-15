@@ -36,3 +36,62 @@
 2026-03-13T16:32:42Z / channel=email / recipient=info@fueled.com / status=SENT / company=unknown / type=followup
 2026-03-13T16:32:45Z / channel=email / recipient=sales@txidigital.com / status=SENT / company=unknown / type=followup
 2026-03-13T16:32:47Z / channel=email / recipient=contact@metalab.com / status=SENT / company=unknown / type=followup
+2026-03-13T18:32:29Z / channel=email / recipient=jeff.kavlick@morelandconnect.com / status=SENT / company=MorelandConnect / type=followup
+2026-03-13T18:32:32Z / channel=email / recipient=contact@markmurphy.io / status=SENT / company=MorelandConnect / type=followup
+2026-03-13T18:32:34Z / channel=email / recipient=hello@kingsmendv.com / status=SENT / company=Kingsmen Digital Ventures / type=followup
+2026-03-13T18:32:37Z / channel=email / recipient=iot@clearobject.com / status=SENT / company=ClearObject / type=followup
+2026-03-13T18:32:39Z / channel=email / recipient=solutions@appfire.com / status=SENT / company=Appfire / type=followup
+2026-03-13T18:32:41Z / channel=email / recipient=info@releaseteam.com / status=SENT / company=ReleaseTEAM / type=followup
+2026-03-13T18:32:45Z / channel=email / recipient=marketing@moserit.com / status=SENT / company=Moser Consulting / type=followup
+2026-03-13T18:32:47Z / channel=email / recipient=hello@tsh.io / status=SENT / company=The Software House / type=followup
+2026-03-13T18:32:50Z / channel=email / recipient=contact@praecipio.com / status=SENT / company=Praecipio / type=followup
+2026-03-13T18:32:53Z / channel=email / recipient=support@deviniti.com / status=SENT / company=Deviniti / type=followup
+2026-03-13T18:32:55Z / channel=email / recipient=apps@isostech.com / status=SENT / company=Isos Technology / type=followup
+2026-03-13T18:32:57Z / channel=email / recipient=contact@valiantys.com / status=SENT / company=Valiantys / type=followup
+2026-03-13T18:33:00Z / channel=email / recipient=hello@adaptavist.com / status=SENT / company=Adaptavist / type=followup
+2026-03-13T18:33:02Z / channel=email / recipient=info@catworkx.com / status=SENT / company=catworkx / type=followup
+2026-03-13T18:33:04Z / channel=email / recipient=info@empyra.com / status=SENT / company=unknown / type=followup
+2026-03-13T18:33:06Z / channel=email / recipient=hello@thoughtbot.com / status=SENT / company=unknown / type=followup
+2026-03-13T18:33:10Z / channel=email / recipient=info@fueled.com / status=SENT / company=unknown / type=followup
+2026-03-13T18:33:12Z / channel=email / recipient=sales@txidigital.com / status=SENT / company=unknown / type=followup
+2026-03-13T18:33:14Z / channel=email / recipient=contact@metalab.com / status=SENT / company=unknown / type=followup
+2026-03-13T18:33:16Z / channel=email / recipient=hello@trundl.com / status=SENT / company=Trundl, Inc. / type=followup
+2026-03-13T18:33:18Z / channel=email / recipient=info@cprime.com / status=SENT / company=Cprime / type=followup
+2026-03-13T18:33:20Z / channel=email / recipient=info@k15t.com / status=SENT / company=K15t / type=followup
+2026-03-13T18:33:24Z / channel=email / recipient=info@clearvision-cm.com / status=SENT / company=Clearvision / type=followup
+2026-03-13T18:33:26Z / channel=email / recipient=info@bigbang.agency / status=SENT / company=BigBang / type=followup
+2026-03-13T18:33:28Z / channel=email / recipient=contact@arzion.com / status=SENT / company=Arzion / type=followup
+2026-03-13T18:33:31Z / channel=email / recipient=info@communardo.de / status=SENT / company=Communardo / type=followup
+2026-03-13T18:33:34Z / channel=email / recipient=info@go2group.com / status=ERROR / company=Go2Group / type=followup
+2026-03-13T19:32:41Z / channel=email / recipient=jeff.kavlick@morelandconnect.com / status=SENT / company=MorelandConnect / type=followup
+2026-03-13T19:32:44Z / channel=email / recipient=contact@markmurphy.io / status=SENT / company=MorelandConnect / type=followup
+2026-03-13T19:32:46Z / channel=email / recipient=hello@kingsmendv.com / status=SENT / company=Kingsmen Digital Ventures / type=followup
+2026-03-13T19:32:48Z / channel=email / recipient=iot@clearobject.com / status=SENT / company=ClearObject / type=followup
+2026-03-13T19:32:51Z / channel=email / recipient=solutions@appfire.com / status=SENT / company=Appfire / type=followup
+2026-03-13T19:32:53Z / channel=email / recipient=info@releaseteam.com / status=SENT / company=ReleaseTEAM / type=followup
+2026-03-13T19:32:55Z / channel=email / recipient=marketing@moserit.com / status=SENT / company=Moser Consulting / type=followup
+2026-03-13T19:32:56Z / channel=email / recipient=hello@tsh.io / status=SENT / company=The Software House / type=followup
+2026-03-13T19:33:00Z / channel=email / recipient=contact@praecipio.com / status=SENT / company=Praecipio / type=followup
+2026-03-13T19:33:01Z / channel=email / recipient=support@deviniti.com / status=SENT / company=Deviniti / type=followup
+2026-03-13T19:33:04Z / channel=email / recipient=apps@isostech.com / status=SENT / company=Isos Technology / type=followup
+2026-03-13T19:33:06Z / channel=email / recipient=contact@valiantys.com / status=SENT / company=Valiantys / type=followup
+2026-03-13T19:33:07Z / channel=email / recipient=hello@adaptavist.com / status=SENT / company=Adaptavist / type=followup
+2026-03-13T19:33:10Z / channel=email / recipient=info@catworkx.com / status=SENT / company=catworkx / type=followup
+2026-03-13T19:33:12Z / channel=email / recipient=info@empyra.com / status=SENT / company=unknown / type=followup
+2026-03-13T19:33:14Z / channel=email / recipient=hello@thoughtbot.com / status=SENT / company=unknown / type=followup
+2026-03-13T19:33:16Z / channel=email / recipient=info@fueled.com / status=SENT / company=unknown / type=followup
+2026-03-13T19:33:18Z / channel=email / recipient=sales@txidigital.com / status=SENT / company=unknown / type=followup
+2026-03-13T19:33:20Z / channel=email / recipient=contact@metalab.com / status=SENT / company=unknown / type=followup
+2026-03-13T19:33:22Z / channel=email / recipient=hello@trundl.com / status=SENT / company=Trundl, Inc. / type=followup
+2026-03-13T19:33:24Z / channel=email / recipient=info@cprime.com / status=SENT / company=Cprime / type=followup
+2026-03-13T19:33:25Z / channel=email / recipient=info@k15t.com / status=SENT / company=K15t / type=followup
+2026-03-13T19:33:27Z / channel=email / recipient=info@clearvision-cm.com / status=SENT / company=Clearvision / type=followup
+2026-03-13T19:33:29Z / channel=email / recipient=info@bigbang.agency / status=SENT / company=BigBang / type=followup
+2026-03-13T19:33:31Z / channel=email / recipient=contact@arzion.com / status=SENT / company=Arzion / type=followup
+2026-03-13T19:33:34Z / channel=email / recipient=info@communardo.de / status=SENT / company=Communardo / type=followup
+2026-03-13T19:33:38Z / channel=email / recipient=info@go2group.com / status=SENT / company=Go2Group / type=followup
+2026-03-13T22:39:49Z / channel=email / recipient=jeff.kavlick@morelandconnect.com / status=SENT / company=MorelandConnect / type=followup
+2026-03-13T22:39:52Z / channel=email / recipient=contact@markmurphy.io / status=SENT / company=MorelandConnect / type=followup
+2026-03-13T22:39:54Z / channel=email / recipient=hello@kingsmendv.com / status=SENT / company=Kingsmen Digital Ventures / type=followup
+2026-03-13T22:39:56Z / channel=email / recipient=iot@clearobject.com / status=SENT / company=ClearObject / type=followup
+2026-03-13T22:39:58Z / channel=email / recipient=solutions@appfire.com / status=SENT / company=Appfire / type=followup

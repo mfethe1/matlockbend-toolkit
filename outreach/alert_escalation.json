@@ -1,8 +1,8 @@
 {
   "samples_considered": 6,
   "sustained_high_risk": false,
-  "sustained_backlog": true,
+  "sustained_backlog": false,
   "escalate": false,
   "reason": "No escalation trigger",
-  "active_alert_count": 3
+  "active_alert_count": 1
 }

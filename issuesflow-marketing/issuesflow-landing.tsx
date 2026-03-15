@@ -1,5 +1,72 @@
 import React from 'react';
-import { Terminal, Shield, Zap, ArrowRight } from 'lucide-react';
+import {
+  ArrowRight,
+  Bot,
+  BookOpen,
+  CheckCircle2,
+  GitBranch,
+  Gauge,
+  Layers,
+  Shield,
+  Terminal,
+  Users,
+  Zap,
+} from 'lucide-react';
+
+const pillars = [
+  {
+    title: 'Battle-tested Framework Library',
+    description:
+      'Reusable agentic playbooks with explicit guardrails, rollout strategy, rollback plans, and verification gates.',
+    icon: BookOpen,
+  },
+  {
+    title: 'Verification-First Execution',
+    description:
+      'Every workflow ships with evidence steps: tests, logs, CI checks, and quality scorecards before merge.',
+    icon: CheckCircle2,
+  },
+  {
+    title: 'Git-Native Multi-Agent Ops',
+    description:
+      'Branch-per-agent, PR-based promotion, ownership boundaries, and autonomous handoff patterns.',
+    icon: GitBranch,
+  },
+];
+
+const resources = [
+  {
+    title: 'Agent Setup Blueprints',
+    subtitle: 'Prompt templates + operating contracts',
+    audience: 'For teams starting from zero to production in <7 days',
+    icon: Layers,
+  },
+  {
+    title: 'Playbooks & Runbooks',
+    subtitle: 'Incident response, QA loops, cron reliability, release QA',
+    audience: 'For teams that want reliability, not vibes',
+    icon: Shield,
+  },
+  {
+    title: 'Human + Agent Academy',
+    subtitle: 'Guides written for both humans and autonomous agents',
+    audience: 'For anyone implementing repeatable agentic systems',
+    icon: Users,
+  },
+  {
+    title: 'Benchmark Dashboard',
+    subtitle: 'Lead indicators: cycle time, failure rate, token efficiency',
+    audience: 'For operators who want measurable improvements',
+    icon: Gauge,
+  },
+];
+
+const quickStart = [
+  'Clone a proven starter stack',
+  'Select your operating model (solo, squad, workflow orchestration)',
+  'Install guardrails (idempotency + quality gates + rollback)',
+  'Run verification and ship your first agent-backed release',
+];
 
 export default function IssuesFlowLanding() {
   return (
@@ -11,98 +78,140 @@ export default function IssuesFlowLanding() {
             IssuesFlow.ai
           </div>
           <button className="bg-white/10 hover:bg-white/20 px-4 py-2 rounded-lg text-sm font-medium transition-colors">
-            Get Early Access
+            Get Implementation Kit
           </button>
         </div>
       </nav>
 
-      <main className="max-w-7xl mx-auto px-6 pt-32 pb-24 text-center">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/10 text-indigo-300 text-sm font-medium mb-8 border border-indigo-500/20">
-          <span className="flex h-2 w-2 rounded-full bg-indigo-500 animate-pulse"></span>
-          Now shipping intelligent issue resolution
-        </div>
-        
-        <h1 className="text-5xl md:text-7xl font-extrabold tracking-tight mb-8 leading-tight">
-          Ship faster with <br className="hidden md:block"/>
-          <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 to-cyan-400">
-            AI-driven issue resolution
-          </span>
-        </h1>
-        
-        <p className="text-xl text-slate-400 mb-10 max-w-2xl mx-auto">
-          Stop digging through logs. IssuesFlow automatically detects, diagnoses, and generates pull requests for your production errors before your users even notice.
-        </p>
+      <main className="max-w-7xl mx-auto px-6 pt-28 pb-24">
+        <section className="text-center">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/10 text-indigo-300 text-sm font-medium mb-8 border border-indigo-500/20">
+            <span className="flex h-2 w-2 rounded-full bg-indigo-500 animate-pulse"></span>
+            Agentic frameworks for builders, operators, and autonomous agents
+          </div>
 
-        {/* Interactive Demo UI Pattern */}
-        <div className="relative mt-16 max-w-4xl mx-auto text-left">
-          <div className="absolute -inset-1 rounded-xl bg-gradient-to-r from-indigo-500/30 to-cyan-500/30 blur-lg"></div>
+          <h1 className="text-5xl md:text-7xl font-extrabold tracking-tight mb-8 leading-tight">
+            The operating system for
+            <br className="hidden md:block" />
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 to-cyan-400">
+              agentic execution
+            </span>
+          </h1>
+
+          <p className="text-xl text-slate-400 mb-10 max-w-3xl mx-auto">
+            Make your site the place people and agents come to deploy proven workflows, improve reliability,
+            and scale outcomes. No hype. Just frameworks, guardrails, and measurable wins.
+          </p>
+
+          <div className="flex flex-col sm:flex-row justify-center gap-4 mb-16">
+            <button className="bg-indigo-600 hover:bg-indigo-700 text-white px-8 py-4 rounded-xl font-semibold flex items-center justify-center gap-2 transition-all hover:scale-105 active:scale-95 shadow-lg shadow-indigo-500/25">
+              Start Free Trial <ArrowRight className="w-4 h-4" />
+            </button>
+            <button className="bg-slate-800 hover:bg-slate-700 text-white px-8 py-4 rounded-xl font-semibold flex items-center justify-center gap-2 transition-colors border border-slate-700">
+              <Terminal className="w-4 h-4" /> View Docs + Playbooks
+            </button>
+          </div>
+        </section>
+
+        <section className="grid md:grid-cols-3 gap-8 text-left mb-24">
+          {pillars.map((pillar) => {
+            const Icon = pillar.icon;
+            return (
+              <div key={pillar.title} className="p-6 rounded-2xl bg-white/5 border border-white/10 hover:border-indigo-500/30 transition-colors">
+                <Icon className="w-10 h-10 text-indigo-400 mb-4" />
+                <h3 className="text-xl font-bold mb-2">{pillar.title}</h3>
+                <p className="text-slate-400">{pillar.description}</p>
+              </div>
+            );
+          })}
+        </section>
+
+        <section className="relative mb-24">
+          <div className="absolute -inset-1 rounded-xl bg-gradient-to-r from-indigo-500/25 to-cyan-500/25 blur-lg"></div>
           <div className="relative bg-slate-900 border border-slate-800 rounded-xl overflow-hidden shadow-2xl flex flex-col md:flex-row">
-            
-            {/* Context/Chat Panel */}
-            <div className="md:w-1/3 bg-slate-900/50 border-r border-slate-800 p-4 flex flex-col">
-              <div className="flex items-center gap-2 mb-4 text-sm font-medium text-slate-300">
-                <Shield className="w-4 h-4 text-indigo-400" />
-                Issue #492: NullReference
+            <div className="md:w-1/3 bg-slate-900/60 border-r border-slate-800 p-5">
+              <div className="flex items-center gap-2 mb-4 text-sm font-medium text-slate-200">
+                <Bot className="w-4 h-4 text-indigo-400" />
+                Agent Workflow Preview
               </div>
-              <div className="space-y-4 flex-1">
-                <div className="bg-slate-800/50 rounded-lg p-3 text-sm border border-slate-700/50">
-                  <p className="text-slate-300">Detected crash in <code className="text-indigo-300">checkout.ts:42</code>.</p>
-                  <p className="text-slate-400 text-xs mt-1">Context: User session missing payment token.</p>
+              <div className="space-y-3 text-sm">
+                <div className="bg-slate-800/50 rounded-lg p-3 border border-slate-700/50 text-slate-300">
+                  Objective: improve onboarding conversion and reduce setup failures.
                 </div>
-                <div className="bg-indigo-500/10 rounded-lg p-3 text-sm border border-indigo-500/20">
-                  <p className="text-indigo-200">Generated fix: Added token validation and fallback redirect.</p>
-                  <button className="mt-2 text-xs bg-indigo-500 text-white px-2 py-1 rounded hover:bg-indigo-600 transition">Review Diff</button>
+                <div className="bg-indigo-500/10 rounded-lg p-3 border border-indigo-500/20 text-indigo-200">
+                  Selected playbook: "Launch in 7 Days" + "Verification-first QA".
+                </div>
+                <div className="bg-slate-800/50 rounded-lg p-3 border border-slate-700/50 text-slate-300">
+                  Outcome forecast: +22% activation, -35% setup errors.
                 </div>
               </div>
             </div>
 
-            {/* Code Diff Panel */}
-            <div className="md:w-2/3 bg-slate-950 p-4 font-mono text-sm overflow-x-auto">
+            <div className="md:w-2/3 bg-slate-950 p-5 font-mono text-sm overflow-x-auto">
               <div className="flex gap-4 mb-4 text-xs text-slate-500 border-b border-slate-800 pb-2">
-                <span>checkout.ts</span>
-                <span className="text-indigo-400">Previewing Changes</span>
+                <span>playbook.yaml</span>
+                <span className="text-indigo-400">validated</span>
               </div>
-              <div className="text-slate-400 opacity-50">39   const session = getSession(req);</div>
-              <div className="text-slate-400 opacity-50">40   const cart = await loadCart(session.id);</div>
-              <div className="bg-red-500/10 text-red-300 py-1 px-2 border-l-2 border-red-500 my-1">- 41   const token = req.body.payment.token;</div>
-              <div className="bg-green-500/10 text-green-300 py-1 px-2 border-l-2 border-green-500 my-1">+ 41   const token = req.body?.payment?.token;</div>
-              <div className="bg-green-500/10 text-green-300 py-1 px-2 border-l-2 border-green-500 my-1">+ 42   if (!token) return res.redirect('/checkout/error');</div>
-              <div className="text-slate-400 opacity-50">43   await processPayment(token, cart);</div>
+              <div className="text-slate-400">workflow: launch-agentic-foundation</div>
+              <div className="text-slate-400">mode: git-native</div>
+              <div className="bg-green-500/10 text-green-300 py-1 px-2 border-l-2 border-green-500 my-1">
+                + require evidence: tests, logs, typecheck, lint
+              </div>
+              <div className="bg-green-500/10 text-green-300 py-1 px-2 border-l-2 border-green-500 my-1">
+                + enforce branch isolation per agent
+              </div>
+              <div className="bg-green-500/10 text-green-300 py-1 px-2 border-l-2 border-green-500 my-1">
+                + auto-generate implementation checklist + owner mapping
+              </div>
+              <div className="text-slate-400">status: ready-to-run</div>
             </div>
-            
           </div>
-        </div>
-        
-        <p className="text-xl text-slate-400 max-w-2xl mx-auto mb-12">
-          Stop triaging and start shipping. IssuesFlow.ai connects directly to your repos to analyze, assign, and auto-generate PRs for your backlog.
-        </p>
-        
-        <div className="flex flex-col sm:flex-row justify-center gap-4">
-          <button className="bg-indigo-600 hover:bg-indigo-700 text-white px-8 py-4 rounded-xl font-semibold flex items-center justify-center gap-2 transition-all hover:scale-105 active:scale-95 shadow-lg shadow-indigo-500/25">
-            Start Free Trial <ArrowRight className="w-4 h-4" />
-          </button>
-          <button className="bg-slate-800 hover:bg-slate-700 text-white px-8 py-4 rounded-xl font-semibold flex items-center justify-center gap-2 transition-colors border border-slate-700">
-            <Terminal className="w-4 h-4" /> View Documentation
-          </button>
-        </div>
+        </section>
 
-        <div className="mt-32 grid md:grid-cols-3 gap-8 text-left">
-          <div className="p-6 rounded-2xl bg-white/5 border border-white/10 hover:border-indigo-500/30 transition-colors">
-            <Shield className="w-10 h-10 text-indigo-400 mb-4" />
-            <h3 className="text-xl font-bold mb-2">Automated Triage</h3>
-            <p className="text-slate-400">Issues are automatically tagged, scored, and routed to the right agent context.</p>
+        <section className="mb-24">
+          <h2 className="text-3xl md:text-4xl font-bold mb-8 text-center">What makes this a category leader</h2>
+          <div className="grid md:grid-cols-2 gap-6">
+            {resources.map((resource) => {
+              const Icon = resource.icon;
+              return (
+                <div key={resource.title} className="p-6 rounded-2xl bg-white/5 border border-white/10 hover:border-cyan-500/30 transition-colors">
+                  <Icon className="w-8 h-8 text-cyan-400 mb-3" />
+                  <h3 className="text-xl font-semibold mb-1">{resource.title}</h3>
+                  <p className="text-slate-300 mb-1">{resource.subtitle}</p>
+                  <p className="text-slate-400 text-sm">{resource.audience}</p>
+                </div>
+              );
+            })}
           </div>
-          <div className="p-6 rounded-2xl bg-white/5 border border-white/10 hover:border-indigo-500/30 transition-colors">
-            <Terminal className="w-10 h-10 text-cyan-400 mb-4" />
-            <h3 className="text-xl font-bold mb-2">Context-Aware Fixes</h3>
-            <p className="text-slate-400">Deep codebase integration ensures generated PRs respect your established patterns.</p>
+        </section>
+
+        <section className="grid lg:grid-cols-2 gap-8 items-start mb-24">
+          <div className="p-6 rounded-2xl bg-white/5 border border-white/10">
+            <h3 className="text-2xl font-bold mb-4">Implement in 30 minutes</h3>
+            <ul className="space-y-3">
+              {quickStart.map((step, index) => (
+                <li key={step} className="flex gap-3 text-slate-300">
+                  <span className="text-indigo-300 font-semibold">{index + 1}.</span>
+                  <span>{step}</span>
+                </li>
+              ))}
+            </ul>
           </div>
-          <div className="p-6 rounded-2xl bg-white/5 border border-white/10 hover:border-indigo-500/30 transition-colors">
-            <Zap className="w-10 h-10 text-indigo-400 mb-4" />
-            <h3 className="text-xl font-bold mb-2">Instant CI/CD</h3>
-            <p className="text-slate-400">Pre-validated fixes get pushed directly to your review queue.</p>
+
+          <div className="p-6 rounded-2xl bg-indigo-500/10 border border-indigo-500/30">
+            <h3 className="text-2xl font-bold mb-3">North-Star Promise</h3>
+            <p className="text-slate-200 mb-4">
+              If a team follows the framework, they should launch a working, verified agentic workflow in under one week.
+            </p>
+            <p className="text-slate-300 text-sm">
+              This page now positions IssuesFlow as a source of execution frameworks, not just another AI product page.
+            </p>
           </div>
-        </div>
+        </section>
+
+        <footer className="pt-10 border-t border-white/10 text-center text-slate-400 text-sm">
+          Built for teams and agents who care about reliability, speed, and measurable outcomes.
+        </footer>
       </main>
     </div>
   );

@@ -67,3 +67,11 @@ Top Jira pain points (r/agile, r/devops, 2025):
 8. **Go2Group** | info@go2group.com | Atlassian Platinum partner, DevOps focus | ICP: HIGH
 
 **Status:** Added to queue — pending send approval (run_followups.py --send)
+
+---
+## 2026-03-14 — Script CWD Fix Note
+All outreach scripts (conversion_metrics.py, followup_execution_queue.py, hourly_health_rollup.py)
+use relative paths starting with `outreach/` and MUST be run from the workspace root:
+  cd /Users/mfethe/openclaw-shared/workspace && python3 outreach/<script>.py
+Running from within the outreach/ dir returns "missing_log" or "missing_conversion_metrics".
+Pipeline status: ACTIVE, last send 2026-03-13 (~13h ago), queue cleared, health_score=52.35.

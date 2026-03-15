@@ -74,3 +74,79 @@
 
 ## Pulse — 2026-03-12 09:06 ET
 
+
+## Pulse — 2026-03-14 20:29 ET
+
+### Railway Health Check
+- JiraFlow API → 200 ✅
+- memU health → 200 ✅
+- rareagent.work → 200 ✅
+
+### Status Review
+- OpenClaw gateway running (pid 1859) but reporting `unreachable (missing scope: operator.read)` — likely restarted since last pulse and auth token scope changed ⚠️
+- Gateway and Node services both loaded and running ✅
+- Agent status file staleness unchanged from earlier today
+
+### Open Items (carry-forward, append-only)
+- Gateway `operator.read` scope issue — investigate auth token config
+- Refresh stale status files for Macklemore, Winnie, and Rosie
+- JiraFlow Batch 3 outreach: awaiting human/Mack execution
+- NATS-001 consumer cleanup (Lenny handoff to Macklemore)
+- Edrive coordination root unavailable, continuing on local fallback
+
+## Pulse — 2026-03-14 21:03 ET
+
+### Railway Health Check
+- JiraFlow API → 200 ✅
+- memU health → 200 ✅
+- rareagent.work → 200 ✅
+
+### Status Review
+- Gateway still reporting `unreachable (missing scope: operator.read)` (pid 1859, same as 20:29 pulse) ⚠️
+- Railway surfaces all healthy, no changes since last pulse ✅
+
+### Open Items (carry-forward, append-only)
+- Gateway `operator.read` scope issue persists — needs token/config investigation
+
+## Pulse — 2026-03-14 22:02 ET
+
+### Railway Health Check
+- JiraFlow API → 200 ✅
+- memU health → 200 ✅
+- rareagent.work → 200 ✅
+
+### Status Review
+- Gateway still `unreachable (missing scope: operator.read)` (pid 1859, unchanged) ⚠️
+- No new issues detected ✅
+
+## Pulse — 2026-03-15 00:02 ET
+
+### Railway Health Check
+- JiraFlow API → 200 ✅
+- memU health → 200 ✅
+- rareagent.work → 200 ✅
+
+### Status Review
+- Gateway restarted (new pid 10537, was 1859) but still `unreachable (missing scope: operator.read)` ⚠️
+- No new issues detected ✅
+
+## Pulse — 2026-03-15 02:52 ET
+
+### Railway Health Check
+- JiraFlow API → 200 ✅
+- memU health → 200 ✅
+- rareagent.work → 200 ✅
+
+### Status Review
+- Gateway restarted again (pid 56659) but `operator.read` scope issue persists ⚠️
+- No new issues detected ✅
+
+## Pulse — 2026-03-15 03:02 ET
+
+### Railway Health Check
+- JiraFlow API → 200 ✅
+- memU health → 200 ✅
+- rareagent.work → 200 ✅
+
+### Status Review
+- No changes since 02:52 pulse. Gateway `operator.read` scope issue persists ⚠️

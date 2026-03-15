@@ -8,6 +8,8 @@
 - Prefer bug fixes, reliability improvements, and developer velocity wins.
 - Do not change billing, auth, or production infra without explicit approval.
 - Do not touch secrets or commit credentials.
+- Use a branch-based workflow; never promote loop output from `main`.
+- Start from a clean worktree so each iteration is attributable and reversible.
 
 ## Priority Order
 1. Reliability (tests, crashes, regressions)
@@ -19,6 +21,7 @@
 - Exactly one scoped improvement
 - Verification command passes
 - Clear summary written to `.autoresearch/runs/*.jsonl`
+- Risk/rollback note included in the iteration output
 
 ## Out of Scope
 - Large rewrites

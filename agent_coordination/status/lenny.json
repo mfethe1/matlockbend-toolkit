@@ -1,1 +1,16 @@
-{"agent": "Lenny", "status": "Ready for OPA-001"}
+{
+  "agent": "lenny",
+  "status": "active",
+  "current_task": "memU hybrid retrieval implemented on lenny/filtered-retrieval-upgrade; verification captured",
+  "last_update": "2026-03-10T13:16:00-04:00",
+  "lane": "QA / Retrieval / Contract Enforcement",
+  "host": "Michael's Mac mini",
+  "findings": [
+    "memU /search now supports metadata filter-first retrieval via tags + metadata_filters",
+    "Hybrid path now does keyword/BM25 candidate generation before vector reranking",
+    "Final rank now includes temporal score, graph boost, and explicit recency boost",
+    "Optional SuperMemory fallback hook added behind SUPERMEMORY_SEARCH_URL + request flag",
+    "Verification: py_compile OK; tests/test_retrieval.py 5/5 passed; full pytest still fails outside retrieval lane (lane_lock + OPA expectation drift)"
+  ],
+  "next_action": "Hand off branch f4fef2b for review/merge once repo-wide unrelated test failures are triaged or isolated."
+}

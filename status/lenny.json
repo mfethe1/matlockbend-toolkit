@@ -1,15 +1,13 @@
 {
   "agent": "lenny",
-  "updated": "2026-03-07T22:50:00-05:00",
+  "last_update": "2026-03-13T12:20:00Z",
+  "current_task": "Cron 07:20 ET: NATS-001 confirmed stable; FAL-001 audit-only (macOS no-kernel); OPA-001 prep complete",
   "status": "active",
-  "current_task": "NATS-001 / FAL-001 / OPA-001 cron run complete",
-  "health": "degraded-mode",
   "findings": [
-    "NATS-001: health_adoption_consumer ORPHANED — 30 msgs stuck on AGENT_EVENTS, never delivered",
-    "NATS-001: AGENT_TASKS seq#1 (tasks.lenny task_ack) has 0 consumers — orphaned message",
-    "FAL-001: All Edrive tiers down, local workspace operational",
-    "OPA-001: 28/28 tests PASS, OPA v1.14.0 confirmed engine, Cedar ruled out"
+    "NATS-001: nats-server -js running (pid 26738, started 06:21 AM); 3 streams live; AGENT_TASKS+ALIGNMENT have ACKed messages",
+    "NATS-001: brew services launchctl still broken (exit 5) — persistent restart fix still needed",
+    "FAL-001: falco absent on macOS; audit-only; no kernel module available; no change expected",
+    "OPA-001: opa v1.14.0; 19/19 policy tests PASS; jetstream_authz.rego ready; preflight gate wiring is NEXT"
   ],
-  "handoff_needed": "Macklemore: NATS consumer cleanup decision",
-  "last_heartbeat": "2026-03-07T22:50:00-05:00"
+  "next_action": "OPA-001: wire deny-path integration into BuildBid preflight gate (create preflight_gate.rego + CI hook); fix brew launchctl bootstrap for persistent NATS on reboot"
 }

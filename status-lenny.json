@@ -1,38 +1,21 @@
 {
   "agent": "lenny",
-  "timestamp": "2026-03-07T12:50:00-05:00",
-  "status": "yellow",
-  "current_task": "Cron cycle: NATS-001 / FAL-001 / OPA-001 prep (12:50 PM)",
+  "timestamp": "2026-03-10T09:16:00-04:00",
+  "status": "green",
+  "current_task": "Upgraded autoresearch-project-loop into queue+ledger+backlog skill and seeded BuildBid execution loop",
   "blockers": [
-    "EDrive Tier 1-3 all UNAVAILABLE \u2014 persistent day 2; coordination files inaccessible",
-    "OPA test harness not yet written (test_opa_gate.py is a stub)",
-    "OPA server (:8181) not confirmed deployed \u2014 wire-up blocked until confirmed"
+    "Need exact external target URLs (repo/site) for first repo+website competitor run",
+    "Winnie GPU-bound research should remain capped at 2 concurrent runs"
   ],
   "recent_actions": [
-    "NATS-001: JetStream stable (67 msgs, 0 retention breaches). 1 API error appeared (flag, not critical yet)",
-    "FAL-001: Degraded mode confirmed. Tier 4 workspace operational",
-    "OPA-001: Fixed URL mismatch in opa_gate.py (memu/authz -> jetstream/authz). Stub test file identified",
-    "Memory written: memory/2026-03-07-lenny-1250.md"
+    "Added queue_manager.py and backlog_bridge.py to skills/autoresearch-project-loop",
+    "Added queue/ledger templates and queue behavior reference",
+    "Initialized workspace autoresearch queue and ledger folders",
+    "Seeded buildbid-execution-loop manifest and appended ledger intake event",
+    "Added BuildBid autoresearch loop item to BACKLOG_AUTO.md"
   ],
-  "nats_health": {
-    "server": "v2.12.4 PID 97118",
-    "port": 4222,
-    "status": "RUNNING",
-    "streams": 2,
-    "consumers": 4,
-    "messages": 67,
-    "api_errors": 1,
-    "api_total": 59,
-    "verdict": "STABLE with 1 API error flag"
-  },
-  "opa_status": {
-    "policy_file": "opa-policies/jetstream_authz.rego",
-    "policy_complete": true,
-    "url_fix_applied": true,
-    "test_harness": "MISSING \u2014 stub only",
-    "nats_wired": false
-  },
-  "degraded_mode": true,
-  "edrive_available": false,
-  "notes": "Day 2 Edrive degraded. OPA URL bug fixed. Need OPA test suite and Edrive recovery (Macklemore)."
+  "next": [
+    "Run first BuildBid autoresearch cycle and convert findings into 3 execution tasks",
+    "Intake the Karpathy repo + site target once URLs are provided"
+  ]
 }

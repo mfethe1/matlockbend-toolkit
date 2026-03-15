@@ -8,6 +8,8 @@ Continuously improve reliability, delivery speed, and revenue-impacting executio
 - Prioritize reliability + revenue blockers first.
 - Do not modify secrets handling or production credentials.
 - Do not make destructive external actions from this loop.
+- Use a feature branch and avoid promoting loop output directly from `main`.
+- Start only from a clean worktree so failed iterations are easy to inspect or discard.
 
 ## Priority Order
 1. Reliability regressions and broken automations
@@ -19,6 +21,7 @@ Continuously improve reliability, delivery speed, and revenue-impacting executio
 - One scoped improvement completed
 - Relevant verification command passes
 - Result logged in `.autoresearch/runs/*.jsonl`
+- Short rollback note captured in the agent output/log
 
 ## Out of Scope
 - Large rewrites

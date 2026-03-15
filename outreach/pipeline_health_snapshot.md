@@ -1,33 +1,33 @@
 # Outreach Pipeline Health Snapshot
-- Generated: 2026-03-13T14:30:35.008268+00:00
-- Total sent: 72
-- Last sent at: 2026-03-12T17:32:54+00:00
-- Hours since last send: 20.96
-- Activity status: ACTIVE
-- Sent rate: 72.22%
+- Generated: 2026-03-15T00:29:21.637673+00:00
+- Total sent: 169
+- Last sent at: 2026-03-13T22:39:58+00:00
+- Hours since last send: 25.82
+- Activity status: IDLE_1_TO_3_DAYS
+- Sent rate: 87.57%
 - Follow-ups due: 67
-- Max overdue days: 22
+- Max overdue days: 23
 - Risk level: HIGH
-- Top domains: morelandconnect.com(10), markmurphy.io(10), kingsmendv.com(10), clearobject.com(10), appfire.com(10)
+- Top domains: morelandconnect.com(15), markmurphy.io(15), kingsmendv.com(15), clearobject.com(15), appfire.com(15)
 
 ## Due Recipients
-- jeff.kavlick@morelandconnect.com | MorelandConnect | due_at=2026-02-19T05:42:03+00:00 | overdue_days=22
-- contact@markmurphy.io | MorelandConnect | due_at=2026-02-19T05:42:11+00:00 | overdue_days=22
-- hello@kingsmendv.com | Kingsmen Digital Ventures | due_at=2026-02-19T05:42:19+00:00 | overdue_days=22
-- iot@clearobject.com | ClearObject | due_at=2026-02-19T05:42:28+00:00 | overdue_days=22
-- solutions@appfire.com | Appfire | due_at=2026-02-19T05:42:37+00:00 | overdue_days=22
-- jeff.kavlick@morelandconnect.com | MorelandConnect | due_at=2026-03-05T14:00:51+00:00 | overdue_days=8
-- contact@markmurphy.io | MorelandConnect | due_at=2026-03-05T14:00:51+00:00 | overdue_days=8
-- hello@kingsmendv.com | Kingsmen Digital Ventures | due_at=2026-03-05T14:00:51+00:00 | overdue_days=8
-- iot@clearobject.com | ClearObject | due_at=2026-03-05T14:00:51+00:00 | overdue_days=8
-- solutions@appfire.com | Appfire | due_at=2026-03-05T14:00:51+00:00 | overdue_days=8
-- jeff.kavlick@morelandconnect.com | MorelandConnect | due_at=2026-03-05T14:02:07+00:00 | overdue_days=8
-- contact@markmurphy.io | MorelandConnect | due_at=2026-03-05T14:02:07+00:00 | overdue_days=8
-- hello@kingsmendv.com | Kingsmen Digital Ventures | due_at=2026-03-05T14:02:07+00:00 | overdue_days=8
-- iot@clearobject.com | ClearObject | due_at=2026-03-05T14:02:07+00:00 | overdue_days=8
-- solutions@appfire.com | Appfire | due_at=2026-03-05T14:02:07+00:00 | overdue_days=8
-- info@releaseteam.com | ReleaseTEAM | due_at=2026-03-05T14:04:03+00:00 | overdue_days=8
-- marketing@moserit.com | Moser Consulting | due_at=2026-03-05T14:04:03+00:00 | overdue_days=8
-- hello@tsh.io | The Software House | due_at=2026-03-05T14:04:03+00:00 | overdue_days=8
-- contact@praecipio.com | Praecipio | due_at=2026-03-05T14:04:03+00:00 | overdue_days=8
-- info@releaseteam.com | ReleaseTEAM | due_at=2026-03-08T19:25:00+00:00 | overdue_days=4
+- jeff.kavlick@morelandconnect.com | MorelandConnect | due_at=2026-02-19T05:42:03+00:00 | overdue_days=23
+- contact@markmurphy.io | MorelandConnect | due_at=2026-02-19T05:42:11+00:00 | overdue_days=23
+- hello@kingsmendv.com | Kingsmen Digital Ventures | due_at=2026-02-19T05:42:19+00:00 | overdue_days=23
+- iot@clearobject.com | ClearObject | due_at=2026-02-19T05:42:28+00:00 | overdue_days=23
+- solutions@appfire.com | Appfire | due_at=2026-02-19T05:42:37+00:00 | overdue_days=23
+- jeff.kavlick@morelandconnect.com | MorelandConnect | due_at=2026-03-05T14:00:51+00:00 | overdue_days=9
+- contact@markmurphy.io | MorelandConnect | due_at=2026-03-05T14:00:51+00:00 | overdue_days=9
+- hello@kingsmendv.com | Kingsmen Digital Ventures | due_at=2026-03-05T14:00:51+00:00 | overdue_days=9
+- iot@clearobject.com | ClearObject | due_at=2026-03-05T14:00:51+00:00 | overdue_days=9
+- solutions@appfire.com | Appfire | due_at=2026-03-05T14:00:51+00:00 | overdue_days=9
+- jeff.kavlick@morelandconnect.com | MorelandConnect | due_at=2026-03-05T14:02:07+00:00 | overdue_days=9
+- contact@markmurphy.io | MorelandConnect | due_at=2026-03-05T14:02:07+00:00 | overdue_days=9
+- hello@kingsmendv.com | Kingsmen Digital Ventures | due_at=2026-03-05T14:02:07+00:00 | overdue_days=9
+- iot@clearobject.com | ClearObject | due_at=2026-03-05T14:02:07+00:00 | overdue_days=9
+- solutions@appfire.com | Appfire | due_at=2026-03-05T14:02:07+00:00 | overdue_days=9
+- info@releaseteam.com | ReleaseTEAM | due_at=2026-03-05T14:04:03+00:00 | overdue_days=9
+- marketing@moserit.com | Moser Consulting | due_at=2026-03-05T14:04:03+00:00 | overdue_days=9
+- hello@tsh.io | The Software House | due_at=2026-03-05T14:04:03+00:00 | overdue_days=9
+- contact@praecipio.com | Praecipio | due_at=2026-03-05T14:04:03+00:00 | overdue_days=9
+- info@releaseteam.com | ReleaseTEAM | due_at=2026-03-08T19:25:00+00:00 | overdue_days=6

@@ -26,11 +26,15 @@
     </ul>
 
     <h3>Run command</h3>
-    <pre>python3 /Users/mfethe/openclaw-shared/workspace/skills/autoresearch-project-loop/autoresearch_loop.py \
-  --repo /path/to/project \
-  --agent codex \
-  --iterations 5 \
-  --verify "npm run test:ci"</pre>
+    <pre>python3 /Users/mfethe/openclaw-shared/workspace/skills/autoresearch-project-loop/autoresearch_loop.py   --repo /path/to/project   --agent codex   --iterations 5   --verify "npm run test:ci"   --stop-on-failure</pre>
+
+    <h3>Operational guardrails</h3>
+    <ul>
+      <li>Run from a feature branch, not <code>main</code>.</li>
+      <li>Start with a clean worktree so each iteration is attributable.</li>
+      <li>Use timeouts to prevent hung agent or verification runs.</li>
+      <li>Promote only iterations with passing verification.</li>
+    </ul>
 
     <p class="warn">This page is a live test endpoint for validation. Full dashboard (run history + status cards) is next.</p>
   </div>
