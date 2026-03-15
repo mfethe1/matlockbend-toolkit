@@ -32,19 +32,55 @@ cutoff = datetime.now(timezone.utc) - timedelta(minutes=${WINDOW_MINUTES})
 print(cutoff.strftime('%Y-%m-%dT%H:%M'))
 ")
 
-# Count LLM errors in window (grep exits 1 if no match — use || true)
-ERROR_COUNT=$(grep -E "isError=true|Internal server error|overloaded|LLM error" "$LOGFILE" 2>/dev/null | \
-  awk -v cutoff="$CUTOFF" '$0 >= cutoff' | wc -l | tr -d ' ' || echo 0)
+# Count LLM errors and rate_limit events using UTC-aware Python parser (fixes timezone offset bug)
+read ERROR_COUNT RATE_LIMIT_COUNT TOP_ERRORS <<< $(python3 - <<PYEOF
+import re, sys
+from datetime import datetime, timezone, timedelta
+from collections import Counter
 
-# Get breakdown by model
-TOP_ERRORS=$(grep "isError=true" "$LOGFILE" 2>/dev/null | \
-  awk -v cutoff="$CUTOFF" '$0 >= cutoff' | \
-  grep -oE 'model=[^ ]+' | sort | uniq -c | sort -rn | head -3 | \
-  awk '{print $2 "(" $1 ")"}' | tr '\n' ' ' || echo "")
+logfile = "$LOGFILE"
+window_min = $WINDOW_MINUTES
+cutoff = datetime.now(timezone.utc) - timedelta(minutes=window_min)
+error_pattern = re.compile(r'isError=true|Internal server error|overloaded_error|LLM error|rate_limit')
+rate_limit_pattern = re.compile(r'auth profile failure.*rate_limit')
+ts_pattern = re.compile(r'(\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d+([+-]\d{2}:\d{2}))')
+provider_pattern = re.compile(r'provider=(\S+)')
+
+error_count = 0
+rate_limit_count = 0
+providers = Counter()
+
+try:
+    with open(logfile) as f:
+        for line in f:
+            m = ts_pattern.match(line)
+            if not m:
+                continue
+            try:
+                ts = datetime.fromisoformat(m.group(1))
+                if ts.astimezone(timezone.utc) < cutoff:
+                    continue
+            except Exception:
+                continue
+            if error_pattern.search(line):
+                error_count += 1
+                pm = provider_pattern.search(line)
+                if pm:
+                    providers[pm.group(1)] += 1
+            if rate_limit_pattern.search(line):
+                rate_limit_count += 1
+except FileNotFoundError:
+    pass
+
+top = ' '.join(f'{p}({c})' for p, c in providers.most_common(3)) or 'none'
+print(error_count, rate_limit_count, top)
+PYEOF
+)
 
 echo "LLM Error Monitor — last ${WINDOW_MINUTES}m"
 echo "  Errors: ${ERROR_COUNT} (threshold: ${ALERT_THRESHOLD})"
-echo "  By model: ${TOP_ERRORS:-none}"
+echo "  Rate limit fallbacks: ${RATE_LIMIT_COUNT}"
+echo "  By provider: ${TOP_ERRORS:-none}"
 echo "  Cutoff: ${CUTOFF} UTC"
 
 # Load prior alert state to avoid repeat alerts
