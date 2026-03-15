@@ -1,23 +1,7 @@
-PHASE 1 — SELF-HEAL:
-- run_all.sh: ✅ All diagnostics passed (no retryable crons, auto-committed 12 files last run).
-- Systems: JiraFlow API ✅ healthy | memU ✅ 137ms median | All cron jobs ✅ green.
-- Found: QBO OAuth scaffold marked ✅ DONE in BACKLOG but code didn't exist in repo. Corrected.
-
-PHASE 2 — IMPROVE (BuildBid Phase 3 — QBO Integration):
-- Built src/lib/connectors/qbo.ts: QBOClient with OAuth 2.0, token refresh, HMAC-SHA256 webhook verification, Invoice query/fetch, and reconcileEstimateVsInvoice() line-level diff logic.
-- Built src/app/auth/qbo/callback/route.ts: OAuth code exchange → persists tokens to qbo_connections table.
-- Built src/app/api/webhooks/qbo/route.ts: Intuit webhook receiver — verifies intuit-signature, processes Invoice events, triggers reconciliation, persists mismatches to qbo_reconciliation_events.
-- Added tests/qbo-reconcile.test.ts: 5 unit tests (total mismatch, line gaps, edge cases).
-
-PHASE 3 — VERIFY & SHIP:
-- Tests: 5/5 passing (npx vitest run tests/qbo-reconcile.test.ts).
-- Build: ✅ Next.js production build clean. /api/webhooks/qbo and /auth/qbo/callback confirmed in route table.
-- Committed: [macklemore] feat(qbo) — 4 files, 647 insertions.
-- PR branch: macklemore/qbo-webhook-scaffold → github.com:mfethe1/bidcraft
-- BACKLOG updated: QBO webhook marked done, OAuth key connect noted as pending Edrive.
-
----
-## 2026-03-14 09:04 UTC
-PHASE 1: Systems healthy. Telegram ETIMEOUTs are transient/self-healing. All hourly crons green.
-PHASE 2: Opened BuildBid PR #12 (EST-WF-07-10: GC scheduling + profitability audits). Branch had unreleased work with no PR.
-PHASE 3: https://github.com/mfethe1/bidcraft/pull/12 opened. memU 128ms. No regressions.
+[2026-03-15T13:04Z] CLEANED: stale NATS CLI garbage files from workspace root
+- Found: --deliver, --deliver=new, --storage (untracked, from prior NATS consumer create run)
+- Action: rm -f all 3 files from workspace root
+- No git pollution: files were untracked, no revert needed
+- All cron jobs healthy (0 consecutive errors across 35 jobs)
+- gateway logs: rate-limit hits on gpt-5.4 → fallback to claude-opus-4-6 working correctly
+- NEXT: monitor if stale CLI artifacts recur; if so, add cleanup to auto_commit.sh
