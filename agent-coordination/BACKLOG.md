@@ -38,8 +38,8 @@ _Last cleaned: 2026-02-23 10:10 EST by Macklemore CI loop_
 
 ## ACTIVE (memU/NATS follow-up hardening)
 - **memU/NATS:** Deploy first durable consumer for `AGENT_EVENTS` (assigned: Macklemore)
-  - STATUS: in_progress
-  - NEXT ACTION: ship health/adoption consumer and publish processed+lag metrics.
+  - STATUS: done
+  - ARTIFACT: consumer recreated with multi-subject filter [swarm.events, agent.>, events.>]; all 14 events processed; ack floor at seq 14
 - **Agent workflows:** Emit `task_completed`, `memory_write`, `decision` from normal session paths (assigned: Winnie + Macklemore)
   - STATUS: pending
   - NEXT ACTION: instrument session entry/exit hooks and verify live traffic.
