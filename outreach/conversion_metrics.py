@@ -60,6 +60,16 @@ def main() -> None:
     replied = status.get("REPLIED", 0) + status.get("REPLY", 0)
     bounced = status.get("BOUNCED", 0) + status.get("FAILED", 0)
 
+    # Merge reply_count from check_replies.py patch if available and higher
+    if OUT.exists():
+        try:
+            existing = json.loads(OUT.read_text())
+            patched_reply_count = existing.get("reply_count", 0)
+            if patched_reply_count > replied:
+                replied = patched_reply_count
+        except Exception:
+            pass
+
     # Build per-recipient latest send timestamp (for dedup: skip if already followed up)
     latest_sent: dict[str, float] = {}
     for r in rows:
