@@ -1,4 +1,4 @@
-# Cron Health Check — 2026-03-14 21:05
+# Cron Health Check — 2026-03-15 03:05
 
 ## Summary
 - parser_mode: jobs.json
@@ -9,9 +9,9 @@
 - model_autofixes_applied: 0
 - oauth_failover_model_autofixes_applied: 0
 - delivery_target_autofixes_applied: 0
-- avg_last_duration_ms: 86191
+- avg_last_duration_ms: 77357
 - p95_last_duration_ms: 309799
-- slow_jobs_over_60s: 16
+- slow_jobs_over_60s: 12
 - max_slow_job_ms: 583436
 ## Slow Job Breakdown (>60s, top 10)
 - 583s  rareagent.work Content Refresh (Every 3 Days)
@@ -19,15 +19,15 @@
 - 243s  Tier2 Weekly Live LLM Tests
 - 235s  Model Leaderboard Updater (Weekly)
 - 215s  Customer Feedback Cycle — All Projects (Wed 2 PM)
-- 141s  Rare Agent Work stale PR / merge-health watcher
+- 152s  Rare Agent Work stale PR / merge-health watcher
 - 134s  BuildBid Daily Pressure Test
 - 115s  AgenticEdge Weekly Digest
 - 99s  BB Review Day 3 — UX/Design Review (Wednesday)
 - 94s  iOS upstream sync check
 - log_window_minutes: 180
 - gateway_embeddings_quota_errors(window): 0
-- gateway_embedded_api_rate_limit(window): 48
-- gateway_embedded_api_rate_limit_unique_minutes(window): 11
+- gateway_embedded_api_rate_limit(window): 24
+- gateway_embedded_api_rate_limit_unique_minutes(window): 4
 - node_gateway_etimedout(window): 10
 - llm_profile_failover(window): 0
 - llm_failover_errors(window): 0
@@ -38,8 +38,7 @@
 - gateway_telegram_chat_not_found(window): 0
 - gateway_telegram_chat_not_found_legacy_alias(window): 0
 - platform_signal_issues: 0
-- platform_signal_warnings: 2
+- platform_signal_warnings: 1
 🟡 Cron jobs healthy, but platform is degraded (warning-level signals)
 ## Platform Signals (Warnings)
-- ⚠️ embedded API rate-limit sustained 11 unique minutes (warn >= 10); total lines=48
 - ⚠️ node host gateway ETIMEDOUT events 10 (warn >= 10)
