@@ -11,7 +11,7 @@ Noticed {{company}} is scaling up agent deployments. Most teams hit a wall with 
 
 We built JiraFlow to solve this—it cuts deployment syncs by 40% natively.
 
-Is it worth me sending over a 2-minute loom showing how it works for {{company}}?
+Reply "Yes" and I will send a 2-min Loom showing how it fits into {{company}}.
 
 Best,
 Michael
