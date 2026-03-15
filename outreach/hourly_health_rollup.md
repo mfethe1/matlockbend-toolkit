@@ -1,23 +1,23 @@
 # Hourly Outreach Health Rollup
-- Generated: 2026-03-14T11:32:17.781972+00:00
+- Generated: 2026-03-15T19:30:25.048860+00:00
 - Status: OK
 - Core pipeline ok: True
 - Outreach health: AT_RISK
 - Pipeline risk: LOW
 - Follow-ups due: 0
 - Severe overdue follow-ups: 0
-- Send recency hours: 9.85
+- Send recency hours: 36.84
 - Email send health: ok
 - Reply rate: 0.0
 - Trend: improving
-- High-risk ratio: 0.5
+- High-risk ratio: 0.3333
 - Alert count: 1
 - Top alert severity: medium
 - Escalate: False
 - Escalation reason: No escalation trigger
 - memU auth ok: True
-- Ops score: 52.2 (YELLOW)
-- Ops score trend: improving (delta=52.2)
+- Ops score: 40.2 (RED)
+- Ops score trend: improving (delta=40.2)
 
 ## Step Results
 - ✅ `python3 outreach/pipeline_health_snapshot.py`

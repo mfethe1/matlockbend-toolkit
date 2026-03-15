@@ -1,16 +1,16 @@
 {
-  "generated_at": "2026-03-14T12:31:45.620652+00:00",
+  "generated_at": "2026-03-15T19:30:21.257526+00:00",
   "outreach": {
     "total_sent": 169,
     "delivery_rate": 0.8757,
-    "reply_rate": 0.037037037037037035,
+    "reply_rate": 0.0,
     "bounce_rate": 0.0,
     "followups_due": 0,
     "followup_ratio": 0.0,
-    "avg_overdue_hours": 0.0,
-    "median_overdue_hours": 0.0,
-    "p95_overdue_hours": 0.0,
-    "max_overdue_hours": 0.0,
+    "avg_overdue_hours": 1.96,
+    "median_overdue_hours": 1.96,
+    "p95_overdue_hours": 1.96,
+    "max_overdue_hours": 1.96,
     "sla_breach_count": 0,
     "sla_breach_rate": 0.0,
     "severe_breach_count_7d": 0,
@@ -25,10 +25,10 @@
     "hours_until_7d_breach": 0.0,
     "immediate_burst_size": 0,
     "required_daily_volume": 0,
-    "send_recency_hours": 9.85,
-    "send_activity": "FRESH",
+    "send_recency_hours": 36.84,
+    "send_activity": "WARMING",
     "pipeline_risk": "LOW",
-    "health": "HEALTHY"
+    "health": "AT_RISK"
   },
   "x_marketing": {
     "recommended_next_slot": "weekend",

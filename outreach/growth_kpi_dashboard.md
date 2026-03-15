@@ -1,16 +1,16 @@
 # Growth KPI Dashboard
-- Generated: 2026-03-14T12:31:45.620652+00:00
-- Outreach health: HEALTHY
+- Generated: 2026-03-15T19:30:21.257526+00:00
+- Outreach health: AT_RISK
 - Pipeline risk: LOW
 - Total sent: 169
 - Delivery rate: 87.57%
-- Reply rate: 3.70%
+- Reply rate: 0.00%
 - Bounce rate: 0.00%
 - Follow-ups due: 0 (0.00% of sent)
-- Avg follow-up overdue: 0.00h
-- Median follow-up overdue: 0.00h
-- P95 follow-up overdue: 0.00h
-- Max follow-up overdue: 0.00h
+- Avg follow-up overdue: 1.96h
+- Median follow-up overdue: 1.96h
+- P95 follow-up overdue: 1.96h
+- Max follow-up overdue: 1.96h
 - SLA breaches (>=72h): 0 (0.00%)
 - Severe breaches (>=7d): 0 (0.00%)
 - P1 follow-ups due: 0
@@ -20,7 +20,7 @@
 - Time until oldest item hits 7d overdue: 0.00h
 - Immediate burst size recommendation: 0
 - Required daily follow-up volume: 0
-- Last-send recency: 9.85h (FRESH)
+- Last-send recency: 36.84h (WARMING)
 - X recommended slot: weekend
 
 ## Next Actions

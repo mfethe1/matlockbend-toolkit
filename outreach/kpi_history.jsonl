@@ -60,3 +60,6 @@
 {"ts": "2026-03-14T08:30:50.392789+00:00", "health": "AT_RISK", "pipeline_risk": "LOW", "total_sent": 164, "followups_due": 0, "reply_rate": 0.0, "bounce_rate": 0.0, "x_slot": "weekend"}
 {"ts": "2026-03-14T11:32:14.862168+00:00", "health": "AT_RISK", "pipeline_risk": "LOW", "total_sent": 169, "followups_due": 0, "reply_rate": 0.0, "bounce_rate": 0.0, "x_slot": "weekend"}
 {"ts": "2026-03-14T12:31:55.207024+00:00", "health": "HEALTHY", "pipeline_risk": "LOW", "total_sent": 169, "followups_due": 0, "reply_rate": 0.037037037037037035, "bounce_rate": 0.0, "x_slot": "weekend"}
+{"ts": "2026-03-15T16:30:33.552006+00:00", "health": "AT_RISK", "pipeline_risk": "LOW", "total_sent": 169, "followups_due": 0, "reply_rate": 0.0, "bounce_rate": 0.0, "x_slot": "weekend"}
+{"ts": "2026-03-15T17:30:20.341566+00:00", "health": "AT_RISK", "pipeline_risk": "LOW", "total_sent": 169, "followups_due": 0, "reply_rate": 0.0, "bounce_rate": 0.0, "x_slot": "weekend"}
+{"ts": "2026-03-15T19:30:21.306685+00:00", "health": "AT_RISK", "pipeline_risk": "LOW", "total_sent": 169, "followups_due": 0, "reply_rate": 0.0, "bounce_rate": 0.0, "x_slot": "weekend"}

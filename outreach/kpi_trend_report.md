@@ -1,8 +1,8 @@
 # KPI Trend Report
 - Samples: 24
-- Latest health: HEALTHY
+- Latest health: AT_RISK
 - Latest followups_due: 0
 - Avg reply rate: 0.15%
-- Avg followups_due: 29.83
-- High-risk ratio: 45.83%
+- Avg followups_due: 29.21
+- High-risk ratio: 33.33%
 - Followups delta: -5 (improving)
