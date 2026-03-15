@@ -1,0 +1,52 @@
+{
+  "generated_at": "2026-03-15T17:31:38.371443+00:00",
+  "batch": "2026-03-15",
+  "source": "Rosie hourly self-improvement \u2014 prospect refresh",
+  "prospects": [
+    {
+      "company": "Adaptavist",
+      "contact": "info@adaptavist.com",
+      "icp_fit": "HIGH",
+      "signal": "Atlassian Platinum Solutions Partner, Jira consulting, 500+ employees, global",
+      "angle": "Your clients struggle with Jira ticket hygiene \u2014 JiraFlow automates grooming from GitHub",
+      "source": "Atlassian partner directory",
+      "size_est": "500+"
+    },
+    {
+      "company": "Praecipio Consulting",
+      "contact": "hello@praecipio.com",
+      "icp_fit": "HIGH",
+      "signal": "Atlassian Platinum Solutions Partner, Austin TX, Jira/Confluence focused",
+      "angle": "JiraFlow cuts your clients' Jira admin time by 80% \u2014 AI grooming from git activity",
+      "source": "Atlassian Marketplace",
+      "size_est": "50-200"
+    },
+    {
+      "company": "Clearvision CM",
+      "contact": "info@clearvisioncm.com",
+      "icp_fit": "HIGH",
+      "signal": "Atlassian Platinum Solutions Partner UK, Jira + DevOps toolchain",
+      "angle": "Your engineering clients want Jira without the overhead \u2014 JiraFlow delivers that",
+      "source": "Atlassian partner directory",
+      "size_est": "100-300"
+    },
+    {
+      "company": "Coyote Creek Consulting",
+      "contact": "info@coyotecreek.net",
+      "icp_fit": "MEDIUM",
+      "signal": "Atlassian Solutions Partner, US-based, Jira/Confluence",
+      "angle": "JiraFlow automates Jira grooming from GitHub \u2014 your clients get AI standups in 30s",
+      "source": "Atlassian Marketplace",
+      "size_est": "10-50"
+    },
+    {
+      "company": "Botega Digital",
+      "contact": "hello@botegadigital.com",
+      "icp_fit": "MEDIUM",
+      "signal": "Dev agency, agile/scrum teams, multi-client, uses Jira",
+      "angle": "Replace manual Jira updates with AI automation \u2014 JiraFlow reads GitHub, writes Jira",
+      "source": "Web research",
+      "size_est": "10-30"
+    }
+  ]
+}
