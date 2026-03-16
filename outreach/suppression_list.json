@@ -1,0 +1,12 @@
+{
+  "_comment": "Permanently failing addresses — suppressed after 3+ consecutive ERROR sends. Do not retry.",
+  "suppressed_at": "2026-03-16T18:30:00Z",
+  "addresses": [
+    "solutions@appfire.com",
+    "jeff.kavlick@morelandconnect.com",
+    "iot@clearobject.com",
+    "hello@kingsmendv.com",
+    "contact@markmurphy.io"
+  ],
+  "reason": "4+ consecutive ERROR sends across multiple log dates (2026-03-02 through 2026-03-06)"
+}

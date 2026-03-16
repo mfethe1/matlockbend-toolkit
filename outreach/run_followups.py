@@ -11,7 +11,16 @@ Logs each send to send_log_YYYY-MM-DD.txt.
 import csv, os, subprocess, sys, datetime, pathlib, json
 
 QUEUE_CSV = pathlib.Path(__file__).parent / "followup_execution_queue.csv"
+SUPPRESSION_FILE = pathlib.Path(__file__).parent / "suppression_list.json"
 LOG_DIR = pathlib.Path(__file__).parent
+
+# Load suppression list
+_suppressed = set()
+if SUPPRESSION_FILE.exists():
+    try:
+        _suppressed = set(json.load(open(SUPPRESSION_FILE)).get("addresses", []))
+    except Exception:
+        pass
 FROM_ACCOUNT = "protelynx"
 FROM_EMAIL = "michael.fethe@protelynx.ai"
 DRY_RUN = "--send" not in sys.argv
@@ -108,6 +117,9 @@ def main():
     for row in selected:
         recipient = row["recipient"]
         company = row["company"]
+        if recipient in _suppressed:
+            print(f"  SUPPRESSED → {recipient} ({company})")
+            continue
         result = send_followup(recipient, company, DRY_RUN)
         result["company"] = company
         status = result["status"]
