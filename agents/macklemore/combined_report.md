@@ -1,11 +1,11 @@
-# Combined Pulse Report — 2026-03-16 13:05
+# Combined Pulse Report — 2026-03-16 14:05
 
 - run_mode: hourly
 
 ---
 ## check_oauth_health
 
-  "checked_at": "2026-03-16T17:05:43.206345+00:00",
+  "checked_at": "2026-03-16T18:05:39.541794+00:00",
   "alerts": [
     {
       "provider": "google-antigravity",
@@ -27,11 +27,12 @@
 ## Disk
 ✅ Root disk at 6%
 ## Memory
-Free pages: 236320
-Memory delta vs last run: 61115 pages
+Free pages: 61766
+Memory delta vs last run: -174554 pages
+ℹ️  Memory reclaimed by OS since last run (delta: -174554 pages, free: 61766 — OK)
 ## Git
-Total uncommitted: 230 (agent-owned: 3)
-ℹ️  230 total changes (mostly non-agent files, likely Mike's WIP)
+Total uncommitted: 231 (agent-owned: 3)
+ℹ️  231 total changes (mostly non-agent files, likely Mike's WIP)
 ## EDrive
 ✅ EDrive mounted
 ## Railway
@@ -51,53 +52,49 @@ Total uncommitted: 230 (agent-owned: 3)
 - model_autofixes_applied: 0
 - oauth_failover_model_autofixes_applied: 0
 - delivery_target_autofixes_applied: 0
-- avg_last_duration_ms: 80242
-- p95_last_duration_ms: 298402
-- slow_jobs_over_60s: 12
+- avg_last_duration_ms: 70164
+- p95_last_duration_ms: 294859
+- slow_jobs_over_60s: 10
 - max_slow_job_ms: 395791
 ## Slow Job Breakdown (>60s, top 10)
 - 395s  rareagent.work Content Refresh (Every 3 Days)
-- 298s  Winnie Hourly Self-Improvement
 - 294s  Tier2 Weekly Live LLM Tests
-- 223s  JiraFlow Hourly Synthetics (Lenny)
+- 262s  Macklemore Hourly Self-Improvement
 - 215s  Customer Feedback Cycle — All Projects (Wed 2 PM)
 - 194s  AgenticEdge Weekly Digest
-- 146s  Macklemore Hourly Self-Improvement
 - 145s  Model Leaderboard Updater (Weekly)
 - 99s  BB Review Day 3 — UX/Design Review (Wednesday)
 - 96s  Tier3 Weekly End-to-End Messaging Tests
+- 84s  BB Review Day 4 — Tech Lead Synthesis + Go/No-Go (Thursday)
+- 69s  BuildBid Daily Pressure Test
 - log_window_minutes: 180
 - gateway_embeddings_quota_errors(window): 0
-- gateway_embedded_api_rate_limit(window): 24
-- gateway_embedded_api_rate_limit_unique_minutes(window): 8
+- gateway_embedded_api_rate_limit(window): 27
+- gateway_embedded_api_rate_limit_unique_minutes(window): 9
 - node_gateway_etimedout(window): 10
-- llm_profile_failover(window): 1
-- llm_failover_errors(window): 2
+- llm_profile_failover(window): 0
+- llm_failover_errors(window): 0
 - node_module_missing_ignore(window): 0
 - node_module_missing_ignore_recovered_now: false
 - gateway_delivery_recovery_budget_exceeded(window_lines): 0
 - gateway_delivery_recovery_budget_exceeded(window_unique_runs): 0
 - gateway_telegram_chat_not_found(window): 0
 - gateway_telegram_chat_not_found_legacy_alias(window): 0
-- platform_signal_issues: 1
-- platform_signal_warnings: 2
-🛑 Cron jobs healthy, but platform signals show hard failures
-## Platform Signals Requiring Attention
-- ⚠️ FailoverError (LLM request timed out) 2x in window
+- platform_signal_issues: 0
+- platform_signal_warnings: 1
+🟡 Cron jobs healthy, but platform is degraded (warning-level signals)
 ## Platform Signals (Warnings)
 - ⚠️ node host gateway ETIMEDOUT events 10 (warn >= 10)
-- ⚠️ LLM profile failover 1x in window (warn: Anthropic account slowness)
 
 ---
 ## memu_health_check
 
 ## Endpoint
 - Base: https://api-production-86f5.up.railway.app/api/v1/memu
-✅ Health endpoint OK (http=200, latency=152ms)
-- Latency samples(ms): 152 134 156 134 424
-- p95 latency(ms): 424
-- Warmup applied: yes (prewarm samples(ms): 153 155 505 143 150)
-ℹ️  Isolated tail-latency spike (median=152ms, p95=424ms, samples>=250ms=1/5); not paging
+✅ Health endpoint OK (http=200, latency=138ms)
+- Latency samples(ms): 143 138 136 137 153
+- p95 latency(ms): 153
+✅ memU latency within target (<250ms median+p95): median=138ms, p95=153ms
 ## Auth Contract
 ✅ Search endpoint enforces auth (http=401)
 ✅ Search-text endpoint enforces auth (http=401)
