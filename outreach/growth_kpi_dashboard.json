@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-03-16T13:31:38.589218+00:00",
+  "generated_at": "2026-03-16T22:36:12.696144+00:00",
   "outreach": {
-    "total_sent": 169,
-    "delivery_rate": 0.8793,
-    "reply_rate": 0.037037037037037035,
+    "total_sent": 180,
+    "delivery_rate": 0.8833,
+    "reply_rate": 0.0,
     "bounce_rate": 0.0,
-    "followups_due": 0,
-    "followup_ratio": 0.0,
+    "followups_due": 8,
+    "followup_ratio": 0.0444,
     "avg_overdue_hours": 0.0,
     "median_overdue_hours": 0.0,
     "p95_overdue_hours": 0.0,
@@ -17,21 +17,21 @@
     "severe_breach_rate_7d": 0.0,
     "p1_due_count": 0,
     "followups_per_hour_assumed": 6,
-    "followups_per_hour_required_24h": 0.0,
-    "followup_velocity_gap_per_hour": 6.0,
-    "followup_velocity_gap_ratio": 0.0,
-    "backlog_clearance_hours": 0.0,
-    "backlog_clearance_eta_hours_ceiling": 0,
-    "hours_until_7d_breach": 0.0,
-    "immediate_burst_size": 0,
-    "required_daily_volume": 0,
-    "send_recency_hours": 36.84,
-    "send_activity": "WARMING",
+    "followups_per_hour_required_24h": 0.33,
+    "followup_velocity_gap_per_hour": 5.67,
+    "followup_velocity_gap_ratio": 18.0,
+    "backlog_clearance_hours": 1.33,
+    "backlog_clearance_eta_hours_ceiling": 2,
+    "hours_until_7d_breach": 168.0,
+    "immediate_burst_size": 8,
+    "required_daily_volume": 8,
+    "send_recency_hours": 7.07,
+    "send_activity": "FRESH",
     "pipeline_risk": "LOW",
-    "health": "HEALTHY"
+    "health": "AT_RISK"
   },
   "x_marketing": {
-    "recommended_next_slot": "midday",
+    "recommended_next_slot": "evening",
     "slot_scores": {
       "morning": 0.14285714285714285,
       "midday": 0.18571428571428572,
@@ -42,9 +42,9 @@
     "source": "weekday_guard_fallback"
   },
   "next_actions": [
-    "No overdue follow-ups.",
+    "Clear P1 follow-up queue (0 due, avg overdue 0.0h, max 0.0h); run immediate burst of 8 sends, then sustain 0.33/h (\u22488/day) to hit <= 24h clearance (current ETA 1.3h at 6/h).",
     "Follow-up SLA healthy (<72h oldest overdue).",
-    "No backlog pressure; capacity check nominal.",
+    "Execution capacity check: 6/h assumed vs 0.33/h required (18.0x coverage, gap +5.67/h).",
     "Run X auto-poster in recommended slot and log metrics in x_engagement_log.json.",
     "memU auth is healthy; keep diagnostics in hourly rollup to catch future key drift."
   ]

@@ -1,12 +1,12 @@
 # Growth KPI Dashboard
-- Generated: 2026-03-16T13:31:38.589218+00:00
-- Outreach health: HEALTHY
+- Generated: 2026-03-16T22:36:12.696144+00:00
+- Outreach health: AT_RISK
 - Pipeline risk: LOW
-- Total sent: 169
-- Delivery rate: 87.93%
-- Reply rate: 3.70%
+- Total sent: 180
+- Delivery rate: 88.33%
+- Reply rate: 0.00%
 - Bounce rate: 0.00%
-- Follow-ups due: 0 (0.00% of sent)
+- Follow-ups due: 8 (4.44% of sent)
 - Avg follow-up overdue: 0.00h
 - Median follow-up overdue: 0.00h
 - P95 follow-up overdue: 0.00h
@@ -14,18 +14,18 @@
 - SLA breaches (>=72h): 0 (0.00%)
 - Severe breaches (>=7d): 0 (0.00%)
 - P1 follow-ups due: 0
-- Backlog clearance ETA: 0.00h (assumes 6/h)
-- Throughput needed for <=24h: 0.00/h
-- Execution coverage: 0.00x (gap +6.00/h)
-- Time until oldest item hits 7d overdue: 0.00h
-- Immediate burst size recommendation: 0
-- Required daily follow-up volume: 0
-- Last-send recency: 36.84h (WARMING)
-- X recommended slot: midday
+- Backlog clearance ETA: 1.33h (assumes 6/h)
+- Throughput needed for <=24h: 0.33/h
+- Execution coverage: 18.00x (gap +5.67/h)
+- Time until oldest item hits 7d overdue: 168.00h
+- Immediate burst size recommendation: 8
+- Required daily follow-up volume: 8
+- Last-send recency: 7.07h (FRESH)
+- X recommended slot: evening
 
 ## Next Actions
-- No overdue follow-ups.
+- Clear P1 follow-up queue (0 due, avg overdue 0.0h, max 0.0h); run immediate burst of 8 sends, then sustain 0.33/h (≈8/day) to hit <= 24h clearance (current ETA 1.3h at 6/h).
 - Follow-up SLA healthy (<72h oldest overdue).
-- No backlog pressure; capacity check nominal.
+- Execution capacity check: 6/h assumed vs 0.33/h required (18.0x coverage, gap +5.67/h).
 - Run X auto-poster in recommended slot and log metrics in x_engagement_log.json.
 - memU auth is healthy; keep diagnostics in hourly rollup to catch future key drift.

@@ -1,22 +1,28 @@
-# Outreach Status — 2026-03-16 09:31 UTC
+# Outreach Status — 2026-03-16 23:30 UTC
 
 ## Current State
-- Ops score: 43.6/100 (RED — send drought 36.84h)
-- Follow-ups due: 0 (no overdue items)
-- Total sent: 174 | Reply rate: 0.65% (1 reply: cprime.com)
-- Send velocity: 0 sends last 24h (was 97 prev 24h)
-- Stall risk tier: elevated
+- Ops score: 5.0/100 (RED)
+- Follow-ups due: **8 queued, awaiting send approval**
+- Total sent: 180 | Reply rate: 0.00% (reply tracking may need check)
+- Send velocity: active (7.98h since last send)
+- Pipeline: ACTIVE, LOW risk
 
-## Root Cause
-No new prospects in queue. Yesterday's batch had only 5 prospects.
-Pipeline needs fresh prospect sourcing to resume send velocity.
+## Queue (ready to send)
+1. hello@trundl.com — Trundl, Inc.
+2. info@cprime.com — Cprime
+3. info@k15t.com — K15t
+4. info@clearvision-cm.com — Clearvision
+5. info@bigbang.agency — BigBang
+6. contact@arzion.com — Arzion
+7. info@communardo.de — Communardo
+8. info@go2group.com — Go2Group
 
-## Action Needed
-Winnie or Michael: source new JiraFlow target prospects (PM/eng leaders at software cos).
-Once prospects added to pipeline, followups will auto-queue.
+## To Execute
+```bash
+cd /Users/mfethe/openclaw-shared/workspace && python3 outreach/run_followups.py --send
+```
 
-## Health Steps All Green ✅
-- memU auth: OK
-- Pipeline scripts: all passing
-- Reply check: running
-- No escalation required
+## Health
+- Pipeline scripts: ✅ all passing
+- memU: unreachable (Railway app not found — may need redeploy)
+- Alert: LOW_REPLY_RATE — verify reply check is reading correct inbox

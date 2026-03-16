@@ -1,7 +1,9 @@
 rank,priority,urgency_score,overdue_hours,age_days_overdue,sla_breach_level,due_at,company,recipient,recommended_action
-1,P1,90,0,0,none,2026-03-16T14:00:00Z,Avenga,hello@avenga.com,initial_outreach
-2,P1,88,0,0,none,2026-03-16T14:00:00Z,Contegix,hello@contegix.com,initial_outreach
-3,P1,86,0,0,none,2026-03-16T14:00:00Z,RightStar,info@rightstar.com,initial_outreach
-4,P1,85,0,0,none,2026-03-16T14:00:00Z,Expium,hello@expium.com,initial_outreach
-5,P2,80,0,0,none,2026-03-16T14:00:00Z,Modus Create,info@moduscreate.com,initial_outreach
-6,P1,84,0,0,none,2026-03-16T14:00:00Z,ServiceRocket,info@servicerocket.com,initial_outreach
+1,P2,0.0,0.0,0,ON_TIME_WINDOW,2026-03-16T19:33:22+00:00,"Trundl, Inc.",hello@trundl.com,Send follow-up today
+2,P2,0.0,0.0,0,ON_TIME_WINDOW,2026-03-16T19:33:24+00:00,Cprime,info@cprime.com,Send follow-up today
+3,P2,0.0,0.0,0,ON_TIME_WINDOW,2026-03-16T19:33:25+00:00,K15t,info@k15t.com,Send follow-up today
+4,P2,0.0,0.0,0,ON_TIME_WINDOW,2026-03-16T19:33:27+00:00,Clearvision,info@clearvision-cm.com,Send follow-up today
+5,P2,0.0,0.0,0,ON_TIME_WINDOW,2026-03-16T19:33:29+00:00,BigBang,info@bigbang.agency,Send follow-up today
+6,P2,0.0,0.0,0,ON_TIME_WINDOW,2026-03-16T19:33:31+00:00,Arzion,contact@arzion.com,Send follow-up today
+7,P2,0.0,0.0,0,ON_TIME_WINDOW,2026-03-16T19:33:34+00:00,Communardo,info@communardo.de,Send follow-up today
+8,P2,0.0,0.0,0,ON_TIME_WINDOW,2026-03-16T19:33:38+00:00,Go2Group,info@go2group.com,Send follow-up today

@@ -1,12 +1,17 @@
 {
-  "generated_at": "2026-03-16T12:31:12.793365+00:00",
-  "count": 1,
-  "top_severity": "medium",
+  "generated_at": "2026-03-16T23:30:25.477291+00:00",
+  "count": 2,
+  "top_severity": "high",
   "alerts": [
+    {
+      "severity": "high",
+      "code": "FOLLOWUP_BACKLOG",
+      "msg": "8 follow-ups overdue"
+    },
     {
       "severity": "medium",
       "code": "LOW_REPLY_RATE",
-      "msg": "reply_rate=0.65%"
+      "msg": "reply_rate=0.00%"
     }
   ]
 }

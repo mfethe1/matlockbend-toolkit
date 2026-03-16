@@ -1,0 +1,6 @@
+2026-03-16T15:31:15Z / channel=email / recipient=hello@avenga.com / status=SENT / company=Avenga / type=followup
+2026-03-16T15:31:18Z / channel=email / recipient=hello@contegix.com / status=SENT / company=Contegix / type=followup
+2026-03-16T15:31:22Z / channel=email / recipient=info@rightstar.com / status=SENT / company=RightStar / type=followup
+2026-03-16T15:31:25Z / channel=email / recipient=hello@expium.com / status=SENT / company=Expium / type=followup
+2026-03-16T15:31:28Z / channel=email / recipient=info@moduscreate.com / status=SENT / company=Modus Create / type=followup
+2026-03-16T15:31:30Z / channel=email / recipient=info@servicerocket.com / status=SENT / company=ServiceRocket / type=followup
