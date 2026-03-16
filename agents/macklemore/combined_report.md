@@ -1,11 +1,11 @@
-# Combined Pulse Report — 2026-03-16 12:07
+# Combined Pulse Report — 2026-03-16 13:05
 
 - run_mode: hourly
 
 ---
 ## check_oauth_health
 
-  "checked_at": "2026-03-16T16:07:02.122483+00:00",
+  "checked_at": "2026-03-16T17:05:43.206345+00:00",
   "alerts": [
     {
       "provider": "google-antigravity",
@@ -27,11 +27,11 @@
 ## Disk
 ✅ Root disk at 6%
 ## Memory
-Free pages: 175205
-Memory delta vs last run: -47530 pages
+Free pages: 236320
+Memory delta vs last run: 61115 pages
 ## Git
-Total uncommitted: 235 (agent-owned: 7)
-⚠️  7 agent-owned files uncommitted — auto-commit candidate
+Total uncommitted: 230 (agent-owned: 3)
+ℹ️  230 total changes (mostly non-agent files, likely Mike's WIP)
 ## EDrive
 ✅ EDrive mounted
 ## Railway
@@ -45,31 +45,31 @@ Total uncommitted: 235 (agent-owned: 7)
 ## Summary
 - parser_mode: jobs.json
 - jobs_enabled: 35
-- jobs_running_now: 4
+- jobs_running_now: 1
 - jobs_with_issues: 0
 - jobs_with_invalid_model_refs: 0
 - model_autofixes_applied: 0
 - oauth_failover_model_autofixes_applied: 0
 - delivery_target_autofixes_applied: 0
-- avg_last_duration_ms: 71676
-- p95_last_duration_ms: 300030
+- avg_last_duration_ms: 80242
+- p95_last_duration_ms: 298402
 - slow_jobs_over_60s: 12
 - max_slow_job_ms: 395791
 ## Slow Job Breakdown (>60s, top 10)
 - 395s  rareagent.work Content Refresh (Every 3 Days)
-- 300s  Tier2 Weekly Live LLM Tests
+- 298s  Winnie Hourly Self-Improvement
+- 294s  Tier2 Weekly Live LLM Tests
+- 223s  JiraFlow Hourly Synthetics (Lenny)
 - 215s  Customer Feedback Cycle — All Projects (Wed 2 PM)
-- 214s  Winnie Hourly Self-Improvement
 - 194s  AgenticEdge Weekly Digest
+- 146s  Macklemore Hourly Self-Improvement
 - 145s  Model Leaderboard Updater (Weekly)
-- 100s  Rosie Hourly Self-Improvement
 - 99s  BB Review Day 3 — UX/Design Review (Wednesday)
 - 96s  Tier3 Weekly End-to-End Messaging Tests
-- 84s  BB Review Day 4 — Tech Lead Synthesis + Go/No-Go (Thursday)
 - log_window_minutes: 180
 - gateway_embeddings_quota_errors(window): 0
-- gateway_embedded_api_rate_limit(window): 27
-- gateway_embedded_api_rate_limit_unique_minutes(window): 9
+- gateway_embedded_api_rate_limit(window): 24
+- gateway_embedded_api_rate_limit_unique_minutes(window): 8
 - node_gateway_etimedout(window): 10
 - llm_profile_failover(window): 1
 - llm_failover_errors(window): 2
@@ -93,10 +93,11 @@ Total uncommitted: 235 (agent-owned: 7)
 
 ## Endpoint
 - Base: https://api-production-86f5.up.railway.app/api/v1/memu
-✅ Health endpoint OK (http=200, latency=150ms)
-- Latency samples(ms): 160 150 149 149 176
-- p95 latency(ms): 176
-✅ memU latency within target (<250ms median+p95): median=150ms, p95=176ms
+✅ Health endpoint OK (http=200, latency=152ms)
+- Latency samples(ms): 152 134 156 134 424
+- p95 latency(ms): 424
+- Warmup applied: yes (prewarm samples(ms): 153 155 505 143 150)
+ℹ️  Isolated tail-latency spike (median=152ms, p95=424ms, samples>=250ms=1/5); not paging
 ## Auth Contract
 ✅ Search endpoint enforces auth (http=401)
 ✅ Search-text endpoint enforces auth (http=401)
@@ -107,10 +108,8 @@ Total uncommitted: 235 (agent-owned: 7)
 ---
 ## cron_retry_autofix
 
-- 🔄 Retrying job 'Tier2 Weekly Live LLM Tests' (e264748f-5a16-45d5-acfa-f70933d8c1c1) due to error: cron: job execution timed out (timeout=600000ms)
-  ✅ Triggered successfully
 
-📊 Retry summary: attempts=1, succeeded=1, failed=0, cooldown_skips_rate_limit=0, cooldown_skips_timeout=0, max_retries_per_run=4
+✅ No retryable failed jobs found.
 
 ---
 ## delivery_queue_cleanup
