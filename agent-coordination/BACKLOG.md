@@ -24,8 +24,9 @@ _Last cleaned: 2026-02-23 10:10 EST by Macklemore CI loop_
   - STATUS: pending
   - NEXT ACTION: define coordination events + message bus contract
 - **BuildBid:** Establish unified API/interface layer across agent actions (assigned: Macklemore)
-  - STATUS: pending
-  - NEXT ACTION: draft service boundary + endpoint contract doc
+  - STATUS: done
+  - ARTIFACT: buildbid-main-deploy/docs/API_SERVICE_BOUNDARY.md
+  - PR: macklemore/buildbid-api-service-boundary
 - **BuildBid:** Centralize project state, outputs, and decision audit trails in DB (assigned: Macklemore)
   - STATUS: pending
   - NEXT ACTION: create schema proposal + migration plan
