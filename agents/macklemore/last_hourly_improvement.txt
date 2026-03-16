@@ -1,7 +1,7 @@
-[2026-03-15T13:04Z] CLEANED: stale NATS CLI garbage files from workspace root
-- Found: --deliver, --deliver=new, --storage (untracked, from prior NATS consumer create run)
-- Action: rm -f all 3 files from workspace root
-- No git pollution: files were untracked, no revert needed
-- All cron jobs healthy (0 consecutive errors across 35 jobs)
-- gateway logs: rate-limit hits on gpt-5.4 → fallback to claude-opus-4-6 working correctly
-- NEXT: monitor if stale CLI artifacts recur; if so, add cleanup to auto_commit.sh
+[2026-03-16T18:04Z] BUILT: rate-limit trend history tracker
+- rate_limit_history.py: captures 24h rolling rate-limit hit counts per provider
+- Appended to agents/macklemore/rate_limit_history.json (30-day rolling window)
+- Integrated into run_all.sh (runs every hour alongside llm_error_monitor)
+- Today: openai-codex 135 hits, all fallback → anthropic/claude-opus-4-6
+- PR: branch macklemore/rate-limit-history-tracker pushed
+- All cron jobs healthy (0 consecutive errors); memU latency 138ms median
