@@ -70,3 +70,16 @@ if len(history) >= 2:
     print("📊 Trend (last 5 days):")
     for e in history[-5:]:
         print(f"  {e['date']}: {e['total']} hits | {e['hits']}")
+
+# Daily trend alert: if today's total exceeds threshold and doubled vs yesterday
+DAILY_WARN_THRESHOLD = 50
+if len(history) >= 2 and entry['total'] >= DAILY_WARN_THRESHOLD:
+    yesterday_entry = history[-2] if history[-2]['date'] != today else (history[-3] if len(history) >= 3 else None)
+    if yesterday_entry:
+        yesterday_total = yesterday_entry.get('total', 0)
+        if yesterday_total > 0 and entry['total'] >= yesterday_total * 1.5:
+            print(f"⚠️  TREND ALERT: rate limits spiking {yesterday_total}→{entry['total']} ({today})")
+        elif yesterday_total == 0:
+            print(f"⚠️  TREND ALERT: {entry['total']} rate limits today (threshold: {DAILY_WARN_THRESHOLD})")
+    else:
+        print(f"⚠️  TREND ALERT: {entry['total']} rate limits today (threshold: {DAILY_WARN_THRESHOLD})")
