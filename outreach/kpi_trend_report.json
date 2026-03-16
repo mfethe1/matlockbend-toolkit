@@ -1,18 +1,18 @@
 {
   "samples": 24,
   "latest": {
-    "ts": "2026-03-15T19:30:21.306685+00:00",
+    "ts": "2026-03-16T12:31:12.760240+00:00",
     "health": "AT_RISK",
     "pipeline_risk": "LOW",
     "total_sent": 169,
     "followups_due": 0,
     "reply_rate": 0.0,
     "bounce_rate": 0.0,
-    "x_slot": "weekend"
+    "x_slot": "midday"
   },
-  "avg_reply_rate": 0.0015,
-  "avg_followups_due": 29.21,
-  "high_risk_ratio": 0.3333,
-  "followups_delta": -5,
+  "avg_reply_rate": 0.0034,
+  "avg_followups_due": 25.92,
+  "high_risk_ratio": 0.2917,
+  "followups_delta": -37,
   "trend": "improving"
 }

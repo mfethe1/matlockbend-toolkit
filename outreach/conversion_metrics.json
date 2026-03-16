@@ -1,16 +1,16 @@
 {
-  "generated_at": "2026-03-16T10:32:44.098687+00:00",
+  "generated_at": "2026-03-16T12:31:12.692313+00:00",
   "total": 174,
   "status_counts": {
     "SENT": 153,
     "ERROR": 21
   },
   "delivery_rate": 0.8793,
-  "reply_rate": 0.0,
+  "reply_rate": 0.037037037037037035,
   "bounce_rate": 0.0,
-  "send_recency_hours": 15.03,
+  "send_recency_hours": 17.0,
   "followup_pressure_index": 0.0,
-  "funnel_health_score": 52.04,
+  "funnel_health_score": 51.63,
   "followups_due": 0,
   "followups_p1": 0,
   "followup_sla_breach_rate": 0.0,
@@ -18,5 +18,10 @@
   "followup_overdue_hours_p50": 0.0,
   "followup_overdue_hours_p90": 0.0,
   "followup_overdue_hours_max": 0.0,
-  "followup_queue": []
+  "followup_queue": [],
+  "reply_count": 1,
+  "reply_emails": [
+    "cprime.com"
+  ],
+  "reply_checked_at": "2026-03-16T13:31:34.808785+00:00"
 }

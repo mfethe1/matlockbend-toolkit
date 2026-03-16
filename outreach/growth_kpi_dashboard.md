@@ -1,5 +1,5 @@
 # Growth KPI Dashboard
-- Generated: 2026-03-16T07:31:54.812602+00:00
+- Generated: 2026-03-16T13:31:38.589218+00:00
 - Outreach health: HEALTHY
 - Pipeline risk: LOW
 - Total sent: 169
@@ -21,7 +21,7 @@
 - Immediate burst size recommendation: 0
 - Required daily follow-up volume: 0
 - Last-send recency: 36.84h (WARMING)
-- X recommended slot: morning
+- X recommended slot: midday
 
 ## Next Actions
 - No overdue follow-ups.

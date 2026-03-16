@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-03-15T19:30:21.339279+00:00",
+  "generated_at": "2026-03-16T12:31:12.793365+00:00",
   "count": 1,
   "top_severity": "medium",
   "alerts": [
     {
       "severity": "medium",
       "code": "LOW_REPLY_RATE",
-      "msg": "reply_rate=0.00%"
+      "msg": "reply_rate=0.65%"
     }
   ]
 }

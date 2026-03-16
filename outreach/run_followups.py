@@ -32,6 +32,12 @@ COMPANY_CONTEXT = {
     "Kingsmen Digital Ventures": "digital product teams",
     "ClearObject": "IoT and cloud engineering teams",
     "Appfire": "Atlassian ecosystem teams",
+    "Avenga": "Atlassian Platinum partner teams implementing Jira at scale",
+    "Contegix": "Jira Cloud and ITSM managed services teams",
+    "RightStar": "enterprise agile transformation teams using Jira Align and SAFe",
+    "Expium": "ITSM and Agile-at-Scale Atlassian delivery teams",
+    "Modus Create": "digital transformation teams running Jira Cloud migrations",
+    "ServiceRocket": "Atlassian enablement and training teams",
 }
 
 DEFAULT_CONTEXT = "engineering teams"

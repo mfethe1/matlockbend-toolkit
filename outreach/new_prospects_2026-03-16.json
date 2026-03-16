@@ -1,0 +1,52 @@
+{
+  "generated_at": "2026-03-16T11:32:00Z",
+  "batch": "2026-03-16",
+  "source": "Rosie hourly self-improvement — prospect refresh",
+  "prospects": [
+    {
+      "company": "Valiantys",
+      "contact": "contact@valiantys.com",
+      "icp_fit": "HIGH",
+      "signal": "Atlassian Platinum Solutions Partner, 200+ employees, EU/US presence, Jira/Confluence migration specialists",
+      "angle": "JiraFlow automates Jira grooming from GitHub commits — your clients cut sprint overhead by 80%",
+      "source": "Atlassian Marketplace",
+      "size_est": "200-500"
+    },
+    {
+      "company": "Isos Technology",
+      "contact": "hello@isostech.com",
+      "icp_fit": "HIGH",
+      "signal": "Atlassian Platinum Partner, US-based, Jira DevOps integrations focus",
+      "angle": "Ship JiraFlow to your DevOps clients — AI-powered Jira updates from git, zero manual entry",
+      "source": "Atlassian partner directory",
+      "size_est": "100-300"
+    },
+    {
+      "company": "Cprime",
+      "contact": "info@cprime.com",
+      "icp_fit": "HIGH",
+      "signal": "Atlassian Platinum Partner + Agile consultancy, 1000+ clients, US leader",
+      "angle": "JiraFlow is a natural upsell for your Agile/Jira clients — AI standup generation from GitHub",
+      "source": "Atlassian Marketplace",
+      "size_est": "500+"
+    },
+    {
+      "company": "Eficode",
+      "contact": "info@eficode.com",
+      "icp_fit": "HIGH",
+      "signal": "Atlassian Platinum Partner, DevOps automation focus, EU presence",
+      "angle": "Your DevOps automation clients will love JiraFlow — git activity → Jira updates, no code needed",
+      "source": "Atlassian partner directory",
+      "size_est": "200-500"
+    },
+    {
+      "company": "Riada",
+      "contact": "hello@riada.io",
+      "icp_fit": "MEDIUM",
+      "signal": "Atlassian vendor, builds Jira plugins, understands Jira pain points deeply",
+      "angle": "JiraFlow complements your Jira tooling — AI-driven ticket management from dev activity",
+      "source": "Atlassian Marketplace",
+      "size_est": "10-50"
+    }
+  ]
+}

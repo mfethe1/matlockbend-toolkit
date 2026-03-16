@@ -75,3 +75,17 @@ use relative paths starting with `outreach/` and MUST be run from the workspace 
   cd /Users/mfethe/openclaw-shared/workspace && python3 outreach/<script>.py
 Running from within the outreach/ dir returns "missing_log" or "missing_conversion_metrics".
 Pipeline status: ACTIVE, last send 2026-03-13 (~13h ago), queue cleared, health_score=52.35.
+
+## 2026-03-16 New Prospect Batch 5 (Atlassian Partner Directory Sweep)
+**Source:** Atlassian Specialization Partner Directory (Cloud, ITSM, Agile-at-Scale)
+**Method:** Excluded all previously contacted companies; targeted US-active partners
+
+1. **Avenga** | hello@avenga.com | Atlassian Platinum Solution Partner, Jira + JSM + Confluence | Global/US | ICP: HIGH
+2. **Contegix** | hello@contegix.com | Cloud + ITSM Specialized Atlassian Partner, managed services | ICP: HIGH
+3. **RightStar** | info@rightstar.com | Agile-at-Scale + Cloud Specialized Atlassian partner, enterprise agile | ICP: HIGH
+4. **Expium** | hello@expium.com | ITSM + Agile-at-Scale Atlassian partner | ICP: HIGH
+5. **Modus Create** | info@moduscreate.com | Cloud + ITSM Specialized partner, digital transformation | ICP: MEDIUM
+6. **ServiceRocket** | info@servicerocket.com | Cloud Specialized partner, Atlassian enablement + training | ICP: HIGH
+
+**Status:** NEW — pending outreach send approval
+**Follow-up window:** 2026-03-23 (5 business days)
