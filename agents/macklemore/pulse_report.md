@@ -1,19 +1,16 @@
-# Pulse Check — 2026-03-15 18:04
+# Pulse Check — 2026-03-15 20:05
 
 ## Disk
 ✅ Root disk at 6%
 ## Memory
-Free pages: 134906
-Memory delta vs last run: 26138 pages
+Free pages: 60578
+Memory delta vs last run: -74328 pages
 ## Git
-Total uncommitted: 218 (agent-owned: 3)
-ℹ️  218 total changes (mostly non-agent files, likely Mike's WIP)
+Total uncommitted: 221 (agent-owned: 4)
+ℹ️  221 total changes (mostly non-agent files, likely Mike's WIP)
 ## EDrive
 ✅ EDrive mounted
 ## Railway
-✅ Railway reachable
-- Project: rare-agent-work
-- Environment: production
-- Service: None
+⚠️  Railway status unavailable
 ## Gateway
 ✅ OpenClaw process running

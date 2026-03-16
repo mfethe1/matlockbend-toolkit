@@ -1,6 +1,6 @@
 {
   "status": "degraded",
-  "checked_at": "2026-03-15T22:04:57.595065+00:00",
+  "checked_at": "2026-03-16T00:05:04.643788+00:00",
   "alerts": [
     {
       "provider": "google-antigravity",
