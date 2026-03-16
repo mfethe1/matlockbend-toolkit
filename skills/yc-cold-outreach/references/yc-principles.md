@@ -55,3 +55,12 @@
 - **Persistence**: One email is rarely enough. Plan to follow up 2, 3, or 4 times (wait a few days between).
 - **Be Creative**: If they don't respond, try something different (e.g., a different subject line or a personalized video/GIF).
 - **No Resentment**: Nobody owes you a response. If they don't reply, move on and check back in a few months.
+
+### VIII. Follow-Up Cadence (The Revenue Driver)
+- **80% of responses come from follow-ups.** Do not stop at the first email.
+- Recommended Sequence:
+  - Day 1: Initial Email (The Hook & Value).
+  - Day 3: Quick bump ("Any thoughts on this?").
+  - Day 7: Value add (share a relevant insight, article, or brief case study).
+  - Day 14: The Breakup ("I'll stop bugging you, but here's where to find me if things change").
+- Keep follow-ups strictly threaded to the original email for context.
