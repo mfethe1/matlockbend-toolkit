@@ -1,23 +1,23 @@
-# Combined Pulse Report — 2026-03-15 22:05
+# Combined Pulse Report — 2026-03-16 03:05
 
 - run_mode: hourly
 
 ---
 ## check_oauth_health
 
-  "checked_at": "2026-03-16T02:05:03.441134+00:00",
+  "checked_at": "2026-03-16T07:05:04.719662+00:00",
   "alerts": [
     {
       "provider": "google-antigravity",
       "source": "token_expiry",
       "action": "re-auth required",
-      "detail": "EXPIRED 16d ago"
+      "detail": "EXPIRED 22d ago"
     },
     {
       "provider": "google-gemini-cli",
       "source": "token_expiry",
       "action": "re-auth required",
-      "detail": "EXPIRED 16d ago"
+      "detail": "EXPIRED 22d ago"
     }
   ]
 }
@@ -27,11 +27,12 @@
 ## Disk
 ✅ Root disk at 6%
 ## Memory
-Free pages: 657812
-Memory delta vs last run: -91516 pages
+Free pages: 183527
+Memory delta vs last run: -474285 pages
+ℹ️  Memory reclaimed by OS since last run (delta: -474285 pages, free: 183527 — OK)
 ## Git
-Total uncommitted: 220 (agent-owned: 3)
-ℹ️  220 total changes (mostly non-agent files, likely Mike's WIP)
+Total uncommitted: 224 (agent-owned: 4)
+ℹ️  224 total changes (mostly non-agent files, likely Mike's WIP)
 ## EDrive
 ✅ EDrive mounted
 ## Railway
@@ -46,12 +47,12 @@ Total uncommitted: 220 (agent-owned: 3)
 - parser_mode: jobs.json
 - jobs_enabled: 35
 - jobs_running_now: 1
-- jobs_with_issues: 1
+- jobs_with_issues: 0
 - jobs_with_invalid_model_refs: 0
 - model_autofixes_applied: 0
 - oauth_failover_model_autofixes_applied: 0
 - delivery_target_autofixes_applied: 0
-- avg_last_duration_ms: 77416
+- avg_last_duration_ms: 73738
 - p95_last_duration_ms: 309799
 - slow_jobs_over_60s: 11
 - max_slow_job_ms: 583436
@@ -62,14 +63,14 @@ Total uncommitted: 220 (agent-owned: 3)
 - 235s  Model Leaderboard Updater (Weekly)
 - 215s  Customer Feedback Cycle — All Projects (Wed 2 PM)
 - 194s  AgenticEdge Weekly Digest
-- 151s  Rare Agent Work stale PR / merge-health watcher
 - 99s  BB Review Day 3 — UX/Design Review (Wednesday)
 - 93s  BuildBid Daily Pressure Test
 - 84s  BB Review Day 4 — Tech Lead Synthesis + Go/No-Go (Thursday)
+- 76s  Tier3 Weekly End-to-End Messaging Tests
 - log_window_minutes: 180
 - gateway_embeddings_quota_errors(window): 0
-- gateway_embedded_api_rate_limit(window): 15
-- gateway_embedded_api_rate_limit_unique_minutes(window): 5
+- gateway_embedded_api_rate_limit(window): 3
+- gateway_embedded_api_rate_limit_unique_minutes(window): 1
 - node_gateway_etimedout(window): 10
 - llm_profile_failover(window): 0
 - llm_failover_errors(window): 0
@@ -77,14 +78,12 @@ Total uncommitted: 220 (agent-owned: 3)
 - node_module_missing_ignore_recovered_now: false
 - gateway_delivery_recovery_budget_exceeded(window_lines): 0
 - gateway_delivery_recovery_budget_exceeded(window_unique_runs): 0
-- gateway_telegram_chat_not_found(window): 2
+- gateway_telegram_chat_not_found(window): 0
 - gateway_telegram_chat_not_found_legacy_alias(window): 0
 - platform_signal_issues: 0
-- platform_signal_warnings: 2
-## Issues
-- 327db588-0b8c-4567-9324-809fd8998f32 | Weekly Strategy Optimization & Thesis Validation | status=error | consecutiveErrors=2 | stale=false | neverRan=false
+- platform_signal_warnings: 1
+🟡 Cron jobs healthy, but platform is degraded (warning-level signals)
 ## Platform Signals (Warnings)
-- ⚠️ telegram chat_not_found 2 times (warn >= 1)
 - ⚠️ node host gateway ETIMEDOUT events 10 (warn >= 10)
 
 ---
@@ -92,10 +91,10 @@ Total uncommitted: 220 (agent-owned: 3)
 
 ## Endpoint
 - Base: https://api-production-86f5.up.railway.app/api/v1/memu
-✅ Health endpoint OK (http=200, latency=178ms)
-- Latency samples(ms): 186 207 167 132 178
-- p95 latency(ms): 207
-✅ memU latency within target (<250ms median+p95): median=178ms, p95=207ms
+✅ Health endpoint OK (http=200, latency=145ms)
+- Latency samples(ms): 134 170 137 145 176
+- p95 latency(ms): 176
+✅ memU latency within target (<250ms median+p95): median=145ms, p95=176ms
 ## Auth Contract
 ✅ Search endpoint enforces auth (http=401)
 ✅ Search-text endpoint enforces auth (http=401)
@@ -106,10 +105,8 @@ Total uncommitted: 220 (agent-owned: 3)
 ---
 ## cron_retry_autofix
 
-- 🔄 Retrying job 'Weekly Strategy Optimization & Thesis Validation' (327db588-0b8c-4567-9324-809fd8998f32) due to error: ⚠️ ✉️ Message failed (timeout=600000ms)
-  ✅ Triggered successfully
 
-📊 Retry summary: attempts=1, succeeded=1, failed=0, cooldown_skips_rate_limit=0, cooldown_skips_timeout=0, max_retries_per_run=4
+✅ No retryable failed jobs found.
 
 ---
 ## delivery_queue_cleanup
