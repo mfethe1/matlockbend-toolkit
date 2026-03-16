@@ -6,7 +6,7 @@ from pathlib import Path
 import csv
 import json
 
-INP = Path('outreach/conversion_metrics.json')
+INP = Path('outreach/followup_schedule_snapshot.json')
 OUT_CSV = Path('outreach/followup_execution_queue.csv')
 OUT_MD = Path('outreach/followup_execution_queue.md')
 
@@ -17,7 +17,7 @@ def main() -> None:
         return
 
     data = json.loads(INP.read_text())
-    queue = data.get('followup_queue', [])
+    queue = data.get('followup_queue', data.get('priority_queue', []))
 
     # Rank by priority then age overdue desc
     def key(r: dict):

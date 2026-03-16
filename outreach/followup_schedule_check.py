@@ -11,8 +11,10 @@ import re
 LOG_GLOB = 'send_log_*.txt'
 LOG_DIR = Path('outreach')
 SNAPSHOT = Path('outreach/followup_schedule_snapshot.json')
+SUPPRESSION_FILE = Path('outreach/suppression_list.json')
 FOLLOWUP_DAYS = 3
 UPCOMING_WINDOW_HOURS = 24
+MAX_TOUCHES = 5  # suppress after this many total contacts
 
 
 def iter_log_files() -> list[Path]:
@@ -65,7 +67,23 @@ def main() -> None:
         rows.extend(parse_line(l) for l in log_file.read_text().splitlines() if l.strip())
     rows = [r for r in rows if r]
 
-    rows_latest = latest_touch_by_recipient(rows)
+    # Load suppression list
+    suppressed_emails: set[str] = set()
+    if SUPPRESSION_FILE.exists():
+        try:
+            supp = json.loads(SUPPRESSION_FILE.read_text())
+            suppressed_emails = {e['email'] for e in supp.get('suppressed', [])}
+        except Exception:
+            pass
+
+    # Count touches per recipient; suppress those exceeding MAX_TOUCHES
+    touch_counts: dict[str, int] = {}
+    for r in rows:
+        touch_counts[r['recipient']] = touch_counts.get(r['recipient'], 0) + 1
+    max_touch_suppressed = {e for e, c in touch_counts.items() if c >= MAX_TOUCHES}
+    suppressed_emails |= max_touch_suppressed
+
+    rows_latest = [r for r in latest_touch_by_recipient(rows) if r['recipient'] not in suppressed_emails]
 
     overdue = []
     upcoming = []

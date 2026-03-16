@@ -1,5 +1,5 @@
 {
-  "_comment": "Permanently failing addresses — suppressed after 3+ consecutive ERROR sends. Do not retry.",
+  "_comment": "Permanently failing addresses \u2014 suppressed after 3+ consecutive ERROR sends. Do not retry.",
   "suppressed_at": "2026-03-16T18:30:00Z",
   "addresses": [
     "solutions@appfire.com",
@@ -8,5 +8,140 @@
     "hello@kingsmendv.com",
     "contact@markmurphy.io"
   ],
-  "reason": "4+ consecutive ERROR sends across multiple log dates (2026-03-02 through 2026-03-06)"
+  "reason": "4+ consecutive ERROR sends across multiple log dates (2026-03-02 through 2026-03-06)",
+  "suppressed": [
+    {
+      "email": "jeff.kavlick@morelandconnect.com",
+      "company": "MorelandConnect",
+      "reason": "max_touches_exceeded",
+      "touch_count": 16,
+      "suppressed_at": "2026-03-16T22:34:47.185203+00:00"
+    },
+    {
+      "email": "contact@markmurphy.io",
+      "company": "MorelandConnect",
+      "reason": "max_touches_exceeded",
+      "touch_count": 16,
+      "suppressed_at": "2026-03-16T22:34:47.185336+00:00"
+    },
+    {
+      "email": "hello@kingsmendv.com",
+      "company": "Kingsmen Digital Ventures",
+      "reason": "max_touches_exceeded",
+      "touch_count": 16,
+      "suppressed_at": "2026-03-16T22:34:47.185340+00:00"
+    },
+    {
+      "email": "iot@clearobject.com",
+      "company": "ClearObject",
+      "reason": "max_touches_exceeded",
+      "touch_count": 16,
+      "suppressed_at": "2026-03-16T22:34:47.185342+00:00"
+    },
+    {
+      "email": "solutions@appfire.com",
+      "company": "Appfire",
+      "reason": "max_touches_exceeded",
+      "touch_count": 16,
+      "suppressed_at": "2026-03-16T22:34:47.185344+00:00"
+    },
+    {
+      "email": "info@releaseteam.com",
+      "company": "ReleaseTEAM",
+      "reason": "max_touches_exceeded",
+      "touch_count": 7,
+      "suppressed_at": "2026-03-16T22:34:47.185346+00:00"
+    },
+    {
+      "email": "marketing@moserit.com",
+      "company": "Moser Consulting",
+      "reason": "max_touches_exceeded",
+      "touch_count": 7,
+      "suppressed_at": "2026-03-16T22:34:47.185348+00:00"
+    },
+    {
+      "email": "hello@tsh.io",
+      "company": "The Software House",
+      "reason": "max_touches_exceeded",
+      "touch_count": 7,
+      "suppressed_at": "2026-03-16T22:34:47.185349+00:00"
+    },
+    {
+      "email": "contact@praecipio.com",
+      "company": "Praecipio",
+      "reason": "max_touches_exceeded",
+      "touch_count": 7,
+      "suppressed_at": "2026-03-16T22:34:47.185351+00:00"
+    },
+    {
+      "email": "support@deviniti.com",
+      "company": "Deviniti",
+      "reason": "max_touches_exceeded",
+      "touch_count": 5,
+      "suppressed_at": "2026-03-16T22:35:46.393306+00:00"
+    },
+    {
+      "email": "apps@isostech.com",
+      "company": "Isos Technology",
+      "reason": "max_touches_exceeded",
+      "touch_count": 5,
+      "suppressed_at": "2026-03-16T22:35:46.393450+00:00"
+    },
+    {
+      "email": "contact@valiantys.com",
+      "company": "Valiantys",
+      "reason": "max_touches_exceeded",
+      "touch_count": 5,
+      "suppressed_at": "2026-03-16T22:35:46.393454+00:00"
+    },
+    {
+      "email": "hello@adaptavist.com",
+      "company": "Adaptavist",
+      "reason": "max_touches_exceeded",
+      "touch_count": 5,
+      "suppressed_at": "2026-03-16T22:35:46.393456+00:00"
+    },
+    {
+      "email": "info@catworkx.com",
+      "company": "catworkx",
+      "reason": "max_touches_exceeded",
+      "touch_count": 5,
+      "suppressed_at": "2026-03-16T22:35:46.393458+00:00"
+    },
+    {
+      "email": "info@empyra.com",
+      "company": "unknown",
+      "reason": "max_touches_exceeded",
+      "touch_count": 5,
+      "suppressed_at": "2026-03-16T22:35:46.393459+00:00"
+    },
+    {
+      "email": "hello@thoughtbot.com",
+      "company": "unknown",
+      "reason": "max_touches_exceeded",
+      "touch_count": 5,
+      "suppressed_at": "2026-03-16T22:35:46.393461+00:00"
+    },
+    {
+      "email": "info@fueled.com",
+      "company": "unknown",
+      "reason": "max_touches_exceeded",
+      "touch_count": 5,
+      "suppressed_at": "2026-03-16T22:35:46.393462+00:00"
+    },
+    {
+      "email": "sales@txidigital.com",
+      "company": "unknown",
+      "reason": "max_touches_exceeded",
+      "touch_count": 5,
+      "suppressed_at": "2026-03-16T22:35:46.393464+00:00"
+    },
+    {
+      "email": "contact@metalab.com",
+      "company": "unknown",
+      "reason": "max_touches_exceeded",
+      "touch_count": 5,
+      "suppressed_at": "2026-03-16T22:35:46.393465+00:00"
+    }
+  ]
 }
