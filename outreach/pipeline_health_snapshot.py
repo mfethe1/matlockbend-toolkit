@@ -30,6 +30,7 @@ def parse_rows() -> tuple[list[dict], list[Path]]:
             status = re.search(r'status=([^/]+)', line)
             recipient = re.search(r'recipient=([^/ ]+)', line)
             company = re.search(r'company=([^/]+)', line)
+            msg_type = re.search(r'type=([^/ ]+)', line)
             if not ts or not recipient:
                 continue
             rows.append(
@@ -38,6 +39,7 @@ def parse_rows() -> tuple[list[dict], list[Path]]:
                     'status': (status.group(1).strip() if status else 'UNKNOWN'),
                     'recipient': recipient.group(1).strip(),
                     'company': (company.group(1).strip() if company else 'unknown'),
+                    'type': (msg_type.group(1).strip() if msg_type else 'initial'),
                 }
             )
     return rows, log_files
@@ -88,8 +90,15 @@ def main() -> None:
     status_counts = Counter(r['status'] for r in rows)
     domains = Counter(r['recipient'].split('@')[-1].lower() for r in rows)
 
+    # Track recipients who already received a follow-up
+    followed_up: set[str] = {r['recipient'] for r in rows if r.get('type') == 'followup'}
+
     due = []
     for r in rows:
+        if r.get('type') != 'initial':
+            continue
+        if r['recipient'] in followed_up:
+            continue
         due_at = r['sent_at'] + timedelta(days=FOLLOWUP_DAYS)
         if now >= due_at:
             overdue_days = int((now - due_at).total_seconds() // 86400)

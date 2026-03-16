@@ -18,6 +18,7 @@ def parse_row(line: str) -> dict | None:
     recipient = re.search(r"recipient=([^/ ]+)", line)
     company = re.search(r"company=([^/]+)", line)
     status = re.search(r"status=([^/]+)", line)
+    msg_type = re.search(r"type=([^/ ]+)", line)
     if not (ts and recipient and status):
         return None
     sent_at = datetime.fromisoformat(ts.group(1).replace("Z", "+00:00"))
@@ -26,6 +27,7 @@ def parse_row(line: str) -> dict | None:
         "recipient": recipient.group(1).strip(),
         "company": (company.group(1).strip() if company else "unknown"),
         "status": status.group(1).strip().upper(),
+        "type": (msg_type.group(1).strip() if msg_type else "initial"),
     }
 
 
@@ -70,21 +72,24 @@ def main() -> None:
         except Exception:
             pass
 
-    # Build per-recipient latest send timestamp (for dedup: skip if already followed up)
-    latest_sent: dict[str, float] = {}
+    # Build per-recipient latest follow-up timestamp (for dedup: skip if already followed up)
+    latest_followup: dict[str, float] = {}
     for r in rows:
-        if r["status"] == "SENT":
+        if r["status"] == "SENT" and r.get("type") == "followup":
             ts = r["sent_at"].timestamp()
-            if ts > latest_sent.get(r["recipient"], 0):
-                latest_sent[r["recipient"]] = ts
+            if ts > latest_followup.get(r["recipient"], 0):
+                latest_followup[r["recipient"]] = ts
 
     overdue = []
     seen_overdue: set[str] = set()
     for r in rows:
+        # Only consider initial sends (no type field) as candidates for follow-up
+        if r.get("type") == "followup":
+            continue
         due = r["sent_at"].timestamp() + FOLLOWUP_DAYS * 86400
         if now.timestamp() >= due and r["status"] == "SENT":
-            # Skip if a more recent send for this recipient already covers follow-up
-            if latest_sent.get(r["recipient"], 0) > due:
+            # Skip if a follow-up was already sent after the due date
+            if latest_followup.get(r["recipient"], 0) > due:
                 continue
             # Dedup: only one entry per recipient in the overdue queue
             if r["recipient"] in seen_overdue:

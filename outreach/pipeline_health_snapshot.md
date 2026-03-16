@@ -1,30 +1,14 @@
 # Outreach Pipeline Health Snapshot
-- Generated: 2026-03-16T07:31:54.781318+00:00
-- Snapshot age (hours): 0.01
+- Generated: 2026-03-16T10:33:28.412512+00:00
 - Total sent: 174
+- Last sent at: 2026-03-15T19:31:07+00:00
+- Hours since last send: 15.04
+- Activity status: ACTIVE
 - Sent rate: 87.93%
-- Follow-ups due: 72
-- Risk level: HIGH
+- Follow-ups due: 0
+- Max overdue days: 0
+- Risk level: LOW
 - Top domains: morelandconnect.com(16), markmurphy.io(16), kingsmendv.com(16), clearobject.com(16), appfire.com(16)
 
 ## Due Recipients
-- jeff.kavlick@morelandconnect.com | MorelandConnect | due_at=2026-02-19T05:42:03+00:00
-- contact@markmurphy.io | MorelandConnect | due_at=2026-02-19T05:42:11+00:00
-- hello@kingsmendv.com | Kingsmen Digital Ventures | due_at=2026-02-19T05:42:19+00:00
-- iot@clearobject.com | ClearObject | due_at=2026-02-19T05:42:28+00:00
-- solutions@appfire.com | Appfire | due_at=2026-02-19T05:42:37+00:00
-- jeff.kavlick@morelandconnect.com | MorelandConnect | due_at=2026-03-05T14:00:51+00:00
-- contact@markmurphy.io | MorelandConnect | due_at=2026-03-05T14:00:51+00:00
-- hello@kingsmendv.com | Kingsmen Digital Ventures | due_at=2026-03-05T14:00:51+00:00
-- iot@clearobject.com | ClearObject | due_at=2026-03-05T14:00:51+00:00
-- solutions@appfire.com | Appfire | due_at=2026-03-05T14:00:51+00:00
-- jeff.kavlick@morelandconnect.com | MorelandConnect | due_at=2026-03-05T14:02:07+00:00
-- contact@markmurphy.io | MorelandConnect | due_at=2026-03-05T14:02:07+00:00
-- hello@kingsmendv.com | Kingsmen Digital Ventures | due_at=2026-03-05T14:02:07+00:00
-- iot@clearobject.com | ClearObject | due_at=2026-03-05T14:02:07+00:00
-- solutions@appfire.com | Appfire | due_at=2026-03-05T14:02:07+00:00
-- info@releaseteam.com | ReleaseTEAM | due_at=2026-03-05T14:04:03+00:00
-- marketing@moserit.com | Moser Consulting | due_at=2026-03-05T14:04:03+00:00
-- hello@tsh.io | The Software House | due_at=2026-03-05T14:04:03+00:00
-- contact@praecipio.com | Praecipio | due_at=2026-03-05T14:04:03+00:00
-- info@releaseteam.com | ReleaseTEAM | due_at=2026-03-08T19:25:00+00:00
+- none
