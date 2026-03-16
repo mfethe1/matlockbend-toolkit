@@ -330,6 +330,10 @@ Any claimed workflow step must end with:
 
 Never exit a workflow session without reporting step outcome.
 
+## Antfarm Delegation Rule (Mandatory Pre-Check)
+
+Before starting any multi-step coding task (≥3 phases), every agent MUST check `ANTFARM_DELEGATION.md` and route to antfarm if the task maps to `feature-dev`, `bug-fix`, or `security-audit`. CLI: `antfarm workflow run <workflow-id> "<task with acceptance criteria>"`. See `ANTFARM_DELEGATION.md` for the full decision gate, task string contract, and monitoring rules.
+
 ## ULTRAWORK Policy (OMO-aligned)
 
 - Default to action. If the next step is safe and reversible, execute it without asking for permission.
