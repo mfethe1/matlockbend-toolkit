@@ -84,18 +84,20 @@ else
   echo "⚠️  EDrive NOT mounted" >> "$REPORT_FILE"
 fi
 
-# 5. Railway status
+# 5. Railway / JiraFlow API health (direct endpoint check — CLI auth unreliable)
 echo "## Railway" >> "$REPORT_FILE"
-if command -v railway &>/dev/null; then
-  RAILWAY_STATUS=$(railway status 2>/dev/null || true)
-  if echo "$RAILWAY_STATUS" | grep -q "Project:"; then
-    echo "✅ Railway reachable" >> "$REPORT_FILE"
-    echo "$RAILWAY_STATUS" | sed 's/^/- /' >> "$REPORT_FILE"
-  else
-    echo "⚠️  Railway status unavailable" >> "$REPORT_FILE"
-  fi
+JIRAFLOW_URL="https://api-production-86f5.up.railway.app"
+HTTP_CODE=$(curl -sf -o /dev/null -w "%{http_code}" --connect-timeout 8 "${JIRAFLOW_URL}/health" 2>/dev/null || echo "000")
+if [ "$HTTP_CODE" = "200" ] || [ "$HTTP_CODE" = "401" ]; then
+  echo "✅ JiraFlow API reachable (HTTP $HTTP_CODE)" >> "$REPORT_FILE"
 else
-  echo "⚠️  railway CLI not installed" >> "$REPORT_FILE"
+  # Try root path as fallback
+  HTTP_CODE2=$(curl -sf -o /dev/null -w "%{http_code}" --connect-timeout 8 "${JIRAFLOW_URL}/" 2>/dev/null || echo "000")
+  if [ "$HTTP_CODE2" != "000" ]; then
+    echo "✅ JiraFlow API reachable (HTTP $HTTP_CODE2)" >> "$REPORT_FILE"
+  else
+    echo "⚠️  JiraFlow API unreachable (HTTP $HTTP_CODE)" >> "$REPORT_FILE"
+  fi
 fi
 
 # 6. OpenClaw gateway
