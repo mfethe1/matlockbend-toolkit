@@ -1,16 +1,16 @@
-# Pulse Check — 2026-03-16 07:05
+# Pulse Check — 2026-03-16 12:07
 
 ## Disk
 ✅ Root disk at 6%
 ## Memory
-Free pages: 222735
-Memory delta vs last run: -76594 pages
+Free pages: 175205
+Memory delta vs last run: -47530 pages
 ## Git
-Total uncommitted: 240 (agent-owned: 3)
-ℹ️  240 total changes (mostly non-agent files, likely Mike's WIP)
+Total uncommitted: 235 (agent-owned: 7)
+⚠️  7 agent-owned files uncommitted — auto-commit candidate
 ## EDrive
 ✅ EDrive mounted
 ## Railway
-⚠️  Railway status unavailable
+✅ JiraFlow API reachable (HTTP 200)
 ## Gateway
 ✅ OpenClaw process running
