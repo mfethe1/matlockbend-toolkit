@@ -1,33 +1,30 @@
 # Outreach Pipeline Health Snapshot
-- Generated: 2026-03-15T19:30:21.212109+00:00
-- Total sent: 169
-- Last sent at: 2026-03-13T22:39:58+00:00
-- Hours since last send: 44.84
-- Activity status: IDLE_1_TO_3_DAYS
-- Sent rate: 87.57%
+- Generated: 2026-03-16T07:31:54.781318+00:00
+- Snapshot age (hours): 0.01
+- Total sent: 174
+- Sent rate: 87.93%
 - Follow-ups due: 72
-- Max overdue days: 24
 - Risk level: HIGH
-- Top domains: morelandconnect.com(15), markmurphy.io(15), kingsmendv.com(15), clearobject.com(15), appfire.com(15)
+- Top domains: morelandconnect.com(16), markmurphy.io(16), kingsmendv.com(16), clearobject.com(16), appfire.com(16)
 
 ## Due Recipients
-- jeff.kavlick@morelandconnect.com | MorelandConnect | due_at=2026-02-19T05:42:03+00:00 | overdue_days=24
-- contact@markmurphy.io | MorelandConnect | due_at=2026-02-19T05:42:11+00:00 | overdue_days=24
-- hello@kingsmendv.com | Kingsmen Digital Ventures | due_at=2026-02-19T05:42:19+00:00 | overdue_days=24
-- iot@clearobject.com | ClearObject | due_at=2026-02-19T05:42:28+00:00 | overdue_days=24
-- solutions@appfire.com | Appfire | due_at=2026-02-19T05:42:37+00:00 | overdue_days=24
-- jeff.kavlick@morelandconnect.com | MorelandConnect | due_at=2026-03-05T14:00:51+00:00 | overdue_days=10
-- contact@markmurphy.io | MorelandConnect | due_at=2026-03-05T14:00:51+00:00 | overdue_days=10
-- hello@kingsmendv.com | Kingsmen Digital Ventures | due_at=2026-03-05T14:00:51+00:00 | overdue_days=10
-- iot@clearobject.com | ClearObject | due_at=2026-03-05T14:00:51+00:00 | overdue_days=10
-- solutions@appfire.com | Appfire | due_at=2026-03-05T14:00:51+00:00 | overdue_days=10
-- jeff.kavlick@morelandconnect.com | MorelandConnect | due_at=2026-03-05T14:02:07+00:00 | overdue_days=10
-- contact@markmurphy.io | MorelandConnect | due_at=2026-03-05T14:02:07+00:00 | overdue_days=10
-- hello@kingsmendv.com | Kingsmen Digital Ventures | due_at=2026-03-05T14:02:07+00:00 | overdue_days=10
-- iot@clearobject.com | ClearObject | due_at=2026-03-05T14:02:07+00:00 | overdue_days=10
-- solutions@appfire.com | Appfire | due_at=2026-03-05T14:02:07+00:00 | overdue_days=10
-- info@releaseteam.com | ReleaseTEAM | due_at=2026-03-05T14:04:03+00:00 | overdue_days=10
-- marketing@moserit.com | Moser Consulting | due_at=2026-03-05T14:04:03+00:00 | overdue_days=10
-- hello@tsh.io | The Software House | due_at=2026-03-05T14:04:03+00:00 | overdue_days=10
-- contact@praecipio.com | Praecipio | due_at=2026-03-05T14:04:03+00:00 | overdue_days=10
-- info@releaseteam.com | ReleaseTEAM | due_at=2026-03-08T19:25:00+00:00 | overdue_days=7
+- jeff.kavlick@morelandconnect.com | MorelandConnect | due_at=2026-02-19T05:42:03+00:00
+- contact@markmurphy.io | MorelandConnect | due_at=2026-02-19T05:42:11+00:00
+- hello@kingsmendv.com | Kingsmen Digital Ventures | due_at=2026-02-19T05:42:19+00:00
+- iot@clearobject.com | ClearObject | due_at=2026-02-19T05:42:28+00:00
+- solutions@appfire.com | Appfire | due_at=2026-02-19T05:42:37+00:00
+- jeff.kavlick@morelandconnect.com | MorelandConnect | due_at=2026-03-05T14:00:51+00:00
+- contact@markmurphy.io | MorelandConnect | due_at=2026-03-05T14:00:51+00:00
+- hello@kingsmendv.com | Kingsmen Digital Ventures | due_at=2026-03-05T14:00:51+00:00
+- iot@clearobject.com | ClearObject | due_at=2026-03-05T14:00:51+00:00
+- solutions@appfire.com | Appfire | due_at=2026-03-05T14:00:51+00:00
+- jeff.kavlick@morelandconnect.com | MorelandConnect | due_at=2026-03-05T14:02:07+00:00
+- contact@markmurphy.io | MorelandConnect | due_at=2026-03-05T14:02:07+00:00
+- hello@kingsmendv.com | Kingsmen Digital Ventures | due_at=2026-03-05T14:02:07+00:00
+- iot@clearobject.com | ClearObject | due_at=2026-03-05T14:02:07+00:00
+- solutions@appfire.com | Appfire | due_at=2026-03-05T14:02:07+00:00
+- info@releaseteam.com | ReleaseTEAM | due_at=2026-03-05T14:04:03+00:00
+- marketing@moserit.com | Moser Consulting | due_at=2026-03-05T14:04:03+00:00
+- hello@tsh.io | The Software House | due_at=2026-03-05T14:04:03+00:00
+- contact@praecipio.com | Praecipio | due_at=2026-03-05T14:04:03+00:00
+- info@releaseteam.com | ReleaseTEAM | due_at=2026-03-08T19:25:00+00:00

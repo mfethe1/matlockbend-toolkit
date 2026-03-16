@@ -1,16 +1,16 @@
 {
-  "generated_at": "2026-03-15T19:30:21.257526+00:00",
+  "generated_at": "2026-03-16T07:31:54.812602+00:00",
   "outreach": {
     "total_sent": 169,
-    "delivery_rate": 0.8757,
-    "reply_rate": 0.0,
+    "delivery_rate": 0.8793,
+    "reply_rate": 0.037037037037037035,
     "bounce_rate": 0.0,
     "followups_due": 0,
     "followup_ratio": 0.0,
-    "avg_overdue_hours": 1.96,
-    "median_overdue_hours": 1.96,
-    "p95_overdue_hours": 1.96,
-    "max_overdue_hours": 1.96,
+    "avg_overdue_hours": 0.0,
+    "median_overdue_hours": 0.0,
+    "p95_overdue_hours": 0.0,
+    "max_overdue_hours": 0.0,
     "sla_breach_count": 0,
     "sla_breach_rate": 0.0,
     "severe_breach_count_7d": 0,
@@ -28,10 +28,10 @@
     "send_recency_hours": 36.84,
     "send_activity": "WARMING",
     "pipeline_risk": "LOW",
-    "health": "AT_RISK"
+    "health": "HEALTHY"
   },
   "x_marketing": {
-    "recommended_next_slot": "weekend",
+    "recommended_next_slot": "morning",
     "slot_scores": {
       "morning": 0.14285714285714285,
       "midday": 0.18571428571428572,
@@ -39,7 +39,7 @@
       "weekend": 0.25
     },
     "why": "Highest smoothed engagement score (0.250) with current sparse data",
-    "source": "x_slot_recommendation"
+    "source": "weekday_guard_fallback"
   },
   "next_actions": [
     "No overdue follow-ups.",

@@ -6,7 +6,7 @@
     "ERROR": 21
   },
   "delivery_rate": 0.8793,
-  "reply_rate": 0.0065,
+  "reply_rate": 0.037037037037037035,
   "bounce_rate": 0.0,
   "send_recency_hours": 2.01,
   "followup_pressure_index": 0.0,
@@ -18,5 +18,10 @@
   "followup_overdue_hours_p50": 0.0,
   "followup_overdue_hours_p90": 0.0,
   "followup_overdue_hours_max": 0.0,
-  "followup_queue": []
+  "followup_queue": [],
+  "reply_count": 1,
+  "reply_emails": [
+    "cprime.com"
+  ],
+  "reply_checked_at": "2026-03-16T07:31:42.615113+00:00"
 }
