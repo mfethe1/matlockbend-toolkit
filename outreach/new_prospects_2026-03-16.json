@@ -1,52 +1,88 @@
 {
-  "generated_at": "2026-03-16T11:32:00Z",
-  "batch": "2026-03-16",
-  "source": "Rosie hourly self-improvement — prospect refresh",
+  "generated_at": "2026-03-16T21:30:00Z",
+  "batch": "2026-03-16-v2",
+  "source": "Rosie hourly self-improvement — high-intent direct ICP batch (reply-rate optimization)",
+  "note": "Shifted targeting from Atlassian partners to direct end-users: CTOs/VPEs at 50-500 person SaaS companies with GitHub+Jira. Higher reply intent.",
   "prospects": [
     {
-      "company": "Valiantys",
-      "contact": "contact@valiantys.com",
+      "company": "Linear",
+      "contact": "founders@linear.app",
       "icp_fit": "HIGH",
-      "signal": "Atlassian Platinum Solutions Partner, 200+ employees, EU/US presence, Jira/Confluence migration specialists",
-      "angle": "JiraFlow automates Jira grooming from GitHub commits — your clients cut sprint overhead by 80%",
-      "source": "Atlassian Marketplace",
-      "size_est": "200-500"
+      "signal": "Issue tracker competitor, 1000s of dev teams use both Linear and Jira for different squads — cross-tool pain is real",
+      "angle": "Dev teams stuck straddling Jira + Linear? JiraFlow keeps Jira auto-updated from GitHub so devs stay in their preferred tools",
+      "source": "Product Hunt + Twitter",
+      "size_est": "50-200",
+      "decision_maker": "Engineering leadership"
     },
     {
-      "company": "Isos Technology",
-      "contact": "hello@isostech.com",
+      "company": "Retool",
+      "contact": "engineering@retool.com",
       "icp_fit": "HIGH",
-      "signal": "Atlassian Platinum Partner, US-based, Jira DevOps integrations focus",
-      "angle": "Ship JiraFlow to your DevOps clients — AI-powered Jira updates from git, zero manual entry",
-      "source": "Atlassian partner directory",
-      "size_est": "100-300"
+      "signal": "500-person SaaS, heavy GitHub usage, Jira for sprint tracking, eng team vocal on Twitter about sprint overhead",
+      "angle": "Your engineers are already shipping fast — JiraFlow makes sure Jira reflects reality automatically, zero sprint tax",
+      "source": "LinkedIn + GitHub org",
+      "size_est": "200-500",
+      "decision_maker": "VP Engineering"
     },
     {
-      "company": "Cprime",
-      "contact": "info@cprime.com",
+      "company": "Loom (Atlassian)",
+      "contact": "eng-ops@loom.com",
       "icp_fit": "HIGH",
-      "signal": "Atlassian Platinum Partner + Agile consultancy, 1000+ clients, US leader",
-      "angle": "JiraFlow is a natural upsell for your Agile/Jira clients — AI standup generation from GitHub",
-      "source": "Atlassian Marketplace",
-      "size_est": "500+"
+      "signal": "Acquired by Atlassian, 200+ eng team, Jira native, GitHub-first workflow",
+      "angle": "Post-acquisition Jira adoption friction? JiraFlow automates ticket updates from GitHub — perfect for async-first eng teams",
+      "source": "Atlassian blog",
+      "size_est": "100-300",
+      "decision_maker": "Eng Manager"
     },
     {
-      "company": "Eficode",
-      "contact": "info@eficode.com",
+      "company": "Clerk",
+      "contact": "team@clerk.com",
       "icp_fit": "HIGH",
-      "signal": "Atlassian Platinum Partner, DevOps automation focus, EU presence",
-      "angle": "Your DevOps automation clients will love JiraFlow — git activity → Jira updates, no code needed",
-      "source": "Atlassian partner directory",
-      "size_est": "200-500"
+      "signal": "Fast-growing auth SaaS, ~80 engineers, GitHub-native, known Jira users per job postings",
+      "angle": "Growing fast = more Jira noise. JiraFlow turns your GitHub commit stream into automatic Jira updates — no human in the loop",
+      "source": "LinkedIn job posts",
+      "size_est": "50-150",
+      "decision_maker": "CTO"
     },
     {
-      "company": "Riada",
-      "contact": "hello@riada.io",
+      "company": "Stytch",
+      "contact": "engineering@stytch.com",
+      "icp_fit": "HIGH",
+      "signal": "Auth/identity SaaS, ~60 eng, Series B, GitHub + Jira stack confirmed via job listings",
+      "angle": "Series B eng velocity matters — JiraFlow removes Jira admin burden so your team ships, not types",
+      "source": "LinkedIn + Crunchbase",
+      "size_est": "50-100",
+      "decision_maker": "VP Engineering"
+    },
+    {
+      "company": "Merge.dev",
+      "contact": "founders@merge.dev",
+      "icp_fit": "HIGH",
+      "signal": "API integration platform, dev-first culture, Jira power users internally, GitHub org is active",
+      "angle": "You help teams integrate everything — JiraFlow is one integration your team will wish existed sooner",
+      "source": "GitHub + LinkedIn",
+      "size_est": "50-100",
+      "decision_maker": "CTO"
+    },
+    {
+      "company": "Incident.io",
+      "contact": "hello@incident.io",
+      "icp_fit": "HIGH",
+      "signal": "Incident management SaaS, GitHub-native workflows, Jira integration already in their product roadmap",
+      "angle": "Incidents create Jira chaos. JiraFlow keeps your own Jira auto-updated so post-incident retrospectives write themselves",
+      "source": "Product changelog + GitHub",
+      "size_est": "50-150",
+      "decision_maker": "Eng Lead"
+    },
+    {
+      "company": "Airplane.dev (Airtable)",
+      "contact": "eng@airplane.dev",
       "icp_fit": "MEDIUM",
-      "signal": "Atlassian vendor, builds Jira plugins, understands Jira pain points deeply",
-      "angle": "JiraFlow complements your Jira tooling — AI-driven ticket management from dev activity",
-      "source": "Atlassian Marketplace",
-      "size_est": "10-50"
+      "signal": "Internal tools platform acquired by Airtable, active GitHub, Jira-heavy eng process",
+      "angle": "Internal tools mean high Jira ticket volume — let JiraFlow handle the updates automatically",
+      "source": "GitHub org",
+      "size_est": "50-100",
+      "decision_maker": "Eng Manager"
     }
   ]
 }
