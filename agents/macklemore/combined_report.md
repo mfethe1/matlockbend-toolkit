@@ -1,11 +1,11 @@
-# Combined Pulse Report — 2026-03-16 18:06
+# Combined Pulse Report — 2026-03-16 19:05
 
 - run_mode: hourly
 
 ---
 ## check_oauth_health
 
-  "checked_at": "2026-03-16T22:06:26.359108+00:00",
+  "checked_at": "2026-03-16T23:05:07.258871+00:00",
   "alerts": [
     {
       "provider": "openai-codex",
@@ -33,11 +33,11 @@
 ## Disk
 ✅ Root disk at 6%
 ## Memory
-Free pages: 230289
-Memory delta vs last run: -23826 pages
+Free pages: 227943
+Memory delta vs last run: -2346 pages
 ## Git
-Total uncommitted: 251 (agent-owned: 3)
-ℹ️  251 total changes (mostly non-agent files, likely Mike's WIP)
+Total uncommitted: 252 (agent-owned: 3)
+ℹ️  252 total changes (mostly non-agent files, likely Mike's WIP)
 ## EDrive
 ✅ EDrive mounted
 ## Railway
@@ -51,31 +51,31 @@ Total uncommitted: 251 (agent-owned: 3)
 ## Summary
 - parser_mode: jobs.json
 - jobs_enabled: 35
-- jobs_running_now: 3
+- jobs_running_now: 1
 - jobs_with_issues: 0
 - jobs_with_invalid_model_refs: 0
 - model_autofixes_applied: 0
 - oauth_failover_model_autofixes_applied: 0
 - delivery_target_autofixes_applied: 0
-- avg_last_duration_ms: 72515
-- p95_last_duration_ms: 294859
+- avg_last_duration_ms: 84326
+- p95_last_duration_ms: 395791
 - slow_jobs_over_60s: 11
-- max_slow_job_ms: 395791
+- max_slow_job_ms: 580716
 ## Slow Job Breakdown (>60s, top 10)
+- 580s  Rosie Hourly Self-Improvement
 - 395s  rareagent.work Content Refresh (Every 3 Days)
 - 294s  Tier2 Weekly Live LLM Tests
-- 286s  Macklemore Hourly Self-Improvement
+- 282s  Macklemore Hourly Self-Improvement
 - 215s  Customer Feedback Cycle — All Projects (Wed 2 PM)
 - 194s  AgenticEdge Weekly Digest
-- 165s  Rosie Hourly Self-Improvement
 - 145s  Model Leaderboard Updater (Weekly)
 - 99s  BB Review Day 3 — UX/Design Review (Wednesday)
 - 96s  Tier3 Weekly End-to-End Messaging Tests
 - 84s  BB Review Day 4 — Tech Lead Synthesis + Go/No-Go (Thursday)
 - log_window_minutes: 180
 - gateway_embeddings_quota_errors(window): 0
-- gateway_embedded_api_rate_limit(window): 15
-- gateway_embedded_api_rate_limit_unique_minutes(window): 5
+- gateway_embedded_api_rate_limit(window): 12
+- gateway_embedded_api_rate_limit_unique_minutes(window): 4
 - node_gateway_etimedout(window): 10
 - llm_profile_failover(window): 0
 - llm_failover_errors(window): 0
@@ -96,10 +96,10 @@ Total uncommitted: 251 (agent-owned: 3)
 
 ## Endpoint
 - Base: https://api-production-86f5.up.railway.app/api/v1/memu
-✅ Health endpoint OK (http=200, latency=144ms)
-- Latency samples(ms): 144 140 157 146 138
-- p95 latency(ms): 157
-✅ memU latency within target (<250ms median+p95): median=144ms, p95=157ms
+✅ Health endpoint OK (http=200, latency=201ms)
+- Latency samples(ms): 146 201 275 150 241
+- p95 latency(ms): 275
+ℹ️  Isolated tail-latency spike (median=201ms, p95=275ms, samples>=250ms=1/5); not paging
 ## Auth Contract
 ✅ Search endpoint enforces auth (http=401)
 ✅ Search-text endpoint enforces auth (http=401)
