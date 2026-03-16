@@ -1,6 +1,6 @@
 {
   "status": "degraded",
-  "checked_at": "2026-03-16T21:05:10.121450+00:00",
+  "checked_at": "2026-03-16T22:06:26.359108+00:00",
   "alerts": [
     {
       "provider": "openai-codex",
@@ -12,13 +12,13 @@
       "provider": "google-antigravity",
       "source": "token_expiry",
       "action": "re-auth required",
-      "detail": "EXPIRED 23d ago"
+      "detail": "EXPIRED 17d ago"
     },
     {
       "provider": "google-gemini-cli",
       "source": "token_expiry",
       "action": "re-auth required",
-      "detail": "EXPIRED 23d ago"
+      "detail": "EXPIRED 17d ago"
     }
   ]
 }
