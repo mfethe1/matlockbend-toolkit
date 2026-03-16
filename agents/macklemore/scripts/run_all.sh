@@ -172,6 +172,9 @@ echo "✅ Combined report: $REPORT"
 # LLM error spike monitor
 bash agents/macklemore/scripts/llm_error_monitor.sh --alert --threshold 5
 
+# Update rate-limit history for trend tracking
+python3 agents/macklemore/scripts/rate_limit_history.py 2>/dev/null || true
+
 # Generate infra_status.json for other agents to consume
 bash agents/macklemore/scripts/generate_status_json.sh
 

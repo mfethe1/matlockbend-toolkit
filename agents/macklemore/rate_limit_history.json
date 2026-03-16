@@ -1,0 +1,15 @@
+[
+  {
+    "date": "2026-03-16",
+    "hits": {
+      "openai-codex": 135
+    },
+    "fallback_targets": {
+      "openai-codex": [
+        "anthropic/claude-opus-4-6"
+      ]
+    },
+    "total": 135,
+    "recorded_at": "2026-03-16T18:09:47.079077+00:00"
+  }
+]
