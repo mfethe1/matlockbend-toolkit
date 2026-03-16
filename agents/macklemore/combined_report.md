@@ -1,23 +1,23 @@
-# Combined Pulse Report — 2026-03-16 06:06
+# Combined Pulse Report — 2026-03-16 07:05
 
 - run_mode: hourly
 
 ---
 ## check_oauth_health
 
-  "checked_at": "2026-03-16T10:06:12.204571+00:00",
+  "checked_at": "2026-03-16T11:05:07.452022+00:00",
   "alerts": [
     {
       "provider": "google-antigravity",
       "source": "token_expiry",
       "action": "re-auth required",
-      "detail": "EXPIRED 17d ago"
+      "detail": "EXPIRED 22d ago"
     },
     {
       "provider": "google-gemini-cli",
       "source": "token_expiry",
       "action": "re-auth required",
-      "detail": "EXPIRED 17d ago"
+      "detail": "EXPIRED 22d ago"
     }
   ]
 }
@@ -27,11 +27,11 @@
 ## Disk
 ✅ Root disk at 6%
 ## Memory
-Free pages: 299329
-Memory delta vs last run: 136311 pages
+Free pages: 222735
+Memory delta vs last run: -76594 pages
 ## Git
-Total uncommitted: 241 (agent-owned: 4)
-ℹ️  241 total changes (mostly non-agent files, likely Mike's WIP)
+Total uncommitted: 240 (agent-owned: 3)
+ℹ️  240 total changes (mostly non-agent files, likely Mike's WIP)
 ## EDrive
 ✅ EDrive mounted
 ## Railway
@@ -45,31 +45,31 @@ Total uncommitted: 241 (agent-owned: 4)
 ## Summary
 - parser_mode: jobs.json
 - jobs_enabled: 35
-- jobs_running_now: 3
+- jobs_running_now: 1
 - jobs_with_issues: 0
 - jobs_with_invalid_model_refs: 0
 - model_autofixes_applied: 0
 - oauth_failover_model_autofixes_applied: 0
 - delivery_target_autofixes_applied: 0
-- avg_last_duration_ms: 79156
-- p95_last_duration_ms: 309799
+- avg_last_duration_ms: 89109
+- p95_last_duration_ms: 348368
 - slow_jobs_over_60s: 12
 - max_slow_job_ms: 583436
 ## Slow Job Breakdown (>60s, top 10)
 - 583s  rareagent.work Content Refresh (Every 3 Days)
+- 348s  Winnie Hourly Self-Improvement
 - 309s  PM Review — BuildBid (Weekly Monday 10 AM)
 - 243s  Tier2 Weekly Live LLM Tests
 - 235s  Model Leaderboard Updater (Weekly)
+- 224s  Rosie Hourly Self-Improvement
 - 215s  Customer Feedback Cycle — All Projects (Wed 2 PM)
 - 194s  AgenticEdge Weekly Digest
-- 148s  Macklemore Hourly Self-Improvement
 - 99s  BB Review Day 3 — UX/Design Review (Wednesday)
 - 93s  BuildBid Daily Pressure Test
-- 93s  Rosie Hourly Self-Improvement
 - log_window_minutes: 180
 - gateway_embeddings_quota_errors(window): 0
-- gateway_embedded_api_rate_limit(window): 18
-- gateway_embedded_api_rate_limit_unique_minutes(window): 6
+- gateway_embedded_api_rate_limit(window): 21
+- gateway_embedded_api_rate_limit_unique_minutes(window): 7
 - node_gateway_etimedout(window): 10
 - llm_profile_failover(window): 0
 - llm_failover_errors(window): 0
@@ -90,10 +90,10 @@ Total uncommitted: 241 (agent-owned: 4)
 
 ## Endpoint
 - Base: https://api-production-86f5.up.railway.app/api/v1/memu
-✅ Health endpoint OK (http=200, latency=170ms)
-- Latency samples(ms): 135 179 174 170 144
-- p95 latency(ms): 179
-✅ memU latency within target (<250ms median+p95): median=170ms, p95=179ms
+✅ Health endpoint OK (http=200, latency=134ms)
+- Latency samples(ms): 124 160 160 134 129
+- p95 latency(ms): 160
+✅ memU latency within target (<250ms median+p95): median=134ms, p95=160ms
 ## Auth Contract
 ✅ Search endpoint enforces auth (http=401)
 ✅ Search-text endpoint enforces auth (http=401)
