@@ -26,12 +26,13 @@ hours = $HOURS
 cutoff = datetime.now(timezone.utc) - timedelta(hours=hours)
 
 ts_pat = re.compile(r'(\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d+([+-]\d{2}:\d{2}))')
-# Match: auth profile failure state updated ... reason=rate_limit ... provider=X
-rl_pat = re.compile(r'auth profile failure state updated.*?provider=(\S+).*?reason=rate_limit')
-# Also match: model fallback ... reason=rate_limit ... provider=X
+rl_pat = re.compile(r'auth profile failure state updated.*?provider=(\S+).*?reason=rate_limit.*?window=(\S+)')
 fb_pat = re.compile(r'model fallback decision.*?reason=rate_limit.*?provider=(\S+)')
+next_pat = re.compile(r'model fallback decision.*?reason=rate_limit.*?next=(\S+)')
 
 hits = defaultdict(list)
+fallback_chain = defaultdict(set)
+cooldown_windows = {}
 
 with open(logfile) as f:
     for line in f:
@@ -44,11 +45,19 @@ with open(logfile) as f:
                 continue
         except Exception:
             continue
-        for pat in [rl_pat, fb_pat]:
-            rl = pat.search(line)
-            if rl:
-                hits[rl.group(1)].append(ts)
-                break
+        rl = rl_pat.search(line)
+        if rl:
+            provider, window = rl.group(1), rl.group(2)
+            hits[provider].append(ts)
+            cooldown_windows[provider] = window
+            continue
+        fb = fb_pat.search(line)
+        if fb:
+            provider = fb.group(1)
+            hits[provider].append(ts)
+            nxt = next_pat.search(line)
+            if nxt:
+                fallback_chain[provider].add(nxt.group(1))
 
 if not hits:
     print(f"✅ No rate-limit hits in last {hours}h")
@@ -58,10 +67,15 @@ else:
         count = len(times)
         first = times[0].strftime('%H:%M:%S')
         last = times[-1].strftime('%H:%M:%S')
+        window = cooldown_windows.get(provider, 'unknown')
+        chain = ', '.join(sorted(fallback_chain.get(provider, set()))) or 'none'
+        rate = count / hours
+        severity = "🔴 HIGH" if rate > 3 else "🟡 MED" if rate > 1 else "🟢 LOW"
         if count > 1:
             gaps = [(times[i+1]-times[i]).total_seconds() for i in range(len(times)-1)]
             avg_gap = sum(gaps)/len(gaps)
-            print(f"  {provider}: {count} hits | {first}→{last} UTC | avg gap {avg_gap:.0f}s")
+            print(f"  {severity} {provider}: {count} hits | {first}→{last} UTC | avg gap {avg_gap:.0f}s | cooldown={window} | fallback→{chain}")
         else:
-            print(f"  {provider}: {count} hit | {first} UTC")
+            print(f"  {severity} {provider}: {count} hit | {first} UTC | cooldown={window} | fallback→{chain}")
+    print(f"\n  Tip: run with --hours 24 for full-day view")
 PYEOF
