@@ -27,12 +27,16 @@ cutoff = datetime.now(timezone.utc) - timedelta(hours=hours)
 
 ts_pat = re.compile(r'(\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d+([+-]\d{2}:\d{2}))')
 rl_pat = re.compile(r'auth profile failure state updated.*?provider=(\S+).*?reason=rate_limit.*?window=(\S+)')
-fb_pat = re.compile(r'model fallback decision.*?reason=rate_limit.*?provider=(\S+)')
+fb_pat = re.compile(r'model fallback decision.*?requested=(\S+).*?reason=rate_limit')
 next_pat = re.compile(r'model fallback decision.*?reason=rate_limit.*?next=(\S+)')
 
 hits = defaultdict(list)
 fallback_chain = defaultdict(set)
 cooldown_windows = {}
+
+def normalize(p):
+    """Strip model suffix so openai-codex and openai-codex/gpt-5.4 merge."""
+    return p.split('/')[0] if '/' in p else p
 
 with open(logfile) as f:
     for line in f:
@@ -47,13 +51,13 @@ with open(logfile) as f:
             continue
         rl = rl_pat.search(line)
         if rl:
-            provider, window = rl.group(1), rl.group(2)
+            provider, window = normalize(rl.group(1)), rl.group(2)
             hits[provider].append(ts)
             cooldown_windows[provider] = window
             continue
         fb = fb_pat.search(line)
         if fb:
-            provider = fb.group(1)
+            provider = normalize(fb.group(1))
             hits[provider].append(ts)
             nxt = next_pat.search(line)
             if nxt:
