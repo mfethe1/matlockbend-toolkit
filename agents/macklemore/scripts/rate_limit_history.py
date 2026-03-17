@@ -30,16 +30,17 @@ with open(LOGFILE) as f:
         except: continue
         rl = rl_pat.search(line)
         if rl:
+            # Count actual rate-limit events (auth profile failure = real hit)
             provider = rl.group(1).split('/')[0]
             hits[provider] += 1
             hourly_buckets[ts.strftime('%Y-%m-%dT%H')] += 1
             continue
         fb = fb_pat.search(line)
         if fb:
+            # Track fallback targets only — do NOT add to hits (same event, different log line)
             req = re.search(r'requested=(\S+)', line)
             if req:
                 provider = req.group(1).split('/')[0]
-                hits[provider] += 1
                 fallbacks[provider].add(fb.group(1))
 
 # Load existing history
