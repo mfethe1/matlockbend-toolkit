@@ -10,14 +10,16 @@ from pathlib import Path
 LOGFILE = Path.home() / '.openclaw/logs/gateway.err.log'
 HISTORY_FILE = Path.home() / 'openclaw-shared/workspace/agents/macklemore/rate_limit_history.json'
 
-cutoff = datetime.now(timezone.utc) - timedelta(hours=24)
+now_utc = datetime.now(timezone.utc)
+today_utc = now_utc.strftime('%Y-%m-%d')
+cutoff = now_utc - timedelta(hours=24)
 ts_pat = re.compile(r'(\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}[\.\d]*)([+-]\d{2}:\d{2}|Z)')
 rl_pat = re.compile(r'auth profile failure state updated.*?provider=(\S+).*?reason=rate_limit')
 fb_pat = re.compile(r'model fallback decision.*?reason=rate_limit.*?next=(\S+)')
 
 hits = defaultdict(int)
 fallbacks = defaultdict(set)
-hourly_buckets = defaultdict(int)  # NEW: hour -> count
+hourly_buckets = defaultdict(int)  # hour -> count (today UTC only)
 
 with open(LOGFILE) as f:
     for line in f:
@@ -33,7 +35,9 @@ with open(LOGFILE) as f:
             # Count actual rate-limit events (auth profile failure = real hit)
             provider = rl.group(1).split('/')[0]
             hits[provider] += 1
-            hourly_buckets[ts.strftime('%Y-%m-%dT%H')] += 1
+            # Only bucket hours that fall on today's UTC date
+            if ts.strftime('%Y-%m-%d') == today_utc:
+                hourly_buckets[ts.strftime('%Y-%m-%dT%H')] += 1
             continue
         fb = fb_pat.search(line)
         if fb:
