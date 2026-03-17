@@ -1,7 +1,7 @@
-[2026-03-16T18:04Z] BUILT: rate-limit trend history tracker
-- rate_limit_history.py: captures 24h rolling rate-limit hit counts per provider
-- Appended to agents/macklemore/rate_limit_history.json (30-day rolling window)
-- Integrated into run_all.sh (runs every hour alongside llm_error_monitor)
-- Today: openai-codex 135 hits, all fallback → anthropic/claude-opus-4-6
-- PR: branch macklemore/rate-limit-history-tracker pushed
-- All cron jobs healthy (0 consecutive errors); memU latency 138ms median
+[2026-03-17T17:04Z] BUILT: Cron burst stagger to reduce LLM rate-limit spikes
+- Problem: 19 cron jobs all firing at minute=0 — causing rate-limit bursts (8 hits in hour 15Z today)
+- Fix: Staggered 18 daily/weekly jobs to minutes 2-19; kept Macklemore Pulse at :00
+- Applied to: /Users/mfethe/.openclaw/cron/jobs.json (106 jobs total)
+- Gateway reloaded (SIGUSR1) to pick up new schedules
+- Expected impact: distribute :00 burst across 18-minute window instead of 1-second spike
+- Rate-limit hits today (before fix): 61 total, 8 in peak hour 15Z
