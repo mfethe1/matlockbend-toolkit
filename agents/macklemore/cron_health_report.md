@@ -1,4 +1,4 @@
-# Cron Health Check — 2026-03-16 19:05
+# Cron Health Check — 2026-03-16 22:05
 
 ## Summary
 - parser_mode: jobs.json
@@ -9,25 +9,25 @@
 - model_autofixes_applied: 0
 - oauth_failover_model_autofixes_applied: 0
 - delivery_target_autofixes_applied: 0
-- avg_last_duration_ms: 84326
-- p95_last_duration_ms: 395791
+- avg_last_duration_ms: 65530
+- p95_last_duration_ms: 294859
 - slow_jobs_over_60s: 11
-- max_slow_job_ms: 580716
+- max_slow_job_ms: 395791
 ## Slow Job Breakdown (>60s, top 10)
-- 580s  Rosie Hourly Self-Improvement
 - 395s  rareagent.work Content Refresh (Every 3 Days)
 - 294s  Tier2 Weekly Live LLM Tests
-- 282s  Macklemore Hourly Self-Improvement
 - 215s  Customer Feedback Cycle — All Projects (Wed 2 PM)
 - 194s  AgenticEdge Weekly Digest
 - 145s  Model Leaderboard Updater (Weekly)
+- 104s  Macklemore Hourly Self-Improvement
 - 99s  BB Review Day 3 — UX/Design Review (Wednesday)
 - 96s  Tier3 Weekly End-to-End Messaging Tests
 - 84s  BB Review Day 4 — Tech Lead Synthesis + Go/No-Go (Thursday)
+- 81s  Rosie Hourly Self-Improvement
 - log_window_minutes: 180
 - gateway_embeddings_quota_errors(window): 0
-- gateway_embedded_api_rate_limit(window): 12
-- gateway_embedded_api_rate_limit_unique_minutes(window): 4
+- gateway_embedded_api_rate_limit(window): 15
+- gateway_embedded_api_rate_limit_unique_minutes(window): 5
 - node_gateway_etimedout(window): 10
 - llm_profile_failover(window): 0
 - llm_failover_errors(window): 0
