@@ -29,3 +29,23 @@ PHASE 3 — VERIFY:
 - PR opened: https://github.com/mfethe1/bidcraft/pull/12
 - Branch contains: project-execution.ts, migration 20260311, unit tests.
 - No systems broken; all diagnostics clean this run.
+
+---
+## 2026-03-17 17:04 UTC
+
+PHASE 1 — SELF-HEAL:
+- memU: ✅ health OK (Railway, status=ok)
+- Cron: ✅ 0 jobs with issues
+- Gateway logs: 45 embedded API rate-limit events (13 unique minutes), 10 ETIMEDOUT, 1 LLM failover — all expected/transient
+
+PHASE 2 — IMPROVE (Cron Burst Stagger):
+- Identified root cause: 19 cron jobs all firing at minute=0 → LLM rate-limit bursts (peak 8 hits in 15Z hour today)
+- Applied stagger: shifted 18 daily/weekly jobs to minutes 2–19 in jobs.json
+- Kept Macklemore Pulse (:00) unchanged; kept hourly agents at their existing offsets (:30, :15, :05)
+- Gateway reloaded via SIGUSR1 to activate new schedules
+
+PHASE 3 — VERIFY:
+- jobs.json valid (106 jobs, version=1)
+- Gateway reload confirmed (SIGUSR1 sent, PID 18977)
+- Committed: [macklemore] fix(cron): stagger 18 daily/weekly jobs off minute=0
+- Expected: peak hourly rate-limit hits drop from ~8 to ~1-2 starting next hour

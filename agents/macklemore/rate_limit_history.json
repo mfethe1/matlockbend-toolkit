@@ -15,14 +15,23 @@
   {
     "date": "2026-03-17",
     "hits": {
-      "openai-codex": 61
+      "openai-codex": 82,
+      "anthropic": 63
     },
     "fallback_targets": {
       "openai-codex": [
-        "anthropic/claude-opus-4-6"
+        "openai-codex/gpt-5.3-codex-spark",
+        "anthropic/claude-sonnet-4-6",
+        "openai-codex/gpt-5.3-codex",
+        "anthropic/claude-opus-4-6",
+        "google/gemini-3.1-pro-preview-customtools"
+      ],
+      "anthropic": [
+        "anthropic/claude-opus-4-6",
+        "openai-codex/gpt-5.3-codex-spark"
       ]
     },
-    "total": 61,
+    "total": 145,
     "hourly_buckets": {
       "2026-03-17T00": 2,
       "2026-03-17T01": 2,
@@ -40,8 +49,11 @@
       "2026-03-17T13": 6,
       "2026-03-17T14": 2,
       "2026-03-17T15": 8,
-      "2026-03-17T16": 1
+      "2026-03-17T16": 2,
+      "2026-03-17T17": 24,
+      "2026-03-17T18": 49,
+      "2026-03-17T19": 19
     },
-    "recorded_at": "2026-03-17T16:06:23.548918+00:00"
+    "recorded_at": "2026-03-17T19:08:05.192819+00:00"
   }
 ]
