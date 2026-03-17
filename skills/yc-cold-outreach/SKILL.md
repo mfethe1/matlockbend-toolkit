@@ -25,6 +25,8 @@ Reference [yc-principles.md](references/yc-principles.md) to ensure the copy mee
 6. **Reader-Centric**: Use "You" instead of "I."
 7. **Clear CTA**: Standalone sentence at the end.
 
+### 2.5 Follow-Up Sequence
+Reference [follow-up-templates.md](follow-up-templates.md) to implement follow-up outreach sequences based on value-add principles.
 ### 3. Critique Mode
 When reviewing drafts, provide a "YC Grade" based on:
 - **Human Factor**: Does it sound like a bot or a person?

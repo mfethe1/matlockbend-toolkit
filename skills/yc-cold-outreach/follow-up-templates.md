@@ -1,0 +1,22 @@
+# YC Cold Outreach: Follow-Up Sequences
+
+Follow-ups are where 80% of conversions happen. Use these YC-aligned follow-up templates to maximize response rates without being annoying.
+
+## Principle: The "Value-Add" Follow-Up
+Never just say "checking in." Always provide new value, a new data point, or a new reason to reply.
+
+### Day 3: The "Quick Context" Add
+**Goal:** Keep it to 1-2 sentences. Add a piece of credibility you left out of the first email.
+**Template:**
+"Hey [Name], just floating this to the top of your inbox. I forgot to mention that [Customer/Company] just used this to [Achieve X Result]. Let me know if you're open to a 10-minute chat next week."
+
+### Day 7: The "Breakup / Permission to Close"
+**Goal:** Use loss aversion and remove the pressure.
+**Template:**
+"Hi [Name], I know you're busy building [Company]. If this isn't a priority right now, no worries at all—I'll stop reaching out. If things change down the line, I'd love to show you how we're solving [Problem]. Cheers."
+
+### Day 14: The "Content/Insight" Drop
+**Goal:** Pure value, no ask.
+**Template:**
+"Hey [Name], I was just reading [Article/Post] about [Industry Trend] and thought of you. It aligns perfectly with what you're doing at [Company]. No need to reply, just thought you might find it useful."
+
