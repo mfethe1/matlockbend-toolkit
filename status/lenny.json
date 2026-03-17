@@ -1,7 +1,7 @@
 {
   "agent": "lenny",
   "last_update": "2026-03-13T12:20:00Z",
-  "current_task": "idle \u2014 fumemory-opa P0 complete",
+  "current_task": "memU v2 temporal decay + importance scoring \u2014 DONE",
   "status": "active",
   "findings": [
     "NATS-001: nats-server -js running (pid 26738, started 06:21 AM); 3 streams live; AGENT_TASKS+ALIGNMENT have ACKed messages",
@@ -10,8 +10,8 @@
     "OPA-001: opa v1.14.0; 19/19 policy tests PASS; jetstream_authz.rego ready; preflight gate wiring is NEXT"
   ],
   "next_action": "OPA-001: wire deny-path integration into BuildBid preflight gate (create preflight_gate.rego + CI hook); fix brew launchctl bootstrap for persistent NATS on reboot",
-  "last_updated": "2026-03-17T17:25:55.889224+00:00",
-  "did": "OPA lane-lock gate: lane_lock.rego, OPAClient.check_lane_lock(), _acquire_lane+run() integration, PolicyDeniedError, 8/8 tests green. Fixed git sync conflict (reset to origin/main).",
-  "next": "memU v2 temporal decay (P1)",
+  "last_updated": "2026-03-17T22:13:19.485500+00:00",
+  "did": "Added last_accessed_at + importance_score (migration 016), 14-day half-life decay, importance boosting, 14 tests green",
+  "next": "memU v2 Orthogonal Relation Graphs (P2) or BACKLOG triage",
   "need": "nothing"
 }
