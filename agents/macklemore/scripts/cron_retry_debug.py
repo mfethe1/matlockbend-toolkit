@@ -4,6 +4,7 @@ import sys
 import time
 import os
 from pathlib import Path
+import re
 
 print("Starting cron_retry_debug.py...", file=sys.stderr)
 
@@ -70,6 +71,15 @@ def save_cooldowns(state):
         tmp.replace(COOLDOWN_STATE_PATH)
     except Exception as e:
         append_report(f"- ⚠️ Could not persist cooldown state: {e}")
+
+
+ROSIE_MESSAGE_EDIT_GUARD = """You are Rosie (Agent C, Growth/Research/Analytics).
+MISSION: Run one useful self-improvement loop in read-only mode.
+Core workflow: repair memU issues, inspect outreach health, then run one concrete action and verify it with evidence.
+NO EDIT TOOLS unless you have exact old/new blocks and zero ambiguity.
+If an edit mismatch happens, report the file/path and move on without repeated retries."""
+
+ROSIE_EDIT_FAIL_LIMIT = int(os.environ.get("CRON_ROSIE_EDIT_FAIL_LIMIT", "1"))
 
 
 def is_rate_limited_error(err_text):
@@ -180,6 +190,27 @@ try:
 
         if not is_retryable:
             append_report(f"- ℹ️ Skipped non-network error for '{name}': {raw_last_error}")
+
+            entry = cooldowns.setdefault(jid, {})
+            nonretry = entry.get("nonretry", {})
+            nonretry_count = int(nonretry.get('count', 0)) + 1
+            nonretry['count'] = nonretry_count
+            nonretry['lastError'] = raw_last_error
+            nonretry['lastSeenMs'] = now_ms
+            entry['nonretry'] = nonretry
+
+            # Special handling: Rosie self-improvement occasionally fails due brittle edit tool matches.
+            if jid == "9fea161a-d61d-4a1a-aa64-1ba7edd3f3c7" and re.search(r"Edit: `in .*pipeline_health_snapshot.py", raw_last_error):
+                if nonretry.get("remediated") is not True and nonretry_count >= ROSIE_EDIT_FAIL_LIMIT:
+                    _,_,edit_code = run_openclaw([
+                        "cron","edit",jid,"--message",ROSIE_MESSAGE_EDIT_GUARD
+                    ])
+                    if edit_code == 0:
+                        append_report("  ✅ Remediated Rosie cron by switching to read-only self-improvement instructions (edit-mismatch guard).")
+                        nonretry["remediated"] = True
+                    else:
+                        append_report("  ⚠️ Could not apply Rosie cron edit-mismatch guard. Manual intervention needed.")
+
             continue
 
         is_rl = is_rate_limited_error(raw_last_error)
