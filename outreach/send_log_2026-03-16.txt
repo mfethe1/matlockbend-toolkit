@@ -4,3 +4,11 @@
 2026-03-16T15:31:25Z / channel=email / recipient=hello@expium.com / status=SENT / company=Expium / type=followup
 2026-03-16T15:31:28Z / channel=email / recipient=info@moduscreate.com / status=SENT / company=Modus Create / type=followup
 2026-03-16T15:31:30Z / channel=email / recipient=info@servicerocket.com / status=SENT / company=ServiceRocket / type=followup
+2026-03-17T00:30:46Z / channel=email / recipient=hello@trundl.com / status=SENT / company=Trundl, Inc. / type=followup
+2026-03-17T00:30:50Z / channel=email / recipient=info@cprime.com / status=SENT / company=Cprime / type=followup
+2026-03-17T00:30:53Z / channel=email / recipient=info@k15t.com / status=SENT / company=K15t / type=followup
+2026-03-17T00:30:55Z / channel=email / recipient=info@clearvision-cm.com / status=SENT / company=Clearvision / type=followup
+2026-03-17T00:30:57Z / channel=email / recipient=info@bigbang.agency / status=SENT / company=BigBang / type=followup
+2026-03-17T00:30:59Z / channel=email / recipient=contact@arzion.com / status=SENT / company=Arzion / type=followup
+2026-03-17T00:31:01Z / channel=email / recipient=info@communardo.de / status=SENT / company=Communardo / type=followup
+2026-03-17T00:31:04Z / channel=email / recipient=info@go2group.com / status=SENT / company=Go2Group / type=followup

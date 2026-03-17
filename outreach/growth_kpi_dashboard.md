@@ -1,10 +1,10 @@
 # Growth KPI Dashboard
-- Generated: 2026-03-16T22:36:12.696144+00:00
+- Generated: 2026-03-17T00:30:23.590929+00:00
 - Outreach health: AT_RISK
 - Pipeline risk: LOW
 - Total sent: 180
 - Delivery rate: 88.33%
-- Reply rate: 0.00%
+- Reply rate: 0.63%
 - Bounce rate: 0.00%
 - Follow-ups due: 8 (4.44% of sent)
 - Avg follow-up overdue: 0.00h
@@ -20,7 +20,7 @@
 - Time until oldest item hits 7d overdue: 168.00h
 - Immediate burst size recommendation: 8
 - Required daily follow-up volume: 8
-- Last-send recency: 7.07h (FRESH)
+- Last-send recency: 7.08h (FRESH)
 - X recommended slot: evening
 
 ## Next Actions
