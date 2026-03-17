@@ -20,3 +20,9 @@ Never just say "checking in." Always provide new value, a new data point, or a n
 **Template:**
 "Hey [Name], I was just reading [Article/Post] about [Industry Trend] and thought of you. It aligns perfectly with what you're doing at [Company]. No need to reply, just thought you might find it useful."
 
+
+### Day 1: The "Fast Value Bump"
+**Goal:** Add immediate value right after the first touch, showing you researched them.
+**Template:**
+"Hey [Name] - realized I left out the most important part: I saw you just launched [Feature/Initiative] last week. We actually help teams doing exactly that cut their [Specific Metric] time in half. Would love to show you how."
+
