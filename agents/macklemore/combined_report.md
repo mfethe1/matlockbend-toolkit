@@ -1,11 +1,11 @@
-# Combined Pulse Report — 2026-03-16 22:05
+# Combined Pulse Report — 2026-03-17 00:06
 
 - run_mode: hourly
 
 ---
 ## check_oauth_health
 
-  "checked_at": "2026-03-17T02:05:40.245439+00:00",
+  "checked_at": "2026-03-17T04:06:23.420835+00:00",
   "alerts": [
     {
       "provider": "openai-codex",
@@ -17,7 +17,7 @@
       "provider": "google-antigravity",
       "source": "token_expiry",
       "action": "re-auth required",
-      "detail": "EXPIRED 17d ago"
+      "detail": "EXPIRED 18d ago"
     },
     {
       "provider": "google-gemini-cli",
@@ -33,11 +33,11 @@
 ## Disk
 ✅ Root disk at 6%
 ## Memory
-Free pages: 160369
-Memory delta vs last run: -67574 pages
+Free pages: 194944
+Memory delta vs last run: 34575 pages
 ## Git
-Total uncommitted: 230 (agent-owned: 3)
-ℹ️  230 total changes (mostly non-agent files, likely Mike's WIP)
+Total uncommitted: 231 (agent-owned: 4)
+ℹ️  231 total changes (mostly non-agent files, likely Mike's WIP)
 ## EDrive
 ✅ EDrive mounted
 ## Railway
@@ -51,15 +51,15 @@ Total uncommitted: 230 (agent-owned: 3)
 ## Summary
 - parser_mode: jobs.json
 - jobs_enabled: 35
-- jobs_running_now: 1
+- jobs_running_now: 4
 - jobs_with_issues: 0
 - jobs_with_invalid_model_refs: 0
 - model_autofixes_applied: 0
 - oauth_failover_model_autofixes_applied: 0
 - delivery_target_autofixes_applied: 0
-- avg_last_duration_ms: 65530
+- avg_last_duration_ms: 64108
 - p95_last_duration_ms: 294859
-- slow_jobs_over_60s: 11
+- slow_jobs_over_60s: 10
 - max_slow_job_ms: 395791
 ## Slow Job Breakdown (>60s, top 10)
 - 395s  rareagent.work Content Refresh (Every 3 Days)
@@ -67,11 +67,11 @@ Total uncommitted: 230 (agent-owned: 3)
 - 215s  Customer Feedback Cycle — All Projects (Wed 2 PM)
 - 194s  AgenticEdge Weekly Digest
 - 145s  Model Leaderboard Updater (Weekly)
-- 104s  Macklemore Hourly Self-Improvement
 - 99s  BB Review Day 3 — UX/Design Review (Wednesday)
 - 96s  Tier3 Weekly End-to-End Messaging Tests
+- 94s  Winnie Hourly Self-Improvement
 - 84s  BB Review Day 4 — Tech Lead Synthesis + Go/No-Go (Thursday)
-- 81s  Rosie Hourly Self-Improvement
+- 69s  BuildBid Daily Pressure Test
 - log_window_minutes: 180
 - gateway_embeddings_quota_errors(window): 0
 - gateway_embedded_api_rate_limit(window): 15
@@ -96,10 +96,10 @@ Total uncommitted: 230 (agent-owned: 3)
 
 ## Endpoint
 - Base: https://api-production-86f5.up.railway.app/api/v1/memu
-✅ Health endpoint OK (http=200, latency=142ms)
-- Latency samples(ms): 138 147 142 139 145
-- p95 latency(ms): 147
-✅ memU latency within target (<250ms median+p95): median=142ms, p95=147ms
+✅ Health endpoint OK (http=200, latency=146ms)
+- Latency samples(ms): 150 157 134 146 141
+- p95 latency(ms): 157
+✅ memU latency within target (<250ms median+p95): median=146ms, p95=157ms
 ## Auth Contract
 ✅ Search endpoint enforces auth (http=401)
 ✅ Search-text endpoint enforces auth (http=401)
