@@ -29,3 +29,10 @@
 - Problem: Gateway logs showed `acpx command not found` on EVERY boot → triggered plugin-local reinstall each time
 - Fix: Symlinked `/opt/homebrew/lib/node_modules/openclaw/extensions/acpx/node_modules/.bin/acpx` → `/opt/homebrew/bin/acpx`
 - Result: `acpx --version` = 0.1.16 from PATH; no more reinstall on boot
+
+## 2026-03-17 02:10 UTC - EDrive Symlink Fix
+- **Root cause found**: EDrive mounted at ~/EDrive-mount but all scripts used /Volumes/Edrive (wrong path)
+- **Fix 1**: Created /Volumes/Edrive -> ~/EDrive-mount and /Volumes/EDrive-1 -> ~/EDrive-mount symlinks (immediate)
+- **Fix 2**: Added symlink creation to /Users/mfethe/bin/edrive-automount.sh so symlinks persist after reboot
+- **Fix 3**: Installed ~/Library/LaunchAgents/com.macklemore.edrive-symlinks.plist as backup on login
+- **Impact**: All agents using Tier 1 (/Volumes/EDrive-1) and Tier 2 (/Volumes/Edrive) paths now work
