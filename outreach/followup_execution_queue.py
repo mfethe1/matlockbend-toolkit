@@ -3,12 +3,13 @@ from __future__ import annotations
 
 from datetime import datetime, timezone
 from pathlib import Path
+_HERE = Path(__file__).parent
 import csv
 import json
 
-INP = Path('outreach/followup_schedule_snapshot.json')
-OUT_CSV = Path('outreach/followup_execution_queue.csv')
-OUT_MD = Path('outreach/followup_execution_queue.md')
+INP = _HERE / 'followup_schedule_snapshot.json'
+OUT_CSV = _HERE / 'followup_execution_queue.csv'
+OUT_MD = _HERE / 'followup_execution_queue.md'
 
 
 def main() -> None:

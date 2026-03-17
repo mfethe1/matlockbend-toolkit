@@ -2,11 +2,12 @@
 from __future__ import annotations
 
 from pathlib import Path
+_HERE = Path(__file__).parent
 import json
 
-HIST = Path('outreach/ops_score_history.jsonl')
-OUT = Path('outreach/ops_score_trend.json')
-OUT_MD = Path('outreach/ops_score_trend.md')
+HIST = _HERE / 'ops_score_history.jsonl'
+OUT = _HERE / 'ops_score_trend.json'
+OUT_MD = _HERE / 'ops_score_trend.md'
 
 
 def main() -> None:

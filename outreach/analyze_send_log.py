@@ -3,9 +3,10 @@ from __future__ import annotations
 
 from collections import Counter
 from pathlib import Path
+_HERE = Path(__file__).parent
 import re
 
-LOG = Path('outreach/send_log_2026-02-16.txt')
+LOG = _HERE / 'send_log_2026-02-16.txt'
 
 
 def main() -> None:

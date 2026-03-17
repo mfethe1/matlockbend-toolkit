@@ -3,10 +3,11 @@ from __future__ import annotations
 
 from datetime import datetime, timezone
 from pathlib import Path
+_HERE = Path(__file__).parent
 import json
 
-IN = Path('outreach/pipeline_health_snapshot.json')
-OUT = Path('outreach/pipeline_health_snapshot.md')
+IN = _HERE / 'pipeline_health_snapshot.json'
+OUT = _HERE / 'pipeline_health_snapshot.md'
 
 
 def main() -> None:

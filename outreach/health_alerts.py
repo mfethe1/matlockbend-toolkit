@@ -5,10 +5,11 @@ from datetime import datetime, timezone
 from pathlib import Path
 import json
 
-ROLLUP = Path('outreach/hourly_health_rollup.json')
-TREND = Path('outreach/kpi_trend_report.json')
-OUT = Path('outreach/health_alerts.json')
-OUT_MD = Path('outreach/health_alerts.md')
+_HERE = Path(__file__).parent
+ROLLUP = _HERE / 'hourly_health_rollup.json'
+TREND = _HERE / 'kpi_trend_report.json'
+OUT = _HERE / 'health_alerts.json'
+OUT_MD = _HERE / 'health_alerts.md'
 
 
 def main() -> None:

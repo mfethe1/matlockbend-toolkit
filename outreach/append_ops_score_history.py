@@ -3,10 +3,11 @@ from __future__ import annotations
 
 from datetime import datetime, timezone
 from pathlib import Path
+_HERE = Path(__file__).parent
 import json
 
-SRC = Path('outreach/ops_scorecard.json')
-OUT = Path('outreach/ops_score_history.jsonl')
+SRC = _HERE / 'ops_scorecard.json'
+OUT = _HERE / 'ops_score_history.jsonl'
 
 
 def _hour_bucket(ts: str) -> str:

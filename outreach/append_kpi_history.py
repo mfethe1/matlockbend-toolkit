@@ -3,10 +3,11 @@ from __future__ import annotations
 
 from datetime import datetime, timezone
 from pathlib import Path
+_HERE = Path(__file__).parent
 import json
 
-DASH = Path('outreach/growth_kpi_dashboard.json')
-OUT = Path('outreach/kpi_history.jsonl')
+DASH = _HERE / 'growth_kpi_dashboard.json'
+OUT = _HERE / 'kpi_history.jsonl'
 
 
 def _hour_bucket(ts: str) -> str:

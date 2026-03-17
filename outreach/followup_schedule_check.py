@@ -4,14 +4,15 @@ from __future__ import annotations
 from collections import Counter
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
+_HERE = Path(__file__).parent
 import json
 import math
 import re
 
 LOG_GLOB = 'send_log_*.txt'
 LOG_DIR = Path('outreach')
-SNAPSHOT = Path('outreach/followup_schedule_snapshot.json')
-SUPPRESSION_FILE = Path('outreach/suppression_list.json')
+SNAPSHOT = _HERE / 'followup_schedule_snapshot.json'
+SUPPRESSION_FILE = _HERE / 'suppression_list.json'
 FOLLOWUP_DAYS = 3
 UPCOMING_WINDOW_HOURS = 24
 MAX_TOUCHES = 5  # suppress after this many total contacts
