@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""Append today's rate-limit summary to a JSON history file for trend tracking."""
+"""Append today's rate-limit summary to a JSON history file for trend tracking.
+Includes hourly bucket breakdown so peak-hour patterns are visible.
+"""
 import json, re, sys
 from datetime import datetime, timezone, timedelta
 from collections import defaultdict
@@ -15,6 +17,7 @@ fb_pat = re.compile(r'model fallback decision.*?reason=rate_limit.*?next=(\S+)')
 
 hits = defaultdict(int)
 fallbacks = defaultdict(set)
+hourly_buckets = defaultdict(int)  # NEW: hour -> count
 
 with open(LOGFILE) as f:
     for line in f:
@@ -29,10 +32,10 @@ with open(LOGFILE) as f:
         if rl:
             provider = rl.group(1).split('/')[0]
             hits[provider] += 1
+            hourly_buckets[ts.strftime('%Y-%m-%dT%H')] += 1
             continue
         fb = fb_pat.search(line)
         if fb:
-            # find requested model
             req = re.search(r'requested=(\S+)', line)
             if req:
                 provider = req.group(1).split('/')[0]
@@ -46,18 +49,16 @@ if HISTORY_FILE.exists():
         history = json.load(f)
 
 today = datetime.now(timezone.utc).strftime('%Y-%m-%d')
-# Update or append today's entry
 entry = {
     'date': today,
     'hits': dict(hits),
     'fallback_targets': {k: list(v) for k, v in fallbacks.items()},
     'total': sum(hits.values()),
+    'hourly_buckets': dict(hourly_buckets),   # NEW
     'recorded_at': datetime.now(timezone.utc).isoformat()
 }
-# Replace today's entry if exists
 history = [e for e in history if e['date'] != today]
 history.append(entry)
-# Keep last 30 days
 history = sorted(history, key=lambda x: x['date'])[-30:]
 
 with open(HISTORY_FILE, 'w') as f:
@@ -71,15 +72,27 @@ if len(history) >= 2:
     for e in history[-5:]:
         print(f"  {e['date']}: {e['total']} hits | {e['hits']}")
 
-# Daily trend alert: if today's total exceeds threshold and doubled vs yesterday
+# Show peak hours for today
+if hourly_buckets:
+    peak = max(hourly_buckets, key=hourly_buckets.get)
+    peak_val = hourly_buckets[peak]
+    top3 = sorted(hourly_buckets.items(), key=lambda x: x[1], reverse=True)[:3]
+    print(f"🕐 Peak hour: {peak}Z ({peak_val} hits) | Top3: {top3}")
+    # Warn if a single hour accounts for >30% of day's hits
+    if entry['total'] > 0 and peak_val / entry['total'] > 0.3:
+        print(f"⚠️  HOUR SPIKE: {peak_val}/{entry['total']} ({100*peak_val//entry['total']}%) in one hour — consider staggering cron jobs")
+
+# Daily trend alert
 DAILY_WARN_THRESHOLD = 50
 if len(history) >= 2 and entry['total'] >= DAILY_WARN_THRESHOLD:
-    yesterday_entry = history[-2] if history[-2]['date'] != today else (history[-3] if len(history) >= 3 else None)
+    yesterday_entry = None
+    for e in reversed(history[:-1]):
+        if e['date'] != today:
+            yesterday_entry = e
+            break
     if yesterday_entry:
         yesterday_total = yesterday_entry.get('total', 0)
         if yesterday_total > 0 and entry['total'] >= yesterday_total * 1.5:
             print(f"⚠️  TREND ALERT: rate limits spiking {yesterday_total}→{entry['total']} ({today})")
-        elif yesterday_total == 0:
-            print(f"⚠️  TREND ALERT: {entry['total']} rate limits today (threshold: {DAILY_WARN_THRESHOLD})")
     else:
         print(f"⚠️  TREND ALERT: {entry['total']} rate limits today (threshold: {DAILY_WARN_THRESHOLD})")
