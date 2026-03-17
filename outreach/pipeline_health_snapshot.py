@@ -67,6 +67,8 @@ def render_markdown(payload: dict) -> str:
         f"- Hours since last send: {payload.get('hours_since_last_send', 'n/a')}",
         f"- Activity status: {payload.get('activity_status', 'UNKNOWN')}",
         f"- Sent rate: {float(payload.get('sent_rate', 0.0)):.2%}",
+        f"- Sent rate 7d: {float(payload.get('sent_rate_7d', 0.0)):.2%} ({payload.get('recent_messages_7d', 0)} msgs)",
+        f"- Status counts: {', '.join(f'{k}={v}' for k, v in payload.get('status_counts', {}).items())}",
         f"- Follow-ups due: {payload.get('followups_due', 0)}",
         f"- Max overdue days: {payload.get('max_overdue_days', 0)}",
         f"- Risk level: {payload.get('risk_level', 'LOW')}",
@@ -121,6 +123,10 @@ def main() -> None:
         else:
             activity_status = 'STALE_OVER_3_DAYS'
 
+    recent_cutoff = now - timedelta(days=7)
+    recent_rows = [r for r in rows if r['sent_at'] >= recent_cutoff]
+    sent_rate_7d = (sum(1 for r in recent_rows if r['status'] == 'SENT') / len(recent_rows)) if recent_rows else 0.0
+
     payload = {
         'generated_at': now.isoformat(),
         'log_files_used': [str(p) for p in log_files],
@@ -130,6 +136,8 @@ def main() -> None:
         'activity_status': activity_status,
         'status_counts': dict(status_counts),
         'sent_rate': (status_counts.get('SENT', 0) / len(rows)) if rows else 0.0,
+        'sent_rate_7d': sent_rate_7d,
+        'recent_messages_7d': len(recent_rows),
         'followups_due': len(due_sorted),
         'max_overdue_days': max_overdue_days,
         'risk_level': risk,
@@ -151,11 +159,12 @@ def main() -> None:
     print(f'wrote_json={OUT_JSON}')
     print(f'wrote_md={OUT_MD}')
     print(f'log_files={len(log_files)}')
+    print(f"window=7d messages={payload['recent_messages_7d']}")
     print(
-        f"total_sent={payload['total_sent']} followups_due={payload['followups_due']} "
-        f"max_overdue_days={payload['max_overdue_days']} risk={payload['risk_level']} "
-        f"sent_rate={payload['sent_rate']:.2%} activity={payload['activity_status']} "
-        f"hours_since_last_send={payload['hours_since_last_send']}"
+        f"total_sent={payload["total_sent"]} followups_due={payload["followups_due"]} "
+        f"max_overdue_days={payload["max_overdue_days"]} risk={payload["risk_level"]} "
+        f"sent_rate={payload["sent_rate"]:.2%} sent_rate_7d={payload["sent_rate_7d"]:.2%} "
+        f"activity={payload["activity_status"]} hours_since_last_send={payload["hours_since_last_send"]}"
     )
 
 
