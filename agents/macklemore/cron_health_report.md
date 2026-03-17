@@ -1,4 +1,4 @@
-# Cron Health Check — 2026-03-17 08:05
+# Cron Health Check — 2026-03-17 10:05
 
 ## Summary
 - parser_mode: jobs.json
@@ -9,26 +9,27 @@
 - model_autofixes_applied: 0
 - oauth_failover_model_autofixes_applied: 0
 - delivery_target_autofixes_applied: 0
-- avg_last_duration_ms: 66172
+- avg_last_duration_ms: 74735
 - p95_last_duration_ms: 294859
-- slow_jobs_over_60s: 9
+- slow_jobs_over_60s: 14
 - max_slow_job_ms: 395791
 ## Slow Job Breakdown (>60s, top 10)
 - 395s  rareagent.work Content Refresh (Every 3 Days)
 - 294s  Tier2 Weekly Live LLM Tests
 - 215s  Customer Feedback Cycle — All Projects (Wed 2 PM)
+- 209s  BB Review Day 2 — Security/Reliability (Tuesday)
 - 194s  AgenticEdge Weekly Digest
 - 145s  Model Leaderboard Updater (Weekly)
+- 120s  finance:export-reminder
 - 99s  BB Review Day 3 — UX/Design Review (Wednesday)
 - 97s  health:morning-pipeline
 - 96s  Tier3 Weekly End-to-End Messaging Tests
-- 84s  BB Review Day 4 — Tech Lead Synthesis + Go/No-Go (Thursday)
 - log_window_minutes: 180
 - gateway_embeddings_quota_errors(window): 0
-- gateway_embedded_api_rate_limit(window): 27
-- gateway_embedded_api_rate_limit_unique_minutes(window): 9
+- gateway_embedded_api_rate_limit(window): 45
+- gateway_embedded_api_rate_limit_unique_minutes(window): 14
 - node_gateway_etimedout(window): 10
-- llm_profile_failover(window): 0
+- llm_profile_failover(window): 1
 - llm_failover_errors(window): 0
 - node_module_missing_ignore(window): 0
 - node_module_missing_ignore_recovered_now: false
@@ -37,7 +38,9 @@
 - gateway_telegram_chat_not_found(window): 0
 - gateway_telegram_chat_not_found_legacy_alias(window): 0
 - platform_signal_issues: 0
-- platform_signal_warnings: 1
+- platform_signal_warnings: 3
 🟡 Cron jobs healthy, but platform is degraded (warning-level signals)
 ## Platform Signals (Warnings)
+- ⚠️ embedded API rate-limit sustained 14 unique minutes (warn >= 10); total lines=45
 - ⚠️ node host gateway ETIMEDOUT events 10 (warn >= 10)
+- ⚠️ LLM profile failover 1x in window (warn: Anthropic account slowness)
