@@ -1,6 +1,6 @@
 {
   "status": "degraded",
-  "checked_at": "2026-03-17T14:05:36.691289+00:00",
+  "checked_at": "2026-03-17T16:06:13.970182+00:00",
   "alerts": [
     {
       "provider": "openai-codex",

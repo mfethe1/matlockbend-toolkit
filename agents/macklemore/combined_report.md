@@ -1,11 +1,11 @@
-# Combined Pulse Report — 2026-03-17 10:05
+# Combined Pulse Report — 2026-03-17 12:06
 
 - run_mode: hourly
 
 ---
 ## check_oauth_health
 
-  "checked_at": "2026-03-17T14:05:36.691289+00:00",
+  "checked_at": "2026-03-17T16:06:13.970182+00:00",
   "alerts": [
     {
       "provider": "openai-codex",
@@ -33,11 +33,11 @@
 ## Disk
 ✅ Root disk at 7%
 ## Memory
-Free pages: 121119
-Memory delta vs last run: 32605 pages
+Free pages: 168278
+Memory delta vs last run: 47159 pages
 ## Git
-Total uncommitted: 261 (agent-owned: 5)
-ℹ️  261 total changes (mostly non-agent files, likely Mike's WIP)
+Total uncommitted: 260 (agent-owned: 3)
+ℹ️  260 total changes (mostly non-agent files, likely Mike's WIP)
 ## EDrive
 ✅ EDrive mounted
 ## Railway
@@ -51,15 +51,15 @@ Total uncommitted: 261 (agent-owned: 5)
 ## Summary
 - parser_mode: jobs.json
 - jobs_enabled: 35
-- jobs_running_now: 1
+- jobs_running_now: 4
 - jobs_with_issues: 0
 - jobs_with_invalid_model_refs: 0
 - model_autofixes_applied: 0
 - oauth_failover_model_autofixes_applied: 0
 - delivery_target_autofixes_applied: 0
-- avg_last_duration_ms: 74735
+- avg_last_duration_ms: 74903
 - p95_last_duration_ms: 294859
-- slow_jobs_over_60s: 14
+- slow_jobs_over_60s: 13
 - max_slow_job_ms: 395791
 ## Slow Job Breakdown (>60s, top 10)
 - 395s  rareagent.work Content Refresh (Every 3 Days)
@@ -75,7 +75,7 @@ Total uncommitted: 261 (agent-owned: 5)
 - log_window_minutes: 180
 - gateway_embeddings_quota_errors(window): 0
 - gateway_embedded_api_rate_limit(window): 45
-- gateway_embedded_api_rate_limit_unique_minutes(window): 14
+- gateway_embedded_api_rate_limit_unique_minutes(window): 13
 - node_gateway_etimedout(window): 10
 - llm_profile_failover(window): 1
 - llm_failover_errors(window): 0
@@ -89,7 +89,7 @@ Total uncommitted: 261 (agent-owned: 5)
 - platform_signal_warnings: 3
 🟡 Cron jobs healthy, but platform is degraded (warning-level signals)
 ## Platform Signals (Warnings)
-- ⚠️ embedded API rate-limit sustained 14 unique minutes (warn >= 10); total lines=45
+- ⚠️ embedded API rate-limit sustained 13 unique minutes (warn >= 10); total lines=45
 - ⚠️ node host gateway ETIMEDOUT events 10 (warn >= 10)
 - ⚠️ LLM profile failover 1x in window (warn: Anthropic account slowness)
 
@@ -98,10 +98,10 @@ Total uncommitted: 261 (agent-owned: 5)
 
 ## Endpoint
 - Base: https://api-production-86f5.up.railway.app/api/v1/memu
-✅ Health endpoint OK (http=200, latency=146ms)
-- Latency samples(ms): 146 170 146 140 155
-- p95 latency(ms): 170
-✅ memU latency within target (<250ms median+p95): median=146ms, p95=170ms
+✅ Health endpoint OK (http=200, latency=153ms)
+- Latency samples(ms): 153 153 161 133 142
+- p95 latency(ms): 161
+✅ memU latency within target (<250ms median+p95): median=153ms, p95=161ms
 ## Auth Contract
 ✅ Search endpoint enforces auth (http=401)
 ✅ Search-text endpoint enforces auth (http=401)

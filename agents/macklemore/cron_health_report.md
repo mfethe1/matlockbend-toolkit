@@ -1,17 +1,17 @@
-# Cron Health Check — 2026-03-17 10:05
+# Cron Health Check — 2026-03-17 12:06
 
 ## Summary
 - parser_mode: jobs.json
 - jobs_enabled: 35
-- jobs_running_now: 1
+- jobs_running_now: 4
 - jobs_with_issues: 0
 - jobs_with_invalid_model_refs: 0
 - model_autofixes_applied: 0
 - oauth_failover_model_autofixes_applied: 0
 - delivery_target_autofixes_applied: 0
-- avg_last_duration_ms: 74735
+- avg_last_duration_ms: 74903
 - p95_last_duration_ms: 294859
-- slow_jobs_over_60s: 14
+- slow_jobs_over_60s: 13
 - max_slow_job_ms: 395791
 ## Slow Job Breakdown (>60s, top 10)
 - 395s  rareagent.work Content Refresh (Every 3 Days)
@@ -27,7 +27,7 @@
 - log_window_minutes: 180
 - gateway_embeddings_quota_errors(window): 0
 - gateway_embedded_api_rate_limit(window): 45
-- gateway_embedded_api_rate_limit_unique_minutes(window): 14
+- gateway_embedded_api_rate_limit_unique_minutes(window): 13
 - node_gateway_etimedout(window): 10
 - llm_profile_failover(window): 1
 - llm_failover_errors(window): 0
@@ -41,6 +41,6 @@
 - platform_signal_warnings: 3
 🟡 Cron jobs healthy, but platform is degraded (warning-level signals)
 ## Platform Signals (Warnings)
-- ⚠️ embedded API rate-limit sustained 14 unique minutes (warn >= 10); total lines=45
+- ⚠️ embedded API rate-limit sustained 13 unique minutes (warn >= 10); total lines=45
 - ⚠️ node host gateway ETIMEDOUT events 10 (warn >= 10)
 - ⚠️ LLM profile failover 1x in window (warn: Anthropic account slowness)
