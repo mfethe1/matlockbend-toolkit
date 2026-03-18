@@ -89,6 +89,22 @@ if hourly_buckets:
 
 # Daily trend alert
 DAILY_WARN_THRESHOLD = 50
+TELEGRAM_CHAT_ID = "-1003259411852"
+
+def send_telegram_alert(text: str):
+    """Send a concise alert to Macklemore's Telegram channel via openclaw CLI."""
+    import subprocess
+    result = subprocess.run(
+        ["openclaw", "message", "send",
+         "--channel", "telegram",
+         "--target", TELEGRAM_CHAT_ID,
+         "--message", text],
+        capture_output=True, timeout=15
+    )
+    if result.returncode != 0:
+        raise RuntimeError(result.stderr.decode()[:200])
+
+_alert_sent = False
 if len(history) >= 2 and entry['total'] >= DAILY_WARN_THRESHOLD:
     yesterday_entry = None
     for e in reversed(history[:-1]):
@@ -98,6 +114,18 @@ if len(history) >= 2 and entry['total'] >= DAILY_WARN_THRESHOLD:
     if yesterday_entry:
         yesterday_total = yesterday_entry.get('total', 0)
         if yesterday_total > 0 and entry['total'] >= yesterday_total * 1.5:
-            print(f"⚠️  TREND ALERT: rate limits spiking {yesterday_total}→{entry['total']} ({today})")
+            msg = f"⚠️  TREND ALERT: rate limits spiking {yesterday_total}→{entry['total']} ({today})"
+            print(msg)
+            try:
+                send_telegram_alert(f"🚨 <b>Rate Limit Spike</b>: {yesterday_total}→{entry['total']} today ({today})\nProviders: {dict(hits)}\nPeak hour: {peak}Z ({peak_val} hits)")
+                _alert_sent = True
+            except Exception as e:
+                print(f"  (telegram alert failed: {e})")
     else:
-        print(f"⚠️  TREND ALERT: {entry['total']} rate limits today (threshold: {DAILY_WARN_THRESHOLD})")
+        msg = f"⚠️  TREND ALERT: {entry['total']} rate limits today (threshold: {DAILY_WARN_THRESHOLD})"
+        print(msg)
+        if not _alert_sent:
+            try:
+                send_telegram_alert(f"⚠️ <b>Rate Limit Warning</b>: {entry['total']} hits today ({today}) — above threshold {DAILY_WARN_THRESHOLD}\nProviders: {dict(hits)}")
+            except Exception as e:
+                print(f"  (telegram alert failed: {e})")
