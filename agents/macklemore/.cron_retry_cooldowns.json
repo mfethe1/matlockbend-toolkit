@@ -34,6 +34,13 @@
     "last_triggered_at": 1773407505,
     "updated_at": 1773407505
   },
+  "9fea161a-d61d-4a1a-aa64-1ba7edd3f3c7": {
+    "nonretry": {
+      "count": 1,
+      "lastError": "",
+      "lastSeenMs": 1773774877333
+    }
+  },
   "a4c2eb9d-68fc-4f6d-9454-8c91a1a0183a": {
     "job_name": "Rosie: AI News Scraper (2x daily) \u2192 rareagent.work",
     "last_triggered_at": 1773299215,

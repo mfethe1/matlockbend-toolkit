@@ -150,3 +150,9 @@
 
 ### Status Review
 - No changes since 02:52 pulse. Gateway `operator.read` scope issue persists ⚠️
+
+## 2026-03-16 — Tier3 Weekly E2E Sanity (auto)
+- [ ] **Tier2 Weekly Live LLM Tests**: 1 consecutive error — investigate last run failure and re-run manually (`cron run <jobId>`)
+- [ ] **Tier3 Weekly E2E Messaging Tests**: stale by ~4 days (5759 min vs 2880 limit) — confirm schedule is correct and force a run
+- [ ] **Worker degraded streak=6**: diagnose worker health (check logs, restart if needed)
+- [ ] **Gateway chat not found warning**: verify gateway chat channel config

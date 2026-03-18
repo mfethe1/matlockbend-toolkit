@@ -55,5 +55,31 @@
       "2026-03-17T19": 19
     },
     "recorded_at": "2026-03-17T19:08:05.192819+00:00"
+  },
+  {
+    "date": "2026-03-18",
+    "hits": {
+      "openai-codex": 93,
+      "anthropic": 177
+    },
+    "fallback_targets": {
+      "openai-codex": [
+        "openai-codex/gpt-5.3-codex-spark",
+        "google/gemini-3.1-pro-preview-customtools",
+        "anthropic/claude-sonnet-4-6",
+        "openai-codex/gpt-5.3-codex",
+        "anthropic/claude-opus-4-6"
+      ],
+      "anthropic": [
+        "anthropic/claude-opus-4-6",
+        "openai-codex/gpt-5.3-codex-spark"
+      ]
+    },
+    "total": 270,
+    "hourly_buckets": {
+      "2026-03-18T00": 3,
+      "2026-03-18T01": 2
+    },
+    "recorded_at": "2026-03-18T01:06:07.649364+00:00"
   }
 ]
