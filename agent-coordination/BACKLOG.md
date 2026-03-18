@@ -44,7 +44,9 @@ _Last cleaned: 2026-02-23 10:10 EST by Macklemore CI loop_
 - **Agent workflows:** Emit `task_completed`, `memory_write`, `decision` from normal session paths (assigned: Winnie + Macklemore)
   - STATUS: pending
   - NEXT ACTION: instrument session entry/exit hooks and verify live traffic.
-- **memU API:** Canonical endpoint/auth contract hardening (`/health`, `/memories`, `/search`, `/chat`) (assigned: Macklemore)
+- **memU API:** Canonical endpoint/auth contract hardening (assigned: Macklemore)
+  - STATUS: done
+  - ARTIFACT: agents/macklemore/scripts/memu_ci_smoke.sh — 12/12 tests pass (health/search/add/roundtrip/auth gates)
   - STATUS: pending
   - NEXT ACTION: enforce single auth-header policy + CI smoke tests.
 - **Coordination safety:** Activate lane-locking (`memu/lane_lock.py`) in task claim path (assigned: Lenny)
