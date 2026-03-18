@@ -14,3 +14,11 @@ projects/bidcraft/
 backups/
 backups/
 node_modules/
+
+# Agent temp output files — prevent workspace root clutter
+output.txt
+winnie_*.txt
+update_*.py
+update_*.js
+*_output.txt
+*_update.txt
