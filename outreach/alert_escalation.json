@@ -4,5 +4,5 @@
   "sustained_backlog": false,
   "escalate": false,
   "reason": "No escalation trigger",
-  "active_alert_count": 2
+  "active_alert_count": 1
 }

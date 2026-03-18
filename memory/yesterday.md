@@ -63,3 +63,52 @@
 ### NEED
 - Michael approval on which template variant to use for 2026-03-18 batch
 - Verify cprime.com reply was responded to
+
+---
+## 2026-03-18 14:32 — Rosie Hourly Self-Improvement Loop
+
+### DID
+- Edrive: DOWN (degraded mode, all work local)
+- memU auth: ✅ OK (confirmed in hourly_health_rollup)
+- Outreach health: AT_RISK | Pipeline risk: LOW
+  - 188 total sends | 0 followups due | 42h since last send (IDLE_1_TO_3_DAYS)
+  - Reply rate: 0.00% | Ops score: RED (0.6/100) | 21 ERROR sends (11.7%)
+  - Alerts: HIGH=FOLLOWUP_BACKLOG (8 overdue per health_alerts.md) but followup_execution_queue shows 0 due — **discrepancy noted** (likely stale alert, queue logic resolving correctly)
+  - Last send: 2026-03-17 00:31 UTC
+- Prospect queues:
+  - 2026-03-18 batch: 7 prospects (6 sendable) — atlassian_partner_v1/v2 pending Michael approval
+  - 2026-03-19 batch: 5 prospects (3 sendable — Praecipio HIGH, Contegix HIGH, Expium HIGH)
+  - 2026-03-20 batch: 4 prospects (all HIGH, all sendable — ANB Technologies, 321 Gang, Highway Three, Mumo Systems)
+- Research sprint: SOURCE-AUTHORITY-LIST.md ✅ delivered. TAXONOMY.md + RESEARCH-PASS still pending.
+- Alert discrepancy: health_alerts.md shows 8 overdue followups but execution queue = 0. Root cause: health_alerts.py and followup_execution_queue.py may use different staleness thresholds. Non-blocking — queue is authoritative for sends.
+
+### NEXT
+- Michael approval needed: atlassian_partner_v1 vs v2 (or A/B) for 2026-03-18 + 2026-03-19 + 2026-03-20 batches (total ~13 sendable HIGH-fit prospects queued)
+- Investigate alert discrepancy: health_alerts FOLLOWUP_BACKLOG=8 vs queue=0
+- Continue AgenticEdge research sprint: TAXONOMY.md next
+- Send velocity needs to resume: 42h gap growing, pipeline AT_RISK
+
+### NEED
+- Michael approval to send (choose template: atlassian_partner_v1 or v2 or A/B)
+- Template: `atlassian_partner_v2.md` is recommended (conversational, lower barrier, validates ICP pain first)
+
+---
+## 2026-03-18 16:32 — Rosie Hourly Self-Improvement Loop
+
+### DID
+- Edrive: DOWN (degraded mode, local only)
+- memU: OK (not re-tested, last confirmed at 14:32)
+- Alert stale discrepancy RESOLVED: re-ran health_alerts.py → alerts=1 (only LOW_REPLY_RATE MEDIUM), FOLLOWUP_BACKLOG alert cleared ✅
+- Stall autofix: drought=1.8 days, RED band, no new alert needed (prev alert at 11.3h)
+- KPI trend: improving | avg_reply=0.34% | high_risk_ratio=29.17% | followups_delta=-37
+- Prospect queue status:
+  - 2026-03-18 batch: 7 prospects (6 sendable) — PENDING MICHAEL APPROVAL (atlassian_partner_v1 vs v2)
+  - 2026-03-19 batch: 5 prospects (all sendable: RightStar, Praecipio, Contegix, Expium, Modus Create)
+
+### NEXT
+- Michael approval still needed: choose atlassian_partner_v1 or v2 (or A/B) — sends remain blocked
+- Send drought at 1.8 days and growing — escalate if >2 days without approval
+- LOW_REPLY_RATE alert persists (structural) — template experiment needed
+
+### NEED
+- Michael approval to unblock sends for 2026-03-18 + 2026-03-19 batches (~11 sendable prospects total)

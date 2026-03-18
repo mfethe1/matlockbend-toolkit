@@ -1,29 +1,29 @@
-# Combined Pulse Report — 2026-03-18 01:05
+# Combined Pulse Report — 2026-03-18 18:06
 
 - run_mode: hourly
 
 ---
 ## check_oauth_health
 
-  "checked_at": "2026-03-18T05:05:12.247014+00:00",
+  "checked_at": "2026-03-18T22:06:29.241212+00:00",
   "alerts": [
     {
       "provider": "openai-codex",
       "source": "token_expiry",
       "action": "refresh soon",
-      "detail": "expires in 5d"
+      "detail": "expires in 4d"
     },
     {
       "provider": "google-antigravity",
       "source": "token_expiry",
       "action": "re-auth required",
-      "detail": "EXPIRED 24d ago"
+      "detail": "EXPIRED 25d ago"
     },
     {
       "provider": "google-gemini-cli",
       "source": "token_expiry",
       "action": "re-auth required",
-      "detail": "EXPIRED 24d ago"
+      "detail": "EXPIRED 25d ago"
     }
   ]
 }
@@ -33,11 +33,11 @@
 ## Disk
 ✅ Root disk at 7%
 ## Memory
-Free pages: 145471
-Memory delta vs last run: 61201 pages
+Free pages: 115426
+Memory delta vs last run: 67112 pages
 ## Git
-Total uncommitted: 267 (agent-owned: 10)
-⚠️  10 agent-owned files uncommitted — auto-commit candidate
+Total uncommitted: 267 (agent-owned: 14)
+⚠️  14 agent-owned files uncommitted — auto-commit candidate
 ## EDrive
 ✅ EDrive mounted
 ## Railway
@@ -51,31 +51,31 @@ Total uncommitted: 267 (agent-owned: 10)
 ## Summary
 - parser_mode: jobs.json
 - jobs_enabled: 36
-- jobs_running_now: 1
+- jobs_running_now: 3
 - jobs_with_issues: 0
 - jobs_with_invalid_model_refs: 0
 - model_autofixes_applied: 0
 - oauth_failover_model_autofixes_applied: 0
 - delivery_target_autofixes_applied: 0
-- avg_last_duration_ms: 86211
-- p95_last_duration_ms: 274394
-- slow_jobs_over_60s: 17
-- max_slow_job_ms: 294859
+- avg_last_duration_ms: 80842
+- p95_last_duration_ms: 294859
+- slow_jobs_over_60s: 14
+- max_slow_job_ms: 414414
 ## Slow Job Breakdown (>60s, top 10)
+- 414s  Customer Feedback Cycle — All Projects (Wed 2 PM)
 - 294s  Tier2 Weekly Live LLM Tests
 - 274s  rareagent.work Content Refresh (Every 3 Days)
 - 270s  BB Review Day 2 — Security/Reliability (Tuesday)
-- 215s  Customer Feedback Cycle — All Projects (Wed 2 PM)
 - 211s  AgenticEdge Weekly Digest
-- 177s  Macklemore Hourly Self-Improvement
-- 168s  Rosie Hourly Self-Improvement
-- 134s  finance:export-reminder
-- 130s  Macklemore Pulse (:00)
+- 173s  Rosie Hourly Self-Improvement
+- 161s  Macklemore Hourly Self-Improvement
 - 121s  Model Leaderboard Updater (Weekly)
+- 120s  BB Review Day 1 — Trade/Construction Expert (Monday)
+- 120s  BB Review Day 4 — Tech Lead Synthesis + Go/No-Go (Thursday)
 - log_window_minutes: 180
 - gateway_embeddings_quota_errors(window): 0
-- gateway_embedded_api_rate_limit(window): 84
-- gateway_embedded_api_rate_limit_unique_minutes(window): 28
+- gateway_embedded_api_rate_limit(window): 0
+- gateway_embedded_api_rate_limit_unique_minutes(window): 0
 - node_gateway_etimedout(window): 10
 - llm_profile_failover(window): 0
 - llm_failover_errors(window): 0
@@ -86,24 +86,20 @@ Total uncommitted: 267 (agent-owned: 10)
 - gateway_telegram_chat_not_found(window): 0
 - gateway_telegram_chat_not_found_legacy_alias(window): 0
 - platform_signal_issues: 0
-- platform_signal_warnings: 2
+- platform_signal_warnings: 1
 🟡 Cron jobs healthy, but platform is degraded (warning-level signals)
 ## Platform Signals (Warnings)
-- ⚠️ embedded API rate-limit sustained 28 unique minutes (warn >= 10); total lines=84
 - ⚠️ node host gateway ETIMEDOUT events 10 (warn >= 10)
-
-## Auto-Remediation
-- ℹ️ Skipped gateway restart for embedded API rate-limit sustained (cooldown active, 3534s elapsed < 3600s, signal=28)
 
 ---
 ## memu_health_check
 
 ## Endpoint
 - Base: https://api-production-86f5.up.railway.app/api/v1/memu
-✅ Health endpoint OK (http=200, latency=141ms)
-- Latency samples(ms): 137 143 141 136 166
-- p95 latency(ms): 166
-✅ memU latency within target (<250ms median+p95): median=141ms, p95=166ms
+✅ Health endpoint OK (http=200, latency=136ms)
+- Latency samples(ms): 142 125 130 136 139
+- p95 latency(ms): 142
+✅ memU latency within target (<250ms median+p95): median=136ms, p95=142ms
 ## Auth Contract
 ✅ Search endpoint enforces auth (http=401)
 ✅ Search-text endpoint enforces auth (http=401)
