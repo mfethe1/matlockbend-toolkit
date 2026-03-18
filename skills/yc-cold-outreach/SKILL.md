@@ -38,3 +38,8 @@ When reviewing drafts, provide a "YC Grade" based on:
 - "I'm dedicating the next few years to solving [Problem] because I felt it myself at [Past Company]."
 - "I don't want to be another source of inbox overload, so I'll keep this brief."
 - "Would you happen to know the right person to talk to about [X]?"
+
+### 4. Subject Line Optimization (UX/Engagement)
+- Keep under 4-5 words (mobile view cuts off after 30-40 characters).
+- Avoid title case; use sentence case or all lowercase for a natural "internal email" feel.
+- Never use clickbait, "Quick Question", or generic intros. Use highly specific references (e.g., "thoughts on [their recent post/feature]").
