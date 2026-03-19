@@ -8,6 +8,11 @@ WORKSPACE_ROOT="$(cd "$SCRIPT_DIR/../../.." && pwd)"
 REPORT_FILE="$WORKSPACE_ROOT/agents/macklemore/memu_health_report.md"
 MEMU_BASE_URL="${MEMU_BASE_URL:-https://api-production-86f5.up.railway.app/api/v1/memu}"
 HEALTH_URL="$MEMU_BASE_URL/health"
+LOCAL_FUMEMORY_URL="${LOCAL_FUMEMORY_URL:-http://127.0.0.1:8000}"
+LOCAL_FUMEMORY_HEALTH_URL="$LOCAL_FUMEMORY_URL/health"
+LOCAL_FUMEMORY_ROOT="$WORKSPACE_ROOT/fumemory"
+LOCAL_FUMEMORY_LOG="/tmp/fumemory_local_uvicorn.log"
+LOCAL_FUMEMORY_PID_FILE="/tmp/fumemory_local_uvicorn.pid"
 
 # Optional local secret bootstrap for unattended cron runs.
 # Loads MEMU_SHARED_SECRET / MEMU_API_KEY if present, without printing values.
@@ -42,6 +47,7 @@ echo "# memU Health Check — $NOW" > "$REPORT_FILE"
 echo "" >> "$REPORT_FILE"
 echo "## Endpoint" >> "$REPORT_FILE"
 echo "- Base: $MEMU_BASE_URL" >> "$REPORT_FILE"
+echo "- Local fumemory: $LOCAL_FUMEMORY_URL" >> "$REPORT_FILE"
 
 post_json_code() {
   local url="$1"
@@ -112,6 +118,43 @@ sample_health_latency_ms() {
     ms=$(curl -sS -o /dev/null -w "%{time_total}" --connect-timeout 5 --max-time 15 "$HEALTH_URL" 2>/dev/null | awk '{printf("%d", $1*1000)}' || echo "-1")
   fi
   echo "$ms"
+}
+
+local_fumemory_http_code() {
+  curl -sS -o /dev/null -w "%{http_code}" --connect-timeout 2 --max-time 5 "$LOCAL_FUMEMORY_HEALTH_URL" 2>/dev/null || echo "000"
+}
+
+ensure_local_fumemory_running() {
+  local code
+  code=$(local_fumemory_http_code)
+  if [ "$code" = "200" ]; then
+    return 0
+  fi
+
+  if [ ! -d "$LOCAL_FUMEMORY_ROOT" ] || [ ! -x "$LOCAL_FUMEMORY_ROOT/venv/bin/python" ] || [ ! -f "$LOCAL_FUMEMORY_ROOT/memu/api.py" ]; then
+    return 1
+  fi
+
+  if ! pgrep -f "uvicorn memu.api:app --host 127.0.0.1 --port 8000" >/dev/null 2>&1; then
+    (
+      cd "$LOCAL_FUMEMORY_ROOT"
+      set -a
+      [ -f .env ] && . ./.env
+      set +a
+      nohup venv/bin/python -m uvicorn memu.api:app --host 127.0.0.1 --port 8000 >>"$LOCAL_FUMEMORY_LOG" 2>&1 &
+      echo $! > "$LOCAL_FUMEMORY_PID_FILE"
+    )
+  fi
+
+  for _ in 1 2 3 4 5 6 7 8 9 10; do
+    code=$(local_fumemory_http_code)
+    if [ "$code" = "200" ]; then
+      return 0
+    fi
+    sleep 1
+  done
+
+  return 1
 }
 
 compute_latency_stats() {
@@ -251,6 +294,26 @@ ELEVATED_STREAK=$ELEVATED_STREAK
 HIGH_STREAK=$HIGH_STREAK
 LAST_RUN_AT="$NOW"
 EOF
+
+echo "## Local fumemory" >> "$REPORT_FILE"
+local_code=$(local_fumemory_http_code)
+if [ "$local_code" = "200" ]; then
+  echo "✅ Local fumemory healthy (http=200)" >> "$REPORT_FILE"
+elif ensure_local_fumemory_running; then
+  echo "✅ Local fumemory recovered via auto-start (http=200)" >> "$REPORT_FILE"
+  if [ -f "$LOCAL_FUMEMORY_PID_FILE" ]; then
+    echo "- PID: $(cat "$LOCAL_FUMEMORY_PID_FILE" 2>/dev/null || echo unknown)" >> "$REPORT_FILE"
+  fi
+  echo "- Log: $LOCAL_FUMEMORY_LOG" >> "$REPORT_FILE"
+else
+  echo "⚠️  Local fumemory unavailable (http=${local_code})" >> "$REPORT_FILE"
+  if [ -f "$LOCAL_FUMEMORY_LOG" ]; then
+    echo '- Startup log tail:' >> "$REPORT_FILE"
+    echo '```' >> "$REPORT_FILE"
+    tail -n 12 "$LOCAL_FUMEMORY_LOG" >> "$REPORT_FILE"
+    echo '```' >> "$REPORT_FILE"
+  fi
+fi
 
 # auth contract probes: unauthenticated mutating/search endpoints should be denied
 MEMU_GLOBAL_RATE_LIMITED=0
