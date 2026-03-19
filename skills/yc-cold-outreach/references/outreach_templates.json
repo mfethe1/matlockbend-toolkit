@@ -1,0 +1,12 @@
+{
+  "cold_intro": {
+    "subject": "quick question about [Specific Feature/Post]",
+    "body": "Hi [Name],\n\nLoved your recent [Post/Feature] on [Topic]. I've been struggling with [Problem] myself and decided to build [Product] to solve it.\n\nSince you're an expert in [Area], I'd love your brutally honest feedback on our approach. \n\nAre you open to a 5-min chat next week?",
+    "principles": ["Be Human", "Personalize", "Clear CTA"]
+  },
+  "value_add_follow_up": {
+    "subject": "re: quick question about [Specific Feature/Post]",
+    "body": "Hey [Name], \n\nI know you're super busy. I saw [Recent News about their company] and thought you might find this resource on [Topic] helpful: [Link].\n\nNo need to reply if it's not a fit right now, but would still love to connect if you ever have a few minutes.",
+    "principles": ["Specific Goal", "Credibility", "Reader-Centric"]
+  }
+}
