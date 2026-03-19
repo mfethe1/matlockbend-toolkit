@@ -26,3 +26,11 @@ Never just say "checking in." Always provide new value, a new data point, or a n
 **Template:**
 "Hey [Name] - realized I left out the most important part: I saw you just launched [Feature/Initiative] last week. We actually help teams doing exactly that cut their [Specific Metric] time in half. Would love to show you how."
 
+
+### Day 5: The "TLDR / Busy Founder" Bump
+**Goal:** Acknowledge their inbox bankruptcy and offer a zero-friction way out.
+**Template:**
+"Hey [Name], I know you're swamped. If you have 2 seconds, just reply with a number:
+1. Not interested right now.
+2. Interested, but bad timing (follow up in 1 month).
+3. Let's chat (I'll send times)."
