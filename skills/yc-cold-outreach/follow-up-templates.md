@@ -34,3 +34,8 @@ Never just say "checking in." Always provide new value, a new data point, or a n
 1. Not interested right now.
 2. Interested, but bad timing (follow up in 1 month).
 3. Let's chat (I'll send times)."
+
+### Day 10: The "Loom/Demo Teaser"
+**Goal:** Offer asymmetrical value via a short, custom asynchronous video.
+**Template:**
+"Hey [Name], since finding time is hard, I recorded a quick 60-second Loom showing exactly how [Company] could use this to solve [Specific Pain Point]. Mind if I send the link over?"
