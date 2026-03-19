@@ -8,16 +8,18 @@ interface Props {
 interface State {
   hasError: boolean;
   errorMsg: string;
+  copied: boolean;
 }
 
 export class JiraFlowSmartErrorBoundary extends Component<Props, State> {
   public state: State = {
     hasError: false,
-    errorMsg: ''
+    errorMsg: '',
+    copied: false
   };
 
   public static getDerivedStateFromError(error: Error): State {
-    return { hasError: true, errorMsg: error.message };
+    return { hasError: true, errorMsg: error.message, copied: false };
   }
 
   public componentDidCatch(error: Error, errorInfo: ErrorInfo) {
@@ -53,7 +55,13 @@ export class JiraFlowSmartErrorBoundary extends Component<Props, State> {
   }
 
   private handleReset = () => {
-    this.setState({ hasError: false, errorMsg: '' });
+    this.setState({ hasError: false, errorMsg: '', copied: false });
+  };
+
+  private copyError = () => {
+    navigator.clipboard.writeText(this.state.errorMsg);
+    this.setState({ copied: true });
+    setTimeout(() => this.setState({ copied: false }), 2000);
   };
 
   public render() {
@@ -67,9 +75,18 @@ export class JiraFlowSmartErrorBoundary extends Component<Props, State> {
               </svg>
             </div>
             <h2 className="text-xl font-bold text-white mb-2">Something went wrong</h2>
-            <p className="text-slate-400 text-sm mb-6 bg-slate-900/50 p-3 rounded-lg border border-white/5 font-mono text-left overflow-auto">
-              {this.state.errorMsg}
-            </p>
+            <div className="relative mb-6">
+              <p className="text-slate-400 text-sm bg-slate-900/50 p-3 pr-10 rounded-lg border border-white/5 font-mono text-left overflow-auto">
+                {this.state.errorMsg}
+              </p>
+              <button 
+                onClick={this.copyError}
+                className="absolute top-2 right-2 p-1.5 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded transition"
+                title="Copy Error"
+              >
+                {this.state.copied ? '✓' : '📋'}
+              </button>
+            </div>
             <div className="flex gap-4 justify-center">
               <button 
                 onClick={this.handleReset}
