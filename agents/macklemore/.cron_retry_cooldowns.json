@@ -26,8 +26,8 @@
   },
   "8cf5a895-e5be-45bc-a7f1-e42e00cd8625": {
     "job_name": "prompt-stacks:nightly-sync-review",
-    "last_triggered_at": 1773284824,
-    "updated_at": 1773284824
+    "last_triggered_at": 1773927708,
+    "updated_at": 1773927708
   },
   "9e1affda-5cb2-4b64-8c42-98b309b8a572": {
     "job_name": "health:morning-pipeline",

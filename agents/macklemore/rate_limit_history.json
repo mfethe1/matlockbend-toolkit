@@ -93,17 +93,23 @@
   {
     "date": "2026-03-19",
     "hits": {
-      "openai-codex": 98
+      "anthropic": 374
     },
     "fallback_targets": {
-      "openai-codex": [
-        "openai-codex/gpt-5.3-codex",
-        "anthropic/claude-opus-4-6",
-        "google/gemini-3.1-pro-preview-customtools"
+      "anthropic": [
+        "openai-codex/gpt-5.4",
+        "anthropic/claude-opus-4-6"
       ]
     },
-    "total": 98,
-    "hourly_buckets": {},
-    "recorded_at": "2026-03-19T02:05:53.490799+00:00"
+    "total": 374,
+    "hourly_buckets": {
+      "2026-03-19T12": 58,
+      "2026-03-19T13": 113,
+      "2026-03-19T14": 60,
+      "2026-03-19T15": 67,
+      "2026-03-19T16": 64,
+      "2026-03-19T17": 12
+    },
+    "recorded_at": "2026-03-19T17:07:10.316721+00:00"
   }
 ]

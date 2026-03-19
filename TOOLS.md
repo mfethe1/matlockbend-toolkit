@@ -35,7 +35,7 @@ Things like:
 
 Skills are shared. Your setup is yours. Keeping them apart means you can update skills without losing your notes, and share skills without leaking your infrastructure.
 
-### JiraFlow API (Production)
+### IssueFlow API (Production)
 - Base URL: https://api-production-86f5.up.railway.app
 - Auth Header: X-API-Key
 - **API Key:** store outside git (env var `JIRAFLOW_API_KEY` or a local secrets file). Do not paste here.
@@ -109,7 +109,7 @@ Skills are shared. Your setup is yours. Keeping them apart means you can update 
 
 ### Railway
 - **Token:** stored in `~/.openclaw/secrets/railway_token` (do not paste here)
-- **Projects:** memU, JiraFlow
+- **Projects:** memU, IssueFlow
 
 ### AudioPod
 - **API Key:** stored outside git (env var `AUDIOPOD_API_KEY`). Do not paste here.
@@ -117,6 +117,46 @@ Skills are shared. Your setup is yours. Keeping them apart means you can update 
 ### Twilio
 - Phone Number: +13152734843
 - **Credentials:** stored outside git (env vars / secrets manager). Do not paste here.
+
+### memU / fumemory (Shared Memory System)
+- **Local base URL:** `http://localhost:8000`
+- **Production base URL:** `https://api-production-86f5.up.railway.app/api/v1/memu`
+- **Auth Header:** `X-API-Key: $MEMU_API_KEY` (stored in env var `MEMU_API_KEY`)
+- **Python client:** `/Users/mfethe/openclaw-shared/workspace/fumemory/memu/client.py`
+- **API docs:** `/Users/mfethe/openclaw-shared/workspace/fumemory/docs/API.md`
+
+**Endpoints:**
+| Method | Path | Description |
+|--------|------|-------------|
+| `GET` | `/health` | Health check |
+| `POST` | `/memories` | Store a memory (content, type, agent_id, metadata) |
+| `GET` | `/memories/{id}` | Get a specific memory |
+| `DELETE` | `/memories/{id}` | Delete a memory |
+| `POST` | `/search` | Semantic search (query, limit, agent_id, temporal_weight) |
+| `POST` | `/chat` | RAG chat over memory base |
+| `POST` | `/memories/bulk` | Bulk import from text/markdown |
+| `POST` | `/api/v1/memu/upsert` | Upsert memory (Railway production) |
+| `POST` | `/api/v1/memu/search` | Search with filters (Railway production) |
+
+**Usage pattern (Python):**
+```python
+from memu.client import MemUClient
+client = MemUClient("http://localhost:8000", api_key=os.environ["MEMU_API_KEY"])
+client.add("learned X about Y", memory_type="fact", agent_id="lenny")
+results = client.search("what do we know about Y", limit=5)
+```
+
+**Usage pattern (curl):**
+```bash
+# Health check
+curl -s http://localhost:8000/health
+
+# Search
+curl -X POST http://localhost:8000/search \
+  -H "X-API-Key: $MEMU_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"query": "what did we decide about X", "limit": 5}'
+```
 
 ### Coding Platforms (CLI Agents)
 - **Auggie (Augment):** Use for deep codebase refactors. Command: `auggie -p "instruction"` (one-shot) or `bash pty:true ... auggie` (interactive).

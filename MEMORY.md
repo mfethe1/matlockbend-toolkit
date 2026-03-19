@@ -204,6 +204,25 @@
 ### System Optimizations
 - Monitoring schedule configured: metrics update every 6h, trend analysis weekly, optimization proposals monthly
 - HEARTBEAT.md updated to trigger `self_improvement/PREDICTIVE_TODO.md` checks and `metrics.json` updates on every heartbeat cycle
+## Model Update — 2026-03-18 (Nemotron 3 Nano)
+- **Nemotron 3 Nano 30B added** (`ollama/nemotron-3-nano:30b`) to local Ollama provider
+- Architecture: Hybrid Mamba-Transformer MoE — 30B params, 3B active, 128K context, $0 cost
+- Pull in progress: `ollama pull nemotron-3-nano:30b` (~32GB, ~30 min)
+- OpenClaw config patched: `~/.openclaw/openclaw.json` → `models.providers.ollama.models`
+- Best for: simple Q&A, cron ops, memory sweepers, classification, log triage — anything where zero cost > max intelligence
+- NOT for: complex agentic loops, production code, tool-use chains
+- AGENTS.md updated: allowed models list + dedicated routing rules section
+
+## Model Update — 2026-03-18
+- **Kimi K2.5 added** (`openrouter/moonshotai/kimi-k2.5`) to allowed models list
+- OpenRouter restriction updated: Kimi K2.5 is the **only** explicitly allowed OpenRouter model for general use
+- Kimi K2.5 is the preferred model for: agent swarming, parallel subagent dispatch, high-token loops (>50K tokens), visual/multimodal coding, bulk cron jobs, memory sweepers
+- NOT for: production deployments, max-reasoning tasks (use Opus), irreversible infra changes
+- Cost: ~$0.50/M input, $2.80/M output — blended ~$0.30/M with cache — ~5-8x cheaper than Sonnet
+- US-based inference: route via Fireworks provider on OpenRouter (`{"provider":{"order":["fireworks"],"allow_fallbacks":false}}`)
+- Context window: 256K tokens; multimodal (images, video, screenshots)
+- AGENTS.md updated: priority chain, allowed models, dedicated routing rules section
+
 ## HARD DIRECTIVE - MARKETING & OUTREACH (Added 2026-03-06)
 - **BANNED TOPICS**: Jiraflow, Content Flow. We are NO LONGER pushing these. Do not send out any posts or outreach regarding them.
 - **ALLOWED TOPICS**: issuesflow.ai (IssueFlow) or products that we have an actively working build for.
