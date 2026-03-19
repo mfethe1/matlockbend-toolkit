@@ -89,5 +89,21 @@
       "2026-03-18T16": 1
     },
     "recorded_at": "2026-03-18T23:06:30.132060+00:00"
+  },
+  {
+    "date": "2026-03-19",
+    "hits": {
+      "openai-codex": 114
+    },
+    "fallback_targets": {
+      "openai-codex": [
+        "google/gemini-3.1-pro-preview-customtools",
+        "anthropic/claude-opus-4-6",
+        "openai-codex/gpt-5.3-codex"
+      ]
+    },
+    "total": 114,
+    "hourly_buckets": {},
+    "recorded_at": "2026-03-19T00:05:15.104134+00:00"
   }
 ]

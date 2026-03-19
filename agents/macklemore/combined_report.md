@@ -1,11 +1,11 @@
-# Combined Pulse Report — 2026-03-18 19:06
+# Combined Pulse Report — 2026-03-18 20:05
 
 - run_mode: hourly
 
 ---
 ## check_oauth_health
 
-  "checked_at": "2026-03-18T23:06:15.177773+00:00",
+  "checked_at": "2026-03-19T00:05:03.785225+00:00",
   "alerts": [
     {
       "provider": "openai-codex",
@@ -33,11 +33,19 @@
 ## Disk
 ✅ Root disk at 7%
 ## Memory
-Free pages: 16683
-Memory delta vs last run: -98743 pages
+Free pages: 4671
+Memory delta vs last run: -12012 pages
 ⚠️  Rapid memory decline (>5000 pages since last run, free<30000)
+⚠️  Low free pages (<10000) — memory pressure risk
+### Top Memory Processes
+- 42572 openclaw-gateway  8.5 2133072
+- 45809 /System/Library/  1.3 337024
+-   563 /System/Library/  0.9 221520
+- 22683 /Applications/Xc  0.8 194384
+-   600 /Applications/Go  0.8 207184
+-  4090 /Applications/Go  0.7 174096
 ## Git
-Total uncommitted: 257 (agent-owned: 7)
+Total uncommitted: 258 (agent-owned: 7)
 ⚠️  7 agent-owned files uncommitted — auto-commit candidate
 ## EDrive
 ✅ EDrive mounted
@@ -58,21 +66,21 @@ Total uncommitted: 257 (agent-owned: 7)
 - model_autofixes_applied: 0
 - oauth_failover_model_autofixes_applied: 0
 - delivery_target_autofixes_applied: 0
-- avg_last_duration_ms: 83966
-- p95_last_duration_ms: 305262
-- slow_jobs_over_60s: 14
+- avg_last_duration_ms: 88776
+- p95_last_duration_ms: 391356
+- slow_jobs_over_60s: 15
 - max_slow_job_ms: 414414
 ## Slow Job Breakdown (>60s, top 10)
 - 414s  Customer Feedback Cycle — All Projects (Wed 2 PM)
-- 305s  Rosie Hourly Self-Improvement
+- 391s  Rosie Hourly Self-Improvement
 - 294s  Tier2 Weekly Live LLM Tests
 - 274s  rareagent.work Content Refresh (Every 3 Days)
 - 270s  BB Review Day 2 — Security/Reliability (Tuesday)
 - 211s  AgenticEdge Weekly Digest
+- 165s  Macklemore Hourly Self-Improvement
 - 121s  Model Leaderboard Updater (Weekly)
 - 120s  BB Review Day 1 — Trade/Construction Expert (Monday)
 - 120s  BB Review Day 4 — Tech Lead Synthesis + Go/No-Go (Thursday)
-- 117s  BB Review Day 3 — UX/Design Review (Wednesday)
 - log_window_minutes: 180
 - gateway_embeddings_quota_errors(window): 0
 - gateway_embedded_api_rate_limit(window): 0
@@ -84,12 +92,13 @@ Total uncommitted: 257 (agent-owned: 7)
 - node_module_missing_ignore_recovered_now: false
 - gateway_delivery_recovery_budget_exceeded(window_lines): 0
 - gateway_delivery_recovery_budget_exceeded(window_unique_runs): 0
-- gateway_telegram_chat_not_found(window): 0
+- gateway_telegram_chat_not_found(window): 1
 - gateway_telegram_chat_not_found_legacy_alias(window): 0
 - platform_signal_issues: 0
-- platform_signal_warnings: 1
+- platform_signal_warnings: 2
 🟡 Cron jobs healthy, but platform is degraded (warning-level signals)
 ## Platform Signals (Warnings)
+- ⚠️ telegram chat_not_found 1 times (warn >= 1)
 - ⚠️ node host gateway ETIMEDOUT events 10 (warn >= 10)
 
 ---
@@ -97,11 +106,10 @@ Total uncommitted: 257 (agent-owned: 7)
 
 ## Endpoint
 - Base: https://api-production-86f5.up.railway.app/api/v1/memu
-✅ Health endpoint OK (http=200, latency=131ms)
-- Latency samples(ms): 131 298 135 131 131
-- p95 latency(ms): 298
-- Warmup applied: yes (prewarm samples(ms): 149 130 511 141 140)
-ℹ️  Isolated tail-latency spike (median=131ms, p95=298ms, samples>=250ms=1/5); not paging
+✅ Health endpoint OK (http=200, latency=137ms)
+- Latency samples(ms): 126 473 126 137 147
+- p95 latency(ms): 473
+ℹ️  Isolated tail-latency spike (median=137ms, p95=473ms, samples>=250ms=1/5); not paging
 ## Auth Contract
 ✅ Search endpoint enforces auth (http=401)
 ✅ Search-text endpoint enforces auth (http=401)
@@ -112,8 +120,10 @@ Total uncommitted: 257 (agent-owned: 7)
 ---
 ## cron_retry_autofix
 
+- 🔄 Retrying job 'Rosie Hourly Self-Improvement' (9fea161a-d61d-4a1a-aa64-1ba7edd3f3c7) due to error: ⚠️ ✉️ Message failed (timeout=120000ms)
+  ✅ Triggered successfully
 
-✅ No retryable failed jobs found.
+📊 Retry summary: attempts=1, succeeded=1, failed=0, cooldown_skips_rate_limit=0, cooldown_skips_timeout=0, max_retries_per_run=4
 
 ---
 ## delivery_queue_cleanup

@@ -1,7 +1,7 @@
 {
-  "timestamp": "2026-03-18T23:06:30Z",
+  "timestamp": "2026-03-19T00:05:15Z",
   "disk_percent": 7,
-  "memory_free_pages": 16683,
+  "memory_free_pages": 4671,
   "gateway_running": true,
   "edrive_mounted": true,
   "memu_health_ok": true,
@@ -9,15 +9,15 @@
   "memu_auth_ok_endpoints": 3,
   "memu_auth_expected_endpoints": 3,
   "memu_auth_partial_degraded": false,
-  "memu_latency_ms": 131,
+  "memu_latency_ms": 137,
   "memu_latency_degraded": false,
   "cron_jobs_total": 36,
   "cron_jobs_with_issues": 0,
-  "cron_avg_last_duration_ms": 83966,
-  "cron_p95_last_duration_ms": 305262,
-  "cron_slow_jobs_over_60s": 14,
+  "cron_avg_last_duration_ms": 88776,
+  "cron_p95_last_duration_ms": 391356,
+  "cron_slow_jobs_over_60s": 15,
   "cron_max_slow_job_ms": 414414,
-  "cron_slow_jobs_increasing": false,
+  "cron_slow_jobs_increasing": true,
   "cron_performance_degraded": false,
-  "cron_top_slow_jobs": [{"secs": 414, "name": "Customer Feedback Cycle \u2014 All Projects (Wed 2 PM)"}, {"secs": 305, "name": "Rosie Hourly Self-Improvement"}, {"secs": 294, "name": "Tier2 Weekly Live LLM Tests"}, {"secs": 274, "name": "rareagent.work Content Refresh (Every 3 Days)"}, {"secs": 270, "name": "BB Review Day 2 \u2014 Security/Reliability (Tuesday)"}]
+  "cron_top_slow_jobs": [{"secs": 414, "name": "Customer Feedback Cycle \u2014 All Projects (Wed 2 PM)"}, {"secs": 391, "name": "Rosie Hourly Self-Improvement"}, {"secs": 294, "name": "Tier2 Weekly Live LLM Tests"}, {"secs": 274, "name": "rareagent.work Content Refresh (Every 3 Days)"}, {"secs": 270, "name": "BB Review Day 2 \u2014 Security/Reliability (Tuesday)"}]
 }
