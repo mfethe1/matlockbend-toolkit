@@ -1,11 +1,11 @@
-# Combined Pulse Report — 2026-03-18 20:05
+# Combined Pulse Report — 2026-03-18 22:05
 
 - run_mode: hourly
 
 ---
 ## check_oauth_health
 
-  "checked_at": "2026-03-19T00:05:03.785225+00:00",
+  "checked_at": "2026-03-19T02:05:36.272536+00:00",
   "alerts": [
     {
       "provider": "openai-codex",
@@ -17,13 +17,13 @@
       "provider": "google-antigravity",
       "source": "token_expiry",
       "action": "re-auth required",
-      "detail": "EXPIRED 25d ago"
+      "detail": "EXPIRED 19d ago"
     },
     {
       "provider": "google-gemini-cli",
       "source": "token_expiry",
       "action": "re-auth required",
-      "detail": "EXPIRED 25d ago"
+      "detail": "EXPIRED 19d ago"
     }
   ]
 }
@@ -33,20 +33,11 @@
 ## Disk
 ✅ Root disk at 7%
 ## Memory
-Free pages: 4671
-Memory delta vs last run: -12012 pages
-⚠️  Rapid memory decline (>5000 pages since last run, free<30000)
-⚠️  Low free pages (<10000) — memory pressure risk
-### Top Memory Processes
-- 42572 openclaw-gateway  8.5 2133072
-- 45809 /System/Library/  1.3 337024
--   563 /System/Library/  0.9 221520
-- 22683 /Applications/Xc  0.8 194384
--   600 /Applications/Go  0.8 207184
--  4090 /Applications/Go  0.7 174096
+Free pages: 85248
+Memory delta vs last run: 80577 pages
 ## Git
-Total uncommitted: 258 (agent-owned: 7)
-⚠️  7 agent-owned files uncommitted — auto-commit candidate
+Total uncommitted: 268 (agent-owned: 9)
+⚠️  9 agent-owned files uncommitted — auto-commit candidate
 ## EDrive
 ✅ EDrive mounted
 ## Railway
@@ -59,25 +50,25 @@ Total uncommitted: 258 (agent-owned: 7)
 
 ## Summary
 - parser_mode: jobs.json
-- jobs_enabled: 36
+- jobs_enabled: 40
 - jobs_running_now: 1
 - jobs_with_issues: 0
 - jobs_with_invalid_model_refs: 0
 - model_autofixes_applied: 0
 - oauth_failover_model_autofixes_applied: 0
 - delivery_target_autofixes_applied: 0
-- avg_last_duration_ms: 88776
-- p95_last_duration_ms: 391356
+- avg_last_duration_ms: 89953
+- p95_last_duration_ms: 375985
 - slow_jobs_over_60s: 15
 - max_slow_job_ms: 414414
 ## Slow Job Breakdown (>60s, top 10)
 - 414s  Customer Feedback Cycle — All Projects (Wed 2 PM)
-- 391s  Rosie Hourly Self-Improvement
+- 375s  Macklemore Hourly Self-Improvement
 - 294s  Tier2 Weekly Live LLM Tests
 - 274s  rareagent.work Content Refresh (Every 3 Days)
 - 270s  BB Review Day 2 — Security/Reliability (Tuesday)
 - 211s  AgenticEdge Weekly Digest
-- 165s  Macklemore Hourly Self-Improvement
+- 157s  Rosie Hourly Self-Improvement
 - 121s  Model Leaderboard Updater (Weekly)
 - 120s  BB Review Day 1 — Trade/Construction Expert (Monday)
 - 120s  BB Review Day 4 — Tech Lead Synthesis + Go/No-Go (Thursday)
@@ -106,10 +97,11 @@ Total uncommitted: 258 (agent-owned: 7)
 
 ## Endpoint
 - Base: https://api-production-86f5.up.railway.app/api/v1/memu
-✅ Health endpoint OK (http=200, latency=137ms)
-- Latency samples(ms): 126 473 126 137 147
-- p95 latency(ms): 473
-ℹ️  Isolated tail-latency spike (median=137ms, p95=473ms, samples>=250ms=1/5); not paging
+✅ Health endpoint OK (http=200, latency=150ms)
+- Latency samples(ms): 1149 150 133 130 285
+- p95 latency(ms): 1149
+- Warmup applied: yes (prewarm samples(ms): 149 2148 153 144 148)
+⚠️  High memU latency spike (median=150ms, p95=1149ms)
 ## Auth Contract
 ✅ Search endpoint enforces auth (http=401)
 ✅ Search-text endpoint enforces auth (http=401)
@@ -120,10 +112,8 @@ Total uncommitted: 258 (agent-owned: 7)
 ---
 ## cron_retry_autofix
 
-- 🔄 Retrying job 'Rosie Hourly Self-Improvement' (9fea161a-d61d-4a1a-aa64-1ba7edd3f3c7) due to error: ⚠️ ✉️ Message failed (timeout=120000ms)
-  ✅ Triggered successfully
 
-📊 Retry summary: attempts=1, succeeded=1, failed=0, cooldown_skips_rate_limit=0, cooldown_skips_timeout=0, max_retries_per_run=4
+✅ No retryable failed jobs found.
 
 ---
 ## delivery_queue_cleanup

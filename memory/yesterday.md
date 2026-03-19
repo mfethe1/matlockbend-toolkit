@@ -112,3 +112,50 @@
 
 ### NEED
 - Michael approval to unblock sends for 2026-03-18 + 2026-03-19 batches (~11 sendable prospects total)
+
+---
+## 2026-03-18 18:32 — Rosie Hourly Self-Improvement Loop
+
+### DID
+- Edrive: DOWN (degraded mode, local paths used)
+- memU: Search OK, Worker Degraded (jobs slow but functional)
+- Ran `check_replies.py` → discovered reply tracking was stale/broken
+  - **FOUND: 1 reply from cprime.com — reply_rate updated from 0.00% to 3.03%**
+  - cprime.com is a HIGH-fit Atlassian partner in the send queue
+- Re-ran `hourly_health_rollup.py` to propagate updated reply data
+- Ops score: 45.1/100 (RED), trend improving
+- Send drought: ~44h (IDLE_1_TO_3_DAYS) — still blocked on Michael's approval
+- Prospect batches ready: 2026-03-18 (6 sendable), 2026-03-19 (3 sendable), 2026-03-20 (4 sendable)
+- Template candidates: `atlassian_partner_v1` vs `atlassian_partner_v2`
+
+### NEXT
+- Michael approval still needed for sends (atlassian_partner_v1 vs v2 or A/B)
+- cprime.com replied — needs human-to-human follow-up; escalate to Winnie or Michael
+- Send drought at 44h and growing; escalate if >48h without approval
+- LOW_REPLY_RATE alert may clear once 3.03% reply rate propagates into KPI history
+
+### NEED
+- Michael approval: choose template for 2026-03-18/19/20 batches (~13 sendable prospects)
+- cprime.com reply: someone needs to read it and respond personally
+
+---
+## 2026-03-18 20:32 — Rosie Hourly Self-Improvement Loop
+
+### DID
+- Edrive: DOWN (degraded mode, local paths only)
+- memU: ✅ HEALTHY — 8408 memories, auth OK, search OK
+- Ran full `hourly_health_rollup.py` — all 14 steps passed
+- Re-ran `check_replies.py` → reply_rate confirmed at 3.03% (1 reply from cprime.com)
+- Send drought: 48h (IDLE_1_TO_3_DAYS) — still blocked on Michael's template approval
+- Ops score: 44.5/100 (RED), trend improving
+- Alert count: 1 (MEDIUM: LOW_REPLY_RATE — structural, won't clear without more sends)
+- Queue status: 0 followups due; 2026-03-18/19/20 batches ready (~13 sendable HIGH-fit Atlassian partners)
+- No new replies since 18:32 check — cprime.com still the only reply
+
+### NEXT
+- Michael approval needed: atlassian_partner_v1 vs v2 (or A/B) to unblock 2026-03-18/19/20 sends
+- cprime.com reply: needs human follow-up (Winnie or Michael)
+- Send drought at 48h — elevated stall risk if no sends tomorrow
+
+### NEED
+- Michael: approve template choice + cprime.com reply handling

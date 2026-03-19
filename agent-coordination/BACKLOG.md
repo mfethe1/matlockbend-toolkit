@@ -28,8 +28,11 @@ _Last cleaned: 2026-02-23 10:10 EST by Macklemore CI loop_
   - ARTIFACT: buildbid-main-deploy/docs/API_SERVICE_BOUNDARY.md
   - PR: macklemore/buildbid-api-service-boundary
 - **BuildBid:** Centralize project state, outputs, and decision audit trails in DB (assigned: Macklemore)
-  - STATUS: pending
-  - NEXT ACTION: create schema proposal + migration plan
+  - STATUS: done
+  - PR: https://github.com/mfethe1/bidcraft/pull/25
+  - ARTIFACT: supabase/migrations/20260319000000_project_state_and_outputs.sql + src/lib/project-state.ts
+  - SCHEMA: projects, project_pipeline_state, project_outputs, agent_decisions (4 new tables, RLS, append-only guards, backfill)
+  - NEXT: wire upload route + agent chat to emit pipeline steps and decisions
 - **BuildBid:** Add monitoring + alerting for progress and failures (assigned: Lenny)
   - STATUS: pending
   - NEXT ACTION: define SLOs and alert rules for render/jobs/api paths
