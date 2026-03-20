@@ -74,4 +74,20 @@ else
   echo -e "${GREEN}All agent-owned files are committed.${NC}"
 fi
 
-echo -e "\n${GREEN}=== Self-Heal Complete ===${NC}"
+
+echo -e "\n${YELLOW}[6] Checking Tailscale Connectivity...${NC}"
+if [ -f "/Applications/Tailscale.app/Contents/MacOS/Tailscale" ]; then
+  TS_STATUS=$(/Applications/Tailscale.app/Contents/MacOS/Tailscale status 2>&1 || true)
+  if echo "$TS_STATUS" | grep -q "Logged out"; then
+    echo -e "${RED}FAILED: Tailscale is logged out or down.${NC}"
+  elif echo "$TS_STATUS" | grep -q "michaels-mac-mini"; then
+    echo -e "${GREEN}SUCCESS: Tailscale is active on michaels-mac-mini.${NC}"
+  else
+    echo -e "${RED}FAILED: Tailscale status is abnormal or michaels-mac-mini not found.${NC}"
+  fi
+else
+  echo -e "${YELLOW}Tailscale CLI not found at /Applications/Tailscale.app/Contents/MacOS/Tailscale, skipping.${NC}"
+fi
+
+echo -e "
+${GREEN}=== Self-Heal Complete ===${NC}"
