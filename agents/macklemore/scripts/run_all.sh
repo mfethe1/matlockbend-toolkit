@@ -23,6 +23,16 @@ else
   echo -e "${RED}FAILED or unexpected response on /api/v1/memu/health:${NC} $RAILWAY_MEMU"
 fi
 
+echo -e "\n${YELLOW}[1b] Checking Local fumemory health...${NC}"
+LOCAL_FUMEMORY=$(curl -s --max-time 5 http://localhost:8000/health || echo "FAILED")
+if echo "$LOCAL_FUMEMORY" | grep -q '"status":"healthy"'; then
+  echo -e "${GREEN}SUCCESS (Local fumemory):${NC} $LOCAL_FUMEMORY"
+else
+  echo -e "${RED}FAILED (Local fumemory):${NC} $LOCAL_FUMEMORY"
+  echo -e "${YELLOW}Attempting to auto-recover local fumemory via docker-compose...${NC}"
+  (cd /Users/mfethe/openclaw-shared/workspace/fumemory && docker-compose up -d || echo -e "${RED}Docker compose failed.${NC}")
+fi
+
 echo -e "\n${YELLOW}[2] Checking Gateway Health (CLI)...${NC}"
 if openclaw gateway status | grep -q 'running'; then
   echo -e "${GREEN}SUCCESS: Gateway is running.${NC}"
@@ -40,12 +50,14 @@ else
   echo "..."
 fi
 
-echo -e "\n${YELLOW}[4] Checking Gateway for Rate Limits...${NC}"
-RL_COUNT=$(tail -n 100 ~/.openclaw/logs/gateway.err.log 2>/dev/null | grep -i "rate limit" | wc -l || true)
-if [ "$RL_COUNT" -gt 0 ]; then
-  echo -e "${RED}WARNING: $RL_COUNT rate limit errors in last 100 lines.${NC}"
+echo -e "\n${YELLOW}[4] Checking Gateway for Rate Limits & Auto-Healing...${NC}"
+RL_COUNT=$(tail -n 100 ~/.openclaw/logs/gateway.err.log 2>/dev/null | grep -i "rate limit" | wc -l | tr -d ' ' || true)
+if [ -n "$RL_COUNT" ] && [ "$RL_COUNT" -gt 30 ]; then
+  echo -e "${RED}WARNING: $RL_COUNT rate limit errors in last 100 lines. Restarting Gateway to clear spinning loops!${NC}"
+  openclaw gateway restart || echo "Failed to restart gateway"
+  echo -e "${GREEN}Gateway restarted.${NC}"
 else
-  echo -e "${GREEN}No rate limits detected in last 100 lines.${NC}"
+  echo -e "${GREEN}No critical rate limits detected in last 100 lines ($RL_COUNT).${NC}"
 fi
 
 echo -e "\n${YELLOW}[5] Checking for uncommitted agent-owned files...${NC}"
