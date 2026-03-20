@@ -6,16 +6,26 @@ from datetime import datetime
 def analyze(log_path="/Users/mfethe/.openclaw/logs/gateway.err.log"):
     errors = Counter()
     try:
-        with open(log_path, 'r') as f:
+        with open(log_path, "r") as f:
             lines = f.readlines()
-            for line in lines[-500:]:
+            for line in lines[-1000:]:
                 if "isError=true" in line:
-                    match = re.search(r'error=(.*?)(?:$|\n)', line)
+                    match = re.search(r"error=(.*?)(?:$|\n)", line)
                     if match:
-                        err = match.group(1).strip()
+                        err = "isError: " + match.group(1).strip()
+                        errors[err] += 1
+                elif "[ws] closed before connect" in line:
+                    match = re.search(r"reason=(.*?)(?:$|\n)", line)
+                    if match:
+                        err = "WS Drop: " + match.group(1).strip()
+                        errors[err] += 1
+                elif "security audit:" in line:
+                    match = re.search(r"reason=(.*?)\s", line)
+                    if match:
+                        err = "Security Audit: " + match.group(1).strip()
                         errors[err] += 1
         
-        print("--- Gateway Recent Error Summary (Last 500 lines) ---")
+        print("--- Gateway Recent Error Summary (Last 1000 lines) ---")
         if not errors:
             print("No errors found.")
         for err, count in errors.most_common():
