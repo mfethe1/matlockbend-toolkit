@@ -1,15 +1,15 @@
-# memU Health Check — 2026-03-19 13:07
+# memU Health Check — 2026-03-19 20:34
 
 ## Endpoint
 - Base: https://api-production-86f5.up.railway.app/api/v1/memu
 - Local fumemory: http://127.0.0.1:8000
-✅ Health endpoint OK (http=200, latency=146ms)
-- Latency samples(ms): 138 155 146 132 147
-- p95 latency(ms): 155
-✅ memU latency within target (<250ms median+p95): median=146ms, p95=155ms
+✅ Health endpoint OK (http=200, latency=148ms)
+- Latency samples(ms): 143 150 148 156 148
+- p95 latency(ms): 156
+✅ memU latency within target (<250ms median+p95): median=148ms, p95=156ms
 ## Local fumemory
 ✅ Local fumemory recovered via auto-start (http=200)
-- PID: 14916
+- PID: 43660
 - Log: /tmp/fumemory_local_uvicorn.log
 ## Auth Contract
 ✅ Search endpoint enforces auth (http=401)
