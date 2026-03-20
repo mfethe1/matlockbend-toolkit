@@ -1,16 +1,61 @@
 #!/bin/bash
-echo "=== Macklemore Hourly Self-Heal ==="
-echo "[1] Checking local memU health..."
-curl -s --max-time 2 http://localhost:8000/health || echo "FAILED"
-echo -e "\n[2] Checking Railway memU health..."
-RAILWAY_RES=$(curl -s --max-time 5 https://api-production-86f5.up.railway.app/api/v1/memu/health)
-if echo "$RAILWAY_RES" | grep -q '"ok":true'; then
-  echo "SUCCESS: $RAILWAY_RES"
+set -e
+
+RED='\033[0;31m'
+GREEN='\033[0;32m'
+YELLOW='\033[1;33m'
+NC='\033[0m' # No Color
+
+echo -e "${GREEN}=== Macklemore Hourly Self-Heal ===${NC}"
+
+echo -e "\n${YELLOW}[1] Checking Railway memU health...${NC}"
+RAILWAY_RES=$(curl -s --max-time 5 https://api-production-86f5.up.railway.app/health || echo "FAILED")
+if echo "$RAILWAY_RES" | grep -q '"status":"healthy"'; then
+  echo -e "${GREEN}SUCCESS (Base API):${NC} $RAILWAY_RES"
 else
-  echo "FAILED or unexpected response: $RAILWAY_RES"
+  echo -e "${RED}FAILED or unexpected response on /health:${NC} $RAILWAY_RES"
 fi
-echo -e "\n[3] Checking Gateway Logs for Errors..."
-tail -n 10 ~/.openclaw/logs/gateway.err.log | grep -i "error" || echo "No recent errors found."
-echo -e "\n[4] Checking Gateway for Rate Limits..."
-tail -n 50 ~/.openclaw/logs/gateway.err.log | grep -i "rate limit" | wc -l | awk '{if($1>0) print $1 " rate limit errors in last 50 lines"; else print "No rate limits detected."}'
-echo -e "\n=== Self-Heal Complete ==="
+
+RAILWAY_MEMU=$(curl -s --max-time 5 https://api-production-86f5.up.railway.app/api/v1/memu/health || echo "FAILED")
+if echo "$RAILWAY_MEMU" | grep -q '"ok":true'; then
+  echo -e "${GREEN}SUCCESS (MemU Endpoint):${NC} $RAILWAY_MEMU"
+else
+  echo -e "${RED}FAILED or unexpected response on /api/v1/memu/health:${NC} $RAILWAY_MEMU"
+fi
+
+echo -e "\n${YELLOW}[2] Checking Gateway Health (CLI)...${NC}"
+if openclaw gateway status | grep -q 'running'; then
+  echo -e "${GREEN}SUCCESS: Gateway is running.${NC}"
+else
+  echo -e "${RED}FAILED: Gateway not running or accessible.${NC}"
+fi
+
+echo -e "\n${YELLOW}[3] Checking Gateway Logs for Recent Errors...${NC}"
+ERRORS=$(tail -n 20 ~/.openclaw/logs/gateway.err.log 2>/dev/null | grep -i "error" || true)
+if [ -z "$ERRORS" ]; then
+  echo -e "${GREEN}No recent errors found in last 20 lines.${NC}"
+else
+  echo -e "${RED}Found errors:${NC}"
+  echo "$ERRORS" | head -n 3
+  echo "..."
+fi
+
+echo -e "\n${YELLOW}[4] Checking Gateway for Rate Limits...${NC}"
+RL_COUNT=$(tail -n 100 ~/.openclaw/logs/gateway.err.log 2>/dev/null | grep -i "rate limit" | wc -l || true)
+if [ "$RL_COUNT" -gt 0 ]; then
+  echo -e "${RED}WARNING: $RL_COUNT rate limit errors in last 100 lines.${NC}"
+else
+  echo -e "${GREEN}No rate limits detected in last 100 lines.${NC}"
+fi
+
+echo -e "\n${YELLOW}[5] Checking for uncommitted agent-owned files...${NC}"
+cd /Users/mfethe/openclaw-shared/workspace
+UNCOMMITTED=$(git status --porcelain agents/macklemore/ || true)
+if [ -n "$UNCOMMITTED" ]; then
+  echo -e "${RED}Found uncommitted agent-owned files:${NC}"
+  echo "$UNCOMMITTED"
+else
+  echo -e "${GREEN}All agent-owned files are committed.${NC}"
+fi
+
+echo -e "\n${GREEN}=== Self-Heal Complete ===${NC}"
