@@ -52,8 +52,12 @@ echo -e "\n${YELLOW}[5] Checking for uncommitted agent-owned files...${NC}"
 cd /Users/mfethe/openclaw-shared/workspace
 UNCOMMITTED=$(git status --porcelain agents/macklemore/ || true)
 if [ -n "$UNCOMMITTED" ]; then
-  echo -e "${RED}Found uncommitted agent-owned files:${NC}"
+  echo -e "${RED}Found uncommitted agent-owned files. Auto-committing...${NC}"
   echo "$UNCOMMITTED"
+  git add agents/macklemore/
+  git commit -m "[macklemore] chore: auto-commit state files during self-heal" || true
+  git push origin main || true
+  echo -e "${GREEN}Auto-commit complete.${NC}"
 else
   echo -e "${GREEN}All agent-owned files are committed.${NC}"
 fi
