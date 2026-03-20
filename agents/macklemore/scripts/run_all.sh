@@ -30,7 +30,7 @@ if echo "$LOCAL_FUMEMORY" | grep -q '"status":"healthy"'; then
 else
   echo -e "${RED}FAILED (Local fumemory):${NC} $LOCAL_FUMEMORY"
   echo -e "${YELLOW}Attempting to auto-recover local fumemory via docker-compose...${NC}"
-  (cd /Users/mfethe/openclaw-shared/workspace/fumemory && docker-compose up -d || echo -e "${RED}Docker compose failed.${NC}")
+  if command -v docker-compose &> /dev/null; then (cd /Users/mfethe/openclaw-shared/workspace/fumemory && docker-compose up -d || echo -e "${RED}Docker compose failed.${NC}"); elif command -v docker &> /dev/null && docker compose version &> /dev/null; then (cd /Users/mfethe/openclaw-shared/workspace/fumemory && docker compose up -d || echo -e "${RED}Docker compose failed.${NC}"); else echo -e "${YELLOW}Docker not installed on this host. Skipping auto-recover.${NC}"; fi
 fi
 
 echo -e "\n${YELLOW}[2] Checking Gateway Health (CLI)...${NC}"
