@@ -14,7 +14,7 @@ def extract_timestamp(line):
         pass
     
     # Try searching for ISO timestamps
-    match = re.search(r'(\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d+Z)', line)
+    match = re.search(r'(\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d+(?:Z|[-+]\d{2}:\d{2}))', line)
     if match:
         return match.group(1)
     return "unknown"
