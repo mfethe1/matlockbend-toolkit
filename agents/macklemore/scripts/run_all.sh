@@ -108,3 +108,16 @@ echo "$DF_OUT" | while read -r line; do
     echo -e "${GREEN}SUCCESS: $mount is at $usage% capacity.${NC}"
   fi
 done
+
+echo -e "\n${YELLOW}[8] Checking Outbound Network Connectivity...${NC}"
+if ping -c 1 -t 2 github.com &> /dev/null; then
+  echo -e "${GREEN}SUCCESS: Can reach GitHub.${NC}"
+else
+  echo -e "${RED}FAILED: Cannot reach GitHub.${NC}"
+fi
+
+if ping -c 1 -t 2 api.openai.com &> /dev/null; then
+  echo -e "${GREEN}SUCCESS: Can reach OpenAI API.${NC}"
+else
+  echo -e "${RED}FAILED: Cannot reach OpenAI API.${NC}"
+fi
