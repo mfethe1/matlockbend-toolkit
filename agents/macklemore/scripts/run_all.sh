@@ -23,15 +23,7 @@ else
   echo -e "${RED}FAILED or unexpected response on /api/v1/memu/health:${NC} $RAILWAY_MEMU"
 fi
 
-echo -e "\n${YELLOW}[1b] Checking Local fumemory health...${NC}"
-LOCAL_FUMEMORY=$(curl -s --max-time 5 http://localhost:8000/health || echo "FAILED")
-if echo "$LOCAL_FUMEMORY" | grep -q '"status":"healthy"'; then
-  echo -e "${GREEN}SUCCESS (Local fumemory):${NC} $LOCAL_FUMEMORY"
-else
-  echo -e "${RED}FAILED (Local fumemory):${NC} $LOCAL_FUMEMORY"
-  echo -e "${YELLOW}Attempting to auto-recover local fumemory via docker-compose...${NC}"
-  if command -v docker-compose &> /dev/null; then (cd /Users/mfethe/openclaw-shared/workspace/fumemory && docker-compose up -d || echo -e "${RED}Docker compose failed.${NC}"); elif command -v docker &> /dev/null && docker compose version &> /dev/null; then (cd /Users/mfethe/openclaw-shared/workspace/fumemory && docker compose up -d || echo -e "${RED}Docker compose failed.${NC}"); else echo -e "${YELLOW}Docker not installed on this host. Skipping auto-recover.${NC}"; fi
-fi
+
 
 echo -e "\n${YELLOW}[2] Checking Gateway Health (CLI)...${NC}"
 if openclaw gateway status | grep -q 'running'; then
@@ -147,4 +139,4 @@ for (const agent in data) {
   }
 }
 "
-bash /Users/mfethe/openclaw-shared/workspace/agents/macklemore/scripts/generate_status_json.sh
+bash /Users/mfethe/.openclaw/workspace/agents/macklemore/scripts/generate_status_json.sh
