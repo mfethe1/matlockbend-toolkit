@@ -1,25 +1,17 @@
 import re
 import sys
+import json
 from collections import Counter
 from datetime import datetime
-import json
 
 def extract_timestamp(line):
-    # Try parsing json
-    try:
-        data = json.loads(line)
-        if "time" in data:
-            return data["time"]
-    except:
-        pass
-    
     # Try searching for ISO timestamps
     match = re.search(r'(\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d+(?:Z|[-+]\d{2}:\d{2}))', line)
     if match:
         return match.group(1)
     return "unknown"
 
-def analyze(log_path="/Users/mfethe/.openclaw/logs/gateway.err.log"):
+def analyze(log_path="/Users/mfethe/.openclaw/logs/gateway.err.log", json_output=False):
     errors = Counter()
     last_seen = {}
     try:
@@ -51,13 +43,24 @@ def analyze(log_path="/Users/mfethe/.openclaw/logs/gateway.err.log"):
                     errors[err] += 1
                     last_seen[err] = ts
         
-        print("--- Gateway Recent Error Summary (Last 2000 lines) ---")
-        if not errors:
-            print("No errors found.")
-        for err, count in errors.most_common(15):
-            print(f"{count:4d}x: {err[:80]:<80} | Last: {last_seen.get(err, 'unknown')}")
+        if json_output:
+            out = [{"error": k, "count": v, "last_seen": last_seen.get(k, "unknown")} for k, v in errors.most_common(15)]
+            print(json.dumps(out, indent=2))
+        else:
+            print("--- Gateway Recent Error Summary (Last 2000 lines) ---")
+            if not errors:
+                print("No errors found.")
+            for err, count in errors.most_common(15):
+                print(f"{count:4d}x: {err[:80]:<80} | Last: {last_seen.get(err, 'unknown')}")
     except Exception as e:
-        print(f"Failed to read log: {e}")
+        if json_output:
+            print(json.dumps({"error": str(e)}))
+        else:
+            print(f"Failed to read log: {e}")
 
 if __name__ == "__main__":
-    analyze()
+    import argparse
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--json", action="store_true", help="Output JSON")
+    args = parser.parse_args()
+    analyze(json_output=args.json)

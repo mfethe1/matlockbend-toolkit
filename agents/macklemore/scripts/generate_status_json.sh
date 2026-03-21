@@ -12,6 +12,9 @@ if [ ! -f "$REPORT" ]; then
   exit 1
 fi
 
+# Run gateway log analyzer
+python3 "$WORKSPACE/agents/macklemore/scripts/gateway_log_analyzer.py" --json > "$WORKSPACE/agents/macklemore/gateway_errors.json" 2>/dev/null || echo "[]" > "$WORKSPACE/agents/macklemore/gateway_errors.json"
+
 # Extract values from pulse_report.md
 DISK_PCT=$(grep -oE 'Root disk at [0-9]+' "$REPORT" | grep -oE '[0-9]+' || echo "null")
 FREE_PAGES=$(grep -oE 'Free pages: [0-9]+' "$REPORT" | grep -oE '[0-9]+' || echo "null")
@@ -90,8 +93,6 @@ cat <<EOF > "$JSON_OUT"
   "cron_max_slow_job_ms": ${CRON_MAX_SLOW_JOB_MS:-null},
   "cron_slow_jobs_increasing": ${CRON_SLOW_JOBS_INCREASING},
   "cron_performance_degraded": ${CRON_PERF_DEGRADED},
-  "cron_top_slow_jobs": ${CRON_TOP_SLOW_JOBS}
+  "cron_top_slow_jobs": ${CRON_TOP_SLOW_JOBS},
+  "gateway_recent_errors": $(cat "$WORKSPACE/agents/macklemore/gateway_errors.json")
 }
-EOF
-
-echo "✅ Generated infra_status.json"

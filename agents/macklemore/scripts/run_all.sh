@@ -147,3 +147,4 @@ for (const agent in data) {
   }
 }
 "
+bash /Users/mfethe/openclaw-shared/workspace/agents/macklemore/scripts/generate_status_json.sh
