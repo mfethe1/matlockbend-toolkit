@@ -124,3 +124,26 @@ fi
 
 echo -e "\n${YELLOW}[9] Checking Top CPU and Memory Hogs...${NC}"
 ps -arcwwwxo "command %cpu %mem" | head -n 6
+
+echo -e "\n${YELLOW}[10] Checking Agent Heartbeat Freshness...${NC}"
+node -e "
+const fs = require('fs');
+const file = '/Users/mfethe/.openclaw/workspace/shared_state/shared-state.json';
+if (!fs.existsSync(file)) {
+  console.log('shared-state.json not found');
+  process.exit(0);
+}
+const data = JSON.parse(fs.readFileSync(file));
+const now = new Date();
+for (const agent in data) {
+  if (data[agent].last_heartbeat) {
+    const last = new Date(data[agent].last_heartbeat);
+    const diffMins = (now - last) / 1000 / 60;
+    if (diffMins > 60) {
+      console.log('\x1b[31mWARNING: Agent ' + agent + ' heartbeat is stale by ' + Math.round(diffMins) + ' minutes.\x1b[0m');
+    } else {
+      console.log('\x1b[32mSUCCESS: Agent ' + agent + ' heartbeat is fresh (' + Math.round(diffMins) + ' mins).\x1b[0m');
+    }
+  }
+}
+"
