@@ -121,3 +121,6 @@ if curl -I -s -m 5 https://api.openai.com > /dev/null; then
 else
   echo -e "${RED}FAILED: Cannot reach OpenAI API.${NC}"
 fi
+
+echo -e "\n${YELLOW}[9] Checking Top CPU and Memory Hogs...${NC}"
+ps -arcwwwxo "command %cpu %mem" | head -n 6
