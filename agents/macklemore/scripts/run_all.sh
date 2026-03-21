@@ -134,3 +134,16 @@ if curl -I -s -m 5 https://api.openai.com > /dev/null; then
 else
   echo -e "${RED}FAILED: Cannot reach OpenAI API.${NC}"
 fi
+
+echo -e "\n${YELLOW}[8] Checking Outbound Network Connectivity...${NC}"
+if curl -I -s -m 5 https://github.com > /dev/null; then
+  echo -e "${GREEN}SUCCESS: Can reach GitHub.${NC}"
+else
+  echo -e "${RED}FAILED: Cannot reach GitHub.${NC}"
+fi
+
+if curl -I -s -m 5 https://api.openai.com > /dev/null; then
+  echo -e "${GREEN}SUCCESS: Can reach OpenAI API.${NC}"
+else
+  echo -e "${RED}FAILED: Cannot reach OpenAI API.${NC}"
+fi
