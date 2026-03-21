@@ -98,7 +98,7 @@ fi
 echo -e "
 ${GREEN}=== Self-Heal Complete ===${NC}"
 echo -e "\n${YELLOW}[7] Checking Disk Space (Critical Partitions)...${NC}"
-DF_OUT=$(df -h / /System/Volumes/Data | awk 'NR>1 {print $5 " " $6}')
+DF_OUT=$(df -h / /System/Volumes/Data | awk 'NR>1 {print $5 " " $9}')
 echo "$DF_OUT" | while read -r line; do
   usage=$(echo "$line" | awk '{print $1}' | tr -d '%')
   mount=$(echo "$line" | awk '{print $2}')
