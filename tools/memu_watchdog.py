@@ -159,17 +159,17 @@ def main():
                 failures.append("Search endpoint returned invalid JSON")
 
     # 4. Cleanup (Delete)
-    # Note: Deployed API uses INT IDs (e.g., 1923) but DELETE endpoint seems missing or different
-    # Skipping delete for now to avoid false positives, but logging the ID
     if created_id:
-        # TODO: Fix DELETE endpoint for INT IDs
-        # del_url = f"{API_BASE}/memories/{created_id}"
-        # status, lat, err, resp = check_endpoint(del_url, method="DELETE", headers=headers)
-        # report["latency"]["delete"] = lat
+        del_url = f"{API_BASE}/{created_id}"
+        status, lat, err, resp = check_endpoint(del_url, method="DELETE", headers=headers)
+        report["latency"]["delete"] = lat
         
-        # if status not in [200, 204]:
-        #      failures.append(f"Delete failed: HTTP {status}")
-        pass
+        if status not in [200, 204] and status != 404:
+             # try alternate path if needed
+             del_url_alt = f"{API_BASE}/memories/{created_id}"
+             status_alt, lat_alt, err_alt, resp_alt = check_endpoint(del_url_alt, method="DELETE", headers=headers)
+             if status_alt not in [200, 204] and status_alt != 404:
+                 failures.append(f"Delete failed: HTTP {status} and {status_alt}")
 
     # Final Reporting
     if failures:
