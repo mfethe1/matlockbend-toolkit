@@ -1,4 +1,0 @@
-module OpenClawChatUI {
-header "OpenClawChatUI-Swift.h"
-export *
-}

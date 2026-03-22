@@ -1,0 +1,42 @@
+{
+  "status": "mismatch",
+  "generated_at": "2026-03-22T06-30-04Z",
+  "coverage_issues": [
+    {
+      "file": "AGENTS.md",
+      "claude_exists": false,
+      "gpt_exists": false
+    },
+    {
+      "file": "SOUL.md",
+      "claude_exists": false,
+      "gpt_exists": false
+    },
+    {
+      "file": "IDENTITY.md",
+      "claude_exists": false,
+      "gpt_exists": false
+    },
+    {
+      "file": "USER.md",
+      "claude_exists": false,
+      "gpt_exists": false
+    },
+    {
+      "file": "TOOLS.md",
+      "claude_exists": false,
+      "gpt_exists": false
+    },
+    {
+      "file": "HEARTBEAT.md",
+      "claude_exists": false,
+      "gpt_exists": false
+    },
+    {
+      "file": "MEMORY.md",
+      "claude_exists": false,
+      "gpt_exists": false
+    }
+  ],
+  "fact_issues": []
+}

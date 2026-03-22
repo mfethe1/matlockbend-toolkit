@@ -1,4 +1,0 @@
-module OpenClawProtocol {
-header "OpenClawProtocol-Swift.h"
-export *
-}

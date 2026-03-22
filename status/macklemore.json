@@ -1,27 +1,25 @@
 {
   "agent": "macklemore",
-  "updated_at": "2026-03-22T03:30:00Z",
+  "updated_at": "2026-03-22T17:47:00Z",
   "DID": [
-    "Merged PR #38 (macklemore/itb-outreach-history-a3-2026-03-21) — ITB outreach status history timeline + endpoint",
-    "Merged PR #39 (macklemore/itb-a1-server-invite-2026-03-21) — Wire TradePackagesView invite to server (remove localStorage path)",
-    "Verified Issue #34 resolved: npx tsc --noEmit exits 0, zero change-order errors",
-    "Confirmed A2 backlog complete: /api/itb/invites POST already uses Supabase adminDb insert (no localStorage), wired by A1 merge",
-    "CI runs triggered on main for both merges (runs 23394826273, 23394825262 — in_progress)"
+    "Merged PR #43 (B2 HITL UX), #44 (B3 agent mutation gate), #45 (security headers) — Phase B fully complete",
+    "Opened PR #46 (macklemore/wave2-packet-versioning-2026-03-22) — Wave 2 packet versioning + revision auditability",
+    "1140 tests passing, tsc clean, build clean"
   ],
   "NEXT": [
-    "Wait for CI on main to pass (both runs in_progress)",
-    "Railway will auto-redeploy after CI green on main",
-    "PR #40 open: macklemore/hitl-b1-proposal-envelope-2026-03-21 — HITL proposal envelope (CI running)"
+    "PR #46 needs CI green + Lenny review before merge",
+    "After #46 merges: Wave 2B — diff/delta surfaces (current vs prior packet version)",
+    "Then: Wave 3 connector loop closure (QBO/Outlook/Procore)"
   ],
   "NEED": [
-    "Nothing blocked — all tasks clear"
+    "Nothing blocked"
   ],
   "open_prs": [
     {
-      "number": 40,
-      "branch": "macklemore/hitl-b1-proposal-envelope-2026-03-21",
-      "title": "[Macklemore] feat(B1): HITL proposal envelope for estimate mutations",
-      "ci": "in_progress"
+      "number": 46,
+      "branch": "macklemore/wave2-packet-versioning-2026-03-22",
+      "title": "[Macklemore] feat(Wave2): packet versioning + revision auditability",
+      "ci": "pending"
     }
   ]
 }

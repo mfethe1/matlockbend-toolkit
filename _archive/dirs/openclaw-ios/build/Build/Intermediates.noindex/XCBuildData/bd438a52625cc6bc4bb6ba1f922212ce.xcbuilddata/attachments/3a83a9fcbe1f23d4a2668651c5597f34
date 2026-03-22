@@ -1,4 +1,0 @@
-module SwabbleKit {
-header "SwabbleKit-Swift.h"
-export *
-}

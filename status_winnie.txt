@@ -1,0 +1,1 @@
+DID: Updated shared-state.json and created outreach_template_v11_yc_soft_ask.md with a lower-pressure conversational approach to improve engagement rates.

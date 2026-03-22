@@ -1,0 +1,328 @@
+# Lenny cron NATS/FAL/OPA run 20260311T100309Z
+
+## NATS-001 checks
+nats_bin: /opt/homebrew/bin/nats
+nats_server_processes:
+97118 nats-server -c /Users/mfethe/.nats/nats-jetstream.conf
+healthz:
+{"status":"ok"}
+varz:
+{
+  "server_id": "NALYULKFD4QQWBP4HB76B5UCBUL7WJSHKPCQAEQUPYUCWVGNGYYQPWRI",
+  "version": "2.12.4",
+  "jetstream": {
+    "config": {
+      "max_memory": 256000000,
+      "max_storage": 1000000000,
+      "store_dir": "/Users/mfethe/.nats/jetstream-data/jetstream",
+      "sync_interval": 120000000000,
+      "compress_ok": true,
+      "strict": true
+    },
+    "stats": {
+      "memory": 0,
+      "storage": 46290,
+      "reserved_memory": 0,
+      "reserved_storage": 547356672,
+      "accounts": 1,
+      "ha_assets": 0,
+      "api": {
+        "level": 2,
+        "total": 745,
+        "errors": 59
+      }
+    },
+    "limits": {}
+  },
+  "slow_consumers": 0,
+  "mem": 23199744,
+  "cores": 10,
+  "cpu": 0.6,
+  "connections": 0
+}
+
+jetstream_summary:
+jetstream-summary-failed
+
+streams:
+╭──────────────────────────────────────────────────────────────────────────────────────╮
+│                                        Streams                                       │
+├──────────────┬─────────────┬─────────────────────┬──────────┬─────────┬──────────────┤
+│ Name         │ Description │ Created             │ Messages │ Size    │ Last Message │
+├──────────────┼─────────────┼─────────────────────┼──────────┼─────────┼──────────────┤
+│ AGENT_TASKS  │             │ 2026-03-07 20:59:20 │ 5        │ 563 B   │ 2d3h40m12s   │
+│ AGENT_EVENTS │             │ 2026-03-06 07:52:52 │ 58       │ 9.8 KiB │ 6h10m17s     │
+│ ALIGNMENT    │             │ 2026-03-06 16:29:13 │ 63       │ 33 KiB  │ 3d4h35m5s    │
+╰──────────────┴─────────────┴─────────────────────┴──────────┴─────────┴──────────────╯
+
+
+--- stream_info:AGENT_TASKS
+Information for Stream AGENT_TASKS created 2026-03-07 20:59:20
+
+                Subjects: tasks.>
+                Replicas: 1
+                 Storage: File
+
+Options:
+
+               Retention: Limits
+         Acknowledgments: true
+          Discard Policy: Old
+        Duplicate Window: 2m0s
+              Direct Get: true
+    Allows Batch Publish: false
+         Allows Counters: false
+       Allows Msg Delete: true
+  Allows Per-Message TTL: false
+            Allows Purge: true
+        Allows Schedules: false
+          Allows Rollups: false
+
+Limits:
+
+        Maximum Messages: 1,000
+     Maximum Per Subject: unlimited
+           Maximum Bytes: 10 MiB
+             Maximum Age: 7d0h0m0s
+    Maximum Message Size: 64 KiB
+       Maximum Consumers: unlimited
+
+State:
+
+            Host Version: 2.12.4
+      Required API Level: 0 hosted at level 2
+                Messages: 5
+                   Bytes: 563 B
+          First Sequence: 1 @ 2026-03-07 21:00:09
+           Last Sequence: 5 @ 2026-03-09 02:22:57
+        Active Consumers: 2
+      Number of Subjects: 3
+
+--- stream_info:AGENT_EVENTS
+Information for Stream AGENT_EVENTS created 2026-03-06 07:52:52
+
+                Subjects: agent.>
+                Replicas: 1
+                 Storage: File
+
+Options:
+
+               Retention: Limits
+         Acknowledgments: true
+          Discard Policy: Old
+        Duplicate Window: 2m0s
+              Direct Get: true
+    Allows Batch Publish: false
+         Allows Counters: false
+       Allows Msg Delete: true
+  Allows Per-Message TTL: false
+            Allows Purge: true
+        Allows Schedules: false
+          Allows Rollups: false
+
+Limits:
+
+        Maximum Messages: 100,000
+     Maximum Per Subject: unlimited
+           Maximum Bytes: 512 MiB
+             Maximum Age: 7d0h0m0s
+    Maximum Message Size: 1.0 MiB
+       Maximum Consumers: unlimited
+
+State:
+
+            Host Version: 2.12.4
+      Required API Level: 0 hosted at level 2
+                Messages: 58
+                   Bytes: 9.8 KiB
+          First Sequence: 1 @ 2026-03-06 07:52:52
+           Last Sequence: 58 @ 2026-03-10 23:52:52
+        Active Consumers: 0
+      Number of Subjects: 15
+
+--- stream_info:ALIGNMENT
+Information for Stream ALIGNMENT created 2026-03-06 16:29:13
+
+                Subjects: swarm.alignment.>
+                Replicas: 1
+                 Storage: File
+
+Options:
+
+               Retention: Limits
+         Acknowledgments: true
+          Discard Policy: Old
+        Duplicate Window: 2m0s
+    Allows Batch Publish: false
+         Allows Counters: false
+       Allows Msg Delete: true
+  Allows Per-Message TTL: false
+            Allows Purge: true
+        Allows Schedules: false
+          Allows Rollups: false
+
+Limits:
+
+        Maximum Messages: unlimited
+     Maximum Per Subject: unlimited
+           Maximum Bytes: unlimited
+             Maximum Age: unlimited
+    Maximum Message Size: unlimited
+       Maximum Consumers: unlimited
+
+State:
+
+            Host Version: 2.12.4
+      Required API Level: 0 hosted at level 2
+                Messages: 63
+                   Bytes: 33 KiB
+          First Sequence: 1 @ 2026-03-06 16:29:13
+           Last Sequence: 63 @ 2026-03-08 00:28:04
+        Active Consumers: 3
+      Number of Subjects: 7
+
+--- stream_info:KV_RESOURCE_LANES
+Information for Stream KV_RESOURCE_LANES created 2026-03-10 13:03:29
+
+             Description: Semantic mutex locks for resource lanes
+                Subjects: $KV.RESOURCE_LANES.>
+                Replicas: 1
+                 Storage: File
+
+Options:
+
+               Retention: Limits
+         Acknowledgments: true
+          Discard Policy: New
+        Duplicate Window: 10.00s
+    Allows Batch Publish: false
+         Allows Counters: false
+       Allows Msg Delete: false
+  Allows Per-Message TTL: true
+            Allows Purge: true
+        Allows Schedules: false
+          Allows Rollups: true
+
+Limits:
+
+        Maximum Messages: unlimited
+     Maximum Per Subject: 1
+           Maximum Bytes: unlimited
+             Maximum Age: 10.00s
+    Maximum Message Size: unlimited
+       Maximum Consumers: unlimited
+
+State:
+
+            Host Version: 2.12.4
+      Required API Level: 1 hosted at level 2
+                Messages: 0
+                   Bytes: 0 B
+          First Sequence: 63
+           Last Sequence: 62 @ 2026-03-10 17:04:30
+        Active Consumers: 0
+
+--- stream_info:KV_FENCING_TOKENS
+Information for Stream KV_FENCING_TOKENS created 2026-03-10 13:03:29
+
+             Description: Monotonically increasing fencing tokens per lane
+                Subjects: $KV.FENCING_TOKENS.>
+                Replicas: 1
+                 Storage: File
+
+Options:
+
+               Retention: Limits
+         Acknowledgments: true
+          Discard Policy: New
+        Duplicate Window: 2m0s
+    Allows Batch Publish: false
+         Allows Counters: false
+       Allows Msg Delete: false
+  Allows Per-Message TTL: true
+            Allows Purge: true
+        Allows Schedules: false
+          Allows Rollups: true
+
+Limits:
+
+        Maximum Messages: unlimited
+     Maximum Per Subject: 1
+           Maximum Bytes: unlimited
+             Maximum Age: unlimited
+    Maximum Message Size: unlimited
+       Maximum Consumers: unlimited
+
+State:
+
+            Host Version: 2.12.4
+      Required API Level: 1 hosted at level 2
+                Messages: 13
+                   Bytes: 1.7 KiB
+          First Sequence: 2 @ 2026-03-10 13:03:34
+           Last Sequence: 38 @ 2026-03-10 17:04:30
+        Deleted Messages: 24
+        Active Consumers: 0
+      Number of Subjects: 13
+
+publish_probe:agent.lenny.healthcheck
+ok
+publish_probe:agent.lenny.cronprobe
+ok
+
+## FAL-001 checks
+falco_path: missing
+falco_processes:
+none
+
+## OPA-001 prep checks
+opa_path: /opt/homebrew/bin/opa
+Version: 1.14.0
+Build Commit: 
+Build Timestamp: 
+Build Hostname: 
+Go Version: go1.26.0
+Platform: darwin/arm64
+Rego Version: v1
+WebAssembly: unavailable
+opa_tests:
+opa-policies/jetstream_authz_test.rego:196:
+data.jetstream.authz_test.test_deny_non_admin_delete: PASS (1.374666ms)
+opa-policies/jetstream_authz_test.rego:176:
+data.jetstream.authz_test.test_deny_unknown_principal_sub: PASS (1.427292ms)
+opa-policies/jetstream_authz_test.rego:127:
+data.jetstream.authz_test.test_deny_winnie_pub_to_rosie_lane: PASS (1.385ms)
+opa-policies/jetstream_authz_test.rego:41:
+data.jetstream.authz_test.test_rosie_pub_own_lane: PASS (146.375µs)
+opa-policies/jetstream_authz_test.rego:14:
+data.jetstream.authz_test.test_lenny_pub_own_lane: PASS (1.526667ms)
+opa-policies/jetstream_authz_test.rego:167:
+data.jetstream.authz_test.test_deny_unknown_principal_pub: PASS (76.958µs)
+opa-policies/jetstream_authz_test.rego:61:
+data.jetstream.authz_test.test_rosie_sub_alignment_stream: PASS (1.749417ms)
+opa-policies/jetstream_authz_test.rego:101:
+data.jetstream.authz_test.test_admin_delete: PASS (454.417µs)
+opa-policies/jetstream_authz_test.rego:52:
+data.jetstream.authz_test.test_lenny_sub_any_agent_lane: PASS (384.791µs)
+opa-policies/jetstream_authz_test.rego:156:
+data.jetstream.authz_test.test_deny_anon_delete: PASS (1.89225ms)
+opa-policies/jetstream_authz_test.rego:92:
+data.jetstream.authz_test.test_admin_purge: PASS (1.947ms)
+opa-policies/jetstream_authz_test.rego:83:
+data.jetstream.authz_test.test_admin_pub: PASS (111.834µs)
+opa-policies/jetstream_authz_test.rego:32:
+data.jetstream.authz_test.test_winnie_pub_own_lane: PASS (1.865792ms)
+opa-policies/jetstream_authz_test.rego:23:
+data.jetstream.authz_test.test_macklemore_pub_own_lane: PASS (2.093667ms)
+opa-policies/jetstream_authz_test.rego:112:
+data.jetstream.authz_test.test_deny_cross_lane_pub: PASS (691.709µs)
+opa-policies/jetstream_authz_test.rego:138:
+data.jetstream.authz_test.test_deny_anon_pub: PASS (691.583µs)
+opa-policies/jetstream_authz_test.rego:147:
+data.jetstream.authz_test.test_deny_anon_purge: PASS (352.042µs)
+opa-policies/jetstream_authz_test.rego:187:
+data.jetstream.authz_test.test_deny_non_admin_purge: PASS (858.375µs)
+opa-policies/jetstream_authz_test.rego:72:
+data.jetstream.authz_test.test_any_agent_sub_broadcast: PASS (951.959µs)
+--------------------------------------------------------------------------------
+PASS: 19/19

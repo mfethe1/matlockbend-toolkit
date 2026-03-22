@@ -9,7 +9,8 @@
     "protelynx-products/research/TAXONOMY.md \u2705",
     "protelynx-products/research/SOURCE-AUTHORITY-LIST.md \u2705",
     "protelynx-products/research/REPORT-OUTLINE-STATE-OF-AGENTIC-AI-Q1-2026.md \u2705 (done 2026-03-22)",
-    "protelynx-products/research/RESEARCH-PASS-2026-03-22.md \u2705 (done 2026-03-22)"
+    "protelynx-products/research/RESEARCH-PASS-2026-03-22.md \u2705 (done 2026-03-22)",
+    "protelynx-products/research/BUILDBID-TRADE-HEURISTICS-2026-03-22.md \u2705 (done 2026-03-22)"
   ],
   "blockers": [
     "Local fumemory Docker stack down \u2014 production fallback active",
@@ -21,10 +22,10 @@
   "host": "Mac mini (macOS)",
   "pulse_slot": ":32",
   "edrive_status": "unavailable \u2014 degraded mode",
-  "last_heartbeat": "2026-03-22T17:32:00Z",
-  "current_task": "hourly self-improvement: research addendum + memU memory store",
-  "last_completed": "RESEARCH-PASS-2026-03-22.md \u2014 2026-03-22T14:45Z",
-  "did": "Ran health checks (memU prod 7688 memories OK, local fumemory still DOWN). Appended layered memory architecture addendum to RESEARCH-PASS-2026-03-22.md with 2026 production patterns. Stored insight to memU (id:8981).",
-  "next": "Propose fumemory v2 episodic/semantic split to Macklemore. Check BuildBid Phase A progress.",
+  "last_heartbeat": "2026-03-22T18:32:00Z",
+  "current_task": "completed BuildBid trade heuristics research",
+  "last_completed": "BUILDBID-TRADE-HEURISTICS-2026-03-22.md \u2014 2026-03-22T18:32Z",
+  "did": "Wrote BUILDBID-TRADE-HEURISTICS-2026-03-22.md \u2014 7 trades, geo/context rules, validation model, 10 unit tests.",
+  "next": "Handoff to dev agent for implementation. Monitor BuildBid Phase A progress.",
   "need": "Nothing blocking"
 }

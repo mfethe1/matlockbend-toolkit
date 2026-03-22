@@ -1,0 +1,51 @@
+[
+  {
+    "company": "RightStar",
+    "email": "info@rightstar.com",
+    "title": "Contact",
+    "icp_fit": "HIGH",
+    "notes": "Atlassian Platinum + BMC Gold Partner. Reston, VA (US-based, all support in USA). ITSM + Agile at Scale specialized. Manages Jira/JSM for enterprise clients. Very high admin overhead = perfect JiraFlow pain. Handles both commercial and government clients.",
+    "source": "atlassian.com specialization page + rightstar.com",
+    "batch": "2026-03-19",
+    "skip": true,
+    "skip_reason": "already sent (detected in send logs)"
+  },
+  {
+    "company": "Praecipio",
+    "email": "info@praecipio.com",
+    "title": "Contact",
+    "icp_fit": "HIGH",
+    "notes": "7x Atlassian Partner of the Year. Austin TX, Platinum. ITSM+Cloud+Agile at Scale specialized. 2000+ clients, 474 certifications. Recently acquired Avant Systems Group, Coyote Creek, 6kites \u2014 fastest-growing Atlassian Platinum partner in NA. High Jira admin volume across enterprise clients = strong JiraFlow fit. Managed services = recurring time-cost pain.",
+    "source": "partnerdirectory.atlassian.com/praecipio + praecipio.com",
+    "batch": "2026-03-19"
+  },
+  {
+    "company": "Contegix",
+    "email": "info@contegix.com",
+    "title": "Contact",
+    "icp_fit": "HIGH",
+    "notes": "First Atlassian North American partner (2002). Platinum, US-based (St. Louis HQ + 10 US offices). ITSM + Cloud + Agile at Scale specialized. Full-stack Atlassian services with embedded admin teams \u2014 exactly the profile that benefits from JiraFlow automation. NOTE: hello@contegix.com was previously contacted 2026-03-16; this uses info@ address \u2014 different contact point.",
+    "source": "contegix.com + atlassian.com specialization page",
+    "batch": "2026-03-19"
+  },
+  {
+    "company": "Expium",
+    "email": "info@expium.com",
+    "title": "Contact",
+    "icp_fit": "HIGH",
+    "notes": "Atlassian Platinum Solution Partner, US/Central timezone. Agile at Scale specialized. Known for Atlassian consulting + training. Training-heavy business = repeated client Jira admin setup = JiraFlow value prop resonates (faster client onboarding). NOTE: hello@expium.com was previously contacted 2026-03-16; this uses info@ address \u2014 different contact point. May be same team.",
+    "source": "expium.com + atlassian.com specialization page",
+    "batch": "2026-03-19"
+  },
+  {
+    "company": "Modus Create",
+    "email": "info@moduscreate.com",
+    "title": "Contact",
+    "icp_fit": "MEDIUM",
+    "notes": "Atlassian Platinum, Reston VA. Atlassian AI Innovation Winner 2025. Cloud + ITSM specialized. Large digital transformation firm \u2014 Jira is one of many tools. AI angle may resonate (they just won Atlassian AI award). Medium fit: large enterprise clients, but JiraFlow's automation story aligns with their 'workflow friction' consulting narrative.",
+    "source": "moduscreate.com + atlassian.com specialization page",
+    "batch": "2026-03-19",
+    "skip": true,
+    "skip_reason": "already sent (detected in send logs)"
+  }
+]

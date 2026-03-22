@@ -1,0 +1,49 @@
+# CODEOWNERS - Define code ownership for automatic review requests
+# https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners
+
+# Default owners for everything in the repo
+* @jiraflow/frontend-team
+
+# Core infrastructure
+/frontend/lib/api.ts @jiraflow/frontend-leads
+/frontend/lib/auth.ts @jiraflow/frontend-leads @jiraflow/security
+/frontend/lib/constants/ @jiraflow/frontend-leads
+
+# Security-sensitive files
+/frontend/lib/security/ @jiraflow/security
+/frontend/next.config.js @jiraflow/frontend-leads @jiraflow/security
+/frontend/middleware.ts @jiraflow/frontend-leads @jiraflow/security
+
+# Authentication
+/frontend/app/(auth)/ @jiraflow/frontend-team @jiraflow/security
+/frontend/components/auth/ @jiraflow/frontend-team @jiraflow/security
+
+# Billing and payments
+/frontend/app/(dashboard)/billing/ @jiraflow/frontend-team @jiraflow/billing
+/frontend/components/billing/ @jiraflow/frontend-team @jiraflow/billing
+/frontend/lib/hooks/use-billing.ts @jiraflow/frontend-team @jiraflow/billing
+
+# UI components
+/frontend/components/ui/ @jiraflow/frontend-team @jiraflow/design
+
+# Tests
+/frontend/__tests__/ @jiraflow/frontend-team
+/frontend/e2e/ @jiraflow/frontend-team @jiraflow/qa
+
+# CI/CD and deployment
+/frontend/.github/ @jiraflow/devops @jiraflow/frontend-leads
+/frontend/Dockerfile @jiraflow/devops
+
+# Documentation
+/frontend/docs/ @jiraflow/frontend-team
+/frontend/README.md @jiraflow/frontend-team
+
+# Dependencies - require lead approval
+/frontend/package.json @jiraflow/frontend-leads
+/frontend/package-lock.json @jiraflow/frontend-leads
+
+# Configuration
+/frontend/tailwind.config.ts @jiraflow/frontend-team @jiraflow/design
+/frontend/tsconfig.json @jiraflow/frontend-leads
+/frontend/jest.config.js @jiraflow/frontend-leads
+/frontend/playwright.config.ts @jiraflow/frontend-leads @jiraflow/qa

@@ -1,0 +1,47 @@
+[66448] 2026/03/12 14:25:41.032755 [INF] Starting nats-server
+[66448] 2026/03/12 14:25:41.032814 [INF]   Version:  2.12.4
+[66448] 2026/03/12 14:25:41.032818 [INF]   Git:      [not set]
+[66448] 2026/03/12 14:25:41.032821 [INF]   Name:     NAMWT3RMJFQHJK66TORBEDY4R2J6DJ2IEPOS5NA3ZNS2BHNVMM3IVKEF
+[66448] 2026/03/12 14:25:41.032823 [INF]   Node:     P3WjuoB0
+[66448] 2026/03/12 14:25:41.032825 [INF]   ID:       NAMWT3RMJFQHJK66TORBEDY4R2J6DJ2IEPOS5NA3ZNS2BHNVMM3IVKEF
+[66448] 2026/03/12 14:25:41.033126 [INF] Starting http monitor on 0.0.0.0:8222
+[66448] 2026/03/12 14:25:41.033180 [INF] Starting JetStream
+[66448] 2026/03/12 14:25:41.033513 [INF]     _ ___ _____ ___ _____ ___ ___   _   __  __
+[66448] 2026/03/12 14:25:41.033518 [INF]  _ | | __|_   _/ __|_   _| _ \ __| /_\ |  \/  |
+[66448] 2026/03/12 14:25:41.033520 [INF] | || | _|  | | \__ \ | | |   / _| / _ \| |\/| |
+[66448] 2026/03/12 14:25:41.033522 [INF]  \__/|___| |_| |___/ |_| |_|_\___/_/ \_\_|  |_|
+[66448] 2026/03/12 14:25:41.033523 [INF] 
+[66448] 2026/03/12 14:25:41.033525 [INF]          https://docs.nats.io/jetstream
+[66448] 2026/03/12 14:25:41.033527 [INF] 
+[66448] 2026/03/12 14:25:41.033528 [INF] ---------------- JETSTREAM ----------------
+[66448] 2026/03/12 14:25:41.033530 [INF]   Strict:          true
+[66448] 2026/03/12 14:25:41.033533 [INF]   Max Memory:      18.00 GB
+[66448] 2026/03/12 14:25:41.033535 [INF]   Max Storage:     180.81 GB
+[66448] 2026/03/12 14:25:41.033537 [INF]   Store Directory: "/Users/mfethe/.nats/jetstream-data/jetstream"
+[66448] 2026/03/12 14:25:41.033538 [INF]   API Level:       2
+[66448] 2026/03/12 14:25:41.033540 [INF] -------------------------------------------
+[66448] 2026/03/12 14:25:41.034314 [INF]   Starting restore for stream '$G > KV_RESOURCE_LANES'
+[66448] 2026/03/12 14:25:41.034539 [INF]   Starting restore for stream '$G > AGENT_TASKS'
+[66448] 2026/03/12 14:25:41.034649 [INF]   Starting restore for stream '$G > KV_GATEWAY_STATE'
+[66448] 2026/03/12 14:25:41.034679 [INF]   Starting restore for stream '$G > ALIGNMENT'
+[66448] 2026/03/12 14:25:41.034703 [INF]   Starting restore for stream '$G > KV_GLOBAL_SETTINGS'
+[66448] 2026/03/12 14:25:41.034817 [INF]   Starting restore for stream '$G > AGENT_EVENTS'
+[66448] 2026/03/12 14:25:41.035005 [INF]   Starting restore for stream '$G > KV_FENCING_TOKENS'
+[66448] 2026/03/12 14:25:41.035145 [INF]   Restored 0 messages for stream '$G > KV_GATEWAY_STATE' in 0s
+[66448] 2026/03/12 14:25:41.035166 [INF]   Restored 63 messages for stream '$G > ALIGNMENT' in 0s
+[66448] 2026/03/12 14:25:41.035145 [INF]   Restored 5 messages for stream '$G > AGENT_TASKS' in 1ms
+[66448] 2026/03/12 14:25:41.035361 [INF]   Recovering 2 consumers for stream - '$G > AGENT_TASKS'
+[66448] 2026/03/12 14:25:41.035390 [INF]   Restored 0 messages for stream '$G > KV_RESOURCE_LANES' in 1ms
+[66448] 2026/03/12 14:25:41.035368 [INF]   Recovering 3 consumers for stream - '$G > ALIGNMENT'
+[66448] 2026/03/12 14:25:41.035682 [INF]   Restored 75 messages for stream '$G > AGENT_EVENTS' in 1ms
+[66448] 2026/03/12 14:25:41.035701 [INF]   Restored 0 messages for stream '$G > KV_GLOBAL_SETTINGS' in 1ms
+[66448] 2026/03/12 14:25:41.035709 [INF]   Recovering 1 consumers for stream - '$G > AGENT_EVENTS'
+[66448] 2026/03/12 14:25:41.036124 [INF]   Restored 13 messages for stream '$G > KV_FENCING_TOKENS' in 1ms
+[66448] 2026/03/12 14:25:41.036957 [INF] Took 3.772791ms to start JetStream
+[66448] 2026/03/12 14:25:41.037008 [INF] Listening for client connections on 0.0.0.0:4222
+[66448] 2026/03/12 14:25:41.037112 [INF] Server is ready
+[66448] 2026/03/12 15:07:00.697196 [INF] Trapped "terminated" signal
+[66448] 2026/03/12 15:07:00.697287 [INF] Initiating Shutdown...
+[66448] 2026/03/12 15:07:00.697297 [INF] Initiating JetStream Shutdown...
+[66448] 2026/03/12 15:07:00.697398 [INF] JetStream Shutdown
+[66448] 2026/03/12 15:07:00.697459 [INF] Server Exiting..

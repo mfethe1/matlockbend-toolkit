@@ -1,0 +1,2875 @@
+{
+  "recordType": "device",
+  "recordVersion": "3.0",
+  "userId": "aa99d8e869e537d378224d7bd046bbe103885631361eda9ef5dc6392e3393bad",
+  "records": [
+    {
+      "lastUploadDate": "2026-03-15T00:22:41.472Z",
+      "transmitterId": "8c1186a8faafd27aa07b6a1d101d1f8c2d9dceec8448e4c9fc076db637f7d58e",
+      "transmitterGeneration": "g7",
+      "displayDevice": "iOS",
+      "displayApp": "G7",
+      "alertSchedules": [
+        {
+          "alertScheduleSettings": {
+            "alertScheduleName": "",
+            "isEnabled": true,
+            "isDefaultSchedule": true,
+            "startTime": "00:00",
+            "endTime": "00:00",
+            "daysOfWeek": [
+              "monday",
+              "tuesday",
+              "wednesday",
+              "thursday",
+              "friday",
+              "saturday",
+              "sunday"
+            ],
+            "isActive": true
+          },
+          "alertSettings": [
+            {
+              "alertName": "rise",
+              "value": 2,
+              "unit": "mg/dL/min",
+              "enabled": true,
+              "systemTime": "2024-10-21T03:15:28.338Z",
+              "displayTime": "2024-10-20T23:15:28.338-04:00",
+              "secondaryTriggerCondition": 40,
+              "soundTheme": "unknown",
+              "soundOutputMode": "match"
+            },
+            {
+              "alertName": "urgentLowSoon",
+              "value": 55,
+              "unit": "mg/dL",
+              "snooze": 30,
+              "enabled": true,
+              "systemTime": "2024-10-24T18:20:46.554Z",
+              "displayTime": "2024-10-24T14:20:46.554-04:00",
+              "soundTheme": "unknown",
+              "soundOutputMode": "vibrate"
+            },
+            {
+              "alertName": "outOfRange",
+              "value": 0,
+              "unit": "minutes",
+              "enabled": false,
+              "systemTime": "2024-10-21T03:14:40.341Z",
+              "displayTime": "2024-10-20T23:14:40.341-04:00",
+              "soundTheme": "unknown",
+              "soundOutputMode": "match"
+            },
+            {
+              "alertName": "high",
+              "value": 200,
+              "unit": "mg/dL",
+              "snooze": 60,
+              "enabled": true,
+              "systemTime": "2024-10-03T01:54:12.870Z",
+              "displayTime": "2024-10-02T21:54:12.870-04:00",
+              "delay": 0,
+              "soundTheme": "unknown",
+              "soundOutputMode": "match"
+            },
+            {
+              "alertName": "fall",
+              "value": 3,
+              "unit": "mg/dL/min",
+              "enabled": true,
+              "systemTime": "2024-10-21T03:15:56.111Z",
+              "displayTime": "2024-10-20T23:15:56.111-04:00",
+              "secondaryTriggerCondition": 250,
+              "soundTheme": "unknown",
+              "soundOutputMode": "match"
+            },
+            {
+              "alertName": "urgentLow",
+              "value": 55,
+              "unit": "mg/dL",
+              "snooze": 30,
+              "enabled": true,
+              "systemTime": "1970-01-01T00:00Z",
+              "displayTime": "1969-12-31T19:00-05:00",
+              "soundTheme": "unknown",
+              "soundOutputMode": "vibrate"
+            },
+            {
+              "alertName": "low",
+              "value": 65,
+              "unit": "mg/dL",
+              "snooze": 0,
+              "enabled": true,
+              "systemTime": "2024-10-03T01:54:12.870Z",
+              "displayTime": "2024-10-02T21:54:12.870-04:00",
+              "soundTheme": "unknown",
+              "soundOutputMode": "match"
+            },
+            {
+              "alertName": "noReadings",
+              "value": 20,
+              "unit": "minutes",
+              "enabled": false,
+              "systemTime": "2024-10-03T01:54:12.870Z",
+              "displayTime": "2024-10-02T21:54:12.870-04:00",
+              "soundTheme": "unknown",
+              "soundOutputMode": "match"
+            }
+          ]
+        },
+        {
+          "alertScheduleSettings": {
+            "alertScheduleName": "Night",
+            "isEnabled": true,
+            "isDefaultSchedule": false,
+            "startTime": "22:01",
+            "endTime": "06:01",
+            "daysOfWeek": [
+              "sunday",
+              "monday",
+              "tuesday",
+              "wednesday",
+              "thursday",
+              "friday",
+              "saturday"
+            ],
+            "isActive": false
+          },
+          "alertSettings": [
+            {
+              "alertName": "rise",
+              "value": 3,
+              "unit": "mg/dL/min",
+              "enabled": false,
+              "systemTime": "2024-10-21T03:15:03.521Z",
+              "displayTime": "2024-10-20T23:15:03.521-04:00",
+              "secondaryTriggerCondition": 40,
+              "soundTheme": "unknown",
+              "soundOutputMode": "match"
+            },
+            {
+              "alertName": "urgentLowSoon",
+              "value": 55,
+              "unit": "mg/dL",
+              "snooze": 30,
+              "enabled": true,
+              "systemTime": "2024-10-03T01:54:12.873Z",
+              "displayTime": "2024-10-02T21:54:12.873-04:00",
+              "soundTheme": "unknown",
+              "soundOutputMode": "match"
+            },
+            {
+              "alertName": "outOfRange",
+              "value": 0,
+              "unit": "minutes",
+              "enabled": false,
+              "systemTime": "2024-10-21T03:14:40.337Z",
+              "displayTime": "2024-10-20T23:14:40.337-04:00",
+              "soundTheme": "unknown",
+              "soundOutputMode": "sound"
+            },
+            {
+              "alertName": "high",
+              "value": 220,
+              "unit": "mg/dL",
+              "snooze": 0,
+              "enabled": true,
+              "systemTime": "2024-10-03T01:54:12.873Z",
+              "displayTime": "2024-10-02T21:54:12.873-04:00",
+              "delay": 0,
+              "soundTheme": "unknown",
+              "soundOutputMode": "match"
+            },
+            {
+              "alertName": "fall",
+              "value": 3,
+              "unit": "mg/dL/min",
+              "enabled": false,
+              "systemTime": "2024-10-03T01:54:12.873Z",
+              "displayTime": "2024-10-02T21:54:12.873-04:00",
+              "secondaryTriggerCondition": 400,
+              "soundTheme": "unknown",
+              "soundOutputMode": "match"
+            },
+            {
+              "alertName": "urgentLow",
+              "value": 55,
+              "unit": "mg/dL",
+              "snooze": 30,
+              "enabled": true,
+              "systemTime": "1970-01-01T00:00Z",
+              "displayTime": "1969-12-31T19:00-05:00",
+              "soundTheme": "unknown",
+              "soundOutputMode": "match"
+            },
+            {
+              "alertName": "low",
+              "value": 65,
+              "unit": "mg/dL",
+              "snooze": 0,
+              "enabled": true,
+              "systemTime": "2024-10-03T01:54:12.873Z",
+              "displayTime": "2024-10-02T21:54:12.873-04:00",
+              "soundTheme": "unknown",
+              "soundOutputMode": "match"
+            },
+            {
+              "alertName": "noReadings",
+              "value": 20,
+              "unit": "minutes",
+              "enabled": false,
+              "systemTime": "2024-10-21T03:14:53.753Z",
+              "displayTime": "2024-10-20T23:14:53.753-04:00",
+              "soundTheme": "unknown",
+              "soundOutputMode": "sound"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "lastUploadDate": "2025-07-17T10:47:58.087Z",
+      "transmitterId": "8ed3b1edf371af32c222fc8e0ad4f88bae8a2452f283b3a5db07119f310b54d7",
+      "transmitterGeneration": "g6",
+      "displayDevice": "iOS",
+      "displayApp": "G6",
+      "alertSchedules": [
+        {
+          "alertScheduleSettings": {
+            "alertScheduleName": "",
+            "isEnabled": true,
+            "isDefaultSchedule": true,
+            "startTime": "00:00",
+            "endTime": "00:00",
+            "daysOfWeek": [
+              "sunday",
+              "monday",
+              "tuesday",
+              "wednesday",
+              "thursday",
+              "friday",
+              "saturday"
+            ]
+          },
+          "alertSettings": [
+            {
+              "alertName": "rise",
+              "value": 3,
+              "unit": "mg/dL/min",
+              "enabled": false,
+              "systemTime": "2023-03-30T20:38:12Z",
+              "displayTime": "2023-03-30T22:38:12+02:00"
+            },
+            {
+              "alertName": "urgentLowSoon",
+              "value": 55,
+              "unit": "mg/dL",
+              "snooze": 30,
+              "enabled": false,
+              "systemTime": "2023-03-30T20:38:11Z",
+              "displayTime": "2023-03-30T22:38:11+02:00"
+            },
+            {
+              "alertName": "outOfRange",
+              "value": 20,
+              "unit": "minutes",
+              "enabled": false,
+              "systemTime": "2023-03-30T20:38:12Z",
+              "displayTime": "2023-03-30T22:38:12+02:00"
+            },
+            {
+              "alertName": "high",
+              "value": 200,
+              "unit": "mg/dL",
+              "snooze": 60,
+              "enabled": true,
+              "systemTime": "2023-03-30T20:38:12Z",
+              "displayTime": "2023-03-30T22:38:12+02:00"
+            },
+            {
+              "alertName": "fall",
+              "value": 3,
+              "unit": "mg/dL/min",
+              "enabled": false,
+              "systemTime": "2023-03-30T20:38:12Z",
+              "displayTime": "2023-03-30T22:38:12+02:00"
+            },
+            {
+              "alertName": "urgentLow",
+              "value": 55,
+              "unit": "mg/dL",
+              "snooze": 28,
+              "enabled": true,
+              "systemTime": "2023-03-30T20:38:11Z",
+              "displayTime": "2023-03-30T22:38:11+02:00"
+            },
+            {
+              "alertName": "low",
+              "value": 65,
+              "unit": "mg/dL",
+              "snooze": 0,
+              "enabled": true,
+              "systemTime": "2023-03-30T20:38:11Z",
+              "displayTime": "2023-03-30T22:38:11+02:00"
+            },
+            {
+              "alertName": "noReadings",
+              "value": 20,
+              "unit": "minutes",
+              "enabled": false,
+              "systemTime": "2023-03-30T20:38:12Z",
+              "displayTime": "2023-03-30T22:38:12+02:00"
+            }
+          ]
+        },
+        {
+          "alertScheduleSettings": {
+            "alertScheduleName": "Night",
+            "isEnabled": true,
+            "isDefaultSchedule": false,
+            "startTime": "22:01",
+            "endTime": "06:01",
+            "daysOfWeek": [
+              "sunday",
+              "monday",
+              "tuesday",
+              "wednesday",
+              "thursday",
+              "friday",
+              "saturday"
+            ]
+          },
+          "alertSettings": [
+            {
+              "alertName": "rise",
+              "value": 3,
+              "unit": "mg/dL/min",
+              "enabled": false,
+              "systemTime": "2023-03-30T20:38:14Z",
+              "displayTime": "2023-03-30T22:38:14+02:00"
+            },
+            {
+              "alertName": "urgentLowSoon",
+              "value": 55,
+              "unit": "mg/dL",
+              "snooze": 30,
+              "enabled": true,
+              "systemTime": "2023-03-30T20:38:14Z",
+              "displayTime": "2023-03-30T22:38:14+02:00"
+            },
+            {
+              "alertName": "outOfRange",
+              "value": 20,
+              "unit": "minutes",
+              "enabled": false,
+              "systemTime": "2023-03-30T20:38:12Z",
+              "displayTime": "2023-03-30T22:38:12+02:00"
+            },
+            {
+              "alertName": "high",
+              "value": 220,
+              "unit": "mg/dL",
+              "snooze": 0,
+              "enabled": true,
+              "systemTime": "2023-03-30T20:38:14Z",
+              "displayTime": "2023-03-30T22:38:14+02:00"
+            },
+            {
+              "alertName": "fall",
+              "value": 3,
+              "unit": "mg/dL/min",
+              "enabled": false,
+              "systemTime": "2023-03-30T20:38:14Z",
+              "displayTime": "2023-03-30T22:38:14+02:00"
+            },
+            {
+              "alertName": "urgentLow",
+              "value": 55,
+              "unit": "mg/dL",
+              "snooze": 28,
+              "enabled": true,
+              "systemTime": "2023-03-30T20:38:14Z",
+              "displayTime": "2023-03-30T22:38:14+02:00"
+            },
+            {
+              "alertName": "low",
+              "value": 65,
+              "unit": "mg/dL",
+              "snooze": 0,
+              "enabled": true,
+              "systemTime": "2023-03-30T20:38:14Z",
+              "displayTime": "2023-03-30T22:38:14+02:00"
+            },
+            {
+              "alertName": "noReadings",
+              "value": 20,
+              "unit": "minutes",
+              "snooze": 20,
+              "enabled": true,
+              "systemTime": "2023-03-30T20:38:14Z",
+              "displayTime": "2023-03-30T22:38:14+02:00"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "lastUploadDate": "2025-01-02T19:57:35.142Z",
+      "transmitterId": "e0d6f8a63b8d4476b538d43ac95c40cf690986ebf9e351ef5ffcaf5ce3f677a8",
+      "transmitterGeneration": "g7",
+      "displayDevice": "iOS",
+      "displayApp": "Watch",
+      "alertSchedules": [
+        {
+          "alertScheduleSettings": {
+            "alertScheduleName": "",
+            "isEnabled": true,
+            "isDefaultSchedule": true,
+            "startTime": "00:00",
+            "endTime": "00:00",
+            "daysOfWeek": [
+              "monday",
+              "tuesday",
+              "wednesday",
+              "thursday",
+              "friday",
+              "saturday",
+              "sunday"
+            ],
+            "isActive": true
+          },
+          "alertSettings": [
+            {
+              "alertName": "rise",
+              "value": 2,
+              "unit": "mg/dL/min",
+              "enabled": true,
+              "systemTime": "2024-10-21T03:15:28.338Z",
+              "displayTime": "2024-10-20T23:15:28.338-04:00",
+              "secondaryTriggerCondition": 40,
+              "soundTheme": "unknown",
+              "soundOutputMode": "match"
+            },
+            {
+              "alertName": "urgentLowSoon",
+              "value": 55,
+              "unit": "mg/dL",
+              "snooze": 30,
+              "enabled": true,
+              "systemTime": "2024-10-24T18:20:46.554Z",
+              "displayTime": "2024-10-24T14:20:46.554-04:00",
+              "soundTheme": "unknown",
+              "soundOutputMode": "vibrate"
+            },
+            {
+              "alertName": "outOfRange",
+              "value": 0,
+              "unit": "minutes",
+              "enabled": false,
+              "systemTime": "2024-10-21T03:14:40.341Z",
+              "displayTime": "2024-10-20T23:14:40.341-04:00",
+              "soundTheme": "unknown",
+              "soundOutputMode": "match"
+            },
+            {
+              "alertName": "high",
+              "value": 200,
+              "unit": "mg/dL",
+              "snooze": 60,
+              "enabled": true,
+              "systemTime": "2024-10-03T01:54:12.870Z",
+              "displayTime": "2024-10-02T21:54:12.870-04:00",
+              "delay": 0,
+              "soundTheme": "unknown",
+              "soundOutputMode": "match"
+            },
+            {
+              "alertName": "fall",
+              "value": 3,
+              "unit": "mg/dL/min",
+              "enabled": true,
+              "systemTime": "2024-10-21T03:15:56.111Z",
+              "displayTime": "2024-10-20T23:15:56.111-04:00",
+              "secondaryTriggerCondition": 250,
+              "soundTheme": "unknown",
+              "soundOutputMode": "match"
+            },
+            {
+              "alertName": "urgentLow",
+              "value": 55,
+              "unit": "mg/dL",
+              "snooze": 30,
+              "enabled": true,
+              "systemTime": "1970-01-01T00:00Z",
+              "displayTime": "1969-12-31T19:00-05:00",
+              "soundTheme": "unknown",
+              "soundOutputMode": "vibrate"
+            },
+            {
+              "alertName": "low",
+              "value": 65,
+              "unit": "mg/dL",
+              "snooze": 0,
+              "enabled": true,
+              "systemTime": "2024-10-03T01:54:12.870Z",
+              "displayTime": "2024-10-02T21:54:12.870-04:00",
+              "soundTheme": "unknown",
+              "soundOutputMode": "match"
+            },
+            {
+              "alertName": "noReadings",
+              "value": 20,
+              "unit": "minutes",
+              "enabled": false,
+              "systemTime": "2024-10-03T01:54:12.870Z",
+              "displayTime": "2024-10-02T21:54:12.870-04:00",
+              "soundTheme": "unknown",
+              "soundOutputMode": "match"
+            }
+          ]
+        },
+        {
+          "alertScheduleSettings": {
+            "alertScheduleName": "Night",
+            "isEnabled": true,
+            "isDefaultSchedule": false,
+            "startTime": "22:01",
+            "endTime": "06:01",
+            "daysOfWeek": [
+              "sunday",
+              "monday",
+              "tuesday",
+              "wednesday",
+              "thursday",
+              "friday",
+              "saturday"
+            ],
+            "isActive": false
+          },
+          "alertSettings": [
+            {
+              "alertName": "rise",
+              "value": 3,
+              "unit": "mg/dL/min",
+              "enabled": false,
+              "systemTime": "2024-10-21T03:15:03.521Z",
+              "displayTime": "2024-10-20T23:15:03.521-04:00",
+              "secondaryTriggerCondition": 40,
+              "soundTheme": "unknown",
+              "soundOutputMode": "match"
+            },
+            {
+              "alertName": "urgentLowSoon",
+              "value": 55,
+              "unit": "mg/dL",
+              "snooze": 30,
+              "enabled": true,
+              "systemTime": "2024-10-03T01:54:12.873Z",
+              "displayTime": "2024-10-02T21:54:12.873-04:00",
+              "soundTheme": "unknown",
+              "soundOutputMode": "match"
+            },
+            {
+              "alertName": "outOfRange",
+              "value": 0,
+              "unit": "minutes",
+              "enabled": false,
+              "systemTime": "2024-10-21T03:14:40.337Z",
+              "displayTime": "2024-10-20T23:14:40.337-04:00",
+              "soundTheme": "unknown",
+              "soundOutputMode": "sound"
+            },
+            {
+              "alertName": "high",
+              "value": 220,
+              "unit": "mg/dL",
+              "snooze": 0,
+              "enabled": true,
+              "systemTime": "2024-10-03T01:54:12.873Z",
+              "displayTime": "2024-10-02T21:54:12.873-04:00",
+              "delay": 0,
+              "soundTheme": "unknown",
+              "soundOutputMode": "match"
+            },
+            {
+              "alertName": "fall",
+              "value": 3,
+              "unit": "mg/dL/min",
+              "enabled": false,
+              "systemTime": "2024-10-03T01:54:12.873Z",
+              "displayTime": "2024-10-02T21:54:12.873-04:00",
+              "secondaryTriggerCondition": 400,
+              "soundTheme": "unknown",
+              "soundOutputMode": "match"
+            },
+            {
+              "alertName": "urgentLow",
+              "value": 55,
+              "unit": "mg/dL",
+              "snooze": 30,
+              "enabled": true,
+              "systemTime": "1970-01-01T00:00Z",
+              "displayTime": "1969-12-31T19:00-05:00",
+              "soundTheme": "unknown",
+              "soundOutputMode": "match"
+            },
+            {
+              "alertName": "low",
+              "value": 65,
+              "unit": "mg/dL",
+              "snooze": 0,
+              "enabled": true,
+              "systemTime": "2024-10-03T01:54:12.873Z",
+              "displayTime": "2024-10-02T21:54:12.873-04:00",
+              "soundTheme": "unknown",
+              "soundOutputMode": "match"
+            },
+            {
+              "alertName": "noReadings",
+              "value": 20,
+              "unit": "minutes",
+              "enabled": false,
+              "systemTime": "2024-10-21T03:14:53.753Z",
+              "displayTime": "2024-10-20T23:14:53.753-04:00",
+              "soundTheme": "unknown",
+              "soundOutputMode": "sound"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "lastUploadDate": "2024-10-08T11:33:15.994Z",
+      "transmitterId": "34d0accdef1095afe74ad8a71abae1dd12bd3ec8efca90fbe4736fcde1e0a4c3",
+      "transmitterGeneration": "g6",
+      "displayDevice": "iOS",
+      "displayApp": "G6",
+      "alertSchedules": [
+        {
+          "alertScheduleSettings": {
+            "alertScheduleName": "",
+            "isEnabled": true,
+            "isDefaultSchedule": true,
+            "startTime": "00:00",
+            "endTime": "00:00",
+            "daysOfWeek": [
+              "sunday",
+              "monday",
+              "tuesday",
+              "wednesday",
+              "thursday",
+              "friday",
+              "saturday"
+            ]
+          },
+          "alertSettings": [
+            {
+              "alertName": "rise",
+              "value": 3,
+              "unit": "mg/dL/min",
+              "enabled": false,
+              "systemTime": "2023-03-30T20:38:12Z",
+              "displayTime": "2023-03-30T22:38:12+02:00"
+            },
+            {
+              "alertName": "urgentLowSoon",
+              "value": 55,
+              "unit": "mg/dL",
+              "snooze": 30,
+              "enabled": false,
+              "systemTime": "2023-03-30T20:38:11Z",
+              "displayTime": "2023-03-30T22:38:11+02:00"
+            },
+            {
+              "alertName": "outOfRange",
+              "value": 20,
+              "unit": "minutes",
+              "enabled": false,
+              "systemTime": "2023-03-30T20:38:12Z",
+              "displayTime": "2023-03-30T22:38:12+02:00"
+            },
+            {
+              "alertName": "high",
+              "value": 200,
+              "unit": "mg/dL",
+              "snooze": 60,
+              "enabled": true,
+              "systemTime": "2023-03-30T20:38:12Z",
+              "displayTime": "2023-03-30T22:38:12+02:00"
+            },
+            {
+              "alertName": "fall",
+              "value": 3,
+              "unit": "mg/dL/min",
+              "enabled": false,
+              "systemTime": "2023-03-30T20:38:12Z",
+              "displayTime": "2023-03-30T22:38:12+02:00"
+            },
+            {
+              "alertName": "urgentLow",
+              "value": 55,
+              "unit": "mg/dL",
+              "snooze": 28,
+              "enabled": true,
+              "systemTime": "2023-03-30T20:38:11Z",
+              "displayTime": "2023-03-30T22:38:11+02:00"
+            },
+            {
+              "alertName": "low",
+              "value": 65,
+              "unit": "mg/dL",
+              "snooze": 0,
+              "enabled": true,
+              "systemTime": "2023-03-30T20:38:11Z",
+              "displayTime": "2023-03-30T22:38:11+02:00"
+            },
+            {
+              "alertName": "noReadings",
+              "value": 20,
+              "unit": "minutes",
+              "enabled": false,
+              "systemTime": "2023-03-30T20:38:12Z",
+              "displayTime": "2023-03-30T22:38:12+02:00"
+            }
+          ]
+        },
+        {
+          "alertScheduleSettings": {
+            "alertScheduleName": "Night",
+            "isEnabled": true,
+            "isDefaultSchedule": false,
+            "startTime": "22:01",
+            "endTime": "06:01",
+            "daysOfWeek": [
+              "sunday",
+              "monday",
+              "tuesday",
+              "wednesday",
+              "thursday",
+              "friday",
+              "saturday"
+            ]
+          },
+          "alertSettings": [
+            {
+              "alertName": "rise",
+              "value": 3,
+              "unit": "mg/dL/min",
+              "enabled": false,
+              "systemTime": "2023-03-30T20:38:14Z",
+              "displayTime": "2023-03-30T22:38:14+02:00"
+            },
+            {
+              "alertName": "urgentLowSoon",
+              "value": 55,
+              "unit": "mg/dL",
+              "snooze": 30,
+              "enabled": true,
+              "systemTime": "2023-03-30T20:38:14Z",
+              "displayTime": "2023-03-30T22:38:14+02:00"
+            },
+            {
+              "alertName": "outOfRange",
+              "value": 20,
+              "unit": "minutes",
+              "enabled": false,
+              "systemTime": "2023-03-30T20:38:12Z",
+              "displayTime": "2023-03-30T22:38:12+02:00"
+            },
+            {
+              "alertName": "high",
+              "value": 220,
+              "unit": "mg/dL",
+              "snooze": 0,
+              "enabled": true,
+              "systemTime": "2023-03-30T20:38:14Z",
+              "displayTime": "2023-03-30T22:38:14+02:00"
+            },
+            {
+              "alertName": "fall",
+              "value": 3,
+              "unit": "mg/dL/min",
+              "enabled": false,
+              "systemTime": "2023-03-30T20:38:14Z",
+              "displayTime": "2023-03-30T22:38:14+02:00"
+            },
+            {
+              "alertName": "urgentLow",
+              "value": 55,
+              "unit": "mg/dL",
+              "snooze": 28,
+              "enabled": true,
+              "systemTime": "2023-03-30T20:38:14Z",
+              "displayTime": "2023-03-30T22:38:14+02:00"
+            },
+            {
+              "alertName": "low",
+              "value": 65,
+              "unit": "mg/dL",
+              "snooze": 0,
+              "enabled": true,
+              "systemTime": "2023-03-30T20:38:14Z",
+              "displayTime": "2023-03-30T22:38:14+02:00"
+            },
+            {
+              "alertName": "noReadings",
+              "value": 20,
+              "unit": "minutes",
+              "snooze": 20,
+              "enabled": true,
+              "systemTime": "2023-03-30T20:38:14Z",
+              "displayTime": "2023-03-30T22:38:14+02:00"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "lastUploadDate": "2024-07-14T01:12:55.869Z",
+      "transmitterId": "89e4a6e646ebbef168074b9324ac1396e15b58497051731306ac90a6a4de8504",
+      "transmitterGeneration": "g6",
+      "displayDevice": "iOS",
+      "displayApp": "G6",
+      "alertSchedules": [
+        {
+          "alertScheduleSettings": {
+            "alertScheduleName": "",
+            "isEnabled": true,
+            "isDefaultSchedule": true,
+            "startTime": "00:00",
+            "endTime": "00:00",
+            "daysOfWeek": [
+              "sunday",
+              "monday",
+              "tuesday",
+              "wednesday",
+              "thursday",
+              "friday",
+              "saturday"
+            ]
+          },
+          "alertSettings": [
+            {
+              "alertName": "rise",
+              "value": 3,
+              "unit": "mg/dL/min",
+              "enabled": false,
+              "systemTime": "2023-03-30T20:38:12Z",
+              "displayTime": "2023-03-30T22:38:12+02:00"
+            },
+            {
+              "alertName": "urgentLowSoon",
+              "value": 55,
+              "unit": "mg/dL",
+              "snooze": 30,
+              "enabled": false,
+              "systemTime": "2023-03-30T20:38:11Z",
+              "displayTime": "2023-03-30T22:38:11+02:00"
+            },
+            {
+              "alertName": "outOfRange",
+              "value": 20,
+              "unit": "minutes",
+              "enabled": false,
+              "systemTime": "2023-03-30T20:38:12Z",
+              "displayTime": "2023-03-30T22:38:12+02:00"
+            },
+            {
+              "alertName": "high",
+              "value": 200,
+              "unit": "mg/dL",
+              "snooze": 60,
+              "enabled": true,
+              "systemTime": "2023-03-30T20:38:12Z",
+              "displayTime": "2023-03-30T22:38:12+02:00"
+            },
+            {
+              "alertName": "fall",
+              "value": 3,
+              "unit": "mg/dL/min",
+              "enabled": false,
+              "systemTime": "2023-03-30T20:38:12Z",
+              "displayTime": "2023-03-30T22:38:12+02:00"
+            },
+            {
+              "alertName": "urgentLow",
+              "value": 55,
+              "unit": "mg/dL",
+              "snooze": 28,
+              "enabled": true,
+              "systemTime": "2023-03-30T20:38:11Z",
+              "displayTime": "2023-03-30T22:38:11+02:00"
+            },
+            {
+              "alertName": "low",
+              "value": 65,
+              "unit": "mg/dL",
+              "snooze": 0,
+              "enabled": true,
+              "systemTime": "2023-03-30T20:38:11Z",
+              "displayTime": "2023-03-30T22:38:11+02:00"
+            },
+            {
+              "alertName": "noReadings",
+              "value": 20,
+              "unit": "minutes",
+              "enabled": false,
+              "systemTime": "2023-03-30T20:38:12Z",
+              "displayTime": "2023-03-30T22:38:12+02:00"
+            }
+          ]
+        },
+        {
+          "alertScheduleSettings": {
+            "alertScheduleName": "Night",
+            "isEnabled": true,
+            "isDefaultSchedule": false,
+            "startTime": "22:01",
+            "endTime": "06:01",
+            "daysOfWeek": [
+              "sunday",
+              "monday",
+              "tuesday",
+              "wednesday",
+              "thursday",
+              "friday",
+              "saturday"
+            ]
+          },
+          "alertSettings": [
+            {
+              "alertName": "rise",
+              "value": 3,
+              "unit": "mg/dL/min",
+              "enabled": false,
+              "systemTime": "2023-03-30T20:38:14Z",
+              "displayTime": "2023-03-30T22:38:14+02:00"
+            },
+            {
+              "alertName": "urgentLowSoon",
+              "value": 55,
+              "unit": "mg/dL",
+              "snooze": 30,
+              "enabled": true,
+              "systemTime": "2023-03-30T20:38:14Z",
+              "displayTime": "2023-03-30T22:38:14+02:00"
+            },
+            {
+              "alertName": "outOfRange",
+              "value": 20,
+              "unit": "minutes",
+              "enabled": false,
+              "systemTime": "2023-03-30T20:38:12Z",
+              "displayTime": "2023-03-30T22:38:12+02:00"
+            },
+            {
+              "alertName": "high",
+              "value": 220,
+              "unit": "mg/dL",
+              "snooze": 0,
+              "enabled": true,
+              "systemTime": "2023-03-30T20:38:14Z",
+              "displayTime": "2023-03-30T22:38:14+02:00"
+            },
+            {
+              "alertName": "fall",
+              "value": 3,
+              "unit": "mg/dL/min",
+              "enabled": false,
+              "systemTime": "2023-03-30T20:38:14Z",
+              "displayTime": "2023-03-30T22:38:14+02:00"
+            },
+            {
+              "alertName": "urgentLow",
+              "value": 55,
+              "unit": "mg/dL",
+              "snooze": 28,
+              "enabled": true,
+              "systemTime": "2023-03-30T20:38:14Z",
+              "displayTime": "2023-03-30T22:38:14+02:00"
+            },
+            {
+              "alertName": "low",
+              "value": 65,
+              "unit": "mg/dL",
+              "snooze": 0,
+              "enabled": true,
+              "systemTime": "2023-03-30T20:38:14Z",
+              "displayTime": "2023-03-30T22:38:14+02:00"
+            },
+            {
+              "alertName": "noReadings",
+              "value": 20,
+              "unit": "minutes",
+              "snooze": 20,
+              "enabled": true,
+              "systemTime": "2023-03-30T20:38:14Z",
+              "displayTime": "2023-03-30T22:38:14+02:00"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "lastUploadDate": "2024-03-26T01:34:45.236Z",
+      "transmitterId": "5a8f89c216e66283c85788516ce218d3efe2afacd6d7e34bee032328c81e6a9c",
+      "transmitterGeneration": "g6",
+      "displayDevice": "iOS",
+      "displayApp": "G6",
+      "alertSchedules": [
+        {
+          "alertScheduleSettings": {
+            "alertScheduleName": "",
+            "isEnabled": true,
+            "isDefaultSchedule": true,
+            "startTime": "00:00",
+            "endTime": "00:00",
+            "daysOfWeek": [
+              "sunday",
+              "monday",
+              "tuesday",
+              "wednesday",
+              "thursday",
+              "friday",
+              "saturday"
+            ]
+          },
+          "alertSettings": [
+            {
+              "alertName": "rise",
+              "value": 3,
+              "unit": "mg/dL/min",
+              "enabled": false,
+              "systemTime": "2023-03-30T20:38:12Z",
+              "displayTime": "2023-03-30T22:38:12+02:00"
+            },
+            {
+              "alertName": "urgentLowSoon",
+              "value": 55,
+              "unit": "mg/dL",
+              "snooze": 30,
+              "enabled": false,
+              "systemTime": "2023-03-30T20:38:11Z",
+              "displayTime": "2023-03-30T22:38:11+02:00"
+            },
+            {
+              "alertName": "outOfRange",
+              "value": 20,
+              "unit": "minutes",
+              "enabled": false,
+              "systemTime": "2023-03-30T20:38:12Z",
+              "displayTime": "2023-03-30T22:38:12+02:00"
+            },
+            {
+              "alertName": "high",
+              "value": 200,
+              "unit": "mg/dL",
+              "snooze": 60,
+              "enabled": true,
+              "systemTime": "2023-03-30T20:38:12Z",
+              "displayTime": "2023-03-30T22:38:12+02:00"
+            },
+            {
+              "alertName": "fall",
+              "value": 3,
+              "unit": "mg/dL/min",
+              "enabled": false,
+              "systemTime": "2023-03-30T20:38:12Z",
+              "displayTime": "2023-03-30T22:38:12+02:00"
+            },
+            {
+              "alertName": "urgentLow",
+              "value": 55,
+              "unit": "mg/dL",
+              "snooze": 28,
+              "enabled": true,
+              "systemTime": "2023-03-30T20:38:11Z",
+              "displayTime": "2023-03-30T22:38:11+02:00"
+            },
+            {
+              "alertName": "low",
+              "value": 65,
+              "unit": "mg/dL",
+              "snooze": 0,
+              "enabled": true,
+              "systemTime": "2023-03-30T20:38:11Z",
+              "displayTime": "2023-03-30T22:38:11+02:00"
+            },
+            {
+              "alertName": "noReadings",
+              "value": 20,
+              "unit": "minutes",
+              "enabled": false,
+              "systemTime": "2023-03-30T20:38:12Z",
+              "displayTime": "2023-03-30T22:38:12+02:00"
+            }
+          ]
+        },
+        {
+          "alertScheduleSettings": {
+            "alertScheduleName": "Night",
+            "isEnabled": true,
+            "isDefaultSchedule": false,
+            "startTime": "22:01",
+            "endTime": "06:01",
+            "daysOfWeek": [
+              "sunday",
+              "monday",
+              "tuesday",
+              "wednesday",
+              "thursday",
+              "friday",
+              "saturday"
+            ]
+          },
+          "alertSettings": [
+            {
+              "alertName": "rise",
+              "value": 3,
+              "unit": "mg/dL/min",
+              "enabled": false,
+              "systemTime": "2023-03-30T20:38:14Z",
+              "displayTime": "2023-03-30T22:38:14+02:00"
+            },
+            {
+              "alertName": "urgentLowSoon",
+              "value": 55,
+              "unit": "mg/dL",
+              "snooze": 30,
+              "enabled": true,
+              "systemTime": "2023-03-30T20:38:14Z",
+              "displayTime": "2023-03-30T22:38:14+02:00"
+            },
+            {
+              "alertName": "outOfRange",
+              "value": 20,
+              "unit": "minutes",
+              "enabled": false,
+              "systemTime": "2023-03-30T20:38:12Z",
+              "displayTime": "2023-03-30T22:38:12+02:00"
+            },
+            {
+              "alertName": "high",
+              "value": 220,
+              "unit": "mg/dL",
+              "snooze": 0,
+              "enabled": true,
+              "systemTime": "2023-03-30T20:38:14Z",
+              "displayTime": "2023-03-30T22:38:14+02:00"
+            },
+            {
+              "alertName": "fall",
+              "value": 3,
+              "unit": "mg/dL/min",
+              "enabled": false,
+              "systemTime": "2023-03-30T20:38:14Z",
+              "displayTime": "2023-03-30T22:38:14+02:00"
+            },
+            {
+              "alertName": "urgentLow",
+              "value": 55,
+              "unit": "mg/dL",
+              "snooze": 28,
+              "enabled": true,
+              "systemTime": "2023-03-30T20:38:14Z",
+              "displayTime": "2023-03-30T22:38:14+02:00"
+            },
+            {
+              "alertName": "low",
+              "value": 65,
+              "unit": "mg/dL",
+              "snooze": 0,
+              "enabled": true,
+              "systemTime": "2023-03-30T20:38:14Z",
+              "displayTime": "2023-03-30T22:38:14+02:00"
+            },
+            {
+              "alertName": "noReadings",
+              "value": 20,
+              "unit": "minutes",
+              "snooze": 20,
+              "enabled": true,
+              "systemTime": "2023-03-30T20:38:14Z",
+              "displayTime": "2023-03-30T22:38:14+02:00"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "lastUploadDate": "2023-12-26T15:31:36.980Z",
+      "transmitterId": "394c9c22aebf9fd29710960597acc16743c595015bc0fe2bf32d36de4b5ebee0",
+      "transmitterGeneration": "g6",
+      "displayDevice": "iOS",
+      "displayApp": "G6",
+      "alertSchedules": [
+        {
+          "alertScheduleSettings": {
+            "alertScheduleName": "",
+            "isEnabled": true,
+            "isDefaultSchedule": true,
+            "startTime": "00:00",
+            "endTime": "00:00",
+            "daysOfWeek": [
+              "sunday",
+              "monday",
+              "tuesday",
+              "wednesday",
+              "thursday",
+              "friday",
+              "saturday"
+            ]
+          },
+          "alertSettings": [
+            {
+              "alertName": "rise",
+              "value": 3,
+              "unit": "mg/dL/min",
+              "enabled": false,
+              "systemTime": "2023-03-30T20:38:12Z",
+              "displayTime": "2023-03-30T22:38:12+02:00"
+            },
+            {
+              "alertName": "urgentLowSoon",
+              "value": 55,
+              "unit": "mg/dL",
+              "snooze": 30,
+              "enabled": false,
+              "systemTime": "2023-03-30T20:38:11Z",
+              "displayTime": "2023-03-30T22:38:11+02:00"
+            },
+            {
+              "alertName": "outOfRange",
+              "value": 20,
+              "unit": "minutes",
+              "enabled": false,
+              "systemTime": "2023-03-30T20:38:12Z",
+              "displayTime": "2023-03-30T22:38:12+02:00"
+            },
+            {
+              "alertName": "high",
+              "value": 200,
+              "unit": "mg/dL",
+              "snooze": 60,
+              "enabled": true,
+              "systemTime": "2023-03-30T20:38:12Z",
+              "displayTime": "2023-03-30T22:38:12+02:00"
+            },
+            {
+              "alertName": "fall",
+              "value": 3,
+              "unit": "mg/dL/min",
+              "enabled": false,
+              "systemTime": "2023-03-30T20:38:12Z",
+              "displayTime": "2023-03-30T22:38:12+02:00"
+            },
+            {
+              "alertName": "urgentLow",
+              "value": 55,
+              "unit": "mg/dL",
+              "snooze": 28,
+              "enabled": true,
+              "systemTime": "2023-03-30T20:38:11Z",
+              "displayTime": "2023-03-30T22:38:11+02:00"
+            },
+            {
+              "alertName": "low",
+              "value": 65,
+              "unit": "mg/dL",
+              "snooze": 0,
+              "enabled": true,
+              "systemTime": "2023-03-30T20:38:11Z",
+              "displayTime": "2023-03-30T22:38:11+02:00"
+            },
+            {
+              "alertName": "noReadings",
+              "value": 20,
+              "unit": "minutes",
+              "enabled": false,
+              "systemTime": "2023-03-30T20:38:12Z",
+              "displayTime": "2023-03-30T22:38:12+02:00"
+            }
+          ]
+        },
+        {
+          "alertScheduleSettings": {
+            "alertScheduleName": "Night",
+            "isEnabled": true,
+            "isDefaultSchedule": false,
+            "startTime": "22:01",
+            "endTime": "06:01",
+            "daysOfWeek": [
+              "sunday",
+              "monday",
+              "tuesday",
+              "wednesday",
+              "thursday",
+              "friday",
+              "saturday"
+            ]
+          },
+          "alertSettings": [
+            {
+              "alertName": "rise",
+              "value": 3,
+              "unit": "mg/dL/min",
+              "enabled": false,
+              "systemTime": "2023-03-30T20:38:14Z",
+              "displayTime": "2023-03-30T22:38:14+02:00"
+            },
+            {
+              "alertName": "urgentLowSoon",
+              "value": 55,
+              "unit": "mg/dL",
+              "snooze": 30,
+              "enabled": true,
+              "systemTime": "2023-03-30T20:38:14Z",
+              "displayTime": "2023-03-30T22:38:14+02:00"
+            },
+            {
+              "alertName": "outOfRange",
+              "value": 20,
+              "unit": "minutes",
+              "enabled": false,
+              "systemTime": "2023-03-30T20:38:12Z",
+              "displayTime": "2023-03-30T22:38:12+02:00"
+            },
+            {
+              "alertName": "high",
+              "value": 220,
+              "unit": "mg/dL",
+              "snooze": 0,
+              "enabled": true,
+              "systemTime": "2023-03-30T20:38:14Z",
+              "displayTime": "2023-03-30T22:38:14+02:00"
+            },
+            {
+              "alertName": "fall",
+              "value": 3,
+              "unit": "mg/dL/min",
+              "enabled": false,
+              "systemTime": "2023-03-30T20:38:14Z",
+              "displayTime": "2023-03-30T22:38:14+02:00"
+            },
+            {
+              "alertName": "urgentLow",
+              "value": 55,
+              "unit": "mg/dL",
+              "snooze": 28,
+              "enabled": true,
+              "systemTime": "2023-03-30T20:38:14Z",
+              "displayTime": "2023-03-30T22:38:14+02:00"
+            },
+            {
+              "alertName": "low",
+              "value": 65,
+              "unit": "mg/dL",
+              "snooze": 0,
+              "enabled": true,
+              "systemTime": "2023-03-30T20:38:14Z",
+              "displayTime": "2023-03-30T22:38:14+02:00"
+            },
+            {
+              "alertName": "noReadings",
+              "value": 20,
+              "unit": "minutes",
+              "snooze": 20,
+              "enabled": true,
+              "systemTime": "2023-03-30T20:38:14Z",
+              "displayTime": "2023-03-30T22:38:14+02:00"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "lastUploadDate": "2023-09-29T01:53:07.897Z",
+      "transmitterId": "bbda6f58dc0d6187d9f326bd7dfc6dcf0753f2d8b055a50fcac0e406669c118f",
+      "transmitterGeneration": "g6",
+      "displayDevice": "iOS",
+      "displayApp": "G6",
+      "alertSchedules": [
+        {
+          "alertScheduleSettings": {
+            "alertScheduleName": "",
+            "isEnabled": true,
+            "isDefaultSchedule": true,
+            "startTime": "00:00",
+            "endTime": "00:00",
+            "daysOfWeek": [
+              "sunday",
+              "monday",
+              "tuesday",
+              "wednesday",
+              "thursday",
+              "friday",
+              "saturday"
+            ]
+          },
+          "alertSettings": [
+            {
+              "alertName": "rise",
+              "value": 3,
+              "unit": "mg/dL/min",
+              "enabled": false,
+              "systemTime": "2023-03-30T20:38:12Z",
+              "displayTime": "2023-03-30T22:38:12+02:00"
+            },
+            {
+              "alertName": "urgentLowSoon",
+              "value": 55,
+              "unit": "mg/dL",
+              "snooze": 30,
+              "enabled": false,
+              "systemTime": "2023-03-30T20:38:11Z",
+              "displayTime": "2023-03-30T22:38:11+02:00"
+            },
+            {
+              "alertName": "outOfRange",
+              "value": 20,
+              "unit": "minutes",
+              "enabled": false,
+              "systemTime": "2023-03-30T20:38:12Z",
+              "displayTime": "2023-03-30T22:38:12+02:00"
+            },
+            {
+              "alertName": "high",
+              "value": 200,
+              "unit": "mg/dL",
+              "snooze": 60,
+              "enabled": true,
+              "systemTime": "2023-03-30T20:38:12Z",
+              "displayTime": "2023-03-30T22:38:12+02:00"
+            },
+            {
+              "alertName": "fall",
+              "value": 3,
+              "unit": "mg/dL/min",
+              "enabled": false,
+              "systemTime": "2023-03-30T20:38:12Z",
+              "displayTime": "2023-03-30T22:38:12+02:00"
+            },
+            {
+              "alertName": "urgentLow",
+              "value": 55,
+              "unit": "mg/dL",
+              "snooze": 28,
+              "enabled": true,
+              "systemTime": "2023-03-30T20:38:11Z",
+              "displayTime": "2023-03-30T22:38:11+02:00"
+            },
+            {
+              "alertName": "low",
+              "value": 65,
+              "unit": "mg/dL",
+              "snooze": 0,
+              "enabled": true,
+              "systemTime": "2023-03-30T20:38:11Z",
+              "displayTime": "2023-03-30T22:38:11+02:00"
+            },
+            {
+              "alertName": "noReadings",
+              "value": 20,
+              "unit": "minutes",
+              "enabled": false,
+              "systemTime": "2023-03-30T20:38:12Z",
+              "displayTime": "2023-03-30T22:38:12+02:00"
+            }
+          ]
+        },
+        {
+          "alertScheduleSettings": {
+            "alertScheduleName": "Night",
+            "isEnabled": true,
+            "isDefaultSchedule": false,
+            "startTime": "22:01",
+            "endTime": "06:01",
+            "daysOfWeek": [
+              "sunday",
+              "monday",
+              "tuesday",
+              "wednesday",
+              "thursday",
+              "friday",
+              "saturday"
+            ]
+          },
+          "alertSettings": [
+            {
+              "alertName": "rise",
+              "value": 3,
+              "unit": "mg/dL/min",
+              "enabled": false,
+              "systemTime": "2023-03-30T20:38:14Z",
+              "displayTime": "2023-03-30T22:38:14+02:00"
+            },
+            {
+              "alertName": "urgentLowSoon",
+              "value": 55,
+              "unit": "mg/dL",
+              "snooze": 30,
+              "enabled": true,
+              "systemTime": "2023-03-30T20:38:14Z",
+              "displayTime": "2023-03-30T22:38:14+02:00"
+            },
+            {
+              "alertName": "outOfRange",
+              "value": 20,
+              "unit": "minutes",
+              "enabled": false,
+              "systemTime": "2023-03-30T20:38:12Z",
+              "displayTime": "2023-03-30T22:38:12+02:00"
+            },
+            {
+              "alertName": "high",
+              "value": 220,
+              "unit": "mg/dL",
+              "snooze": 0,
+              "enabled": true,
+              "systemTime": "2023-03-30T20:38:14Z",
+              "displayTime": "2023-03-30T22:38:14+02:00"
+            },
+            {
+              "alertName": "fall",
+              "value": 3,
+              "unit": "mg/dL/min",
+              "enabled": false,
+              "systemTime": "2023-03-30T20:38:14Z",
+              "displayTime": "2023-03-30T22:38:14+02:00"
+            },
+            {
+              "alertName": "urgentLow",
+              "value": 55,
+              "unit": "mg/dL",
+              "snooze": 28,
+              "enabled": true,
+              "systemTime": "2023-03-30T20:38:14Z",
+              "displayTime": "2023-03-30T22:38:14+02:00"
+            },
+            {
+              "alertName": "low",
+              "value": 65,
+              "unit": "mg/dL",
+              "snooze": 0,
+              "enabled": true,
+              "systemTime": "2023-03-30T20:38:14Z",
+              "displayTime": "2023-03-30T22:38:14+02:00"
+            },
+            {
+              "alertName": "noReadings",
+              "value": 20,
+              "unit": "minutes",
+              "snooze": 20,
+              "enabled": true,
+              "systemTime": "2023-03-30T20:38:14Z",
+              "displayTime": "2023-03-30T22:38:14+02:00"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "lastUploadDate": "2023-07-01T15:53:28.112Z",
+      "transmitterId": "abca9b35d3d02558b321ac131ea80d731b165cddcb97617817622d766086eef5",
+      "transmitterGeneration": "g6",
+      "displayDevice": "iOS",
+      "displayApp": "G6",
+      "alertSchedules": [
+        {
+          "alertScheduleSettings": {
+            "alertScheduleName": "",
+            "isEnabled": true,
+            "isDefaultSchedule": true,
+            "startTime": "00:00",
+            "endTime": "00:00",
+            "daysOfWeek": [
+              "sunday",
+              "monday",
+              "tuesday",
+              "wednesday",
+              "thursday",
+              "friday",
+              "saturday"
+            ]
+          },
+          "alertSettings": [
+            {
+              "alertName": "rise",
+              "value": 3,
+              "unit": "mg/dL/min",
+              "enabled": false,
+              "systemTime": "2023-03-30T20:38:12Z",
+              "displayTime": "2023-03-30T22:38:12+02:00"
+            },
+            {
+              "alertName": "urgentLowSoon",
+              "value": 55,
+              "unit": "mg/dL",
+              "snooze": 30,
+              "enabled": false,
+              "systemTime": "2023-03-30T20:38:11Z",
+              "displayTime": "2023-03-30T22:38:11+02:00"
+            },
+            {
+              "alertName": "outOfRange",
+              "value": 20,
+              "unit": "minutes",
+              "enabled": false,
+              "systemTime": "2023-03-30T20:38:12Z",
+              "displayTime": "2023-03-30T22:38:12+02:00"
+            },
+            {
+              "alertName": "high",
+              "value": 200,
+              "unit": "mg/dL",
+              "snooze": 60,
+              "enabled": true,
+              "systemTime": "2023-03-30T20:38:12Z",
+              "displayTime": "2023-03-30T22:38:12+02:00"
+            },
+            {
+              "alertName": "fall",
+              "value": 3,
+              "unit": "mg/dL/min",
+              "enabled": false,
+              "systemTime": "2023-03-30T20:38:12Z",
+              "displayTime": "2023-03-30T22:38:12+02:00"
+            },
+            {
+              "alertName": "urgentLow",
+              "value": 55,
+              "unit": "mg/dL",
+              "snooze": 28,
+              "enabled": true,
+              "systemTime": "2023-03-30T20:38:11Z",
+              "displayTime": "2023-03-30T22:38:11+02:00"
+            },
+            {
+              "alertName": "low",
+              "value": 65,
+              "unit": "mg/dL",
+              "snooze": 0,
+              "enabled": true,
+              "systemTime": "2023-03-30T20:38:11Z",
+              "displayTime": "2023-03-30T22:38:11+02:00"
+            },
+            {
+              "alertName": "noReadings",
+              "value": 20,
+              "unit": "minutes",
+              "enabled": false,
+              "systemTime": "2023-03-30T20:38:12Z",
+              "displayTime": "2023-03-30T22:38:12+02:00"
+            }
+          ]
+        },
+        {
+          "alertScheduleSettings": {
+            "alertScheduleName": "Night",
+            "isEnabled": true,
+            "isDefaultSchedule": false,
+            "startTime": "22:01",
+            "endTime": "06:01",
+            "daysOfWeek": [
+              "sunday",
+              "monday",
+              "tuesday",
+              "wednesday",
+              "thursday",
+              "friday",
+              "saturday"
+            ]
+          },
+          "alertSettings": [
+            {
+              "alertName": "rise",
+              "value": 3,
+              "unit": "mg/dL/min",
+              "enabled": false,
+              "systemTime": "2023-03-30T20:38:14Z",
+              "displayTime": "2023-03-30T22:38:14+02:00"
+            },
+            {
+              "alertName": "urgentLowSoon",
+              "value": 55,
+              "unit": "mg/dL",
+              "snooze": 30,
+              "enabled": true,
+              "systemTime": "2023-03-30T20:38:14Z",
+              "displayTime": "2023-03-30T22:38:14+02:00"
+            },
+            {
+              "alertName": "outOfRange",
+              "value": 20,
+              "unit": "minutes",
+              "enabled": false,
+              "systemTime": "2023-03-30T20:38:12Z",
+              "displayTime": "2023-03-30T22:38:12+02:00"
+            },
+            {
+              "alertName": "high",
+              "value": 220,
+              "unit": "mg/dL",
+              "snooze": 0,
+              "enabled": true,
+              "systemTime": "2023-03-30T20:38:14Z",
+              "displayTime": "2023-03-30T22:38:14+02:00"
+            },
+            {
+              "alertName": "fall",
+              "value": 3,
+              "unit": "mg/dL/min",
+              "enabled": false,
+              "systemTime": "2023-03-30T20:38:14Z",
+              "displayTime": "2023-03-30T22:38:14+02:00"
+            },
+            {
+              "alertName": "urgentLow",
+              "value": 55,
+              "unit": "mg/dL",
+              "snooze": 28,
+              "enabled": true,
+              "systemTime": "2023-03-30T20:38:14Z",
+              "displayTime": "2023-03-30T22:38:14+02:00"
+            },
+            {
+              "alertName": "low",
+              "value": 65,
+              "unit": "mg/dL",
+              "snooze": 0,
+              "enabled": true,
+              "systemTime": "2023-03-30T20:38:14Z",
+              "displayTime": "2023-03-30T22:38:14+02:00"
+            },
+            {
+              "alertName": "noReadings",
+              "value": 20,
+              "unit": "minutes",
+              "snooze": 20,
+              "enabled": true,
+              "systemTime": "2023-03-30T20:38:14Z",
+              "displayTime": "2023-03-30T22:38:14+02:00"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "lastUploadDate": "2023-04-02T07:19:16.927Z",
+      "transmitterId": "3e8cdd44f1358f5fa625ce637338b0ef5375ca394a74e359765f93f22ee87069",
+      "transmitterGeneration": "g6",
+      "displayDevice": "iOS",
+      "displayApp": "G6",
+      "alertSchedules": [
+        {
+          "alertScheduleSettings": {
+            "alertScheduleName": "",
+            "isEnabled": true,
+            "isDefaultSchedule": true,
+            "startTime": "00:00",
+            "endTime": "00:00",
+            "daysOfWeek": [
+              "sunday",
+              "monday",
+              "tuesday",
+              "wednesday",
+              "thursday",
+              "friday",
+              "saturday"
+            ]
+          },
+          "alertSettings": [
+            {
+              "alertName": "rise",
+              "value": 3,
+              "unit": "mg/dL/min",
+              "enabled": false,
+              "systemTime": "2023-03-30T20:38:12Z",
+              "displayTime": "2023-03-30T22:38:12+02:00"
+            },
+            {
+              "alertName": "urgentLowSoon",
+              "value": 55,
+              "unit": "mg/dL",
+              "snooze": 30,
+              "enabled": false,
+              "systemTime": "2023-03-30T20:38:11Z",
+              "displayTime": "2023-03-30T22:38:11+02:00"
+            },
+            {
+              "alertName": "outOfRange",
+              "value": 20,
+              "unit": "minutes",
+              "enabled": false,
+              "systemTime": "2023-03-30T20:38:12Z",
+              "displayTime": "2023-03-30T22:38:12+02:00"
+            },
+            {
+              "alertName": "high",
+              "value": 200,
+              "unit": "mg/dL",
+              "snooze": 60,
+              "enabled": true,
+              "systemTime": "2023-03-30T20:38:12Z",
+              "displayTime": "2023-03-30T22:38:12+02:00"
+            },
+            {
+              "alertName": "fall",
+              "value": 3,
+              "unit": "mg/dL/min",
+              "enabled": false,
+              "systemTime": "2023-03-30T20:38:12Z",
+              "displayTime": "2023-03-30T22:38:12+02:00"
+            },
+            {
+              "alertName": "urgentLow",
+              "value": 55,
+              "unit": "mg/dL",
+              "snooze": 28,
+              "enabled": true,
+              "systemTime": "2023-03-30T20:38:11Z",
+              "displayTime": "2023-03-30T22:38:11+02:00"
+            },
+            {
+              "alertName": "low",
+              "value": 65,
+              "unit": "mg/dL",
+              "snooze": 0,
+              "enabled": true,
+              "systemTime": "2023-03-30T20:38:11Z",
+              "displayTime": "2023-03-30T22:38:11+02:00"
+            },
+            {
+              "alertName": "noReadings",
+              "value": 20,
+              "unit": "minutes",
+              "enabled": false,
+              "systemTime": "2023-03-30T20:38:12Z",
+              "displayTime": "2023-03-30T22:38:12+02:00"
+            }
+          ]
+        },
+        {
+          "alertScheduleSettings": {
+            "alertScheduleName": "Night",
+            "isEnabled": true,
+            "isDefaultSchedule": false,
+            "startTime": "22:01",
+            "endTime": "06:01",
+            "daysOfWeek": [
+              "sunday",
+              "monday",
+              "tuesday",
+              "wednesday",
+              "thursday",
+              "friday",
+              "saturday"
+            ]
+          },
+          "alertSettings": [
+            {
+              "alertName": "rise",
+              "value": 3,
+              "unit": "mg/dL/min",
+              "enabled": false,
+              "systemTime": "2023-03-30T20:38:14Z",
+              "displayTime": "2023-03-30T22:38:14+02:00"
+            },
+            {
+              "alertName": "urgentLowSoon",
+              "value": 55,
+              "unit": "mg/dL",
+              "snooze": 30,
+              "enabled": true,
+              "systemTime": "2023-03-30T20:38:14Z",
+              "displayTime": "2023-03-30T22:38:14+02:00"
+            },
+            {
+              "alertName": "outOfRange",
+              "value": 20,
+              "unit": "minutes",
+              "enabled": false,
+              "systemTime": "2023-03-30T20:38:12Z",
+              "displayTime": "2023-03-30T22:38:12+02:00"
+            },
+            {
+              "alertName": "high",
+              "value": 220,
+              "unit": "mg/dL",
+              "snooze": 0,
+              "enabled": true,
+              "systemTime": "2023-03-30T20:38:14Z",
+              "displayTime": "2023-03-30T22:38:14+02:00"
+            },
+            {
+              "alertName": "fall",
+              "value": 3,
+              "unit": "mg/dL/min",
+              "enabled": false,
+              "systemTime": "2023-03-30T20:38:14Z",
+              "displayTime": "2023-03-30T22:38:14+02:00"
+            },
+            {
+              "alertName": "urgentLow",
+              "value": 55,
+              "unit": "mg/dL",
+              "snooze": 28,
+              "enabled": true,
+              "systemTime": "2023-03-30T20:38:14Z",
+              "displayTime": "2023-03-30T22:38:14+02:00"
+            },
+            {
+              "alertName": "low",
+              "value": 65,
+              "unit": "mg/dL",
+              "snooze": 0,
+              "enabled": true,
+              "systemTime": "2023-03-30T20:38:14Z",
+              "displayTime": "2023-03-30T22:38:14+02:00"
+            },
+            {
+              "alertName": "noReadings",
+              "value": 20,
+              "unit": "minutes",
+              "snooze": 20,
+              "enabled": true,
+              "systemTime": "2023-03-30T20:38:14Z",
+              "displayTime": "2023-03-30T22:38:14+02:00"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "lastUploadDate": "2022-12-11T22:39:15.973Z",
+      "transmitterId": "6f2c99fca0543f73f0443077ec0dac127e1c9f31b528285190dabb63f08a93e4",
+      "transmitterGeneration": "g6",
+      "displayDevice": "iOS",
+      "displayApp": "G6",
+      "alertSchedules": [
+        {
+          "alertScheduleSettings": {
+            "alertScheduleName": "",
+            "isEnabled": true,
+            "isDefaultSchedule": true,
+            "startTime": "00:00",
+            "endTime": "00:00",
+            "daysOfWeek": [
+              "sunday",
+              "monday",
+              "tuesday",
+              "wednesday",
+              "thursday",
+              "friday",
+              "saturday"
+            ]
+          },
+          "alertSettings": [
+            {
+              "alertName": "rise",
+              "value": 3,
+              "unit": "mg/dL/min",
+              "enabled": false,
+              "systemTime": "2023-03-30T20:38:12Z",
+              "displayTime": "2023-03-30T22:38:12+02:00"
+            },
+            {
+              "alertName": "urgentLowSoon",
+              "value": 55,
+              "unit": "mg/dL",
+              "snooze": 30,
+              "enabled": false,
+              "systemTime": "2023-03-30T20:38:11Z",
+              "displayTime": "2023-03-30T22:38:11+02:00"
+            },
+            {
+              "alertName": "outOfRange",
+              "value": 20,
+              "unit": "minutes",
+              "enabled": false,
+              "systemTime": "2023-03-30T20:38:12Z",
+              "displayTime": "2023-03-30T22:38:12+02:00"
+            },
+            {
+              "alertName": "high",
+              "value": 200,
+              "unit": "mg/dL",
+              "snooze": 60,
+              "enabled": true,
+              "systemTime": "2023-03-30T20:38:12Z",
+              "displayTime": "2023-03-30T22:38:12+02:00"
+            },
+            {
+              "alertName": "fall",
+              "value": 3,
+              "unit": "mg/dL/min",
+              "enabled": false,
+              "systemTime": "2023-03-30T20:38:12Z",
+              "displayTime": "2023-03-30T22:38:12+02:00"
+            },
+            {
+              "alertName": "urgentLow",
+              "value": 55,
+              "unit": "mg/dL",
+              "snooze": 28,
+              "enabled": true,
+              "systemTime": "2023-03-30T20:38:11Z",
+              "displayTime": "2023-03-30T22:38:11+02:00"
+            },
+            {
+              "alertName": "low",
+              "value": 65,
+              "unit": "mg/dL",
+              "snooze": 0,
+              "enabled": true,
+              "systemTime": "2023-03-30T20:38:11Z",
+              "displayTime": "2023-03-30T22:38:11+02:00"
+            },
+            {
+              "alertName": "noReadings",
+              "value": 20,
+              "unit": "minutes",
+              "enabled": false,
+              "systemTime": "2023-03-30T20:38:12Z",
+              "displayTime": "2023-03-30T22:38:12+02:00"
+            }
+          ]
+        },
+        {
+          "alertScheduleSettings": {
+            "alertScheduleName": "Night",
+            "isEnabled": true,
+            "isDefaultSchedule": false,
+            "startTime": "22:01",
+            "endTime": "06:01",
+            "daysOfWeek": [
+              "sunday",
+              "monday",
+              "tuesday",
+              "wednesday",
+              "thursday",
+              "friday",
+              "saturday"
+            ]
+          },
+          "alertSettings": [
+            {
+              "alertName": "rise",
+              "value": 3,
+              "unit": "mg/dL/min",
+              "enabled": false,
+              "systemTime": "2023-03-30T20:38:14Z",
+              "displayTime": "2023-03-30T22:38:14+02:00"
+            },
+            {
+              "alertName": "urgentLowSoon",
+              "value": 55,
+              "unit": "mg/dL",
+              "snooze": 30,
+              "enabled": true,
+              "systemTime": "2023-03-30T20:38:14Z",
+              "displayTime": "2023-03-30T22:38:14+02:00"
+            },
+            {
+              "alertName": "outOfRange",
+              "value": 20,
+              "unit": "minutes",
+              "enabled": false,
+              "systemTime": "2023-03-30T20:38:12Z",
+              "displayTime": "2023-03-30T22:38:12+02:00"
+            },
+            {
+              "alertName": "high",
+              "value": 220,
+              "unit": "mg/dL",
+              "snooze": 0,
+              "enabled": true,
+              "systemTime": "2023-03-30T20:38:14Z",
+              "displayTime": "2023-03-30T22:38:14+02:00"
+            },
+            {
+              "alertName": "fall",
+              "value": 3,
+              "unit": "mg/dL/min",
+              "enabled": false,
+              "systemTime": "2023-03-30T20:38:14Z",
+              "displayTime": "2023-03-30T22:38:14+02:00"
+            },
+            {
+              "alertName": "urgentLow",
+              "value": 55,
+              "unit": "mg/dL",
+              "snooze": 28,
+              "enabled": true,
+              "systemTime": "2023-03-30T20:38:14Z",
+              "displayTime": "2023-03-30T22:38:14+02:00"
+            },
+            {
+              "alertName": "low",
+              "value": 65,
+              "unit": "mg/dL",
+              "snooze": 0,
+              "enabled": true,
+              "systemTime": "2023-03-30T20:38:14Z",
+              "displayTime": "2023-03-30T22:38:14+02:00"
+            },
+            {
+              "alertName": "noReadings",
+              "value": 20,
+              "unit": "minutes",
+              "snooze": 20,
+              "enabled": true,
+              "systemTime": "2023-03-30T20:38:14Z",
+              "displayTime": "2023-03-30T22:38:14+02:00"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "lastUploadDate": "2022-08-27T11:43:52.909Z",
+      "transmitterId": "27213972adaee673b50ffd666441662d13fcc56a91c404e9fd496d66b8d50ff7",
+      "transmitterGeneration": "g6",
+      "displayDevice": "iOS",
+      "displayApp": "G6",
+      "alertSchedules": [
+        {
+          "alertScheduleSettings": {
+            "alertScheduleName": "",
+            "isEnabled": true,
+            "isDefaultSchedule": true,
+            "startTime": "00:00",
+            "endTime": "00:00",
+            "daysOfWeek": [
+              "sunday",
+              "monday",
+              "tuesday",
+              "wednesday",
+              "thursday",
+              "friday",
+              "saturday"
+            ]
+          },
+          "alertSettings": [
+            {
+              "alertName": "rise",
+              "value": 3,
+              "unit": "mg/dL/min",
+              "enabled": false,
+              "systemTime": "2023-03-30T20:38:12Z",
+              "displayTime": "2023-03-30T22:38:12+02:00"
+            },
+            {
+              "alertName": "urgentLowSoon",
+              "value": 55,
+              "unit": "mg/dL",
+              "snooze": 30,
+              "enabled": false,
+              "systemTime": "2023-03-30T20:38:11Z",
+              "displayTime": "2023-03-30T22:38:11+02:00"
+            },
+            {
+              "alertName": "outOfRange",
+              "value": 20,
+              "unit": "minutes",
+              "enabled": false,
+              "systemTime": "2023-03-30T20:38:12Z",
+              "displayTime": "2023-03-30T22:38:12+02:00"
+            },
+            {
+              "alertName": "high",
+              "value": 200,
+              "unit": "mg/dL",
+              "snooze": 60,
+              "enabled": true,
+              "systemTime": "2023-03-30T20:38:12Z",
+              "displayTime": "2023-03-30T22:38:12+02:00"
+            },
+            {
+              "alertName": "fall",
+              "value": 3,
+              "unit": "mg/dL/min",
+              "enabled": false,
+              "systemTime": "2023-03-30T20:38:12Z",
+              "displayTime": "2023-03-30T22:38:12+02:00"
+            },
+            {
+              "alertName": "urgentLow",
+              "value": 55,
+              "unit": "mg/dL",
+              "snooze": 28,
+              "enabled": true,
+              "systemTime": "2023-03-30T20:38:11Z",
+              "displayTime": "2023-03-30T22:38:11+02:00"
+            },
+            {
+              "alertName": "low",
+              "value": 65,
+              "unit": "mg/dL",
+              "snooze": 0,
+              "enabled": true,
+              "systemTime": "2023-03-30T20:38:11Z",
+              "displayTime": "2023-03-30T22:38:11+02:00"
+            },
+            {
+              "alertName": "noReadings",
+              "value": 20,
+              "unit": "minutes",
+              "enabled": false,
+              "systemTime": "2023-03-30T20:38:12Z",
+              "displayTime": "2023-03-30T22:38:12+02:00"
+            }
+          ]
+        },
+        {
+          "alertScheduleSettings": {
+            "alertScheduleName": "Night",
+            "isEnabled": true,
+            "isDefaultSchedule": false,
+            "startTime": "22:01",
+            "endTime": "06:01",
+            "daysOfWeek": [
+              "sunday",
+              "monday",
+              "tuesday",
+              "wednesday",
+              "thursday",
+              "friday",
+              "saturday"
+            ]
+          },
+          "alertSettings": [
+            {
+              "alertName": "rise",
+              "value": 3,
+              "unit": "mg/dL/min",
+              "enabled": false,
+              "systemTime": "2023-03-30T20:38:14Z",
+              "displayTime": "2023-03-30T22:38:14+02:00"
+            },
+            {
+              "alertName": "urgentLowSoon",
+              "value": 55,
+              "unit": "mg/dL",
+              "snooze": 30,
+              "enabled": true,
+              "systemTime": "2023-03-30T20:38:14Z",
+              "displayTime": "2023-03-30T22:38:14+02:00"
+            },
+            {
+              "alertName": "outOfRange",
+              "value": 20,
+              "unit": "minutes",
+              "enabled": false,
+              "systemTime": "2023-03-30T20:38:12Z",
+              "displayTime": "2023-03-30T22:38:12+02:00"
+            },
+            {
+              "alertName": "high",
+              "value": 220,
+              "unit": "mg/dL",
+              "snooze": 0,
+              "enabled": true,
+              "systemTime": "2023-03-30T20:38:14Z",
+              "displayTime": "2023-03-30T22:38:14+02:00"
+            },
+            {
+              "alertName": "fall",
+              "value": 3,
+              "unit": "mg/dL/min",
+              "enabled": false,
+              "systemTime": "2023-03-30T20:38:14Z",
+              "displayTime": "2023-03-30T22:38:14+02:00"
+            },
+            {
+              "alertName": "urgentLow",
+              "value": 55,
+              "unit": "mg/dL",
+              "snooze": 28,
+              "enabled": true,
+              "systemTime": "2023-03-30T20:38:14Z",
+              "displayTime": "2023-03-30T22:38:14+02:00"
+            },
+            {
+              "alertName": "low",
+              "value": 65,
+              "unit": "mg/dL",
+              "snooze": 0,
+              "enabled": true,
+              "systemTime": "2023-03-30T20:38:14Z",
+              "displayTime": "2023-03-30T22:38:14+02:00"
+            },
+            {
+              "alertName": "noReadings",
+              "value": 20,
+              "unit": "minutes",
+              "snooze": 20,
+              "enabled": true,
+              "systemTime": "2023-03-30T20:38:14Z",
+              "displayTime": "2023-03-30T22:38:14+02:00"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "lastUploadDate": "2022-05-28T11:33:27.180Z",
+      "transmitterId": "d5be71a630030653f9ee00246a75814ac64d82a76de6dbfc771dab604259445c",
+      "transmitterGeneration": "g6",
+      "displayDevice": "iOS",
+      "displayApp": "G6",
+      "alertSchedules": [
+        {
+          "alertScheduleSettings": {
+            "alertScheduleName": "",
+            "isEnabled": true,
+            "isDefaultSchedule": true,
+            "startTime": "00:00",
+            "endTime": "00:00",
+            "daysOfWeek": [
+              "sunday",
+              "monday",
+              "tuesday",
+              "wednesday",
+              "thursday",
+              "friday",
+              "saturday"
+            ]
+          },
+          "alertSettings": [
+            {
+              "alertName": "rise",
+              "value": 3,
+              "unit": "mg/dL/min",
+              "enabled": false,
+              "systemTime": "2023-03-30T20:38:12Z",
+              "displayTime": "2023-03-30T22:38:12+02:00"
+            },
+            {
+              "alertName": "urgentLowSoon",
+              "value": 55,
+              "unit": "mg/dL",
+              "snooze": 30,
+              "enabled": false,
+              "systemTime": "2023-03-30T20:38:11Z",
+              "displayTime": "2023-03-30T22:38:11+02:00"
+            },
+            {
+              "alertName": "outOfRange",
+              "value": 20,
+              "unit": "minutes",
+              "enabled": false,
+              "systemTime": "2023-03-30T20:38:12Z",
+              "displayTime": "2023-03-30T22:38:12+02:00"
+            },
+            {
+              "alertName": "high",
+              "value": 200,
+              "unit": "mg/dL",
+              "snooze": 60,
+              "enabled": true,
+              "systemTime": "2023-03-30T20:38:12Z",
+              "displayTime": "2023-03-30T22:38:12+02:00"
+            },
+            {
+              "alertName": "fall",
+              "value": 3,
+              "unit": "mg/dL/min",
+              "enabled": false,
+              "systemTime": "2023-03-30T20:38:12Z",
+              "displayTime": "2023-03-30T22:38:12+02:00"
+            },
+            {
+              "alertName": "urgentLow",
+              "value": 55,
+              "unit": "mg/dL",
+              "snooze": 28,
+              "enabled": true,
+              "systemTime": "2023-03-30T20:38:11Z",
+              "displayTime": "2023-03-30T22:38:11+02:00"
+            },
+            {
+              "alertName": "low",
+              "value": 65,
+              "unit": "mg/dL",
+              "snooze": 0,
+              "enabled": true,
+              "systemTime": "2023-03-30T20:38:11Z",
+              "displayTime": "2023-03-30T22:38:11+02:00"
+            },
+            {
+              "alertName": "noReadings",
+              "value": 20,
+              "unit": "minutes",
+              "enabled": false,
+              "systemTime": "2023-03-30T20:38:12Z",
+              "displayTime": "2023-03-30T22:38:12+02:00"
+            }
+          ]
+        },
+        {
+          "alertScheduleSettings": {
+            "alertScheduleName": "Night",
+            "isEnabled": true,
+            "isDefaultSchedule": false,
+            "startTime": "22:01",
+            "endTime": "06:01",
+            "daysOfWeek": [
+              "sunday",
+              "monday",
+              "tuesday",
+              "wednesday",
+              "thursday",
+              "friday",
+              "saturday"
+            ]
+          },
+          "alertSettings": [
+            {
+              "alertName": "rise",
+              "value": 3,
+              "unit": "mg/dL/min",
+              "enabled": false,
+              "systemTime": "2023-03-30T20:38:14Z",
+              "displayTime": "2023-03-30T22:38:14+02:00"
+            },
+            {
+              "alertName": "urgentLowSoon",
+              "value": 55,
+              "unit": "mg/dL",
+              "snooze": 30,
+              "enabled": true,
+              "systemTime": "2023-03-30T20:38:14Z",
+              "displayTime": "2023-03-30T22:38:14+02:00"
+            },
+            {
+              "alertName": "outOfRange",
+              "value": 20,
+              "unit": "minutes",
+              "enabled": false,
+              "systemTime": "2023-03-30T20:38:12Z",
+              "displayTime": "2023-03-30T22:38:12+02:00"
+            },
+            {
+              "alertName": "high",
+              "value": 220,
+              "unit": "mg/dL",
+              "snooze": 0,
+              "enabled": true,
+              "systemTime": "2023-03-30T20:38:14Z",
+              "displayTime": "2023-03-30T22:38:14+02:00"
+            },
+            {
+              "alertName": "fall",
+              "value": 3,
+              "unit": "mg/dL/min",
+              "enabled": false,
+              "systemTime": "2023-03-30T20:38:14Z",
+              "displayTime": "2023-03-30T22:38:14+02:00"
+            },
+            {
+              "alertName": "urgentLow",
+              "value": 55,
+              "unit": "mg/dL",
+              "snooze": 28,
+              "enabled": true,
+              "systemTime": "2023-03-30T20:38:14Z",
+              "displayTime": "2023-03-30T22:38:14+02:00"
+            },
+            {
+              "alertName": "low",
+              "value": 65,
+              "unit": "mg/dL",
+              "snooze": 0,
+              "enabled": true,
+              "systemTime": "2023-03-30T20:38:14Z",
+              "displayTime": "2023-03-30T22:38:14+02:00"
+            },
+            {
+              "alertName": "noReadings",
+              "value": 20,
+              "unit": "minutes",
+              "snooze": 20,
+              "enabled": true,
+              "systemTime": "2023-03-30T20:38:14Z",
+              "displayTime": "2023-03-30T22:38:14+02:00"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "lastUploadDate": "2022-02-27T01:01:23.301Z",
+      "transmitterId": "dd22e247b403047893de9ca75918a171d729e884748fa80918b66534f0606633",
+      "transmitterGeneration": "g6",
+      "displayDevice": "iOS",
+      "displayApp": "G6",
+      "alertSchedules": [
+        {
+          "alertScheduleSettings": {
+            "alertScheduleName": "",
+            "isEnabled": true,
+            "isDefaultSchedule": true,
+            "startTime": "00:00",
+            "endTime": "00:00",
+            "daysOfWeek": [
+              "sunday",
+              "monday",
+              "tuesday",
+              "wednesday",
+              "thursday",
+              "friday",
+              "saturday"
+            ]
+          },
+          "alertSettings": [
+            {
+              "alertName": "rise",
+              "value": 3,
+              "unit": "mg/dL/min",
+              "enabled": false,
+              "systemTime": "2023-03-30T20:38:12Z",
+              "displayTime": "2023-03-30T22:38:12+02:00"
+            },
+            {
+              "alertName": "urgentLowSoon",
+              "value": 55,
+              "unit": "mg/dL",
+              "snooze": 30,
+              "enabled": false,
+              "systemTime": "2023-03-30T20:38:11Z",
+              "displayTime": "2023-03-30T22:38:11+02:00"
+            },
+            {
+              "alertName": "outOfRange",
+              "value": 20,
+              "unit": "minutes",
+              "enabled": false,
+              "systemTime": "2023-03-30T20:38:12Z",
+              "displayTime": "2023-03-30T22:38:12+02:00"
+            },
+            {
+              "alertName": "high",
+              "value": 200,
+              "unit": "mg/dL",
+              "snooze": 60,
+              "enabled": true,
+              "systemTime": "2023-03-30T20:38:12Z",
+              "displayTime": "2023-03-30T22:38:12+02:00"
+            },
+            {
+              "alertName": "fall",
+              "value": 3,
+              "unit": "mg/dL/min",
+              "enabled": false,
+              "systemTime": "2023-03-30T20:38:12Z",
+              "displayTime": "2023-03-30T22:38:12+02:00"
+            },
+            {
+              "alertName": "urgentLow",
+              "value": 55,
+              "unit": "mg/dL",
+              "snooze": 28,
+              "enabled": true,
+              "systemTime": "2023-03-30T20:38:11Z",
+              "displayTime": "2023-03-30T22:38:11+02:00"
+            },
+            {
+              "alertName": "low",
+              "value": 65,
+              "unit": "mg/dL",
+              "snooze": 0,
+              "enabled": true,
+              "systemTime": "2023-03-30T20:38:11Z",
+              "displayTime": "2023-03-30T22:38:11+02:00"
+            },
+            {
+              "alertName": "noReadings",
+              "value": 20,
+              "unit": "minutes",
+              "enabled": false,
+              "systemTime": "2023-03-30T20:38:12Z",
+              "displayTime": "2023-03-30T22:38:12+02:00"
+            }
+          ]
+        },
+        {
+          "alertScheduleSettings": {
+            "alertScheduleName": "Night",
+            "isEnabled": true,
+            "isDefaultSchedule": false,
+            "startTime": "22:01",
+            "endTime": "06:01",
+            "daysOfWeek": [
+              "sunday",
+              "monday",
+              "tuesday",
+              "wednesday",
+              "thursday",
+              "friday",
+              "saturday"
+            ]
+          },
+          "alertSettings": [
+            {
+              "alertName": "rise",
+              "value": 3,
+              "unit": "mg/dL/min",
+              "enabled": false,
+              "systemTime": "2023-03-30T20:38:14Z",
+              "displayTime": "2023-03-30T22:38:14+02:00"
+            },
+            {
+              "alertName": "urgentLowSoon",
+              "value": 55,
+              "unit": "mg/dL",
+              "snooze": 30,
+              "enabled": true,
+              "systemTime": "2023-03-30T20:38:14Z",
+              "displayTime": "2023-03-30T22:38:14+02:00"
+            },
+            {
+              "alertName": "outOfRange",
+              "value": 20,
+              "unit": "minutes",
+              "enabled": false,
+              "systemTime": "2023-03-30T20:38:12Z",
+              "displayTime": "2023-03-30T22:38:12+02:00"
+            },
+            {
+              "alertName": "high",
+              "value": 220,
+              "unit": "mg/dL",
+              "snooze": 0,
+              "enabled": true,
+              "systemTime": "2023-03-30T20:38:14Z",
+              "displayTime": "2023-03-30T22:38:14+02:00"
+            },
+            {
+              "alertName": "fall",
+              "value": 3,
+              "unit": "mg/dL/min",
+              "enabled": false,
+              "systemTime": "2023-03-30T20:38:14Z",
+              "displayTime": "2023-03-30T22:38:14+02:00"
+            },
+            {
+              "alertName": "urgentLow",
+              "value": 55,
+              "unit": "mg/dL",
+              "snooze": 28,
+              "enabled": true,
+              "systemTime": "2023-03-30T20:38:14Z",
+              "displayTime": "2023-03-30T22:38:14+02:00"
+            },
+            {
+              "alertName": "low",
+              "value": 65,
+              "unit": "mg/dL",
+              "snooze": 0,
+              "enabled": true,
+              "systemTime": "2023-03-30T20:38:14Z",
+              "displayTime": "2023-03-30T22:38:14+02:00"
+            },
+            {
+              "alertName": "noReadings",
+              "value": 20,
+              "unit": "minutes",
+              "snooze": 20,
+              "enabled": true,
+              "systemTime": "2023-03-30T20:38:14Z",
+              "displayTime": "2023-03-30T22:38:14+02:00"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "lastUploadDate": "2021-12-08T13:24:34.688Z",
+      "transmitterId": "dd22e247b403047893de9ca75918a171d729e884748fa80918b66534f0606633",
+      "transmitterGeneration": "g6",
+      "displayDevice": "iOS",
+      "displayApp": "G6",
+      "alertSchedules": [
+        {
+          "alertScheduleSettings": {
+            "alertScheduleName": "",
+            "isEnabled": true,
+            "isDefaultSchedule": true,
+            "startTime": "00:00",
+            "endTime": "00:00",
+            "daysOfWeek": [
+              "sunday",
+              "monday",
+              "tuesday",
+              "wednesday",
+              "thursday",
+              "friday",
+              "saturday"
+            ]
+          },
+          "alertSettings": [
+            {
+              "alertName": "rise",
+              "value": 3,
+              "unit": "mg/dL/min",
+              "enabled": false,
+              "systemTime": "2023-03-30T20:38:12Z",
+              "displayTime": "2023-03-30T22:38:12+02:00"
+            },
+            {
+              "alertName": "urgentLowSoon",
+              "value": 55,
+              "unit": "mg/dL",
+              "snooze": 30,
+              "enabled": false,
+              "systemTime": "2023-03-30T20:38:11Z",
+              "displayTime": "2023-03-30T22:38:11+02:00"
+            },
+            {
+              "alertName": "outOfRange",
+              "value": 20,
+              "unit": "minutes",
+              "enabled": false,
+              "systemTime": "2023-03-30T20:38:12Z",
+              "displayTime": "2023-03-30T22:38:12+02:00"
+            },
+            {
+              "alertName": "high",
+              "value": 200,
+              "unit": "mg/dL",
+              "snooze": 60,
+              "enabled": true,
+              "systemTime": "2023-03-30T20:38:12Z",
+              "displayTime": "2023-03-30T22:38:12+02:00"
+            },
+            {
+              "alertName": "fall",
+              "value": 3,
+              "unit": "mg/dL/min",
+              "enabled": false,
+              "systemTime": "2023-03-30T20:38:12Z",
+              "displayTime": "2023-03-30T22:38:12+02:00"
+            },
+            {
+              "alertName": "urgentLow",
+              "value": 55,
+              "unit": "mg/dL",
+              "snooze": 28,
+              "enabled": true,
+              "systemTime": "2023-03-30T20:38:11Z",
+              "displayTime": "2023-03-30T22:38:11+02:00"
+            },
+            {
+              "alertName": "low",
+              "value": 65,
+              "unit": "mg/dL",
+              "snooze": 0,
+              "enabled": true,
+              "systemTime": "2023-03-30T20:38:11Z",
+              "displayTime": "2023-03-30T22:38:11+02:00"
+            },
+            {
+              "alertName": "noReadings",
+              "value": 20,
+              "unit": "minutes",
+              "enabled": false,
+              "systemTime": "2023-03-30T20:38:12Z",
+              "displayTime": "2023-03-30T22:38:12+02:00"
+            }
+          ]
+        },
+        {
+          "alertScheduleSettings": {
+            "alertScheduleName": "Night",
+            "isEnabled": true,
+            "isDefaultSchedule": false,
+            "startTime": "22:01",
+            "endTime": "06:01",
+            "daysOfWeek": [
+              "sunday",
+              "monday",
+              "tuesday",
+              "wednesday",
+              "thursday",
+              "friday",
+              "saturday"
+            ]
+          },
+          "alertSettings": [
+            {
+              "alertName": "rise",
+              "value": 3,
+              "unit": "mg/dL/min",
+              "enabled": false,
+              "systemTime": "2023-03-30T20:38:14Z",
+              "displayTime": "2023-03-30T22:38:14+02:00"
+            },
+            {
+              "alertName": "urgentLowSoon",
+              "value": 55,
+              "unit": "mg/dL",
+              "snooze": 30,
+              "enabled": true,
+              "systemTime": "2023-03-30T20:38:14Z",
+              "displayTime": "2023-03-30T22:38:14+02:00"
+            },
+            {
+              "alertName": "outOfRange",
+              "value": 20,
+              "unit": "minutes",
+              "enabled": false,
+              "systemTime": "2023-03-30T20:38:12Z",
+              "displayTime": "2023-03-30T22:38:12+02:00"
+            },
+            {
+              "alertName": "high",
+              "value": 220,
+              "unit": "mg/dL",
+              "snooze": 0,
+              "enabled": true,
+              "systemTime": "2023-03-30T20:38:14Z",
+              "displayTime": "2023-03-30T22:38:14+02:00"
+            },
+            {
+              "alertName": "fall",
+              "value": 3,
+              "unit": "mg/dL/min",
+              "enabled": false,
+              "systemTime": "2023-03-30T20:38:14Z",
+              "displayTime": "2023-03-30T22:38:14+02:00"
+            },
+            {
+              "alertName": "urgentLow",
+              "value": 55,
+              "unit": "mg/dL",
+              "snooze": 28,
+              "enabled": true,
+              "systemTime": "2023-03-30T20:38:14Z",
+              "displayTime": "2023-03-30T22:38:14+02:00"
+            },
+            {
+              "alertName": "low",
+              "value": 65,
+              "unit": "mg/dL",
+              "snooze": 0,
+              "enabled": true,
+              "systemTime": "2023-03-30T20:38:14Z",
+              "displayTime": "2023-03-30T22:38:14+02:00"
+            },
+            {
+              "alertName": "noReadings",
+              "value": 20,
+              "unit": "minutes",
+              "snooze": 20,
+              "enabled": true,
+              "systemTime": "2023-03-30T20:38:14Z",
+              "displayTime": "2023-03-30T22:38:14+02:00"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

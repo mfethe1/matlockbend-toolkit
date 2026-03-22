@@ -1,0 +1,25 @@
+{
+  "recordType": "dataRange",
+  "recordVersion": "3.0",
+  "userId": "aa99d8e869e537d378224d7bd046bbe103885631361eda9ef5dc6392e3393bad",
+  "calibrations": {
+    "start": {
+      "systemTime": "2021-12-05T22:46:37",
+      "displayTime": "2021-12-05T17:46:37"
+    },
+    "end": {
+      "systemTime": "2021-12-05T22:46:37",
+      "displayTime": "2021-12-05T17:46:37"
+    }
+  },
+  "egvs": {
+    "start": {
+      "systemTime": "2021-12-04T03:13:55",
+      "displayTime": "2021-12-03T22:13:55"
+    },
+    "end": {
+      "systemTime": "2026-03-15T00:57:34.061",
+      "displayTime": "2026-03-14T20:57:34.061"
+    }
+  }
+}

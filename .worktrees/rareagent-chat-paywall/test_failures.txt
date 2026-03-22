@@ -1,0 +1,340 @@
+FAILED tests/api/test_auth.py::TestLogin::test_login_success - sqlalchemy.exc...
+FAILED tests/api/test_auth.py::TestTokenRefresh::test_refresh_token_success
+FAILED tests/api/test_auth.py::TestPasswordReset::test_confirm_password_reset_success
+FAILED tests/api/test_auth.py::TestMFASetup::test_verify_mfa_success - ValueE...
+FAILED tests/api/test_auth.py::TestSSOEndpoints::test_initiate_sso_returns_redirect_url
+FAILED tests/api/test_auth.py::TestSSOEndpoints::test_sso_callback_creates_session
+FAILED tests/api/test_auth.py::TestSSOEndpoints::test_sso_callback_invalid_provider_fails
+FAILED tests/api/test_billing.py::TestSubscriptionEndpoint::test_get_subscription_success
+FAILED tests/api/test_billing.py::TestSubscriptionEndpoint::test_create_subscription_requires_billing_permission
+FAILED tests/api/test_triage.py::TestTriageAnalyzeEndpoint::test_analyze_validates_required_fields
+FAILED tests/api/test_triage.py::TestTriageConfigEndpoint::test_update_config_requires_permission
+FAILED tests/api/test_webhook_security.py::TestGitHubWebhookSecurity::test_github_webhook_replay_protection
+FAILED tests/api/test_webhook_security.py::TestJiraWebhookSecurity::test_jira_webhook_replay_protection
+FAILED tests/api/test_webhook_security.py::TestWebhookSignatureVerification::test_github_signature_verification_correct_format
+FAILED tests/api/test_webhook_security.py::TestWebhookSignatureVerification::test_webhook_signature_no_secret_raises_valueerror
+FAILED tests/auth/test_jwt.py::TestAccessToken::test_verify_access_token_wrong_type
+FAILED tests/auth/test_jwt.py::TestRefreshToken::test_create_refresh_token_valid
+FAILED tests/auth/test_jwt.py::TestRefreshToken::test_create_refresh_token_with_token_id
+FAILED tests/auth/test_jwt.py::TestRefreshToken::test_verify_refresh_token_valid
+FAILED tests/auth/test_jwt.py::TestRefreshToken::test_refresh_token_longer_expiry
+FAILED tests/auth/test_jwt.py::TestTokenExpiration::test_refresh_token_expiry_time
+FAILED tests/auth/test_jwt.py::TestTokenExpiration::test_custom_refresh_token_expiry
+FAILED tests/auth/test_sso.py::TestOIDCConfig::test_oidc_config_creation - As...
+FAILED tests/auth/test_sso.py::TestOIDCHandler::test_handle_callback - TypeEr...
+FAILED tests/integrations/test_jira.py::TestJiraCallbackEndpoint::test_list_jira_projects
+FAILED tests/integrations/test_jira.py::TestJiraCallbackEndpoint::test_create_jira_issue
+FAILED tests/security/test_edge_cases.py::TestTokenManipulation::test_token_reuse_after_revocation
+FAILED tests/security/test_edge_cases.py::TestSSOSecurityAttacks::test_state_expiration
+FAILED tests/security/test_edge_cases.py::TestOIDCTokenValidation::test_id_token_without_signature_rejected
+FAILED tests/security/test_edge_cases.py::TestOIDCTokenValidation::test_id_token_wrong_audience_rejected
+FAILED tests/security/test_edge_cases.py::TestCryptographicSecurity::test_weak_passwords_rejected
+FAILED tests/test_sso_permissions.py::test_sso_callback_creates_user_and_org
+FAILED tests/test_sso_permissions.py::test_sso_user_has_owner_permissions - R...
+FAILED tests/test_sso_permissions.py::test_membership_role_is_owner - Runtime...
+FAILED tests/worker/test_tasks.py::TestProcessTicketEdgeCases::test_process_ticket_jira_api_failure
+FAILED tests/worker/test_tasks.py::TestProcessTicketEdgeCases::test_process_ticket_triage_engine_failure
+FAILED tests/worker/test_tasks.py::TestProcessTicketEdgeCases::test_process_ticket_missing_db_context
+FAILED tests/worker/test_tasks.py::TestProcessTicketEdgeCases::test_process_ticket_with_empty_description
+FAILED tests/worker/test_tasks.py::TestProcessTicketEdgeCases::test_process_ticket_with_no_reporter
+FAILED tests/worker/test_tasks.py::TestAccessibleErrorResponses::test_validation_error_has_accessible_fields
+FAILED tests/worker/test_tasks.py::TestAccessibleErrorResponses::test_runtime_error_has_accessible_fields
+FAILED tests/worker/test_tasks.py::TestAccessibleErrorResponses::test_unexpected_error_has_accessible_fields
+FAILED tests/worker/test_tasks.py::TestCircuitBreakerResilience::test_process_ticket_handles_jira_circuit_open
+FAILED tests/worker/test_tasks.py::TestCircuitBreakerResilience::test_process_ticket_handles_claude_circuit_open
+FAILED tests/worker/test_tasks.py::TestCircuitBreakerResilience::test_metrics_emitted_on_success
+FAILED tests/worker/test_tasks.py::TestSecurityDeepValidation::test_process_ticket_rejects_invalid_ticket_id
+FAILED tests/worker/test_tasks.py::TestSecurityDeepValidation::test_process_ticket_rejects_invalid_action
+FAILED tests/worker/test_tasks.py::TestSecurityDeepValidation::test_process_ticket_rejects_ssrf_url
+FAILED tests/worker/test_tasks.py::TestUserExperience::test_error_response_includes_help_resources
+FAILED tests/worker/test_tasks.py::TestUserExperience::test_error_response_includes_retry_guidance
+FAILED tests/worker/test_tasks.py::TestUserExperience::test_success_response_includes_summary
+FAILED tests/worker/test_tasks.py::TestUserExperience::test_success_response_includes_help_resources
+FAILED tests/worker/test_tasks.py::TestUserExperience::test_process_ticket_success_has_ux_fields
+FAILED tests/worker/test_tasks.py::TestUserExperience::test_process_ticket_error_has_ux_fields
+FAILED tests/worker/test_tasks.py::TestReliability::test_retryable_error_preserves_original
+FAILED tests/worker/test_tasks.py::TestReliability::test_timeout_error_has_operation_info
+FAILED tests/worker/test_tasks.py::TestReliability::test_with_timeout_raises_on_timeout
+FAILED tests/worker/test_tasks.py::TestReliability::test_user_messages_has_reliability_recovery_actions
+FAILED tests/worker/test_tasks.py::TestReliability::test_process_ticket_uses_fallback_on_triage_timeout
+FAILED tests/worker/test_tasks.py::TestObservability::test_metrics_collector_timing_context
+FAILED tests/worker/test_tasks.py::TestObservability::test_process_ticket_creates_trace_context
+FAILED tests/worker/test_tasks.py::TestSuccessResponseEdgeCases::test_build_success_response_with_complex_data
+FAILED tests/worker/test_tasks.py::TestRunTriageTask::test_run_triage_requires_ticket_input
+FAILED tests/worker/test_tasks.py::TestRunTriageTask::test_run_triage_handles_invalid_ticket_id_format
+FAILED tests/worker/test_tasks.py::TestSendNotificationTask::test_send_notification_validates_type
+FAILED tests/worker/test_tasks.py::TestSendNotificationTask::test_send_notification_handles_empty_recipient
+FAILED tests/worker/test_tasks.py::TestProcessWebhookTask::test_process_webhook_handles_unknown_source
+FAILED tests/worker/test_tasks.py::TestProcessWebhookTask::test_process_webhook_handles_empty_payload
+FAILED tests/worker/test_tasks.py::TestCacheKeysEdgeCases::test_cache_key_with_special_characters
+FAILED tests/worker/test_tasks.py::TestCacheKeysEdgeCases::test_cache_keys_are_unique
+FAILED tests/worker/test_tasks.py::TestCircuitBreakerIntegration::test_multiple_circuit_breakers_independent
+FAILED tests/worker/test_tasks.py::Test10xTaskStatus::test_task_status_has_all_expected_values
+FAILED tests/worker/test_tasks.py::Test10xProtocols::test_task_executor_protocol_is_runtime_checkable
+FAILED tests/worker/test_tasks.py::Test10xProtocols::test_health_checkable_protocol_is_runtime_checkable
+FAILED tests/worker/test_tasks.py::Test10xHealthStatus::test_health_status_defaults
+FAILED tests/worker/test_tasks.py::Test10xHealthStatus::test_health_status_with_all_fields
+FAILED tests/worker/test_tasks.py::Test10xResourcePool::test_resource_pool_defaults
+FAILED tests/worker/test_tasks.py::Test10xResourcePool::test_resource_pool_stats
+FAILED tests/worker/test_tasks.py::Test10xGracefulShutdown::test_graceful_shutdown_initial_state
+FAILED tests/worker/test_tasks.py::Test10xGracefulShutdown::test_graceful_shutdown_register_and_complete_task
+FAILED tests/worker/test_tasks.py::Test10xGracefulShutdown::test_graceful_shutdown_request_stops_accepting_work
+FAILED tests/worker/test_tasks.py::Test10xGracefulShutdown::test_graceful_shutdown_does_not_register_after_shutdown
+FAILED tests/worker/test_tasks.py::Test10xGracefulShutdown::test_graceful_shutdown_wait_for_completion
+FAILED tests/worker/test_tasks.py::Test10xHealthChecks::test_worker_health_check_returns_status
+FAILED tests/worker/test_tasks.py::Test10xIntegration::test_full_task_lifecycle_with_shutdown
+FAILED tests/worker/test_tasks.py::Test10xIntegration::test_health_status_can_be_serialized_to_dict
+FAILED tests/worker/test_tasks.py::TestFutureMaintenanceDeprecation::test_deprecation_info_creation
+FAILED tests/worker/test_tasks.py::TestFutureMaintenanceDeprecation::test_register_and_get_deprecation
+FAILED tests/worker/test_tasks.py::TestFutureMaintenanceDeprecation::test_deprecate_emits_warning
+FAILED tests/worker/test_tasks.py::TestFutureMaintenanceDeprecation::test_deprecate_error_raises
+FAILED tests/worker/test_tasks.py::TestFutureMaintenanceDeprecation::test_deprecated_decorator
+FAILED tests/worker/test_tasks.py::TestFutureMaintenanceDeprecation::test_deprecated_decorator_marks_function
+FAILED tests/worker/test_tasks.py::TestFutureMaintenanceVersionCompatibility::test_parse_version_valid
+FAILED tests/worker/test_tasks.py::TestFutureMaintenanceVersionCompatibility::test_parse_version_invalid_format
+FAILED tests/worker/test_tasks.py::TestFutureMaintenanceVersionCompatibility::test_is_compatible_different_major
+FAILED tests/worker/test_tasks.py::TestFutureMaintenanceVersionCompatibility::test_require_minimum_fails
+FAILED tests/worker/test_tasks.py::TestFutureMaintenanceVersionCompatibility::test_check_compatibility_returns_details
+FAILED tests/worker/test_tasks.py::TestFutureMaintenanceExtensionPoints::test_extension_point_creation
+FAILED tests/worker/test_tasks.py::TestFutureMaintenanceExtensionPoints::test_extension_point_register_handler
+FAILED tests/worker/test_tasks.py::TestFutureMaintenanceExtensionPoints::test_extension_point_unregister_handler
+FAILED tests/worker/test_tasks.py::TestFutureMaintenanceExtensionPoints::test_extension_point_invoke_pre
+FAILED tests/worker/test_tasks.py::TestFutureMaintenanceExtensionPoints::test_extension_point_invoke_filter_stops_on_false
+FAILED tests/worker/test_tasks.py::TestFutureMaintenanceExtensionPoints::test_register_extension_point
+FAILED tests/worker/test_tasks.py::TestFutureMaintenanceExtensionPoints::test_list_extension_points
+FAILED tests/worker/test_tasks.py::TestFutureMaintenanceConfigMigration::test_config_migration_v2_to_v3
+FAILED tests/worker/test_tasks.py::TestFutureMaintenanceConfigMigration::test_config_migration_preserves_new_keys
+FAILED tests/worker/test_tasks.py::TestFutureMaintenanceConfigMigration::test_validate_config_unknown_key
+FAILED tests/worker/test_tasks.py::TestFutureMaintenanceConfigMigration::test_validate_config_wrong_type
+FAILED tests/worker/test_tasks.py::TestFutureMaintenanceIntegration::test_full_deprecation_lifecycle
+FAILED tests/worker/test_tasks.py::TestSecurityLevel::test_all_levels_exist
+FAILED tests/worker/test_tasks.py::TestSecurityLevel::test_level_comparison
+FAILED tests/worker/test_tasks.py::TestThreatSeverity::test_all_severities_exist
+FAILED tests/worker/test_tasks.py::TestAuditAction::test_all_actions_exist - ...
+FAILED tests/worker/test_tasks.py::TestSecurityContext::test_default_values
+FAILED tests/worker/test_tasks.py::TestSecurityContext::test_has_permission
+FAILED tests/worker/test_tasks.py::TestSecurityContext::test_has_permission_admin_wildcard
+FAILED tests/worker/test_tasks.py::TestSecurityContext::test_has_role - Attri...
+FAILED tests/worker/test_tasks.py::TestSecurityContext::test_has_role_super_admin
+FAILED tests/worker/test_tasks.py::TestSecurityContext::test_is_expired - Att...
+FAILED tests/worker/test_tasks.py::TestSecurityContext::test_can_access_level
+FAILED tests/worker/test_tasks.py::TestThreatIndicator::test_default_values
+FAILED tests/worker/test_tasks.py::TestThreatIndicator::test_to_dict - KeyErr...
+FAILED tests/worker/test_tasks.py::TestThreatDetector::test_register_and_analyze
+FAILED tests/worker/test_tasks.py::TestThreatDetector::test_get_indicators - ...
+FAILED tests/worker/test_tasks.py::TestThreatDetector::test_unregister_rule
+FAILED tests/worker/test_tasks.py::TestRateLimiter::test_allows_within_limit
+FAILED tests/worker/test_tasks.py::TestRateLimiter::test_blocks_over_limit - ...
+FAILED tests/worker/test_tasks.py::TestRateLimiter::test_disabled_limiter - A...
+FAILED tests/worker/test_tasks.py::TestRateLimiter::test_get_wait_time - Attr...
+FAILED tests/worker/test_tasks.py::TestRateLimiter::test_get_stats - Assertio...
+FAILED tests/worker/test_tasks.py::TestInputSanitizer::test_sanitize_string
+FAILED tests/worker/test_tasks.py::TestInputSanitizer::test_detect_sql_injection
+FAILED tests/worker/test_tasks.py::TestInputSanitizer::test_detect_xss - Asse...
+FAILED tests/worker/test_tasks.py::TestInputSanitizer::test_detect_path_traversal
+FAILED tests/worker/test_tasks.py::TestInputSanitizer::test_detect_command_injection
+FAILED tests/worker/test_tasks.py::TestInputSanitizer::test_sanitize_for_html
+FAILED tests/worker/test_tasks.py::TestInputSanitizer::test_validate_and_sanitize
+FAILED tests/worker/test_tasks.py::TestAuditEvent::test_default_values - Attr...
+FAILED tests/worker/test_tasks.py::TestAuditEvent::test_to_dict - KeyError: '...
+FAILED tests/worker/test_tasks.py::TestSecurityAuditor::test_record_event - A...
+FAILED tests/worker/test_tasks.py::TestSecurityAuditor::test_record_access - ...
+FAILED tests/worker/test_tasks.py::TestSecurityAuditor::test_query_filters - ...
+FAILED tests/worker/test_tasks.py::TestSecurityAuditor::test_get_failed_attempts
+FAILED tests/worker/test_tasks.py::TestSecurityAuditor::test_max_events_limit
+FAILED tests/worker/test_tasks.py::TestSecretReference::test_str_does_not_expose_value
+FAILED tests/worker/test_tasks.py::TestSecretReference::test_is_expired - Att...
+FAILED tests/worker/test_tasks.py::TestSecretReference::test_resolve - Attrib...
+FAILED tests/worker/test_tasks.py::TestSecretReference::test_clear - Attribut...
+FAILED tests/worker/test_tasks.py::TestSecretManager::test_register_and_get_secret
+FAILED tests/worker/test_tasks.py::TestSecretManager::test_access_log - Attri...
+FAILED tests/worker/test_tasks.py::TestPermissionChecker::test_check_permission_authenticated
+FAILED tests/worker/test_tasks.py::TestPermissionChecker::test_check_permission_expired
+FAILED tests/worker/test_tasks.py::TestPermissionChecker::test_check_permission_direct
+FAILED tests/worker/test_tasks.py::TestPermissionChecker::test_check_permission_wildcard
+FAILED tests/worker/test_tasks.py::TestPermissionChecker::test_check_permission_role_based
+FAILED tests/worker/test_tasks.py::TestPermissionChecker::test_require_permission
+FAILED tests/worker/test_tasks.py::TestPermissionChecker::test_define_custom_role
+FAILED tests/worker/test_tasks.py::TestSecurityPolicy::test_default_values - ...
+FAILED tests/worker/test_tasks.py::TestSecurityPolicy::test_validate_password_valid
+FAILED tests/worker/test_tasks.py::TestSecurityPolicy::test_validate_password_too_short
+FAILED tests/worker/test_tasks.py::TestSecurityPolicy::test_validate_password_missing_requirements
+FAILED tests/worker/test_tasks.py::TestSecurityPolicy::test_is_ip_blocked - A...
+FAILED tests/worker/test_tasks.py::TestSecurityPolicy::test_is_ip_allowed_whitelist
+FAILED tests/worker/test_tasks.py::TestSecurityPolicy::test_invalid_ip - Asse...
+FAILED tests/worker/test_tasks.py::TestSecurityValidator::test_validate_request_unauthenticated
+FAILED tests/worker/test_tasks.py::TestSecurityValidator::test_validate_request_mfa_required
+FAILED tests/worker/test_tasks.py::TestSecurityValidator::test_validate_request_input_warnings
+FAILED tests/worker/test_tasks.py::TestSecurityValidator::test_secure_execute_success
+FAILED tests/worker/test_tasks.py::TestSecurityValidator::test_secure_execute_denied
+FAILED tests/worker/test_tasks.py::TestSecurityGlobalFunctions::test_get_security_policy
+FAILED tests/worker/test_tasks.py::TestSecurityGlobalFunctions::test_create_security_context
+FAILED tests/worker/test_tasks.py::TestSecurityIntegration::test_full_security_flow
+FAILED tests/worker/test_tasks.py::TestSecurityIntegration::test_threat_and_audit_integration
+FAILED tests/worker/test_tasks.py::TestSecurityIntegration::test_rate_limit_and_permission_integration
+FAILED tests/worker/test_tasks.py::TestProgressStage::test_all_stages_exist
+FAILED tests/worker/test_tasks.py::TestMessageSeverity::test_all_severities_exist
+FAILED tests/worker/test_tasks.py::TestNotificationChannel::test_all_channels_exist
+FAILED tests/worker/test_tasks.py::TestAccessibilityMode::test_all_modes_exist
+FAILED tests/worker/test_tasks.py::TestErrorCode::test_auth_error_codes - Imp...
+FAILED tests/worker/test_tasks.py::TestErrorCode::test_permission_error_codes
+FAILED tests/worker/test_tasks.py::TestErrorCode::test_validation_error_codes
+FAILED tests/worker/test_tasks.py::TestErrorCode::test_system_error_codes - I...
+FAILED tests/worker/test_tasks.py::TestProgressUpdate::test_default_values - ...
+FAILED tests/worker/test_tasks.py::TestProgressUpdate::test_to_dict - KeyErro...
+FAILED tests/worker/test_tasks.py::TestProgressTracker::test_start - Attribut...
+FAILED tests/worker/test_tasks.py::TestProgressTracker::test_advance - Attrib...
+FAILED tests/worker/test_tasks.py::TestProgressTracker::test_complete - Attri...
+FAILED tests/worker/test_tasks.py::TestProgressTracker::test_fail - Attribute...
+FAILED tests/worker/test_tasks.py::TestProgressTracker::test_callback - Attri...
+FAILED tests/worker/test_tasks.py::TestProgressTracker::test_get_summary - Ke...
+FAILED tests/worker/test_tasks.py::TestUserFeedback::test_default_values - At...
+FAILED tests/worker/test_tasks.py::TestUserFeedback::test_is_valid - Attribut...
+FAILED tests/worker/test_tasks.py::TestUserFeedback::test_to_dict - KeyError:...
+FAILED tests/worker/test_tasks.py::TestFeedbackCollector::test_submit_valid_feedback
+FAILED tests/worker/test_tasks.py::TestFeedbackCollector::test_submit_invalid_feedback
+FAILED tests/worker/test_tasks.py::TestFeedbackCollector::test_average_rating
+FAILED tests/worker/test_tasks.py::TestFeedbackCollector::test_sentiment_breakdown
+FAILED tests/worker/test_tasks.py::TestNotificationPreferences::test_default_values
+FAILED tests/worker/test_tasks.py::TestNotificationPreferences::test_should_notify
+FAILED tests/worker/test_tasks.py::TestUserMessage::test_default_values - Att...
+FAILED tests/worker/test_tasks.py::TestUserMessage::test_is_expired - Attribu...
+FAILED tests/worker/test_tasks.py::TestUserMessage::test_to_dict - KeyError: ...
+FAILED tests/worker/test_tasks.py::TestUserMessage::test_to_accessible_text
+FAILED tests/worker/test_tasks.py::TestUserFriendlyError::test_to_dict - Impo...
+FAILED tests/worker/test_tasks.py::TestUserFriendlyError::test_to_user_text
+FAILED tests/worker/test_tasks.py::TestErrorFactories::test_create_auth_error
+FAILED tests/worker/test_tasks.py::TestErrorFactories::test_create_permission_error
+FAILED tests/worker/test_tasks.py::TestErrorFactories::test_create_not_found_error
+FAILED tests/worker/test_tasks.py::TestErrorFactories::test_create_validation_error
+FAILED tests/worker/test_tasks.py::TestErrorFactories::test_create_rate_limit_error
+FAILED tests/worker/test_tasks.py::TestHelpTopic::test_default_values - Attri...
+FAILED tests/worker/test_tasks.py::TestContextualHelp::test_default_topics - ...
+FAILED tests/worker/test_tasks.py::TestContextualHelp::test_search - assert 0...
+FAILED tests/worker/test_tasks.py::TestContextualHelp::test_get_by_category
+FAILED tests/worker/test_tasks.py::TestContextualHelp::test_register_custom_topic
+FAILED tests/worker/test_tasks.py::TestAccessibleOutput::test_render_standard
+FAILED tests/worker/test_tasks.py::TestAccessibleOutput::test_render_screen_reader
+FAILED tests/worker/test_tasks.py::TestResponseFormatter::test_format_success
+FAILED tests/worker/test_tasks.py::TestResponseFormatter::test_format_error
+FAILED tests/worker/test_tasks.py::TestResponseFormatter::test_format_progress
+FAILED tests/worker/test_tasks.py::TestResponseFormatter::test_format_list - ...
+FAILED tests/worker/test_tasks.py::TestUXGlobalFunctions::test_create_progress_tracker
+FAILED tests/worker/test_tasks.py::TestTimeFormatting::test_format_duration_seconds
+FAILED tests/worker/test_tasks.py::TestTimeFormatting::test_format_duration_minutes
+FAILED tests/worker/test_tasks.py::TestTimeFormatting::test_format_duration_hours
+FAILED tests/worker/test_tasks.py::TestTimeFormatting::test_format_relative_time
+FAILED tests/worker/test_tasks.py::TestUXIntegration::test_full_progress_flow
+FAILED tests/worker/test_tasks.py::TestUXIntegration::test_error_help_integration
+FAILED tests/worker/test_tasks.py::TestRetryStrategy::test_all_strategies_exist
+FAILED tests/worker/test_tasks.py::TestFailureType::test_all_failure_types_exist
+FAILED tests/worker/test_tasks.py::TestRecoveryAction::test_all_actions_exist
+FAILED tests/worker/test_tasks.py::TestRetryPolicy::test_default_values - Att...
+FAILED tests/worker/test_tasks.py::TestRetryPolicy::test_get_delay_fixed - as...
+FAILED tests/worker/test_tasks.py::TestRetryPolicy::test_get_delay_exponential
+FAILED tests/worker/test_tasks.py::TestRetryPolicy::test_get_delay_max_limit
+FAILED tests/worker/test_tasks.py::TestRetryPolicy::test_should_retry - Asser...
+FAILED tests/worker/test_tasks.py::TestRetryPolicy::test_should_retry_non_retryable
+FAILED tests/worker/test_tasks.py::TestFailureRecord::test_default_values - A...
+FAILED tests/worker/test_tasks.py::TestFailureRecord::test_to_dict - KeyError...
+FAILED tests/worker/test_tasks.py::TestRetryExecutor::test_execute_success - ...
+FAILED tests/worker/test_tasks.py::TestRetryExecutor::test_execute_with_retry
+FAILED tests/worker/test_tasks.py::TestRetryExecutor::test_execute_exhausted_retries
+FAILED tests/worker/test_tasks.py::TestFallbackOption::test_matches_conditions_empty
+FAILED tests/worker/test_tasks.py::TestFallbackOption::test_matches_conditions_with_conditions
+FAILED tests/worker/test_tasks.py::TestFallbackHandler::test_primary_success
+FAILED tests/worker/test_tasks.py::TestFallbackHandler::test_fallback_used - ...
+FAILED tests/worker/test_tasks.py::TestFallbackHandler::test_all_fallbacks_fail
+FAILED tests/worker/test_tasks.py::TestServiceHealthCheck::test_is_healthy - ...
+FAILED tests/worker/test_tasks.py::TestServiceHealthCheck::test_to_dict - Key...
+FAILED tests/worker/test_tasks.py::TestServiceHealthMonitor::test_register_and_check_healthy
+FAILED tests/worker/test_tasks.py::TestServiceHealthMonitor::test_check_unhealthy_service
+FAILED tests/worker/test_tasks.py::TestServiceHealthMonitor::test_check_all
+FAILED tests/worker/test_tasks.py::TestServiceHealthMonitor::test_get_overall_state
+FAILED tests/worker/test_tasks.py::TestCheckpoint::test_default_values - Attr...
+FAILED tests/worker/test_tasks.py::TestCheckpoint::test_to_dict_from_dict - A...
+FAILED tests/worker/test_tasks.py::TestCheckpointManager::test_save_and_get_latest
+FAILED tests/worker/test_tasks.py::TestCheckpointManager::test_get_by_step - ...
+FAILED tests/worker/test_tasks.py::TestCheckpointManager::test_delete - asser...
+FAILED tests/worker/test_tasks.py::TestTimeoutConfig::test_default_values - A...
+FAILED tests/worker/test_tasks.py::TestTimeoutConfig::test_get_timeout - Attr...
+FAILED tests/worker/test_tasks.py::TestTimeoutManager::test_execute_within_timeout
+FAILED tests/worker/test_tasks.py::TestTimeoutManager::test_execute_timeout_exceeded
+FAILED tests/worker/test_tasks.py::TestTimeoutManager::test_get_active_operations
+FAILED tests/worker/test_tasks.py::TestResourceHandle::test_default_values - ...
+FAILED tests/worker/test_tasks.py::TestResourceCleanupManager::test_register_and_cleanup
+FAILED tests/worker/test_tasks.py::TestResourceCleanupManager::test_cleanup_all
+FAILED tests/worker/test_tasks.py::TestConsistencyCheck::test_default_values
+FAILED tests/worker/test_tasks.py::TestConsistencyChecker::test_register_and_run_check
+FAILED tests/worker/test_tasks.py::TestConsistencyChecker::test_run_all_checks
+FAILED tests/worker/test_tasks.py::TestConsistencyChecker::test_get_failed_checks
+FAILED tests/worker/test_tasks.py::TestReliabilityIntegration::test_retry_with_checkpoint
+FAILED tests/worker/test_tasks.py::TestReliabilityIntegration::test_fallback_with_health_check
+FAILED tests/worker/test_tasks.py::TestReliabilityIntegration::test_resource_cleanup_on_failure
+FAILED tests/worker/test_tasks.py::TestMetricType::test_metric_types - Assert...
+FAILED tests/worker/test_tasks.py::TestMetricType::test_metric_unit - Asserti...
+FAILED tests/worker/test_tasks.py::TestMetricValue::test_metric_value_creation
+FAILED tests/worker/test_tasks.py::TestMetricValue::test_metric_with_tags - A...
+FAILED tests/worker/test_tasks.py::TestMetricCollector::test_increment_counter
+FAILED tests/worker/test_tasks.py::TestMetricCollector::test_counter_with_tags
+FAILED tests/worker/test_tasks.py::TestMetricCollector::test_gauge - TypeErro...
+FAILED tests/worker/test_tasks.py::TestMetricCollector::test_histogram - Type...
+FAILED tests/worker/test_tasks.py::TestMetricCollector::test_timer - TypeErro...
+FAILED tests/worker/test_tasks.py::TestMetricCollector::test_export_prometheus
+FAILED tests/worker/test_tasks.py::TestMetricCollector::test_reset - TypeErro...
+FAILED tests/worker/test_tasks.py::TestTimerContext::test_timer_context - Typ...
+FAILED tests/worker/test_tasks.py::TestTraceContext::test_trace_context_creation
+FAILED tests/worker/test_tasks.py::TestTraceContext::test_child_span - Import...
+FAILED tests/worker/test_tasks.py::TestTraceContext::test_to_headers - Import...
+FAILED tests/worker/test_tasks.py::TestTraceContext::test_from_headers - Impo...
+FAILED tests/worker/test_tasks.py::TestSpan::test_span_creation - ImportError...
+FAILED tests/worker/test_tasks.py::TestSpan::test_span_attributes - ImportErr...
+FAILED tests/worker/test_tasks.py::TestSpan::test_span_events - ImportError: ...
+FAILED tests/worker/test_tasks.py::TestSpan::test_span_end - ImportError: can...
+FAILED tests/worker/test_tasks.py::TestDistributedTracer::test_start_and_end_span
+FAILED tests/worker/test_tasks.py::TestDistributedTracer::test_get_completed_spans
+FAILED tests/worker/test_tasks.py::TestDistributedTracer::test_export_json - ...
+FAILED tests/worker/test_tasks.py::TestSpanContext::test_span_context_success
+FAILED tests/worker/test_tasks.py::TestSpanContext::test_span_context_error
+FAILED tests/worker/test_tasks.py::TestLogLevel::test_log_levels - AssertionE...
+FAILED tests/worker/test_tasks.py::TestLogEntry::test_log_entry_creation - At...
+FAILED tests/worker/test_tasks.py::TestLogEntry::test_log_entry_to_json - Att...
+FAILED tests/worker/test_tasks.py::TestStructuredLogger::test_log_levels - At...
+FAILED tests/worker/test_tasks.py::TestStructuredLogger::test_log_with_context
+FAILED tests/worker/test_tasks.py::TestStructuredLogger::test_log_with_exception
+FAILED tests/worker/test_tasks.py::TestStructuredLogger::test_get_entries_filtered
+FAILED tests/worker/test_tasks.py::TestStructuredLogger::test_export_json - A...
+FAILED tests/worker/test_tasks.py::TestAlertSeverity::test_alert_severities
+FAILED tests/worker/test_tasks.py::TestAlertRule::test_alert_rule_creation - ...
+FAILED tests/worker/test_tasks.py::TestAlert::test_alert_creation - Attribute...
+FAILED tests/worker/test_tasks.py::TestAlert::test_alert_duration - Attribute...
+FAILED tests/worker/test_tasks.py::TestAlertManager::test_register_rule - Att...
+FAILED tests/worker/test_tasks.py::TestAlertManager::test_check_rules_fires_alert
+FAILED tests/worker/test_tasks.py::TestAlertManager::test_check_rules_resolves_alert
+FAILED tests/worker/test_tasks.py::TestAlertManager::test_acknowledge_alert
+FAILED tests/worker/test_tasks.py::TestAlertManager::test_silence_alert - Att...
+FAILED tests/worker/test_tasks.py::TestAlertManager::test_alert_handler - ass...
+FAILED tests/worker/test_tasks.py::TestSLI::test_sli_creation - AttributeErro...
+FAILED tests/worker/test_tasks.py::TestSLI::test_sli_record_events - Attribut...
+FAILED tests/worker/test_tasks.py::TestSLO::test_slo_creation - AttributeErro...
+FAILED tests/worker/test_tasks.py::TestSLO::test_slo_is_met - assert is_met i...
+FAILED tests/worker/test_tasks.py::TestSLO::test_slo_not_met - assert is_met ...
+FAILED tests/worker/test_tasks.py::TestSLO::test_error_budget - AttributeErro...
+FAILED tests/worker/test_tasks.py::TestSLOTracker::test_register_and_track - ...
+FAILED tests/worker/test_tasks.py::TestSLOTracker::test_get_violated_slos - A...
+FAILED tests/worker/test_tasks.py::TestSLOTracker::test_export_report - Attri...
+FAILED tests/worker/test_tasks.py::TestDashboardDataProvider::test_get_overview
+FAILED tests/worker/test_tasks.py::TestDashboardDataProvider::test_get_metric_data
+FAILED tests/worker/test_tasks.py::TestDashboardDataProvider::test_get_alert_summary
+FAILED tests/worker/test_tasks.py::TestPerformanceProfiler::test_profile_call
+FAILED tests/worker/test_tasks.py::TestPerformanceProfiler::test_multiple_calls
+FAILED tests/worker/test_tasks.py::TestPerformanceProfiler::test_export_report
+FAILED tests/worker/test_tasks.py::TestProfileContext::test_profile_context
+FAILED tests/worker/test_tasks.py::TestGlobalObservabilityFunctions::test_get_metric_collector
+FAILED tests/worker/test_tasks.py::TestObserveOperation::test_observe_sync_function
+FAILED tests/worker/test_tasks.py::TestObserveOperation::test_observe_async_function
+FAILED tests/worker/test_tasks.py::TestObserveOperation::test_observe_function_error
+FAILED tests/worker/test_tasks.py::TestObserveOperation::test_observe_with_tags
+FAILED tests/worker/test_tasks.py::TestObservabilityIntegration::test_full_observability_flow
+FAILED tests/worker/test_tasks.py::TestObservabilityIntegration::test_error_tracking_flow
+FAILED tests/worker/test_tasks.py::TestObservabilityIntegration::test_dashboard_integration

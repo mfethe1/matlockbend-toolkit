@@ -1,4 +1,0 @@
-module ElevenLabsKit {
-header "ElevenLabsKit-Swift.h"
-export *
-}

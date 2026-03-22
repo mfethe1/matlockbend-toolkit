@@ -1,0 +1,353 @@
+2026-01-24 16:15:58 [info     ] policy_registered              name='Administrator Full Access' policy_id=admin-full-access
+2026-01-24 16:15:58 [info     ] policy_registered              name='Read Only Access' policy_id=readonly-access
+2026-01-24 16:15:58 [info     ] policy_registered              name='Organization Member Access' policy_id=org-member-access
+2026-01-24 16:15:58 [info     ] role_registered                name=Administrator role_id=admin
+2026-01-24 16:15:58 [info     ] role_registered                name=Viewer role_id=viewer
+2026-01-24 16:15:58 [info     ] role_registered                name=Member role_id=member
+2026-01-24 16:15:58 [info     ] dlp_policy_added               name='Default PII Protection' policy_id=default_pii
+2026-01-24 16:15:58 [info     ] firewall_rule_added            name='Allow Localhost' rule_id=allow_localhost
+2026-01-24 16:15:58 [info     ] firewall_rule_added            name='Block Spoofed Internal IPs' rule_id=block_spoofed_internal
+2026-01-24 16:15:58 [info     ] firewall_rule_added            name='Rate Limit SSH' rule_id=rate_limit_ssh
+2026-01-24 16:15:58 [info     ] firewall_rule_added            name='Default Deny' rule_id=default_deny
+2026-01-24 16:15:58 [info     ] knowledge_base_using_openai_embeddings
+2026-01-24 16:15:59 [info     ] retention_policy_registered    archive_after_days=180 data_type=ticket delete_after_days=2555 name=tickets
+2026-01-24 16:15:59 [info     ] retention_policy_registered    archive_after_days=365 data_type=audit_log delete_after_days=2555 name=audit_logs
+2026-01-24 16:15:59 [info     ] retention_policy_registered    archive_after_days=90 data_type=user delete_after_days=365 name=user_data
+2026-01-24 16:15:59 [info     ] retention_policy_registered    archive_after_days=365 data_type=billing delete_after_days=2555 name=billing_data
+2026-01-24 16:15:59 [info     ] service_defined                load_balance=least_connections name=api-gateway
+2026-01-24 16:15:59 [info     ] service_defined                load_balance=round_robin name=worker
+2026-01-24 16:15:59 [info     ] service_defined                load_balance=least_connections name=ai-processor
+2026-01-24 16:15:59 [info     ] toggle_created                 state=off toggle_id=kill_switch_external_api toggle_type=kill_switch
+2026-01-24 16:15:59 [info     ] toggle_created                 state=off toggle_id=kill_switch_ai_processing toggle_type=kill_switch
+2026-01-24 16:15:59 [info     ] toggle_created                 state=off toggle_id=kill_switch_webhooks toggle_type=kill_switch
+INFO:     Started server process [166024]
+INFO:     Waiting for application startup.
+2026-01-24 16:15:59 [info     ] Starting JiraFlow Agent        environment=development version=0.1.0
+2026-01-24 16:15:59 [info     ] database_initialized           max_overflow=10 pool_size=20
+2026-01-24 16:15:59 [info     ] database_connection_pool_initialized
+2026-01-24 16:15:59 [info     ] cache_initialized              max_connections=50 namespace=jiraflow
+2026-01-24 16:15:59 [info     ] redis_connection_initialized
+2026-01-24 16:15:59 [info     ] task_handler_registered        task_type=run_triage
+2026-01-24 16:15:59 [info     ] task_handler_registered        task_type=process_ticket
+2026-01-24 16:15:59 [info     ] starting_worker_pool
+2026-01-24 16:15:59 [info     ] worker_pool_started            queue=jiraflow:tasks
+2026-01-24 16:15:59 [info     ] background_workers_started
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8001 (Press CTRL+C to quit)
+2026-01-24 16:16:02 [info     ] request_completed              duration_ms=1.17 method=GET path=/health request_id=4b8612cc-98a4-4ef6-b961-91743708bb56 status_code=200
+INFO:     127.0.0.1:61018 - "GET /health HTTP/1.1" 200 OK
+2026-01-24 16:16:23 [info     ] request_completed              duration_ms=0.43 method=GET path=/health request_id=be719801-cc2c-43c5-9c11-760decf7bae0 status_code=200
+INFO:     127.0.0.1:57530 - "GET /health HTTP/1.1" 200 OK
+2026-01-24 16:16:25,929 INFO sqlalchemy.engine.Engine select pg_catalog.version()
+2026-01-24 16:16:25,929 INFO sqlalchemy.engine.Engine [raw sql] ()
+2026-01-24 16:16:25,932 INFO sqlalchemy.engine.Engine select current_schema()
+2026-01-24 16:16:25,932 INFO sqlalchemy.engine.Engine [raw sql] ()
+2026-01-24 16:16:25,936 INFO sqlalchemy.engine.Engine show standard_conforming_strings
+2026-01-24 16:16:25,936 INFO sqlalchemy.engine.Engine [raw sql] ()
+2026-01-24 16:16:25 [debug    ] database_connection_created
+2026-01-24 16:16:25 [debug    ] database_connection_checkout
+2026-01-24 16:16:25,938 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-01-24 16:16:25,960 INFO sqlalchemy.engine.Engine SELECT users.id, users.email, users.email_verified, users.full_name, users.avatar_url, users.timezone, users.password_hash, users.sso_provider, users.failed_login_attempts, users.locked_until, users.last_login_at, users.is_active, users.is_superuser, users.created_at, users.updated_at 
+FROM users 
+WHERE users.email = $1::VARCHAR
+2026-01-24 16:16:25,960 INFO sqlalchemy.engine.Engine [generated in 0.00027s] ('test-sso-b63e439d@example.com',)
+2026-01-24 16:16:25,970 INFO sqlalchemy.engine.Engine INSERT INTO users (id, email, email_verified, full_name, avatar_url, timezone, password_hash, sso_provider, failed_login_attempts, locked_until, last_login_at, is_active, is_superuser, created_at, updated_at) VALUES ($1::UUID, $2::VARCHAR, $3::BOOLEAN, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR, $7::VARCHAR, $8::VARCHAR, $9::INTEGER, $10::TIMESTAMP WITHOUT TIME ZONE, $11::TIMESTAMP WITHOUT TIME ZONE, $12::BOOLEAN, $13::BOOLEAN, $14::TIMESTAMP WITHOUT TIME ZONE, $15::TIMESTAMP WITHOUT TIME ZONE)
+2026-01-24 16:16:25,970 INFO sqlalchemy.engine.Engine [generated in 0.00036s] (UUID('e852ab5a-d569-40e8-9095-e259cbb46d68'), 'test-sso-b63e439d@example.com', True, 'Test SSO User', None, 'UTC', '', 'google', 0, None, None, True, False, datetime.datetime(2026, 1, 24, 21, 16, 25, 970106), datetime.datetime(2026, 1, 24, 21, 16, 25, 970110))
+2026-01-24 16:16:25,972 INFO sqlalchemy.engine.Engine COMMIT
+2026-01-24 16:16:25 [debug    ] database_connection_checkin
+2026-01-24 16:16:25 [debug    ] database_connection_checkout
+2026-01-24 16:16:25,977 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-01-24 16:16:25,979 INFO sqlalchemy.engine.Engine SELECT users.id, users.email, users.email_verified, users.full_name, users.avatar_url, users.timezone, users.password_hash, users.sso_provider, users.failed_login_attempts, users.locked_until, users.last_login_at, users.is_active, users.is_superuser, users.created_at, users.updated_at 
+FROM users 
+WHERE users.id = $1::UUID
+2026-01-24 16:16:25,979 INFO sqlalchemy.engine.Engine [generated in 0.00019s] (UUID('e852ab5a-d569-40e8-9095-e259cbb46d68'),)
+2026-01-24 16:16:25,984 INFO sqlalchemy.engine.Engine INSERT INTO organizations (id, name, slug, plan, plan_seats, stripe_customer_id, stripe_subscription_id, subscription_status, current_period_end, ai_enabled, ai_require_approval, settings, created_at, updated_at) VALUES ($1::UUID, $2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::INTEGER, $6::VARCHAR, $7::VARCHAR, $8::VARCHAR, $9::TIMESTAMP WITHOUT TIME ZONE, $10::BOOLEAN, $11::BOOLEAN, $12::JSON, $13::TIMESTAMP WITHOUT TIME ZONE, $14::TIMESTAMP WITHOUT TIME ZONE)
+2026-01-24 16:16:25,984 INFO sqlalchemy.engine.Engine [generated in 0.00044s] (UUID('fdb59f19-3e59-4016-adcd-e44f233eecbe'), "Test SSO User's Organization", 'test-sso-b63e439d', 'free', 10, None, None, None, None, True, True, '{}', datetime.datetime(2026, 1, 24, 21, 16, 25, 984073), datetime.datetime(2026, 1, 24, 21, 16, 25, 984077))
+2026-01-24 16:16:25,988 INFO sqlalchemy.engine.Engine COMMIT
+2026-01-24 16:16:25 [debug    ] database_connection_checkin
+2026-01-24 16:16:25 [debug    ] database_connection_checkout
+2026-01-24 16:16:25,994 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-01-24 16:16:25,996 INFO sqlalchemy.engine.Engine SELECT organizations.id, organizations.name, organizations.slug, organizations.plan, organizations.plan_seats, organizations.stripe_customer_id, organizations.stripe_subscription_id, organizations.subscription_status, organizations.current_period_end, organizations.ai_enabled, organizations.ai_require_approval, organizations.settings, organizations.created_at, organizations.updated_at 
+FROM organizations 
+WHERE organizations.id = $1::UUID
+2026-01-24 16:16:25,996 INFO sqlalchemy.engine.Engine [generated in 0.00027s] (UUID('fdb59f19-3e59-4016-adcd-e44f233eecbe'),)
+2026-01-24 16:16:26,001 INFO sqlalchemy.engine.Engine INSERT INTO organization_memberships (id, user_id, organization_id, role, is_active, created_at, updated_at) VALUES ($1::UUID, $2::UUID, $3::UUID, $4::VARCHAR, $5::BOOLEAN, $6::TIMESTAMP WITHOUT TIME ZONE, $7::TIMESTAMP WITHOUT TIME ZONE)
+2026-01-24 16:16:26,001 INFO sqlalchemy.engine.Engine [generated in 0.00037s] (UUID('ad140823-39af-45ed-a54f-b70acda57f2c'), UUID('e852ab5a-d569-40e8-9095-e259cbb46d68'), UUID('fdb59f19-3e59-4016-adcd-e44f233eecbe'), 'owner', True, datetime.datetime(2026, 1, 24, 21, 16, 26, 1322), datetime.datetime(2026, 1, 24, 21, 16, 26, 1326))
+2026-01-24 16:16:26,005 INFO sqlalchemy.engine.Engine COMMIT
+2026-01-24 16:16:26 [debug    ] database_connection_checkin
+2026-01-24 16:16:26 [debug    ] database_connection_checkout
+2026-01-24 16:16:26,010 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-01-24 16:16:26,011 INFO sqlalchemy.engine.Engine SELECT organization_memberships.id, organization_memberships.user_id, organization_memberships.organization_id, organization_memberships.role, organization_memberships.is_active, organization_memberships.created_at, organization_memberships.updated_at 
+FROM organization_memberships 
+WHERE organization_memberships.user_id = $1::UUID
+2026-01-24 16:16:26,011 INFO sqlalchemy.engine.Engine [generated in 0.00015s] (UUID('e852ab5a-d569-40e8-9095-e259cbb46d68'),)
+2026-01-24 16:16:26,025 INFO sqlalchemy.engine.Engine SELECT organizations.id, organizations.name, organizations.slug, organizations.plan, organizations.plan_seats, organizations.stripe_customer_id, organizations.stripe_subscription_id, organizations.subscription_status, organizations.current_period_end, organizations.ai_enabled, organizations.ai_require_approval, organizations.settings, organizations.created_at, organizations.updated_at 
+FROM organizations 
+WHERE organizations.id = $1::UUID
+2026-01-24 16:16:26,025 INFO sqlalchemy.engine.Engine [generated in 0.00022s] (UUID('fdb59f19-3e59-4016-adcd-e44f233eecbe'),)
+2026-01-24 16:16:26 [info     ] request_completed              duration_ms=161.25 method=POST path=/api/v1/auth/sso/callback request_id=ed14f4c8-aff4-45a5-8f9e-93a71f3ae2ad status_code=200
+INFO:     127.0.0.1:50328 - "POST /api/v1/auth/sso/callback HTTP/1.1" 200 OK
+2026-01-24 16:16:26,028 INFO sqlalchemy.engine.Engine COMMIT
+2026-01-24 16:16:26 [debug    ] database_connection_checkin
+2026-01-24 16:16:28 [debug    ] database_connection_checkout
+2026-01-24 16:16:28,065 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-01-24 16:16:28,066 INFO sqlalchemy.engine.Engine SELECT users.id, users.email, users.email_verified, users.full_name, users.avatar_url, users.timezone, users.password_hash, users.sso_provider, users.failed_login_attempts, users.locked_until, users.last_login_at, users.is_active, users.is_superuser, users.created_at, users.updated_at 
+FROM users 
+WHERE users.id = $1::UUID
+2026-01-24 16:16:28,066 INFO sqlalchemy.engine.Engine [generated in 0.00018s] (UUID('e852ab5a-d569-40e8-9095-e259cbb46d68'),)
+2026-01-24 16:16:28,078 INFO sqlalchemy.engine.Engine SELECT organizations.id, organizations.name, organizations.slug, organizations.plan, organizations.plan_seats, organizations.stripe_customer_id, organizations.stripe_subscription_id, organizations.subscription_status, organizations.current_period_end, organizations.ai_enabled, organizations.ai_require_approval, organizations.settings, organizations.created_at, organizations.updated_at 
+FROM organizations 
+WHERE organizations.id = $1::UUID
+2026-01-24 16:16:28,078 INFO sqlalchemy.engine.Engine [cached since 2.053s ago] (UUID('fdb59f19-3e59-4016-adcd-e44f233eecbe'),)
+2026-01-24 16:16:28,081 INFO sqlalchemy.engine.Engine SELECT organization_memberships.id, organization_memberships.user_id, organization_memberships.organization_id, organization_memberships.role, organization_memberships.is_active, organization_memberships.created_at, organization_memberships.updated_at 
+FROM organization_memberships 
+WHERE organization_memberships.user_id = $1::UUID AND organization_memberships.organization_id = $2::UUID
+2026-01-24 16:16:28,081 INFO sqlalchemy.engine.Engine [generated in 0.00020s] (UUID('e852ab5a-d569-40e8-9095-e259cbb46d68'), UUID('fdb59f19-3e59-4016-adcd-e44f233eecbe'))
+2026-01-24 16:16:28 [info     ] request_completed              duration_ms=22.55 method=GET path=/api/v1/integrations/jira/auth-url request_id=73424d28-7d51-4c7a-8d24-e5897c476db9 status_code=200
+INFO:     127.0.0.1:54425 - "GET /api/v1/integrations/jira/auth-url?org_id=fdb59f19-3e59-4016-adcd-e44f233eecbe&redirect_uri=http://localhost:3000/callback HTTP/1.1" 200 OK
+2026-01-24 16:16:28,084 INFO sqlalchemy.engine.Engine COMMIT
+2026-01-24 16:16:28 [debug    ] database_connection_checkin
+2026-01-24 16:16:30 [info     ] request_completed              duration_ms=0.69 method=GET path=/api/v1/integrations/github/auth-url request_id=85a8eb83-9819-4bd5-abb9-1daa88db4b81 status_code=404
+INFO:     127.0.0.1:65117 - "GET /api/v1/integrations/github/auth-url?org_id=fdb59f19-3e59-4016-adcd-e44f233eecbe&redirect_uri=http://localhost:3000/callback HTTP/1.1" 404 Not Found
+2026-01-24 16:16:32 [debug    ] database_connection_checkout
+2026-01-24 16:16:32,154 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-01-24 16:16:32,155 INFO sqlalchemy.engine.Engine SELECT users.id, users.email, users.email_verified, users.full_name, users.avatar_url, users.timezone, users.password_hash, users.sso_provider, users.failed_login_attempts, users.locked_until, users.last_login_at, users.is_active, users.is_superuser, users.created_at, users.updated_at 
+FROM users 
+WHERE users.email = $1::VARCHAR
+2026-01-24 16:16:32,155 INFO sqlalchemy.engine.Engine [cached since 6.195s ago] ('test-existing-dfa4e0ef@example.com',)
+2026-01-24 16:16:32,157 INFO sqlalchemy.engine.Engine INSERT INTO users (id, email, email_verified, full_name, avatar_url, timezone, password_hash, sso_provider, failed_login_attempts, locked_until, last_login_at, is_active, is_superuser, created_at, updated_at) VALUES ($1::UUID, $2::VARCHAR, $3::BOOLEAN, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR, $7::VARCHAR, $8::VARCHAR, $9::INTEGER, $10::TIMESTAMP WITHOUT TIME ZONE, $11::TIMESTAMP WITHOUT TIME ZONE, $12::BOOLEAN, $13::BOOLEAN, $14::TIMESTAMP WITHOUT TIME ZONE, $15::TIMESTAMP WITHOUT TIME ZONE)
+2026-01-24 16:16:32,157 INFO sqlalchemy.engine.Engine [cached since 6.187s ago] (UUID('aed15ffb-b570-4973-b3b0-15408f26d48f'), 'test-existing-dfa4e0ef@example.com', True, 'Existing User', None, 'UTC', '', 'google', 0, None, None, True, False, datetime.datetime(2026, 1, 24, 21, 16, 32, 157296), datetime.datetime(2026, 1, 24, 21, 16, 32, 157299))
+2026-01-24 16:16:32,158 INFO sqlalchemy.engine.Engine COMMIT
+2026-01-24 16:16:32 [debug    ] database_connection_checkin
+2026-01-24 16:16:32 [debug    ] database_connection_checkout
+2026-01-24 16:16:32,162 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-01-24 16:16:32,163 INFO sqlalchemy.engine.Engine SELECT users.id, users.email, users.email_verified, users.full_name, users.avatar_url, users.timezone, users.password_hash, users.sso_provider, users.failed_login_attempts, users.locked_until, users.last_login_at, users.is_active, users.is_superuser, users.created_at, users.updated_at 
+FROM users 
+WHERE users.id = $1::UUID
+2026-01-24 16:16:32,164 INFO sqlalchemy.engine.Engine [cached since 6.185s ago] (UUID('aed15ffb-b570-4973-b3b0-15408f26d48f'),)
+2026-01-24 16:16:32,166 INFO sqlalchemy.engine.Engine INSERT INTO organizations (id, name, slug, plan, plan_seats, stripe_customer_id, stripe_subscription_id, subscription_status, current_period_end, ai_enabled, ai_require_approval, settings, created_at, updated_at) VALUES ($1::UUID, $2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::INTEGER, $6::VARCHAR, $7::VARCHAR, $8::VARCHAR, $9::TIMESTAMP WITHOUT TIME ZONE, $10::BOOLEAN, $11::BOOLEAN, $12::JSON, $13::TIMESTAMP WITHOUT TIME ZONE, $14::TIMESTAMP WITHOUT TIME ZONE)
+2026-01-24 16:16:32,167 INFO sqlalchemy.engine.Engine [cached since 6.183s ago] (UUID('5af843b1-330c-44e3-a56a-7ef3c10723b6'), "Existing User's Organization", 'test-existing-dfa4e0ef', 'free', 10, None, None, None, None, True, True, '{}', datetime.datetime(2026, 1, 24, 21, 16, 32, 166817), datetime.datetime(2026, 1, 24, 21, 16, 32, 166821))
+2026-01-24 16:16:32,168 INFO sqlalchemy.engine.Engine COMMIT
+2026-01-24 16:16:32 [debug    ] database_connection_checkin
+2026-01-24 16:16:32 [debug    ] database_connection_checkout
+2026-01-24 16:16:32,172 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-01-24 16:16:32,172 INFO sqlalchemy.engine.Engine SELECT organizations.id, organizations.name, organizations.slug, organizations.plan, organizations.plan_seats, organizations.stripe_customer_id, organizations.stripe_subscription_id, organizations.subscription_status, organizations.current_period_end, organizations.ai_enabled, organizations.ai_require_approval, organizations.settings, organizations.created_at, organizations.updated_at 
+FROM organizations 
+WHERE organizations.id = $1::UUID
+2026-01-24 16:16:32,173 INFO sqlalchemy.engine.Engine [cached since 6.177s ago] (UUID('5af843b1-330c-44e3-a56a-7ef3c10723b6'),)
+2026-01-24 16:16:32,175 INFO sqlalchemy.engine.Engine INSERT INTO organization_memberships (id, user_id, organization_id, role, is_active, created_at, updated_at) VALUES ($1::UUID, $2::UUID, $3::UUID, $4::VARCHAR, $5::BOOLEAN, $6::TIMESTAMP WITHOUT TIME ZONE, $7::TIMESTAMP WITHOUT TIME ZONE)
+2026-01-24 16:16:32,175 INFO sqlalchemy.engine.Engine [cached since 6.174s ago] (UUID('04d65016-72ea-43ed-9189-a5bed20fb379'), UUID('aed15ffb-b570-4973-b3b0-15408f26d48f'), UUID('5af843b1-330c-44e3-a56a-7ef3c10723b6'), 'owner', True, datetime.datetime(2026, 1, 24, 21, 16, 32, 174978), datetime.datetime(2026, 1, 24, 21, 16, 32, 174981))
+2026-01-24 16:16:32,176 INFO sqlalchemy.engine.Engine COMMIT
+2026-01-24 16:16:32 [debug    ] database_connection_checkin
+2026-01-24 16:16:32 [debug    ] database_connection_checkout
+2026-01-24 16:16:32,180 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-01-24 16:16:32,180 INFO sqlalchemy.engine.Engine SELECT organization_memberships.id, organization_memberships.user_id, organization_memberships.organization_id, organization_memberships.role, organization_memberships.is_active, organization_memberships.created_at, organization_memberships.updated_at 
+FROM organization_memberships 
+WHERE organization_memberships.user_id = $1::UUID
+2026-01-24 16:16:32,180 INFO sqlalchemy.engine.Engine [cached since 6.169s ago] (UUID('aed15ffb-b570-4973-b3b0-15408f26d48f'),)
+2026-01-24 16:16:32,182 INFO sqlalchemy.engine.Engine SELECT organizations.id, organizations.name, organizations.slug, organizations.plan, organizations.plan_seats, organizations.stripe_customer_id, organizations.stripe_subscription_id, organizations.subscription_status, organizations.current_period_end, organizations.ai_enabled, organizations.ai_require_approval, organizations.settings, organizations.created_at, organizations.updated_at 
+FROM organizations 
+WHERE organizations.id = $1::UUID
+2026-01-24 16:16:32,182 INFO sqlalchemy.engine.Engine [cached since 6.157s ago] (UUID('5af843b1-330c-44e3-a56a-7ef3c10723b6'),)
+2026-01-24 16:16:32 [info     ] request_completed              duration_ms=33.05 method=POST path=/api/v1/auth/sso/callback request_id=3a2e9f83-6a9b-4e29-a2e9-2d76552bb680 status_code=200
+INFO:     127.0.0.1:62046 - "POST /api/v1/auth/sso/callback HTTP/1.1" 200 OK
+2026-01-24 16:16:32,184 INFO sqlalchemy.engine.Engine COMMIT
+2026-01-24 16:16:32 [debug    ] database_connection_checkin
+2026-01-24 16:16:34 [debug    ] database_connection_checkout
+2026-01-24 16:16:34,217 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-01-24 16:16:34,217 INFO sqlalchemy.engine.Engine SELECT users.id, users.email, users.email_verified, users.full_name, users.avatar_url, users.timezone, users.password_hash, users.sso_provider, users.failed_login_attempts, users.locked_until, users.last_login_at, users.is_active, users.is_superuser, users.created_at, users.updated_at 
+FROM users 
+WHERE users.email = $1::VARCHAR
+2026-01-24 16:16:34,217 INFO sqlalchemy.engine.Engine [cached since 8.257s ago] ('test-existing-dfa4e0ef@example.com',)
+2026-01-24 16:16:34,219 INFO sqlalchemy.engine.Engine COMMIT
+2026-01-24 16:16:34 [debug    ] database_connection_checkin
+2026-01-24 16:16:34 [debug    ] database_connection_checkout
+2026-01-24 16:16:34,222 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-01-24 16:16:34,222 INFO sqlalchemy.engine.Engine SELECT users.id, users.email, users.email_verified, users.full_name, users.avatar_url, users.timezone, users.password_hash, users.sso_provider, users.failed_login_attempts, users.locked_until, users.last_login_at, users.is_active, users.is_superuser, users.created_at, users.updated_at 
+FROM users 
+WHERE users.id = $1::UUID
+2026-01-24 16:16:34,222 INFO sqlalchemy.engine.Engine [cached since 8.244s ago] (UUID('aed15ffb-b570-4973-b3b0-15408f26d48f'),)
+2026-01-24 16:16:34,224 INFO sqlalchemy.engine.Engine SELECT organization_memberships.id, organization_memberships.user_id, organization_memberships.organization_id, organization_memberships.role, organization_memberships.is_active, organization_memberships.created_at, organization_memberships.updated_at 
+FROM organization_memberships 
+WHERE organization_memberships.user_id = $1::UUID
+2026-01-24 16:16:34,224 INFO sqlalchemy.engine.Engine [cached since 8.213s ago] (UUID('aed15ffb-b570-4973-b3b0-15408f26d48f'),)
+2026-01-24 16:16:34,225 INFO sqlalchemy.engine.Engine SELECT organizations.id, organizations.name, organizations.slug, organizations.plan, organizations.plan_seats, organizations.stripe_customer_id, organizations.stripe_subscription_id, organizations.subscription_status, organizations.current_period_end, organizations.ai_enabled, organizations.ai_require_approval, organizations.settings, organizations.created_at, organizations.updated_at 
+FROM organizations 
+WHERE organizations.id = $1::UUID
+2026-01-24 16:16:34,225 INFO sqlalchemy.engine.Engine [cached since 8.201s ago] (UUID('5af843b1-330c-44e3-a56a-7ef3c10723b6'),)
+2026-01-24 16:16:34 [info     ] request_completed              duration_ms=12.92 method=POST path=/api/v1/auth/sso/callback request_id=05fe9e73-4bf9-4478-a055-6fda9fa9b842 status_code=200
+INFO:     127.0.0.1:52881 - "POST /api/v1/auth/sso/callback HTTP/1.1" 200 OK
+2026-01-24 16:16:34,227 INFO sqlalchemy.engine.Engine COMMIT
+2026-01-24 16:16:34 [debug    ] database_connection_checkin
+2026-01-24 16:16:36 [debug    ] database_connection_checkout
+2026-01-24 16:16:36,278 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-01-24 16:16:36,279 INFO sqlalchemy.engine.Engine SELECT users.id, users.email, users.email_verified, users.full_name, users.avatar_url, users.timezone, users.password_hash, users.sso_provider, users.failed_login_attempts, users.locked_until, users.last_login_at, users.is_active, users.is_superuser, users.created_at, users.updated_at 
+FROM users 
+WHERE users.id = $1::UUID
+2026-01-24 16:16:36,279 INFO sqlalchemy.engine.Engine [cached since 8.213s ago] (UUID('aed15ffb-b570-4973-b3b0-15408f26d48f'),)
+2026-01-24 16:16:36,281 INFO sqlalchemy.engine.Engine SELECT organizations.id, organizations.name, organizations.slug, organizations.plan, organizations.plan_seats, organizations.stripe_customer_id, organizations.stripe_subscription_id, organizations.subscription_status, organizations.current_period_end, organizations.ai_enabled, organizations.ai_require_approval, organizations.settings, organizations.created_at, organizations.updated_at 
+FROM organizations 
+WHERE organizations.id = $1::UUID
+2026-01-24 16:16:36,281 INFO sqlalchemy.engine.Engine [cached since 10.26s ago] (UUID('5af843b1-330c-44e3-a56a-7ef3c10723b6'),)
+2026-01-24 16:16:36,282 INFO sqlalchemy.engine.Engine SELECT organization_memberships.id, organization_memberships.user_id, organization_memberships.organization_id, organization_memberships.role, organization_memberships.is_active, organization_memberships.created_at, organization_memberships.updated_at 
+FROM organization_memberships 
+WHERE organization_memberships.user_id = $1::UUID AND organization_memberships.organization_id = $2::UUID
+2026-01-24 16:16:36,283 INFO sqlalchemy.engine.Engine [cached since 8.202s ago] (UUID('aed15ffb-b570-4973-b3b0-15408f26d48f'), UUID('5af843b1-330c-44e3-a56a-7ef3c10723b6'))
+2026-01-24 16:16:36 [info     ] request_completed              duration_ms=9.38 method=GET path=/api/v1/integrations/jira/auth-url request_id=35faccdd-687a-4a2f-bf31-0f5da46e903f status_code=200
+INFO:     127.0.0.1:61773 - "GET /api/v1/integrations/jira/auth-url?org_id=5af843b1-330c-44e3-a56a-7ef3c10723b6&redirect_uri=http://localhost:3000/callback HTTP/1.1" 200 OK
+2026-01-24 16:16:36,285 INFO sqlalchemy.engine.Engine COMMIT
+2026-01-24 16:16:36 [debug    ] database_connection_checkin
+2026-01-24 16:17:03 [info     ] request_completed              duration_ms=0.59 method=GET path=/health request_id=55a777f2-7a7d-492d-b1a7-fdfc02df65a4 status_code=200
+INFO:     127.0.0.1:59897 - "GET /health HTTP/1.1" 200 OK
+2026-01-24 16:17:05 [debug    ] database_connection_checkout
+2026-01-24 16:17:05,958 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-01-24 16:17:05,958 INFO sqlalchemy.engine.Engine SELECT users.id, users.email, users.email_verified, users.full_name, users.avatar_url, users.timezone, users.password_hash, users.sso_provider, users.failed_login_attempts, users.locked_until, users.last_login_at, users.is_active, users.is_superuser, users.created_at, users.updated_at 
+FROM users 
+WHERE users.email = $1::VARCHAR
+2026-01-24 16:17:05,958 INFO sqlalchemy.engine.Engine [cached since 40s ago] ('test-sso-aea52563@example.com',)
+2026-01-24 16:17:05,961 INFO sqlalchemy.engine.Engine INSERT INTO users (id, email, email_verified, full_name, avatar_url, timezone, password_hash, sso_provider, failed_login_attempts, locked_until, last_login_at, is_active, is_superuser, created_at, updated_at) VALUES ($1::UUID, $2::VARCHAR, $3::BOOLEAN, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR, $7::VARCHAR, $8::VARCHAR, $9::INTEGER, $10::TIMESTAMP WITHOUT TIME ZONE, $11::TIMESTAMP WITHOUT TIME ZONE, $12::BOOLEAN, $13::BOOLEAN, $14::TIMESTAMP WITHOUT TIME ZONE, $15::TIMESTAMP WITHOUT TIME ZONE)
+2026-01-24 16:17:05,961 INFO sqlalchemy.engine.Engine [cached since 39.99s ago] (UUID('ea80d080-3b4a-4f4f-be7d-623e9a9a5a09'), 'test-sso-aea52563@example.com', True, 'Test SSO User', None, 'UTC', '', 'google', 0, None, None, True, False, datetime.datetime(2026, 1, 24, 21, 17, 5, 961174), datetime.datetime(2026, 1, 24, 21, 17, 5, 961178))
+2026-01-24 16:17:05,962 INFO sqlalchemy.engine.Engine COMMIT
+2026-01-24 16:17:05 [debug    ] database_connection_checkin
+2026-01-24 16:17:05 [debug    ] database_connection_checkout
+2026-01-24 16:17:05,966 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-01-24 16:17:05,967 INFO sqlalchemy.engine.Engine SELECT users.id, users.email, users.email_verified, users.full_name, users.avatar_url, users.timezone, users.password_hash, users.sso_provider, users.failed_login_attempts, users.locked_until, users.last_login_at, users.is_active, users.is_superuser, users.created_at, users.updated_at 
+FROM users 
+WHERE users.id = $1::UUID
+2026-01-24 16:17:05,967 INFO sqlalchemy.engine.Engine [cached since 39.99s ago] (UUID('ea80d080-3b4a-4f4f-be7d-623e9a9a5a09'),)
+2026-01-24 16:17:05,969 INFO sqlalchemy.engine.Engine INSERT INTO organizations (id, name, slug, plan, plan_seats, stripe_customer_id, stripe_subscription_id, subscription_status, current_period_end, ai_enabled, ai_require_approval, settings, created_at, updated_at) VALUES ($1::UUID, $2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::INTEGER, $6::VARCHAR, $7::VARCHAR, $8::VARCHAR, $9::TIMESTAMP WITHOUT TIME ZONE, $10::BOOLEAN, $11::BOOLEAN, $12::JSON, $13::TIMESTAMP WITHOUT TIME ZONE, $14::TIMESTAMP WITHOUT TIME ZONE)
+2026-01-24 16:17:05,969 INFO sqlalchemy.engine.Engine [cached since 39.99s ago] (UUID('ab5c116a-72a1-456e-bc22-a095155ebd9d'), "Test SSO User's Organization", 'test-sso-aea52563', 'free', 10, None, None, None, None, True, True, '{}', datetime.datetime(2026, 1, 24, 21, 17, 5, 968985), datetime.datetime(2026, 1, 24, 21, 17, 5, 968988))
+2026-01-24 16:17:05,970 INFO sqlalchemy.engine.Engine COMMIT
+2026-01-24 16:17:05 [debug    ] database_connection_checkin
+2026-01-24 16:17:05 [debug    ] database_connection_checkout
+2026-01-24 16:17:05,974 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-01-24 16:17:05,974 INFO sqlalchemy.engine.Engine SELECT organizations.id, organizations.name, organizations.slug, organizations.plan, organizations.plan_seats, organizations.stripe_customer_id, organizations.stripe_subscription_id, organizations.subscription_status, organizations.current_period_end, organizations.ai_enabled, organizations.ai_require_approval, organizations.settings, organizations.created_at, organizations.updated_at 
+FROM organizations 
+WHERE organizations.id = $1::UUID
+2026-01-24 16:17:05,974 INFO sqlalchemy.engine.Engine [cached since 39.98s ago] (UUID('ab5c116a-72a1-456e-bc22-a095155ebd9d'),)
+2026-01-24 16:17:05,976 INFO sqlalchemy.engine.Engine INSERT INTO organization_memberships (id, user_id, organization_id, role, is_active, created_at, updated_at) VALUES ($1::UUID, $2::UUID, $3::UUID, $4::VARCHAR, $5::BOOLEAN, $6::TIMESTAMP WITHOUT TIME ZONE, $7::TIMESTAMP WITHOUT TIME ZONE)
+2026-01-24 16:17:05,976 INFO sqlalchemy.engine.Engine [cached since 39.98s ago] (UUID('1562fa63-06c0-44d7-bf8e-1fbd5792d264'), UUID('ea80d080-3b4a-4f4f-be7d-623e9a9a5a09'), UUID('ab5c116a-72a1-456e-bc22-a095155ebd9d'), 'owner', True, datetime.datetime(2026, 1, 24, 21, 17, 5, 976724), datetime.datetime(2026, 1, 24, 21, 17, 5, 976727))
+2026-01-24 16:17:05,977 INFO sqlalchemy.engine.Engine COMMIT
+2026-01-24 16:17:05 [debug    ] database_connection_checkin
+2026-01-24 16:17:05 [debug    ] database_connection_checkout
+2026-01-24 16:17:05,981 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-01-24 16:17:05,982 INFO sqlalchemy.engine.Engine SELECT organization_memberships.id, organization_memberships.user_id, organization_memberships.organization_id, organization_memberships.role, organization_memberships.is_active, organization_memberships.created_at, organization_memberships.updated_at 
+FROM organization_memberships 
+WHERE organization_memberships.user_id = $1::UUID
+2026-01-24 16:17:05,982 INFO sqlalchemy.engine.Engine [cached since 39.97s ago] (UUID('ea80d080-3b4a-4f4f-be7d-623e9a9a5a09'),)
+2026-01-24 16:17:05,984 INFO sqlalchemy.engine.Engine SELECT organizations.id, organizations.name, organizations.slug, organizations.plan, organizations.plan_seats, organizations.stripe_customer_id, organizations.stripe_subscription_id, organizations.subscription_status, organizations.current_period_end, organizations.ai_enabled, organizations.ai_require_approval, organizations.settings, organizations.created_at, organizations.updated_at 
+FROM organizations 
+WHERE organizations.id = $1::UUID
+2026-01-24 16:17:05,984 INFO sqlalchemy.engine.Engine [cached since 39.96s ago] (UUID('ab5c116a-72a1-456e-bc22-a095155ebd9d'),)
+2026-01-24 16:17:05 [info     ] request_completed              duration_ms=30.56 method=POST path=/api/v1/auth/sso/callback request_id=fea78bd2-0320-4fe0-af37-5c290c79e0e7 status_code=200
+INFO:     127.0.0.1:59901 - "POST /api/v1/auth/sso/callback HTTP/1.1" 200 OK
+2026-01-24 16:17:05,986 INFO sqlalchemy.engine.Engine COMMIT
+2026-01-24 16:17:05 [debug    ] database_connection_checkin
+2026-01-24 16:17:08 [debug    ] database_connection_checkout
+2026-01-24 16:17:08,036 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-01-24 16:17:08,036 INFO sqlalchemy.engine.Engine SELECT users.id, users.email, users.email_verified, users.full_name, users.avatar_url, users.timezone, users.password_hash, users.sso_provider, users.failed_login_attempts, users.locked_until, users.last_login_at, users.is_active, users.is_superuser, users.created_at, users.updated_at 
+FROM users 
+WHERE users.id = $1::UUID
+2026-01-24 16:17:08,036 INFO sqlalchemy.engine.Engine [cached since 39.97s ago] (UUID('ea80d080-3b4a-4f4f-be7d-623e9a9a5a09'),)
+2026-01-24 16:17:08,039 INFO sqlalchemy.engine.Engine SELECT organizations.id, organizations.name, organizations.slug, organizations.plan, organizations.plan_seats, organizations.stripe_customer_id, organizations.stripe_subscription_id, organizations.subscription_status, organizations.current_period_end, organizations.ai_enabled, organizations.ai_require_approval, organizations.settings, organizations.created_at, organizations.updated_at 
+FROM organizations 
+WHERE organizations.id = $1::UUID
+2026-01-24 16:17:08,039 INFO sqlalchemy.engine.Engine [cached since 42.01s ago] (UUID('ab5c116a-72a1-456e-bc22-a095155ebd9d'),)
+2026-01-24 16:17:08,041 INFO sqlalchemy.engine.Engine SELECT organization_memberships.id, organization_memberships.user_id, organization_memberships.organization_id, organization_memberships.role, organization_memberships.is_active, organization_memberships.created_at, organization_memberships.updated_at 
+FROM organization_memberships 
+WHERE organization_memberships.user_id = $1::UUID AND organization_memberships.organization_id = $2::UUID
+2026-01-24 16:17:08,041 INFO sqlalchemy.engine.Engine [cached since 39.96s ago] (UUID('ea80d080-3b4a-4f4f-be7d-623e9a9a5a09'), UUID('ab5c116a-72a1-456e-bc22-a095155ebd9d'))
+2026-01-24 16:17:08 [info     ] request_completed              duration_ms=10.5 method=GET path=/api/v1/integrations/jira/auth-url request_id=fbfcac5b-53bd-425a-9505-b943011271e4 status_code=200
+INFO:     127.0.0.1:57329 - "GET /api/v1/integrations/jira/auth-url?org_id=ab5c116a-72a1-456e-bc22-a095155ebd9d&redirect_uri=http://localhost:3000/callback HTTP/1.1" 200 OK
+2026-01-24 16:17:08,044 INFO sqlalchemy.engine.Engine COMMIT
+2026-01-24 16:17:08 [debug    ] database_connection_checkin
+2026-01-24 16:17:10 [info     ] request_completed              duration_ms=0.66 method=GET path=/api/v1/integrations/github/auth-url request_id=058fd740-cd6f-46f5-8404-a008e4a219ec status_code=404
+INFO:     127.0.0.1:61289 - "GET /api/v1/integrations/github/auth-url?org_id=ab5c116a-72a1-456e-bc22-a095155ebd9d&redirect_uri=http://localhost:3000/callback HTTP/1.1" 404 Not Found
+2026-01-24 16:17:12 [debug    ] database_connection_checkout
+2026-01-24 16:17:12,119 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-01-24 16:17:12,120 INFO sqlalchemy.engine.Engine SELECT users.id, users.email, users.email_verified, users.full_name, users.avatar_url, users.timezone, users.password_hash, users.sso_provider, users.failed_login_attempts, users.locked_until, users.last_login_at, users.is_active, users.is_superuser, users.created_at, users.updated_at 
+FROM users 
+WHERE users.email = $1::VARCHAR
+2026-01-24 16:17:12,120 INFO sqlalchemy.engine.Engine [cached since 46.16s ago] ('test-existing-b8016789@example.com',)
+2026-01-24 16:17:12,122 INFO sqlalchemy.engine.Engine INSERT INTO users (id, email, email_verified, full_name, avatar_url, timezone, password_hash, sso_provider, failed_login_attempts, locked_until, last_login_at, is_active, is_superuser, created_at, updated_at) VALUES ($1::UUID, $2::VARCHAR, $3::BOOLEAN, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR, $7::VARCHAR, $8::VARCHAR, $9::INTEGER, $10::TIMESTAMP WITHOUT TIME ZONE, $11::TIMESTAMP WITHOUT TIME ZONE, $12::BOOLEAN, $13::BOOLEAN, $14::TIMESTAMP WITHOUT TIME ZONE, $15::TIMESTAMP WITHOUT TIME ZONE)
+2026-01-24 16:17:12,122 INFO sqlalchemy.engine.Engine [cached since 46.15s ago] (UUID('7b4a5cab-4ad6-4349-8292-f871ef2bec2d'), 'test-existing-b8016789@example.com', True, 'Existing User', None, 'UTC', '', 'google', 0, None, None, True, False, datetime.datetime(2026, 1, 24, 21, 17, 12, 122038), datetime.datetime(2026, 1, 24, 21, 17, 12, 122041))
+2026-01-24 16:17:12,123 INFO sqlalchemy.engine.Engine COMMIT
+2026-01-24 16:17:12 [debug    ] database_connection_checkin
+2026-01-24 16:17:12 [debug    ] database_connection_checkout
+2026-01-24 16:17:12,128 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-01-24 16:17:12,129 INFO sqlalchemy.engine.Engine SELECT users.id, users.email, users.email_verified, users.full_name, users.avatar_url, users.timezone, users.password_hash, users.sso_provider, users.failed_login_attempts, users.locked_until, users.last_login_at, users.is_active, users.is_superuser, users.created_at, users.updated_at 
+FROM users 
+WHERE users.id = $1::UUID
+2026-01-24 16:17:12,129 INFO sqlalchemy.engine.Engine [cached since 46.15s ago] (UUID('7b4a5cab-4ad6-4349-8292-f871ef2bec2d'),)
+2026-01-24 16:17:12,131 INFO sqlalchemy.engine.Engine INSERT INTO organizations (id, name, slug, plan, plan_seats, stripe_customer_id, stripe_subscription_id, subscription_status, current_period_end, ai_enabled, ai_require_approval, settings, created_at, updated_at) VALUES ($1::UUID, $2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::INTEGER, $6::VARCHAR, $7::VARCHAR, $8::VARCHAR, $9::TIMESTAMP WITHOUT TIME ZONE, $10::BOOLEAN, $11::BOOLEAN, $12::JSON, $13::TIMESTAMP WITHOUT TIME ZONE, $14::TIMESTAMP WITHOUT TIME ZONE)
+2026-01-24 16:17:12,131 INFO sqlalchemy.engine.Engine [cached since 46.15s ago] (UUID('43908d73-8193-4745-b4bc-3156cd86c70b'), "Existing User's Organization", 'test-existing-b8016789', 'free', 10, None, None, None, None, True, True, '{}', datetime.datetime(2026, 1, 24, 21, 17, 12, 131163), datetime.datetime(2026, 1, 24, 21, 17, 12, 131166))
+2026-01-24 16:17:12,132 INFO sqlalchemy.engine.Engine COMMIT
+2026-01-24 16:17:12 [debug    ] database_connection_checkin
+2026-01-24 16:17:12 [debug    ] database_connection_checkout
+2026-01-24 16:17:12,136 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-01-24 16:17:12,136 INFO sqlalchemy.engine.Engine SELECT organizations.id, organizations.name, organizations.slug, organizations.plan, organizations.plan_seats, organizations.stripe_customer_id, organizations.stripe_subscription_id, organizations.subscription_status, organizations.current_period_end, organizations.ai_enabled, organizations.ai_require_approval, organizations.settings, organizations.created_at, organizations.updated_at 
+FROM organizations 
+WHERE organizations.id = $1::UUID
+2026-01-24 16:17:12,136 INFO sqlalchemy.engine.Engine [cached since 46.14s ago] (UUID('43908d73-8193-4745-b4bc-3156cd86c70b'),)
+2026-01-24 16:17:12,138 INFO sqlalchemy.engine.Engine INSERT INTO organization_memberships (id, user_id, organization_id, role, is_active, created_at, updated_at) VALUES ($1::UUID, $2::UUID, $3::UUID, $4::VARCHAR, $5::BOOLEAN, $6::TIMESTAMP WITHOUT TIME ZONE, $7::TIMESTAMP WITHOUT TIME ZONE)
+2026-01-24 16:17:12,138 INFO sqlalchemy.engine.Engine [cached since 46.14s ago] (UUID('f4f5236d-0041-4546-8c22-2b5f2bf8b4a6'), UUID('7b4a5cab-4ad6-4349-8292-f871ef2bec2d'), UUID('43908d73-8193-4745-b4bc-3156cd86c70b'), 'owner', True, datetime.datetime(2026, 1, 24, 21, 17, 12, 138811), datetime.datetime(2026, 1, 24, 21, 17, 12, 138814))
+2026-01-24 16:17:12,140 INFO sqlalchemy.engine.Engine COMMIT
+2026-01-24 16:17:12 [debug    ] database_connection_checkin
+2026-01-24 16:17:12 [debug    ] database_connection_checkout
+2026-01-24 16:17:12,143 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-01-24 16:17:12,143 INFO sqlalchemy.engine.Engine SELECT organization_memberships.id, organization_memberships.user_id, organization_memberships.organization_id, organization_memberships.role, organization_memberships.is_active, organization_memberships.created_at, organization_memberships.updated_at 
+FROM organization_memberships 
+WHERE organization_memberships.user_id = $1::UUID
+2026-01-24 16:17:12,144 INFO sqlalchemy.engine.Engine [cached since 46.13s ago] (UUID('7b4a5cab-4ad6-4349-8292-f871ef2bec2d'),)
+2026-01-24 16:17:12,146 INFO sqlalchemy.engine.Engine SELECT organizations.id, organizations.name, organizations.slug, organizations.plan, organizations.plan_seats, organizations.stripe_customer_id, organizations.stripe_subscription_id, organizations.subscription_status, organizations.current_period_end, organizations.ai_enabled, organizations.ai_require_approval, organizations.settings, organizations.created_at, organizations.updated_at 
+FROM organizations 
+WHERE organizations.id = $1::UUID
+2026-01-24 16:17:12,146 INFO sqlalchemy.engine.Engine [cached since 46.12s ago] (UUID('43908d73-8193-4745-b4bc-3156cd86c70b'),)
+2026-01-24 16:17:12 [info     ] request_completed              duration_ms=30.7 method=POST path=/api/v1/auth/sso/callback request_id=ad7b8b15-8b5e-4d90-890e-cdbe96b3107f status_code=200
+INFO:     127.0.0.1:49399 - "POST /api/v1/auth/sso/callback HTTP/1.1" 200 OK
+2026-01-24 16:17:12,147 INFO sqlalchemy.engine.Engine COMMIT
+2026-01-24 16:17:12 [debug    ] database_connection_checkin
+2026-01-24 16:17:14 [debug    ] database_connection_checkout
+2026-01-24 16:17:14,189 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-01-24 16:17:14,189 INFO sqlalchemy.engine.Engine SELECT users.id, users.email, users.email_verified, users.full_name, users.avatar_url, users.timezone, users.password_hash, users.sso_provider, users.failed_login_attempts, users.locked_until, users.last_login_at, users.is_active, users.is_superuser, users.created_at, users.updated_at 
+FROM users 
+WHERE users.email = $1::VARCHAR
+2026-01-24 16:17:14,189 INFO sqlalchemy.engine.Engine [cached since 48.23s ago] ('test-existing-b8016789@example.com',)
+2026-01-24 16:17:14,191 INFO sqlalchemy.engine.Engine COMMIT
+2026-01-24 16:17:14 [debug    ] database_connection_checkin
+2026-01-24 16:17:14 [debug    ] database_connection_checkout
+2026-01-24 16:17:14,194 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-01-24 16:17:14,194 INFO sqlalchemy.engine.Engine SELECT users.id, users.email, users.email_verified, users.full_name, users.avatar_url, users.timezone, users.password_hash, users.sso_provider, users.failed_login_attempts, users.locked_until, users.last_login_at, users.is_active, users.is_superuser, users.created_at, users.updated_at 
+FROM users 
+WHERE users.id = $1::UUID
+2026-01-24 16:17:14,194 INFO sqlalchemy.engine.Engine [cached since 48.22s ago] (UUID('7b4a5cab-4ad6-4349-8292-f871ef2bec2d'),)
+2026-01-24 16:17:14,196 INFO sqlalchemy.engine.Engine SELECT organization_memberships.id, organization_memberships.user_id, organization_memberships.organization_id, organization_memberships.role, organization_memberships.is_active, organization_memberships.created_at, organization_memberships.updated_at 
+FROM organization_memberships 
+WHERE organization_memberships.user_id = $1::UUID
+2026-01-24 16:17:14,196 INFO sqlalchemy.engine.Engine [cached since 48.18s ago] (UUID('7b4a5cab-4ad6-4349-8292-f871ef2bec2d'),)
+2026-01-24 16:17:14,198 INFO sqlalchemy.engine.Engine SELECT organizations.id, organizations.name, organizations.slug, organizations.plan, organizations.plan_seats, organizations.stripe_customer_id, organizations.stripe_subscription_id, organizations.subscription_status, organizations.current_period_end, organizations.ai_enabled, organizations.ai_require_approval, organizations.settings, organizations.created_at, organizations.updated_at 
+FROM organizations 
+WHERE organizations.id = $1::UUID
+2026-01-24 16:17:14,198 INFO sqlalchemy.engine.Engine [cached since 48.17s ago] (UUID('43908d73-8193-4745-b4bc-3156cd86c70b'),)
+2026-01-24 16:17:14 [info     ] request_completed              duration_ms=13.45 method=POST path=/api/v1/auth/sso/callback request_id=93dfc91b-58e1-4e8a-a9b5-75a1e8053e05 status_code=200
+INFO:     127.0.0.1:58563 - "POST /api/v1/auth/sso/callback HTTP/1.1" 200 OK
+2026-01-24 16:17:14,199 INFO sqlalchemy.engine.Engine COMMIT
+2026-01-24 16:17:14 [debug    ] database_connection_checkin
+2026-01-24 16:17:16 [debug    ] database_connection_checkout
+2026-01-24 16:17:16,244 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-01-24 16:17:16,244 INFO sqlalchemy.engine.Engine SELECT users.id, users.email, users.email_verified, users.full_name, users.avatar_url, users.timezone, users.password_hash, users.sso_provider, users.failed_login_attempts, users.locked_until, users.last_login_at, users.is_active, users.is_superuser, users.created_at, users.updated_at 
+FROM users 
+WHERE users.id = $1::UUID
+2026-01-24 16:17:16,244 INFO sqlalchemy.engine.Engine [cached since 48.18s ago] (UUID('7b4a5cab-4ad6-4349-8292-f871ef2bec2d'),)
+2026-01-24 16:17:16,246 INFO sqlalchemy.engine.Engine SELECT organizations.id, organizations.name, organizations.slug, organizations.plan, organizations.plan_seats, organizations.stripe_customer_id, organizations.stripe_subscription_id, organizations.subscription_status, organizations.current_period_end, organizations.ai_enabled, organizations.ai_require_approval, organizations.settings, organizations.created_at, organizations.updated_at 
+FROM organizations 
+WHERE organizations.id = $1::UUID
+2026-01-24 16:17:16,247 INFO sqlalchemy.engine.Engine [cached since 50.22s ago] (UUID('43908d73-8193-4745-b4bc-3156cd86c70b'),)
+2026-01-24 16:17:16,248 INFO sqlalchemy.engine.Engine SELECT organization_memberships.id, organization_memberships.user_id, organization_memberships.organization_id, organization_memberships.role, organization_memberships.is_active, organization_memberships.created_at, organization_memberships.updated_at 
+FROM organization_memberships 
+WHERE organization_memberships.user_id = $1::UUID AND organization_memberships.organization_id = $2::UUID
+2026-01-24 16:17:16,248 INFO sqlalchemy.engine.Engine [cached since 48.17s ago] (UUID('7b4a5cab-4ad6-4349-8292-f871ef2bec2d'), UUID('43908d73-8193-4745-b4bc-3156cd86c70b'))
+2026-01-24 16:17:16 [info     ] request_completed              duration_ms=8.35 method=GET path=/api/v1/integrations/jira/auth-url request_id=96d067a5-09d2-4bdd-b80b-34d0c64ad80b status_code=200
+INFO:     127.0.0.1:61651 - "GET /api/v1/integrations/jira/auth-url?org_id=43908d73-8193-4745-b4bc-3156cd86c70b&redirect_uri=http://localhost:3000/callback HTTP/1.1" 200 OK
+2026-01-24 16:17:16,250 INFO sqlalchemy.engine.Engine COMMIT
+2026-01-24 16:17:16 [debug    ] database_connection_checkin

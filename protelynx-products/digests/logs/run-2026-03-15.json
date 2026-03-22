@@ -1,0 +1,23 @@
+{
+  "run_date": "2026-03-15",
+  "run_time_utc": "2026-03-15T10:09:00Z",
+  "digest_file": "digest-2026-03-15.md",
+  "sources_collected": 11,
+  "arxiv_papers": 7,
+  "hn_items": 2,
+  "github_trending": 1,
+  "web_articles": 1,
+  "recency_avg_weight": 1.0,
+  "quality_gate": {
+    "all_claims_cited": true,
+    "min_3_sources_per_section": true,
+    "recency_avg_above_0_6": true,
+    "passed": true
+  },
+  "audiopod_skipped": true,
+  "audiopod_reason": "AUDIOPOD_API_KEY not set",
+  "telegram_sent": true,
+  "telegram_channel": "-1003259411852",
+  "edrive_available": false,
+  "paths_used": "local"
+}

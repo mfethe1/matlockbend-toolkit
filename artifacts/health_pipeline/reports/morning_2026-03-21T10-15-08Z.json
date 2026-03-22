@@ -1,0 +1,27 @@
+{
+  "run_at": "2026-03-21T10:15:08.359682+00:00",
+  "imported": {
+    "oura": 12,
+    "apple_health": 3,
+    "withings": 6
+  },
+  "total_imported": 21,
+  "lookback_days": 35,
+  "trend": {
+    "flags": [],
+    "averages": {
+      "sleep_total_minutes": 385.0,
+      "hrv": 48.5,
+      "weight": 81.2
+    },
+    "cross_reference": {
+      "sleep_vs_activity_note": "Sleep and activity tracked; inspect low-sleep + low-activity clusters.",
+      "weight_vs_nutrition_note": "Weight trend observed; correlate with nutrition logs if available."
+    }
+  },
+  "daily_summary": "Daily health summary:\n- Average sleep: 385.0 min\n- Average HRV: 48.5 ms\n- Average weight: 81.2 kg\n- Trend flags: none",
+  "coaching_tips": [
+    "Maintain current routine; keep consistency and monitor trends."
+  ],
+  "health_channel": ""
+}

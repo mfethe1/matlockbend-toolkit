@@ -1,0 +1,838 @@
+From 13932308411f610eb28f3243acb3c53c736f9178 Mon Sep 17 00:00:00 2001
+From: Michael Fethe <michael.fethe@protelynx.ai>
+Date: Wed, 11 Mar 2026 08:27:39 -0400
+Subject: [PATCH] [lenny] feat: add draft-safe email and change order workflows
+
+---
+ src/app/api/change-orders/route.ts          |  67 ++++++++
+ src/app/api/communications/draft/route.ts   |  52 +++++++
+ src/lib/agentic-discovery.ts                |  30 ++++
+ src/lib/change-order-workflow.ts            | 162 ++++++++++++++++++++
+ src/lib/email-draft-workflow.ts             | 130 ++++++++++++++++
+ tests/api/change-orders-auth.test.ts        |  90 +++++++++++
+ tests/api/communications-draft-auth.test.ts |  58 +++++++
+ tests/change-order-workflow.test.ts         |  91 +++++++++++
+ tests/email-draft-workflow.test.ts          |  65 ++++++++
+ 9 files changed, 745 insertions(+)
+ create mode 100644 src/app/api/change-orders/route.ts
+ create mode 100644 src/app/api/communications/draft/route.ts
+ create mode 100644 src/lib/change-order-workflow.ts
+ create mode 100644 src/lib/email-draft-workflow.ts
+ create mode 100644 tests/api/change-orders-auth.test.ts
+ create mode 100644 tests/api/communications-draft-auth.test.ts
+ create mode 100644 tests/change-order-workflow.test.ts
+ create mode 100644 tests/email-draft-workflow.test.ts
+
+diff --git a/src/app/api/change-orders/route.ts b/src/app/api/change-orders/route.ts
+new file mode 100644
+index 0000000..b69dfed
+--- /dev/null
++++ b/src/app/api/change-orders/route.ts
+@@ -0,0 +1,67 @@
++import { NextRequest, NextResponse } from "next/server";
++import { createChangeOrderWorkflow } from "@/lib/change-order-workflow";
++import { createClient } from "@/utils/supabase/server";
++import type { LineItem } from "@/types/estimate";
++
++interface ChangeOrderRequestBody {
++  estimateId?: string;
++  projectName?: string;
++  originalLineItems?: LineItem[];
++  revisedLineItems?: LineItem[];
++  requestedBy?: string;
++  contractReference?: string;
++  scheduleImpactDays?: number;
++  connector?: "gmail" | "outlook";
++  recipientEmail?: string;
++  cc?: string[];
++  requestedMode?: "draft" | "send";
++  allowAutoSend?: boolean;
++}
++
++export async function POST(request: NextRequest) {
++  try {
++    const supabase = await createClient();
++    const {
++      data: { user },
++      error: authError,
++    } = await supabase.auth.getUser();
++
++    if (authError || !user) {
++      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
++    }
++
++    const body = (await request.json()) as ChangeOrderRequestBody;
++
++    if (!body.estimateId || !body.projectName) {
++      return NextResponse.json({ error: "estimateId and projectName are required" }, { status: 400 });
++    }
++
++    if (!Array.isArray(body.originalLineItems) || !Array.isArray(body.revisedLineItems)) {
++      return NextResponse.json(
++        { error: "originalLineItems and revisedLineItems must be arrays" },
++        { status: 400 },
++      );
++    }
++
++    const workflow = createChangeOrderWorkflow({
++      estimateId: body.estimateId,
++      projectName: body.projectName,
++      originalLineItems: body.originalLineItems,
++      revisedLineItems: body.revisedLineItems,
++      requestedBy: body.requestedBy || user.email || user.id,
++      contractReference: body.contractReference,
++      scheduleImpactDays: body.scheduleImpactDays,
++      connector: body.connector,
++      recipientEmail: body.recipientEmail,
++      cc: body.cc,
++      requestedMode: body.requestedMode,
++      allowAutoSend: body.allowAutoSend,
++    });
++
++    return NextResponse.json({ workflow });
++  } catch (error) {
++    console.error("[Change Orders]", error);
++    const message = error instanceof Error ? error.message : "Failed to generate change order workflow";
++    return NextResponse.json({ error: message }, { status: 400 });
++  }
++}
+diff --git a/src/app/api/communications/draft/route.ts b/src/app/api/communications/draft/route.ts
+new file mode 100644
+index 0000000..508ba40
+--- /dev/null
++++ b/src/app/api/communications/draft/route.ts
+@@ -0,0 +1,52 @@
++import { NextRequest, NextResponse } from "next/server";
++import { prepareEmailDraftWorkflow, type MailConnector } from "@/lib/email-draft-workflow";
++import { createClient } from "@/utils/supabase/server";
++
++interface DraftRequestBody {
++  connector?: MailConnector;
++  to?: string[];
++  cc?: string[];
++  bcc?: string[];
++  subject?: string;
++  body?: string;
++  bodyType?: "html" | "text";
++  requestedMode?: "draft" | "send";
++  allowAutoSend?: boolean;
++}
++
++export async function POST(request: NextRequest) {
++  try {
++    const supabase = await createClient();
++    const {
++      data: { user },
++      error: authError,
++    } = await supabase.auth.getUser();
++
++    if (authError || !user) {
++      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
++    }
++
++    const body = (await request.json()) as DraftRequestBody;
++
++    if (!body.connector || !["gmail", "outlook"].includes(body.connector)) {
++      return NextResponse.json({ error: "connector must be gmail or outlook" }, { status: 400 });
++    }
++
++    const workflow = prepareEmailDraftWorkflow({
++      connector: body.connector,
++      to: body.to ?? [],
++      cc: body.cc,
++      bcc: body.bcc,
++      subject: body.subject ?? "",
++      body: body.body ?? "",
++      bodyType: body.bodyType,
++      requestedMode: body.requestedMode,
++      allowAutoSend: body.allowAutoSend,
++    });
++
++    return NextResponse.json({ workflow });
++  } catch (error) {
++    const message = error instanceof Error ? error.message : "Failed to build email draft workflow";
++    return NextResponse.json({ error: message }, { status: 400 });
++  }
++}
+diff --git a/src/lib/agentic-discovery.ts b/src/lib/agentic-discovery.ts
+index 17b73e8..827f54c 100644
+--- a/src/lib/agentic-discovery.ts
++++ b/src/lib/agentic-discovery.ts
+@@ -30,6 +30,8 @@ export const AGENTIC_ENDPOINTS = [
+   { path: "/api/market-data", purpose: "Pull locality multipliers and market pricing hints" },
+   { path: "/api/rfi", purpose: "Generate draft RFIs from conflict detection inputs" },
+   { path: "/api/rfi-draft", purpose: "Create concise RFI drafts for a conflict list" },
++  { path: "/api/communications/draft", purpose: "Prepare Gmail/Outlook draft-safe outbound communication payloads" },
++  { path: "/api/change-orders", purpose: "Generate change order workflow v1 packages with review checklists and optional draft notices" },
+   { path: "/api/nic-scan", purpose: "Generate NIC scope-risk summaries" },
+   { path: "/api/review-estimate", purpose: "Run local heuristic review checks" },
+   { path: "/api/review-council", purpose: "Run async AI council review pass" },
+@@ -212,5 +214,33 @@ export const AGENTS_MANIFEST = {
+         project_name: "string",
+       },
+     },
++    {
++      name: "prepare_email_draft",
++      description: "Build a Gmail or Outlook draft-safe communication payload",
++      endpoint: "/api/communications/draft",
++      method: "POST",
++      input: {
++        connector: "gmail|outlook",
++        to: "string[]",
++        subject: "string",
++        body: "string",
++        requestedMode: "draft|send",
++        allowAutoSend: "boolean",
++      },
++    },
++    {
++      name: "generate_change_order_workflow",
++      description: "Create change order workflow v1 package from original and revised line items",
++      endpoint: "/api/change-orders",
++      method: "POST",
++      input: {
++        estimateId: "string",
++        projectName: "string",
++        originalLineItems: "LineItem[]",
++        revisedLineItems: "LineItem[]",
++        connector: "optional gmail|outlook",
++        recipientEmail: "optional string",
++      },
++    },
+   ],
+ };
+diff --git a/src/lib/change-order-workflow.ts b/src/lib/change-order-workflow.ts
+new file mode 100644
+index 0000000..6c77fff
+--- /dev/null
++++ b/src/lib/change-order-workflow.ts
+@@ -0,0 +1,162 @@
++import { detectChanges, formatChangeOrder, type ChangeOrder } from "@/lib/agent/tools/change-orders";
++import { prepareEmailDraftWorkflow, type EmailDraftWorkflowResult, type MailConnector } from "@/lib/email-draft-workflow";
++import type { LineItem } from "@/types/estimate";
++
++export interface ChangeOrderWorkflowInput {
++  estimateId: string;
++  projectName: string;
++  originalLineItems: LineItem[];
++  revisedLineItems: LineItem[];
++  requestedBy?: string;
++  contractReference?: string;
++  scheduleImpactDays?: number;
++  connector?: MailConnector;
++  recipientEmail?: string;
++  cc?: string[];
++  requestedMode?: "draft" | "send";
++  allowAutoSend?: boolean;
++}
++
++export interface ChangeOrderWorkflowResult {
++  version: "v1";
++  estimateId: string;
++  projectName: string;
++  status: "draft";
++  createdAt: string;
++  requestedBy: string;
++  contractReference?: string;
++  originalTotal: number;
++  revisedTotal: number;
++  netChange: number;
++  changeOrders: ChangeOrder[];
++  reviewChecklist: string[];
++  communication?: EmailDraftWorkflowResult;
++  summary: {
++    additions: number;
++    deletions: number;
++    modifications: number;
++    totalChangeOrders: number;
++  };
++}
++
++export function createChangeOrderWorkflow(
++  input: ChangeOrderWorkflowInput,
++): ChangeOrderWorkflowResult {
++  const changeOrders = detectChanges(
++    input.originalLineItems,
++    input.revisedLineItems,
++    input.estimateId,
++  );
++
++  const originalTotal = sumLineItems(input.originalLineItems);
++  const revisedTotal = sumLineItems(input.revisedLineItems);
++  const netChange = roundCurrency(revisedTotal - originalTotal);
++  const createdAt = new Date().toISOString();
++
++  const additions = changeOrders.filter((co) => co.type === "addition").length;
++  const deletions = changeOrders.filter((co) => co.type === "deletion").length;
++  const modifications = changeOrders.filter((co) => co.type === "modification").length;
++
++  const reviewChecklist = [
++    "Verify revised quantities and pricing against the latest issued drawings/specs.",
++    "Confirm subcontractor/vendor quotes tied to affected scopes before approval.",
++    netChange >= 0
++      ? "Route draft change order to PM/estimator for margin and owner-facing review."
++      : "Confirm owner credit language and contract entitlement before release.",
++  ];
++
++  if ((input.scheduleImpactDays ?? 0) > 0) {
++    reviewChecklist.push(
++      `Confirm schedule narrative for ${input.scheduleImpactDays} day(s) of impact before issue.`,
++    );
++  }
++
++  const communication =
++    input.connector && input.recipientEmail
++      ? prepareEmailDraftWorkflow({
++          connector: input.connector,
++          to: [input.recipientEmail],
++          cc: input.cc,
++          subject: buildChangeOrderSubject(input.projectName, input.contractReference),
++          body: buildChangeOrderNotice({
++            projectName: input.projectName,
++            contractReference: input.contractReference,
++            changeOrders,
++            netChange,
++            scheduleImpactDays: input.scheduleImpactDays,
++          }),
++          bodyType: "text",
++          requestedMode: input.requestedMode,
++          allowAutoSend: input.allowAutoSend,
++        })
++      : undefined;
++
++  return {
++    version: "v1",
++    estimateId: input.estimateId,
++    projectName: input.projectName,
++    status: "draft",
++    createdAt,
++    requestedBy: input.requestedBy || "BuildBid",
++    contractReference: input.contractReference,
++    originalTotal,
++    revisedTotal,
++    netChange,
++    changeOrders,
++    reviewChecklist,
++    communication,
++    summary: {
++      additions,
++      deletions,
++      modifications,
++      totalChangeOrders: changeOrders.length,
++    },
++  };
++}
++
++export function buildChangeOrderSubject(projectName: string, contractReference?: string): string {
++  return contractReference
++    ? `Draft Change Order — ${projectName} (${contractReference})`
++    : `Draft Change Order — ${projectName}`;
++}
++
++export function buildChangeOrderNotice(params: {
++  projectName: string;
++  contractReference?: string;
++  changeOrders: ChangeOrder[];
++  netChange: number;
++  scheduleImpactDays?: number;
++}): string {
++  const lines = [
++    `Project: ${params.projectName}`,
++    params.contractReference ? `Contract: ${params.contractReference}` : undefined,
++    `Net Change: ${formatCurrency(params.netChange)}`,
++    params.scheduleImpactDays
++      ? `Potential Schedule Impact: ${params.scheduleImpactDays} day(s)`
++      : undefined,
++    "",
++    "BuildBid generated the following draft change order package for internal review:",
++    ...params.changeOrders.flatMap((co, index) => [
++      "",
++      `Change Order ${index + 1}: ${co.description}`,
++      formatChangeOrder(co),
++    ]),
++    "",
++    "Please review scope, pricing, and schedule impact before issuing externally.",
++  ].filter((line): line is string => Boolean(line));
++
++  return lines.join("\n");
++}
++
++function sumLineItems(items: LineItem[]): number {
++  return roundCurrency(items.reduce((total, item) => total + (item.totalCost || 0), 0));
++}
++
++function roundCurrency(value: number): number {
++  return Math.round(value * 100) / 100;
++}
++
++function formatCurrency(value: number): string {
++  const sign = value >= 0 ? "+" : "-";
++  return `${sign}$${Math.abs(roundCurrency(value)).toLocaleString()}`;
++}
+diff --git a/src/lib/email-draft-workflow.ts b/src/lib/email-draft-workflow.ts
+new file mode 100644
+index 0000000..d7dc971
+--- /dev/null
++++ b/src/lib/email-draft-workflow.ts
+@@ -0,0 +1,130 @@
++import type { EmailDraft } from "@/lib/outlook-integration";
++
++export type MailConnector = "gmail" | "outlook";
++export type DeliveryMode = "draft" | "send";
++
++export interface EmailDraftWorkflowInput {
++  connector: MailConnector;
++  to: string[];
++  cc?: string[];
++  bcc?: string[];
++  subject: string;
++  body: string;
++  bodyType?: EmailDraft["bodyType"];
++  requestedMode?: DeliveryMode;
++  allowAutoSend?: boolean;
++}
++
++export interface EmailDraftWorkflowResult {
++  connector: MailConnector;
++  requestedMode: DeliveryMode;
++  deliveryMode: DeliveryMode;
++  draftModeSafe: boolean;
++  warnings: string[];
++  draft: EmailDraft;
++  composeUrl: string;
++  actionLabel: string;
++}
++
++export function prepareEmailDraftWorkflow(
++  input: EmailDraftWorkflowInput,
++): EmailDraftWorkflowResult {
++  const to = normalizeRecipients(input.to);
++  const cc = normalizeRecipients(input.cc);
++  const bcc = normalizeRecipients(input.bcc);
++  const subject = String(input.subject || "").trim();
++  const body = String(input.body || "");
++
++  if (to.length === 0) {
++    throw new Error("At least one recipient is required.");
++  }
++
++  if (!subject) {
++    throw new Error("Subject is required.");
++  }
++
++  if (!body.trim()) {
++    throw new Error("Body is required.");
++  }
++
++  const requestedMode = input.requestedMode ?? "draft";
++  const warnings: string[] = [];
++
++  let deliveryMode: DeliveryMode = requestedMode;
++  if (requestedMode === "send" && input.allowAutoSend !== true) {
++    deliveryMode = "draft";
++    warnings.push(
++      "Auto-send was downgraded to draft mode because allowAutoSend was not explicitly enabled.",
++    );
++  }
++
++  if (input.connector === "gmail" && input.bodyType === "html") {
++    warnings.push("Gmail compose deeplink opens the body as plain text; HTML should be reviewed before sending.");
++  }
++
++  const draft: EmailDraft = {
++    to,
++    cc: cc.length ? cc : undefined,
++    bcc: bcc.length ? bcc : undefined,
++    subject,
++    body,
++    bodyType: input.bodyType ?? "text",
++  };
++
++  return {
++    connector: input.connector,
++    requestedMode,
++    deliveryMode,
++    draftModeSafe: deliveryMode === "draft",
++    warnings,
++    draft,
++    composeUrl:
++      input.connector === "gmail"
++        ? buildGmailComposeUrl(draft)
++        : buildOutlookComposeUrl(draft),
++    actionLabel:
++      input.connector === "gmail"
++        ? deliveryMode === "draft"
++          ? "Open Gmail draft"
++          : "Open Gmail compose"
++        : deliveryMode === "draft"
++          ? "Open Outlook draft"
++          : "Open Outlook compose",
++  };
++}
++
++export function buildGmailComposeUrl(draft: EmailDraft): string {
++  const params = new URLSearchParams({
++    view: "cm",
++    fs: "1",
++    tf: "1",
++    to: draft.to.join(","),
++    su: draft.subject,
++    body: draft.body,
++  });
++
++  if (draft.cc?.length) params.set("cc", draft.cc.join(","));
++  if (draft.bcc?.length) params.set("bcc", draft.bcc.join(","));
++
++  return `https://mail.google.com/mail/u/0/?${params.toString()}`;
++}
++
++export function buildOutlookComposeUrl(draft: EmailDraft): string {
++  const params = new URLSearchParams({
++    to: draft.to.join(","),
++    subject: draft.subject,
++    body: draft.body,
++  });
++
++  if (draft.cc?.length) params.set("cc", draft.cc.join(","));
++  if (draft.bcc?.length) params.set("bcc", draft.bcc.join(","));
++
++  return `https://outlook.office.com/mail/deeplink/compose?${params.toString()}`;
++}
++
++function normalizeRecipients(recipients?: string[]): string[] {
++  if (!Array.isArray(recipients)) return [];
++  return recipients
++    .map((value) => String(value || "").trim())
++    .filter(Boolean);
++}
+diff --git a/tests/api/change-orders-auth.test.ts b/tests/api/change-orders-auth.test.ts
+new file mode 100644
+index 0000000..daea712
+--- /dev/null
++++ b/tests/api/change-orders-auth.test.ts
+@@ -0,0 +1,90 @@
++import { beforeEach, describe, expect, it, vi } from "vitest";
++import { NextRequest } from "next/server";
++import type { LineItem } from "@/types/estimate";
++
++const mockGetUser = vi.fn();
++
++vi.mock("@/utils/supabase/server", () => ({
++  createClient: vi.fn(async () => ({
++    auth: { getUser: mockGetUser },
++  })),
++}));
++
++const originalLineItems: LineItem[] = [
++  {
++    id: "1",
++    category: "Concrete",
++    description: "Footings",
++    quantity: 10,
++    unit: "CY",
++    unitCost: 500,
++    totalCost: 5000,
++    confidence: 0.9,
++    source: "manual",
++  },
++];
++
++const revisedLineItems: LineItem[] = [
++  {
++    id: "1",
++    category: "Concrete",
++    description: "Footings",
++    quantity: 12,
++    unit: "CY",
++    unitCost: 500,
++    totalCost: 6000,
++    confidence: 0.9,
++    source: "manual",
++  },
++];
++
++describe("change order route", () => {
++  beforeEach(() => {
++    vi.clearAllMocks();
++    mockGetUser.mockResolvedValue({ data: { user: { id: "user-1", email: "user@example.com" } }, error: null });
++  });
++
++  it("POST /api/change-orders returns 401 when unauthenticated", async () => {
++    mockGetUser.mockResolvedValueOnce({ data: { user: null }, error: null });
++    const { POST } = await import("../../src/app/api/change-orders/route");
++
++    const req = new NextRequest("http://localhost:3000/api/change-orders", {
++      method: "POST",
++      headers: { "Content-Type": "application/json" },
++      body: JSON.stringify({
++        estimateId: "est-1",
++        projectName: "Test",
++        originalLineItems,
++        revisedLineItems,
++      }),
++    });
++
++    const res = await POST(req);
++    expect(res.status).toBe(401);
++  });
++
++  it("POST /api/change-orders returns workflow payload", async () => {
++    const { POST } = await import("../../src/app/api/change-orders/route");
++
++    const req = new NextRequest("http://localhost:3000/api/change-orders", {
++      method: "POST",
++      headers: { "Content-Type": "application/json" },
++      body: JSON.stringify({
++        estimateId: "est-1",
++        projectName: "Test Project",
++        originalLineItems,
++        revisedLineItems,
++        connector: "outlook",
++        recipientEmail: "owner@example.com",
++        requestedMode: "send",
++      }),
++    });
++
++    const res = await POST(req);
++    expect(res.status).toBe(200);
++    const payload = await res.json();
++    expect(payload.workflow.netChange).toBe(1000);
++    expect(payload.workflow.communication.deliveryMode).toBe("draft");
++    expect(payload.workflow.summary.modifications).toBe(1);
++  });
++});
+diff --git a/tests/api/communications-draft-auth.test.ts b/tests/api/communications-draft-auth.test.ts
+new file mode 100644
+index 0000000..8865208
+--- /dev/null
++++ b/tests/api/communications-draft-auth.test.ts
+@@ -0,0 +1,58 @@
++import { beforeEach, describe, expect, it, vi } from "vitest";
++import { NextRequest } from "next/server";
++
++const mockGetUser = vi.fn();
++
++vi.mock("@/utils/supabase/server", () => ({
++  createClient: vi.fn(async () => ({
++    auth: { getUser: mockGetUser },
++  })),
++}));
++
++describe("communications draft route", () => {
++  beforeEach(() => {
++    vi.clearAllMocks();
++    mockGetUser.mockResolvedValue({ data: { user: { id: "user-1", email: "user@example.com" } }, error: null });
++  });
++
++  it("POST /api/communications/draft returns 401 when unauthenticated", async () => {
++    mockGetUser.mockResolvedValueOnce({ data: { user: null }, error: null });
++    const { POST } = await import("../../src/app/api/communications/draft/route");
++
++    const req = new NextRequest("http://localhost:3000/api/communications/draft", {
++      method: "POST",
++      headers: { "Content-Type": "application/json" },
++      body: JSON.stringify({
++        connector: "gmail",
++        to: ["pm@example.com"],
++        subject: "Test",
++        body: "Hello",
++      }),
++    });
++
++    const res = await POST(req);
++    expect(res.status).toBe(401);
++  });
++
++  it("POST /api/communications/draft returns a safe draft workflow", async () => {
++    const { POST } = await import("../../src/app/api/communications/draft/route");
++
++    const req = new NextRequest("http://localhost:3000/api/communications/draft", {
++      method: "POST",
++      headers: { "Content-Type": "application/json" },
++      body: JSON.stringify({
++        connector: "gmail",
++        to: ["pm@example.com"],
++        subject: "Bid invite",
++        body: "Review first",
++        requestedMode: "send",
++      }),
++    });
++
++    const res = await POST(req);
++    expect(res.status).toBe(200);
++    const payload = await res.json();
++    expect(payload.workflow.deliveryMode).toBe("draft");
++    expect(payload.workflow.composeUrl).toContain("mail.google.com");
++  });
++});
+diff --git a/tests/change-order-workflow.test.ts b/tests/change-order-workflow.test.ts
+new file mode 100644
+index 0000000..dfc721e
+--- /dev/null
++++ b/tests/change-order-workflow.test.ts
+@@ -0,0 +1,91 @@
++import { describe, expect, it } from "vitest";
++import { createChangeOrderWorkflow } from "@/lib/change-order-workflow";
++import type { LineItem } from "@/types/estimate";
++
++const originalLineItems: LineItem[] = [
++  {
++    id: "1",
++    category: "Concrete",
++    description: "Footings",
++    quantity: 10,
++    unit: "CY",
++    unitCost: 500,
++    totalCost: 5000,
++    confidence: 0.9,
++    source: "manual",
++  },
++  {
++    id: "2",
++    category: "Concrete",
++    description: "Slab on grade",
++    quantity: 20,
++    unit: "CY",
++    unitCost: 450,
++    totalCost: 9000,
++    confidence: 0.9,
++    source: "manual",
++  },
++];
++
++const revisedLineItems: LineItem[] = [
++  {
++    id: "1",
++    category: "Concrete",
++    description: "Footings",
++    quantity: 12,
++    unit: "CY",
++    unitCost: 500,
++    totalCost: 6000,
++    confidence: 0.9,
++    source: "manual",
++  },
++  {
++    id: "3",
++    category: "Concrete",
++    description: "Equipment pad",
++    quantity: 4,
++    unit: "CY",
++    unitCost: 700,
++    totalCost: 2800,
++    confidence: 0.85,
++    source: "manual",
++  },
++];
++
++describe("change-order-workflow", () => {
++  it("builds a v1 workflow with summary counts and net change", () => {
++    const workflow = createChangeOrderWorkflow({
++      estimateId: "est-123",
++      projectName: "Riverside Apartments",
++      originalLineItems,
++      revisedLineItems,
++      requestedBy: "estimator@buildbid.app",
++    });
++
++    expect(workflow.version).toBe("v1");
++    expect(workflow.status).toBe("draft");
++    expect(workflow.summary.additions).toBe(1);
++    expect(workflow.summary.deletions).toBe(1);
++    expect(workflow.summary.modifications).toBe(1);
++    expect(workflow.netChange).toBeCloseTo(-5200, 2);
++    expect(workflow.reviewChecklist.length).toBeGreaterThanOrEqual(3);
++  });
++
++  it("creates an owner-facing draft communication in safe draft mode", () => {
++    const workflow = createChangeOrderWorkflow({
++      estimateId: "est-123",
++      projectName: "Riverside Apartments",
++      contractReference: "AIA-201",
++      originalLineItems,
++      revisedLineItems,
++      connector: "outlook",
++      recipientEmail: "owner@example.com",
++      requestedMode: "send",
++    });
++
++    expect(workflow.communication).toBeDefined();
++    expect(workflow.communication?.deliveryMode).toBe("draft");
++    expect(workflow.communication?.draft.subject).toContain("Riverside Apartments");
++    expect(workflow.communication?.draft.body).toContain("BuildBid generated the following draft change order package");
++  });
++});
+diff --git a/tests/email-draft-workflow.test.ts b/tests/email-draft-workflow.test.ts
+new file mode 100644
+index 0000000..cde180f
+--- /dev/null
++++ b/tests/email-draft-workflow.test.ts
+@@ -0,0 +1,65 @@
++import { describe, expect, it } from "vitest";
++import {
++  buildGmailComposeUrl,
++  buildOutlookComposeUrl,
++  prepareEmailDraftWorkflow,
++} from "@/lib/email-draft-workflow";
++
++describe("email-draft-workflow", () => {
++  it("defaults unsafe send requests back to draft mode", () => {
++    const workflow = prepareEmailDraftWorkflow({
++      connector: "gmail",
++      to: ["pm@example.com"],
++      subject: "Draft ITB",
++      body: "Please review.",
++      requestedMode: "send",
++    });
++
++    expect(workflow.deliveryMode).toBe("draft");
++    expect(workflow.draftModeSafe).toBe(true);
++    expect(workflow.warnings[0]).toContain("downgraded to draft mode");
++  });
++
++  it("keeps explicit auto-send enabled when requested", () => {
++    const workflow = prepareEmailDraftWorkflow({
++      connector: "outlook",
++      to: ["pm@example.com"],
++      subject: "Ready",
++      body: "Approved",
++      requestedMode: "send",
++      allowAutoSend: true,
++    });
++
++    expect(workflow.deliveryMode).toBe("send");
++    expect(workflow.draftModeSafe).toBe(false);
++  });
++
++  it("builds a gmail compose url with recipients and subject", () => {
++    const url = buildGmailComposeUrl({
++      to: ["one@example.com", "two@example.com"],
++      cc: ["cc@example.com"],
++      subject: "Bid Invite",
++      body: "Hello",
++      bodyType: "text",
++    });
++
++    expect(url).toContain("mail.google.com");
++    expect(url).toContain("one%40example.com%2Ctwo%40example.com");
++    expect(url).toContain("Bid+Invite");
++  });
++
++  it("builds an outlook compose url with recipients and subject", () => {
++    const url = buildOutlookComposeUrl({
++      to: ["one@example.com"],
++      bcc: ["audit@example.com"],
++      subject: "Change Order",
++      body: "Review package",
++      bodyType: "text",
++    });
++
++    expect(url).toContain("outlook.office.com/mail/deeplink/compose");
++    expect(url).toContain("one%40example.com");
++    expect(url).toContain("audit%40example.com");
++    expect(url).toContain("Change+Order");
++  });
++});
+-- 
+2.50.1 (Apple Git-155)
+

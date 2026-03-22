@@ -1,0 +1,34 @@
+{
+  "target_id": "karpathy-example",
+  "kind": "repo+website",
+  "priority": 80,
+  "status": "queued",
+  "requested_by": "michael",
+  "requested_at": "2026-03-10T00:00:00Z",
+  "goal": "Research repo and website, extract reusable patterns, and create execution backlog items.",
+  "concurrency_group": "gpu-autoresearch",
+  "max_parallel": 2,
+  "repo": {
+    "url": "https://github.com/owner/repo",
+    "branch": "main"
+  },
+  "website": {
+    "url": "https://example.com"
+  },
+  "scoring": {
+    "strategic_fit": 5,
+    "copy_value": 5,
+    "execution_readiness": 3,
+    "novelty": 4,
+    "risk": 2
+  },
+  "outputs": {
+    "report_path": "reports/autoresearch/karpathy-example.md",
+    "ledger_path": "autoresearch/ledger/experiments.jsonl",
+    "backlog_path": "BACKLOG_AUTO.md"
+  },
+  "notes": [
+    "Limit GPU-bound runs to 2 concurrent jobs.",
+    "Convert concrete findings into buildable backlog items."
+  ]
+}

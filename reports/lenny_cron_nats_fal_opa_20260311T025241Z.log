@@ -1,0 +1,113 @@
+# Lenny cron evidence 20260311T025241Z
+
+## NATS-001 checks
+Tue Mar 10 22:52:41 EDT 2026
+97118 nats-server -c /Users/mfethe/.nats/nats-jetstream.conf
+healthz:
+{"status":"ok"}
+varz summary:
+{
+  "version": "2.12.4",
+  "uptime": "3d13h30m35s",
+  "slow_consumers": 0,
+  "jetstream": {
+    "config": {
+      "max_memory": 256000000,
+      "max_storage": 1000000000,
+      "store_dir": "/Users/mfethe/.nats/jetstream-data/jetstream",
+      "sync_interval": 120000000000,
+      "compress_ok": true,
+      "strict": true
+    },
+    "stats": {
+      "memory": 0,
+      "storage": 46124,
+      "reserved_memory": 0,
+      "reserved_storage": 547356672,
+      "accounts": 1,
+      "ha_assets": 0,
+      "api": {
+        "level": 2,
+        "total": 739,
+        "errors": 59
+      }
+    },
+    "limits": {}
+  },
+  "connections": 0,
+  "api_total": null,
+  "api_errors": null
+}
+
+jsz summary:
+{
+  "memory": 0,
+  "storage": 46124,
+  "streams": 5,
+  "consumers": 5,
+  "messages": 137
+}
+
+STREAMS:
+
+CONSUMERS:
+
+## Probe publish
+22:52:42 Published 21 bytes to "agent.lenny.healthcheck"
+
+## FAL-001 checks
+falco not found
+ROOT_MISSING /Volumes/EDrive-1/Projects/agent-coordination
+ROOT_OK /Volumes/Edrive/Projects/agent-coordination
+ROOT_MISSING /home/michael-fethe/agent_coordination
+ROOT_MISSING /home/michael-fethe/.openclaw/workspace
+
+## OPA checks
+Version: 1.14.0
+Build Commit: 
+Build Timestamp: 
+Build Hostname: 
+Go Version: go1.26.0
+Platform: darwin/arm64
+Rego Version: v1
+WebAssembly: unavailable
+opa-policies/jetstream_authz_test.rego:176:
+data.jetstream.authz_test.test_deny_unknown_principal_sub: PASS (1.206917ms)
+opa-policies/jetstream_authz_test.rego:138:
+data.jetstream.authz_test.test_deny_anon_pub: PASS (1.371166ms)
+opa-policies/jetstream_authz_test.rego:147:
+data.jetstream.authz_test.test_deny_anon_purge: PASS (715.125µs)
+opa-policies/jetstream_authz_test.rego:32:
+data.jetstream.authz_test.test_winnie_pub_own_lane: PASS (1.336084ms)
+opa-policies/jetstream_authz_test.rego:156:
+data.jetstream.authz_test.test_deny_anon_delete: PASS (1.444416ms)
+opa-policies/jetstream_authz_test.rego:196:
+data.jetstream.authz_test.test_deny_non_admin_delete: PASS (1.449458ms)
+opa-policies/jetstream_authz_test.rego:101:
+data.jetstream.authz_test.test_admin_delete: PASS (248.417µs)
+opa-policies/jetstream_authz_test.rego:92:
+data.jetstream.authz_test.test_admin_purge: PASS (1.185083ms)
+opa-policies/jetstream_authz_test.rego:72:
+data.jetstream.authz_test.test_any_agent_sub_broadcast: PASS (1.703458ms)
+opa-policies/jetstream_authz_test.rego:41:
+data.jetstream.authz_test.test_rosie_pub_own_lane: PASS (580.958µs)
+opa-policies/jetstream_authz_test.rego:52:
+data.jetstream.authz_test.test_lenny_sub_any_agent_lane: PASS (618.667µs)
+opa-policies/jetstream_authz_test.rego:83:
+data.jetstream.authz_test.test_admin_pub: PASS (635.084µs)
+opa-policies/jetstream_authz_test.rego:127:
+data.jetstream.authz_test.test_deny_winnie_pub_to_rosie_lane: PASS (2.056833ms)
+opa-policies/jetstream_authz_test.rego:167:
+data.jetstream.authz_test.test_deny_unknown_principal_pub: PASS (272.75µs)
+opa-policies/jetstream_authz_test.rego:23:
+data.jetstream.authz_test.test_macklemore_pub_own_lane: PASS (625µs)
+opa-policies/jetstream_authz_test.rego:187:
+data.jetstream.authz_test.test_deny_non_admin_purge: PASS (318.167µs)
+opa-policies/jetstream_authz_test.rego:14:
+data.jetstream.authz_test.test_lenny_pub_own_lane: PASS (727.541µs)
+opa-policies/jetstream_authz_test.rego:61:
+data.jetstream.authz_test.test_rosie_sub_alignment_stream: PASS (410.333µs)
+opa-policies/jetstream_authz_test.rego:112:
+data.jetstream.authz_test.test_deny_cross_lane_pub: PASS (2.692375ms)
+--------------------------------------------------------------------------------
+PASS: 19/19

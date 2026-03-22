@@ -1,0 +1,46 @@
+version: '3.8'
+
+services:
+  api:
+    build: .
+    ports:
+      - "8000:8080"
+    environment:
+      - DATABASE_URL=postgresql+asyncpg://jiraflow:password@postgres:5432/jiraflow
+      - REDIS_URL=redis://redis:6379/0
+    env_file:
+      - .env
+    depends_on:
+      - postgres
+      - redis
+
+  worker:
+    build: .
+    command: arq jiraflow.worker.settings.WorkerSettings
+    environment:
+      - DATABASE_URL=postgresql+asyncpg://jiraflow:password@postgres:5432/jiraflow
+      - REDIS_URL=redis://redis:6379/0
+    env_file:
+      - .env
+    depends_on:
+      - postgres
+      - redis
+
+  postgres:
+    image: postgres:15-alpine
+    environment:
+      POSTGRES_USER: jiraflow
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: jiraflow
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+
+volumes:
+  postgres_data:

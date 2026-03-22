@@ -1,0 +1,76 @@
+[
+  {
+    "company": "Eficode",
+    "email": "info@eficode.com",
+    "title": "Contact",
+    "icp_fit": "HIGH",
+    "notes": "Atlassian Platinum Partner, Partner of the Year 2024-2025 (World Class Software Dev), Cloud+ITSM+AgileAtScale specialized. US office + strong DevOps/managed services. Jira-heavy client base.",
+    "source": "Deviniti Top Jira Consultants 2025 ranking",
+    "batch": "2026-03-18"
+  },
+  {
+    "company": "Forty8Fifty Labs",
+    "email": "info@forty8fiftylabs.com",
+    "title": "Contact",
+    "icp_fit": "HIGH",
+    "notes": "ITSM Specialized Atlassian Partner. US-based. Jira Service Management focus. Name appears on Atlassian official ITSM partner list.",
+    "source": "atlassian.com/partners/specialization/find-itsm-partner",
+    "batch": "2026-03-18"
+  },
+  {
+    "company": "Isos Technology",
+    "email": "info@isostech.com",
+    "title": "Contact",
+    "icp_fit": "HIGH",
+    "notes": "Atlassian Gold/Platinum partner, Agile-at-Scale specialized, US-based (already in suppression? check domain: isostech.com — confirmed in contacted list). SKIP.",
+    "source": "atlassian.com ITSM partner list",
+    "batch": "2026-03-18",
+    "skip": true,
+    "skip_reason": "domain isostech.com already contacted"
+  },
+  {
+    "company": "StrataCom",
+    "email": "info@stratacom.com",
+    "title": "Contact",
+    "icp_fit": "HIGH",
+    "notes": "ITSM Specialized Atlassian Partner. US-based Jira consulting firm. Appeared on official Atlassian ITSM partner list.",
+    "source": "atlassian.com/partners/specialization/find-itsm-partner",
+    "batch": "2026-03-18"
+  },
+  {
+    "company": "Blue Ridge Consultants",
+    "email": "info@blueridgeconsultants.com",
+    "title": "Contact",
+    "icp_fit": "MEDIUM",
+    "notes": "Atlassian Gold Solution Partner. Asheville, NC + Greenville, SC. Jira/Confluence/Bitbucket admin and support. Small-to-mid shop, very Jira-focused. ICP: high for pain signal (admin overhead).",
+    "source": "partnerdirectory.atlassian.com",
+    "batch": "2026-03-18"
+  },
+  {
+    "company": "Sngular US",
+    "email": "us@sngular.com",
+    "title": "Contact",
+    "icp_fit": "MEDIUM",
+    "notes": "Atlassian Gold Partner USA, Gold LATAM, Platinum Europe. ITSM + Cloud specialized. Agile/DevOps/ITSM focus. Good ICP fit for JiraFlow.",
+    "source": "partnerdirectory.atlassian.com",
+    "batch": "2026-03-18"
+  },
+  {
+    "company": "Veniture",
+    "email": "info@veniture.com",
+    "title": "Contact",
+    "icp_fit": "MEDIUM",
+    "notes": "Atlassian partner, Cloud + Agile-at-Scale specialized. Listed on official Atlassian specialization page.",
+    "source": "atlassian.com/partners/specialization/find-itsm-partner",
+    "batch": "2026-03-18"
+  },
+  {
+    "company": "Adaptovate",
+    "email": "info@adaptovate.com",
+    "title": "Contact",
+    "icp_fit": "HIGH",
+    "notes": "Agile-at-Scale Specialized Atlassian partner. Focus on enterprise agile transformation with Atlassian tools. High Jira usage.",
+    "source": "atlassian.com/partners/specialization/find-itsm-partner",
+    "batch": "2026-03-18"
+  }
+]

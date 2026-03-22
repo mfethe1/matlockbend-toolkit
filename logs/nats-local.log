@@ -1,0 +1,41 @@
+[95022] 2026/03/12 22:24:16.898664 [INF] Starting nats-server
+[95022] 2026/03/12 22:24:16.898771 [INF]   Version:  2.12.4
+[95022] 2026/03/12 22:24:16.898776 [INF]   Git:      [not set]
+[95022] 2026/03/12 22:24:16.898779 [INF]   Name:     NB3BPTRHQAZY3OP4J65LJ6V5WCRBVZKC5HTVVXJVFRLWB6V2EYMVER2Z
+[95022] 2026/03/12 22:24:16.898786 [INF]   Node:     KksNutGl
+[95022] 2026/03/12 22:24:16.898789 [INF]   ID:       NB3BPTRHQAZY3OP4J65LJ6V5WCRBVZKC5HTVVXJVFRLWB6V2EYMVER2Z
+[95022] 2026/03/12 22:24:16.898814 [INF] Using configuration file: ./scripts/nats.conf (sha256:c357d3985c7256d12e6cf94c6e53e77d0862e3403e6e47ba1e466f5538a3566b)
+[95022] 2026/03/12 22:24:16.900304 [INF] Starting http monitor on 0.0.0.0:8222
+[95022] 2026/03/12 22:24:16.901124 [INF] Starting JetStream
+[95022] 2026/03/12 22:24:16.901357 [INF]     _ ___ _____ ___ _____ ___ ___   _   __  __
+[95022] 2026/03/12 22:24:16.901361 [INF]  _ | | __|_   _/ __|_   _| _ \ __| /_\ |  \/  |
+[95022] 2026/03/12 22:24:16.901364 [INF] | || | _|  | | \__ \ | | |   / _| / _ \| |\/| |
+[95022] 2026/03/12 22:24:16.901366 [INF]  \__/|___| |_| |___/ |_| |_|_\___/_/ \_\_|  |_|
+[95022] 2026/03/12 22:24:16.901368 [INF] 
+[95022] 2026/03/12 22:24:16.901370 [INF]          https://docs.nats.io/jetstream
+[95022] 2026/03/12 22:24:16.901372 [INF] 
+[95022] 2026/03/12 22:24:16.901374 [INF] ---------------- JETSTREAM ----------------
+[95022] 2026/03/12 22:24:16.901377 [INF]   Strict:          true
+[95022] 2026/03/12 22:24:16.901397 [INF]   Max Memory:      953.67 MB
+[95022] 2026/03/12 22:24:16.901401 [INF]   Max Storage:     9.31 GB
+[95022] 2026/03/12 22:24:16.901403 [INF]   Store Directory: "/Users/mfethe/openclaw-shared/workspace/.runtime/nats-data/jetstream"
+[95022] 2026/03/12 22:24:16.901406 [INF]   API Level:       2
+[95022] 2026/03/12 22:24:16.901408 [INF] -------------------------------------------
+[95022] 2026/03/12 22:24:16.902933 [INF]   Starting restore for stream '$G > ALIGNMENT'
+[95022] 2026/03/12 22:24:16.902937 [INF]   Starting restore for stream '$G > AGENT_TASKS'
+[95022] 2026/03/12 22:24:16.902941 [INF]   Starting restore for stream '$G > AGENT_EVENTS'
+[95022] 2026/03/12 22:24:16.905544 [INF]   Restored 5 messages for stream '$G > AGENT_EVENTS' in 2ms
+[95022] 2026/03/12 22:24:16.905535 [INF]   Restored 3 messages for stream '$G > AGENT_TASKS' in 3ms
+[95022] 2026/03/12 22:24:16.905583 [INF]   Recovering 1 consumers for stream - '$G > AGENT_EVENTS'
+[95022] 2026/03/12 22:24:16.905636 [INF]   Recovering 1 consumers for stream - '$G > AGENT_TASKS'
+[95022] 2026/03/12 22:24:16.905641 [INF]   Restored 3 messages for stream '$G > ALIGNMENT' in 3ms
+[95022] 2026/03/12 22:24:16.905671 [INF]   Recovering 1 consumers for stream - '$G > ALIGNMENT'
+[95022] 2026/03/12 22:24:16.907331 [INF] Took 6.200584ms to start JetStream
+[95022] 2026/03/12 22:24:16.907634 [INF] Listening for client connections on 0.0.0.0:4222
+[95022] 2026/03/12 22:24:16.907823 [INF] Server is ready
+[95022] 2026/03/12 22:52:33.398978 [WRN] Invalid JetStream request '$G > $JS.API.STREAM.CREATE.AGENT_EVENTS': json: cannot unmarshal number 604800000000000000000000 into Go struct field StreamConfigRequest.StreamConfig.max_age of type time.Duration
+[95022] 2026/03/13 00:00:50.283199 [INF] Trapped "terminated" signal
+[95022] 2026/03/13 00:00:50.284078 [INF] Initiating Shutdown...
+[95022] 2026/03/13 00:00:50.284089 [INF] Initiating JetStream Shutdown...
+[95022] 2026/03/13 00:00:50.284313 [INF] JetStream Shutdown
+[95022] 2026/03/13 00:00:50.284571 [INF] Server Exiting..

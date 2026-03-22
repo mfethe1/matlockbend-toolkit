@@ -1,0 +1,55 @@
+# Lenny cron run 20260311T005235Z
+## NATS-001 checks
+-- healthz
+{"status":"ok"}
+-- varz snapshot
+{
+  "server_id": "NALYULKFD4QQWBP4HB76B5UCBUL7WJSHKPCQAEQUPYUCWVGNGYYQPWRI",
+  "version": "2.12.4",
+  "uptime": "3d11h30m29s",
+  "jetstream": {
+    "config": {
+      "max_memory": 256000000,
+      "max_storage": 1000000000,
+      "store_dir": "/Users/mfethe/.nats/jetstream-data/jetstream",
+      "sync_interval": 120000000000,
+      "compress_ok": true,
+      "strict": true
+    },
+    "stats": {
+      "memory": 0,
+      "storage": 45952,
+      "reserved_memory": 0,
+      "reserved_storage": 547356672,
+      "accounts": 1,
+      "ha_assets": 0,
+      "api": {
+        "level": 2,
+        "total": 711,
+        "errors": 59
+      }
+    },
+    "limits": {}
+  },
+  "slow_consumers": 0,
+  "mem": 23199744,
+  "cpu": 0.1,
+  "connections": 0,
+  "total_connections": 525
+}
+
+-- stream report
+stream_report_failed
+
+-- consumer report
+consumer_report_failed
+
+-- probe publish
+
+## FAL-001 checks
+falco-missing
+-- coord roots
+missing:/Volumes/EDrive-1/Projects/agent-coordination
+missing:/Volumes/Edrive/Projects/agent-coordination
+missing:/home/michael-fethe/agent_coordination
+missing:/home/michael-fethe/.openclaw/workspace

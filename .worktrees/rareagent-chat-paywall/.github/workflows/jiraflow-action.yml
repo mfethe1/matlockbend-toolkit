@@ -1,0 +1,250 @@
+name: JiraFlow CI/CD Integration
+
+on:
+  issues:
+    types: [opened, edited, labeled]
+  pull_request:
+    types: [opened, synchronize, closed]
+  workflow_dispatch:
+    inputs:
+      action:
+        description: 'Action to perform'
+        required: true
+        type: choice
+        options:
+          - triage_all
+          - sync_tickets
+          - generate_report
+      ticket_id:
+        description: 'Ticket ID (for single ticket actions)'
+        required: false
+        type: string
+
+env:
+  JIRAFLOW_API_URL: ${{ secrets.JIRAFLOW_API_URL }}
+  JIRAFLOW_API_KEY: ${{ secrets.JIRAFLOW_API_KEY }}
+
+jobs:
+  # ============================================================================
+  # Issue Triage - Triggered when new issues are created
+  # ============================================================================
+  triage-issue:
+    name: Triage New Issue
+    runs-on: ubuntu-latest
+    if: github.event_name == 'issues' && github.event.action == 'opened'
+    
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      
+      - name: Install JiraFlow CLI
+        run: pip install jiraflow-sdk
+      
+      - name: Triage Issue
+        id: triage
+        run: |
+          RESULT=$(curl -s -X POST \
+            -H "Authorization: Bearer $JIRAFLOW_API_KEY" \
+            -H "Content-Type: application/json" \
+            -d '{
+              "source": "github",
+              "issue_number": ${{ github.event.issue.number }},
+              "title": "${{ github.event.issue.title }}",
+              "body": "${{ github.event.issue.body }}"
+            }' \
+            "$JIRAFLOW_API_URL/api/v1/triage/github")
+          
+          echo "result=$RESULT" >> $GITHUB_OUTPUT
+          
+          SCORE=$(echo $RESULT | jq -r '.overall_score')
+          COMPLEXITY=$(echo $RESULT | jq -r '.complexity.level')
+          AUTOMATION_READY=$(echo $RESULT | jq -r '.automation_readiness.ready')
+          
+          echo "score=$SCORE" >> $GITHUB_OUTPUT
+          echo "complexity=$COMPLEXITY" >> $GITHUB_OUTPUT
+          echo "automation_ready=$AUTOMATION_READY" >> $GITHUB_OUTPUT
+      
+      - name: Add Labels
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const complexity = '${{ steps.triage.outputs.complexity }}';
+            const automationReady = '${{ steps.triage.outputs.automation_ready }}';
+            
+            const labels = [];
+            
+            // Add complexity label
+            if (complexity === 'low') labels.push('complexity:low');
+            else if (complexity === 'medium') labels.push('complexity:medium');
+            else if (complexity === 'high') labels.push('complexity:high');
+            
+            // Add automation label
+            if (automationReady === 'true') {
+              labels.push('automation:ready');
+            }
+            
+            if (labels.length > 0) {
+              await github.rest.issues.addLabels({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: context.issue.number,
+                labels: labels
+              });
+            }
+      
+      - name: Add Triage Comment
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const result = JSON.parse('${{ steps.triage.outputs.result }}');
+            
+            let body = `## 🤖 AI Triage Analysis\n\n`;
+            body += `**Score:** ${(result.overall_score * 100).toFixed(0)}%\n`;
+            body += `**Complexity:** ${result.complexity?.level || 'N/A'}\n`;
+            body += `**Automation Ready:** ${result.automation_readiness?.ready ? '✅ Yes' : '❌ No'}\n\n`;
+            
+            if (result.recommendations?.length > 0) {
+              body += `### Recommendations\n`;
+              result.recommendations.forEach(rec => {
+                body += `- ${rec}\n`;
+              });
+            }
+            
+            body += `\n---\n*Analyzed by [JiraFlow](https://jiraflow.dev)*`;
+            
+            await github.rest.issues.createComment({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+              body: body
+            });
+
+  # ============================================================================
+  # PR Analysis - Triggered when PRs are opened or updated
+  # ============================================================================
+  analyze-pr:
+    name: Analyze Pull Request
+    runs-on: ubuntu-latest
+    if: github.event_name == 'pull_request' && (github.event.action == 'opened' || github.event.action == 'synchronize')
+    
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      
+      - name: Get Changed Files
+        id: changed_files
+        run: |
+          FILES=$(git diff --name-only ${{ github.event.pull_request.base.sha }} ${{ github.event.pull_request.head.sha }} | tr '\n' ',')
+          echo "files=$FILES" >> $GITHUB_OUTPUT
+      
+      - name: Analyze with JiraFlow
+        id: analyze
+        run: |
+          RESULT=$(curl -s -X POST \
+            -H "Authorization: Bearer $JIRAFLOW_API_KEY" \
+            -H "Content-Type: application/json" \
+            -d '{
+              "pr_number": ${{ github.event.pull_request.number }},
+              "title": "${{ github.event.pull_request.title }}",
+              "body": "${{ github.event.pull_request.body }}",
+              "files_changed": "${{ steps.changed_files.outputs.files }}",
+              "base_branch": "${{ github.event.pull_request.base.ref }}",
+              "head_branch": "${{ github.event.pull_request.head.ref }}"
+            }' \
+            "$JIRAFLOW_API_URL/api/v1/analyze/pr")
+          
+          echo "result=$RESULT" >> $GITHUB_OUTPUT
+      
+      - name: Add Review Comment
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const result = JSON.parse('${{ steps.analyze.outputs.result }}');
+            
+            let body = `## 🔍 JiraFlow PR Analysis\n\n`;
+            body += `**Risk Level:** ${result.risk_level || 'N/A'}\n`;
+            body += `**Files Changed:** ${result.files_changed || 0}\n\n`;
+            
+            if (result.suggestions?.length > 0) {
+              body += `### Suggestions\n`;
+              result.suggestions.forEach(s => {
+                body += `- ${s}\n`;
+              });
+            }
+            
+            if (result.linked_tickets?.length > 0) {
+              body += `\n### Linked Tickets\n`;
+              result.linked_tickets.forEach(t => {
+                body += `- ${t}\n`;
+              });
+            }
+            
+            await github.rest.issues.createComment({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+              body: body
+            });
+
+  # ============================================================================
+  # PR Merged - Update ticket status
+  # ============================================================================
+  pr-merged:
+    name: Update Ticket on PR Merge
+    runs-on: ubuntu-latest
+    if: github.event_name == 'pull_request' && github.event.action == 'closed' && github.event.pull_request.merged
+    
+    steps:
+      - name: Update Linked Tickets
+        run: |
+          curl -s -X POST \
+            -H "Authorization: Bearer $JIRAFLOW_API_KEY" \
+            -H "Content-Type: application/json" \
+            -d '{
+              "pr_number": ${{ github.event.pull_request.number }},
+              "pr_url": "${{ github.event.pull_request.html_url }}",
+              "merged_by": "${{ github.event.pull_request.merged_by.login }}",
+              "merge_commit": "${{ github.event.pull_request.merge_commit_sha }}"
+            }' \
+            "$JIRAFLOW_API_URL/api/v1/webhooks/github/pr-merged"
+
+  # ============================================================================
+  # Manual Actions
+  # ============================================================================
+  manual-action:
+    name: Manual JiraFlow Action
+    runs-on: ubuntu-latest
+    if: github.event_name == 'workflow_dispatch'
+    
+    steps:
+      - name: Triage All Tickets
+        if: github.event.inputs.action == 'triage_all'
+        run: |
+          curl -s -X POST \
+            -H "Authorization: Bearer $JIRAFLOW_API_KEY" \
+            -H "Content-Type: application/json" \
+            -d '{"dry_run": false}' \
+            "$JIRAFLOW_API_URL/api/v1/batch/triage"
+      
+      - name: Sync Tickets
+        if: github.event.inputs.action == 'sync_tickets'
+        run: |
+          curl -s -X POST \
+            -H "Authorization: Bearer $JIRAFLOW_API_KEY" \
+            "$JIRAFLOW_API_URL/api/v1/sync/jira"
+      
+      - name: Generate Report
+        if: github.event.inputs.action == 'generate_report'
+        run: |
+          curl -s -X POST \
+            -H "Authorization: Bearer $JIRAFLOW_API_KEY" \
+            -H "Content-Type: application/json" \
+            -d '{"report_type": "triage_summary"}' \
+            "$JIRAFLOW_API_URL/api/v1/reports/generate"

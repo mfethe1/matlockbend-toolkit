@@ -1,0 +1,51 @@
+{
+  "panel_id": "buildbid-panel-v1",
+  "rotation_days": 21,
+  "difficulty_mode": "hard-to-please",
+  "friction_injection": {
+    "enabled": true,
+    "simulate": [
+      "unclear onboarding",
+      "skeptical budget scrutiny",
+      "time pressure",
+      "missing context",
+      "mobile interruption",
+      "trust deficit",
+      "integration anxiety",
+      "compliance pushback"
+    ]
+  },
+  "perspectives": [
+    {"id": "estimator-owner", "role": "Estimator/Owner", "weight": 1.0},
+    {"id": "project-manager", "role": "Project Manager", "weight": 0.9},
+    {"id": "small-gc-operator", "role": "Small GC Operator", "weight": 1.0},
+    {"id": "subcontractor-sales", "role": "Subcontractor Sales", "weight": 0.7},
+    {"id": "field-superintendent", "role": "Field Superintendent", "weight": 0.8},
+    {"id": "controller-finance", "role": "Controller / Finance", "weight": 0.9},
+    {"id": "operations-manager", "role": "Operations Manager", "weight": 0.8},
+    {"id": "precon-manager", "role": "Preconstruction Manager", "weight": 1.0},
+    {"id": "office-admin", "role": "Office Admin", "weight": 0.6},
+    {"id": "owner-client", "role": "Property Owner / Client", "weight": 0.6},
+    {"id": "new-user", "role": "First-time User", "weight": 0.8},
+    {"id": "power-user", "role": "Power User", "weight": 0.8},
+    {"id": "skeptical-buyer", "role": "Skeptical Buyer", "weight": 0.9},
+    {"id": "mobile-user", "role": "Mobile-first User", "weight": 0.7},
+    {"id": "compliance-risk", "role": "Compliance / Risk Reviewer", "weight": 0.7}
+  ],
+  "metrics": [
+    "task_success_rate",
+    "time_to_value",
+    "perceived_clarity",
+    "trust_confidence",
+    "utility_value",
+    "willingness_to_adopt",
+    "willingness_to_pay",
+    "friction_count",
+    "objection_severity",
+    "customer_satisfaction_score"
+  ],
+  "score_formula": {
+    "customer_satisfaction_score": "0.25*task_success_rate + 0.15*perceived_clarity + 0.15*trust_confidence + 0.20*utility_value + 0.15*willingness_to_adopt + 0.10*(10-friction_count)",
+    "all_metrics_scored_0_to_10": true
+  }
+}

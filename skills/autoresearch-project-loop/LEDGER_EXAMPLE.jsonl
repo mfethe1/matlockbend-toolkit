@@ -1,0 +1,2 @@
+{"timestamp":"2026-03-10T00:00:00Z","target_id":"karpathy-example","status":"queued","stage":"intake","owner":"winnie","summary":"Target added to queue","evidence":[],"backlog_items":[]}
+{"timestamp":"2026-03-10T00:10:00Z","target_id":"karpathy-example","status":"completed","stage":"synthesis","owner":"lenny","summary":"Research completed and 4 backlog items generated","evidence":["reports/autoresearch/karpathy-example.md"],"backlog_items":["AUTO-KARP-001","AUTO-KARP-002","AUTO-KARP-003","AUTO-KARP-004"]}

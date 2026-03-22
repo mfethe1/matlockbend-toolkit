@@ -1,0 +1,38 @@
+[
+  {
+    "company": "ANB Technologies",
+    "email": "info@anbtechnologies.com",
+    "title": "Contact",
+    "icp_fit": "HIGH",
+    "notes": "US-based (New York). Atlassian ITSM Specialized Partner since 2022. Enterprise Service Management focus: ITSM, ITAM, HRSM, DevOps. Dedicated Atlassian practice — assessments, roadmaps, implementation, cloud migration, training, governance. Deep Jira admin overhead per client = strong JiraFlow fit. Phone: 1-800-566-4989.",
+    "source": "atlassian.com ITSM specialization page + anbtechnologies.com",
+    "batch": "2026-03-20"
+  },
+  {
+    "company": "321 Gang",
+    "email": "info@321gang.com",
+    "title": "Contact",
+    "icp_fit": "HIGH",
+    "notes": "US-based (Scottsdale, AZ). Atlassian Agile at Scale Specialized Partner. Jira Align specialists with all team members SAFe SPC certified. Enterprise-scale Jira implementations for Fortune-level clients. High per-client admin setup overhead = strong JiraFlow automation value. Also offers IBM Engineering + GitLab integration services.",
+    "source": "atlassian.com Agile at Scale specialization page + 321gang.com",
+    "batch": "2026-03-20"
+  },
+  {
+    "company": "Highway Three",
+    "email": "atlassiansales@highwaythree.com",
+    "title": "Atlassian Sales",
+    "icp_fit": "HIGH",
+    "notes": "Canada-based (Victoria BC + Toronto + Vancouver). Atlassian Platinum Partner with ITSM + Cloud specializations. 20+ years IT consulting experience. Dedicated Atlassian practice: cloud migrations, ITSM implementations, license strategy. Managed services model = recurring Jira admin overhead across client portfolio = strong JiraFlow fit. Direct Atlassian sales email found.",
+    "source": "highwaythree.com + atlassian.com ITSM specialization page",
+    "batch": "2026-03-20"
+  },
+  {
+    "company": "Mumo Systems",
+    "email": "info@mumosystems.com",
+    "title": "Contact",
+    "icp_fit": "HIGH",
+    "notes": "Atlassian Platinum + Enterprise Solution Partner. Atlassian Partner of the Year recipient. AI-powered operations focus, ITSM consulting, managed services, custom app development on Atlassian Marketplace. Enterprise IT leaders client base = Jira admin volume at scale = JiraFlow automation multiplier. Strong alignment with JiraFlow's AI angle (they actively market AI-powered ops).",
+    "source": "partnerdirectory.atlassian.com/mumo-systems + mumosystems.com",
+    "batch": "2026-03-20"
+  }
+]

@@ -1,0 +1,35 @@
+{
+  "active_plan": null,
+  "completed_plan": "E:\\Projects\\jira_agent\\.sisyphus\\plans\\oauth-integrations.md",
+  "started_at": "2026-01-25T00:36:34.651Z",
+  "session_ids": [
+    "ses_4124b1158ffeIO2rF5qziSJnV7",
+    "ses_404bbbde5ffeDEr1PVGBoe9eYl"
+  ],
+  "plan_name": "oauth-integrations",
+  "automation_status": "CLOSED",
+  "closed_reason": "All automatable tasks complete. Remaining tasks are USER ACTION requiring human intervention.",
+  "automation_completed_at": "2026-01-24T20:54:00.000Z",
+  "final_verification_at": "2026-01-24T21:45:00.000Z",
+  "terminal_reason": "All automatable tasks complete. Remaining 4 tasks are USER ACTION requiring manual intervention.",
+  "remaining_user_actions": [
+    "1.3. Create GitHub App in developer console (USER ACTION - requires github.com login)",
+    "1.4. Configure GitHub environment variables (USER ACTION - requires user credentials)",
+    "2.1. Set up ngrok tunnel (USER ACTION - requires tool installation)",
+    "2.2. Update GitHub App with ngrok URL (USER ACTION - requires github.com login)"
+  ],
+  "verification_results": {
+    "backend_imports": "OK",
+    "jira_create_issue_method": "OK",
+    "github_client": "OK",
+    "lsp_diagnostics": "No errors",
+    "documentation_files": 7,
+    "e2e_test_files": 6
+  },
+  "task_summary": {
+    "total": 31,
+    "implementation_complete": 27,
+    "user_action_blocked": 4
+  },
+  "notes": "TERMINAL STATE: All 27 implementation tasks complete. 4 USER ACTION tasks cannot be automated - they are explicitly marked in the plan as requiring manual intervention. No further automation possible."
+}
