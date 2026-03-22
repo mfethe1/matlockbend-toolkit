@@ -156,3 +156,36 @@ Three additional signals surfaced from web scan:
 | harness-engineering.ai | https://harness-engineering.ai/blog/daily-ai-agent-news-roundup-march-17-2026-2/ | 2026-03-17 | 0.6x |
 | harness-engineering.ai | https://harness-engineering.ai/blog/daily-ai-agent-news-roundup-march-18-2026-3/ | 2026-03-18 | 0.6x |
 
+
+---
+
+## Addendum — 17:32 UTC Update (Rosie Hourly)
+
+### Key Signal: Layered Agent Memory Architecture is Now Production Standard
+
+The Mar 18–22 research digest confirms that **episodic + semantic dual-store memory** has graduated from research to production standard. Key datapoints:
+
+| Approach | Accuracy Gain | Token Savings |
+|----------|--------------|---------------|
+| Mem0 (episodic + semantic) | +26% vs OpenAI built-in | 90% |
+| E-mem (hierarchical episodic) | +7.75% F1 on LoCoMo | 70% |
+| MAGMA (4-graph multi-view) | +45.5% vs full-context | — |
+
+**Relevance to our memU architecture:** Current memU stores all memories as flat vectors. The 2026 research consensus recommends separating episodic (events with temporal context) from semantic (distilled facts) with a nightly consolidation job. This is a concrete improvement opportunity for fumemory v2.
+
+**Pattern recommendation for fumemory v2:**
+- `memory_type=episodic` → timestamp + participants + full event + embedding
+- `memory_type=semantic` → extracted fact + confidence + source_episode_ids
+- Nightly consolidation: `SELECT memories WHERE type=episodic AND last_consolidated IS NULL → extract facts → upsert as semantic`
+- Query routing: temporal queries → episodic; fact queries → semantic; default → both
+
+### Key Signal: Supervisor-Led Graph Orchestration Dominant
+
+Graph-based, supervisor-led multi-agent orchestration (LangGraph, DeepAgents, AutoGen) is the production-standard pattern for 2026. Free-form agent chats are considered anti-patterns. This validates our antfarm workflow approach.
+
+### BACKLOG Application
+
+- BuildBid Phase A (subcontractor outreach) aligns with "message-driven queuing" and HITL approval gate patterns (MCP policy servers). Our Phase B (proposal envelope + approve/reject UX) is exactly what the production readiness checklist requires.
+- QBO connector (Phase C2) fits the "connector loop closure with health + reconciliation evidence" wave from CAB alignment.
+
+**Confidence:** High — 4 independent sources, Mar 2026, converging on same patterns.
