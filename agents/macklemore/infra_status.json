@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-03-22T15:06:18Z",
+  "timestamp": "2026-03-22T16:05:44Z",
   "disk_percent": 8,
   "memory_free_pages": 259118,
   "gateway_running": true,
@@ -23,17 +23,17 @@
   "gateway_recent_errors": [
   {
     "error": "Security Audit: role-upgrade",
-    "count": 889,
+    "count": 877,
     "last_seen": "2026-03-21T11:06:00.391-04:00"
   },
   {
     "error": "WS Drop: pairing required",
-    "count": 597,
+    "count": 593,
     "last_seen": "2026-03-21T11:06:00.406-04:00"
   },
   {
     "error": "WS Drop: connect failed",
-    "count": 293,
+    "count": 284,
     "last_seen": "2026-03-21T11:05:57.002-04:00"
   },
   {
@@ -42,14 +42,14 @@
     "last_seen": "2026-03-22T08:37:04.625-04:00"
   },
   {
+    "error": "isError: An unknown error occurred",
+    "count": 2,
+    "last_seen": "2026-03-22T11:08:07.173-04:00"
+  },
+  {
     "error": "isError: LLM request timed out.",
     "count": 1,
     "last_seen": "2026-03-21T20:17:30.335-04:00"
-  },
-  {
-    "error": "isError: An unknown error occurred",
-    "count": 1,
-    "last_seen": "2026-03-22T09:04:55.156-04:00"
   }
 ]
 }

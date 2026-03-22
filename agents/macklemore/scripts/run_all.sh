@@ -34,7 +34,15 @@ else
   elif docker compose version &> /dev/null; then
     (cd /Users/mfethe/openclaw-shared/workspace/fumemory && docker compose up -d || echo "Docker compose failed")
   else
-    echo -e "${RED}docker compose not found, please start manually.${NC}"
+    echo -e "${YELLOW}Docker not found, attempting native uvicorn start...${NC}"
+    (cd /Users/mfethe/openclaw-shared/workspace/fumemory && source venv/bin/activate && export DATABASE_URL="postgresql://memu:memu@localhost:5432/memu" && nohup uvicorn memu.api:app --host 0.0.0.0 --port 8000 > /tmp/memu_native.log 2>&1 &)
+    sleep 3
+    LOCAL_MEMU_RETRY=$(curl -s --max-time 5 http://localhost:8000/health || echo "FAILED")
+    if echo "$LOCAL_MEMU_RETRY" | grep -q '"status"'; then
+      echo -e "${GREEN}SUCCESS: Native fumemory API started.${NC}"
+    else
+      echo -e "${RED}FAILED: Native uvicorn start failed.${NC}"
+    fi
   fi
 fi
 
@@ -157,5 +165,5 @@ for (const agent in agents) {
 "
 bash /Users/mfethe/.openclaw/workspace/agents/macklemore/scripts/generate_status_json.sh
 
-${YELLOW}[11] Running Gateway Log Rotation...${NC}
+echo -e "${YELLOW}[11] Running Gateway Log Rotation...${NC}"
 /Users/mfethe/openclaw-shared/workspace/agents/macklemore/scripts/rotate_logs.sh
