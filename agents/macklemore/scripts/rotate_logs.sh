@@ -9,8 +9,8 @@ if [ -f "$LOG_DIR/gateway.err.log" ]; then
   FILE_SIZE=$(stat -f%z "$LOG_DIR/gateway.err.log" 2>/dev/null || stat -c%s "$LOG_DIR/gateway.err.log")
   if [ "$FILE_SIZE" -gt "$MAX_SIZE" ]; then
     echo "[Macklemore] Rotating gateway.err.log (Size: ${FILE_SIZE} bytes)"
-    mv "$LOG_DIR/gateway.err.log" "$LOG_DIR/gateway.err.log.1"
-    touch "$LOG_DIR/gateway.err.log"
+    cp "$LOG_DIR/gateway.err.log" "$LOG_DIR/gateway.err.log.1"
+    > "$LOG_DIR/gateway.err.log"
     # Keeping only 1 backup
     if [ -f "$LOG_DIR/gateway.err.log.2" ]; then
       rm "$LOG_DIR/gateway.err.log.2"
@@ -24,7 +24,7 @@ if [ -f "$LOG_DIR/gateway.out.log" ]; then
   FILE_SIZE=$(stat -f%z "$LOG_DIR/gateway.out.log" 2>/dev/null || stat -c%s "$LOG_DIR/gateway.out.log")
   if [ "$FILE_SIZE" -gt "$MAX_SIZE" ]; then
     echo "[Macklemore] Rotating gateway.out.log (Size: ${FILE_SIZE} bytes)"
-    mv "$LOG_DIR/gateway.out.log" "$LOG_DIR/gateway.out.log.1"
-    touch "$LOG_DIR/gateway.out.log"
+    cp "$LOG_DIR/gateway.out.log" "$LOG_DIR/gateway.out.log.1"
+    > "$LOG_DIR/gateway.out.log"
   fi
 fi
