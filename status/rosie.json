@@ -1,16 +1,22 @@
 {
   "lane": "rosie",
-  "status": "completed",
-  "lastUpdated": "2026-03-03T11:35:00-05:00",
-  "currentTask": "memU Adapters",
-  "description": "Implement adapters for LangGraph, CrewAI, PydanticAI.",
+  "status": "active",
+  "lastUpdated": "2026-03-22T02:56:00Z",
+  "currentTask": "Hourly self-improvement: memU health + research pulse",
+  "description": "memU production healthy (7628 memories). Local fumemory DOWN. IssueFlow outreach pipeline idle — no active prospect queue. Running research pulse.",
   "deliverables": [
-    "memu/adapters/langgraph.py",
-    "memu/adapters/crewai.py",
-    "memu/adapters/pydantic_ai.py",
-    "memu/adapters/__init__.py"
+    "reports/buildbid-competitive-matrix-c5.md ✅ (done 2026-03-21)"
   ],
-  "host": "Harrison’s Mac mini (macOS)",
-  "pulse_slot": ":30",
-  "memu_gate_required": true
+  "blockers": [
+    "Local fumemory Docker stack down — production fallback active",
+    "IssueFlow outreach pipeline idle — no active queue, needs Michael approval for new prospect list",
+    "Reply rate 0.00% after 188 sends — template/targeting reassessment needed"
+  ],
+  "alerts": [
+    "PIPELINE IDLE: IssueFlow outreach has no queue — last send was 2026-03-17",
+    "LOCAL FUMEMORY DOWN: Docker stack not running on localhost:8000"
+  ],
+  "host": "Mac mini (macOS)",
+  "pulse_slot": ":56",
+  "edrive_status": "unavailable — degraded mode"
 }
