@@ -1,17 +1,17 @@
 [
   {
     "error": "Security Audit: role-upgrade",
-    "count": 988,
+    "count": 975,
     "last_seen": "2026-03-21T11:06:00.391-04:00"
   },
   {
     "error": "WS Drop: pairing required",
-    "count": 654,
+    "count": 646,
     "last_seen": "2026-03-21T11:06:00.406-04:00"
   },
   {
     "error": "WS Drop: connect failed",
-    "count": 335,
+    "count": 330,
     "last_seen": "2026-03-21T11:05:57.002-04:00"
   },
   {
