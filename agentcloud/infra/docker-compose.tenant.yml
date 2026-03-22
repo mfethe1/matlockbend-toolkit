@@ -1,0 +1,207 @@
+# AgentCloud — Tenant Docker Compose Template
+# One isolated OpenClaw instance per tenant.
+# Variables interpolated by provision.sh at runtime.
+#
+# Required env vars (passed via .env or --env-file):
+#   TENANT_NAME       — slug (e.g. "acme-corp")
+#   TENANT_CHANNEL    — telegram | discord | slack | teams
+#   TENANT_PLAN       — starter | pro | enterprise
+#   TENANT_BOT_TOKEN  — channel bot token (Telegram or Discord)
+#   TENANT_API_KEY    — internal API key for the tenant
+#   OPENCLAW_VERSION  — docker image tag (default: latest)
+#   MEMU_API_KEY      — per-tenant memU key
+#   ANTHROPIC_API_KEY — only for pro/enterprise tiers
+#   OPENAI_API_KEY    — only for pro/enterprise tiers
+#   GOOGLE_API_KEY    — only for pro/enterprise tiers
+
+version: "3.9"
+
+x-tenant-labels: &tenant-labels
+  com.agentcloud.tenant: "${TENANT_NAME}"
+  com.agentcloud.channel: "${TENANT_CHANNEL}"
+  com.agentcloud.plan: "${TENANT_PLAN}"
+
+networks:
+  tenant_${TENANT_NAME}_net:
+    driver: bridge
+    internal: false
+    labels:
+      <<: *tenant-labels
+
+volumes:
+  tenant_${TENANT_NAME}_memory:
+    driver: local
+    labels:
+      <<: *tenant-labels
+  tenant_${TENANT_NAME}_logs:
+    driver: local
+    labels:
+      <<: *tenant-labels
+  tenant_${TENANT_NAME}_config:
+    driver: local
+    labels:
+      <<: *tenant-labels
+  tenant_${TENANT_NAME}_memu:
+    driver: local
+    labels:
+      <<: *tenant-labels
+
+services:
+
+  # ─── Core Agent (OpenClaw / NemoClaw) ────────────────────────────────────────
+  agent:
+    image: protelynx/openclaw:${OPENCLAW_VERSION:-latest}
+    container_name: tenant_${TENANT_NAME}_agent
+    restart: unless-stopped
+    networks:
+      - tenant_${TENANT_NAME}_net
+    volumes:
+      - tenant_${TENANT_NAME}_memory:/app/memory
+      - tenant_${TENANT_NAME}_config:/app/config
+      - tenant_${TENANT_NAME}_logs:/app/logs
+    environment:
+      # Identity
+      TENANT_NAME: "${TENANT_NAME}"
+      TENANT_PLAN: "${TENANT_PLAN}"
+      OPENCLAW_CHANNEL: "${TENANT_CHANNEL}"
+
+      # Channel auth
+      TELEGRAM_BOT_TOKEN: "${TENANT_BOT_TOKEN}"
+      DISCORD_BOT_TOKEN: "${TENANT_BOT_TOKEN}"
+
+      # Model keys — starter gets nemotron only, pro/enterprise get cloud routing
+      ANTHROPIC_API_KEY: "${ANTHROPIC_API_KEY:-}"
+      OPENAI_API_KEY: "${OPENAI_API_KEY:-}"
+      GOOGLE_API_KEY: "${GOOGLE_API_KEY:-}"
+
+      # Memory
+      MEMU_API_KEY: "${MEMU_API_KEY}"
+      MEMU_BASE_URL: "http://memu:8000"
+
+      # Observability
+      PROMETHEUS_PUSHGATEWAY_URL: "http://pushgateway:9091"
+      OTEL_EXPORTER_OTLP_ENDPOINT: "http://otel-collector:4318"
+      LOG_LEVEL: "INFO"
+      TENANT_LABEL: "${TENANT_NAME}"
+
+      # Plan-specific feature flags
+      PLAN_MEMORY_DAYS: "${PLAN_MEMORY_DAYS:-14}"
+      PLAN_MAX_USERS: "${PLAN_MAX_USERS:-5}"
+      PLAN_MAX_AGENTS: "${PLAN_MAX_AGENTS:-1}"
+      PLAN_CLOUD_MODELS: "${PLAN_CLOUD_MODELS:-false}"
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 15s
+    deploy:
+      resources:
+        limits:
+          cpus: "${CPU_LIMIT:-1.0}"
+          memory: "${MEM_LIMIT:-1G}"
+        reservations:
+          cpus: "0.25"
+          memory: "256M"
+    labels:
+      <<: *tenant-labels
+      traefik.enable: "true"
+      traefik.http.routers.${TENANT_NAME}.rule: "Host(`${TENANT_NAME}.agentcloud.ai`)"
+      traefik.http.routers.${TENANT_NAME}.tls.certresolver: "letsencrypt"
+
+  # ─── Per-Tenant memU (semantic memory) ───────────────────────────────────────
+  memu:
+    image: protelynx/memu:${MEMU_VERSION:-latest}
+    container_name: tenant_${TENANT_NAME}_memu
+    restart: unless-stopped
+    networks:
+      - tenant_${TENANT_NAME}_net
+    volumes:
+      - tenant_${TENANT_NAME}_memu:/data
+    environment:
+      MEMU_API_KEY: "${MEMU_API_KEY}"
+      STORAGE_PATH: "/data"
+      MAX_MEMORY_DAYS: "${PLAN_MEMORY_DAYS:-14}"
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    deploy:
+      resources:
+        limits:
+          cpus: "0.5"
+          memory: "512M"
+    labels:
+      <<: *tenant-labels
+
+  # ─── Local Ollama (NemoClaw — starter/secure tier only) ──────────────────────
+  ollama:
+    image: ollama/ollama:latest
+    container_name: tenant_${TENANT_NAME}_ollama
+    restart: unless-stopped
+    profiles:
+      - starter
+      - secure
+    networks:
+      - tenant_${TENANT_NAME}_net
+    volumes:
+      - tenant_${TENANT_NAME}_memory:/root/.ollama
+    environment:
+      OLLAMA_HOST: "0.0.0.0"
+    deploy:
+      resources:
+        limits:
+          cpus: "${OLLAMA_CPU_LIMIT:-2.0}"
+          memory: "${OLLAMA_MEM_LIMIT:-6G}"
+    labels:
+      <<: *tenant-labels
+
+  # ─── Prometheus Pushgateway (per-tenant metrics push) ────────────────────────
+  pushgateway:
+    image: prom/pushgateway:latest
+    container_name: tenant_${TENANT_NAME}_pushgateway
+    restart: unless-stopped
+    networks:
+      - tenant_${TENANT_NAME}_net
+    command:
+      - "--web.enable-admin-api"
+      - "--push.disable-consistency-check"
+    ports:
+      - "${PUSHGATEWAY_PORT:-0}:9091"  # 0 = random port (scraped internally)
+    labels:
+      <<: *tenant-labels
+      prometheus.tenant: "${TENANT_NAME}"
+      prometheus.scrape: "true"
+    deploy:
+      resources:
+        limits:
+          cpus: "0.1"
+          memory: "64M"
+
+  # ─── Backup sidecar ──────────────────────────────────────────────────────────
+  backup:
+    image: protelynx/tenant-backup:latest
+    container_name: tenant_${TENANT_NAME}_backup
+    restart: unless-stopped
+    networks:
+      - tenant_${TENANT_NAME}_net
+    volumes:
+      - tenant_${TENANT_NAME}_memory:/backup/memory:ro
+      - tenant_${TENANT_NAME}_memu:/backup/memu:ro
+      - tenant_${TENANT_NAME}_config:/backup/config:ro
+    environment:
+      TENANT_NAME: "${TENANT_NAME}"
+      BACKUP_BUCKET: "${BACKUP_S3_BUCKET:-agentcloud-backups}"
+      BACKUP_SCHEDULE: "0 2 * * *"  # 2 AM daily
+      BACKUP_RETENTION_DAYS: "30"
+      AWS_ACCESS_KEY_ID: "${BACKUP_AWS_KEY:-}"
+      AWS_SECRET_ACCESS_KEY: "${BACKUP_AWS_SECRET:-}"
+      ENCRYPT_PASSPHRASE: "${BACKUP_ENCRYPT_PASSPHRASE}"
+    labels:
+      <<: *tenant-labels
+    deploy:
+      resources:
+        limits:
+          cpus: "0.1"
+          memory: "128M"
