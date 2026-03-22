@@ -139,6 +139,17 @@ fi
 echo -e "\n${YELLOW}[9] Checking Top CPU and Memory Hogs...${NC}"
 ps -arcwwwxo "command %cpu %mem" | head -n 6
 
+echo -e "\n${YELLOW}[9.5] Checking for Gateway CPU Spin...${NC}"
+GATEWAY_CPU=$(ps -arcwwwxo "command %cpu" | grep -i "openclaw-gateway" | head -n 1 | awk '{print $2}' | cut -d. -f1 || echo "0")
+if [ "$GATEWAY_CPU" -gt 85 ]; then
+  echo -e "${RED}WARNING: Gateway CPU is at ${GATEWAY_CPU}%. This indicates a spin loop. Restarting...${NC}"
+  openclaw gateway restart || echo "Failed to restart gateway"
+  echo -e "${GREEN}Gateway restarted to clear CPU spin.${NC}"
+  sleep 5
+else
+  echo -e "${GREEN}Gateway CPU is nominal (${GATEWAY_CPU}%).${NC}"
+fi
+
 echo -e "\n${YELLOW}[10] Checking Agent Heartbeat Freshness...${NC}"
 python3 /Users/mfethe/openclaw-shared/workspace/agents/macklemore/scripts/normalize_shared_state.py > /dev/null 2>&1
 node -e "
