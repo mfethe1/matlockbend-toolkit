@@ -37,7 +37,7 @@
 - [ ] C2: QuickBooks invoice + bill sync and outbound invoice send path
 - [ ] C3: Pricing mode engine (per man-hour / per square-foot)
 - [ ] C4: Sequential dependency job graph (predecessor/successor)
-- [ ] C5: Competitive matrix vs SynkedUp / SimplyWise / JobTread
+- [x] C5: Competitive matrix vs SynkedUp / SimplyWise / JobTread — ✅ Done 2026-03-21 by Rosie → reports/buildbid-competitive-matrix-c5.md
 
 ### Subagent Dispatch Plan
 - **DEV-1 (feature-dev-developer):** Phase A wiring + server persistence
@@ -261,6 +261,47 @@
   - Owner: Lenny
   - Next Action: Emit completion metadata before announce via durable store, then fan out to announce path and external hooks.
   - Success criteria: dropped-announcement count reaches 0 in canary; completion rows are queryable even when announce fails.
+## 🔒 SECURITY & SYSTEM IMPROVEMENTS (Added 2026-03-22)
+
+### SEC-002: MCP Gate + Safety Drift Hardening
+**Status:** IN PROGRESS (Mack)
+**Priority:** P0
+**Source:** AgenticEdge Weekly Digest 2026-03-22
+- [x] Audit all MCP servers in OpenClaw gateway → CLEAN (zero MCP servers)
+- [x] Audit Claude Code marketplace MCP plugins → 10 plugins installed, NONE active in projects
+- [x] Add MCP allowlist gate to `pre-tool-gate.sh` → DONE
+- [x] Add `.env` to protected paths in `pre-tool-gate.sh` → DONE
+- [ ] Review `skipDangerousModePermissionPrompt: true` — consider reverting (P2)
+- [ ] Validate hooks survive adversarial prompt framing (pen-test with Lenny)
+- Full audit: `memory/security-audit-S2-mcp-2026-03-22.md`
+
+### SYS-001: ACS Cache Coherence — MESI Invalidation for Agent Shared State
+**Status:** BACKLOG
+**Priority:** P1
+**Owner:** Macklemore (impl) + Lenny (QA)
+**Estimated savings:** 70-95% token reduction on shared-state heartbeat reads (~672K tokens/day)
+**Spec:** `memory/acs-cache-coherence-spec-2026-03-22.md`
+- [ ] Phase 1: `scripts/cache-coherence.py` + NATS invalidation publish (2h)
+- [ ] Phase 2: Wire into heartbeat + all BACKLOG/shared-state writes (1h)
+- [ ] Phase 3: Metrics logging + 24h verification (30min)
+
+### SYS-002: SKILLBANK Quality Gating (D-Mem Pattern)
+**Status:** BACKLOG
+**Priority:** P2
+**Owner:** Lenny
+**Source:** AgenticEdge Deep Dive — D-Mem dual-process quality gating
+- [ ] Spec a quality gate for SKILLBANK.md writes: score > threshold before entry persists
+- [ ] Apply same gate to FAILURES.md anti-pattern entries
+- Prevents noise accumulation in shared memory files
+
+### SYS-003: SLEA-RL Step Retrieval for memU
+**Status:** BACKLOG
+**Priority:** P2
+**Owner:** Lenny/Rosie
+**Source:** AgenticEdge Tip 3
+- [ ] Modify heartbeat memU queries to use current observation context (not just episode start)
+- [ ] Benchmark recall quality vs current approach
+
 ## MARKETING RESTRICTIONS (Added 2026-03-06)
 - **STOPPED**: All outreach and social posting for Jiraflow and Content Flow.
 - **NEW DIRECTIVE**: We are now pushing issuesflow.ai. Do not post or market anything we do not have an actively working build for.
