@@ -28,7 +28,12 @@ LOCAL_MEMU=$(curl -s --max-time 5 http://localhost:8000/health || echo "FAILED")
 if echo "$LOCAL_MEMU" | grep -q '"status"'; then
   echo -e "${GREEN}SUCCESS (Local fumemory):${NC} $LOCAL_MEMU"
 else
-  echo -e "${RED}FAILED or unexpected response on http://localhost:8000/health:${NC} $LOCAL_MEMU"
+  echo -e "${RED}FAILED or unexpected response on http://localhost:8000/health. Attempting to start Docker stack...${NC}"
+  if command -v docker-compose &> /dev/null; then
+    (cd /Users/mfethe/openclaw-shared/workspace/fumemory && docker-compose up -d || echo "Docker compose failed")
+  else
+    echo -e "${RED}docker-compose not found, please start manually.${NC}"
+  fi
 fi
 
 
