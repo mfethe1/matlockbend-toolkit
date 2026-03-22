@@ -1,0 +1,1545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AgentCloud — AI Agents in Your Team's Chat</title>
+  <meta name="description" content="Deploy a fully managed, memory-enabled AI agent into your team's Telegram, Discord, Slack, or Teams — purpose-built for your industry. No setup. No DevOps. Works tomorrow." />
+  <meta property="og:title" content="AgentCloud — AI Agents in Your Team's Chat" />
+  <meta property="og:description" content="Deploy a fully managed, memory-enabled AI agent into your team's existing chat. Purpose-built for construction, legal, finance, real estate, and marketing teams." />
+  <meta property="og:type" content="website" />
+  <style>
+    /* ─── Reset & Base ─── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg-primary: #080d14;
+      --bg-surface: #0d1520;
+      --bg-card: #111b2a;
+      --bg-card-hover: #162235;
+      --accent: #1a7fe8;
+      --accent-bright: #2e9aff;
+      --accent-glow: rgba(26,127,232,0.18);
+      --accent-border: rgba(46,154,255,0.25);
+      --text-primary: #f0f4f8;
+      --text-secondary: #8ea4bc;
+      --text-muted: #4d6277;
+      --border: rgba(255,255,255,0.07);
+      --border-strong: rgba(255,255,255,0.12);
+      --success: #22c55e;
+      --warning: #f59e0b;
+      --radius: 12px;
+      --radius-lg: 20px;
+      --shadow-card: 0 4px 24px rgba(0,0,0,0.4);
+      --shadow-glow: 0 0 40px rgba(26,127,232,0.15);
+      --font: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font);
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ─── Typography ─── */
+    h1, h2, h3, h4 { line-height: 1.2; font-weight: 700; letter-spacing: -0.02em; }
+    h1 { font-size: clamp(2.4rem, 6vw, 4.2rem); }
+    h2 { font-size: clamp(1.8rem, 4vw, 2.8rem); }
+    h3 { font-size: 1.25rem; }
+    p { color: var(--text-secondary); }
+    a { color: var(--accent-bright); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* ─── Layout ─── */
+    .container { max-width: 1140px; margin: 0 auto; padding: 0 24px; }
+    .section { padding: 96px 0; }
+    .section-sm { padding: 64px 0; }
+
+    /* ─── Gradient Text ─── */
+    .grad {
+      background: linear-gradient(135deg, #2e9aff 0%, #7c5ef8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* ─── Buttons ─── */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 28px;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      border: none;
+      text-decoration: none;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      box-shadow: 0 4px 20px rgba(26,127,232,0.4);
+    }
+    .btn-primary:hover {
+      background: var(--accent-bright);
+      box-shadow: 0 6px 28px rgba(46,154,255,0.5);
+      transform: translateY(-1px);
+      text-decoration: none;
+      color: #fff;
+    }
+    .btn-outline {
+      background: transparent;
+      color: var(--text-primary);
+      border: 1px solid var(--border-strong);
+    }
+    .btn-outline:hover {
+      border-color: var(--accent);
+      color: var(--accent-bright);
+      text-decoration: none;
+    }
+    .btn-lg { padding: 18px 36px; font-size: 1.1rem; border-radius: 10px; }
+
+    /* ─── Badge ─── */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: 100px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    .badge-blue {
+      background: rgba(26,127,232,0.15);
+      color: var(--accent-bright);
+      border: 1px solid rgba(46,154,255,0.3);
+    }
+
+    /* ─── NAV ─── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(8,13,20,0.85);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      text-decoration: none;
+      letter-spacing: -0.03em;
+    }
+    .logo-icon {
+      width: 32px;
+      height: 32px;
+      background: linear-gradient(135deg, var(--accent), #7c5ef8);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      list-style: none;
+    }
+    .nav-links a {
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: color 0.2s;
+      text-decoration: none;
+    }
+    .nav-links a:hover { color: var(--text-primary); }
+    .nav-cta { display: flex; gap: 12px; align-items: center; }
+    .nav-toggle {
+      display: none;
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: var(--text-primary);
+      font-size: 1.5rem;
+    }
+    @media (max-width: 768px) {
+      .nav-links, .nav-cta { display: none; }
+      .nav-toggle { display: block; }
+    }
+
+    /* ─── HERO ─── */
+    .hero {
+      padding: 120px 0 96px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -200px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 800px;
+      height: 600px;
+      background: radial-gradient(ellipse, rgba(26,127,232,0.12) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-content {
+      position: relative;
+      text-align: center;
+      max-width: 820px;
+      margin: 0 auto;
+    }
+    .hero-badge { margin-bottom: 24px; }
+    .hero h1 { margin-bottom: 24px; }
+    .hero-sub {
+      font-size: clamp(1.05rem, 2.5vw, 1.25rem);
+      color: var(--text-secondary);
+      max-width: 600px;
+      margin: 0 auto 40px;
+    }
+    .hero-actions {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .hero-channels {
+      margin-top: 56px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+    }
+    .hero-channels-label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+    .channel-pills {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .channel-pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: 100px;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+    .channel-pill .icon { font-size: 1rem; }
+
+    /* ─── SOCIAL PROOF STRIP ─── */
+    .proof-strip {
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      background: var(--bg-surface);
+      padding: 28px 0;
+    }
+    .proof-inner {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 48px;
+      flex-wrap: wrap;
+    }
+    .proof-stat {
+      text-align: center;
+    }
+    .proof-stat-num {
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      letter-spacing: -0.03em;
+    }
+    .proof-stat-label {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-weight: 500;
+    }
+    .proof-divider {
+      width: 1px;
+      height: 40px;
+      background: var(--border-strong);
+    }
+    @media (max-width: 600px) { .proof-divider { display: none; } }
+
+    /* ─── PROBLEM/SOLUTION ─── */
+    .problem-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: center;
+    }
+    @media (max-width: 768px) { .problem-grid { grid-template-columns: 1fr; } }
+    .problem-list { list-style: none; display: flex; flex-direction: column; gap: 20px; }
+    .problem-item {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+    }
+    .problem-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .problem-icon.red { background: rgba(239,68,68,0.15); color: #f87171; }
+    .problem-icon.green { background: rgba(34,197,94,0.15); color: #4ade80; }
+    .problem-item-text h4 { font-size: 1rem; color: var(--text-primary); margin-bottom: 4px; }
+    .problem-item-text p { font-size: 0.9rem; }
+
+    /* ─── FEATURES GRID ─── */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+    }
+    .feature-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      transition: all 0.2s;
+      position: relative;
+      overflow: hidden;
+    }
+    .feature-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--accent), transparent);
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+    .feature-card:hover {
+      background: var(--bg-card-hover);
+      border-color: var(--accent-border);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-card);
+    }
+    .feature-card:hover::before { opacity: 1; }
+    .feature-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      margin-bottom: 20px;
+      background: var(--accent-glow);
+      border: 1px solid var(--accent-border);
+    }
+    .feature-card h3 { margin-bottom: 10px; color: var(--text-primary); }
+    .feature-card p { font-size: 0.9rem; }
+
+    /* ─── USE CASES ─── */
+    .section-label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent-bright);
+      margin-bottom: 12px;
+    }
+    .section-header { margin-bottom: 56px; }
+    .usecases-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 40px;
+    }
+    .tab-btn {
+      padding: 8px 18px;
+      border-radius: 100px;
+      border: 1px solid var(--border-strong);
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 0.875rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .tab-btn.active, .tab-btn:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .usecase-panel { display: none; }
+    .usecase-panel.active { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
+    @media (max-width: 768px) { .usecase-panel.active { grid-template-columns: 1fr; } }
+    .usecase-skills { list-style: none; display: flex; flex-direction: column; gap: 12px; margin-top: 24px; }
+    .usecase-skill {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+    .usecase-skill::before {
+      content: '✓';
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: rgba(34,197,94,0.15);
+      color: #4ade80;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .usecase-visual {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      font-family: 'SF Mono', 'Fira Code', monospace;
+      font-size: 0.82rem;
+    }
+    .chat-msg {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 16px;
+      align-items: flex-start;
+    }
+    .chat-avatar {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+      flex-shrink: 0;
+    }
+    .chat-avatar.user { background: rgba(26,127,232,0.2); color: var(--accent-bright); }
+    .chat-avatar.agent { background: linear-gradient(135deg, var(--accent), #7c5ef8); }
+    .chat-bubble {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 14px;
+      color: var(--text-secondary);
+      line-height: 1.5;
+      font-family: var(--font);
+    }
+    .chat-bubble strong { color: var(--text-primary); }
+    .chat-label { font-size: 0.7rem; color: var(--text-muted); margin-bottom: 4px; }
+
+    /* ─── PRICING ─── */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      align-items: start;
+    }
+    @media (max-width: 900px) { .pricing-grid { grid-template-columns: 1fr; max-width: 480px; margin: 0 auto; } }
+    .pricing-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 36px;
+      position: relative;
+    }
+    .pricing-card.featured {
+      background: linear-gradient(180deg, rgba(26,127,232,0.08) 0%, var(--bg-card) 100%);
+      border-color: var(--accent);
+      box-shadow: 0 0 40px rgba(26,127,232,0.12);
+    }
+    .pricing-badge {
+      position: absolute;
+      top: -14px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--accent);
+      color: #fff;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 14px;
+      border-radius: 100px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+    .pricing-tier { font-size: 0.8rem; font-weight: 700; color: var(--accent-bright); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 8px; }
+    .pricing-name { font-size: 1.4rem; font-weight: 700; margin-bottom: 4px; }
+    .pricing-price {
+      margin: 20px 0;
+    }
+    .price-amount { font-size: 3rem; font-weight: 800; letter-spacing: -0.04em; color: var(--text-primary); }
+    .price-period { font-size: 0.9rem; color: var(--text-muted); }
+    .pricing-desc { font-size: 0.875rem; color: var(--text-secondary); margin-bottom: 28px; line-height: 1.5; }
+    .pricing-divider { border: none; border-top: 1px solid var(--border); margin: 24px 0; }
+    .pricing-features { list-style: none; display: flex; flex-direction: column; gap: 12px; margin-bottom: 32px; }
+    .pricing-feat {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.875rem;
+      color: var(--text-secondary);
+    }
+    .feat-check {
+      color: var(--success);
+      font-size: 0.8rem;
+      margin-top: 2px;
+      flex-shrink: 0;
+    }
+    .feat-highlight { color: var(--text-primary); font-weight: 500; }
+
+    /* ─── TESTIMONIALS ─── */
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+    }
+    .testimonial-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      position: relative;
+    }
+    .testimonial-card::before {
+      content: '"';
+      position: absolute;
+      top: 20px;
+      right: 28px;
+      font-size: 4rem;
+      line-height: 1;
+      color: var(--accent);
+      opacity: 0.2;
+      font-family: Georgia, serif;
+    }
+    .testimonial-quote {
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+      line-height: 1.7;
+      margin-bottom: 24px;
+      font-style: italic;
+    }
+    .testimonial-author {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .testimonial-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent-glow), rgba(124,94,248,0.2));
+      border: 1px solid var(--accent-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+    }
+    .testimonial-name { font-weight: 600; font-size: 0.9rem; color: var(--text-primary); }
+    .testimonial-role { font-size: 0.8rem; color: var(--text-muted); }
+    .placeholder-tag {
+      display: inline-block;
+      background: rgba(245,158,11,0.1);
+      border: 1px dashed rgba(245,158,11,0.4);
+      color: var(--warning);
+      font-size: 0.7rem;
+      padding: 2px 8px;
+      border-radius: 4px;
+      text-transform: uppercase;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      margin-bottom: 12px;
+    }
+
+    /* ─── CTA SECTION ─── */
+    .cta-section {
+      background: linear-gradient(180deg, transparent 0%, rgba(26,127,232,0.06) 50%, transparent 100%);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .cta-content {
+      text-align: center;
+      max-width: 640px;
+      margin: 0 auto;
+    }
+    .cta-content h2 { margin-bottom: 16px; }
+    .cta-content p { font-size: 1.05rem; margin-bottom: 48px; }
+    .early-access-form {
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 40px;
+      text-align: left;
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+    @media (max-width: 600px) { .form-grid { grid-template-columns: 1fr; } }
+    .form-group { display: flex; flex-direction: column; gap: 6px; }
+    .form-group.full { grid-column: 1 / -1; }
+    label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      letter-spacing: 0.04em;
+    }
+    input, select, textarea {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      padding: 12px 16px;
+      font-size: 0.95rem;
+      color: var(--text-primary);
+      font-family: var(--font);
+      transition: border-color 0.2s;
+      outline: none;
+      width: 100%;
+    }
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(26,127,232,0.12);
+    }
+    select option { background: var(--bg-card); }
+    textarea { resize: vertical; min-height: 80px; }
+    .form-submit { margin-top: 24px; width: 100%; }
+    .form-privacy {
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 16px;
+    }
+    .form-success {
+      display: none;
+      text-align: center;
+      padding: 40px 20px;
+    }
+    .form-success-icon { font-size: 3rem; margin-bottom: 16px; }
+    .form-success h3 { color: var(--text-primary); margin-bottom: 8px; }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: var(--bg-surface);
+      border-top: 1px solid var(--border);
+      padding: 48px 0 32px;
+    }
+    .footer-inner {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 40px;
+      margin-bottom: 48px;
+    }
+    @media (max-width: 768px) {
+      .footer-inner { grid-template-columns: 1fr 1fr; }
+      .footer-brand { grid-column: 1 / -1; }
+    }
+    @media (max-width: 480px) { .footer-inner { grid-template-columns: 1fr; } }
+    .footer-brand-logo { margin-bottom: 12px; }
+    .footer-brand p { font-size: 0.875rem; max-width: 260px; }
+    .footer-col h4 {
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-primary);
+      margin-bottom: 16px;
+    }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .footer-col ul li a { font-size: 0.875rem; color: var(--text-muted); transition: color 0.2s; }
+    .footer-col ul li a:hover { color: var(--text-primary); text-decoration: none; }
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .footer-protelynx { display: flex; align-items: center; gap: 6px; }
+    .footer-protelynx a { color: var(--text-muted); }
+    .footer-protelynx a:hover { color: var(--text-primary); text-decoration: none; }
+
+    /* ─── MISC ─── */
+    .text-center { text-align: center; }
+    .mb-4 { margin-bottom: 16px; }
+    .mb-6 { margin-bottom: 24px; }
+    .mb-8 { margin-bottom: 32px; }
+    .mb-12 { margin-bottom: 48px; }
+    .tag {
+      display: inline-block;
+      padding: 3px 10px;
+      background: rgba(26,127,232,0.12);
+      color: var(--accent-bright);
+      border-radius: 100px;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+    .divider { border: none; border-top: 1px solid var(--border); margin: 0; }
+
+    /* ─── SCROLL ANIMATION ─── */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+    .fade-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ─── How It Works ─── */
+    .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 32px; }
+    .step { position: relative; }
+    .step-num {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: var(--accent-glow);
+      border: 1px solid var(--accent-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: var(--accent-bright);
+      margin-bottom: 16px;
+    }
+    .step h3 { margin-bottom: 8px; font-size: 1.1rem; }
+    .step p { font-size: 0.875rem; }
+
+    /* Security badges */
+    .security-badges {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-top: 40px;
+    }
+    .sec-badge {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+    .sec-badge .icon { font-size: 1rem; }
+  </style>
+</head>
+<body>
+
+<!-- ─────────────────────────────────────────────────
+     NAVIGATION
+──────────────────────────────────────────────────── -->
+<nav>
+  <div class="container">
+    <div class="nav-inner">
+      <a href="#" class="logo">
+        <div class="logo-icon">☁</div>
+        AgentCloud
+      </a>
+      <ul class="nav-links">
+        <li><a href="#features">Features</a></li>
+        <li><a href="#industries">Industries</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+        <li><a href="#how-it-works">How It Works</a></li>
+      </ul>
+      <div class="nav-cta">
+        <a href="#early-access" class="btn btn-primary">Get Early Access</a>
+      </div>
+      <button class="nav-toggle" onclick="toggleMobileMenu()" aria-label="Menu">☰</button>
+    </div>
+  </div>
+</nav>
+
+<!-- ─────────────────────────────────────────────────
+     HERO
+──────────────────────────────────────────────────── -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span class="badge badge-blue">⚡ Early Access — Limited Spots</span>
+      </div>
+      <h1>Your team's AI agent,<br /><span class="grad">already in your chat.</span></h1>
+      <p class="hero-sub">
+        Deploy a memory-enabled, industry-trained AI agent into the chat tools your team already uses — fully managed, monitored, and ready to work from day one.
+      </p>
+      <div class="hero-actions">
+        <a href="#early-access" class="btn btn-primary btn-lg">Get Early Access →</a>
+        <a href="#how-it-works" class="btn btn-outline btn-lg">See How It Works</a>
+      </div>
+      <div class="hero-channels">
+        <span class="hero-channels-label">Works in your existing tools</span>
+        <div class="channel-pills">
+          <div class="channel-pill"><span class="icon">✈️</span> Telegram</div>
+          <div class="channel-pill"><span class="icon">🎮</span> Discord</div>
+          <div class="channel-pill"><span class="icon">💬</span> Slack</div>
+          <div class="channel-pill"><span class="icon">🔷</span> Teams</div>
+          <div class="channel-pill"><span class="icon">📱</span> More coming</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─────────────────────────────────────────────────
+     SOCIAL PROOF STRIP
+──────────────────────────────────────────────────── -->
+<div class="proof-strip">
+  <div class="container">
+    <div class="proof-inner">
+      <div class="proof-stat">
+        <div class="proof-stat-num">5 min</div>
+        <div class="proof-stat-label">Time to deploy</div>
+      </div>
+      <div class="proof-divider"></div>
+      <div class="proof-stat">
+        <div class="proof-stat-num">4+</div>
+        <div class="proof-stat-label">Chat platforms</div>
+      </div>
+      <div class="proof-divider"></div>
+      <div class="proof-stat">
+        <div class="proof-stat-num">8+</div>
+        <div class="proof-stat-label">Industry skill packs</div>
+      </div>
+      <div class="proof-divider"></div>
+      <div class="proof-stat">
+        <div class="proof-stat-num">99.9%</div>
+        <div class="proof-stat-label">Uptime SLA</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ─────────────────────────────────────────────────
+     PROBLEM / SOLUTION
+──────────────────────────────────────────────────── -->
+<section class="section">
+  <div class="container">
+    <div class="problem-grid">
+      <div class="fade-up">
+        <div class="section-label">The Problem</div>
+        <h2 class="mb-6">AI tools your team<br />won't actually use.</h2>
+        <ul class="problem-list">
+          <li class="problem-item">
+            <div class="problem-icon red">✕</div>
+            <div class="problem-item-text">
+              <h4>Another app to switch to</h4>
+              <p>Your team is already in Telegram or Slack. Adding another tool means adoption failure — every time.</p>
+            </div>
+          </li>
+          <li class="problem-item">
+            <div class="problem-icon red">✕</div>
+            <div class="problem-item-text">
+              <h4>Generic AI with no context</h4>
+              <p>ChatGPT doesn't know your industry, your clients, or what happened last Tuesday. You start from scratch every session.</p>
+            </div>
+          </li>
+          <li class="problem-item">
+            <div class="problem-icon red">✕</div>
+            <div class="problem-item-text">
+              <h4>High-risk, high-cost self-hosting</h4>
+              <p>Building your own AI stack means DevOps hires, security headaches, and months before it's useful.</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+      <div class="fade-up">
+        <div class="section-label">The Solution</div>
+        <h2 class="mb-6">An agent that lives<br />where your team works.</h2>
+        <ul class="problem-list">
+          <li class="problem-item">
+            <div class="problem-icon green">✓</div>
+            <div class="problem-item-text">
+              <h4>Zero context-switching</h4>
+              <p>Ask your agent in the same chat thread you use for everything else. No new apps, no training, no friction.</p>
+            </div>
+          </li>
+          <li class="problem-item">
+            <div class="problem-icon green">✓</div>
+            <div class="problem-item-text">
+              <h4>Trained on your industry from day one</h4>
+              <p>Industry-specific skill packs mean your agent knows construction bids, legal deadlines, or real estate follow-ups — immediately.</p>
+            </div>
+          </li>
+          <li class="problem-item">
+            <div class="problem-icon green">✓</div>
+            <div class="problem-item-text">
+              <h4>Fully managed by us</h4>
+              <p>We handle infrastructure, monitoring, updates, and security. You get the capability, we own the complexity.</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider" />
+
+<!-- ─────────────────────────────────────────────────
+     FEATURES GRID
+──────────────────────────────────────────────────── -->
+<section class="section" id="features">
+  <div class="container">
+    <div class="section-header text-center fade-up">
+      <div class="section-label">Features</div>
+      <h2 class="mb-6">Enterprise-grade AI,<br />without the enterprise complexity.</h2>
+      <p style="max-width: 540px; margin: 0 auto;">Every AgentCloud deployment is hardened, monitored, and maintained so your team gets the benefits without the operational burden.</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card fade-up">
+        <div class="feature-icon">🔒</div>
+        <h3>Fully Isolated &amp; Secure</h3>
+        <p>Each customer gets a dedicated, isolated agent instance — not a shared pool. Your data never touches another tenant's environment. GDPR-ready EU hosting available.</p>
+      </div>
+      <div class="feature-card fade-up">
+        <div class="feature-icon">📡</div>
+        <h3>Multi-Channel Native</h3>
+        <p>One agent, every channel. Telegram groups, Discord threads, Slack workspaces, Microsoft Teams — your agent shows up wherever your team communicates.</p>
+      </div>
+      <div class="feature-card fade-up">
+        <div class="feature-icon">🧠</div>
+        <h3>Persistent Memory</h3>
+        <p>Your agent remembers conversations, client details, project context, and preferences across sessions. It gets smarter about your business the longer it runs.</p>
+      </div>
+      <div class="feature-card fade-up">
+        <div class="feature-icon">📊</div>
+        <h3>Monitored 24/7</h3>
+        <p>We monitor uptime, message latency, model performance, and error rates per tenant. You get a reliable agent without managing any infrastructure.</p>
+      </div>
+      <div class="feature-card fade-up">
+        <div class="feature-icon">🏗️</div>
+        <h3>Industry Skill Packs</h3>
+        <p>Pre-built skill packs for construction, legal, finance, real estate, and marketing. Your agent arrives trained on your industry's workflows and terminology.</p>
+      </div>
+      <div class="feature-card fade-up">
+        <div class="feature-icon">⚡</div>
+        <h3>Instant Deployment</h3>
+        <p>From sign-up to active agent in your chat in under 5 minutes. No DevOps, no configuration headaches, no waiting. We handle the entire provisioning process.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─────────────────────────────────────────────────
+     INDUSTRY USE CASES
+──────────────────────────────────────────────────── -->
+<section class="section" id="industries" style="background: var(--bg-surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);">
+  <div class="container">
+    <div class="section-header fade-up">
+      <div class="section-label">Industries</div>
+      <h2 class="mb-4">Built for how your<br />industry actually works.</h2>
+      <p>Generic AI doesn't know construction bid cycles or real estate follow-up windows. Ours does.</p>
+    </div>
+    <div class="usecases-tabs">
+      <button class="tab-btn active" onclick="switchTab('construction')">🏗️ Construction</button>
+      <button class="tab-btn" onclick="switchTab('legal')">⚖️ Legal</button>
+      <button class="tab-btn" onclick="switchTab('finance')">📈 Finance</button>
+      <button class="tab-btn" onclick="switchTab('realestate')">🏘️ Real Estate</button>
+      <button class="tab-btn" onclick="switchTab('marketing')">📣 Marketing</button>
+    </div>
+
+    <!-- Construction -->
+    <div class="usecase-panel active" id="tab-construction">
+      <div>
+        <h3 class="mb-4" style="font-size: 1.5rem;">Win more bids. Waste less time.</h3>
+        <p class="mb-6">Your agent handles bid research, material pricing lookups, schedule analysis, and project status updates — right in your team's Telegram or Teams channel.</p>
+        <ul class="usecase-skills">
+          <li>Automated bid estimation with material cost lookups</li>
+          <li>Procore integration for project status queries</li>
+          <li>Subcontractor schedule conflict detection</li>
+          <li>RFI drafting and document summarization</li>
+          <li>Daily site report generation from chat messages</li>
+        </ul>
+      </div>
+      <div class="usecase-visual">
+        <div class="chat-msg">
+          <div class="chat-avatar user">👷</div>
+          <div>
+            <div class="chat-label">Mike @ Site Team</div>
+            <div class="chat-bubble">What's the current lumber pricing for the Henderson job? Need estimate by EOD.</div>
+          </div>
+        </div>
+        <div class="chat-msg">
+          <div class="chat-avatar agent">☁</div>
+          <div>
+            <div class="chat-label">AgentCloud</div>
+            <div class="chat-bubble">Current lumber index: <strong>$412/MBF</strong> (up 3.2% WoW). For Henderson specs (8,400 sq ft, framing only):<br /><br />Estimated lumber cost: <strong>$34,200 – $38,600</strong><br />Lead time: 7–10 business days<br /><br />Shall I draft the full bid breakdown?</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Legal -->
+    <div class="usecase-panel" id="tab-legal">
+      <div>
+        <h3 class="mb-4" style="font-size: 1.5rem;">Junior associate tasks, automated.</h3>
+        <p class="mb-6">Your agent summarizes discovery documents, tracks filing deadlines, and drafts standard correspondence — surfaced directly in your secure team channel.</p>
+        <ul class="usecase-skills">
+          <li>Deadline tracking and calendar alerts via chat</li>
+          <li>Document summarization (briefs, contracts, filings)</li>
+          <li>Client intake form processing</li>
+          <li>Standard correspondence drafting</li>
+          <li>Billable hours tracking reminders</li>
+        </ul>
+      </div>
+      <div class="usecase-visual">
+        <div class="chat-msg">
+          <div class="chat-avatar user">⚖️</div>
+          <div>
+            <div class="chat-label">Sarah @ Partners</div>
+            <div class="chat-bubble">Quick summary of the Meridian deposition transcript — I need the key contradictions.</div>
+          </div>
+        </div>
+        <div class="chat-msg">
+          <div class="chat-avatar agent">☁</div>
+          <div>
+            <div class="chat-label">AgentCloud</div>
+            <div class="chat-bubble"><strong>3 key contradictions found:</strong><br /><br />1. Pg. 34 vs. Pg. 91 — timeline discrepancy on contract signing<br />2. Pg. 67 — denies knowledge of memo; memo CC'd to witness<br />3. Pg. 102 — distance estimate inconsistent with site photos<br /><br />Full annotated summary attached.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Finance -->
+    <div class="usecase-panel" id="tab-finance">
+      <div>
+        <h3 class="mb-4" style="font-size: 1.5rem;">Quant tools. No quant staff.</h3>
+        <p class="mb-6">Market data, options analysis, portfolio alerts, and earnings intelligence — delivered conversationally in your team's chat with full audit trail.</p>
+        <ul class="usecase-skills">
+          <li>Real-time market data queries via chat</li>
+          <li>Options chain analysis and IV rank alerts</li>
+          <li>Earnings date tracking and event risk summaries</li>
+          <li>Portfolio performance snapshots on demand</li>
+          <li>Automated daily market briefings</li>
+        </ul>
+      </div>
+      <div class="usecase-visual">
+        <div class="chat-msg">
+          <div class="chat-avatar user">📈</div>
+          <div>
+            <div class="chat-label">James @ Trading Desk</div>
+            <div class="chat-bubble">What's the IV rank on NVDA right now and any earnings risk this week?</div>
+          </div>
+        </div>
+        <div class="chat-msg">
+          <div class="chat-avatar agent">☁</div>
+          <div>
+            <div class="chat-label">AgentCloud</div>
+            <div class="chat-bubble"><strong>NVDA current:</strong> IV Rank 72 (1yr), IV 58.4%<br /><br />⚠️ <strong>Earnings risk:</strong> NVDA reports in 11 days — elevated premium, elevated risk<br /><br />Watchlist with earnings this week: ORCL (Wed), ADBE (Thu)<br /><br />Want me to run a condor scan for non-earnings premium plays?</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Real Estate -->
+    <div class="usecase-panel" id="tab-realestate">
+      <div>
+        <h3 class="mb-4" style="font-size: 1.5rem;">Never miss a follow-up again.</h3>
+        <p class="mb-6">Your agent qualifies leads, tracks pipeline status, schedules showings, and sends follow-up reminders — all coordinated in your brokerage's shared channel.</p>
+        <ul class="usecase-skills">
+          <li>Automated lead qualification from inquiry forms</li>
+          <li>CRM sync and pipeline status queries</li>
+          <li>Showing scheduling and confirmation management</li>
+          <li>Listing research and comparable analysis</li>
+          <li>Follow-up sequence triggers based on lead stage</li>
+        </ul>
+      </div>
+      <div class="usecase-visual">
+        <div class="chat-msg">
+          <div class="chat-avatar user">🏘️</div>
+          <div>
+            <div class="chat-label">Dana @ Agents</div>
+            <div class="chat-bubble">New lead from the Lakewood listing — can you qualify and schedule a call?</div>
+          </div>
+        </div>
+        <div class="chat-msg">
+          <div class="chat-avatar agent">☁</div>
+          <div>
+            <div class="chat-label">AgentCloud</div>
+            <div class="chat-bubble">Lead: <strong>Ryan M.</strong> Pre-qualified, budget $480K–$550K, timeline 60 days<br /><br />✅ Sent intro email + calendar link<br />✅ Added to CRM (Stage: Qualified)<br />⏰ Follow-up reminder set for 48hrs if no response<br /><br />Strong fit for 3BR listings in zones 4 and 7.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Marketing -->
+    <div class="usecase-panel" id="tab-marketing">
+      <div>
+        <h3 class="mb-4" style="font-size: 1.5rem;">Always-on growth ops.</h3>
+        <p class="mb-6">Content briefs, SEO analysis, lead generation, and campaign performance — your marketing agent surfaces actionable intelligence in your team's daily Slack or Discord.</p>
+        <ul class="usecase-skills">
+          <li>Weekly SEO performance reports via chat</li>
+          <li>Content brief generation from keyword targets</li>
+          <li>Social media copy drafting and scheduling</li>
+          <li>Lead generation query scanning (Reddit, Twitter)</li>
+          <li>Campaign performance alerts and anomaly detection</li>
+        </ul>
+      </div>
+      <div class="usecase-visual">
+        <div class="chat-msg">
+          <div class="chat-avatar user">📣</div>
+          <div>
+            <div class="chat-label">Alex @ Growth</div>
+            <div class="chat-bubble">Generate a content brief for "AI agents for small business" — we want to rank for this.</div>
+          </div>
+        </div>
+        <div class="chat-msg">
+          <div class="chat-avatar agent">☁</div>
+          <div>
+            <div class="chat-label">AgentCloud</div>
+            <div class="chat-bubble"><strong>Brief: "AI Agents for Small Business"</strong><br /><br />Volume: 2,900/mo | KD: 38 | Intent: Commercial<br /><br />Top angle: ROI case studies, not feature comparisons<br />Recommended length: 2,200 words<br />Priority CTAs: free trial, comparison guide<br /><br />3 competitor gaps identified. Full brief ready in Notion?</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─────────────────────────────────────────────────
+     HOW IT WORKS
+──────────────────────────────────────────────────── -->
+<section class="section" id="how-it-works">
+  <div class="container">
+    <div class="section-header text-center fade-up">
+      <div class="section-label">How It Works</div>
+      <h2 class="mb-6">From sign-up to active agent<br />in under 5 minutes.</h2>
+    </div>
+    <div class="steps">
+      <div class="step fade-up">
+        <div class="step-num">01</div>
+        <h3>Pick your plan &amp; industry</h3>
+        <p>Choose your subscription tier and the industry skill pack that matches your business. No configuration required — we handle the rest.</p>
+      </div>
+      <div class="step fade-up">
+        <div class="step-num">02</div>
+        <h3>Connect your chat tool</h3>
+        <p>Tell us which platform — Telegram, Discord, Slack, or Teams. We provision an isolated agent instance and connect it to your workspace in minutes.</p>
+      </div>
+      <div class="step fade-up">
+        <div class="step-num">03</div>
+        <h3>Your agent goes live</h3>
+        <p>Invite your team and start working. Your agent remembers context across sessions and gets more useful the more your team interacts with it.</p>
+      </div>
+      <div class="step fade-up">
+        <div class="step-num">04</div>
+        <h3>We monitor &amp; improve</h3>
+        <p>Our ops team monitors your agent's health 24/7. Skill pack updates roll out automatically. You never think about infrastructure.</p>
+      </div>
+    </div>
+    <div class="security-badges fade-up">
+      <div class="sec-badge"><span class="icon">🇪🇺</span> GDPR-Ready EU Hosting</div>
+      <div class="sec-badge"><span class="icon">🔐</span> Isolated Per-Tenant</div>
+      <div class="sec-badge"><span class="icon">📋</span> HIPAA BAA Available</div>
+      <div class="sec-badge"><span class="icon">🛡️</span> SOC 2 Type II (Q3)</div>
+      <div class="sec-badge"><span class="icon">🔒</span> Zero Message Logging</div>
+    </div>
+  </div>
+</section>
+
+<!-- ─────────────────────────────────────────────────
+     PRICING
+──────────────────────────────────────────────────── -->
+<section class="section" id="pricing" style="background: var(--bg-surface); border-top: 1px solid var(--border);">
+  <div class="container">
+    <div class="section-header text-center fade-up">
+      <div class="section-label">Pricing</div>
+      <h2 class="mb-4">Simple, predictable pricing.<br />No usage surprises.</h2>
+      <p>Every plan includes managed infrastructure, monitoring, and updates. You pay one flat rate and we handle everything else.</p>
+    </div>
+    <div class="pricing-grid">
+      <!-- Starter -->
+      <div class="pricing-card fade-up">
+        <div class="pricing-tier">Starter</div>
+        <div class="pricing-name">For small teams</div>
+        <div class="pricing-price">
+          <span class="price-amount">$149</span><span class="price-period"> / month</span>
+        </div>
+        <p class="pricing-desc">Everything you need to get an AI agent working in your team's chat today.</p>
+        <hr class="pricing-divider" />
+        <ul class="pricing-features">
+          <li class="pricing-feat"><span class="feat-check">✓</span><span><span class="feat-highlight">1 agent</span> — fully managed</span></li>
+          <li class="pricing-feat"><span class="feat-check">✓</span><span><span class="feat-highlight">1 channel</span> — Telegram or Discord</span></li>
+          <li class="pricing-feat"><span class="feat-check">✓</span><span>Up to <span class="feat-highlight">5 team members</span></span></li>
+          <li class="pricing-feat"><span class="feat-check">✓</span><span><span class="feat-highlight">1 industry skill pack</span></span></li>
+          <li class="pricing-feat"><span class="feat-check">✓</span><span>14-day memory retention</span></li>
+          <li class="pricing-feat"><span class="feat-check">✓</span><span>NemoClaw (local models, zero data exposure)</span></li>
+          <li class="pricing-feat"><span class="feat-check">✓</span><span>Email support</span></li>
+          <li class="pricing-feat"><span class="feat-check">✓</span><span>Uptime monitoring</span></li>
+        </ul>
+        <a href="#early-access" class="btn btn-outline" style="width: 100%; justify-content: center;">Get Started →</a>
+      </div>
+
+      <!-- Professional -->
+      <div class="pricing-card featured fade-up">
+        <div class="pricing-badge">Most Popular</div>
+        <div class="pricing-tier">Professional</div>
+        <div class="pricing-name">For growing teams</div>
+        <div class="pricing-price">
+          <span class="price-amount">$499</span><span class="price-period"> / month</span>
+        </div>
+        <p class="pricing-desc">Multi-agent, multi-channel, with the full skill library and enterprise chat support.</p>
+        <hr class="pricing-divider" />
+        <ul class="pricing-features">
+          <li class="pricing-feat"><span class="feat-check">✓</span><span><span class="feat-highlight">3 agents</span> — independently managed</span></li>
+          <li class="pricing-feat"><span class="feat-check">✓</span><span><span class="feat-highlight">3 channels</span> — any combination</span></li>
+          <li class="pricing-feat"><span class="feat-check">✓</span><span>Up to <span class="feat-highlight">25 team members</span></span></li>
+          <li class="pricing-feat"><span class="feat-check">✓</span><span><span class="feat-highlight">Full skill library</span> — all industries</span></li>
+          <li class="pricing-feat"><span class="feat-check">✓</span><span><span class="feat-highlight">90-day memory</span> + semantic search</span></li>
+          <li class="pricing-feat"><span class="feat-check">✓</span><span>OpenClaw cloud model routing</span></li>
+          <li class="pricing-feat"><span class="feat-check">✓</span><span>Slack or Teams included</span></li>
+          <li class="pricing-feat"><span class="feat-check">✓</span><span>Priority support + monthly strategy call</span></li>
+        </ul>
+        <a href="#early-access" class="btn btn-primary" style="width: 100%; justify-content: center;">Get Started →</a>
+      </div>
+
+      <!-- Enterprise -->
+      <div class="pricing-card fade-up">
+        <div class="pricing-tier">Enterprise</div>
+        <div class="pricing-name">For regulated industries</div>
+        <div class="pricing-price">
+          <span class="price-amount">$1,499</span><span class="price-period">+ / month</span>
+        </div>
+        <p class="pricing-desc">Maximum capability, security, and customization for organizations with compliance requirements.</p>
+        <hr class="pricing-divider" />
+        <ul class="pricing-features">
+          <li class="pricing-feat"><span class="feat-check">✓</span><span><span class="feat-highlight">Unlimited agents</span> &amp; channels</span></li>
+          <li class="pricing-feat"><span class="feat-check">✓</span><span>SSO + full audit logging</span></li>
+          <li class="pricing-feat"><span class="feat-check">✓</span><span><span class="feat-highlight">Dedicated VPS</span> — your instance only</span></li>
+          <li class="pricing-feat"><span class="feat-check">✓</span><span>Custom skill development (2/quarter)</span></li>
+          <li class="pricing-feat"><span class="feat-check">✓</span><span><span class="feat-highlight">365-day memory</span></span></li>
+          <li class="pricing-feat"><span class="feat-check">✓</span><span>99.9% uptime SLA</span></li>
+          <li class="pricing-feat"><span class="feat-check">✓</span><span>On-prem NemoClaw option (air-gap)</span></li>
+          <li class="pricing-feat"><span class="feat-check">✓</span><span>HIPAA BAA + DPA available</span></li>
+        </ul>
+        <a href="#early-access" class="btn btn-outline" style="width: 100%; justify-content: center;">Contact Sales →</a>
+      </div>
+    </div>
+
+    <p class="text-center" style="margin-top: 32px; font-size: 0.875rem;">
+      Add-ons available: additional channels ($49/mo), custom skill builds ($500 one-time), white-label ($299/mo).
+      <br />Early access customers lock in founder pricing for life.
+    </p>
+  </div>
+</section>
+
+<!-- ─────────────────────────────────────────────────
+     TESTIMONIALS
+──────────────────────────────────────────────────── -->
+<section class="section" id="testimonials">
+  <div class="container">
+    <div class="section-header text-center fade-up">
+      <div class="section-label">Social Proof</div>
+      <h2 class="mb-4">What early customers are saying.</h2>
+    </div>
+    <div class="testimonials-grid">
+      <div class="testimonial-card fade-up">
+        <div class="placeholder-tag">Placeholder — replace with real quote</div>
+        <p class="testimonial-quote">"We were spending 3 hours a week on bid research. Now our agent handles the lookups in seconds, right in our Telegram group. It paid for itself in the first week."</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">👷</div>
+          <div>
+            <div class="testimonial-name">Marcus D.</div>
+            <div class="testimonial-role">Operations Manager, Mid-Size GC — Construction</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card fade-up">
+        <div class="placeholder-tag">Placeholder — replace with real quote</div>
+        <p class="testimonial-quote">"We tried building our own AI setup for six months. AgentCloud had us running in 10 minutes. The legal skill pack understood our document workflow immediately."</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">⚖️</div>
+          <div>
+            <div class="testimonial-name">Priya K.</div>
+            <div class="testimonial-role">Managing Partner, Boutique Law Firm — Legal</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card fade-up">
+        <div class="placeholder-tag">Placeholder — replace with real quote</div>
+        <p class="testimonial-quote">"The market data queries in Discord are wild. My team asks the agent in our channel and gets IV rank, earnings risk, and a spread suggestion in one message. No more switching tabs."</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">📈</div>
+          <div>
+            <div class="testimonial-name">Tyler R.</div>
+            <div class="testimonial-role">Principal, Options Trading Desk — Finance</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─────────────────────────────────────────────────
+     EARLY ACCESS CTA
+──────────────────────────────────────────────────── -->
+<section class="section cta-section" id="early-access">
+  <div class="container">
+    <div class="cta-content">
+      <div class="section-label" style="text-align:center;">Get Early Access</div>
+      <h2>Ready to deploy your agent tonight?</h2>
+      <p>We're onboarding early access customers now. Limited spots — first 50 customers lock in founder pricing for life.</p>
+    </div>
+    <div class="early-access-form" style="max-width: 640px; margin: 0 auto;">
+      <div id="form-wrapper">
+        <form id="early-access-form" onsubmit="handleFormSubmit(event)">
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="name">Your Name</label>
+              <input type="text" id="name" name="name" placeholder="Michael Chen" required />
+            </div>
+            <div class="form-group">
+              <label for="email">Work Email</label>
+              <input type="email" id="email" name="email" placeholder="you@company.com" required />
+            </div>
+            <div class="form-group">
+              <label for="company">Company Name</label>
+              <input type="text" id="company" name="company" placeholder="Acme Construction LLC" required />
+            </div>
+            <div class="form-group">
+              <label for="industry">Industry</label>
+              <select id="industry" name="industry" required>
+                <option value="" disabled selected>Select your industry</option>
+                <option value="construction">Construction</option>
+                <option value="legal">Legal</option>
+                <option value="finance">Finance / Trading</option>
+                <option value="realestate">Real Estate</option>
+                <option value="marketing">Marketing / Agency</option>
+                <option value="healthcare">Healthcare</option>
+                <option value="logistics">Logistics</option>
+                <option value="saas">SaaS / Tech</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="platform">Preferred Chat Platform</label>
+              <select id="platform" name="platform">
+                <option value="" disabled selected>Where does your team chat?</option>
+                <option value="telegram">Telegram</option>
+                <option value="discord">Discord</option>
+                <option value="slack">Slack</option>
+                <option value="teams">Microsoft Teams</option>
+                <option value="multiple">Multiple platforms</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="plan">Interested Plan</label>
+              <select id="plan" name="plan">
+                <option value="" disabled selected>Which tier?</option>
+                <option value="starter">Starter — $149/mo</option>
+                <option value="professional">Professional — $499/mo</option>
+                <option value="enterprise">Enterprise — $1,499+/mo</option>
+                <option value="unsure">Not sure yet</option>
+              </select>
+            </div>
+            <div class="form-group full">
+              <label for="message">What's your biggest operational bottleneck? <span style="color: var(--text-muted); font-weight: 400;">(optional)</span></label>
+              <textarea id="message" name="message" placeholder="e.g. We spend too much time on bid research and status updates..."></textarea>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary btn-lg form-submit">
+            Request Early Access →
+          </button>
+          <p class="form-privacy">🔒 No spam. No credit card required. We'll reach out within 24 hours.</p>
+        </form>
+      </div>
+      <div class="form-success" id="form-success">
+        <div class="form-success-icon">🎉</div>
+        <h3>You're on the list!</h3>
+        <p style="margin-top: 8px;">We'll reach out within 24 hours to get your agent deployed. Check your email for next steps.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─────────────────────────────────────────────────
+     FOOTER
+──────────────────────────────────────────────────── -->
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <div class="footer-brand-logo">
+          <a href="#" class="logo" style="font-size: 1rem;">
+            <div class="logo-icon" style="width:28px;height:28px;font-size:14px;">☁</div>
+            AgentCloud
+          </a>
+        </div>
+        <p style="margin-top: 12px;">Fully managed AI agents deployed into your team's existing chat. Built by <a href="https://protelynx.ai" target="_blank" rel="noopener">Protelynx</a>.</p>
+        <p style="margin-top: 12px; font-size: 0.8rem; color: var(--text-muted);">📧 <a href="mailto:hello@agentcloud.ai">hello@agentcloud.ai</a></p>
+      </div>
+      <div class="footer-col">
+        <h4>Product</h4>
+        <ul>
+          <li><a href="#features">Features</a></li>
+          <li><a href="#industries">Industries</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+          <li><a href="#how-it-works">How It Works</a></li>
+          <li><a href="#early-access">Get Early Access</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Industries</h4>
+        <ul>
+          <li><a href="#industries">Construction</a></li>
+          <li><a href="#industries">Legal</a></li>
+          <li><a href="#industries">Finance</a></li>
+          <li><a href="#industries">Real Estate</a></li>
+          <li><a href="#industries">Marketing</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="https://protelynx.ai" target="_blank" rel="noopener">Protelynx</a></li>
+          <li><a href="mailto:hello@agentcloud.ai">Contact</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms of Service</a></li>
+          <li><a href="#">Security</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 AgentCloud by Protelynx. All rights reserved.</span>
+      <div class="footer-protelynx">
+        Built with ♥ by <a href="https://protelynx.ai" target="_blank" rel="noopener">Protelynx</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ─────────────────────────────────────────────────
+     JAVASCRIPT
+──────────────────────────────────────────────────── -->
+<script>
+  // ── Tab Switching (Industry Use Cases) ──
+  function switchTab(industry) {
+    document.querySelectorAll('.usecase-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('tab-' + industry).classList.add('active');
+    event.currentTarget.classList.add('active');
+  }
+
+  // ── Form Submission ──
+  function handleFormSubmit(e) {
+    e.preventDefault();
+    const form = e.target;
+    const data = {
+      name: form.name.value,
+      email: form.email.value,
+      company: form.company.value,
+      industry: form.industry.value,
+      platform: form.platform.value,
+      plan: form.plan.value,
+      message: form.message.value,
+    };
+
+    // Build mailto as primary submission (replace with API endpoint when ready)
+    const subject = encodeURIComponent(`AgentCloud Early Access — ${data.company}`);
+    const body = encodeURIComponent(
+      `New early access request:\n\n` +
+      `Name: ${data.name}\n` +
+      `Email: ${data.email}\n` +
+      `Company: ${data.company}\n` +
+      `Industry: ${data.industry}\n` +
+      `Platform: ${data.platform}\n` +
+      `Plan Interest: ${data.plan}\n\n` +
+      `Bottleneck:\n${data.message || 'Not provided'}`
+    );
+    window.location.href = `mailto:hello@agentcloud.ai?subject=${subject}&body=${body}`;
+
+    // Show success state
+    setTimeout(() => {
+      document.getElementById('form-wrapper').style.display = 'none';
+      document.getElementById('form-success').style.display = 'block';
+    }, 600);
+  }
+
+  // ── Scroll Animations ──
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+  // ── Mobile Menu Toggle (simple) ──
+  function toggleMobileMenu() {
+    const navLinks = document.querySelector('.nav-links');
+    const navCta = document.querySelector('.nav-cta');
+    if (navLinks.style.display === 'flex') {
+      navLinks.style.display = 'none';
+      navCta.style.display = 'none';
+    } else {
+      navLinks.style.display = 'flex';
+      navLinks.style.flexDirection = 'column';
+      navLinks.style.position = 'absolute';
+      navLinks.style.top = '68px';
+      navLinks.style.left = '0';
+      navLinks.style.right = '0';
+      navLinks.style.background = 'var(--bg-surface)';
+      navLinks.style.padding = '16px 24px 24px';
+      navLinks.style.borderBottom = '1px solid var(--border)';
+      navCta.style.display = 'flex';
+      navCta.style.position = 'absolute';
+      navCta.style.top = 'auto';
+      navCta.style.bottom = '-64px';
+      navCta.style.left = '0';
+      navCta.style.right = '0';
+      navCta.style.padding = '16px 24px';
+      navCta.style.background = 'var(--bg-surface)';
+    }
+  }
+</script>
+</body>
+</html>
