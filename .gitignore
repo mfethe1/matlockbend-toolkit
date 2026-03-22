@@ -22,3 +22,4 @@ update_*.py
 update_*.js
 *_output.txt
 *_update.txt
+artifacts/logging_infra/logs.db
