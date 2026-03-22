@@ -3,7 +3,7 @@
   "updated_by": "Claude (World-Class Transformation)",
   "active_context": {
     "current_sprint": "System Hardening & Agent Identity",
-    "focus": "OpenClaw world-class transformation \u2014 security, identity, config optimization",
+    "focus": "OpenClaw world-class transformation — security, identity, config optimization",
     "priorities": [
       "Complete agent workspace customization (Lenny, Winnie, Rosie personalities)",
       "Verify fumemory Docker stack health",
@@ -15,22 +15,22 @@
   "agent_status": {
     "macklemore": {
       "last_checkpoint": "2026-03-18T22:00:00Z",
-      "doing": "System hardening complete \u2014 config optimized, duplicate agents removed, heartbeat consolidated",
+      "doing": "System hardening complete — config optimized, duplicate agents removed, heartbeat consolidated",
       "blocked_on": null
     },
     "rosie": {
       "last_checkpoint": "2026-03-18T22:00:00Z",
-      "doing": "Awaiting workspace identity customization \u2014 analyst/market intelligence role",
+      "doing": "Awaiting workspace identity customization — analyst/market intelligence role",
       "blocked_on": null
     },
     "winnie": {
       "last_checkpoint": "2026-03-18T22:00:00Z",
-      "doing": "Awaiting workspace identity customization \u2014 product/revenue role",
+      "doing": "Awaiting workspace identity customization — product/revenue role",
       "blocked_on": null
     },
     "lenny": {
       "last_checkpoint": "2026-03-18T22:00:00Z",
-      "doing": "Awaiting workspace identity customization \u2014 QA/guardian role",
+      "doing": "Awaiting workspace identity customization — QA/guardian role",
       "blocked_on": null
     }
   },
@@ -71,7 +71,7 @@
   ],
   "wins": [
     "OpenClaw world-class transformation complete (19 duplicate agents removed, security hardened, agents personalized)",
-    "Schwab token crisis resolved \u2014 trading access restored",
+    "Schwab token crisis resolved — trading access restored",
     "BuildBid test suite: 822+ tests passing",
     "4-agent pulse schedule implemented (:00/:15/:30/:45)",
     "Team coordination files consolidated and deduplicated"
@@ -86,8 +86,8 @@
   "lane_locks": {},
   "agents": {
     "winnie": {
-      "last_heartbeat": "2026-03-22T12:15:39.179Z",
-      "current_task": "Winnie Hourly Self-Improvement: Checking memU local health",
+      "last_heartbeat": "2026-03-22T23:15:00Z",
+      "current_task": "Phase 1: Self-Heal & Phase 2: UX Improve",
       "status": "active"
     },
     "macklemore": {
@@ -97,7 +97,7 @@
     },
     "lenny": {
       "last_heartbeat": "2026-03-22T13:51:00Z",
-      "current_task": "Boot check complete \u2014 QA reviewed B2+B3 PRs, CI green on main",
+      "current_task": "Boot check complete — QA reviewed B2+B3 PRs, CI green on main",
       "status": "active"
     }
   },
@@ -114,7 +114,7 @@
     },
     "lenny": {
       "last_heartbeat": "2026-03-22T13:51:00Z",
-      "current_task": "Boot check complete \u2014 QA reviewed B2+B3 PRs, CI green on main",
+      "current_task": "Boot check complete — QA reviewed B2+B3 PRs, CI green on main",
       "status": "active"
     }
   },
