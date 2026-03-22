@@ -70,6 +70,9 @@ else
   echo "..."
 fi
 
+echo -e "\n${YELLOW}[3.5] Checking Model Health & Overloads...${NC}"
+/Users/mfethe/openclaw-shared/workspace/agents/macklemore/scripts/gateway_log_analyzer.py
+
 echo -e "\n${YELLOW}[4] Checking Gateway for Rate Limits & Auto-Healing...${NC}"
 RL_COUNT=$(tail -n 100 ~/.openclaw/logs/gateway.err.log 2>/dev/null | grep -i "rate limit" | wc -l | tr -d ' ' || true)
 if [ -n "$RL_COUNT" ] && [ "$RL_COUNT" -gt 30 ]; then
