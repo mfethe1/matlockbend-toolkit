@@ -2,21 +2,25 @@ import sys
 import json
 import urllib.request
 import math
+import time
 
 OLLAMA_URL = "http://localhost:11434/api/embeddings"
 MODEL = "mxbai-embed-large"
 
-def get_embedding(text):
+def get_embedding(text, retries=3):
     data = {"model": MODEL, "prompt": text}
     req = urllib.request.Request(OLLAMA_URL, json.dumps(data).encode('utf-8'), {'Content-Type': 'application/json'})
-    try:
-        with urllib.request.urlopen(req) as response:
-            res = json.loads(response.read().decode())
-            return res.get('embedding', [])
-    except Exception as e:
-        print(f"Error getting embedding: {e}")
-        return []
-
+    
+    for attempt in range(retries):
+        try:
+            with urllib.request.urlopen(req) as response:
+                res = json.loads(response.read().decode())
+                return res.get('embedding', [])
+        except Exception as e:
+            if attempt == retries - 1:
+                print(f"Error getting embedding after {retries} attempts: {e}")
+                return []
+            time.sleep(1)
 def cosine_similarity(v1, v2):
     if not v1 or not v2: return 0.0
     dot_product = sum(a * b for a, b in zip(v1, v2))
