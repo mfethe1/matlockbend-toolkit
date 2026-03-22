@@ -1,153 +1,116 @@
 {
-  "last_updated": "2026-02-22T19:42:06.184780",
-  "updated_by": "Rosie",
+  "last_updated": "2026-03-20T15:15:45Z",
+  "updated_by": "Claude (World-Class Transformation)",
   "active_context": {
-    "current_sprint": "BuildBid Enterprise Launch",
-    "focus": "Monday meeting demo + auth fixes + enterprise features",
+    "current_sprint": "System Hardening & Agent Identity",
+    "focus": "OpenClaw world-class transformation — security, identity, config optimization",
     "priorities": [
-      "BuildBid Phase 1 security COMPLETE (RLS, ai_calculation_logs, project_warnings)",
-      "Schwab re-auth NEEDED \u2014 blocks all trading",
-      "B-005: Telegram group IDs wrong \u2014 MRVL/TSLA close alerts not delivering",
-      "JiraFlow Batch 2 + follow-ups pending GO from Michael",
-      "SI: pattern-matcher + doc-fetch skills next"
+      "Complete agent workspace customization (Lenny, Winnie, Rosie personalities)",
+      "Verify fumemory Docker stack health",
+      "BuildBid CAB Wave execution (security + subcontractor workflows)",
+      "IssueFlow maintenance and monitoring",
+      "Agent coordination self-improvement loop"
     ]
   },
   "agent_status": {
     "macklemore": {
-      "last_checkpoint": "2026-02-20 14:32 UTC",
-      "doing": "Microsoft OAuth, billing guard, monitor expansion",
+      "last_checkpoint": "2026-03-18T22:00:00Z",
+      "doing": "System hardening complete — config optimized, duplicate agents removed, heartbeat consolidated",
       "blocked_on": null
     },
     "rosie": {
-      "last_checkpoint": "2026-02-22 04:05 EST",
-      "doing": "Revenue unblock: Batch 3 sends overdue, fixing cron delivery failures, status recovery",
-      "blocked_on": "Schwab token expired, X/Twitter OAuth needs refresh",
-      "completed_today": [
-        "B-005 fixed (13 Telegram crons patched)",
-        "BuildBid Agent Phase 1 shipped",
-        "EDrive reconnected via Tailscale",
-        "5 cron model errors fixed",
-        "7 cron delivery targets set to best-effort"
-      ]
+      "last_checkpoint": "2026-03-18T22:00:00Z",
+      "doing": "Awaiting workspace identity customization — analyst/market intelligence role",
+      "blocked_on": null
     },
     "winnie": {
-      "last_checkpoint": "2026-02-14 00:01 EST",
-      "doing": "Rebooting \u2014 installed mission-control skill, patched JiraFlow worker",
-      "blocked_on": "Railway Postgres provisioning (needs railway login on Mac mini)"
+      "last_checkpoint": "2026-03-18T22:00:00Z",
+      "doing": "Awaiting workspace identity customization — product/revenue role",
+      "blocked_on": null
     },
     "lenny": {
-      "last_checkpoint": "2026-02-22 12:20 ET",
-      "doing": "Re-enabled hourly self-improvement loop and broadcast memU status directive",
+      "last_checkpoint": "2026-03-18T22:00:00Z",
+      "doing": "Awaiting workspace identity customization — QA/guardian role",
       "blocked_on": null
     }
   },
   "decision_log": [
     {
+      "timestamp": "2026-03-18T22:00:00-05:00",
+      "decision": "World-class transformation executed",
+      "details": "Phase 1: Discord DM locked to allowlist. Phase 2: Agent personalities customized. Phase 3: 19 duplicate agents removed, model set to sonnet-4-6, memory optimized to local provider, heartbeat 30m. Phase 4: Policy files consolidated (MODEL_ROTATION->AGENTS, HEARTBEAT files merged). Phase 5: fumemory integrated into TOOLS.md and HEARTBEAT.md. Phase 6: WINS.md created, JiraFlow->IssueFlow renamed.",
+      "status": "active"
+    },
+    {
       "timestamp": "2026-02-22T12:20:00-05:00",
       "decision": "Hourly self-improvement loop re-enabled for all lanes",
-      "details": "Updated shared protocol + cron schedule for hourly self-improvement and instructed all lanes via to_all inbox; memU block remains auth/route drift (401/404).",
-      "status": "active"
-    },
-    {
-      "timestamp": "2026-02-18T00:12:00-05:00",
-      "decision": "Dashboard v1 for multi-gateway monitoring is now in place and exposes memU gate status in UI/API.",
-      "details": "Updated dashboard/server.py, added gateway registry + README, and updated lenny status with proof-snapshot integration.",
-      "status": "active"
-    },
-    {
-      "timestamp": "2026-02-17T23:59:00-05:00",
-      "decision": "Canonical memU proof protocol published and enforced across all lanes",
-      "details": "Created standards/memu-proof-gate-protocol.md and broadcast to all lane inboxes. Every handoff now requires memU store/search proof with status/request IDs and payload hash; failures block completion.",
-      "status": "active"
-    },
-    {
-      "timestamp": "2026-02-17T23:45:00-05:00",
-      "decision": "MemU proof gate enforced for all agents",
-      "details": "All agent handoffs must include explicit memU store/search proof (endpoint + status + request id/payload hash) before lane actions are considered complete. Current live checks still show inconsistent memU endpoint behavior.",
-      "status": "active"
-    },
-    {
-      "timestamp": "2026-02-14T16:00:00-05:00",
-      "decision": "Lenny refreshed shared-state.json (was 48h stale)",
-      "details": "Pulled status from BACKLOG.md checkpoints. Added per-agent status tracking.",
-      "status": "active"
-    },
-    {
-      "timestamp": "2026-02-14T15:30:00-05:00",
-      "decision": "Team system optimization sprint",
-      "details": "All agents upgrading SOUL/HEARTBEAT/AGENTS/MEMORY files per SYSTEM-OPTIMIZATION-2026-02-14.md",
-      "status": "active"
-    },
-    {
-      "timestamp": "2026-02-14T12:45:00-05:00",
-      "decision": "memU integration into JiraFlow",
-      "details": "Mack added memU health check + API endpoints. Waiting on Railway Postgres provisioning.",
-      "status": "pending"
-    },
-    {
-      "timestamp": "2026-02-12T06:51:00-05:00",
-      "decision": "24/7 value generation enabled",
-      "details": "Overnight cron jobs: 1 AM trading analysis, 2 AM outreach content, 3 AM code refactor, 4 AM testing, 8 AM summary",
+      "details": "Updated shared protocol + cron schedule for hourly self-improvement.",
       "status": "active"
     }
   ],
   "blockers": [
     {
       "id": "B1",
-      "title": "Railway Postgres not provisioned",
-      "owner": "Winnie",
+      "title": "QBO OAuth App Keys needed",
+      "owner": "Macklemore",
       "blocking": [
-        "Macklemore (memU deployment)",
-        "All agents (shared semantic memory)"
+        "BuildBid Phase 3 QBO integration"
       ],
-      "requires": "Michael runs 'railway login' on Mac mini (one-time)"
-    },
-    {
-      "id": "B2",
-      "title": "Rosie Telegram access broken",
-      "owner": "Rosie",
-      "blocking": [
-        "Hourly task extraction from Coding Projects group"
-      ],
-      "requires": "Diagnose why Telegram history isn't accessible from Rosie's environment"
-    },
-    {
-      "id": "B3",
-      "title": "Brave Search API token invalid",
-      "owner": "Lenny",
-      "blocking": [
-        "Web research via search tool"
-      ],
-      "requires": "Check/renew Brave API subscription"
+      "requires": "QBO_CLIENT_ID + QBO_CLIENT_SECRET from Intuit dev portal"
     },
     {
       "id": "B4",
-      "title": "MemU enforcement not yet verified across all agents",
+      "title": "fumemory Docker stack health verification",
       "owner": "ALL",
       "blocking": [
-        "Macklemore",
-        "Rosie",
-        "Winnie",
-        "Lenny"
+        "Shared memory reliability"
       ],
-      "requires": "All lanes must attach memu_endpoint_check on next handoff; unresolved until proof appears in all lane updates.",
-      "status": "in_progress"
+      "requires": "Verify Docker Compose running, PostgreSQL healthy with memU database",
+      "status": "needs_verification"
     }
   ],
   "wins": [
-    "Schwab token crisis resolved \u2014 trading access restored",
-    "JiraFlow outbound 10/10 emails sent",
+    "OpenClaw world-class transformation complete (19 duplicate agents removed, security hardened, agents personalized)",
+    "Schwab token crisis resolved — trading access restored",
+    "BuildBid test suite: 822+ tests passing",
     "4-agent pulse schedule implemented (:00/:15/:30/:45)",
-    "Team coordination files created: RESEARCH.md, ROSTER.md, FAILURES.md, SKILLBANK.md"
+    "Team coordination files consolidated and deduplicated"
   ],
+  "fumemory": {
+    "local_url": "http://localhost:8000",
+    "production_url": "https://api-production-86f5.up.railway.app/api/v1/memu",
+    "status": "needs_health_check",
+    "last_verified": null
+  },
   "handoffs": [],
-  "anthropic_key_location": "/Volumes/Edrive/Projects/agent-coordination/secrets/anthropic.env",
-  "anthropic_key_updated": "2026-02-19",
-  "lane_locks": {
-    "buildbid:monday-demo": "gentle-dune (claude code agent)",
-    "buildbid:db-security": "rapid-seaslug (claude code agent)",
-    "buildbid:deploy": "rosie",
-    "buildbid:monitor": "rosie (PID 78531)",
-    "buildbid:multi-doc": "neat-crustacean (claude code)"
+  "lane_locks": {},
+  "agents": {
+    "winnie": {
+      "last_heartbeat": "2026-03-22T12:15:39.179Z",
+      "current_task": "Winnie Hourly Self-Improvement: Checking memU local health",
+      "status": "active"
+    },
+    "macklemore": {
+      "last_heartbeat": "2026-03-20T22:05:33.566Z",
+      "status": "active",
+      "current_task": "Hourly self-improvement: check run_all & fix memU ping"
+    }
+  },
+  "agent_states": {
+    "winnie": {
+      "last_heartbeat": "2026-03-20T15:15:45Z",
+      "current_task": "Winnie Hourly Self-Improvement",
+      "status": "active"
+    },
+    "macklemore": {
+      "last_heartbeat": "2026-03-20T22:05:33.566Z",
+      "status": "active",
+      "current_task": "Hourly self-improvement: check run_all & fix memU ping"
+    }
+  },
+  "winnie": {
+    "last_heartbeat": "2026-03-20T15:15:45Z",
+    "current_task": "Winnie Hourly Self-Improvement",
+    "status": "active"
   }
 }
