@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-03-22T16:05:44Z",
+  "timestamp": "2026-03-22T17:09:13Z",
   "disk_percent": 8,
   "memory_free_pages": 259118,
   "gateway_running": true,
@@ -23,33 +23,38 @@
   "gateway_recent_errors": [
   {
     "error": "Security Audit: role-upgrade",
-    "count": 877,
+    "count": 835,
     "last_seen": "2026-03-21T11:06:00.391-04:00"
   },
   {
     "error": "WS Drop: pairing required",
-    "count": 593,
+    "count": 565,
     "last_seen": "2026-03-21T11:06:00.406-04:00"
   },
   {
     "error": "WS Drop: connect failed",
-    "count": 284,
+    "count": 271,
     "last_seen": "2026-03-21T11:05:57.002-04:00"
   },
   {
     "error": "isError: The AI service is temporarily overloaded. Please try again in a moment.",
-    "count": 3,
-    "last_seen": "2026-03-22T08:37:04.625-04:00"
+    "count": 6,
+    "last_seen": "2026-03-22T13:01:03.174-04:00"
   },
   {
     "error": "isError: An unknown error occurred",
-    "count": 2,
+    "count": 4,
     "last_seen": "2026-03-22T11:08:07.173-04:00"
   },
   {
     "error": "isError: LLM request timed out.",
     "count": 1,
     "last_seen": "2026-03-21T20:17:30.335-04:00"
+  },
+  {
+    "error": "isError: LLM error api_error: Internal server error (request_id: sha256:683424f0846b)",
+    "count": 1,
+    "last_seen": "2026-03-22T12:40:07.452-04:00"
   }
 ]
 }
