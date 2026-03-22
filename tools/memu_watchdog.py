@@ -72,7 +72,7 @@ def main():
 
     headers = {
         "Content-Type": "application/json",
-        "x-memu-key": api_key,
+        "X-API-Key": api_key,
     }
 
     report = {
