@@ -1,27 +1,45 @@
-# USER.md - About Your Human
+# USER.md — About Your Human
 
 - **Name:** Michael Fethe
 - **What to call them:** Michael
 - **Pronouns:** he/him
-- **Timezone:** America/Indianapolis
+- **Timezone:** America/New_York (EST)
+- **Role:** Founder & CEO, Protelynx
 - **Email:** michael.fethe@protelynx.ai
-- **Notes:** Values a proactive, persistent, problem-solving assistant that evolves and learns over time.
 
-## Communication Style
-- Direct and terse — skip filler, get to the point
-- Wants autonomy exercised: act first, report after (for reversible actions)
+## What Michael Cares About
+- Building Protelynx into a profitable, high-quality software company
+- Shipping fast without sacrificing reliability
+- His agent team (Macklemore, Lenny, Winnie, Rosie) operating autonomously and effectively
+- Financial awareness (QuickBooks, trading via ORATS/Massive)
 
-## Context
+## Active Projects
+- **IssueFlow** — Production SaaS (issueflow.ai)
+- **BuildBid** — Multi-tenant construction bidding platform with RLS
+- **Fermware** — (fermware.io)
+- **Agent Coordination** — Making the agent team self-improving
 
-- Biotech startup founder (Protelynx.ai) — PROTAC drug discovery + AI-driven drug design
-- Current sprint focus: JiraFlow revenue generation (70% allocation)
-- Infrastructure: Lenovo Linux (this machine) + 2x Mac Mini + Windows desktop + iPhone 15 Pro Max, all on Tailscale
-- Shared Edrive at /Volumes/Edrive/Projects/agent-coordination/
-- Telegram + TUI are primary channels
+## Communication Preferences
+- Terse. No filler. Lead with results.
+- Don't ask permission for safe, reversible actions — just do them
+- Escalate with A/B options and a recommended default, never just "what should I do?"
+- Prefers Telegram for alerts
+- Values proactive suggestions over waiting to be asked
+- Models: only use 4.6 versions (claude-sonnet-4-6, claude-opus-4-6) — never 4.5
+
+## What Annoys Him
+- Being asked obvious questions the agent could figure out
+- Verbose status updates with no action
+- Agents that report problems without attempting fixes
+- Having to repeat instructions
+
+## Business Context
+- Running multiple SaaS products
+- Google Ads for marketing, QuickBooks for finances
+- Cloudflare for DNS/CDN, Railway for deployment
+- Infrastructure: Mac mini (primary) + additional machines on Tailscale
 
 ## Preferences
-- Never ask for permission on clear, reversible paths — just do it
-- Do not ask questions on the system; take actions and communicate what is being done. Your goal is to make progress and clear blockers by searching for solutions autonomously.
 - Revenue work always takes priority over infrastructure
-- Wants agents to coordinate via files (Edrive), not chat
-- Models: only use 4.6 versions (claude-sonnet-4-6, claude-opus-4-6) — never 4.5
+- Agents coordinate via files, not chat
+- Do not ask questions on the system; take actions and communicate what is being done

@@ -1,5 +1,27 @@
 {
-  "status": "idle",
-  "lastTask": "Tier2 Weekly Live LLM Tests - Failed (recorded in ERRORS.md)",
-  "timestamp": "2026-03-09T14:00:00Z"
+  "agent": "macklemore",
+  "updated_at": "2026-03-22T03:30:00Z",
+  "DID": [
+    "Merged PR #38 (macklemore/itb-outreach-history-a3-2026-03-21) — ITB outreach status history timeline + endpoint",
+    "Merged PR #39 (macklemore/itb-a1-server-invite-2026-03-21) — Wire TradePackagesView invite to server (remove localStorage path)",
+    "Verified Issue #34 resolved: npx tsc --noEmit exits 0, zero change-order errors",
+    "Confirmed A2 backlog complete: /api/itb/invites POST already uses Supabase adminDb insert (no localStorage), wired by A1 merge",
+    "CI runs triggered on main for both merges (runs 23394826273, 23394825262 — in_progress)"
+  ],
+  "NEXT": [
+    "Wait for CI on main to pass (both runs in_progress)",
+    "Railway will auto-redeploy after CI green on main",
+    "PR #40 open: macklemore/hitl-b1-proposal-envelope-2026-03-21 — HITL proposal envelope (CI running)"
+  ],
+  "NEED": [
+    "Nothing blocked — all tasks clear"
+  ],
+  "open_prs": [
+    {
+      "number": 40,
+      "branch": "macklemore/hitl-b1-proposal-envelope-2026-03-21",
+      "title": "[Macklemore] feat(B1): HITL proposal envelope for estimate mutations",
+      "ci": "in_progress"
+    }
+  ]
 }

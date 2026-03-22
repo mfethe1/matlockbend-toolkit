@@ -1,0 +1,28 @@
+{
+  "generatedAt": "2026-03-06T13:43:53.965Z",
+  "mode": "passive",
+  "overall": "N/A",
+  "rollingWindowHours": 24,
+  "rollingSmallFile": {
+    "attempts": 0,
+    "passes": 0,
+    "successRate": null,
+    "alert": false
+  },
+  "latestRun": {
+    "timestamp": "2026-03-06T13:43:53.964Z",
+    "mode": "passive",
+    "baseUrl": "https://buildbid.app",
+    "checks": [
+      {
+        "name": "Upload watchdog live checks",
+        "status": "N/A",
+        "details": "Passive mode only. Set UPLOAD_WATCHDOG_LIVE=1 (and UPLOAD_WATCHDOG_TOKEN for authenticated path) to run network upload smoke checks."
+      }
+    ],
+    "smallFile": {
+      "attempted": false,
+      "passed": false
+    }
+  }
+}

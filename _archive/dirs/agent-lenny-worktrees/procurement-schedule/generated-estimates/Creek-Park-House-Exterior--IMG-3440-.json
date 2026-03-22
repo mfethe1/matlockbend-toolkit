@@ -1,0 +1,122 @@
+{
+  "id": "0e68a7d0-9ef9-4edc-b354-9a490e242fb0",
+  "projectName": "Two-story residential exterior — south and west elevations visible",
+  "createdAt": "2026-02-23T14:51:45.764Z",
+  "status": "review",
+  "rooms": [
+    {
+      "id": "d55b00e7-d99c-4bf4-847b-9c985e359943",
+      "name": "Exterior wall siding replacement",
+      "area": 1320,
+      "perimeter": 0,
+      "doors": 0,
+      "windows": 0
+    },
+    {
+      "id": "78c113d6-e178-4a5d-9c37-d6cc93fd4074",
+      "name": "Roof area visible",
+      "area": 1000,
+      "perimeter": 0,
+      "doors": 0,
+      "windows": 0
+    },
+    {
+      "id": "2b687517-cd5c-4f50-8847-9da14b601ad4",
+      "name": "Siding replacement or repaint",
+      "area": 600,
+      "perimeter": 98,
+      "doors": 0,
+      "windows": 0
+    },
+    {
+      "id": "a869e60c-890b-46fa-88e5-585450dee0cc",
+      "name": "Fascia and soffit repair",
+      "area": 600,
+      "perimeter": 98,
+      "doors": 0,
+      "windows": 0
+    }
+  ],
+  "lineItems": [
+    {
+      "id": "9254892c-9874-4c17-a0ce-e02359a79a4e",
+      "description": "Vinyl siding removal and replacement",
+      "quantity": 1200,
+      "unit": "SF",
+      "unitCost": 10.4,
+      "totalCost": 12480,
+      "confidence": 0.65,
+      "category": "Demolition",
+      "costCode": "",
+      "source": "adjusted",
+      "notes": "Estimated from visible south/west elevations",
+      "needsReview": true,
+      "reviewReason": "Reference-class calibration applied (160%): benchmark guardrail for undefined."
+    },
+    {
+      "id": "e110bae8-624d-46af-9f5b-3cc55322164e",
+      "description": "Asphalt shingle roof replacement",
+      "quantity": 800,
+      "unit": "SF",
+      "unitCost": 7.6,
+      "totalCost": 6080,
+      "confidence": 0.55,
+      "category": "Roads & Paving",
+      "costCode": "",
+      "source": "adjusted",
+      "notes": "Partial roof visible, low confidence on total area",
+      "needsReview": true,
+      "reviewReason": "Reference-class calibration applied (160%): benchmark guardrail for undefined."
+    },
+    {
+      "id": "d7bdb79b-8fca-43b1-a2c2-b5ee5b85d872",
+      "description": "Fascia board repair/replacement",
+      "quantity": 80,
+      "unit": "LF",
+      "unitCost": 19.2,
+      "totalCost": 1536,
+      "confidence": 0.7,
+      "category": "Miscellaneous",
+      "costCode": "",
+      "source": "adjusted",
+      "notes": "Wood fascia with peeling paint visible",
+      "needsReview": true,
+      "reviewReason": "Reference-class calibration applied (160%): benchmark guardrail for undefined."
+    },
+    {
+      "id": "885938ef-d3ce-4fdd-a016-5b6a4c6b6e5c",
+      "description": "Exterior paint — trim and soffits",
+      "quantity": 400,
+      "unit": "SF",
+      "unitCost": 5.6,
+      "totalCost": 2240,
+      "confidence": 0.6,
+      "category": "Painting",
+      "costCode": "",
+      "source": "adjusted",
+      "notes": "Soffit and trim areas visible",
+      "needsReview": true,
+      "reviewReason": "Reference-class calibration applied (160%): benchmark guardrail for undefined."
+    },
+    {
+      "id": "92dc831d-ed5c-4e1c-955e-e710e013a181",
+      "category": "Risk",
+      "description": "Confidence-adjusted contingency (17.5%)",
+      "quantity": 1,
+      "unit": "EA",
+      "unitCost": 3902.08,
+      "totalCost": 3902.08,
+      "confidence": 1,
+      "source": "adjusted",
+      "needsReview": false
+    }
+  ],
+  "subtotal": 26238.08,
+  "total": null,
+  "confidence": 0.68,
+  "lowRange": null,
+  "highRange": null,
+  "blueprintUrl": "",
+  "_baseline": 187056,
+  "_accuracy": 0.14026858267043024
+}

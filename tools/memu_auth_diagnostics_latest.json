@@ -1,40 +1,40 @@
 {
   "base": "https://api-production-86f5.up.railway.app/api/v1/memu",
-  "key_source": "SECRETS.md",
-  "key_preview": "memu...pcCc",
+  "key_source": "fallback:legacy",
+  "key_preview": "hEoq...bke8",
   "add_verify_interval_seconds": 1800,
   "add_verify_skipped": false,
   "health": {
     "public": {
       "code": 200,
-      "snippet": "{\"ok\":true,\"db\":\"ok\",\"schema\":\"ok\",\"vector\":\"ok\",\"total_memories\":6955}"
+      "snippet": "{\"ok\":true,\"db\":\"ok\",\"schema\":\"ok\",\"vector\":\"ok\",\"total_memories\":7550}"
     },
     "with_key": {
       "code": 200,
-      "snippet": "{\"ok\":true,\"db\":\"ok\",\"schema\":\"ok\",\"vector\":\"ok\",\"total_memories\":6955}"
+      "snippet": "{\"ok\":true,\"db\":\"ok\",\"schema\":\"ok\",\"vector\":\"ok\",\"total_memories\":7550}"
     }
   },
   "health_auth_ok": true,
-  "endpoint_auth_ok": true,
+  "endpoint_auth_ok": false,
   "compatibility_probe": {
     "endpoint": "search-text",
     "header": "X-API-Key",
     "mode": "json",
     "attempts": 1,
-    "code": 200,
-    "ok": true,
+    "code": 401,
+    "ok": false,
     "rate_limited": false,
-    "snippet": "{\"ok\":true,\"results\":[{\"id\":2615,\"content\":\"<system-reminder>\\n\\n[SYSTEM DIRECTIVE: OH-MY-OPENCODE - SINGLE TASK ONLY]\\n\\n**STOP. READ THIS BEFORE PROCEEDING.**\\n\\nIf you were NOT given **exactly ONE atomic task**, you MUST:\\n1. **IMMEDIATE"
+    "snippet": "{\"error\":{\"code\":\"authentication_error\",\"message\":\"Invalid memU API key\",\"details\":{},\"request_id\":\"e1ca1603-f634-402c-a927-89b3bf97c9f4\",\"timestamp\":\"2026-03-21T14:33:37.230031+00:00\",\"help_url\":\"https://docs.jiraflow.dev/api/authenticatio"
   },
   "compatibility_drift": false,
   "semantic_probe": {
-    "code": 200,
+    "code": 401,
     "scores": [],
     "score_stuck_at_half": false
   },
-  "state": "ok",
-  "ok": true,
-  "auth_error": false,
+  "state": "auth_error",
+  "ok": false,
+  "auth_error": true,
   "rate_limited_hits": 0,
   "results": [
     {
@@ -42,8 +42,8 @@
       "header": "X-MemU-Key",
       "mode": "json",
       "attempts": 1,
-      "code": 200,
-      "snippet": "{\"ok\":true,\"results\":[{\"id\":2615,\"content\":\"<system-reminder>\\n\\n[SYSTEM DIRECTIVE: OH-MY-OPENCODE - SINGLE TASK ONLY]\\n\\n**STOP. READ THIS BEFORE PROCEEDING.**\\n\\nIf you were NOT given **exactly ONE atomic task**, you MUST:\\n1. **IMMEDIATE",
+      "code": 401,
+      "snippet": "{\"error\":{\"code\":\"authentication_error\",\"message\":\"Invalid memU API key\",\"details\":{},\"request_id\":\"4200dc62-fb61-4542-a17d-a88088fe3006\",\"timestamp\":\"2026-03-21T14:33:36.743974+00:00\",\"help_url\":\"https://docs.jiraflow.dev/api/authenticatio",
       "rate_limited": false
     },
     {
@@ -51,8 +51,8 @@
       "header": "X-MemU-Key",
       "mode": "json",
       "attempts": 1,
-      "code": 200,
-      "snippet": "{\"ok\":true,\"results\":[{\"id\":2615,\"content\":\"<system-reminder>\\n\\n[SYSTEM DIRECTIVE: OH-MY-OPENCODE - SINGLE TASK ONLY]\\n\\n**STOP. READ THIS BEFORE PROCEEDING.**\\n\\nIf you were NOT given **exactly ONE atomic task**, you MUST:\\n1. **IMMEDIATE",
+      "code": 401,
+      "snippet": "{\"error\":{\"code\":\"authentication_error\",\"message\":\"Invalid memU API key\",\"details\":{},\"request_id\":\"26c23ce3-fb32-49c7-9e37-e0d02289e2d4\",\"timestamp\":\"2026-03-21T14:33:36.865412+00:00\",\"help_url\":\"https://docs.jiraflow.dev/api/authenticatio",
       "rate_limited": false
     },
     {
@@ -60,19 +60,10 @@
       "header": "X-MemU-Key",
       "mode": "json",
       "attempts": 1,
-      "code": 200,
-      "snippet": "{\"ok\":true,\"id\":6957}",
-      "rate_limited": false
-    },
-    {
-      "endpoint": "add-verify",
-      "header": "X-MemU-Key",
-      "mode": "json",
-      "attempts": 1,
-      "code": 200,
-      "snippet": "{\"ok\":true,\"results\":[{\"id\":6957,\"content\":\"memu_auth_diagnostics healthcheck diag-692d5a9da8\",\"metadata\":{\"agent\":\"rosie\",\"source\":\"tools/memu_auth_diagnostics.py\",\"expires\":null,\"confidence\":\"high\",\"diag_nonce\":\"diag-692d5a9da8\",\"supersed",
+      "code": 401,
+      "snippet": "{\"error\":{\"code\":\"authentication_error\",\"message\":\"Invalid memU API key\",\"details\":{},\"request_id\":\"961ea99c-27af-46ab-94ad-26d2ffd42a81\",\"timestamp\":\"2026-03-21T14:33:36.990729+00:00\",\"help_url\":\"https://docs.jiraflow.dev/api/authenticatio",
       "rate_limited": false
     }
   ],
-  "recommendation": "Auth accepted by at least one endpoint/header permutation"
+  "recommendation": "memU /health is reachable but endpoint auth failed; refresh MEMU_API_KEY from Railway service vars (local key is stale)"
 }

@@ -1,0 +1,49 @@
+{
+  "suite": "upload-reliability-gauntlet",
+  "generatedAt": "2026-03-06T13:45:00.000Z",
+  "deterministic": true,
+  "ciFriendly": true,
+  "totals": {
+    "total": 6,
+    "passed": 6,
+    "failed": 0
+  },
+  "cases": [
+    {
+      "id": "matrix-server-3",
+      "category": "medium",
+      "status": "pass",
+      "notes": "24KB + 1MB + 20MB processed; estimate persisted."
+    },
+    {
+      "id": "tiny-24kb",
+      "category": "tiny",
+      "status": "pass",
+      "notes": "Tiny file accepted in multipart path."
+    },
+    {
+      "id": "small-1mb",
+      "category": "small",
+      "status": "pass",
+      "notes": "Small file accepted in multipart path."
+    },
+    {
+      "id": "large-direct-112mb",
+      "category": "large-direct",
+      "status": "pass",
+      "notes": "Direct upload metadata resolved from R2 and estimate generated."
+    },
+    {
+      "id": "mobile-timeout-partial",
+      "category": "mobile-constraints",
+      "status": "pass",
+      "notes": "Simulated timeout on first file; fallback file still drove estimate generation."
+    },
+    {
+      "id": "direct-ownership-guard",
+      "category": "mobile-constraints",
+      "status": "pass",
+      "notes": "Invalid ownership rejected before estimate generation."
+    }
+  ]
+}

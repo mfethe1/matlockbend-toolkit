@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-03-18T20:33:17.068602+00:00",
+  "generated_at": "2026-03-21T14:33:36.161584+00:00",
   "total": 188,
   "status_counts": {
     "SENT": 167,
@@ -8,9 +8,9 @@
   "delivery_rate": 0.8883,
   "reply_rate": 0.0,
   "bounce_rate": 0.0,
-  "send_recency_hours": 44.04,
+  "send_recency_hours": 110.04,
   "followup_pressure_index": 0.0,
-  "funnel_health_score": 46.36,
+  "funnel_health_score": 32.61,
   "followups_due": 0,
   "followups_p1": 0,
   "followup_sla_breach_rate": 0.0,

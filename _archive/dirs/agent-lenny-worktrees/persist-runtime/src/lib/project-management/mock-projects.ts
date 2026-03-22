@@ -1,0 +1,58 @@
+import type { ProjectRecord } from './types'
+
+export const MOCK_PROJECTS: ProjectRecord[] = [
+  {
+    id: 'project-001',
+    name: 'Maple Ridge Elementary Expansion',
+    client: 'Harrison County Schools',
+    status: 'Draft',
+    bidValue: 1825000,
+    bidDueDate: '2026-03-15',
+    updatedAt: '2026-02-24',
+  },
+  {
+    id: 'project-002',
+    name: 'Westbrook Utility Rehab',
+    client: 'City of Westbrook',
+    status: 'In Progress',
+    bidValue: 910000,
+    bidDueDate: '2026-03-08',
+    updatedAt: '2026-02-22',
+  },
+  {
+    id: 'project-003',
+    name: 'Cedar Logistics Warehouse Shell',
+    client: 'Cedar Logistics',
+    status: 'Review',
+    bidValue: 2350000,
+    bidDueDate: '2026-03-21',
+    updatedAt: '2026-02-23',
+  },
+  {
+    id: 'project-004',
+    name: 'Route 14 Culvert Replacement',
+    client: 'Indiana DOT District 6',
+    status: 'Submitted',
+    bidValue: 540000,
+    bidDueDate: '2026-02-28',
+    updatedAt: '2026-02-24',
+  },
+  {
+    id: 'project-005',
+    name: 'Southpoint Medical Tenant Buildout',
+    client: 'Summit Health Partners',
+    status: 'Won',
+    bidValue: 1260000,
+    bidDueDate: '2026-02-18',
+    updatedAt: '2026-02-20',
+  },
+  {
+    id: 'project-006',
+    name: 'Riverview Streetscape Phase 2',
+    client: 'Town of Riverview',
+    status: 'Lost',
+    bidValue: 780000,
+    bidDueDate: '2026-02-14',
+    updatedAt: '2026-02-19',
+  },
+]

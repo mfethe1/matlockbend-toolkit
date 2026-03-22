@@ -1,0 +1,89 @@
+{
+  "" : {
+    "diagnostics" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/ElevenLabsKit.build/Debug-iphoneos/ElevenLabsKit.build/Objects-normal/arm64/ElevenLabsKit-primary.dia",
+    "emit-module-dependencies" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/ElevenLabsKit.build/Debug-iphoneos/ElevenLabsKit.build/Objects-normal/arm64/ElevenLabsKit-primary-emit-module.d",
+    "emit-module-diagnostics" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/ElevenLabsKit.build/Debug-iphoneos/ElevenLabsKit.build/Objects-normal/arm64/ElevenLabsKit-primary-emit-module.dia",
+    "pch" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/ElevenLabsKit.build/Debug-iphoneos/ElevenLabsKit.build/Objects-normal/arm64/ElevenLabsKit-primary-Bridging-header.pch",
+    "swift-dependencies" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/ElevenLabsKit.build/Debug-iphoneos/ElevenLabsKit.build/Objects-normal/arm64/ElevenLabsKit-primary.swiftdeps"
+  },
+  "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/SourcePackages/checkouts/ElevenLabsKit/Sources/ElevenLabsKit/AudioToolboxClient.swift" : {
+    "const-values" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/ElevenLabsKit.build/Debug-iphoneos/ElevenLabsKit.build/Objects-normal/arm64/AudioToolboxClient.swiftconstvalues",
+    "dependencies" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/ElevenLabsKit.build/Debug-iphoneos/ElevenLabsKit.build/Objects-normal/arm64/AudioToolboxClient.d",
+    "diagnostics" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/ElevenLabsKit.build/Debug-iphoneos/ElevenLabsKit.build/Objects-normal/arm64/AudioToolboxClient.dia",
+    "index-unit-output-path" : "/ElevenLabsKit.build/Debug-iphoneos/ElevenLabsKit.build/Objects-normal/arm64/AudioToolboxClient.o",
+    "llvm-bc" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/ElevenLabsKit.build/Debug-iphoneos/ElevenLabsKit.build/Objects-normal/arm64/AudioToolboxClient.bc",
+    "object" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/ElevenLabsKit.build/Debug-iphoneos/ElevenLabsKit.build/Objects-normal/arm64/AudioToolboxClient.o",
+    "swift-dependencies" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/ElevenLabsKit.build/Debug-iphoneos/ElevenLabsKit.build/Objects-normal/arm64/AudioToolboxClient.swiftdeps",
+    "swiftmodule" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/ElevenLabsKit.build/Debug-iphoneos/ElevenLabsKit.build/Objects-normal/arm64/AudioToolboxClient~partial.swiftmodule"
+  },
+  "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/SourcePackages/checkouts/ElevenLabsKit/Sources/ElevenLabsKit/ElevenLabsKit.swift" : {
+    "const-values" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/ElevenLabsKit.build/Debug-iphoneos/ElevenLabsKit.build/Objects-normal/arm64/ElevenLabsKit.swiftconstvalues",
+    "dependencies" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/ElevenLabsKit.build/Debug-iphoneos/ElevenLabsKit.build/Objects-normal/arm64/ElevenLabsKit.d",
+    "diagnostics" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/ElevenLabsKit.build/Debug-iphoneos/ElevenLabsKit.build/Objects-normal/arm64/ElevenLabsKit.dia",
+    "index-unit-output-path" : "/ElevenLabsKit.build/Debug-iphoneos/ElevenLabsKit.build/Objects-normal/arm64/ElevenLabsKit.o",
+    "llvm-bc" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/ElevenLabsKit.build/Debug-iphoneos/ElevenLabsKit.build/Objects-normal/arm64/ElevenLabsKit.bc",
+    "object" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/ElevenLabsKit.build/Debug-iphoneos/ElevenLabsKit.build/Objects-normal/arm64/ElevenLabsKit.o",
+    "swift-dependencies" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/ElevenLabsKit.build/Debug-iphoneos/ElevenLabsKit.build/Objects-normal/arm64/ElevenLabsKit.swiftdeps",
+    "swiftmodule" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/ElevenLabsKit.build/Debug-iphoneos/ElevenLabsKit.build/Objects-normal/arm64/ElevenLabsKit~partial.swiftmodule"
+  },
+  "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/SourcePackages/checkouts/ElevenLabsKit/Sources/ElevenLabsKit/ElevenLabsTTS.swift" : {
+    "const-values" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/ElevenLabsKit.build/Debug-iphoneos/ElevenLabsKit.build/Objects-normal/arm64/ElevenLabsTTS.swiftconstvalues",
+    "dependencies" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/ElevenLabsKit.build/Debug-iphoneos/ElevenLabsKit.build/Objects-normal/arm64/ElevenLabsTTS.d",
+    "diagnostics" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/ElevenLabsKit.build/Debug-iphoneos/ElevenLabsKit.build/Objects-normal/arm64/ElevenLabsTTS.dia",
+    "index-unit-output-path" : "/ElevenLabsKit.build/Debug-iphoneos/ElevenLabsKit.build/Objects-normal/arm64/ElevenLabsTTS.o",
+    "llvm-bc" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/ElevenLabsKit.build/Debug-iphoneos/ElevenLabsKit.build/Objects-normal/arm64/ElevenLabsTTS.bc",
+    "object" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/ElevenLabsKit.build/Debug-iphoneos/ElevenLabsKit.build/Objects-normal/arm64/ElevenLabsTTS.o",
+    "swift-dependencies" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/ElevenLabsKit.build/Debug-iphoneos/ElevenLabsKit.build/Objects-normal/arm64/ElevenLabsTTS.swiftdeps",
+    "swiftmodule" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/ElevenLabsKit.build/Debug-iphoneos/ElevenLabsKit.build/Objects-normal/arm64/ElevenLabsTTS~partial.swiftmodule"
+  },
+  "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/SourcePackages/checkouts/ElevenLabsKit/Sources/ElevenLabsKit/PCMPlayerNode.swift" : {
+    "const-values" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/ElevenLabsKit.build/Debug-iphoneos/ElevenLabsKit.build/Objects-normal/arm64/PCMPlayerNode.swiftconstvalues",
+    "dependencies" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/ElevenLabsKit.build/Debug-iphoneos/ElevenLabsKit.build/Objects-normal/arm64/PCMPlayerNode.d",
+    "diagnostics" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/ElevenLabsKit.build/Debug-iphoneos/ElevenLabsKit.build/Objects-normal/arm64/PCMPlayerNode.dia",
+    "index-unit-output-path" : "/ElevenLabsKit.build/Debug-iphoneos/ElevenLabsKit.build/Objects-normal/arm64/PCMPlayerNode.o",
+    "llvm-bc" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/ElevenLabsKit.build/Debug-iphoneos/ElevenLabsKit.build/Objects-normal/arm64/PCMPlayerNode.bc",
+    "object" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/ElevenLabsKit.build/Debug-iphoneos/ElevenLabsKit.build/Objects-normal/arm64/PCMPlayerNode.o",
+    "swift-dependencies" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/ElevenLabsKit.build/Debug-iphoneos/ElevenLabsKit.build/Objects-normal/arm64/PCMPlayerNode.swiftdeps",
+    "swiftmodule" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/ElevenLabsKit.build/Debug-iphoneos/ElevenLabsKit.build/Objects-normal/arm64/PCMPlayerNode~partial.swiftmodule"
+  },
+  "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/SourcePackages/checkouts/ElevenLabsKit/Sources/ElevenLabsKit/PCMStreamingAudioPlayer.swift" : {
+    "const-values" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/ElevenLabsKit.build/Debug-iphoneos/ElevenLabsKit.build/Objects-normal/arm64/PCMStreamingAudioPlayer.swiftconstvalues",
+    "dependencies" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/ElevenLabsKit.build/Debug-iphoneos/ElevenLabsKit.build/Objects-normal/arm64/PCMStreamingAudioPlayer.d",
+    "diagnostics" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/ElevenLabsKit.build/Debug-iphoneos/ElevenLabsKit.build/Objects-normal/arm64/PCMStreamingAudioPlayer.dia",
+    "index-unit-output-path" : "/ElevenLabsKit.build/Debug-iphoneos/ElevenLabsKit.build/Objects-normal/arm64/PCMStreamingAudioPlayer.o",
+    "llvm-bc" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/ElevenLabsKit.build/Debug-iphoneos/ElevenLabsKit.build/Objects-normal/arm64/PCMStreamingAudioPlayer.bc",
+    "object" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/ElevenLabsKit.build/Debug-iphoneos/ElevenLabsKit.build/Objects-normal/arm64/PCMStreamingAudioPlayer.o",
+    "swift-dependencies" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/ElevenLabsKit.build/Debug-iphoneos/ElevenLabsKit.build/Objects-normal/arm64/PCMStreamingAudioPlayer.swiftdeps",
+    "swiftmodule" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/ElevenLabsKit.build/Debug-iphoneos/ElevenLabsKit.build/Objects-normal/arm64/PCMStreamingAudioPlayer~partial.swiftmodule"
+  },
+  "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/SourcePackages/checkouts/ElevenLabsKit/Sources/ElevenLabsKit/StreamingAudioPlayback.swift" : {
+    "const-values" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/ElevenLabsKit.build/Debug-iphoneos/ElevenLabsKit.build/Objects-normal/arm64/StreamingAudioPlayback.swiftconstvalues",
+    "dependencies" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/ElevenLabsKit.build/Debug-iphoneos/ElevenLabsKit.build/Objects-normal/arm64/StreamingAudioPlayback.d",
+    "diagnostics" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/ElevenLabsKit.build/Debug-iphoneos/ElevenLabsKit.build/Objects-normal/arm64/StreamingAudioPlayback.dia",
+    "index-unit-output-path" : "/ElevenLabsKit.build/Debug-iphoneos/ElevenLabsKit.build/Objects-normal/arm64/StreamingAudioPlayback.o",
+    "llvm-bc" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/ElevenLabsKit.build/Debug-iphoneos/ElevenLabsKit.build/Objects-normal/arm64/StreamingAudioPlayback.bc",
+    "object" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/ElevenLabsKit.build/Debug-iphoneos/ElevenLabsKit.build/Objects-normal/arm64/StreamingAudioPlayback.o",
+    "swift-dependencies" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/ElevenLabsKit.build/Debug-iphoneos/ElevenLabsKit.build/Objects-normal/arm64/StreamingAudioPlayback.swiftdeps",
+    "swiftmodule" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/ElevenLabsKit.build/Debug-iphoneos/ElevenLabsKit.build/Objects-normal/arm64/StreamingAudioPlayback~partial.swiftmodule"
+  },
+  "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/SourcePackages/checkouts/ElevenLabsKit/Sources/ElevenLabsKit/StreamingAudioPlayer.swift" : {
+    "const-values" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/ElevenLabsKit.build/Debug-iphoneos/ElevenLabsKit.build/Objects-normal/arm64/StreamingAudioPlayer.swiftconstvalues",
+    "dependencies" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/ElevenLabsKit.build/Debug-iphoneos/ElevenLabsKit.build/Objects-normal/arm64/StreamingAudioPlayer.d",
+    "diagnostics" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/ElevenLabsKit.build/Debug-iphoneos/ElevenLabsKit.build/Objects-normal/arm64/StreamingAudioPlayer.dia",
+    "index-unit-output-path" : "/ElevenLabsKit.build/Debug-iphoneos/ElevenLabsKit.build/Objects-normal/arm64/StreamingAudioPlayer.o",
+    "llvm-bc" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/ElevenLabsKit.build/Debug-iphoneos/ElevenLabsKit.build/Objects-normal/arm64/StreamingAudioPlayer.bc",
+    "object" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/ElevenLabsKit.build/Debug-iphoneos/ElevenLabsKit.build/Objects-normal/arm64/StreamingAudioPlayer.o",
+    "swift-dependencies" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/ElevenLabsKit.build/Debug-iphoneos/ElevenLabsKit.build/Objects-normal/arm64/StreamingAudioPlayer.swiftdeps",
+    "swiftmodule" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/ElevenLabsKit.build/Debug-iphoneos/ElevenLabsKit.build/Objects-normal/arm64/StreamingAudioPlayer~partial.swiftmodule"
+  },
+  "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/SourcePackages/checkouts/ElevenLabsKit/Sources/ElevenLabsKit/TalkTTSValidation.swift" : {
+    "const-values" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/ElevenLabsKit.build/Debug-iphoneos/ElevenLabsKit.build/Objects-normal/arm64/TalkTTSValidation.swiftconstvalues",
+    "dependencies" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/ElevenLabsKit.build/Debug-iphoneos/ElevenLabsKit.build/Objects-normal/arm64/TalkTTSValidation.d",
+    "diagnostics" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/ElevenLabsKit.build/Debug-iphoneos/ElevenLabsKit.build/Objects-normal/arm64/TalkTTSValidation.dia",
+    "index-unit-output-path" : "/ElevenLabsKit.build/Debug-iphoneos/ElevenLabsKit.build/Objects-normal/arm64/TalkTTSValidation.o",
+    "llvm-bc" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/ElevenLabsKit.build/Debug-iphoneos/ElevenLabsKit.build/Objects-normal/arm64/TalkTTSValidation.bc",
+    "object" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/ElevenLabsKit.build/Debug-iphoneos/ElevenLabsKit.build/Objects-normal/arm64/TalkTTSValidation.o",
+    "swift-dependencies" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/ElevenLabsKit.build/Debug-iphoneos/ElevenLabsKit.build/Objects-normal/arm64/TalkTTSValidation.swiftdeps",
+    "swiftmodule" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/ElevenLabsKit.build/Debug-iphoneos/ElevenLabsKit.build/Objects-normal/arm64/TalkTTSValidation~partial.swiftmodule"
+  }
+}

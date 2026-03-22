@@ -1,0 +1,11 @@
+#!/usr/bin/env sh
+. "$(dirname -- "$0")/_/husky.sh"
+
+echo "🏗️ Running pre-commit quality checks..."
+
+# 1. Lint and Run Related Tests
+npx lint-staged
+
+# 2. Ensure Build Passes
+echo "🔨 Verifying production build..."
+npm run build

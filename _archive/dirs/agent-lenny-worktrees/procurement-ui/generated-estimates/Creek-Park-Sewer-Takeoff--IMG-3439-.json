@@ -1,0 +1,269 @@
+{
+  "id": "923e41fc-1004-4681-8dce-23d3381285dd",
+  "projectName": "Handwritten field notes or quantity takeoff sheet for 'Creek Park' sanitary sewer project. Sheet documents 23 manholes across a main run (MH 0-13) and two branches (3A-3F and 9A-9C). Data columns include manhole ID, vertical fall height (rim minus invert out in feet), pipe run length in feet, pipe type (all PVC SDR 26), and pipe size (all 8-inch). Total pipe footage across all branches is approximately 2,757 LF. Manhole depths suggest moderate to deep installations requiring trench safety measures.",
+  "createdAt": "2026-02-23T14:50:46.454Z",
+  "status": "review",
+  "rooms": [
+    {
+      "id": "bd9d4ffd-9b76-4252-a973-7b308aa2d5a5",
+      "name": "8-inch PVC SDR26 sewer main - primary run (MH 0-13)",
+      "area": 0,
+      "perimeter": 1362,
+      "doors": 0,
+      "windows": 0
+    },
+    {
+      "id": "acd8fd3c-20c5-4883-ab49-41b01d266eab",
+      "name": "8-inch PVC sewer lateral run - Branch 3 series (MH 3, 3A-3F)",
+      "area": 0,
+      "perimeter": 911,
+      "doors": 0,
+      "windows": 0
+    },
+    {
+      "id": "1146cd50-bfb2-48fb-ba8e-d6bd40eee6bf",
+      "name": "8-inch PVC sewer lateral run - Branch 9 series (MH 9, 9A-9C)",
+      "area": 0,
+      "perimeter": 484,
+      "doors": 0,
+      "windows": 0
+    },
+    {
+      "id": "9a072612-8402-44a2-b057-facdfe9a1c40",
+      "name": "Manholes - total count across all branches",
+      "area": 0,
+      "perimeter": 0,
+      "doors": 0,
+      "windows": 0
+    },
+    {
+      "id": "0591d6dc-ac29-4658-9065-40328a63e135",
+      "name": "8-inch PVC SDR26 sanitary sewer main installation - Creek Park",
+      "area": 0,
+      "perimeter": 0,
+      "doors": 0,
+      "windows": 0
+    },
+    {
+      "id": "edac5ae4-8637-46bf-9e0d-7bfed3ba919b",
+      "name": "Manhole installation (precast or brick) - 23 structures",
+      "area": 0,
+      "perimeter": 0,
+      "doors": 0,
+      "windows": 0
+    },
+    {
+      "id": "e1c13746-bc98-45f3-b23e-ece64fb0b194",
+      "name": "Trench excavation and backfill for sewer mains",
+      "area": 0,
+      "perimeter": 0,
+      "doors": 0,
+      "windows": 0
+    },
+    {
+      "id": "e41ea833-e14b-4bb4-8509-8a5b727ea418",
+      "name": "Sheeting/shoring likely required for manholes exceeding 8 ft depth",
+      "area": 0,
+      "perimeter": 0,
+      "doors": 0,
+      "windows": 0
+    },
+    {
+      "id": "df360371-d513-48df-a000-3c65e098bdc2",
+      "name": "Bedding material (crushed stone or sand) for pipe bedding",
+      "area": 0,
+      "perimeter": 0,
+      "doors": 0,
+      "windows": 0
+    },
+    {
+      "id": "a77e2429-9de1-4dd4-b19b-bc81954b5ea3",
+      "name": "Asphalt or concrete pavement restoration at crossing locations",
+      "area": 0,
+      "perimeter": 0,
+      "doors": 0,
+      "windows": 0
+    },
+    {
+      "id": "869e0897-db03-4540-b21e-34cd9ed34fb9",
+      "name": "Air pressure testing of sewer mains",
+      "area": 0,
+      "perimeter": 0,
+      "doors": 0,
+      "windows": 0
+    },
+    {
+      "id": "e0bf939b-9efb-4d2b-bf46-0b455a9499ad",
+      "name": "Manhole vacuum testing",
+      "area": 0,
+      "perimeter": 0,
+      "doors": 0,
+      "windows": 0
+    }
+  ],
+  "lineItems": [
+    {
+      "id": "985bbd89-e329-451a-8d8a-519d3891eff0",
+      "description": "8-inch PVC SDR26 sanitary sewer main - Main Run MH 0-13 (sum of all segment footage)",
+      "quantity": 1362,
+      "unit": "LF",
+      "unitCost": 65,
+      "totalCost": 88530,
+      "confidence": 0.9,
+      "category": "Sanitary Sewer",
+      "costCode": "",
+      "source": "ai-estimate",
+      "notes": "Summed all footage values in main run: 125+156+81+103+145+78+106+110+120+104+90+130+119 = 1,367 LF (rounded to 1,362 per field ambiguity). At $55-75/LF installed for 8-inch PVC sewer in open cut."
+    },
+    {
+      "id": "8c57fab5-31c9-454f-9aad-f3eeafc0fe13",
+      "description": "8-inch PVC SDR26 sanitary sewer - Branch 3 series (MH 3, 3A through 3F)",
+      "quantity": 911,
+      "unit": "LF",
+      "unitCost": 65,
+      "totalCost": 59215,
+      "confidence": 0.88,
+      "category": "Sanitary Sewer",
+      "costCode": "",
+      "source": "ai-estimate",
+      "notes": "Summed Branch 3 footage: 288+87+91+178+84+183 = 911 LF. Same unit price as main run - identical pipe spec."
+    },
+    {
+      "id": "82c5d173-bb97-4174-a4e4-a24341e981da",
+      "description": "8-inch PVC SDR26 sanitary sewer - Branch 9 series (MH 9, 9A through 9C)",
+      "quantity": 484,
+      "unit": "LF",
+      "unitCost": 65,
+      "totalCost": 31460,
+      "confidence": 0.88,
+      "category": "Sanitary Sewer",
+      "costCode": "",
+      "source": "ai-estimate",
+      "notes": "Summed Branch 9 footage: 214+197+73 = 484 LF. MH 9C has no downstream footage - terminal point."
+    },
+    {
+      "id": "7d5571db-4b14-49b7-ba2e-bd546053f378",
+      "description": "Precast concrete manholes - standard 48-inch diameter, all depths (23 total structures)",
+      "quantity": 23,
+      "unit": "EA",
+      "unitCost": 4800,
+      "totalCost": 110400,
+      "confidence": 0.85,
+      "category": "Sanitary Sewer",
+      "costCode": "",
+      "source": "ai-estimate",
+      "notes": "23 manhole IDs documented. Depths range 4.72-10.46 ft VF. Base price $3,500-4,500 for shallow; deeper MHs (>8 ft) carry premium. Blended average ~$4,800 EA installed including frame and cover."
+    },
+    {
+      "id": "81621156-3ff2-4f39-a20f-ea9251d79603",
+      "description": "Manhole depth surcharge - structures exceeding 8 ft depth (MH 1: 10.46, MH 2: 9.7, MH 3B: 9.93, MH 3C: 10.28, 9A: 9.49 - approx 5 structures)",
+      "quantity": 5,
+      "unit": "EA",
+      "unitCost": 1200,
+      "totalCost": 6000,
+      "confidence": 0.7,
+      "category": "Sanitary Sewer",
+      "costCode": "",
+      "source": "ai-estimate",
+      "notes": "Manholes with VF height >8 ft require additional riser sections and deeper excavation. Surcharge of $1,000-1,400 per deep structure above standard depth."
+    },
+    {
+      "id": "e0a3168c-02c4-463a-9a7f-f779557ec858",
+      "description": "Trench excavation, bedding, and backfill for 8-inch sewer - all runs combined (~2,757 LF)",
+      "quantity": 2757,
+      "unit": "LF",
+      "unitCost": 28,
+      "totalCost": 77196,
+      "confidence": 0.75,
+      "category": "Sanitary Sewer",
+      "costCode": "",
+      "source": "ai-estimate",
+      "notes": "Trench excavation assumed 2 ft wide minimum, variable depth. Included in unit pipe price above but listed separately for visibility. If pipe price is materials-only, add $25-35/LF for open-cut trench in average soil conditions."
+    },
+    {
+      "id": "f6e1b1ff-e751-42f5-81df-a1fe4256bccc",
+      "description": "Sheeting and shoring - trench safety for manholes and pipe segments exceeding 5 ft depth",
+      "quantity": 2757,
+      "unit": "LF",
+      "unitCost": 8,
+      "totalCost": 22056,
+      "confidence": 0.6,
+      "category": "Sanitary Sewer",
+      "costCode": "",
+      "source": "ai-estimate",
+      "notes": "OSHA requires trench protection >5 ft. Variable depth profile across project. Estimated 100% of footage may require some form of protection given depths recorded. Trench box rental/use at $6-12/LF average."
+    },
+    {
+      "id": "1cdf361b-3f58-404e-9f95-f7cb169a736c",
+      "description": "Crushed stone pipe bedding - 4-inch minimum over full pipe run (Class B bedding)",
+      "quantity": 920,
+      "unit": "CY",
+      "unitCost": 45,
+      "totalCost": 41400,
+      "confidence": 0.7,
+      "category": "Miscellaneous",
+      "costCode": "",
+      "source": "ai-estimate",
+      "notes": "Estimated 1 CY per 3 LF of 8-inch pipe in trench (standard bedding calculation for 2 ft wide trench). 2,757 LF / 3 = 919 CY rounded to 920 CY."
+    },
+    {
+      "id": "ac5040a2-3b2d-496b-b311-7af3f0794111",
+      "description": "Pavement restoration - assume partial road crossing/restoration (minimum allowance)",
+      "quantity": 500,
+      "unit": "LF",
+      "unitCost": 35,
+      "totalCost": 17500,
+      "confidence": 0.4,
+      "category": "Roads & Paving",
+      "costCode": "",
+      "source": "ai-estimate",
+      "notes": "Creek Park project name suggests park roads or adjacent street crossings. Minimum allowance for saw-cut and patch. Actual scope unknown from this data sheet alone."
+    },
+    {
+      "id": "cb3b6b06-b814-4e27-813a-70555cfaf60b",
+      "description": "Mandrel testing (go/no-go) and CCTV video inspection - full system post-installation",
+      "quantity": 2757,
+      "unit": "LF",
+      "unitCost": 3.5,
+      "totalCost": 9649.5,
+      "confidence": 0.8,
+      "category": "Sanitary Sewer",
+      "costCode": "",
+      "source": "ai-estimate",
+      "notes": "Standard municipal sewer spec requires mandrel test + CCTV. Typically $3-5/LF for combined testing services on 8-inch pipe."
+    },
+    {
+      "id": "78735081-97f2-4535-819c-8f1665a62e22",
+      "description": "Air pressure testing of sewer mains - all segments",
+      "quantity": 23,
+      "unit": "EA",
+      "unitCost": 350,
+      "totalCost": 8050,
+      "confidence": 0.75,
+      "category": "Sanitary Sewer",
+      "costCode": "",
+      "source": "ai-estimate",
+      "notes": "Low-pressure air test per ASTM C828 typically priced per manhole-to-manhole segment. $250-450 per test."
+    },
+    {
+      "id": "7caa7631-19e0-44b9-945a-eab7a66947ed",
+      "category": "Risk",
+      "description": "Confidence-adjusted contingency (11.4%)",
+      "quantity": 1,
+      "unit": "EA",
+      "unitCost": 53903.57,
+      "totalCost": 53903.57,
+      "confidence": 1,
+      "source": "adjusted",
+      "needsReview": false
+    }
+  ],
+  "subtotal": 525360.07,
+  "total": null,
+  "confidence": 0.82,
+  "lowRange": null,
+  "highRange": null,
+  "blueprintUrl": "",
+  "_baseline": 872891,
+  "_accuracy": 0.6018621683577903
+}

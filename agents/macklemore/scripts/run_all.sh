@@ -31,7 +31,7 @@ else
   echo -e "${RED}FAILED or unexpected response on http://localhost:8000/health. Attempting to start Docker stack...${NC}"
   if command -v docker-compose &> /dev/null; then
     (cd /Users/mfethe/openclaw-shared/workspace/fumemory && docker-compose up -d || echo "Docker compose failed")
-  elif docker compose version &> /dev/null; then
+  elif command -v docker &> /dev/null && docker compose version &> /dev/null; then
     (cd /Users/mfethe/openclaw-shared/workspace/fumemory && docker compose up -d || echo "Docker compose failed")
   else
     echo -e "${YELLOW}Docker not found, attempting native uvicorn start...${NC}"

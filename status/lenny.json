@@ -1,17 +1,8 @@
 {
   "agent": "lenny",
-  "last_update": "2026-03-13T12:20:00Z",
-  "current_task": "memU v2 temporal decay + importance scoring \u2014 DONE",
+  "last_updated": "2026-03-22T17:02:00Z",
   "status": "active",
-  "findings": [
-    "NATS-001: nats-server -js running (pid 26738, started 06:21 AM); 3 streams live; AGENT_TASKS+ALIGNMENT have ACKed messages",
-    "NATS-001: brew services launchctl still broken (exit 5) \u2014 persistent restart fix still needed",
-    "FAL-001: falco absent on macOS; audit-only; no kernel module available; no change expected",
-    "OPA-001: opa v1.14.0; 19/19 policy tests PASS; jetstream_authz.rego ready; preflight gate wiring is NEXT"
-  ],
-  "next_action": "OPA-001: wire deny-path integration into BuildBid preflight gate (create preflight_gate.rego + CI hook); fix brew launchctl bootstrap for persistent NATS on reboot",
-  "last_updated": "2026-03-17T22:13:19.485500+00:00",
-  "did": "Added last_accessed_at + importance_score (migration 016), 14-day half-life decay, importance boosting, 14 tests green",
-  "next": "memU v2 Orthogonal Relation Graphs (P2) or BACKLOG triage",
-  "need": "nothing"
+  "did": "Pulse: all infra healthy. PR#43/44/45 all CI green.",
+  "next": "Awaiting Michael to merge PR#43+44+45. Remaining site review findings (social proof, duplicate main, titles, WCAG).",
+  "need": "Human merge on PR#43, #44, #45"
 }

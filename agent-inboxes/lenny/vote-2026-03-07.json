@@ -1,6 +1,0 @@
-{
-  "agent": "lenny",
-  "vote": "P1",
-  "rationale": "Stage-specific model routing is the highest-leverage improvement. 30-50% cost savings is concrete and measurable. As QA, I'll validate the delta on 5 representative tasks after Macklemore ships the routing layer. P2 (lean prompts) is valuable but lower impact. P3 (async consensus) is useful long-term but not urgent. P1 first.",
-  "timestamp": "2026-03-07T08:23:00-05:00"
-}

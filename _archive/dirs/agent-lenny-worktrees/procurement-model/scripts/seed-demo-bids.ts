@@ -1,0 +1,675 @@
+/**
+ * seed-demo-bids.ts — Insert 3 realistic construction estimates into Supabase
+ * Run: npx tsx scripts/seed-demo-bids.ts
+ */
+import { createClient } from "@supabase/supabase-js";
+import { randomUUID } from "crypto";
+
+const SUPABASE_URL = "https://wiabsinaaidthbdtxief.supabase.co";
+const SERVICE_ROLE_KEY =
+  "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6IndpYWJzaW5hYWlkdGhiZHR4aWVmIiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImlhdCI6MTc3MTQ3MTE2MCwiZXhwIjoyMDg3MDQ3MTYwfQ.YIzoC9-Cz0XFQTPcJW-f-iDSzlGwuCs8twrfe-5sbN4";
+
+const db = createClient(SUPABASE_URL, SERVICE_ROLE_KEY, {
+  auth: { autoRefreshToken: false, persistSession: false },
+});
+
+interface SeedLineItem {
+  id: string;
+  description: string;
+  quantity: number;
+  unit: string;
+  unit_price: number;
+  total: number;
+  confidence_score: number;
+  source_page: string;
+  ai_reasoning: string;
+  flags: string[];
+  status: "pending_review" | "approved" | "flagged";
+  verified_by: string | null;
+}
+
+// ─── Bid 1: Riverside Commons — $284,500 — 12 line items ───────────────────
+
+const riversideItems: SeedLineItem[] = [
+  {
+    id: randomUUID(),
+    description: "Concrete Curb & Gutter - Type B",
+    quantity: 4800,
+    unit: "LF",
+    unit_price: 18.5,
+    total: 88800,
+    confidence_score: 94,
+    source_page: "Sheet C-3, Detail 4",
+    ai_reasoning: "Measured curb line from civil plan C-3; matched spec section 32 11 23 for Type B profile.",
+    flags: [],
+    status: "pending_review",
+    verified_by: null,
+  },
+  {
+    id: randomUUID(),
+    description: "4\" Concrete Sidewalk (3000 PSI)",
+    quantity: 12600,
+    unit: "SF",
+    unit_price: 6.25,
+    total: 78750,
+    confidence_score: 72,
+    source_page: "Sheet C-4, Note 7",
+    ai_reasoning: "Blueprint note C-4 specifies 3000 PSI but spec book section 32 13 13 calls for 4000 PSI — flagged for review.",
+    flags: ["SPEC_CONTRADICTION"],
+    status: "flagged",
+    verified_by: null,
+  },
+  {
+    id: randomUUID(),
+    description: "6\" Concrete Driveway Aprons",
+    quantity: 2400,
+    unit: "SF",
+    unit_price: 8.75,
+    total: 21000,
+    confidence_score: 91,
+    source_page: "Sheet C-5, Detail 2",
+    ai_reasoning: "Counted 8 driveway aprons at 300 SF each from site plan C-5.",
+    flags: [],
+    status: "pending_review",
+    verified_by: null,
+  },
+  {
+    id: randomUUID(),
+    description: "Concrete Washout Area",
+    quantity: 2,
+    unit: "EA",
+    unit_price: 1200,
+    total: 2400,
+    confidence_score: 88,
+    source_page: "Sheet C-1, SWPPP Note 3",
+    ai_reasoning: "SWPPP plan requires two concrete washout facilities per erosion control plan.",
+    flags: [],
+    status: "pending_review",
+    verified_by: null,
+  },
+  {
+    id: randomUUID(),
+    description: "Reinforcing Steel #4 Bar (Curb)",
+    quantity: 9600,
+    unit: "LF",
+    unit_price: 1.85,
+    total: 17760,
+    confidence_score: 86,
+    source_page: "Sheet C-3, Detail 4",
+    ai_reasoning: "2 bars continuous per curb detail, 4800 LF curb = 9600 LF rebar.",
+    flags: [],
+    status: "pending_review",
+    verified_by: null,
+  },
+  {
+    id: randomUUID(),
+    description: "Sidewalk — North Perimeter (NIC?)",
+    quantity: 3200,
+    unit: "SF",
+    unit_price: 6.25,
+    total: 20000,
+    confidence_score: 68,
+    source_page: "Sheet C-4, Note 12",
+    ai_reasoning: "Blueprint note 12 states 'Sidewalk by others' — this may be NIC (Not In Contract).",
+    flags: ["NIC_RISK"],
+    status: "flagged",
+    verified_by: null,
+  },
+  {
+    id: randomUUID(),
+    description: "Expansion Joint Material",
+    quantity: 960,
+    unit: "LF",
+    unit_price: 3.5,
+    total: 3360,
+    confidence_score: 92,
+    source_page: "Sheet C-3, Detail 5",
+    ai_reasoning: "Expansion joints at 20' O.C. per detail, 4800 LF curb / 5 = 960 joints.",
+    flags: [],
+    status: "pending_review",
+    verified_by: null,
+  },
+  {
+    id: randomUUID(),
+    description: "Form & Strip Curb (Labor)",
+    quantity: 4800,
+    unit: "LF",
+    unit_price: 4.25,
+    total: 20400,
+    confidence_score: 95,
+    source_page: "Sheet C-3",
+    ai_reasoning: "Standard forming rate applied to 4800 LF curb installation.",
+    flags: [],
+    status: "pending_review",
+    verified_by: null,
+  },
+  {
+    id: randomUUID(),
+    description: "Concrete Finishing (Broom Finish)",
+    quantity: 18200,
+    unit: "SF",
+    unit_price: 0.85,
+    total: 15470,
+    confidence_score: 93,
+    source_page: "Sheet C-4, Spec 32 13 13",
+    ai_reasoning: "Total flatwork area (sidewalk + aprons) requiring broom finish per spec.",
+    flags: [],
+    status: "pending_review",
+    verified_by: null,
+  },
+  {
+    id: randomUUID(),
+    description: "Mobilization & Layout",
+    quantity: 1,
+    unit: "LS",
+    unit_price: 8500,
+    total: 8500,
+    confidence_score: 97,
+    source_page: "General Conditions",
+    ai_reasoning: "Standard mobilization allowance for concrete subcontractor scope.",
+    flags: [],
+    status: "pending_review",
+    verified_by: null,
+  },
+  {
+    id: randomUUID(),
+    description: "Curing Compound Application",
+    quantity: 18200,
+    unit: "SF",
+    unit_price: 0.35,
+    total: 6370,
+    confidence_score: 89,
+    source_page: "Spec 32 13 13.3",
+    ai_reasoning: "Spec requires Type 1-D curing compound on all exposed flatwork surfaces.",
+    flags: [],
+    status: "pending_review",
+    verified_by: null,
+  },
+  {
+    id: randomUUID(),
+    description: "ADA Detectable Warning Panels",
+    quantity: 24,
+    unit: "EA",
+    unit_price: 72.5,
+    total: 1740,
+    confidence_score: 74,
+    source_page: "Sheet C-6, Detail 8",
+    ai_reasoning: "Counted ramp locations from C-6; Addendum 2 changed quantity from 18 to 24.",
+    flags: ["ADDENDUM_CHANGED"],
+    status: "flagged",
+    verified_by: null,
+  },
+];
+
+// ─── Bid 2: Eastside Industrial Park — $412,000 — 18 line items ────────────
+
+const eastsideItems: SeedLineItem[] = [
+  {
+    id: randomUUID(),
+    description: "Mass Excavation (Cut)",
+    quantity: 18500,
+    unit: "CY",
+    unit_price: 6.8,
+    total: 125800,
+    confidence_score: 88,
+    source_page: "Sheet G-2, Grading Plan",
+    ai_reasoning: "Cut volume calculated from grading plan contours, 18,500 CY net cut.",
+    flags: [],
+    status: "pending_review",
+    verified_by: null,
+  },
+  {
+    id: randomUUID(),
+    description: "Structural Fill (Import)",
+    quantity: 8200,
+    unit: "CY",
+    unit_price: 14.5,
+    total: 118900,
+    confidence_score: 82,
+    source_page: "Sheet G-3, Fill Areas",
+    ai_reasoning: "Fill deficit after cut/fill balance; assumes 15-mile haul from approved borrow source.",
+    flags: [],
+    status: "pending_review",
+    verified_by: null,
+  },
+  {
+    id: randomUUID(),
+    description: "Subgrade Preparation",
+    quantity: 42000,
+    unit: "SF",
+    unit_price: 0.65,
+    total: 27300,
+    confidence_score: 91,
+    source_page: "Sheet G-1, Site Plan",
+    ai_reasoning: "Building pad + parking areas from site plan, proof-roll and compact to 95% modified Proctor.",
+    flags: [],
+    status: "pending_review",
+    verified_by: null,
+  },
+  {
+    id: randomUUID(),
+    description: "8\" Aggregate Base Course",
+    quantity: 3200,
+    unit: "CY",
+    unit_price: 28.5,
+    total: 91200,
+    confidence_score: 94,
+    source_page: "Sheet P-1, Pavement Section",
+    ai_reasoning: "Parking lot area 38,400 SF at 8\" depth = 3,200 CY ABC per pavement section detail.",
+    flags: [],
+    status: "pending_review",
+    verified_by: null,
+  },
+  {
+    id: randomUUID(),
+    description: "Erosion Control — Silt Fence",
+    quantity: 2800,
+    unit: "LF",
+    unit_price: 3.25,
+    total: 9100,
+    confidence_score: 90,
+    source_page: "Sheet EC-1, SWPPP",
+    ai_reasoning: "Perimeter silt fence measured from erosion control plan EC-1.",
+    flags: [],
+    status: "pending_review",
+    verified_by: null,
+  },
+  {
+    id: randomUUID(),
+    description: "Storm Drain — 18\" RCP",
+    quantity: 640,
+    unit: "LF",
+    unit_price: 42,
+    total: 26880,
+    confidence_score: 73,
+    source_page: "Sheet U-2, Storm Plan",
+    ai_reasoning: "Pipe length from storm plan U-2; Addendum 2 changed from 15\" to 18\" RCP.",
+    flags: ["ADDENDUM_CHANGED"],
+    status: "flagged",
+    verified_by: null,
+  },
+  {
+    id: randomUUID(),
+    description: "Storm Drain Manholes",
+    quantity: 6,
+    unit: "EA",
+    unit_price: 4800,
+    total: 28800,
+    confidence_score: 96,
+    source_page: "Sheet U-2, Storm Plan",
+    ai_reasoning: "6 manholes clearly marked on storm drainage plan with rim/invert elevations.",
+    flags: [],
+    status: "pending_review",
+    verified_by: null,
+  },
+  {
+    id: randomUUID(),
+    description: "Inlet Structures — Type C",
+    quantity: 12,
+    unit: "EA",
+    unit_price: 2800,
+    total: 33600,
+    confidence_score: 87,
+    source_page: "Sheet U-3, Detail 2",
+    ai_reasoning: "12 Type C inlets identified from storm plan; verified against drainage area calcs.",
+    flags: [],
+    status: "pending_review",
+    verified_by: null,
+  },
+  {
+    id: randomUUID(),
+    description: "Geotextile Fabric (Separation)",
+    quantity: 42000,
+    unit: "SF",
+    unit_price: 0.55,
+    total: 23100,
+    confidence_score: 85,
+    source_page: "Sheet G-4, Geotech Rec.",
+    ai_reasoning: "Geotech report recommends separation fabric under all paved areas.",
+    flags: [],
+    status: "pending_review",
+    verified_by: null,
+  },
+  {
+    id: randomUUID(),
+    description: "Temporary Construction Entrance",
+    quantity: 2,
+    unit: "EA",
+    unit_price: 3500,
+    total: 7000,
+    confidence_score: 93,
+    source_page: "Sheet EC-1, SWPPP",
+    ai_reasoning: "Two stabilized construction entrances per SWPPP plan.",
+    flags: [],
+    status: "pending_review",
+    verified_by: null,
+  },
+  {
+    id: randomUUID(),
+    description: "Dewatering (Allowance)",
+    quantity: 1,
+    unit: "LS",
+    unit_price: 15000,
+    total: 15000,
+    confidence_score: 71,
+    source_page: "Geotech Report, Section 4.2",
+    ai_reasoning: "Geotech report notes high water table at 6' — dewatering likely needed for utilities but scope unclear.",
+    flags: ["LOW_CONFIDENCE"],
+    status: "flagged",
+    verified_by: null,
+  },
+  {
+    id: randomUUID(),
+    description: "Fine Grading & Compaction",
+    quantity: 42000,
+    unit: "SF",
+    unit_price: 0.45,
+    total: 18900,
+    confidence_score: 92,
+    source_page: "Sheet G-2, Grading Plan",
+    ai_reasoning: "Final grade all paved and building pad areas to +/- 0.05' tolerance.",
+    flags: [],
+    status: "pending_review",
+    verified_by: null,
+  },
+  {
+    id: randomUUID(),
+    description: "Topsoil Strip & Stockpile",
+    quantity: 4200,
+    unit: "CY",
+    unit_price: 4.5,
+    total: 18900,
+    confidence_score: 90,
+    source_page: "Sheet G-1, Note 2",
+    ai_reasoning: "Strip 6\" topsoil across 2.5-acre site, stockpile for landscape reuse.",
+    flags: [],
+    status: "pending_review",
+    verified_by: null,
+  },
+  {
+    id: randomUUID(),
+    description: "Retaining Wall — Segmental Block",
+    quantity: 480,
+    unit: "SF",
+    unit_price: 32,
+    total: 15360,
+    confidence_score: 84,
+    source_page: "Sheet L-2, Wall Section",
+    ai_reasoning: "120 LF retaining wall at average 4' exposed height per landscape plan.",
+    flags: [],
+    status: "pending_review",
+    verified_by: null,
+  },
+  {
+    id: randomUUID(),
+    description: "Tree Removal & Stump Grind",
+    quantity: 14,
+    unit: "EA",
+    unit_price: 850,
+    total: 11900,
+    confidence_score: 96,
+    source_page: "Sheet L-1, Tree Survey",
+    ai_reasoning: "14 trees marked for removal on tree survey; all >6\" DBH require permit.",
+    flags: [],
+    status: "pending_review",
+    verified_by: null,
+  },
+  {
+    id: randomUUID(),
+    description: "Perimeter Fencing (By Others?)",
+    quantity: 1200,
+    unit: "LF",
+    unit_price: 0,
+    total: 0,
+    confidence_score: 65,
+    source_page: "Sheet L-3, Note 5",
+    ai_reasoning: "Landscape plan note 5 states 'Perimeter fence by owner' — excluded but flagged as NIC risk.",
+    flags: ["NIC_RISK"],
+    status: "flagged",
+    verified_by: null,
+  },
+  {
+    id: randomUUID(),
+    description: "Mobilization & Bonds",
+    quantity: 1,
+    unit: "LS",
+    unit_price: 12500,
+    total: 12500,
+    confidence_score: 98,
+    source_page: "General Conditions",
+    ai_reasoning: "Standard mob/demob plus performance bond at 3% of contract value.",
+    flags: [],
+    status: "pending_review",
+    verified_by: null,
+  },
+  {
+    id: randomUUID(),
+    description: "As-Built Survey",
+    quantity: 1,
+    unit: "LS",
+    unit_price: 7760,
+    total: 7760,
+    confidence_score: 95,
+    source_page: "Spec 01 78 39",
+    ai_reasoning: "Spec requires as-built survey of all underground utilities and grading.",
+    flags: [],
+    status: "pending_review",
+    verified_by: null,
+  },
+];
+
+// ─── Bid 3: Highway 41 Widening — $156,800 — 9 line items ──────────────────
+
+const highway41Items: SeedLineItem[] = [
+  {
+    id: randomUUID(),
+    description: "Roadway Excavation (Unclassified)",
+    quantity: 6200,
+    unit: "CY",
+    unit_price: 8.5,
+    total: 52700,
+    confidence_score: 87,
+    source_page: "Sheet R-2, Typical Section",
+    ai_reasoning: "Calculated from 12 cross-sections at 200' intervals along 0.45-mile corridor.",
+    flags: [],
+    status: "pending_review",
+    verified_by: null,
+  },
+  {
+    id: randomUUID(),
+    description: "Embankment Fill (Borrow)",
+    quantity: 3800,
+    unit: "CY",
+    unit_price: 12.5,
+    total: 47500,
+    confidence_score: 83,
+    source_page: "Sheet R-3, Fill Sections",
+    ai_reasoning: "Fill needed for shoulder widening; 15-mile max haul per spec.",
+    flags: [],
+    status: "pending_review",
+    verified_by: null,
+  },
+  {
+    id: randomUUID(),
+    description: "Subbase Course — 12\" Compacted",
+    quantity: 1400,
+    unit: "CY",
+    unit_price: 22,
+    total: 30800,
+    confidence_score: 91,
+    source_page: "Sheet R-4, Pavement Design",
+    ai_reasoning: "12\" subbase per DOT pavement design, widened lane only.",
+    flags: [],
+    status: "pending_review",
+    verified_by: null,
+  },
+  {
+    id: randomUUID(),
+    description: "Erosion Control Blanket",
+    quantity: 8400,
+    unit: "SF",
+    unit_price: 1.15,
+    total: 9660,
+    confidence_score: 93,
+    source_page: "Sheet EC-2, Slope Treatment",
+    ai_reasoning: "Applied to all cut/fill slopes steeper than 3:1 per SWPPP.",
+    flags: [],
+    status: "pending_review",
+    verified_by: null,
+  },
+  {
+    id: randomUUID(),
+    description: "Traffic Control (Full Duration)",
+    quantity: 1,
+    unit: "LS",
+    unit_price: 18200,
+    total: 18200,
+    confidence_score: 74,
+    source_page: "Sheet TC-1, MOT Plan",
+    ai_reasoning: "MOT plan shows 3-phase traffic control; duration estimate uncertain — could extend with weather delays.",
+    flags: ["LOW_CONFIDENCE"],
+    status: "flagged",
+    verified_by: null,
+  },
+  {
+    id: randomUUID(),
+    description: "Ditch Grading & Shaping",
+    quantity: 2400,
+    unit: "LF",
+    unit_price: 3.75,
+    total: 9000,
+    confidence_score: 89,
+    source_page: "Sheet R-5, Drainage Detail",
+    ai_reasoning: "Roadside ditch grading per typical drainage section R-5.",
+    flags: [],
+    status: "pending_review",
+    verified_by: null,
+  },
+  {
+    id: randomUUID(),
+    description: "18\" CMP Crossings",
+    quantity: 3,
+    unit: "EA",
+    unit_price: 3200,
+    total: 9600,
+    confidence_score: 95,
+    source_page: "Sheet U-1, Culvert Schedule",
+    ai_reasoning: "3 culvert crossings per drainage plan, 40 LF average length each.",
+    flags: [],
+    status: "pending_review",
+    verified_by: null,
+  },
+  {
+    id: randomUUID(),
+    description: "Seeding & Mulch (Disturbed Areas)",
+    quantity: 24000,
+    unit: "SF",
+    unit_price: 0.28,
+    total: 6720,
+    confidence_score: 92,
+    source_page: "Sheet L-1, Restoration Plan",
+    ai_reasoning: "All disturbed non-paved areas per DOT seed mix specification.",
+    flags: [],
+    status: "pending_review",
+    verified_by: null,
+  },
+  {
+    id: randomUUID(),
+    description: "Mobilization & DOT Compliance",
+    quantity: 1,
+    unit: "LS",
+    unit_price: 8420,
+    total: 8420,
+    confidence_score: 97,
+    source_page: "General Conditions",
+    ai_reasoning: "Standard mob/demob plus DOT compliance documentation and DBE reporting.",
+    flags: [],
+    status: "pending_review",
+    verified_by: null,
+  },
+];
+
+// ─── Build estimates ─────────────────────────────────────────────────────────
+
+const bids = [
+  {
+    id: randomUUID(),
+    project_name: "Riverside Commons - Phase 1 (Concrete & Curb)",
+    status: "review",
+    user_id: null,
+    blueprint_url: null,
+    data: {
+      totalCost: 284550,
+      total: 284550,
+      confidence: 0.87,
+      line_items: riversideItems,
+    },
+  },
+  {
+    id: randomUUID(),
+    project_name: "Eastside Industrial Park - Site Work",
+    status: "review",
+    user_id: null,
+    blueprint_url: null,
+    data: {
+      totalCost: 412000,
+      total: 412000,
+      confidence: 0.86,
+      line_items: eastsideItems,
+    },
+  },
+  {
+    id: randomUUID(),
+    project_name: "Highway 41 Widening - Earthwork Package",
+    status: "review",
+    user_id: null,
+    blueprint_url: null,
+    data: {
+      totalCost: 192600,
+      total: 192600,
+      confidence: 0.89,
+      line_items: highway41Items,
+    },
+  },
+];
+
+async function seed() {
+  console.log("Seeding 3 demo bids...\n");
+
+  // Clean up any previous demo bids
+  for (const bid of bids) {
+    console.log(`  ${bid.project_name}`);
+    console.log(`    ID: ${bid.id}`);
+    console.log(`    Total: $${bid.data.totalCost.toLocaleString()}`);
+    console.log(`    Line items: ${bid.data.line_items.length}`);
+    console.log();
+  }
+
+  // Delete previous demo bids (by project name)
+  const demoNames = bids.map((b) => b.project_name);
+  const { error: deleteError } = await db
+    .from("estimates")
+    .delete()
+    .in("project_name", demoNames);
+
+  if (deleteError) {
+    console.warn("Warning: Could not delete old demo bids:", deleteError.message);
+  }
+
+  // Insert new bids
+  const { data, error } = await db.from("estimates").insert(bids).select("id, project_name");
+
+  if (error) {
+    console.error("Failed to seed:", error.message);
+    process.exit(1);
+  }
+
+  console.log("Seeded successfully!\n");
+  console.log("Estimate IDs for verification dashboard:");
+  data?.forEach((row: any) => {
+    console.log(`  ${row.project_name}: /verify/${row.id}`);
+  });
+  console.log("\nDone.");
+}
+
+seed();

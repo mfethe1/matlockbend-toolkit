@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-03-16T23:30:25.477291+00:00",
+  "generated_at": "2026-03-21T14:33:36.285862+00:00",
   "count": 2,
   "top_severity": "high",
   "alerts": [
     {
       "severity": "high",
       "code": "FOLLOWUP_BACKLOG",
-      "msg": "8 follow-ups overdue"
+      "msg": "14 follow-ups overdue"
     },
     {
       "severity": "medium",

@@ -1,0 +1,25 @@
+{
+  "cookies": [
+    {
+      "name": "sb-wiabsinaaidthbdtxief-auth-token",
+      "value": "base64-eyJhY2Nlc3NfdG9rZW4iOiJleUpoYkdjaU9pSkZVekkxTmlJc0ltdHBaQ0k2SWpka01UY3dZbVkyTFRaaE56UXRORFJqTWkwNE9UQTNMVGs0T0RBeE5UaGpaV1poTmlJc0luUjVjQ0k2SWtwWFZDSjkuZXlKcGMzTWlPaUpvZEhSd2N6b3ZMM2RwWVdKemFXNWhZV2xrZEdoaVpIUjRhV1ZtTG5OMWNHRmlZWE5sTG1OdkwyRjFkR2d2ZGpFaUxDSnpkV0lpT2lJMU9EZzNaV05rTmkwNU5XRTNMVFF4WmpJdE9HTTVZaTB3T0dNMk5qZ3pOakF3WXpBaUxDSmhkV1FpT2lKaGRYUm9aVzUwYVdOaGRHVmtJaXdpWlhod0lqb3hOemN5TnpNMk1UWXhMQ0pwWVhRaU9qRTNOekkzTXpJMU5qRXNJbVZ0WVdsc0lqb2laVEpsTFhSbGMzUkFZblZwYkdSaWFXUXVZWEJ3SWl3aWNHaHZibVVpT2lJaUxDSmhjSEJmYldWMFlXUmhkR0VpT25zaWNISnZkbWxrWlhJaU9pSmxiV0ZwYkNJc0luQnliM1pwWkdWeWN5STZXeUpsYldGcGJDSmRmU3dpZFhObGNsOXRaWFJoWkdGMFlTSTZleUpsYldGcGJGOTJaWEpwWm1sbFpDSTZkSEoxWlN3aWNtOXNaU0k2SW1VeVpTSjlMQ0p5YjJ4bElqb2lZWFYwYUdWdWRHbGpZWFJsWkNJc0ltRmhiQ0k2SW1GaGJERWlMQ0poYlhJaU9sdDdJbTFsZEdodlpDSTZJbkJoYzNOM2IzSmtJaXdpZEdsdFpYTjBZVzF3SWpveE56Y3lOek15TlRZeGZWMHNJbk5sYzNOcGIyNWZhV1FpT2lJMk5HVmpaakV3WVMweE9UQTJMVFJrWVdFdFlUTTFPQzA0WkdNeE1UQXdNVEEzTWpNaUxDSnBjMTloYm05dWVXMXZkWE1pT21aaGJITmxmUS52YXU0YVF5Q2NIUEgySVZra0NxTU9hN3lVUF9uZDJ6MGFVNjdhdTM3STR0aFNfM2I0cXdrYlJRN2RoamFoUm8zRjNmemQ4alJOdHZuUkNvaW9Yb2w4USIsInJlZnJlc2hfdG9rZW4iOiJvcHdjeXN2ZWYyZzUiLCJleHBpcmVzX2luIjozNjAwLCJleHBpcmVzX2F0IjoxNzcyNzM2MTYxLCJ0b2tlbl90eXBlIjoiYmVhcmVyIiwidXNlciI6eyJpZCI6IjU4ODdlY2Q2LTk1YTctNDFmMi04YzliLTA4YzY2ODM2MDBjMCIsImF1ZCI6ImF1dGhlbnRpY2F0ZWQiLCJyb2xlIjoiYXV0aGVudGljYXRlZCIsImVtYWlsIjoiZTJlLXRlc3RAYnVpbGRiaWQuYXBwIiwiZW1haWxfY29uZmlybWVkX2F0IjoiMjAyNi0wMy0wMVQxOToyMDo1Mi4zNDE1NjhaIiwicGhvbmUiOiIiLCJjb25maXJtZWRfYXQiOiIyMDI2LTAzLTAxVDE5OjIwOjUyLjM0MTU2OFoiLCJsYXN0X3NpZ25faW5fYXQiOiIyMDI2LTAzLTA1VDE3OjQyOjQxLjk2NDc2MTAyNFoiLCJhcHBfbWV0YWRhdGEiOnsicHJvdmlkZXIiOiJlbWFpbCIsInByb3ZpZGVycyI6WyJlbWFpbCJdfSwidXNlcl9tZXRhZGF0YSI6eyJlbWFpbF92ZXJpZmllZCI6dHJ1ZSwicm9sZSI6ImUyZSJ9LCJpZGVudGl0aWVzIjpbeyJpZGVudGl0eV9pZCI6ImVmZWYxZDllLTYzODgtNDMwNi1hNDViLTkwNTViMDI3YTdjYyIsImlkIjoiNTg4N2VjZDYtOTVhNy00MWYyLThjOWItMDhjNjY4MzYwMGMwIiwidXNlcl9pZCI6IjU4ODdlY2Q2LTk1YTctNDFmMi04YzliLTA4YzY2ODM2MDBjMCIsImlkZW50aXR5X2RhdGEiOnsiZW1haWwiOiJlMmUtdGVzdEBidWlsZGJpZC5hcHAiLCJlbWFpbF92ZXJpZmllZCI6ZmFsc2UsInBob25lX3ZlcmlmaWVkIjpmYWxzZSwic3ViIjoiNTg4N2VjZDYtOTVhNy00MWYyLThjOWItMDhjNjY4MzYwMGMwIn0sInByb3ZpZGVyIjoiZW1haWwiLCJsYXN0X3NpZ25faW5fYXQiOiIyMDI2LTAzLTAxVDE5OjIwOjUyLjMyODI5OVoiLCJjcmVhdGVkX2F0IjoiMjAyNi0wMy0wMVQxOToyMDo1Mi4zMjgzNTZaIiwidXBkYXRlZF9hdCI6IjIwMjYtMDMtMDFUMTk6MjA6NTIuMzI4MzU2WiIsImVtYWlsIjoiZTJlLXRlc3RAYnVpbGRiaWQuYXBwIn1dLCJjcmVhdGVkX2F0IjoiMjAyNi0wMy0wMVQxOToyMDo1Mi4yNzEzMTNaIiwidXBkYXRlZF9hdCI6IjIwMjYtMDMtMDVUMTc6NDI6NDEuOTY4MDczWiIsImlzX2Fub255bW91cyI6ZmFsc2V9fQ",
+      "domain": "buildbid.app",
+      "path": "/",
+      "expires": -1,
+      "httpOnly": false,
+      "secure": true,
+      "sameSite": "Lax"
+    }
+  ],
+  "origins": [
+    {
+      "origin": "https://buildbid.app",
+      "localStorage": [
+        {
+          "name": "sb-wiabsinaaidthbdtxief-auth-token",
+          "value": "{\"access_token\":\"eyJhbGciOiJFUzI1NiIsImtpZCI6IjdkMTcwYmY2LTZhNzQtNDRjMi04OTA3LTk4ODAxNThjZWZhNiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJodHRwczovL3dpYWJzaW5hYWlkdGhiZHR4aWVmLnN1cGFiYXNlLmNvL2F1dGgvdjEiLCJzdWIiOiI1ODg3ZWNkNi05NWE3LTQxZjItOGM5Yi0wOGM2NjgzNjAwYzAiLCJhdWQiOiJhdXRoZW50aWNhdGVkIiwiZXhwIjoxNzcyNzM2MTYxLCJpYXQiOjE3NzI3MzI1NjEsImVtYWlsIjoiZTJlLXRlc3RAYnVpbGRiaWQuYXBwIiwicGhvbmUiOiIiLCJhcHBfbWV0YWRhdGEiOnsicHJvdmlkZXIiOiJlbWFpbCIsInByb3ZpZGVycyI6WyJlbWFpbCJdfSwidXNlcl9tZXRhZGF0YSI6eyJlbWFpbF92ZXJpZmllZCI6dHJ1ZSwicm9sZSI6ImUyZSJ9LCJyb2xlIjoiYXV0aGVudGljYXRlZCIsImFhbCI6ImFhbDEiLCJhbXIiOlt7Im1ldGhvZCI6InBhc3N3b3JkIiwidGltZXN0YW1wIjoxNzcyNzMyNTYxfV0sInNlc3Npb25faWQiOiI2NGVjZjEwYS0xOTA2LTRkYWEtYTM1OC04ZGMxMTAwMTA3MjMiLCJpc19hbm9ueW1vdXMiOmZhbHNlfQ.vau4aQyCcHPH2IVkkCqMOa7yUP_nd2z0aU67au37I4thS_3b4qwkbRQ7dhjahRo3F3fzd8jRNtvnRCoioXol8Q\",\"refresh_token\":\"opwcysvef2g5\",\"expires_in\":3600,\"expires_at\":1772736161,\"token_type\":\"bearer\",\"user\":{\"id\":\"5887ecd6-95a7-41f2-8c9b-08c6683600c0\",\"aud\":\"authenticated\",\"role\":\"authenticated\",\"email\":\"e2e-test@buildbid.app\",\"email_confirmed_at\":\"2026-03-01T19:20:52.341568Z\",\"phone\":\"\",\"confirmed_at\":\"2026-03-01T19:20:52.341568Z\",\"last_sign_in_at\":\"2026-03-05T17:42:41.964761024Z\",\"app_metadata\":{\"provider\":\"email\",\"providers\":[\"email\"]},\"user_metadata\":{\"email_verified\":true,\"role\":\"e2e\"},\"identities\":[{\"identity_id\":\"efef1d9e-6388-4306-a45b-9055b027a7cc\",\"id\":\"5887ecd6-95a7-41f2-8c9b-08c6683600c0\",\"user_id\":\"5887ecd6-95a7-41f2-8c9b-08c6683600c0\",\"identity_data\":{\"email\":\"e2e-test@buildbid.app\",\"email_verified\":false,\"phone_verified\":false,\"sub\":\"5887ecd6-95a7-41f2-8c9b-08c6683600c0\"},\"provider\":\"email\",\"last_sign_in_at\":\"2026-03-01T19:20:52.328299Z\",\"created_at\":\"2026-03-01T19:20:52.328356Z\",\"updated_at\":\"2026-03-01T19:20:52.328356Z\",\"email\":\"e2e-test@buildbid.app\"}],\"created_at\":\"2026-03-01T19:20:52.271313Z\",\"updated_at\":\"2026-03-05T17:42:41.968073Z\",\"is_anonymous\":false}}"
+        }
+      ]
+    }
+  ]
+}

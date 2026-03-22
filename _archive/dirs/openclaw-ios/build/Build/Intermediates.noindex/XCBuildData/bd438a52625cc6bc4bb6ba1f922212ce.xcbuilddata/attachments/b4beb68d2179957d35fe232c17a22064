@@ -1,0 +1,4 @@
+module OpenClawKit {
+header "OpenClawKit-Swift.h"
+export *
+}

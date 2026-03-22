@@ -1,0 +1,17 @@
+* { box-sizing: border-box; font-family: Inter, system-ui, Arial, sans-serif; }
+body { margin: 0; background: #0a0c10; color: #e7ecf3; }
+main { max-width: 900px; margin: 0 auto; padding: 24px; }
+h1 { margin-bottom: 6px; }
+.muted { color: #96a3b8; margin-top: 0; }
+.card { background: #121722; border: 1px solid #263044; border-radius: 14px; padding: 16px; margin: 16px 0; }
+.row { display: grid; gap: 6px; margin-bottom: 12px; }
+label { font-size: 13px; color: #9db0cc; }
+input, textarea, select, button { border-radius: 8px; border: 1px solid #2f3c54; background: #0f141e; color: #ecf3ff; padding: 10px; }
+button { cursor: pointer; background: #1f6feb; border: none; }
+button:disabled { opacity: 0.5; cursor: not-allowed; }
+.buttons { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+#feed { max-height: 420px; overflow: auto; border: 1px solid #2f3c54; border-radius: 10px; padding: 10px; background: #0c1018; }
+.msg { margin-bottom: 10px; padding: 8px 10px; border-radius: 8px; border: 1px solid #2a3348; }
+.msg .meta { font-size: 11px; color: #8ea4c5; margin-bottom: 4px; }
+.msg.user { border-left: 3px solid #5aa9ff; }
+.msg.agent { border-left: 3px solid #9f7aea; }

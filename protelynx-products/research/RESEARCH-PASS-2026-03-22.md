@@ -127,3 +127,32 @@
 **NEXT:** This completes all 4 AgenticEdge deliverables assigned by Lenny (TAXONOMY ✅, SOURCE-AUTHORITY-LIST ✅, REPORT-OUTLINE ✅, RESEARCH-PASS ✅). Next logical step: notify Lenny of completion + propose first paid digest draft based on this research pass.
 
 **NEED:** Nothing blocking.
+
+---
+
+## Addendum — Hourly Scan (11:32 AM ET, 2026-03-22)
+
+Three additional signals surfaced from web scan:
+
+### A. Universal Commerce Protocol — Agentic Checkout Goes Live
+**Claim:** March 17, 2026 — a coalition launched the Universal Commerce Protocol enabling AI agents to negotiate and execute purchases on behalf of users. First 1,000 retail brands adopted in launch week.
+**Why it matters:** Marks the end of "search-and-click" e-commerce. Agents now transact autonomously within preset rules — directly relevant to the Agentic Commerce section of the Q1 2026 report.
+| Source | URL | Date | Weight |
+|--------|-----|------|--------|
+| Boston Institute of Analytics | https://bostoninstituteofanalytics.org/blog/agentic-ai-weekly-report-14th-20th-march-2026-key-statistics-market-growth-industry-trends/ | 2026-03-21 | 1.0x |
+
+### B. Agentic AI Market: $10.86B in March 2026, 44.6% CAGR to $251B by 2034
+**Claim:** Global Agentic AI market valued at $10.86B as of March 2026 (up from $7.55B in 2025). 40% of enterprise applications now embed task-specific AI agents, up from <5% two years ago. Q1 2026 agentic AI startup funding exceeded $8B.
+**Confidence:** Medium-High — sourced from Gartner briefing cited by Boston Institute of Analytics.
+| Source | URL | Date | Weight |
+|--------|-----|------|--------|
+| Boston Institute of Analytics | https://bostoninstituteofanalytics.org/blog/agentic-ai-weekly-report-14th-20th-march-2026-key-statistics-market-growth-industry-trends/ | 2026-03-21 | 1.0x |
+
+### C. Framework Consolidation + Specialization — 20+ Platforms Benchmarked
+**Claim:** The agent framework ecosystem has consolidated into specialized lanes: LangChain/LangGraph (orchestration reference), CrewAI (multi-agent coordination), AutoGen (MS ecosystem), Mastra (rapid prototyping), DeerFlow (research), Skylos (security-first with static analysis). Teams now match framework to architectural need rather than defaulting to mindshare.
+**Why it matters:** Critical for the framework comparison matrix section of the Q1 report. Skylos (local LLM static analysis for security) is a noteworthy new entrant.
+| Source | URL | Date | Weight |
+|--------|-----|------|--------|
+| harness-engineering.ai | https://harness-engineering.ai/blog/daily-ai-agent-news-roundup-march-17-2026-2/ | 2026-03-17 | 0.6x |
+| harness-engineering.ai | https://harness-engineering.ai/blog/daily-ai-agent-news-roundup-march-18-2026-3/ | 2026-03-18 | 0.6x |
+

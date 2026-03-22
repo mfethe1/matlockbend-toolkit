@@ -1,0 +1,18 @@
+[build]
+builder = "nixpacks"
+
+[phases.setup]
+nixPkgs = ["nodejs_20", "python3", "python311Packages.pip", "poppler_utils"]
+cmds = [
+  "npm ci --production=false",
+  "pip3 install ezdxf numpy"
+]
+
+[phases.build]
+cmds = ["npm run build"]
+
+[deploy]
+startCommand = "npm run start"
+healthcheckPath = "/api/health"
+healthcheckTimeout = 120
+restartPolicyType = "ON_FAILURE"

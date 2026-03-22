@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-03-17T00:30:23.590929+00:00",
+  "generated_at": "2026-03-21T14:33:36.182745+00:00",
   "outreach": {
-    "total_sent": 180,
-    "delivery_rate": 0.8833,
-    "reply_rate": 0.0063,
+    "total_sent": 188,
+    "delivery_rate": 0.8883,
+    "reply_rate": 0.0,
     "bounce_rate": 0.0,
-    "followups_due": 8,
-    "followup_ratio": 0.0444,
+    "followups_due": 14,
+    "followup_ratio": 0.0745,
     "avg_overdue_hours": 0.0,
     "median_overdue_hours": 0.0,
     "p95_overdue_hours": 0.0,
@@ -17,21 +17,21 @@
     "severe_breach_rate_7d": 0.0,
     "p1_due_count": 0,
     "followups_per_hour_assumed": 6,
-    "followups_per_hour_required_24h": 0.33,
-    "followup_velocity_gap_per_hour": 5.67,
-    "followup_velocity_gap_ratio": 18.0,
-    "backlog_clearance_hours": 1.33,
-    "backlog_clearance_eta_hours_ceiling": 2,
+    "followups_per_hour_required_24h": 0.58,
+    "followup_velocity_gap_per_hour": 5.42,
+    "followup_velocity_gap_ratio": 10.29,
+    "backlog_clearance_hours": 2.33,
+    "backlog_clearance_eta_hours_ceiling": 3,
     "hours_until_7d_breach": 168.0,
-    "immediate_burst_size": 8,
-    "required_daily_volume": 8,
-    "send_recency_hours": 7.08,
-    "send_activity": "FRESH",
+    "immediate_burst_size": 10,
+    "required_daily_volume": 14,
+    "send_recency_hours": 93.05,
+    "send_activity": "STALE",
     "pipeline_risk": "LOW",
     "health": "AT_RISK"
   },
   "x_marketing": {
-    "recommended_next_slot": "evening",
+    "recommended_next_slot": "weekend",
     "slot_scores": {
       "morning": 0.14285714285714285,
       "midday": 0.18571428571428572,
@@ -39,12 +39,12 @@
       "weekend": 0.25
     },
     "why": "Highest smoothed engagement score (0.250) with current sparse data",
-    "source": "weekday_guard_fallback"
+    "source": "x_slot_recommendation"
   },
   "next_actions": [
-    "Clear P1 follow-up queue (0 due, avg overdue 0.0h, max 0.0h); run immediate burst of 8 sends, then sustain 0.33/h (\u22488/day) to hit <= 24h clearance (current ETA 1.3h at 6/h).",
+    "Clear P1 follow-up queue (0 due, avg overdue 0.0h, max 0.0h); run immediate burst of 10 sends, then sustain 0.58/h (\u224814/day) to hit <= 24h clearance (current ETA 2.3h at 6/h).",
     "Follow-up SLA healthy (<72h oldest overdue).",
-    "Execution capacity check: 6/h assumed vs 0.33/h required (18.0x coverage, gap +5.67/h).",
+    "Execution capacity check: 6/h assumed vs 0.58/h required (10.3x coverage, gap +5.42/h).",
     "Run X auto-poster in recommended slot and log metrics in x_engagement_log.json.",
     "memU auth is healthy; keep diagnostics in hourly rollup to catch future key drift."
   ]

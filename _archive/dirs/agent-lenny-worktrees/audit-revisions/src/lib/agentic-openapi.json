@@ -1,0 +1,564 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "BuildBid API",
+    "version": "1.0.0",
+    "description": "APIs for BuildBid’s AI construction estimating platform with agent-native workflows."
+  },
+  "servers": [
+    {
+      "url": "https://buildbid.app",
+      "description": "Production"
+    }
+  ],
+  "security": [
+    {
+      "bearerAuth": []
+    }
+  ],
+  "tags": [
+    { "name": "Agent" },
+    { "name": "Estimate" },
+    { "name": "Upload" },
+    { "name": "Workflow" },
+    { "name": "Vision" },
+    { "name": "3D" },
+    { "name": "Billing" },
+    { "name": "System" },
+    { "name": "RFI" }
+  ],
+  "paths": {
+    "/api/agent": {
+      "post": {
+        "tags": ["Agent"],
+        "summary": "Run one conversational agent turn",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["message"],
+                "properties": {
+                  "estimateId": { "type": "string" },
+                  "message": { "type": "string" },
+                  "history": { "type": "array", "items": { "type": "object" } }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Agent response",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/AgentResponse" }
+              }
+            }
+          },
+          "400": { "description": "Missing required fields" },
+          "401": { "description": "Unauthorized" }
+        }
+      }
+    },
+    "/api/agent/chat": {
+      "post": {
+        "tags": ["Agent"],
+        "summary": "Conversational agent endpoint",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["estimateId", "message"],
+                "properties": {
+                  "estimateId": { "type": "string" },
+                  "message": { "type": "string" },
+                  "history": { "type": "array", "items": { "type": "object" } }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Agent chat response",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/AgentResponse" }
+              }
+            }
+          },
+          "400": { "description": "Invalid request" },
+          "401": { "description": "Unauthorized" }
+        }
+      }
+    },
+    "/api/agent/jobs": {
+      "post": {
+        "tags": ["Agent", "Workflow"],
+        "summary": "Submit asynchronous job",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["type"],
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "enum": [
+                      "document_extraction",
+                      "full_validation",
+                      "price_check",
+                      "bid_deadline_alert",
+                      "price_change_alert",
+                      "historical_analysis",
+                      "sub_quote_intake",
+                      "rfi_generation",
+                      "estimate_comparison",
+                      "overnight_refinement"
+                    ]
+                  },
+                  "estimateId": { "type": "string" },
+                  "input": { "type": "object", "additionalProperties": true }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Job queued",
+            "content": {
+              "application/json": {
+                "schema": { "type": "object", "properties": { "jobId": { "type": "string" }, "status": { "type": "string" } } }
+              }
+            }
+          },
+          "400": { "description": "Invalid job payload" },
+          "401": { "description": "Unauthorized" }
+        }
+      },
+      "get": {
+        "tags": ["Agent", "Workflow"],
+        "summary": "Get job status",
+        "parameters": [
+          { "name": "id", "in": "query", "required": true, "schema": { "type": "string" } }
+        ],
+        "responses": {
+          "200": {
+            "description": "Job status",
+            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Job" } } }
+          },
+          "400": { "description": "id required" },
+          "401": { "description": "Unauthorized" },
+          "404": { "description": "Job not found" }
+        }
+      }
+    },
+    "/api/upload": {
+      "post": {
+        "tags": ["Upload"],
+        "summary": "Upload source files for extraction",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "properties": { "file": { "type": "string", "format": "binary" } }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "Extraction started" },
+          "401": { "description": "Unauthorized" },
+          "402": { "description": "Insufficient credits" },
+          "413": { "description": "Payload too large" }
+        }
+      }
+    },
+    "/api/estimates": {
+      "get": {
+        "tags": ["Estimate"],
+        "summary": "List user estimates",
+        "responses": {
+          "200": {
+            "description": "Estimate list",
+            "content": { "application/json": { "schema": { "type": "array", "items": { "$ref": "#/components/schemas/EstimateSummary" } } } }
+          },
+          "401": { "description": "Unauthorized" }
+        }
+      }
+    },
+    "/api/estimate/{id}": {
+      "get": {
+        "tags": ["Estimate"],
+        "summary": "Get one estimate",
+        "parameters": [
+          { "name": "id", "in": "path", "required": true, "schema": { "type": "string" } }
+        ],
+        "responses": {
+          "200": { "description": "Estimate object", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/EstimatePayload" } } } },
+          "401": { "description": "Unauthorized" },
+          "404": { "description": "Not found" }
+        }
+      },
+      "post": {
+        "tags": ["Estimate"],
+        "summary": "Update one estimate",
+        "parameters": [
+          { "name": "id", "in": "path", "required": true, "schema": { "type": "string" } }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": { "application/json": { "schema": { "$ref": "#/components/schemas/EstimatePayload" } } }
+        },
+        "responses": {
+          "200": { "description": "Updated" },
+          "401": { "description": "Unauthorized" },
+          "404": { "description": "Not found" }
+        }
+      },
+      "delete": {
+        "tags": ["Estimate"],
+        "summary": "Delete an estimate",
+        "parameters": [
+          { "name": "id", "in": "path", "required": true, "schema": { "type": "string" } }
+        ],
+        "responses": {
+          "200": { "description": "Deleted" },
+          "401": { "description": "Unauthorized" },
+          "404": { "description": "Not found" }
+        }
+      }
+    },
+    "/api/estimate/{id}/approval": {
+      "get": {
+        "tags": ["Estimate"],
+        "summary": "Get approval state",
+        "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "string" } }],
+        "responses": {
+          "200": { "description": "Approval payload" },
+          "401": { "description": "Unauthorized" },
+          "404": { "description": "Not found" }
+        }
+      },
+      "post": {
+        "tags": ["Estimate"],
+        "summary": "Submit approval decision",
+        "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "string" } }],
+        "requestBody": {
+          "required": true,
+          "content": { "application/json": { "schema": { "type": "object", "properties": { "approved": { "type": "boolean" }, "reason": { "type": "string" } } } } }
+        },
+        "responses": {
+          "200": { "description": "Approval saved" },
+          "401": { "description": "Unauthorized" },
+          "404": { "description": "Not found" }
+        }
+      }
+    },
+    "/api/estimate/{id}/export": {
+      "get": {
+        "tags": ["Estimate"],
+        "summary": "Export estimate JSON",
+        "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "string" } }],
+        "responses": {
+          "200": {
+            "description": "Export payload",
+            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/EstimatePayload" } } }
+          },
+          "401": { "description": "Unauthorized" },
+          "404": { "description": "Not found" }
+        }
+      }
+    },
+    "/api/share/{estimateId}": {
+      "post": {
+        "tags": ["Workflow"],
+        "summary": "Create share token",
+        "parameters": [{ "name": "estimateId", "in": "path", "required": true, "schema": { "type": "string" } }],
+        "requestBody": {
+          "required": false,
+          "content": { "application/json": { "schema": { "type": "object", "properties": { "days": { "type": "integer" } } } } }
+        },
+        "responses": { "200": { "description": "Share token generated" }, "401": { "description": "Unauthorized" }, "404": { "description": "Estimate not found" } }
+      }
+    },
+    "/api/voice-estimate": {
+      "post": {
+        "tags": ["Estimate", "Workflow"],
+        "summary": "Create estimate from spoken text",
+        "requestBody": {
+          "required": true,
+          "content": { "application/json": { "schema": { "type": "object", "required": ["text"], "properties": { "text": { "type": "string" } } } } }
+        },
+        "responses": { "200": { "description": "Estimate created" }, "401": { "description": "Unauthorized" }, "400": { "description": "Bad payload" } }
+      }
+    },
+    "/api/market-data": {
+      "get": {
+        "tags": ["Workflow"],
+        "summary": "Read market multipliers",
+        "parameters": [
+          { "name": "region", "in": "query", "required": false, "schema": { "type": "string" } },
+          { "name": "state", "in": "query", "required": false, "schema": { "type": "string" } }
+        ],
+        "responses": { "200": { "description": "Multiplier payload" }, "401": { "description": "Unauthorized" } }
+      }
+    },
+    "/api/rfi": {
+      "post": {
+        "tags": ["RFI"],
+        "summary": "Generate RFI text from conflict",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["conflict_type", "item_description", "blueprint_ref", "spec_ref", "project_name"],
+                "properties": {
+                  "conflict_type": { "type": "string", "enum": ["SPEC_CONTRADICTION", "NIC_RISK"] },
+                  "item_description": { "type": "string" },
+                  "blueprint_ref": { "type": "string" },
+                  "spec_ref": { "type": "string" },
+                  "project_name": { "type": "string" }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "RFI generated" },
+          "400": { "description": "Missing fields" },
+          "401": { "description": "Unauthorized" }
+        }
+      }
+    },
+    "/api/review-estimate": {
+      "post": {
+        "tags": ["Estimate", "Workflow"],
+        "summary": "Run heuristic review",
+        "requestBody": {
+          "required": true,
+          "content": { "application/json": { "schema": { "type": "object", "properties": { "estimate": { "type": "object" }, "location": { "type": "string" } } } } }
+        },
+        "responses": {
+          "200": { "description": "Review result" },
+          "400": { "description": "estimate missing" },
+          "500": { "description": "review failed" }
+        }
+      }
+    },
+    "/api/review-council": {
+      "post": {
+        "tags": ["Estimate", "Workflow"],
+        "summary": "Run AI review council",
+        "requestBody": {
+          "required": true,
+          "content": { "application/json": { "schema": { "type": "object", "required": ["estimateId"], "properties": { "estimateId": { "type": "string" } } } } }
+        },
+        "responses": {
+          "200": { "description": "Council report" },
+          "401": { "description": "Unauthorized" }
+        }
+      }
+    },
+    "/api/3d/generate": {
+      "post": {
+        "tags": ["3D", "Vision"],
+        "summary": "Generate GLB model from image input",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "imageBase64": { "type": "string" },
+                  "imageUrl": { "type": "string" },
+                  "provider": { "type": "string", "enum": ["tripo", "fal"] }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "Model task created" },
+          "401": { "description": "Unauthorized" },
+          "503": { "description": "3D provider not configured" }
+        }
+      }
+    },
+    "/api/3d/qa": {
+      "post": {
+        "tags": ["3D"],
+        "summary": "Run QA on model",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "type": "object", "required": ["modelUrl"], "properties": { "modelUrl": { "type": "string" } } }
+            }
+          }
+        },
+        "responses": { "200": { "description": "Quality report" }, "401": { "description": "Unauthorized" }, "400": { "description": "Missing modelUrl" } }
+      }
+    },
+    "/api/vision/image-to-3d": {
+      "post": {
+        "tags": ["Vision", "3D"],
+        "summary": "Vision-driven 3D conversion",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "type": "object", "required": ["images"], "properties": { "images": { "type": "array", "items": { "type": "string", "format": "uri" } } } }
+            }
+          }
+        },
+        "responses": { "200": { "description": "Conversion result" }, "401": { "description": "Unauthorized" } }
+      }
+    },
+    "/api/itb/invites": {
+      "get": {
+        "tags": ["Workflow"],
+        "summary": "List ITB invites",
+        "responses": { "200": { "description": "Invite list" }, "401": { "description": "Unauthorized" } }
+      },
+      "post": {
+        "tags": ["Workflow"],
+        "summary": "Create ITB invite",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["projectName", "email"],
+                "properties": { "projectName": { "type": "string" }, "email": { "type": "string" } }
+              }
+            }
+          }
+        },
+        "responses": { "200": { "description": "Invite created" }, "401": { "description": "Unauthorized" } }
+      }
+    },
+    "/api/itb/invites/{token}": {
+      "get": {
+        "tags": ["Workflow"],
+        "summary": "Resolve invite token",
+        "parameters": [{ "name": "token", "in": "path", "required": true, "schema": { "type": "string" } }],
+        "responses": { "200": { "description": "Invite payload" }, "404": { "description": "Invite not found" } }
+      }
+    },
+    "/api/itb/submissions": {
+      "get": {
+        "tags": ["Workflow"],
+        "summary": "List ITB submissions",
+        "responses": { "200": { "description": "Submissions list" }, "401": { "description": "Unauthorized" } }
+      },
+      "post": {
+        "tags": ["Workflow"],
+        "summary": "Submit bid proposal payload",
+        "requestBody": {
+          "required": true,
+          "content": { "application/json": { "schema": { "type": "object", "properties": { "inviteId": { "type": "string" }, "payload": { "type": "object", "additionalProperties": true } } } } }
+        },
+        "responses": { "200": { "description": "Submission accepted" }, "401": { "description": "Unauthorized" } }
+      }
+    },
+    "/api/stripe/checkout": {
+      "post": {
+        "tags": ["Billing"],
+        "summary": "Create credit checkout session",
+        "requestBody": { "required": true, "content": { "application/json": { "schema": { "type": "object", "required": ["packId"], "properties": { "packId": { "type": "string" } } } } } },
+        "responses": { "200": { "description": "Checkout session" }, "401": { "description": "Unauthorized" } }
+      }
+    },
+    "/api/stripe/subscribe": {
+      "post": {
+        "tags": ["Billing"],
+        "summary": "Create subscription checkout session",
+        "requestBody": { "required": true, "content": { "application/json": { "schema": { "type": "object", "required": ["tierId"], "properties": { "tierId": { "type": "string" } } } } } },
+        "responses": { "200": { "description": "Checkout session" }, "401": { "description": "Unauthorized" } }
+      }
+    },
+    "/api/stripe/webhook": {
+      "post": {
+        "tags": ["System"],
+        "summary": "Stripe webhook receiver",
+        "requestBody": { "required": true, "content": { "application/json": { "schema": { "type": "object", "properties": { "type": { "type": "string" } } } } } },
+        "responses": { "200": { "description": "Webhook accepted" }, "400": { "description": "Invalid signature" } }
+      }
+    },
+    "/api/health": {
+      "get": {
+        "tags": ["System"],
+        "summary": "Service health check",
+        "responses": {
+          "200": {
+            "description": "Healthy",
+            "content": { "application/json": { "schema": { "type": "object", "properties": { "status": { "type": "string" }, "timestamp": { "type": "number" } } } } }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT"
+      }
+    },
+    "schemas": {
+      "AgentResponse": {
+        "type": "object",
+        "properties": {
+          "reply": { "type": "string" },
+          "toolCalls": { "type": "array", "items": { "type": "object", "additionalProperties": true } },
+          "updatedEstimate": { "type": "object", "nullable": true },
+          "dirty": { "type": "boolean" }
+        }
+      },
+      "Job": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "string" },
+          "type": { "type": "string" },
+          "status": { "type": "string" },
+          "result": { "type": "object", "nullable": true }
+        }
+      },
+      "EstimateSummary": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "string" },
+          "project_name": { "type": "string" },
+          "status": { "type": "string" }
+        }
+      },
+      "EstimatePayload": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "string" },
+          "projectName": { "type": "string" },
+          "project_name": { "type": "string" },
+          "line_items": { "type": "array", "items": { "type": "object", "additionalProperties": true } },
+          "status": { "type": "string" },
+          "total": { "type": "number" },
+          "warnings": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    }
+  }
+}

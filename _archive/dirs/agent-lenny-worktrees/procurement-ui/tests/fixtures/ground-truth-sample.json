@@ -1,0 +1,26 @@
+{
+  "planId": "sample-ranch-2400sf",
+  "description": "2,400 SF single-story ranch home, 3BR/2BA, attached 2-car garage",
+  "rooms": [
+    { "name": "Living Room", "area": 320, "perimeter": 72, "doors": 1, "windows": 3 },
+    { "name": "Kitchen", "area": 195, "perimeter": 56, "doors": 1, "windows": 2 },
+    { "name": "Master Bedroom", "area": 280, "perimeter": 68, "doors": 1, "windows": 2 },
+    { "name": "Bedroom 2", "area": 168, "perimeter": 52, "doors": 1, "windows": 1 },
+    { "name": "Bedroom 3", "area": 144, "perimeter": 48, "doors": 1, "windows": 1 },
+    { "name": "Master Bath", "area": 96, "perimeter": 40, "doors": 1, "windows": 1 },
+    { "name": "Bathroom 2", "area": 64, "perimeter": 32, "doors": 1, "windows": 1 },
+    { "name": "Laundry", "area": 48, "perimeter": 28, "doors": 1, "windows": 0 },
+    { "name": "Hallway", "area": 85, "perimeter": 62, "doors": 0, "windows": 0 },
+    { "name": "Garage", "area": 576, "perimeter": 96, "doors": 2, "windows": 1 },
+    { "name": "Entry/Foyer", "area": 64, "perimeter": 32, "doors": 1, "windows": 1 }
+  ],
+  "totals": {
+    "totalArea": 2040,
+    "garageArea": 576,
+    "totalDoors": 12,
+    "totalWindows": 13,
+    "interiorDoors": 8,
+    "exteriorDoors": 4
+  },
+  "notes": "Ground truth measured manually from CAD drawing. Tolerance: ±2% on areas, exact on counts."
+}

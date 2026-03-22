@@ -1,96 +1,96 @@
 {
-  "generated_at": "2026-03-16T22:36:15.751995+00:00",
-  "ok": true,
+  "generated_at": "2026-03-21T14:33:37.315110+00:00",
+  "ok": false,
   "core_ok": true,
   "steps": [
     {
       "cmd": "python3 outreach/pipeline_health_snapshot.py",
       "code": 0,
-      "stdout": "wrote_json=/Users/mfethe/openclaw-shared/workspace/outreach/pipeline_health_snapshot.json\nwrote_md=/Users/mfethe/openclaw-shared/workspace/outreach/pipeline_health_snapshot.md\nlog_files=10\ntotal_sent=180 followups_due=0 max_overdue_days=0 risk=LOW sent_rate=88.33% activity=ACTIVE hours_since_last_send=7.08",
+      "stdout": "wrote_json=/Users/mfethe/openclaw-shared/workspace/outreach/pipeline_health_snapshot.json\nwrote_md=/Users/mfethe/openclaw-shared/workspace/outreach/pipeline_health_snapshot.md\nlog_files=10\nwindow=7d messages=19\ntotal_sent=188 followups_due=0 max_overdue_days=0 risk=LOW sent_rate=88.83% sent_rate_7d=100.00% activity=STALE_OVER_3_DAYS hours_since_last_send=110.04",
       "stderr": "",
       "ok": true
     },
     {
       "cmd": "python3 outreach/conversion_metrics.py",
       "code": 0,
-      "stdout": "wrote=outreach/conversion_metrics.json\ndelivery_rate=88.33% reply_rate=0.00% bounce_rate=0.00% followups_due=0 p1=0 pressure=0.00 health_score=53.86",
+      "stdout": "wrote=outreach/conversion_metrics.json\ndelivery_rate=88.83% reply_rate=0.00% bounce_rate=0.00% followups_due=0 p1=0 pressure=0.00 health_score=32.61",
       "stderr": "",
       "ok": true
     },
     {
       "cmd": "python3 outreach/growth_kpi_dashboard.py",
       "code": 0,
-      "stdout": "wrote=/Users/mfethe/openclaw-shared/workspace/outreach/growth_kpi_dashboard.json\nwrote=/Users/mfethe/openclaw-shared/workspace/outreach/growth_kpi_dashboard.md\noutreach_health=AT_RISK pipeline_risk=LOW x_slot=evening",
+      "stdout": "wrote=/Users/mfethe/openclaw-shared/workspace/outreach/growth_kpi_dashboard.json\nwrote=/Users/mfethe/openclaw-shared/workspace/outreach/growth_kpi_dashboard.md\noutreach_health=AT_RISK pipeline_risk=LOW x_slot=weekend",
       "stderr": "",
       "ok": true
     },
     {
       "cmd": "python3 outreach/followup_execution_queue.py",
       "code": 0,
-      "stdout": "wrote=outreach/followup_execution_queue.csv\nwrote=outreach/followup_execution_queue.md\nqueue_size=0 p1=0",
+      "stdout": "wrote=/Users/mfethe/openclaw-shared/workspace/outreach/followup_execution_queue.csv\nwrote=/Users/mfethe/openclaw-shared/workspace/outreach/followup_execution_queue.md\nqueue_size=14 p1=0",
       "stderr": "",
       "ok": true
     },
     {
       "cmd": "python3 outreach/followup_schedule_check.py",
       "code": 0,
-      "stdout": "log_files=10\ntotal_sent=180\nunique_recipients=14\nfollowups_due=8\nfollowups_due_next_24h=0\nsevere_overdue=0\nseven_day_breached=0\nseven_day_breach_within_24h=0\nhours_until_next_7d_breach=92.95\nlast_sent_at=2026-03-16T15:31:30+00:00\nsend_recency_hours=7.08\nsend_drought_days=0.29\nsend_stall_risk_tier=low\nemail_send_health=ok\nhealth=on_track\nfollowup_sla_breach_rate=57.14%\noverdue_load_days=1.02\nrequired_followups_per_hour_24h_clear=0.33\nrequired_followups_per_hour_weighted_24h_clear=0.38\nrequired_followups_per_hour_weighted_48h_clear=0.19\nsends_last_6h=0\nsends_last_12h=6\nsends_last_24h=6\nsends_prev_24h=5\nsend_velocity_delta_24h=1\nsend_velocity_ratio_24h=1.200\nsend_cadence_gap_max_hours_7d=66.94\nsends_last_7d=113\navg_sends_per_day_7d=16.14\nrequired_sends_per_day_7d_clear=1.14\nrequired_sends_per_day_48h_clear=4.00\nrequired_sends_next_24h_48h_clear=4\nrequired_sends_next_12h_48h_clear=2\nrequired_sends_next_6h_48h_clear=1\ncapacity_gap_sends_next_24h=0\ncapacity_gap_sends_next_12h=0\ncapacity_gap_sends_next_6h=1\ncapacity_gap_sends_per_day=0.00\ncapacity_gap_sends_per_day_48h=0.00\nclearance_feasibility_48h=4.036\nrecovery_pace_ratio_24h=1.500\nrecovery_mode=on_pace\nurgency_index=2.4\nprojected_days_to_clear_at_current_rate=0.50\nclearance_scenarios_days=2_per_day:4.0,5_per_day:1.6,10_per_day:0.8\nnext_action=process_followup_queue\noverdue_buckets=<1d:8\nrecommended_batch_size_now=8\nDUE hello@trundl.com | Trundl, Inc. | due_at=2026-03-16T19:33:22+00:00\nDUE info@cprime.com | Cprime | due_at=2026-03-16T19:33:24+00:00\nDUE info@k15t.com | K15t | due_at=2026-03-16T19:33:25+00:00\nDUE info@clearvision-cm.com | Clearvision | due_at=2026-03-16T19:33:27+00:00\nDUE info@bigbang.agency | BigBang | due_at=2026-03-16T19:33:29+00:00\nDUE contact@arzion.com | Arzion | due_at=2026-03-16T19:33:31+00:00\nDUE info@communardo.de | Communardo | due_at=2026-03-16T19:33:34+00:00\nDUE info@go2group.com | Go2Group | due_at=2026-03-16T19:33:38+00:00",
+      "stdout": "log_files=10\ntotal_sent=188\nunique_recipients=14\nfollowups_due=14\nfollowups_due_next_24h=0\nsevere_overdue=0\nseven_day_breached=0\nseven_day_breach_within_24h=0\nhours_until_next_7d_breach=48.96\nlast_sent_at=2026-03-17T00:31:04+00:00\nsend_recency_hours=110.04\nsend_drought_days=4.59\nsend_stall_risk_tier=high\nemail_send_health=stale\nhealth=critical\nfollowup_sla_breach_rate=100.00%\noverdue_load_days=24.44\nrequired_followups_per_hour_24h_clear=0.58\nrequired_followups_per_hour_weighted_24h_clear=1.60\nrequired_followups_per_hour_weighted_48h_clear=0.80\nsends_last_6h=0\nsends_last_12h=0\nsends_last_24h=0\nsends_prev_24h=0\nsend_velocity_delta_24h=0\nsend_velocity_ratio_24h=0.000\nsend_cadence_gap_max_hours_7d=110.04\nsends_last_7d=19\navg_sends_per_day_7d=2.71\nrequired_sends_per_day_7d_clear=2.00\nrequired_sends_per_day_48h_clear=7.00\nrequired_sends_next_24h_48h_clear=7\nrequired_sends_next_12h_48h_clear=4\nrequired_sends_next_6h_48h_clear=2\ncapacity_gap_sends_next_24h=7\ncapacity_gap_sends_next_12h=4\ncapacity_gap_sends_next_6h=2\ncapacity_gap_sends_per_day=0.00\ncapacity_gap_sends_per_day_48h=4.29\nclearance_feasibility_48h=0.388\nrecovery_pace_ratio_24h=0.000\nrecovery_mode=stalled\nurgency_index=63.7\nprojected_days_to_clear_at_current_rate=5.16\nclearance_scenarios_days=2_per_day:7.0,5_per_day:2.8,10_per_day:1.4\nnext_action=resume_sending_now\noverdue_buckets=1-3d:14\nrecommended_batch_size_now=14\nDUE hello@avenga.com | Avenga | due_at=2026-03-19T15:31:15+00:00\nDUE hello@contegix.com | Contegix | due_at=2026-03-19T15:31:18+00:00\nDUE info@rightstar.com | RightStar | due_at=2026-03-19T15:31:22+00:00\nDUE hello@expium.com | Expium | due_at=2026-03-19T15:31:25+00:00\nDUE info@moduscreate.com | Modus Create | due_at=2026-03-19T15:31:28+00:00\nDUE info@servicerocket.com | ServiceRocket | due_at=2026-03-19T15:31:30+00:00\nDUE hello@trundl.com | Trundl, Inc. | due_at=2026-03-20T00:30:46+00:00\nDUE info@cprime.com | Cprime | due_at=2026-03-20T00:30:50+00:00\nDUE info@k15t.com | K15t | due_at=2026-03-20T00:30:53+00:00\nDUE info@clearvision-cm.com | Clearvision | due_at=2026-03-20T00:30:55+00:00",
       "stderr": "",
       "ok": true
     },
     {
       "cmd": "python3 outreach/append_kpi_history.py",
       "code": 0,
-      "stdout": "skipped=outreach/kpi_history.jsonl reason=already_logged_this_hour",
+      "stdout": "wrote=/Users/mfethe/openclaw-shared/workspace/outreach/kpi_history.jsonl\nhealth=AT_RISK followups_due=14 x_slot=weekend",
       "stderr": "",
       "ok": true
     },
     {
       "cmd": "python3 outreach/kpi_trend_report.py",
       "code": 0,
-      "stdout": "wrote=outreach/kpi_trend_report.json\nwrote=outreach/kpi_trend_report.md\ntrend=improving avg_reply=0.39% high_risk_ratio=29.17%",
+      "stdout": "wrote=/Users/mfethe/openclaw-shared/workspace/outreach/kpi_trend_report.json\nwrote=/Users/mfethe/openclaw-shared/workspace/outreach/kpi_trend_report.md\ntrend=improving avg_reply=0.36% high_risk_ratio=8.33%",
       "stderr": "",
       "ok": true
     },
     {
       "cmd": "python3 outreach/health_alerts.py",
       "code": 0,
-      "stdout": "wrote=outreach/health_alerts.json\nwrote=outreach/health_alerts.md\nalerts=2 top_severity=high",
+      "stdout": "wrote=/Users/mfethe/openclaw-shared/workspace/outreach/health_alerts.json\nwrote=/Users/mfethe/openclaw-shared/workspace/outreach/health_alerts.md\nalerts=2 top_severity=high",
       "stderr": "",
       "ok": true
     },
     {
       "cmd": "python3 outreach/alert_escalation_check.py",
       "code": 0,
-      "stdout": "wrote=outreach/alert_escalation.json\nwrote=outreach/alert_escalation.md\nescalate=False reason=No escalation trigger",
+      "stdout": "wrote=/Users/mfethe/openclaw-shared/workspace/outreach/alert_escalation.json\nwrote=/Users/mfethe/openclaw-shared/workspace/outreach/alert_escalation.md\nescalate=False reason=No escalation trigger",
       "stderr": "",
       "ok": true
     },
     {
       "cmd": "python3 tools/memu_auth_diagnostics.py",
-      "code": 0,
-      "stdout": "{\n  \"base\": \"https://api-production-86f5.up.railway.app/api/v1/memu\",\n  \"key_source\": \"SECRETS.md\",\n  \"key_preview\": \"memu...pcCc\",\n  \"add_verify_interval_seconds\": 1800,\n  \"add_verify_skipped\": true,\n  \"health\": {\n    \"public\": {\n      \"code\": 200,\n      \"snippet\": \"{\\\"ok\\\":true,\\\"db\\\":\\\"ok\\\",\\\"schema\\\":\\\"ok\\\",\\\"vector\\\":\\\"ok\\\",\\\"total_memories\\\":7487}\"\n    },\n    \"with_key\": {\n      \"code\": 200,\n      \"snippet\": \"{\\\"ok\\\":true,\\\"db\\\":\\\"ok\\\",\\\"schema\\\":\\\"ok\\\",\\\"vector\\\":\\\"ok\\\",\\\"total_memories\\\":7487}\"\n    }\n  },\n  \"health_auth_ok\": true,\n  \"endpoint_auth_ok\": true,\n  \"compatibility_probe\": {\n    \"endpoint\": \"search-text\",\n    \"header\": \"X-API-Key\",\n    \"mode\": \"json\",\n    \"attempts\": 1,\n    \"code\": 200,\n    \"ok\": true,\n    \"rate_limited\": false,\n    \"snippet\": \"{\\\"ok\\\":true,\\\"results\\\":[{\\\"id\\\":2615,\\\"content\\\":\\\"<system-reminder>\\\\n\\\\n[SYSTEM DIRECTIVE: OH-MY-OPENCODE - SINGLE TASK ONLY]\\\\n\\\\n**STOP. READ THIS BEFORE PROCEEDING.**\\\\n\\\\nIf you were NOT given **exactly ONE atomic task**, you MUST:\\\\n1. **IMMEDIATE\"\n  },\n  \"compatibility_drift\": false,\n  \"semantic_probe\": {\n    \"code\": 200,\n    \"scores\": [],\n    \"score_stuck_at_half\": false\n  },\n  \"state\": \"ok\",\n  \"ok\": true,\n  \"auth_error\": false,\n  \"rate_limited_hits\": 0,\n  \"results\": [\n    {\n      \"endpoint\": \"search\",\n      \"header\": \"X-MemU-Key\",\n      \"mode\": \"json\",\n      \"attempts\": 1,\n      \"code\": 200,\n      \"snippet\": \"{\\\"ok\\\":true,\\\"results\\\":[{\\\"id\\\":2615,\\\"content\\\":\\\"<system-reminder>\\\\n\\\\n[SYSTEM DIRECTIVE: OH-MY-OPENCODE - SINGLE TASK ONLY]\\\\n\\\\n**STOP. READ THIS BEFORE PROCEEDING.**\\\\n\\\\nIf you were NOT given **exactly ONE atomic task**, you MUST:\\\\n1. **IMMEDIATE\",\n      \"rate_limited\": false\n    },\n    {\n      \"endpoint\": \"search-text\",\n      \"header\": \"X-MemU-Key\",\n      \"mode\": \"json\",\n      \"attempts\": 1,\n      \"code\": 200,\n      \"snippet\": \"{\\\"ok\\\":true,\\\"results\\\":[{\\\"id\\\":2615,\\\"content\\\":\\\"<system-reminder>\\\\n\\\\n[SYSTEM DIRECTIVE: OH-MY-OPENCODE - SINGLE TASK ONLY]\\\\n\\\\n**STOP. READ THIS BEFORE PROCEEDING.**\\\\n\\\\nIf you were NOT given **exactly ONE atomic task**, you MUST:\\\\n1. **IMMEDIATE\",\n      \"rate_limited\": false\n    },\n    {\n      \"endpoint\": \"add\",\n      \"skipped\": true,\n      \"reason\": \"interval_guard<1800s\"\n    }\n  ],\n  \"recommendation\": \"Auth accepted by at least one endpoint/header permutation\"\n}",
+      "code": 1,
+      "stdout": "{\n  \"base\": \"https://api-production-86f5.up.railway.app/api/v1/memu\",\n  \"key_source\": \"fallback:legacy\",\n  \"key_preview\": \"hEoq...bke8\",\n  \"add_verify_interval_seconds\": 1800,\n  \"add_verify_skipped\": false,\n  \"health\": {\n    \"public\": {\n      \"code\": 200,\n      \"snippet\": \"{\\\"ok\\\":true,\\\"db\\\":\\\"ok\\\",\\\"schema\\\":\\\"ok\\\",\\\"vector\\\":\\\"ok\\\",\\\"total_memories\\\":7550}\"\n    },\n    \"with_key\": {\n      \"code\": 200,\n      \"snippet\": \"{\\\"ok\\\":true,\\\"db\\\":\\\"ok\\\",\\\"schema\\\":\\\"ok\\\",\\\"vector\\\":\\\"ok\\\",\\\"total_memories\\\":7550}\"\n    }\n  },\n  \"health_auth_ok\": true,\n  \"endpoint_auth_ok\": false,\n  \"compatibility_probe\": {\n    \"endpoint\": \"search-text\",\n    \"header\": \"X-API-Key\",\n    \"mode\": \"json\",\n    \"attempts\": 1,\n    \"code\": 401,\n    \"ok\": false,\n    \"rate_limited\": false,\n    \"snippet\": \"{\\\"error\\\":{\\\"code\\\":\\\"authentication_error\\\",\\\"message\\\":\\\"Invalid memU API key\\\",\\\"details\\\":{},\\\"request_id\\\":\\\"e1ca1603-f634-402c-a927-89b3bf97c9f4\\\",\\\"timestamp\\\":\\\"2026-03-21T14:33:37.230031+00:00\\\",\\\"help_url\\\":\\\"https://docs.jiraflow.dev/api/authenticatio\"\n  },\n  \"compatibility_drift\": false,\n  \"semantic_probe\": {\n    \"code\": 401,\n    \"scores\": [],\n    \"score_stuck_at_half\": false\n  },\n  \"state\": \"auth_error\",\n  \"ok\": false,\n  \"auth_error\": true,\n  \"rate_limited_hits\": 0,\n  \"results\": [\n    {\n      \"endpoint\": \"search\",\n      \"header\": \"X-MemU-Key\",\n      \"mode\": \"json\",\n      \"attempts\": 1,\n      \"code\": 401,\n      \"snippet\": \"{\\\"error\\\":{\\\"code\\\":\\\"authentication_error\\\",\\\"message\\\":\\\"Invalid memU API key\\\",\\\"details\\\":{},\\\"request_id\\\":\\\"4200dc62-fb61-4542-a17d-a88088fe3006\\\",\\\"timestamp\\\":\\\"2026-03-21T14:33:36.743974+00:00\\\",\\\"help_url\\\":\\\"https://docs.jiraflow.dev/api/authenticatio\",\n      \"rate_limited\": false\n    },\n    {\n      \"endpoint\": \"search-text\",\n      \"header\": \"X-MemU-Key\",\n      \"mode\": \"json\",\n      \"attempts\": 1,\n      \"code\": 401,\n      \"snippet\": \"{\\\"error\\\":{\\\"code\\\":\\\"authentication_error\\\",\\\"message\\\":\\\"Invalid memU API key\\\",\\\"details\\\":{},\\\"request_id\\\":\\\"26c23ce3-fb32-49c7-9e37-e0d02289e2d4\\\",\\\"timestamp\\\":\\\"2026-03-21T14:33:36.865412+00:00\\\",\\\"help_url\\\":\\\"https://docs.jiraflow.dev/api/authenticatio\",\n      \"rate_limited\": false\n    },\n    {\n      \"endpoint\": \"add\",\n      \"header\": \"X-MemU-Key\",\n      \"mode\": \"json\",\n      \"attempts\": 1,\n      \"code\": 401,\n      \"snippet\": \"{\\\"error\\\":{\\\"code\\\":\\\"authentication_error\\\",\\\"message\\\":\\\"Invalid memU API key\\\",\\\"details\\\":{},\\\"request_id\\\":\\\"961ea99c-27af-46ab-94ad-26d2ffd42a81\\\",\\\"timestamp\\\":\\\"2026-03-21T14:33:36.990729+00:00\\\",\\\"help_url\\\":\\\"https://docs.jiraflow.dev/api/authenticatio\",\n      \"rate_limited\": false\n    }\n  ],\n  \"recommendation\": \"memU /health is reachable but endpoint auth failed; refresh MEMU_API_KEY from Railway service vars (local key is stale)\"\n}",
       "stderr": "",
-      "ok": true
+      "ok": false
     },
     {
       "cmd": "python3 outreach/ops_scorecard.py",
       "code": 0,
-      "stdout": "wrote=/Users/mfethe/openclaw-shared/workspace/outreach/ops_scorecard.json\nwrote=/Users/mfethe/openclaw-shared/workspace/outreach/ops_scorecard.md\nscore=5.0 band=RED",
+      "stdout": "wrote=/Users/mfethe/openclaw-shared/workspace/outreach/ops_scorecard.json\nwrote=/Users/mfethe/openclaw-shared/workspace/outreach/ops_scorecard.md\nscore=0 band=RED",
       "stderr": "",
       "ok": true
     },
     {
       "cmd": "python3 outreach/append_ops_score_history.py",
       "code": 0,
-      "stdout": "skipped=outreach/ops_score_history.jsonl reason=already_logged_this_hour",
+      "stdout": "wrote=/Users/mfethe/openclaw-shared/workspace/outreach/ops_score_history.jsonl\nscore=0 band=RED",
       "stderr": "",
       "ok": true
     },
     {
       "cmd": "python3 outreach/ops_score_trend.py",
       "code": 0,
-      "stdout": "wrote=outreach/ops_score_trend.json\nwrote=outreach/ops_score_trend.md\ntrend=improving latest=21.8 avg=19.99",
+      "stdout": "wrote=/Users/mfethe/openclaw-shared/workspace/outreach/ops_score_trend.json\nwrote=/Users/mfethe/openclaw-shared/workspace/outreach/ops_score_trend.md\ntrend=flat latest=0.0 avg=30.89",
       "stderr": "",
       "ok": true
     }
@@ -98,21 +98,21 @@
   "summary": {
     "health": "AT_RISK",
     "pipeline_risk": "LOW",
-    "followups_due": 8,
+    "followups_due": 14,
     "severe_overdue": 0,
-    "send_recency_hours": 7.08,
-    "email_send_health": "ok",
+    "send_recency_hours": 110.04,
+    "email_send_health": "stale",
     "reply_rate": 0.0,
     "trend": "improving",
-    "high_risk_ratio": 0.2917,
+    "high_risk_ratio": 0.0833,
     "alert_count": 2,
     "top_alert_severity": "high",
     "escalate": false,
     "escalation_reason": "No escalation trigger",
-    "memu_auth_ok": true,
-    "ops_score": 5.0,
+    "memu_auth_ok": false,
+    "ops_score": 0,
     "ops_band": "RED",
-    "ops_score_trend": "improving",
-    "ops_score_delta": 21.8
+    "ops_score_trend": "flat",
+    "ops_score_delta": 0.0
   }
 }

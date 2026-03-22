@@ -1,0 +1,11 @@
+/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/SourcePackages/checkouts/swift-concurrency-extras/Sources/ConcurrencyExtras/ActorIsolated.swift
+/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/SourcePackages/checkouts/swift-concurrency-extras/Sources/ConcurrencyExtras/AnyHashableSendable.swift
+/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/SourcePackages/checkouts/swift-concurrency-extras/Sources/ConcurrencyExtras/AsyncStream.swift
+/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/SourcePackages/checkouts/swift-concurrency-extras/Sources/ConcurrencyExtras/AsyncThrowingStream.swift
+/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/SourcePackages/checkouts/swift-concurrency-extras/Sources/ConcurrencyExtras/Internal/Locking.swift
+/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/SourcePackages/checkouts/swift-concurrency-extras/Sources/ConcurrencyExtras/Internal/UncheckedBox.swift
+/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/SourcePackages/checkouts/swift-concurrency-extras/Sources/ConcurrencyExtras/LockIsolated.swift
+/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/SourcePackages/checkouts/swift-concurrency-extras/Sources/ConcurrencyExtras/MainSerialExecutor.swift
+/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/SourcePackages/checkouts/swift-concurrency-extras/Sources/ConcurrencyExtras/Result.swift
+/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/SourcePackages/checkouts/swift-concurrency-extras/Sources/ConcurrencyExtras/Task.swift
+/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/SourcePackages/checkouts/swift-concurrency-extras/Sources/ConcurrencyExtras/UncheckedSendable.swift

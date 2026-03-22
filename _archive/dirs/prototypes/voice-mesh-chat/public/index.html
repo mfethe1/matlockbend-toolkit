@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Voice Mesh Chat</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main>
+      <h1>Voice Mesh Chat</h1>
+      <p class="muted">NATS real-time + memU persistence + optional Whisper/Gemini cleanup</p>
+
+      <section class="card">
+        <div class="row">
+          <label>Conversation ID</label>
+          <input id="conversationId" value="michael-voice" />
+        </div>
+
+        <div class="row">
+          <label>Mode</label>
+          <select id="agentMode">
+            <option value="panel">Panel (all agents)</option>
+            <option value="single">Single speaker</option>
+          </select>
+        </div>
+
+        <div class="row">
+          <label>STT</label>
+          <select id="sttMode">
+            <option value="browser">Browser SpeechRecognition</option>
+            <option value="backend">Backend Whisper Endpoint</option>
+          </select>
+        </div>
+
+        <div class="buttons">
+          <button id="startBtn">🎙️ Start Talking</button>
+          <button id="stopBtn" disabled>⏹ Stop</button>
+        </div>
+
+        <div class="row">
+          <label>Transcript</label>
+          <textarea id="transcript" rows="3" placeholder="Transcript will appear here..."></textarea>
+        </div>
+
+        <div class="buttons">
+          <button id="sendBtn">Send</button>
+          <button id="speakToggleBtn">🔊 Auto Speak: ON</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Live Feed</h2>
+        <div id="feed"></div>
+      </section>
+    </main>
+
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>

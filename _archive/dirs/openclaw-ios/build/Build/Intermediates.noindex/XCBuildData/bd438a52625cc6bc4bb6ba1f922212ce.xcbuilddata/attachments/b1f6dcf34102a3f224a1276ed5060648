@@ -1,0 +1,619 @@
+{
+  "" : {
+    "diagnostics" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/OpenClaw-primary.dia",
+    "emit-module-dependencies" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/OpenClaw-primary-emit-module.d",
+    "emit-module-diagnostics" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/OpenClaw-primary-emit-module.dia",
+    "pch" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/OpenClaw-primary-Bridging-header.pch",
+    "swift-dependencies" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/OpenClaw-primary.swiftdeps"
+  },
+  "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/Sources/Calendar/CalendarService.swift" : {
+    "const-values" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/CalendarService.swiftconstvalues",
+    "dependencies" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/CalendarService.d",
+    "diagnostics" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/CalendarService.dia",
+    "index-unit-output-path" : "/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/CalendarService.o",
+    "llvm-bc" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/CalendarService.bc",
+    "object" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/CalendarService.o",
+    "swift-dependencies" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/CalendarService.swiftdeps",
+    "swiftmodule" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/CalendarService~partial.swiftmodule"
+  },
+  "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/Sources/Camera/CameraController.swift" : {
+    "const-values" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/CameraController.swiftconstvalues",
+    "dependencies" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/CameraController.d",
+    "diagnostics" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/CameraController.dia",
+    "index-unit-output-path" : "/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/CameraController.o",
+    "llvm-bc" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/CameraController.bc",
+    "object" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/CameraController.o",
+    "swift-dependencies" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/CameraController.swiftdeps",
+    "swiftmodule" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/CameraController~partial.swiftmodule"
+  },
+  "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/Sources/Capabilities/NodeCapabilityRouter.swift" : {
+    "const-values" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/NodeCapabilityRouter.swiftconstvalues",
+    "dependencies" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/NodeCapabilityRouter.d",
+    "diagnostics" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/NodeCapabilityRouter.dia",
+    "index-unit-output-path" : "/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/NodeCapabilityRouter.o",
+    "llvm-bc" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/NodeCapabilityRouter.bc",
+    "object" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/NodeCapabilityRouter.o",
+    "swift-dependencies" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/NodeCapabilityRouter.swiftdeps",
+    "swiftmodule" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/NodeCapabilityRouter~partial.swiftmodule"
+  },
+  "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/Sources/Chat/ChatSheet.swift" : {
+    "const-values" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/ChatSheet.swiftconstvalues",
+    "dependencies" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/ChatSheet.d",
+    "diagnostics" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/ChatSheet.dia",
+    "index-unit-output-path" : "/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/ChatSheet.o",
+    "llvm-bc" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/ChatSheet.bc",
+    "object" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/ChatSheet.o",
+    "swift-dependencies" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/ChatSheet.swiftdeps",
+    "swiftmodule" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/ChatSheet~partial.swiftmodule"
+  },
+  "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/Sources/Chat/IOSGatewayChatTransport.swift" : {
+    "const-values" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/IOSGatewayChatTransport.swiftconstvalues",
+    "dependencies" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/IOSGatewayChatTransport.d",
+    "diagnostics" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/IOSGatewayChatTransport.dia",
+    "index-unit-output-path" : "/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/IOSGatewayChatTransport.o",
+    "llvm-bc" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/IOSGatewayChatTransport.bc",
+    "object" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/IOSGatewayChatTransport.o",
+    "swift-dependencies" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/IOSGatewayChatTransport.swiftdeps",
+    "swiftmodule" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/IOSGatewayChatTransport~partial.swiftmodule"
+  },
+  "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/Sources/Contacts/ContactsService.swift" : {
+    "const-values" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/ContactsService.swiftconstvalues",
+    "dependencies" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/ContactsService.d",
+    "diagnostics" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/ContactsService.dia",
+    "index-unit-output-path" : "/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/ContactsService.o",
+    "llvm-bc" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/ContactsService.bc",
+    "object" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/ContactsService.o",
+    "swift-dependencies" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/ContactsService.swiftdeps",
+    "swiftmodule" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/ContactsService~partial.swiftmodule"
+  },
+  "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/Sources/Device/DeviceInfoHelper.swift" : {
+    "const-values" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/DeviceInfoHelper.swiftconstvalues",
+    "dependencies" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/DeviceInfoHelper.d",
+    "diagnostics" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/DeviceInfoHelper.dia",
+    "index-unit-output-path" : "/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/DeviceInfoHelper.o",
+    "llvm-bc" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/DeviceInfoHelper.bc",
+    "object" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/DeviceInfoHelper.o",
+    "swift-dependencies" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/DeviceInfoHelper.swiftdeps",
+    "swiftmodule" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/DeviceInfoHelper~partial.swiftmodule"
+  },
+  "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/Sources/Device/DeviceStatusService.swift" : {
+    "const-values" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/DeviceStatusService.swiftconstvalues",
+    "dependencies" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/DeviceStatusService.d",
+    "diagnostics" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/DeviceStatusService.dia",
+    "index-unit-output-path" : "/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/DeviceStatusService.o",
+    "llvm-bc" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/DeviceStatusService.bc",
+    "object" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/DeviceStatusService.o",
+    "swift-dependencies" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/DeviceStatusService.swiftdeps",
+    "swiftmodule" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/DeviceStatusService~partial.swiftmodule"
+  },
+  "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/Sources/Device/NetworkStatusService.swift" : {
+    "const-values" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/NetworkStatusService.swiftconstvalues",
+    "dependencies" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/NetworkStatusService.d",
+    "diagnostics" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/NetworkStatusService.dia",
+    "index-unit-output-path" : "/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/NetworkStatusService.o",
+    "llvm-bc" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/NetworkStatusService.bc",
+    "object" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/NetworkStatusService.o",
+    "swift-dependencies" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/NetworkStatusService.swiftdeps",
+    "swiftmodule" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/NetworkStatusService~partial.swiftmodule"
+  },
+  "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/Sources/Device/NodeDisplayName.swift" : {
+    "const-values" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/NodeDisplayName.swiftconstvalues",
+    "dependencies" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/NodeDisplayName.d",
+    "diagnostics" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/NodeDisplayName.dia",
+    "index-unit-output-path" : "/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/NodeDisplayName.o",
+    "llvm-bc" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/NodeDisplayName.bc",
+    "object" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/NodeDisplayName.o",
+    "swift-dependencies" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/NodeDisplayName.swiftdeps",
+    "swiftmodule" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/NodeDisplayName~partial.swiftmodule"
+  },
+  "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/Sources/EventKit/EventKitAuthorization.swift" : {
+    "const-values" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/EventKitAuthorization.swiftconstvalues",
+    "dependencies" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/EventKitAuthorization.d",
+    "diagnostics" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/EventKitAuthorization.dia",
+    "index-unit-output-path" : "/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/EventKitAuthorization.o",
+    "llvm-bc" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/EventKitAuthorization.bc",
+    "object" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/EventKitAuthorization.o",
+    "swift-dependencies" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/EventKitAuthorization.swiftdeps",
+    "swiftmodule" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/EventKitAuthorization~partial.swiftmodule"
+  },
+  "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/Sources/Gateway/DeepLinkAgentPromptAlert.swift" : {
+    "const-values" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/DeepLinkAgentPromptAlert.swiftconstvalues",
+    "dependencies" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/DeepLinkAgentPromptAlert.d",
+    "diagnostics" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/DeepLinkAgentPromptAlert.dia",
+    "index-unit-output-path" : "/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/DeepLinkAgentPromptAlert.o",
+    "llvm-bc" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/DeepLinkAgentPromptAlert.bc",
+    "object" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/DeepLinkAgentPromptAlert.o",
+    "swift-dependencies" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/DeepLinkAgentPromptAlert.swiftdeps",
+    "swiftmodule" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/DeepLinkAgentPromptAlert~partial.swiftmodule"
+  },
+  "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/Sources/Gateway/GatewayConnectConfig.swift" : {
+    "const-values" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/GatewayConnectConfig.swiftconstvalues",
+    "dependencies" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/GatewayConnectConfig.d",
+    "diagnostics" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/GatewayConnectConfig.dia",
+    "index-unit-output-path" : "/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/GatewayConnectConfig.o",
+    "llvm-bc" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/GatewayConnectConfig.bc",
+    "object" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/GatewayConnectConfig.o",
+    "swift-dependencies" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/GatewayConnectConfig.swiftdeps",
+    "swiftmodule" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/GatewayConnectConfig~partial.swiftmodule"
+  },
+  "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/Sources/Gateway/GatewayConnectionController.swift" : {
+    "const-values" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/GatewayConnectionController.swiftconstvalues",
+    "dependencies" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/GatewayConnectionController.d",
+    "diagnostics" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/GatewayConnectionController.dia",
+    "index-unit-output-path" : "/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/GatewayConnectionController.o",
+    "llvm-bc" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/GatewayConnectionController.bc",
+    "object" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/GatewayConnectionController.o",
+    "swift-dependencies" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/GatewayConnectionController.swiftdeps",
+    "swiftmodule" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/GatewayConnectionController~partial.swiftmodule"
+  },
+  "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/Sources/Gateway/GatewayConnectionIssue.swift" : {
+    "const-values" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/GatewayConnectionIssue.swiftconstvalues",
+    "dependencies" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/GatewayConnectionIssue.d",
+    "diagnostics" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/GatewayConnectionIssue.dia",
+    "index-unit-output-path" : "/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/GatewayConnectionIssue.o",
+    "llvm-bc" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/GatewayConnectionIssue.bc",
+    "object" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/GatewayConnectionIssue.o",
+    "swift-dependencies" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/GatewayConnectionIssue.swiftdeps",
+    "swiftmodule" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/GatewayConnectionIssue~partial.swiftmodule"
+  },
+  "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/Sources/Gateway/GatewayDiscoveryDebugLogView.swift" : {
+    "const-values" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/GatewayDiscoveryDebugLogView.swiftconstvalues",
+    "dependencies" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/GatewayDiscoveryDebugLogView.d",
+    "diagnostics" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/GatewayDiscoveryDebugLogView.dia",
+    "index-unit-output-path" : "/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/GatewayDiscoveryDebugLogView.o",
+    "llvm-bc" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/GatewayDiscoveryDebugLogView.bc",
+    "object" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/GatewayDiscoveryDebugLogView.o",
+    "swift-dependencies" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/GatewayDiscoveryDebugLogView.swiftdeps",
+    "swiftmodule" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/GatewayDiscoveryDebugLogView~partial.swiftmodule"
+  },
+  "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/Sources/Gateway/GatewayDiscoveryModel.swift" : {
+    "const-values" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/GatewayDiscoveryModel.swiftconstvalues",
+    "dependencies" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/GatewayDiscoveryModel.d",
+    "diagnostics" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/GatewayDiscoveryModel.dia",
+    "index-unit-output-path" : "/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/GatewayDiscoveryModel.o",
+    "llvm-bc" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/GatewayDiscoveryModel.bc",
+    "object" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/GatewayDiscoveryModel.o",
+    "swift-dependencies" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/GatewayDiscoveryModel.swiftdeps",
+    "swiftmodule" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/GatewayDiscoveryModel~partial.swiftmodule"
+  },
+  "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/Sources/Gateway/GatewayHealthMonitor.swift" : {
+    "const-values" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/GatewayHealthMonitor.swiftconstvalues",
+    "dependencies" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/GatewayHealthMonitor.d",
+    "diagnostics" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/GatewayHealthMonitor.dia",
+    "index-unit-output-path" : "/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/GatewayHealthMonitor.o",
+    "llvm-bc" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/GatewayHealthMonitor.bc",
+    "object" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/GatewayHealthMonitor.o",
+    "swift-dependencies" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/GatewayHealthMonitor.swiftdeps",
+    "swiftmodule" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/GatewayHealthMonitor~partial.swiftmodule"
+  },
+  "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/Sources/Gateway/GatewayQuickSetupSheet.swift" : {
+    "const-values" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/GatewayQuickSetupSheet.swiftconstvalues",
+    "dependencies" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/GatewayQuickSetupSheet.d",
+    "diagnostics" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/GatewayQuickSetupSheet.dia",
+    "index-unit-output-path" : "/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/GatewayQuickSetupSheet.o",
+    "llvm-bc" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/GatewayQuickSetupSheet.bc",
+    "object" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/GatewayQuickSetupSheet.o",
+    "swift-dependencies" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/GatewayQuickSetupSheet.swiftdeps",
+    "swiftmodule" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/GatewayQuickSetupSheet~partial.swiftmodule"
+  },
+  "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/Sources/Gateway/GatewayServiceResolver.swift" : {
+    "const-values" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/GatewayServiceResolver.swiftconstvalues",
+    "dependencies" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/GatewayServiceResolver.d",
+    "diagnostics" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/GatewayServiceResolver.dia",
+    "index-unit-output-path" : "/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/GatewayServiceResolver.o",
+    "llvm-bc" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/GatewayServiceResolver.bc",
+    "object" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/GatewayServiceResolver.o",
+    "swift-dependencies" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/GatewayServiceResolver.swiftdeps",
+    "swiftmodule" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/GatewayServiceResolver~partial.swiftmodule"
+  },
+  "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/Sources/Gateway/GatewaySettingsStore.swift" : {
+    "const-values" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/GatewaySettingsStore.swiftconstvalues",
+    "dependencies" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/GatewaySettingsStore.d",
+    "diagnostics" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/GatewaySettingsStore.dia",
+    "index-unit-output-path" : "/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/GatewaySettingsStore.o",
+    "llvm-bc" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/GatewaySettingsStore.bc",
+    "object" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/GatewaySettingsStore.o",
+    "swift-dependencies" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/GatewaySettingsStore.swiftdeps",
+    "swiftmodule" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/GatewaySettingsStore~partial.swiftmodule"
+  },
+  "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/Sources/Gateway/GatewaySetupCode.swift" : {
+    "const-values" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/GatewaySetupCode.swiftconstvalues",
+    "dependencies" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/GatewaySetupCode.d",
+    "diagnostics" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/GatewaySetupCode.dia",
+    "index-unit-output-path" : "/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/GatewaySetupCode.o",
+    "llvm-bc" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/GatewaySetupCode.bc",
+    "object" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/GatewaySetupCode.o",
+    "swift-dependencies" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/GatewaySetupCode.swiftdeps",
+    "swiftmodule" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/GatewaySetupCode~partial.swiftmodule"
+  },
+  "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/Sources/Gateway/GatewayTrustPromptAlert.swift" : {
+    "const-values" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/GatewayTrustPromptAlert.swiftconstvalues",
+    "dependencies" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/GatewayTrustPromptAlert.d",
+    "diagnostics" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/GatewayTrustPromptAlert.dia",
+    "index-unit-output-path" : "/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/GatewayTrustPromptAlert.o",
+    "llvm-bc" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/GatewayTrustPromptAlert.bc",
+    "object" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/GatewayTrustPromptAlert.o",
+    "swift-dependencies" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/GatewayTrustPromptAlert.swiftdeps",
+    "swiftmodule" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/GatewayTrustPromptAlert~partial.swiftmodule"
+  },
+  "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/Sources/Gateway/KeychainStore.swift" : {
+    "const-values" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/KeychainStore.swiftconstvalues",
+    "dependencies" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/KeychainStore.d",
+    "diagnostics" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/KeychainStore.dia",
+    "index-unit-output-path" : "/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/KeychainStore.o",
+    "llvm-bc" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/KeychainStore.bc",
+    "object" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/KeychainStore.o",
+    "swift-dependencies" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/KeychainStore.swiftdeps",
+    "swiftmodule" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/KeychainStore~partial.swiftmodule"
+  },
+  "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/Sources/Gateway/TCPProbe.swift" : {
+    "const-values" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/TCPProbe.swiftconstvalues",
+    "dependencies" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/TCPProbe.d",
+    "diagnostics" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/TCPProbe.dia",
+    "index-unit-output-path" : "/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/TCPProbe.o",
+    "llvm-bc" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/TCPProbe.bc",
+    "object" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/TCPProbe.o",
+    "swift-dependencies" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/TCPProbe.swiftdeps",
+    "swiftmodule" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/TCPProbe~partial.swiftmodule"
+  },
+  "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/Sources/Location/LocationService.swift" : {
+    "const-values" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/LocationService.swiftconstvalues",
+    "dependencies" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/LocationService.d",
+    "diagnostics" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/LocationService.dia",
+    "index-unit-output-path" : "/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/LocationService.o",
+    "llvm-bc" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/LocationService.bc",
+    "object" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/LocationService.o",
+    "swift-dependencies" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/LocationService.swiftdeps",
+    "swiftmodule" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/LocationService~partial.swiftmodule"
+  },
+  "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/Sources/Location/SignificantLocationMonitor.swift" : {
+    "const-values" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/SignificantLocationMonitor.swiftconstvalues",
+    "dependencies" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/SignificantLocationMonitor.d",
+    "diagnostics" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/SignificantLocationMonitor.dia",
+    "index-unit-output-path" : "/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/SignificantLocationMonitor.o",
+    "llvm-bc" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/SignificantLocationMonitor.bc",
+    "object" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/SignificantLocationMonitor.o",
+    "swift-dependencies" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/SignificantLocationMonitor.swiftdeps",
+    "swiftmodule" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/SignificantLocationMonitor~partial.swiftmodule"
+  },
+  "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/Sources/Media/PhotoLibraryService.swift" : {
+    "const-values" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/PhotoLibraryService.swiftconstvalues",
+    "dependencies" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/PhotoLibraryService.d",
+    "diagnostics" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/PhotoLibraryService.dia",
+    "index-unit-output-path" : "/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/PhotoLibraryService.o",
+    "llvm-bc" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/PhotoLibraryService.bc",
+    "object" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/PhotoLibraryService.o",
+    "swift-dependencies" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/PhotoLibraryService.swiftdeps",
+    "swiftmodule" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/PhotoLibraryService~partial.swiftmodule"
+  },
+  "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/Sources/Model/NodeAppModel+Canvas.swift" : {
+    "const-values" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/NodeAppModel+Canvas.swiftconstvalues",
+    "dependencies" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/NodeAppModel+Canvas.d",
+    "diagnostics" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/NodeAppModel+Canvas.dia",
+    "index-unit-output-path" : "/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/NodeAppModel+Canvas.o",
+    "llvm-bc" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/NodeAppModel+Canvas.bc",
+    "object" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/NodeAppModel+Canvas.o",
+    "swift-dependencies" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/NodeAppModel+Canvas.swiftdeps",
+    "swiftmodule" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/NodeAppModel+Canvas~partial.swiftmodule"
+  },
+  "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/Sources/Model/NodeAppModel+WatchNotifyNormalization.swift" : {
+    "const-values" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/NodeAppModel+WatchNotifyNormalization.swiftconstvalues",
+    "dependencies" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/NodeAppModel+WatchNotifyNormalization.d",
+    "diagnostics" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/NodeAppModel+WatchNotifyNormalization.dia",
+    "index-unit-output-path" : "/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/NodeAppModel+WatchNotifyNormalization.o",
+    "llvm-bc" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/NodeAppModel+WatchNotifyNormalization.bc",
+    "object" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/NodeAppModel+WatchNotifyNormalization.o",
+    "swift-dependencies" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/NodeAppModel+WatchNotifyNormalization.swiftdeps",
+    "swiftmodule" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/NodeAppModel+WatchNotifyNormalization~partial.swiftmodule"
+  },
+  "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/Sources/Model/NodeAppModel.swift" : {
+    "const-values" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/NodeAppModel.swiftconstvalues",
+    "dependencies" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/NodeAppModel.d",
+    "diagnostics" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/NodeAppModel.dia",
+    "index-unit-output-path" : "/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/NodeAppModel.o",
+    "llvm-bc" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/NodeAppModel.bc",
+    "object" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/NodeAppModel.o",
+    "swift-dependencies" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/NodeAppModel.swiftdeps",
+    "swiftmodule" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/NodeAppModel~partial.swiftmodule"
+  },
+  "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/Sources/Motion/MotionService.swift" : {
+    "const-values" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/MotionService.swiftconstvalues",
+    "dependencies" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/MotionService.d",
+    "diagnostics" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/MotionService.dia",
+    "index-unit-output-path" : "/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/MotionService.o",
+    "llvm-bc" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/MotionService.bc",
+    "object" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/MotionService.o",
+    "swift-dependencies" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/MotionService.swiftdeps",
+    "swiftmodule" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/MotionService~partial.swiftmodule"
+  },
+  "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/Sources/Onboarding/GatewayOnboardingView.swift" : {
+    "const-values" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/GatewayOnboardingView.swiftconstvalues",
+    "dependencies" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/GatewayOnboardingView.d",
+    "diagnostics" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/GatewayOnboardingView.dia",
+    "index-unit-output-path" : "/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/GatewayOnboardingView.o",
+    "llvm-bc" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/GatewayOnboardingView.bc",
+    "object" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/GatewayOnboardingView.o",
+    "swift-dependencies" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/GatewayOnboardingView.swiftdeps",
+    "swiftmodule" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/GatewayOnboardingView~partial.swiftmodule"
+  },
+  "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/Sources/Onboarding/OnboardingStateStore.swift" : {
+    "const-values" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/OnboardingStateStore.swiftconstvalues",
+    "dependencies" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/OnboardingStateStore.d",
+    "diagnostics" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/OnboardingStateStore.dia",
+    "index-unit-output-path" : "/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/OnboardingStateStore.o",
+    "llvm-bc" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/OnboardingStateStore.bc",
+    "object" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/OnboardingStateStore.o",
+    "swift-dependencies" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/OnboardingStateStore.swiftdeps",
+    "swiftmodule" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/OnboardingStateStore~partial.swiftmodule"
+  },
+  "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/Sources/Onboarding/OnboardingWizardView.swift" : {
+    "const-values" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/OnboardingWizardView.swiftconstvalues",
+    "dependencies" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/OnboardingWizardView.d",
+    "diagnostics" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/OnboardingWizardView.dia",
+    "index-unit-output-path" : "/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/OnboardingWizardView.o",
+    "llvm-bc" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/OnboardingWizardView.bc",
+    "object" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/OnboardingWizardView.o",
+    "swift-dependencies" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/OnboardingWizardView.swiftdeps",
+    "swiftmodule" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/OnboardingWizardView~partial.swiftmodule"
+  },
+  "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/Sources/Onboarding/QRScannerView.swift" : {
+    "const-values" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/QRScannerView.swiftconstvalues",
+    "dependencies" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/QRScannerView.d",
+    "diagnostics" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/QRScannerView.dia",
+    "index-unit-output-path" : "/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/QRScannerView.o",
+    "llvm-bc" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/QRScannerView.bc",
+    "object" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/QRScannerView.o",
+    "swift-dependencies" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/QRScannerView.swiftdeps",
+    "swiftmodule" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/QRScannerView~partial.swiftmodule"
+  },
+  "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/Sources/OpenClawApp.swift" : {
+    "const-values" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/OpenClawApp.swiftconstvalues",
+    "dependencies" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/OpenClawApp.d",
+    "diagnostics" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/OpenClawApp.dia",
+    "index-unit-output-path" : "/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/OpenClawApp.o",
+    "llvm-bc" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/OpenClawApp.bc",
+    "object" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/OpenClawApp.o",
+    "swift-dependencies" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/OpenClawApp.swiftdeps",
+    "swiftmodule" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/OpenClawApp~partial.swiftmodule"
+  },
+  "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/Sources/Reminders/RemindersService.swift" : {
+    "const-values" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/RemindersService.swiftconstvalues",
+    "dependencies" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/RemindersService.d",
+    "diagnostics" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/RemindersService.dia",
+    "index-unit-output-path" : "/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/RemindersService.o",
+    "llvm-bc" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/RemindersService.bc",
+    "object" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/RemindersService.o",
+    "swift-dependencies" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/RemindersService.swiftdeps",
+    "swiftmodule" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/RemindersService~partial.swiftmodule"
+  },
+  "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/Sources/RootCanvas.swift" : {
+    "const-values" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/RootCanvas.swiftconstvalues",
+    "dependencies" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/RootCanvas.d",
+    "diagnostics" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/RootCanvas.dia",
+    "index-unit-output-path" : "/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/RootCanvas.o",
+    "llvm-bc" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/RootCanvas.bc",
+    "object" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/RootCanvas.o",
+    "swift-dependencies" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/RootCanvas.swiftdeps",
+    "swiftmodule" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/RootCanvas~partial.swiftmodule"
+  },
+  "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/Sources/RootTabs.swift" : {
+    "const-values" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/RootTabs.swiftconstvalues",
+    "dependencies" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/RootTabs.d",
+    "diagnostics" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/RootTabs.dia",
+    "index-unit-output-path" : "/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/RootTabs.o",
+    "llvm-bc" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/RootTabs.bc",
+    "object" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/RootTabs.o",
+    "swift-dependencies" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/RootTabs.swiftdeps",
+    "swiftmodule" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/RootTabs~partial.swiftmodule"
+  },
+  "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/Sources/RootView.swift" : {
+    "const-values" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/RootView.swiftconstvalues",
+    "dependencies" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/RootView.d",
+    "diagnostics" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/RootView.dia",
+    "index-unit-output-path" : "/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/RootView.o",
+    "llvm-bc" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/RootView.bc",
+    "object" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/RootView.o",
+    "swift-dependencies" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/RootView.swiftdeps",
+    "swiftmodule" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/RootView~partial.swiftmodule"
+  },
+  "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/Sources/Screen/ScreenController.swift" : {
+    "const-values" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/ScreenController.swiftconstvalues",
+    "dependencies" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/ScreenController.d",
+    "diagnostics" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/ScreenController.dia",
+    "index-unit-output-path" : "/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/ScreenController.o",
+    "llvm-bc" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/ScreenController.bc",
+    "object" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/ScreenController.o",
+    "swift-dependencies" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/ScreenController.swiftdeps",
+    "swiftmodule" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/ScreenController~partial.swiftmodule"
+  },
+  "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/Sources/Screen/ScreenRecordService.swift" : {
+    "const-values" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/ScreenRecordService.swiftconstvalues",
+    "dependencies" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/ScreenRecordService.d",
+    "diagnostics" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/ScreenRecordService.dia",
+    "index-unit-output-path" : "/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/ScreenRecordService.o",
+    "llvm-bc" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/ScreenRecordService.bc",
+    "object" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/ScreenRecordService.o",
+    "swift-dependencies" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/ScreenRecordService.swiftdeps",
+    "swiftmodule" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/ScreenRecordService~partial.swiftmodule"
+  },
+  "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/Sources/Screen/ScreenTab.swift" : {
+    "const-values" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/ScreenTab.swiftconstvalues",
+    "dependencies" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/ScreenTab.d",
+    "diagnostics" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/ScreenTab.dia",
+    "index-unit-output-path" : "/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/ScreenTab.o",
+    "llvm-bc" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/ScreenTab.bc",
+    "object" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/ScreenTab.o",
+    "swift-dependencies" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/ScreenTab.swiftdeps",
+    "swiftmodule" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/ScreenTab~partial.swiftmodule"
+  },
+  "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/Sources/Screen/ScreenWebView.swift" : {
+    "const-values" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/ScreenWebView.swiftconstvalues",
+    "dependencies" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/ScreenWebView.d",
+    "diagnostics" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/ScreenWebView.dia",
+    "index-unit-output-path" : "/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/ScreenWebView.o",
+    "llvm-bc" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/ScreenWebView.bc",
+    "object" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/ScreenWebView.o",
+    "swift-dependencies" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/ScreenWebView.swiftdeps",
+    "swiftmodule" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/ScreenWebView~partial.swiftmodule"
+  },
+  "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/Sources/Services/NodeServiceProtocols.swift" : {
+    "const-values" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/NodeServiceProtocols.swiftconstvalues",
+    "dependencies" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/NodeServiceProtocols.d",
+    "diagnostics" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/NodeServiceProtocols.dia",
+    "index-unit-output-path" : "/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/NodeServiceProtocols.o",
+    "llvm-bc" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/NodeServiceProtocols.bc",
+    "object" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/NodeServiceProtocols.o",
+    "swift-dependencies" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/NodeServiceProtocols.swiftdeps",
+    "swiftmodule" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/NodeServiceProtocols~partial.swiftmodule"
+  },
+  "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/Sources/Services/NotificationService.swift" : {
+    "const-values" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/NotificationService.swiftconstvalues",
+    "dependencies" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/NotificationService.d",
+    "diagnostics" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/NotificationService.dia",
+    "index-unit-output-path" : "/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/NotificationService.o",
+    "llvm-bc" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/NotificationService.bc",
+    "object" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/NotificationService.o",
+    "swift-dependencies" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/NotificationService.swiftdeps",
+    "swiftmodule" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/NotificationService~partial.swiftmodule"
+  },
+  "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/Sources/Services/WatchMessagingService.swift" : {
+    "const-values" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/WatchMessagingService.swiftconstvalues",
+    "dependencies" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/WatchMessagingService.d",
+    "diagnostics" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/WatchMessagingService.dia",
+    "index-unit-output-path" : "/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/WatchMessagingService.o",
+    "llvm-bc" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/WatchMessagingService.bc",
+    "object" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/WatchMessagingService.o",
+    "swift-dependencies" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/WatchMessagingService.swiftdeps",
+    "swiftmodule" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/WatchMessagingService~partial.swiftmodule"
+  },
+  "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/Sources/SessionKey.swift" : {
+    "const-values" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/SessionKey.swiftconstvalues",
+    "dependencies" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/SessionKey.d",
+    "diagnostics" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/SessionKey.dia",
+    "index-unit-output-path" : "/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/SessionKey.o",
+    "llvm-bc" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/SessionKey.bc",
+    "object" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/SessionKey.o",
+    "swift-dependencies" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/SessionKey.swiftdeps",
+    "swiftmodule" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/SessionKey~partial.swiftmodule"
+  },
+  "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/Sources/Settings/SettingsNetworkingHelpers.swift" : {
+    "const-values" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/SettingsNetworkingHelpers.swiftconstvalues",
+    "dependencies" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/SettingsNetworkingHelpers.d",
+    "diagnostics" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/SettingsNetworkingHelpers.dia",
+    "index-unit-output-path" : "/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/SettingsNetworkingHelpers.o",
+    "llvm-bc" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/SettingsNetworkingHelpers.bc",
+    "object" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/SettingsNetworkingHelpers.o",
+    "swift-dependencies" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/SettingsNetworkingHelpers.swiftdeps",
+    "swiftmodule" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/SettingsNetworkingHelpers~partial.swiftmodule"
+  },
+  "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/Sources/Settings/SettingsTab.swift" : {
+    "const-values" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/SettingsTab.swiftconstvalues",
+    "dependencies" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/SettingsTab.d",
+    "diagnostics" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/SettingsTab.dia",
+    "index-unit-output-path" : "/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/SettingsTab.o",
+    "llvm-bc" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/SettingsTab.bc",
+    "object" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/SettingsTab.o",
+    "swift-dependencies" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/SettingsTab.swiftdeps",
+    "swiftmodule" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/SettingsTab~partial.swiftmodule"
+  },
+  "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/Sources/Settings/VoiceWakeWordsSettingsView.swift" : {
+    "const-values" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/VoiceWakeWordsSettingsView.swiftconstvalues",
+    "dependencies" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/VoiceWakeWordsSettingsView.d",
+    "diagnostics" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/VoiceWakeWordsSettingsView.dia",
+    "index-unit-output-path" : "/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/VoiceWakeWordsSettingsView.o",
+    "llvm-bc" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/VoiceWakeWordsSettingsView.bc",
+    "object" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/VoiceWakeWordsSettingsView.o",
+    "swift-dependencies" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/VoiceWakeWordsSettingsView.swiftdeps",
+    "swiftmodule" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/VoiceWakeWordsSettingsView~partial.swiftmodule"
+  },
+  "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/Sources/Status/StatusActivityBuilder.swift" : {
+    "const-values" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/StatusActivityBuilder.swiftconstvalues",
+    "dependencies" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/StatusActivityBuilder.d",
+    "diagnostics" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/StatusActivityBuilder.dia",
+    "index-unit-output-path" : "/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/StatusActivityBuilder.o",
+    "llvm-bc" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/StatusActivityBuilder.bc",
+    "object" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/StatusActivityBuilder.o",
+    "swift-dependencies" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/StatusActivityBuilder.swiftdeps",
+    "swiftmodule" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/StatusActivityBuilder~partial.swiftmodule"
+  },
+  "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/Sources/Status/StatusPill.swift" : {
+    "const-values" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/StatusPill.swiftconstvalues",
+    "dependencies" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/StatusPill.d",
+    "diagnostics" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/StatusPill.dia",
+    "index-unit-output-path" : "/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/StatusPill.o",
+    "llvm-bc" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/StatusPill.bc",
+    "object" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/StatusPill.o",
+    "swift-dependencies" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/StatusPill.swiftdeps",
+    "swiftmodule" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/StatusPill~partial.swiftmodule"
+  },
+  "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/Sources/Status/VoiceWakeToast.swift" : {
+    "const-values" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/VoiceWakeToast.swiftconstvalues",
+    "dependencies" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/VoiceWakeToast.d",
+    "diagnostics" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/VoiceWakeToast.dia",
+    "index-unit-output-path" : "/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/VoiceWakeToast.o",
+    "llvm-bc" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/VoiceWakeToast.bc",
+    "object" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/VoiceWakeToast.o",
+    "swift-dependencies" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/VoiceWakeToast.swiftdeps",
+    "swiftmodule" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/VoiceWakeToast~partial.swiftmodule"
+  },
+  "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/Sources/Voice/TalkModeManager.swift" : {
+    "const-values" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/TalkModeManager.swiftconstvalues",
+    "dependencies" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/TalkModeManager.d",
+    "diagnostics" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/TalkModeManager.dia",
+    "index-unit-output-path" : "/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/TalkModeManager.o",
+    "llvm-bc" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/TalkModeManager.bc",
+    "object" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/TalkModeManager.o",
+    "swift-dependencies" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/TalkModeManager.swiftdeps",
+    "swiftmodule" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/TalkModeManager~partial.swiftmodule"
+  },
+  "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/Sources/Voice/TalkOrbOverlay.swift" : {
+    "const-values" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/TalkOrbOverlay.swiftconstvalues",
+    "dependencies" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/TalkOrbOverlay.d",
+    "diagnostics" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/TalkOrbOverlay.dia",
+    "index-unit-output-path" : "/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/TalkOrbOverlay.o",
+    "llvm-bc" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/TalkOrbOverlay.bc",
+    "object" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/TalkOrbOverlay.o",
+    "swift-dependencies" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/TalkOrbOverlay.swiftdeps",
+    "swiftmodule" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/TalkOrbOverlay~partial.swiftmodule"
+  },
+  "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/Sources/Voice/VoiceTab.swift" : {
+    "const-values" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/VoiceTab.swiftconstvalues",
+    "dependencies" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/VoiceTab.d",
+    "diagnostics" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/VoiceTab.dia",
+    "index-unit-output-path" : "/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/VoiceTab.o",
+    "llvm-bc" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/VoiceTab.bc",
+    "object" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/VoiceTab.o",
+    "swift-dependencies" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/VoiceTab.swiftdeps",
+    "swiftmodule" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/VoiceTab~partial.swiftmodule"
+  },
+  "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/Sources/Voice/VoiceWakeManager.swift" : {
+    "const-values" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/VoiceWakeManager.swiftconstvalues",
+    "dependencies" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/VoiceWakeManager.d",
+    "diagnostics" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/VoiceWakeManager.dia",
+    "index-unit-output-path" : "/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/VoiceWakeManager.o",
+    "llvm-bc" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/VoiceWakeManager.bc",
+    "object" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/VoiceWakeManager.o",
+    "swift-dependencies" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/VoiceWakeManager.swiftdeps",
+    "swiftmodule" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/VoiceWakeManager~partial.swiftmodule"
+  },
+  "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/Sources/Voice/VoiceWakePreferences.swift" : {
+    "const-values" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/VoiceWakePreferences.swiftconstvalues",
+    "dependencies" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/VoiceWakePreferences.d",
+    "diagnostics" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/VoiceWakePreferences.dia",
+    "index-unit-output-path" : "/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/VoiceWakePreferences.o",
+    "llvm-bc" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/VoiceWakePreferences.bc",
+    "object" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/VoiceWakePreferences.o",
+    "swift-dependencies" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/VoiceWakePreferences.swiftdeps",
+    "swiftmodule" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/VoiceWakePreferences~partial.swiftmodule"
+  },
+  "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/DerivedSources/GeneratedAssetSymbols.swift" : {
+    "const-values" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/GeneratedAssetSymbols.swiftconstvalues",
+    "dependencies" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/GeneratedAssetSymbols.d",
+    "diagnostics" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/GeneratedAssetSymbols.dia",
+    "index-unit-output-path" : "/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/GeneratedAssetSymbols.o",
+    "llvm-bc" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/GeneratedAssetSymbols.bc",
+    "object" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/GeneratedAssetSymbols.o",
+    "swift-dependencies" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/GeneratedAssetSymbols.swiftdeps",
+    "swiftmodule" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/Build/Intermediates.noindex/OpenClaw.build/Debug-iphoneos/OpenClaw.build/Objects-normal/arm64/GeneratedAssetSymbols~partial.swiftmodule"
+  }
+}

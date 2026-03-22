@@ -1,0 +1,164 @@
+{
+  "object" : {
+    "artifacts" : [
+
+    ],
+    "dependencies" : [
+      {
+        "basedOn" : null,
+        "packageRef" : {
+          "identity" : "commander",
+          "kind" : "remoteSourceControl",
+          "location" : "https://github.com/steipete/Commander.git",
+          "name" : "Commander"
+        },
+        "state" : {
+          "checkoutState" : {
+            "revision" : "9e349575c8e3c6745e81fe19e5bb5efa01b078ce",
+            "version" : "0.2.1"
+          },
+          "name" : "sourceControlCheckout"
+        },
+        "subpath" : "Commander"
+      },
+      {
+        "basedOn" : null,
+        "packageRef" : {
+          "identity" : "elevenlabskit",
+          "kind" : "remoteSourceControl",
+          "location" : "https://github.com/steipete/ElevenLabsKit",
+          "name" : "ElevenLabsKit"
+        },
+        "state" : {
+          "checkoutState" : {
+            "revision" : "7e3c948d8340abe3977014f3de020edf221e9269",
+            "version" : "0.1.0"
+          },
+          "name" : "sourceControlCheckout"
+        },
+        "subpath" : "ElevenLabsKit"
+      },
+      {
+        "basedOn" : null,
+        "packageRef" : {
+          "identity" : "swift-concurrency-extras",
+          "kind" : "remoteSourceControl",
+          "location" : "https://github.com/pointfreeco/swift-concurrency-extras",
+          "name" : "swift-concurrency-extras"
+        },
+        "state" : {
+          "checkoutState" : {
+            "revision" : "5a3825302b1a0d744183200915a47b508c828e6f",
+            "version" : "1.3.2"
+          },
+          "name" : "sourceControlCheckout"
+        },
+        "subpath" : "swift-concurrency-extras"
+      },
+      {
+        "basedOn" : null,
+        "packageRef" : {
+          "identity" : "swift-syntax",
+          "kind" : "remoteSourceControl",
+          "location" : "https://github.com/swiftlang/swift-syntax.git",
+          "name" : "swift-syntax"
+        },
+        "state" : {
+          "checkoutState" : {
+            "revision" : "0687f71944021d616d34d922343dcef086855920",
+            "version" : "600.0.1"
+          },
+          "name" : "sourceControlCheckout"
+        },
+        "subpath" : "swift-syntax"
+      },
+      {
+        "basedOn" : null,
+        "packageRef" : {
+          "identity" : "swift-testing",
+          "kind" : "remoteSourceControl",
+          "location" : "https://github.com/apple/swift-testing",
+          "name" : "swift-testing"
+        },
+        "state" : {
+          "checkoutState" : {
+            "revision" : "399f76dcd91e4c688ca2301fa24a8cc6d9927211",
+            "version" : "0.99.0"
+          },
+          "name" : "sourceControlCheckout"
+        },
+        "subpath" : "swift-testing"
+      },
+      {
+        "basedOn" : null,
+        "packageRef" : {
+          "identity" : "swiftui-math",
+          "kind" : "remoteSourceControl",
+          "location" : "https://github.com/gonzalezreal/swiftui-math",
+          "name" : "swiftui-math"
+        },
+        "state" : {
+          "checkoutState" : {
+            "revision" : "0b5c2cfaaec8d6193db206f675048eeb5ce95f71",
+            "version" : "0.1.0"
+          },
+          "name" : "sourceControlCheckout"
+        },
+        "subpath" : "swiftui-math"
+      },
+      {
+        "basedOn" : null,
+        "packageRef" : {
+          "identity" : "textual",
+          "kind" : "remoteSourceControl",
+          "location" : "https://github.com/gonzalezreal/textual",
+          "name" : "textual"
+        },
+        "state" : {
+          "checkoutState" : {
+            "revision" : "5b06b811c0f5313b6b84bbef98c635a630638c38",
+            "version" : "0.3.1"
+          },
+          "name" : "sourceControlCheckout"
+        },
+        "subpath" : "textual"
+      }
+    ],
+    "prebuilts" : [
+      {
+        "checkoutPath" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/SourcePackages/checkouts/swift-syntax",
+        "cModules" : [
+
+        ],
+        "identity" : "swift-syntax",
+        "includePath" : [
+          "Sources/_SwiftLibraryPluginProviderCShims/include",
+          "Sources/_SwiftSyntaxCShims/include"
+        ],
+        "libraryName" : "MacroSupport",
+        "path" : "/Users/mfethe/openclaw-shared/workspace/openclaw-ios/build/SourcePackages/prebuilts/swift-syntax/600.0.1/swiftlang-6.2.3.3.21-MacroSupport-macos_aarch64",
+        "products" : [
+          "swift-syntaxPackageTests",
+          "SwiftBasicFormat",
+          "SwiftCompilerPlugin",
+          "SwiftDiagnostics",
+          "SwiftIDEUtils",
+          "SwiftOperators",
+          "SwiftParser",
+          "SwiftParserDiagnostics",
+          "SwiftRefactor",
+          "SwiftSyntax",
+          "SwiftSyntaxBuilder",
+          "SwiftSyntaxMacros",
+          "SwiftSyntaxMacroExpansion",
+          "SwiftSyntaxMacrosTestSupport",
+          "SwiftSyntaxMacrosGenericTestSupport",
+          "_SwiftCompilerPluginMessageHandling",
+          "_SwiftLibraryPluginProvider"
+        ],
+        "version" : "600.0.1"
+      }
+    ]
+  },
+  "version" : 7
+}

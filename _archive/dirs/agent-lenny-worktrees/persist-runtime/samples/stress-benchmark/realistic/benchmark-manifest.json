@@ -1,0 +1,42 @@
+{
+  "generated_at": "2026-03-03",
+  "artifacts": [
+    {
+      "file": "samples/stress-benchmark/realistic/residential_subdivision_fullset_100MB.pdf",
+      "size_mb": 76.5,
+      "target_mb": 100,
+      "pages": 18,
+      "expected_output": {
+        "project_type": "residential neighborhood",
+        "sheets": 18,
+        "trades": [
+          "sitework",
+          "utility",
+          "concrete",
+          "framing",
+          "electrical",
+          "plumbing"
+        ]
+      }
+    },
+    {
+      "file": "samples/stress-benchmark/realistic/commercial_mixed_use_fullset_1GB.pdf",
+      "size_mb": 739.7,
+      "target_mb": 1024,
+      "pages": 170,
+      "expected_output": {
+        "project_type": "commercial mixed-use",
+        "sheets": 170,
+        "trades": [
+          "civil",
+          "structural",
+          "architectural",
+          "mechanical",
+          "electrical",
+          "plumbing",
+          "fire-protection"
+        ]
+      }
+    }
+  ]
+}
