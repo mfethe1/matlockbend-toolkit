@@ -5,7 +5,7 @@ No agent improvises heartbeat behavior outside this policy.
 ## Every Heartbeat (30-minute cycle)
 
 ### Infrastructure Health (Fix Before Reporting)
-- [ ] **memU API health:** `curl -fsS http://localhost:3847/health || curl -fsS https://api-production-86f5.up.railway.app/api/v1/memu/health`
+- [ ] **memU API health:** `curl -fsS http://localhost:8000/health || curl -fsS https://api-production-86f5.up.railway.app/api/v1/memu/health`
 - [ ] **fumemory health:** `curl -s http://localhost:8000/health` — verify Docker stack running
 - [ ] **memU search test:** Run a test query against `/search/recall` to verify retrieval works
 - [ ] **Gateway health:** Ensure primary gateway active, event flow not backed up
