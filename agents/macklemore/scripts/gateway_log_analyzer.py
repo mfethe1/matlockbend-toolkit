@@ -12,11 +12,32 @@ def extract_timestamp(line):
         return match.group(1)
     return "unknown"
 
+def parse_time(ts_str):
+    try:
+        ts = datetime.fromisoformat(ts_str.replace("Z", "+00:00"))
+        if ts.tzinfo is None:
+            ts = ts.replace(tzinfo=timezone.utc)
+        return ts
+    except Exception:
+        return datetime.min.replace(tzinfo=timezone.utc)
+
+def count_recent(ts_list, now):
+    count = 0
+    for ts_str in ts_list:
+        ts = parse_time(ts_str)
+        if now - ts < timedelta(minutes=15):
+            count += 1
+    return count
+
 def analyze(log_path="/Users/mfethe/.openclaw/logs/gateway.err.log", json_output=False):
     errors = Counter()
     last_seen = {}
+    
+    # Model specific error tracking
     anthropic_overloads = []
     anthropic_500s = []
+    google_timeouts = []
+    cascading_failovers = []
     
     try:
         with open(log_path, "r") as f:
@@ -31,6 +52,14 @@ def analyze(log_path="/Users/mfethe/.openclaw/logs/gateway.err.log", json_output
                         anthropic_overloads.append(ts_str)
                     elif "Internal server error" in line or "500" in line:
                         anthropic_500s.append(ts_str)
+                
+                # Check for Google timeouts
+                if "FailoverError: LLM request timed out" in line and ("provider=google" in line or "gemini" in line):
+                    google_timeouts.append(ts_str)
+                
+                # Check for failover cascades
+                if "model fallback decision: decision=candidate_failed" in line:
+                    cascading_failovers.append(ts_str)
                 
                 if "isError=true" in line:
                     match = re.search(r"error=(.*?)(?:$|\n)", line)
@@ -55,35 +84,22 @@ def analyze(log_path="/Users/mfethe/.openclaw/logs/gateway.err.log", json_output
                     errors[err] += 1
                     last_seen[err] = ts_str
         
-        # Analyze errors in last 15 minutes
-        recent_overloads = 0
-        recent_500s = 0
         now = datetime.now(timezone.utc)
+        recent_overloads = count_recent(anthropic_overloads, now)
+        recent_500s = count_recent(anthropic_500s, now)
+        recent_google_timeouts = count_recent(google_timeouts, now)
+        recent_failovers = count_recent(cascading_failovers, now)
         
-        def count_recent(ts_list):
-            count = 0
-            for ts_str in ts_list:
-                try:
-                    ts = datetime.fromisoformat(ts_str.replace("Z", "+00:00"))
-                    # If timezone is missing, assume local but since we want robust, try to handle naive
-                    if ts.tzinfo is None:
-                        ts = ts.replace(tzinfo=timezone.utc)
-                    
-                    if now - ts < timedelta(minutes=15):
-                        count += 1
-                except Exception:
-                    pass
-            return count
-            
-        recent_overloads = count_recent(anthropic_overloads)
-        recent_500s = count_recent(anthropic_500s)
+        needs_switch = recent_overloads > 2 or recent_500s > 2 or recent_google_timeouts > 2
                 
         if json_output:
             out = {
                 "errors": [{"error": k, "count": v, "last_seen": last_seen.get(k, "unknown")} for k, v in errors.most_common(15)],
                 "anthropic_overloads_last_15m": recent_overloads,
                 "anthropic_500s_last_15m": recent_500s,
-                "recommendation": "SWITCH_MODEL" if (recent_overloads > 2 or recent_500s > 2) else "OK"
+                "google_timeouts_last_15m": recent_google_timeouts,
+                "cascading_failovers_last_15m": recent_failovers,
+                "recommendation": "SWITCH_MODEL" if needs_switch else "OK"
             }
             print(json.dumps(out, indent=2))
         else:
@@ -96,8 +112,10 @@ def analyze(log_path="/Users/mfethe/.openclaw/logs/gateway.err.log", json_output
             print("\n--- Model Health ---")
             print(f"Anthropic Overload (529) in last 15m: {recent_overloads}")
             print(f"Anthropic Server Error (500) in last 15m: {recent_500s}")
-            if recent_overloads > 2 or recent_500s > 2:
-                print("⚠️ ACTION: Anthropic API is struggling! Switch default model to openrouter/moonshotai/kimi-k2.5 or openai-codex/gpt-5.4!")
+            print(f"Google Timeout in last 15m: {recent_google_timeouts}")
+            print(f"Cascading Failovers in last 15m: {recent_failovers}")
+            if needs_switch:
+                print("⚠️ ACTION: API is struggling (Timeouts/500s)! Switch default model to an alternative openrouter model or local Nemotron.")
             else:
                 print("✅ Model health nominal.")
                 
