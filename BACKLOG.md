@@ -23,9 +23,9 @@
 
 ### Phase A (P0): Subcontractor Outreach Productionization
 - [x] A1: Wire estimate page invite action into active flow — ✅ Done 2026-03-21 (Macklemore PR#39)
-- [ ] A2: Persist outreach to server DB (replace localStorage placeholder)
+- [x] A2: Persist outreach to server DB (replace localStorage placeholder) — ✅ Done (SubcontractorITBManager → POST /api/itb/invites → itb_invites table; no localStorage in outreach flow. Verified 2026-03-23)
 - [x] A3: Add outreach status history timeline + query endpoints — ✅ Done 2026-03-21 (Macklemore PR#38)
-- [ ] A4: Replace "Sub-Contractor ITB Management" Coming Soon with live panel
+- [x] A4: Replace "Sub-Contractor ITB Management" Coming Soon with live panel — ✅ Done (dashboard/page.tsx queries itb_invites + itb_bid_submissions live from Supabase. Verified 2026-03-23)
 
 ### Phase B (P0): HITL Agent Control
 - [x] B1: Add proposal envelope for estimate mutations — ✅ Done 2026-03-21 (Macklemore PR#40)
