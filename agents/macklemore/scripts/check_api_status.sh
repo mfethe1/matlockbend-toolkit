@@ -1,5 +1,5 @@
 #!/bin/bash
-# Check status and latency of major LLM providers and core infrastructure APIs
+# Check status and latency of major LLM providers and core infrastructure APIs with retries
 
 GREEN='\033[0;32m'
 RED='\033[0;31m'
@@ -8,15 +8,33 @@ NC='\033[0m'
 
 echo -e "${YELLOW}=== LLM API Status & Latency ===${NC}"
 
+# Helper function with retry logic
+fetch_with_retry() {
+    local max_attempts=3
+    local url=$1
+    local attempt=1
+    local result=""
+    while [ $attempt -le $max_attempts ]; do
+        result=$(curl -sL --max-time 5 "$url" 2>/dev/null)
+        if [ $? -eq 0 ] && [ -n "$result" ]; then
+            echo "$result"
+            return 0
+        fi
+        sleep 1
+        attempt=$((attempt + 1))
+    done
+    return 1
+}
+
 # Anthropic
-ANTHROPIC_STATUS=$(curl -sL --max-time 5 https://status.claude.com/api/v2/status.json | jq -r '.status.description // "Unknown"')
+ANTHROPIC_STATUS=$(fetch_with_retry "https://status.claude.com/api/v2/status.json" | jq -r '.status.description // "Unknown"')
 ANTHROPIC_TIME=$(curl -o /dev/null -s -w "%{time_total}\n" https://api.anthropic.com/)
-echo -e "Anthropic (Claude): ${GREEN}${ANTHROPIC_STATUS}${NC} (${ANTHROPIC_TIME}s)"
+echo -e "Anthropic (Claude): ${GREEN}${ANTHROPIC_STATUS:-Unknown}${NC} (${ANTHROPIC_TIME}s)"
 
 # OpenAI
-OPENAI_STATUS=$(curl -sL --max-time 5 https://status.openai.com/api/v2/status.json | jq -r '.status.description // "Unknown"')
+OPENAI_STATUS=$(fetch_with_retry "https://status.openai.com/api/v2/status.json" | jq -r '.status.description // "Unknown"')
 OPENAI_TIME=$(curl -o /dev/null -s -w "%{time_total}\n" https://api.openai.com/v1/models)
-echo -e "OpenAI: ${GREEN}${OPENAI_STATUS}${NC} (${OPENAI_TIME}s)"
+echo -e "OpenAI: ${GREEN}${OPENAI_STATUS:-Unknown}${NC} (${OPENAI_TIME}s)"
 
 echo -e "\n${YELLOW}=== Core Infrastructure ===${NC}"
 
