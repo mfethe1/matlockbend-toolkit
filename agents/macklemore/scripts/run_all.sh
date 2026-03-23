@@ -177,7 +177,7 @@ for (const agent in agents) {
   }
 }
 "
-bash /Users/mfethe/.openclaw/workspace/agents/macklemore/scripts/generate_status_json.sh
+bash /Users/mfethe/openclaw-shared/workspace/agents/macklemore/scripts/generate_status_json.sh
 
 echo -e "${YELLOW}[11] Running Gateway Log Rotation...${NC}"
 /Users/mfethe/openclaw-shared/workspace/agents/macklemore/scripts/rotate_logs.sh

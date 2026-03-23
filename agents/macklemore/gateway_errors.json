@@ -2,7 +2,7 @@
   "errors": [
     {
       "error": "Security Audit: role-upgrade",
-      "count": 2317,
+      "count": 2316,
       "last_seen": "2026-03-21T11:06:00.391-04:00"
     },
     {
@@ -42,5 +42,6 @@
     }
   ],
   "anthropic_overloads_last_15m": 0,
+  "anthropic_500s_last_15m": 0,
   "recommendation": "OK"
 }
