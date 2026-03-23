@@ -1,16 +1,22 @@
---- /Users/mfethe/openclaw-shared/workspace/agents/macklemore/scripts/run_all.sh
-+++ /Users/mfethe/openclaw-shared/workspace/agents/macklemore/scripts/run_all.sh
-@@ -19,6 +19,13 @@
-   echo -e "${RED}FAILED or unexpected response on /api/v1/memu/health:${NC} $RAILWAY_MEMU"
- fi
+--- /Users/mfethe/openclaw-shared/workspace/fumemory/memu/client.py
++++ /Users/mfethe/openclaw-shared/workspace/fumemory/memu/client.py
+@@ -107,6 +107,18 @@
+         r = self._client.post("/chat", json=payload)
+         r.raise_for_status()
+         return ChatResponse.model_validate(r.json())
++
++    def format_for_prompt(self, memories: list[Memory]) -> str:
++        """Format a list of memories into a prompt-ready string."""
++        if not memories:
++            return ""
++        output = ["<retrieved_memories>"]
++        for m in memories:
++            source = f"agent={m.agent_id}" if m.agent_id else "system"
++            output.append(f"  <memory id=\"{m.id}\" source=\"{source}\" type=\"{m.memory_type.value}\">")
++            output.append(f"    {m.content.strip()}")
++            output.append(f"  </memory>")
++        output.append("</retrieved_memories>")
++        return "\n".join(output)
  
-+echo -e "\n${YELLOW}[1.5] Checking Local fumemory health...${NC}"
-+LOCAL_MEMU=$(curl -s --max-time 5 http://localhost:8000/health || echo "FAILED")
-+if echo "$LOCAL_MEMU" | grep -q '"status"'; then
-+  echo -e "${GREEN}SUCCESS (Local fumemory):${NC} $LOCAL_MEMU"
-+else
-+  echo -e "${RED}FAILED or unexpected response on http://localhost:8000/health:${NC} $LOCAL_MEMU"
-+fi
- 
- 
- echo -e "\n${YELLOW}[2] Checking Gateway Health (CLI)...${NC}"
+     def bulk_import(
+         self,

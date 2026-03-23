@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-03-21T14:33:36.182745+00:00",
+  "generated_at": "2026-03-23T13:02:06.622916+00:00",
   "outreach": {
     "total_sent": 188,
     "delivery_rate": 0.8883,
@@ -25,13 +25,13 @@
     "hours_until_7d_breach": 168.0,
     "immediate_burst_size": 10,
     "required_daily_volume": 14,
-    "send_recency_hours": 93.05,
+    "send_recency_hours": 110.04,
     "send_activity": "STALE",
     "pipeline_risk": "LOW",
     "health": "AT_RISK"
   },
   "x_marketing": {
-    "recommended_next_slot": "weekend",
+    "recommended_next_slot": "midday",
     "slot_scores": {
       "morning": 0.14285714285714285,
       "midday": 0.18571428571428572,
@@ -39,7 +39,7 @@
       "weekend": 0.25
     },
     "why": "Highest smoothed engagement score (0.250) with current sparse data",
-    "source": "x_slot_recommendation"
+    "source": "weekday_guard_fallback"
   },
   "next_actions": [
     "Clear P1 follow-up queue (0 due, avg overdue 0.0h, max 0.0h); run immediate burst of 10 sends, then sustain 0.58/h (\u224814/day) to hit <= 24h clearance (current ETA 2.3h at 6/h).",

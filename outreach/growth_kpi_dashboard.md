@@ -1,5 +1,5 @@
 # Growth KPI Dashboard
-- Generated: 2026-03-21T14:33:36.182745+00:00
+- Generated: 2026-03-23T13:02:06.622916+00:00
 - Outreach health: AT_RISK
 - Pipeline risk: LOW
 - Total sent: 188
@@ -20,8 +20,8 @@
 - Time until oldest item hits 7d overdue: 168.00h
 - Immediate burst size recommendation: 10
 - Required daily follow-up volume: 14
-- Last-send recency: 93.05h (STALE)
-- X recommended slot: weekend
+- Last-send recency: 110.04h (STALE)
+- X recommended slot: midday
 
 ## Next Actions
 - Clear P1 follow-up queue (0 due, avg overdue 0.0h, max 0.0h); run immediate burst of 10 sends, then sustain 0.58/h (≈14/day) to hit <= 24h clearance (current ETA 2.3h at 6/h).

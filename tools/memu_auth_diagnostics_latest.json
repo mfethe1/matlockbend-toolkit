@@ -7,11 +7,11 @@
   "health": {
     "public": {
       "code": 200,
-      "snippet": "{\"ok\":true,\"db\":\"ok\",\"schema\":\"ok\",\"vector\":\"ok\",\"total_memories\":7550}"
+      "snippet": "{\"ok\":true,\"db\":\"ok\",\"schema\":\"ok\",\"vector\":\"ok\",\"total_memories\":7986}"
     },
     "with_key": {
       "code": 200,
-      "snippet": "{\"ok\":true,\"db\":\"ok\",\"schema\":\"ok\",\"vector\":\"ok\",\"total_memories\":7550}"
+      "snippet": "{\"ok\":true,\"db\":\"ok\",\"schema\":\"ok\",\"vector\":\"ok\",\"total_memories\":7986}"
     }
   },
   "health_auth_ok": true,
@@ -24,7 +24,7 @@
     "code": 401,
     "ok": false,
     "rate_limited": false,
-    "snippet": "{\"error\":{\"code\":\"authentication_error\",\"message\":\"Invalid memU API key\",\"details\":{},\"request_id\":\"e1ca1603-f634-402c-a927-89b3bf97c9f4\",\"timestamp\":\"2026-03-21T14:33:37.230031+00:00\",\"help_url\":\"https://docs.jiraflow.dev/api/authenticatio"
+    "snippet": "{\"error\":{\"code\":\"authentication_error\",\"message\":\"Invalid memU API key\",\"details\":{},\"request_id\":\"8d3ce8a3-1faa-4ac2-8590-5e53294b4bda\",\"timestamp\":\"2026-03-23T15:04:53.153885+00:00\",\"help_url\":\"https://docs.jiraflow.dev/api/authenticatio"
   },
   "compatibility_drift": false,
   "semantic_probe": {
@@ -43,7 +43,7 @@
       "mode": "json",
       "attempts": 1,
       "code": 401,
-      "snippet": "{\"error\":{\"code\":\"authentication_error\",\"message\":\"Invalid memU API key\",\"details\":{},\"request_id\":\"4200dc62-fb61-4542-a17d-a88088fe3006\",\"timestamp\":\"2026-03-21T14:33:36.743974+00:00\",\"help_url\":\"https://docs.jiraflow.dev/api/authenticatio",
+      "snippet": "{\"error\":{\"code\":\"authentication_error\",\"message\":\"Invalid memU API key\",\"details\":{},\"request_id\":\"9ab664a6-57f6-4006-b67a-84ebb333df2a\",\"timestamp\":\"2026-03-23T15:04:52.637751+00:00\",\"help_url\":\"https://docs.jiraflow.dev/api/authenticatio",
       "rate_limited": false
     },
     {
@@ -52,7 +52,7 @@
       "mode": "json",
       "attempts": 1,
       "code": 401,
-      "snippet": "{\"error\":{\"code\":\"authentication_error\",\"message\":\"Invalid memU API key\",\"details\":{},\"request_id\":\"26c23ce3-fb32-49c7-9e37-e0d02289e2d4\",\"timestamp\":\"2026-03-21T14:33:36.865412+00:00\",\"help_url\":\"https://docs.jiraflow.dev/api/authenticatio",
+      "snippet": "{\"error\":{\"code\":\"authentication_error\",\"message\":\"Invalid memU API key\",\"details\":{},\"request_id\":\"27878aaf-2ce1-4935-8f23-c22041e94c19\",\"timestamp\":\"2026-03-23T15:04:52.775108+00:00\",\"help_url\":\"https://docs.jiraflow.dev/api/authenticatio",
       "rate_limited": false
     },
     {
@@ -61,7 +61,7 @@
       "mode": "json",
       "attempts": 1,
       "code": 401,
-      "snippet": "{\"error\":{\"code\":\"authentication_error\",\"message\":\"Invalid memU API key\",\"details\":{},\"request_id\":\"961ea99c-27af-46ab-94ad-26d2ffd42a81\",\"timestamp\":\"2026-03-21T14:33:36.990729+00:00\",\"help_url\":\"https://docs.jiraflow.dev/api/authenticatio",
+      "snippet": "{\"error\":{\"code\":\"authentication_error\",\"message\":\"Invalid memU API key\",\"details\":{},\"request_id\":\"115e35fc-0c5e-4086-8f2b-fd5d8fc4202b\",\"timestamp\":\"2026-03-23T15:04:52.899027+00:00\",\"help_url\":\"https://docs.jiraflow.dev/api/authenticatio",
       "rate_limited": false
     }
   ],
