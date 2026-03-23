@@ -100,10 +100,25 @@ Working contract for the 4-agent team. For team principles see `SOUL.md`, for bo
 6. `openai-codex/gpt-5.3-codex`
 7. `google/gemini-3.1-pro-preview-customtools`
 8. `google/gemini-3.1-pro-preview`
-9. `ollama/nemotron-3-nano:30b` — local, zero cost, simple tasks & cron ops only
+9. `ollama/nemotron-cascade-2` — local, zero cost, math/coding/reasoning, 30B MoE (3B active), thinking mode
+10. `ollama/nemotron-3-nano:30b` — local, zero cost, simple tasks & cron ops only
 
-### Nemotron (ollama/nemotron-3-nano:30b)
-30B params, 3B active (MoE), 128K context, $0 local. Use for: simple Q&A, cron payloads, log parsing, draft generation. Don't use for: complex reasoning, production code, long agentic loops.
+### Nemotron-Cascade-2 (ollama/hf.co/bartowski/nvidia_Nemotron-Cascade-2-30B-A3B-GGUF:Q4_K_M) — LOCAL PRIORITY
+30B params, 3B active (MoE), 1M context, $0, **41 tok/s on Winnie's box**. Cascade RL post-trained. IMO 2025 Gold Medal math, top-tier competitive coding (IOI/ICPC), SWE agent capable.
+Use for: complex math/reasoning, coding tasks, code review, structured analysis, any task where you'd reach for Sonnet but want $0 cost.
+Thinking mode: prepend `<think>\n` to activate chain-of-thought. Non-thinking: `<think></think>`.
+Don't use for: tasks requiring web tool calls (limited tool support), production deploys needing max reliability.
+Routing rule: **Try Cascade-2 first before any cloud model for coding/math/analysis tasks** — escalate to Sonnet/Opus only if output quality is insufficient.
+**Host:** Winnie's Windows desktop (desktop-pbe7j2v @ 100.99.101.117:11434 via Tailscale) — all ollama models routed here.
+
+### Nemotron-3-Nano (ollama/nemotron-3-nano:30b)
+30B params, 3B active (MoE), 128K context, $0, **99 tok/s on Winnie's box**. Use for: simple Q&A, cron payloads, log parsing, draft generation. Don't use for: complex reasoning, production code, long agentic loops.
+
+### Additional Models on Winnie's Box (all $0 via Tailscale @ 100.99.101.117:11434)
+- `ollama/qwen3-coder:30b` — 30B coding specialist, 131K context, 18GB
+- `ollama/gemma3:27b` — 27B multimodal (text+image), 131K context, 17GB
+- `ollama/gpt-oss:20b` — 20B general purpose, 131K context, 14GB
+- `ollama/glm-4.7-flash:latest` — fast inference, 131K context, 19GB
 
 ### Qwen3.5-9B Reasoning Distilled (ollama/qwen3-distilled)
 Full model ID: `ollama/hf.co/Jackrong/Qwen3.5-9B-Claude-4.6-Opus-Reasoning-Distilled-v2-GGUF`

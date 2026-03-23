@@ -158,6 +158,22 @@ curl -X POST http://localhost:8000/search \
   -d '{"query": "what did we decide about X", "limit": 5}'
 ```
 
+### Winnie's Ollama GPU Server (Tailscale)
+- **Host:** desktop-pbe7j2v (Windows desktop, Apple M4 equivalent GPU)
+- **Tailscale IP:** 100.99.101.117
+- **Endpoint:** http://100.99.101.117:11434 (OpenAI-compatible: /v1)
+- **No auth required** — Tailscale handles trust boundary
+- **Available models:**
+  - `nemotron-3-nano:30b` — 99 tok/s, 128K ctx
+  - `hf.co/bartowski/nvidia_Nemotron-Cascade-2-30B-A3B-GGUF:Q4_K_M` — 41 tok/s, 1M ctx
+  - `hf.co/Jackrong/Qwen3.5-9B-Claude-4.6-Opus-Reasoning-Distilled-v2-GGUF:Q4_K_M` — 9B reasoning
+  - `qwen3-coder:30b` — coding specialist
+  - `gemma3:27b` — multimodal (text+image)
+  - `gpt-oss:20b` — general purpose
+  - `glm-4.7-flash:latest` — fast inference
+- **OpenClaw config:** ollama provider baseUrl already points here (updated 2026-03-22)
+- **For other agents:** set `OLLAMA_HOST=http://100.99.101.117:11434` or configure OpenClaw ollama provider to this URL
+
 ### Coding Platforms (CLI Agents)
 - **Auggie (Augment):** Use for deep codebase refactors. Command: `auggie -p "instruction"` (one-shot) or `bash pty:true ... auggie` (interactive).
 - **OpenCode:** Use for quick tasks/PRs. Command: `opencode run "message"`.
