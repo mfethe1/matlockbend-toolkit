@@ -22,15 +22,15 @@
 **Execution Mode:** parallel subagents + NATS updates + evidence-gated merges
 
 ### Phase A (P0): Subcontractor Outreach Productionization
-- [ ] A1: Wire estimate page invite action into active flow (remove disconnected local-only path)
+- [x] A1: Wire estimate page invite action into active flow — ✅ Done 2026-03-21 (Macklemore PR#39)
 - [ ] A2: Persist outreach to server DB (replace localStorage placeholder)
-- [ ] A3: Add outreach status history timeline + query endpoints
+- [x] A3: Add outreach status history timeline + query endpoints — ✅ Done 2026-03-21 (Macklemore PR#38)
 - [ ] A4: Replace "Sub-Contractor ITB Management" Coming Soon with live panel
 
 ### Phase B (P0): HITL Agent Control
-- [ ] B1: Add proposal envelope for estimate mutations (no direct write)
-- [ ] B2: Add approve/reject UX + API gates
-- [ ] B3: Execute only approved actions with full audit log
+- [x] B1: Add proposal envelope for estimate mutations — ✅ Done 2026-03-21 (Macklemore PR#40)
+- [x] B2: Add approve/reject UX + API gates — ✅ Done 2026-03-21 (Macklemore PR#43)
+- [x] B3: Execute only approved actions with full audit log — ✅ Done 2026-03-21 (Macklemore PR#44)
 
 ### Phase C (P1): New Product Requirements
 - [ ] C1: Customer page supporting multiple jobs per contractor
@@ -38,6 +38,7 @@
 - [ ] C3: Pricing mode engine (per man-hour / per square-foot)
 - [ ] C4: Sequential dependency job graph (predecessor/successor)
 - [x] C5: Competitive matrix vs SynkedUp / SimplyWise / JobTread — ✅ Done 2026-03-21 by Rosie → reports/buildbid-competitive-matrix-c5.md
+- [ ] C6: Claim G2 / GetApp / Capterra profiles for BuildBid — Free ~30 min. URGENT: zero review presence vs JobTread 141 reviews 4.9/5. Owner: Winnie. Unblocked.
 
 ### Subagent Dispatch Plan
 - **DEV-1 (feature-dev-developer):** Phase A wiring + server persistence
