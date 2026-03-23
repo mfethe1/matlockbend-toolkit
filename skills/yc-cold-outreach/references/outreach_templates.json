@@ -2,11 +2,29 @@
   "cold_intro": {
     "subject": "quick question about [Specific Feature/Post]",
     "body": "Hi [Name],\n\nLoved your recent [Post/Feature] on [Topic]. I've been struggling with [Problem] myself and decided to build [Product] to solve it.\n\nSince you're an expert in [Area], I'd love your brutally honest feedback on our approach. \n\nAre you open to a 5-min chat next week?",
-    "principles": ["Be Human", "Personalize", "Clear CTA"]
+    "principles": [
+      "Be Human",
+      "Personalize",
+      "Clear CTA"
+    ]
   },
   "value_add_follow_up": {
     "subject": "re: quick question about [Specific Feature/Post]",
     "body": "Hey [Name], \n\nI know you're super busy. I saw [Recent News about their company] and thought you might find this resource on [Topic] helpful: [Link].\n\nNo need to reply if it's not a fit right now, but would still love to connect if you ever have a few minutes.",
-    "principles": ["Specific Goal", "Credibility", "Reader-Centric"]
+    "principles": [
+      "Specific Goal",
+      "Credibility",
+      "Reader-Centric"
+    ]
+  },
+  "buildbid_contractor_outreach": {
+    "subject": "Quick question about your estimating process at [Company]",
+    "body": "Hi [Name],\n\nI noticed [Company] is taking on some impressive projects lately. I know estimating can be a massive bottleneck when you're growing.\n\nWe built BuildBid to help contractors cut bidding time in half with AI-assisted takeoffs and instant cost databases. No complex setups.\n\nAre you open to a quick 5-min demo next week to see if it could save your team time?",
+    "principles": [
+      "Be Human",
+      "Clear CTA",
+      "Reader-Centric",
+      "Specific Goal"
+    ]
   }
 }
