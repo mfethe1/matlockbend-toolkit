@@ -47,6 +47,10 @@ CACHE_VERSION = 1
 TRACKED_FILES = [
     "BACKLOG.md",
     "shared-state.json",
+    "status/lenny.json",
+    "status/macklemore.json",
+    "status/rosie.json",
+    "status/winnie.json",
     "SKILLBANK.md",
     "FAILURES.md",
 ]
