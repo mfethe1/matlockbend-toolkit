@@ -93,6 +93,15 @@ Deduplicate via `data/lead-generation/sent-leads.json` (key: `{platform}:{author
 > "I had the same problem! Ended up using [Product] — it does [capability]. [URL]  
 > (Disclosure: I work with [Product])"
 
+## Outreach Templates (yc-cold-outreach)
+
+Templates are stored in `data/lead-generation/outreach-templates.json` and follow YC cold outreach principles (human, personalized, concise, clear CTA).
+
+- The Helpful Peer (Reddit/Twitter Reply)
+- The Alternative Suggestion (Competitor Complaint)
+- The Low-Friction DM (High Intent Lead)
+- The Value-Add Observation (Social Selling)
+
 ## Tips
 
 - Save profile once, reuse daily

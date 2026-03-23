@@ -1,0 +1,24 @@
+{
+  "templates": [
+    {
+      "name": "The Helpful Peer (Reddit/Twitter Reply)",
+      "scenario": "User is explicitly asking for a solution to a problem your product solves.",
+      "template": "I had the exact same issue when dealing with [Context]. Ended up using [Product] because it handles [Specific Pain Point] automatically. Might be worth checking out if you're still blocked: [URL]\n(Disclosure: I built/work with [Product])"
+    },
+    {
+      "name": "The Alternative Suggestion (Competitor Complaint)",
+      "scenario": "User is frustrated with a competitor's limitation.",
+      "template": "Oof, dealing with [Competitor Limitation] is the worst. We actually built [Product] specifically to fix that exact problem for [Target Audience]. It does [Key Differentiator]. \n(Full disclosure: I'm on the team, but it really solves this!). [URL]"
+    },
+    {
+      "name": "The Low-Friction DM (High Intent Lead)",
+      "scenario": "User matches ICP perfectly and is discussing the industry/problem space.",
+      "template": "Hey [Name], loved your point about [Specific Detail from Post]. I'm currently dedicating my time to solving [Problem] with [Product]. We've figured out a way to [Value Prop]. Would you be open to giving it a quick look to see if it makes sense for [Their Company]? No worries if not!"
+    },
+    {
+      "name": "The Value-Add Observation (Social Selling)",
+      "scenario": "User is discussing a workflow or process that your product optimizes.",
+      "template": "Interesting approach to [Process]. Have you considered automating the [Specific Bottleneck] part? We've seen [Target Audience] save hours doing that with [Product]. [URL] if you're curious! (Disclosure: I'm the founder/team member)"
+    }
+  ]
+}
