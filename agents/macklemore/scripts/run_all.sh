@@ -181,3 +181,4 @@ bash /Users/mfethe/openclaw-shared/workspace/agents/macklemore/scripts/generate_
 
 echo -e "${YELLOW}[11] Running Gateway Log Rotation...${NC}"
 /Users/mfethe/openclaw-shared/workspace/agents/macklemore/scripts/rotate_logs.sh
+/Users/mfethe/openclaw-shared/workspace/agents/macklemore/scripts/generate_team_status.py
