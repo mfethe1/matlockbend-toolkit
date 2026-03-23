@@ -34,8 +34,8 @@ else
   elif command -v docker &> /dev/null && docker compose version &> /dev/null; then
     (cd /Users/mfethe/openclaw-shared/workspace/fumemory && docker compose up -d || echo "Docker compose failed")
   else
-    echo -e "${YELLOW}Docker not found, attempting native uvicorn start...${NC}"
-    (cd /Users/mfethe/openclaw-shared/workspace/fumemory && source venv/bin/activate && export DATABASE_URL="postgresql://memu:memu@localhost:5432/memu" && nohup uvicorn memu.api:app --host 0.0.0.0 --port 8000 > /tmp/memu_native.log 2>&1 &)
+    echo -e "${YELLOW}Docker not found, attempting native uv start...${NC}"
+    (cd /Users/mfethe/openclaw-shared/workspace/fumemory && nohup uv run uvicorn memu.api:app --host 0.0.0.0 --port 8000 > /tmp/memu_native.log 2>&1 &)
     for i in {1..10}; do sleep 1; curl -s --max-time 1 http://localhost:8000/health &> /dev/null && break; done
     LOCAL_MEMU_RETRY=$(curl -s --max-time 5 http://localhost:8000/health || echo "FAILED")
     if echo "$LOCAL_MEMU_RETRY" | grep -q '"status"'; then
