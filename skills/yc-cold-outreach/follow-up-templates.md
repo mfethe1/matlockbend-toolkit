@@ -39,3 +39,13 @@ Never just say "checking in." Always provide new value, a new data point, or a n
 **Goal:** Offer asymmetrical value via a short, custom asynchronous video.
 **Template:**
 "Hey [Name], since finding time is hard, I recorded a quick 60-second Loom showing exactly how [Company] could use this to solve [Specific Pain Point]. Mind if I send the link over?"
+
+### Day 21: The "Mutual Connection Pivot"
+**Goal:** Soften the cold outreach by finding common ground or shared networks.
+**Template:**
+"Hey [Name], I noticed we both know [Mutual Connection] / both spent time at [Company/Org]. I'm sure you're swamped with [Current Project], but if you ever want to trade notes on [Shared Interest/Industry], I'd love to connect. No pitch, just networking."
+
+## Handling Common Objections (YC Style)
+- **"Not a priority right now"**: "Totally get it, focus is everything. Mind if I check back in 3 months to see where you're at?"
+- **"We build this internally"**: "Makes sense. A lot of our best customers started that way. Would you be open to a 5-min chat just to compare your internal tool vs what we've learned processing [X volume]?"
+- **"Too expensive"**: "Understood. Our goal is to save you [Time/Money metric] so it pays for itself in month 1. If we could prove that ROI on a small pilot, would it change the math for you?"
