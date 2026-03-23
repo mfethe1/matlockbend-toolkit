@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-03-22T21:05:14Z",
+  "timestamp": "2026-03-22T22:09:29Z",
   "disk_percent": 8,
   "memory_free_pages": 259118,
   "gateway_running": true,
@@ -20,46 +20,50 @@
   "cron_slow_jobs_increasing": false,
   "cron_performance_degraded": false,
   "cron_top_slow_jobs": [{"secs": 491, "name": "Macklemore Hourly Self-Improvement"}, {"secs": 414, "name": "Customer Feedback Cycle \u2014 All Projects (Wed 2 PM)"}, {"secs": 399, "name": "prompt-stacks:nightly-sync-review"}, {"secs": 397, "name": "rareagent.work Content Refresh (Every 3 Days)"}, {"secs": 295, "name": "BuildBid Daily Pressure Test"}],
-  "gateway_recent_errors": [
-  {
-    "error": "Security Audit: role-upgrade",
-    "count": 833,
-    "last_seen": "2026-03-21T11:06:00.391-04:00"
-  },
-  {
-    "error": "WS Drop: pairing required",
-    "count": 564,
-    "last_seen": "2026-03-21T11:06:00.406-04:00"
-  },
-  {
-    "error": "WS Drop: connect failed",
-    "count": 270,
-    "last_seen": "2026-03-21T11:05:57.002-04:00"
-  },
-  {
-    "error": "isError: The AI service is temporarily overloaded. Please try again in a moment.",
-    "count": 6,
-    "last_seen": "2026-03-22T13:01:03.174-04:00"
-  },
-  {
-    "error": "isError: An unknown error occurred",
-    "count": 4,
-    "last_seen": "2026-03-22T11:08:07.173-04:00"
-  },
-  {
-    "error": "isError: LLM request timed out.",
-    "count": 1,
-    "last_seen": "2026-03-21T20:17:30.335-04:00"
-  },
-  {
-    "error": "isError: LLM error api_error: Internal server error (request_id: sha256:683424f0846b)",
-    "count": 1,
-    "last_seen": "2026-03-22T12:40:07.452-04:00"
-  },
-  {
-    "error": "isError: LLM error api_error: Internal server error (request_id: sha256:0abf30ac9bd2)",
-    "count": 1,
-    "last_seen": "2026-03-22T13:45:06.243-04:00"
-  }
-]
+  "gateway_recent_errors": {
+  "errors": [
+    {
+      "error": "Security Audit: role-upgrade",
+      "count": 2317,
+      "last_seen": "2026-03-21T11:06:00.391-04:00"
+    },
+    {
+      "error": "WS Drop: pairing required",
+      "count": 1406,
+      "last_seen": "2026-03-21T11:06:00.406-04:00"
+    },
+    {
+      "error": "WS Drop: connect failed",
+      "count": 911,
+      "last_seen": "2026-03-21T11:05:57.002-04:00"
+    },
+    {
+      "error": "isError: The AI service is temporarily overloaded. Please try again in a moment.",
+      "count": 7,
+      "last_seen": "2026-03-22T17:07:10.640-04:00"
+    },
+    {
+      "error": "isError: An unknown error occurred",
+      "count": 4,
+      "last_seen": "2026-03-22T11:08:07.173-04:00"
+    },
+    {
+      "error": "isError: LLM request timed out.",
+      "count": 1,
+      "last_seen": "2026-03-21T20:17:30.335-04:00"
+    },
+    {
+      "error": "isError: LLM error api_error: Internal server error (request_id: sha256:683424f0846b)",
+      "count": 1,
+      "last_seen": "2026-03-22T12:40:07.452-04:00"
+    },
+    {
+      "error": "isError: LLM error api_error: Internal server error (request_id: sha256:0abf30ac9bd2)",
+      "count": 1,
+      "last_seen": "2026-03-22T13:45:06.243-04:00"
+    }
+  ],
+  "anthropic_overloads_last_15m": 0,
+  "recommendation": "OK"
+}
 }
