@@ -101,6 +101,11 @@ export class JiraFlowSmartErrorBoundary extends Component<Props, State> {
                 Reload Page
               </button>
             </div>
+            <div className="mt-4">
+              <a href={`mailto:support@protelynx.ai?subject=JiraFlow Error Report&body=${encodeURIComponent(this.state.errorMsg)}`} className="text-sm text-purple-400 hover:text-purple-300 underline">
+                Contact Support
+              </a>
+            </div>
             <p className="mt-6 text-xs text-slate-500">
               JiraFlow's AI agent has been notified and is analyzing this failure.
             </p>
