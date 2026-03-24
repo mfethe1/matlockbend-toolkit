@@ -49,3 +49,8 @@ Never just say "checking in." Always provide new value, a new data point, or a n
 - **"Not a priority right now"**: "Totally get it, focus is everything. Mind if I check back in 3 months to see where you're at?"
 - **"We build this internally"**: "Makes sense. A lot of our best customers started that way. Would you be open to a 5-min chat just to compare your internal tool vs what we've learned processing [X volume]?"
 - **"Too expensive"**: "Understood. Our goal is to save you [Time/Money metric] so it pays for itself in month 1. If we could prove that ROI on a small pilot, would it change the math for you?"
+
+### Day X: The "High-Intent Signal" Pivot
+**Goal:** Strike when you see engagement (clicked link, viewed demo) but no reply.
+**Template:**
+"Hey [Name], noticed you took a look at the [Demo/Link] I sent over. Usually when folks dig into [Feature/Topic], they're actively trying to solve [Specific Pain Point]. If that's the case for [Company], I've got a quick breakdown of how we handled it for [Competitor/Similar Company]. Want me to send it your way?"
