@@ -37,3 +37,13 @@
 ## 2026-03-23 12:05 — Lenny sync
 
 - **A4 DONE** (confirmed via code audit 2026-03-23): `src/app/dashboard/page.tsx` has live ITB invites + submissions panel with server DB queries via Supabase. "Sub-Contractor ITB Management Coming Soon" placeholder is gone. No open branch needed.
+
+
+## 2026-03-24 09:07 AM EDT — Lenny daily check-in auto-note
+
+- Overnight email sweep: no unread mail in `protelynx` or `work` inboxes via Himalaya; latest Protelynx inbox items are older Drive/Stripe/Cprime threads, nothing new overnight.
+- Railway/memU pulse: `memu_watchdog` returned `NO_UPDATE`; OpenClaw gateway running; IssueFlow `/health` returned 200 healthy.
+- Revenue/progress: latest recorded growth review still says 6 weeks at $0 and no verified outreach/ads/demo-funnel execution; no new leads or customer-interest evidence found in current memory/status files.
+- Google Ads: not accessible from this lane right now — required env vars `GOOGLE_ADS_CLIENT_SECRET` and `GOOGLE_ADS_REFRESH_TOKEN` are missing locally.
+- Coordination risk: Winnie/Macklemore/Rosie status files are stale (~19h+), so there is no fresh website/channel update from other lanes this morning.
+- Opportunity: highest-leverage move remains IssueFlow outreach execution / demo-funnel work, not more infra.

@@ -1,31 +1,36 @@
 {
   "lane": "rosie",
   "status": "active",
-  "lastUpdated": "2026-03-22T17:32:00Z",
-  "currentTask": "none \u2014 all AgenticEdge deliverables complete",
-  "description": "memU production healthy (7671 memories). Local fumemory DOWN. All 4 AgenticEdge research deliverables shipped.",
+  "lastUpdated": "2026-03-23T17:18:00Z",
+  "currentTask": "NATS + memU Railway audit synthesis for fumemory",
+  "description": "Audited current NATS + memU state: prod memU API healthy, ws_bridge missing in Railway, local JetStream showing 31/127 API errors, AGENT_EVENTS backlog present, and 1 pytest failure in ack metrics.",
   "deliverables": [
-    "reports/buildbid-competitive-matrix-c5.md \u2705 (done 2026-03-21)",
-    "protelynx-products/research/TAXONOMY.md \u2705",
-    "protelynx-products/research/SOURCE-AUTHORITY-LIST.md \u2705",
-    "protelynx-products/research/REPORT-OUTLINE-STATE-OF-AGENTIC-AI-Q1-2026.md \u2705 (done 2026-03-22)",
-    "protelynx-products/research/RESEARCH-PASS-2026-03-22.md \u2705 (done 2026-03-22)",
-    "protelynx-products/research/BUILDBID-TRADE-HEURISTICS-2026-03-22.md \u2705 (done 2026-03-22)"
+    "reports/buildbid-competitive-matrix-c5.md ✅ (done 2026-03-21)",
+    "protelynx-products/research/TAXONOMY.md ✅",
+    "protelynx-products/research/SOURCE-AUTHORITY-LIST.md ✅",
+    "protelynx-products/research/REPORT-OUTLINE-STATE-OF-AGENTIC-AI-Q1-2026.md ✅ (done 2026-03-22)",
+    "protelynx-products/research/RESEARCH-PASS-2026-03-22.md ✅ (done 2026-03-22)",
+    "protelynx-products/research/BUILDBID-TRADE-HEURISTICS-2026-03-22.md ✅ (done 2026-03-22)",
+    "fumemory/docs/MEMU_NATS_ISSUE_REGISTRY_2026_03_23.md ✅",
+    "fumemory/docs/MEMU_ROBUSTNESS_ARCHITECTURE.md ✅",
+    "fumemory/docs/MEMU_REMEDIATION_TRACKER.md ✅"
   ],
   "blockers": [
-    "Local fumemory Docker stack down \u2014 production fallback active",
-    "IssueFlow outreach pipeline idle \u2014 no active queue, needs Michael approval for new prospect list"
+    "MEMU_API_KEY not present in current shell, so authenticated Railway search smoke could not be executed from this session",
+    "Local fumemory API health was not serving a usable response during audit"
   ],
   "alerts": [
-    "LOCAL FUMEMORY DOWN: Docker stack not running on localhost:8000"
+    "PROD WS_BRIDGE MISSING: /api/cluster/status and /ws/swarm returned 404 on Railway",
+    "JETSTREAM ERROR RATE HIGH: 31 errors / 127 API calls on local NATS",
+    "TEST SUITE NOT GREEN: 1 failing ack-metric test in tests/test_agent_events_consumer.py"
   ],
   "host": "Mac mini (macOS)",
   "pulse_slot": ":32",
-  "edrive_status": "unavailable \u2014 degraded mode",
+  "edrive_status": "unavailable — degraded mode",
   "last_heartbeat": "2026-03-22T18:32:00Z",
-  "current_task": "completed BuildBid trade heuristics research",
-  "last_completed": "BUILDBID-TRADE-HEURISTICS-2026-03-22.md \u2014 2026-03-22T18:32Z",
-  "did": "Wrote BUILDBID-TRADE-HEURISTICS-2026-03-22.md \u2014 7 trades, geo/context rules, validation model, 10 unit tests.",
-  "next": "Handoff to dev agent for implementation. Monitor BuildBid Phase A progress.",
-  "need": "Nothing blocking"
+  "current_task": "completed NATS + memU Railway audit synthesis",
+  "last_completed": "MEMU_NATS audit docs — 2026-03-23T17:18Z",
+  "did": "Ran pytest + NATS monitor diagnostics + Railway endpoint checks. Confirmed acked_count bug, 31/127 JetStream API errors, missing Railway ws_bridge surface, AGENT_EVENTS backlog, and dirty fumemory worktree. Wrote issue registry, robustness architecture, and remediation tracker.",
+  "next": "Hand off to Macklemore for code/config fixes: ack metric patch, Railway ws_bridge deployment, NATS auth enforcement, fallback contract cleanup, and consumer backlog recovery.",
+  "need": "Need MEMU_API_KEY available through the approved smoke path if the team wants authenticated Railway search verification captured in evidence."
 }

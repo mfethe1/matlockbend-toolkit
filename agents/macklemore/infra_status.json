@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-03-23T16:14:40Z",
+  "timestamp": "2026-03-23T17:05:26Z",
   "disk_percent": 8,
   "memory_free_pages": 259118,
   "gateway_running": true,
@@ -29,7 +29,7 @@
     },
     {
       "error": "WS Drop: pairing required",
-      "count": 1263,
+      "count": 1262,
       "last_seen": "2026-03-21T11:06:00.406-04:00"
     },
     {
@@ -71,7 +71,7 @@
   "anthropic_overloads_last_15m": 0,
   "anthropic_500s_last_15m": 0,
   "google_timeouts_last_15m": 0,
-  "cascading_failovers_last_15m": 6,
+  "cascading_failovers_last_15m": 0,
   "recommendation": "OK"
 }
 }

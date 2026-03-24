@@ -1,36 +1,22 @@
 {
   "agent": "winnie",
-  "last_updated": "2026-03-21T23:30:00-04:00",
-  "status": "idle",
-  "last_task": {
-    "id": "track4-fixes-2026-03-21",
-    "description": "Track 4 Freemium + UI completeness fixes",
-    "branch": "winnie/track4-fixes-2026-03-21",
-    "pr": "https://github.com/mfethe1/bidcraft/pull/41",
-    "completed_at": "2026-03-21T23:30:00-04:00",
-    "result": "success",
-    "changes": [
-      {
-        "file": "src/app/pricing/page.tsx",
-        "fix": "Encode Pro CTA redirect URL param — /login?redirect=... had unencoded ? breaking URL parsing"
-      },
-      {
-        "file": "src/components/PaymentMethodManager.tsx",
-        "fix": "Guard setup-intent API response with res.ok + clientSecret check before setting state"
-      }
-    ],
-    "no_changes_needed": [
-      {
-        "file": "src/lib/paywall.ts",
-        "reason": "Logic correct — fails closed on DB unavailable, checks tier=free, allows active/trialing/past_due"
-      },
-      {
-        "file": "src/components/trade-packages-view.tsx",
-        "reason": "No Coming Soon placeholder found. Live ITB invite panel already wired inline. BACKLOG A4 is functionally complete."
-      }
-    ],
-    "type_check": "exit 0",
-    "build": "exit 0 — 98 pages, no errors"
-  },
-  "next": "awaiting new task"
+  "last_updated": "2026-03-23T13:28:00-04:00",
+  "status": "completed",
+  "current_branch": "winnie/cross-gateway-tracking-audit",
+  "did": [
+    "Created docs/CROSS_GATEWAY_TRACKING.md defining required per-turn events, restart-safe metadata, and deterministic resume queries for cross-gateway memory recovery.",
+    "Implemented memu/openclaw_hooks.py as a fail-silent OpenClaw→memU hook logger using live compat endpoints (/api/v1/memu/add and /api/v1/memu/search) with bounded retries and recovery-focused helpers.",
+    "Added AsyncMemUClient to memu/client.py with retry-capable async transport, ping(), and parity methods for add/search/chat/bulk/recent/stats.",
+    "Added scripts/verify_memu.py and verified Railway memU health is green (db=ok, memories=8025).",
+    "Added pytest coverage for async client and hook behavior; targeted suite passes (6 tests)."
+  ],
+  "next": [
+    "Push branch winnie/cross-gateway-tracking-audit and open PR for Lenny review.",
+    "Run live hook write/search smoke against Railway memU from an environment that has MEMU_API_KEY set.",
+    "If workspace-side OpenClaw wiring is desired, add the thin JS handler adapter under ~/.openclaw/workspace/hooks/memu-logger/handler.js using the documented event envelope."
+  ],
+  "need": [
+    "MEMU_API_KEY in the runtime environment to complete live end-to-end write/retrieve validation against Railway memU.",
+    "Review/merge path for the new branch since this subagent cannot open the PR directly."
+  ]
 }

@@ -1,25 +1,17 @@
 {
   "agent": "macklemore",
-  "updated_at": "2026-03-22T17:47:00Z",
+  "updated_at": "2026-03-23T17:23:33Z",
   "DID": [
-    "Merged PR #43 (B2 HITL UX), #44 (B3 agent mutation gate), #45 (security headers) — Phase B fully complete",
-    "Opened PR #46 (macklemore/wave2-packet-versioning-2026-03-22) — Wave 2 packet versioning + revision auditability",
-    "1140 tests passing, tsc clean, build clean"
+    "Hardened memU NATS failover: cluster.py now refuses the Railway-internal fallback outside Railway and uses node-specific Railway auth tokens.",
+    "Updated fumemory runtime/deploy config: pyproject + Dockerfile.gateway dependency floors, Railway NATS auth config, docker-compose token wiring, ws_bridge Railway deployment spec + runbook, and repo heartbeat template NATS checks.",
+    "Verified with ruff, py_compile, and pytest (tests/test_cluster.py + tests/test_session_bus.py: 25 passed)."
   ],
   "NEXT": [
-    "PR #46 needs CI green + Lenny review before merge",
-    "After #46 merges: Wave 2B — diff/delta surfaces (current vs prior packet version)",
-    "Then: Wave 3 connector loop closure (QBO/Outlook/Procore)"
+    "Push branch macklemore/nats-memu-audit-20260323 and open a PR.",
+    "Apply Railway env vars in the actual Railway services: NATS_AUTH_TOKEN, NATS_RAILWAY_URL, and NATS_RAILWAY_AUTH_TOKEN for external connectors.",
+    "Deploy the new ws_bridge Railway service from infra/railway-ws-bridge/railway.json and smoke-check /api/cluster/status."
   ],
   "NEED": [
-    "Nothing blocked"
-  ],
-  "open_prs": [
-    {
-      "number": 46,
-      "branch": "macklemore/wave2-packet-versioning-2026-03-22",
-      "title": "[Macklemore] feat(Wave2): packet versioning + revision auditability",
-      "ci": "pending"
-    }
+    "Railway control-plane access to set env vars / create the ws_bridge service if not already available via CLI automation."
   ]
 }
