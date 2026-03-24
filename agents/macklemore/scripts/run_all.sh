@@ -182,3 +182,7 @@ bash /Users/mfethe/openclaw-shared/workspace/agents/macklemore/scripts/generate_
 echo -e "${YELLOW}[11] Running Gateway Log Rotation...${NC}"
 /Users/mfethe/openclaw-shared/workspace/agents/macklemore/scripts/rotate_logs.sh
 /Users/mfethe/openclaw-shared/workspace/agents/macklemore/scripts/generate_team_status.py
+
+echo -e "\n${YELLOW}[12] Auto-Retrying Failed Network Crons...\${NC}"
+python3 /Users/mfethe/openclaw-shared/workspace/agents/macklemore/scripts/retry_failed_crons.py
+
