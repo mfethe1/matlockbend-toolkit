@@ -54,3 +54,8 @@ Never just say "checking in." Always provide new value, a new data point, or a n
 **Goal:** Strike when you see engagement (clicked link, viewed demo) but no reply.
 **Template:**
 "Hey [Name], noticed you took a look at the [Demo/Link] I sent over. Usually when folks dig into [Feature/Topic], they're actively trying to solve [Specific Pain Point]. If that's the case for [Company], I've got a quick breakdown of how we handled it for [Competitor/Similar Company]. Want me to send it your way?"
+
+### Day 14+: The "Stale Nurture Reactivation" (330h+ old)
+**Goal:** Restart a dead thread without guilt or pressure. Acknowledge the time gap and offer a low-stakes off-ramp or re-engagement hook.
+**Template:**
+"Hey [Name], I know it's been a couple of weeks since we last chatted and things get buried fast. If [Problem/Project] has been deprioritized, just let me know and I'll close out my notes. If it's still on your radar but timing was just bad, would it make sense to reconnect in [Next Quarter/Month]?"
