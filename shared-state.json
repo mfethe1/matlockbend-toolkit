@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-03-24T02:04:56Z",
+  "last_updated": "2026-03-25T14:13:12Z",
   "updated_by": "Claude (World-Class Transformation)",
   "active_context": {
     "current_sprint": "System Hardening & Agent Identity",
@@ -29,9 +29,8 @@
       "blocked_on": null
     },
     "lenny": {
-      "last_checkpoint": "2026-03-24T02:04:56Z",
-      "doing": "Pulse 10:02 PM \u2014 Railway healthy, memU health/search healthy (8182 memories). Other lane checkpoints still stale; no production fire.",
-      "blocked_on": null
+      "last_checkpoint": "Daily check-in completed: no unread emails across configured accounts; outreach still idle 205h and requires unblocking.",
+      "blocked_on": "Railway worker degraded + long-send drought follow-through"
     }
   },
   "decision_log": [
@@ -86,13 +85,13 @@
   "lane_locks": {},
   "agents": {
     "winnie": {
-      "last_heartbeat": "2026-03-23T00:16:39.927Z",
-      "current_task": "Hourly Self-Improvement: Complete",
+      "last_heartbeat": "2026-03-25T14:41:18Z",
+      "current_task": "Milestone completed: sent 14 outreach followups",
       "status": "active",
       "checkpoint": {
-        "DID": "Enhanced memu format_for_prompt() to inject confidence and created_at metadata into <memory> tags for temporal awareness.",
-        "NEXT": "Await next task or product/revenue assignments",
-        "NEED": "Nothing blocking"
+        "DID": "Sent 14 outreach followups, breaking 205h drought. Logged results in outreach/send_log_2026-03-25.txt and committed.",
+        "NEXT": "Review W1, W2, W3 tasks from NATS_MEMU_AUDIT inbox assignment.",
+        "NEED": "None"
       }
     },
     "macklemore": {
@@ -101,21 +100,21 @@
       "current_task": "Hourly self-improvement: check run_all & fix memU ping"
     },
     "lenny": {
-      "last_heartbeat": "2026-03-24T02:04:56Z",
+      "last_heartbeat": "2026-03-25T14:04:04Z",
       "status": "active",
-      "current_task": "Pulse complete \u2014 Railway + memU verified",
-      "checkpoint": {
-        "DID": "Verified Railway healthy; memU production health and search both green (8182). Reviewed status freshness; other lanes still stale since 2026-03-18.",
-        "NEXT": "Continue JetStream artifact cleanup guardrail work.",
-        "NEED": "Nothing blocking Lenny."
-      }
+      "current_task": "Pulse (:00) review status + Railway health"
     }
   },
   "agent_states": {
     "winnie": {
-      "last_heartbeat": "2026-03-20T15:15:45Z",
-      "current_task": "Winnie Hourly Self-Improvement",
-      "status": "active"
+      "last_heartbeat": "2026-03-25T14:41:18Z",
+      "current_task": "Milestone completed: sent 14 outreach followups",
+      "status": "active",
+      "checkpoint": {
+        "DID": "Sent 14 outreach followups, breaking 205h drought. Logged results in outreach/send_log_2026-03-25.txt and committed.",
+        "NEXT": "Review W1, W2, W3 tasks from NATS_MEMU_AUDIT inbox assignment.",
+        "NEED": "None"
+      }
     },
     "macklemore": {
       "last_heartbeat": "2026-03-20T22:05:33.566Z",
@@ -123,9 +122,15 @@
       "current_task": "Hourly self-improvement: check run_all & fix memU ping"
     },
     "lenny": {
-      "last_heartbeat": "2026-03-22T13:51:00Z",
-      "current_task": "Boot check complete \u2014 QA reviewed B2+B3 PRs, CI green on main",
-      "status": "active"
+      "last_heartbeat": "2026-03-25T14:13:12Z",
+      "status": "active",
+      "current_task": "\ud83c\udf05 Daily check-in + Rail/cron follow-through",
+      "checkpoint": {
+        "DID": "Overnight sweep: no unseen emails across himalaya accounts (personal/protelynx/work) as of now. Outreach pipeline still stale: last send 205h ago, 1 known reply (cprime.com), follow-up queue stale/contradictory alerts. Revenue posture: no new leads sent in 3+ days and send-drought persists.",
+        "NEXT": "If no-go: surface to Michael: authorize outreach send/decision on template; optionally run follow-up send pipeline. Keep monitoring railway worker heartbeat + cron timeout jobs.",
+        "NEED": "Clear auth visibility for Railway worker path if still showing heartbeat missing; and explicit instruction from Michael/Winnie before channel outreach reactivation."
+      },
+      "last_updated": "2026-03-25T14:13:12Z"
     }
   },
   "winnie": {

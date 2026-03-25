@@ -1,0 +1,14 @@
+2026-03-25T14:25:43Z / channel=email / recipient=hello@avenga.com / status=SENT / company=Avenga / type=followup
+2026-03-25T14:25:52Z / channel=email / recipient=hello@contegix.com / status=SENT / company=Contegix / type=followup
+2026-03-25T14:25:56Z / channel=email / recipient=info@rightstar.com / status=SENT / company=RightStar / type=followup
+2026-03-25T14:26:00Z / channel=email / recipient=hello@expium.com / status=SENT / company=Expium / type=followup
+2026-03-25T14:26:03Z / channel=email / recipient=info@moduscreate.com / status=SENT / company=Modus Create / type=followup
+2026-03-25T14:26:07Z / channel=email / recipient=info@servicerocket.com / status=SENT / company=ServiceRocket / type=followup
+2026-03-25T14:26:11Z / channel=email / recipient=hello@trundl.com / status=SENT / company=Trundl, Inc. / type=followup
+2026-03-25T14:26:15Z / channel=email / recipient=info@cprime.com / status=SENT / company=Cprime / type=followup
+2026-03-25T14:26:18Z / channel=email / recipient=info@k15t.com / status=SENT / company=K15t / type=followup
+2026-03-25T14:26:21Z / channel=email / recipient=info@clearvision-cm.com / status=SENT / company=Clearvision / type=followup
+2026-03-25T14:26:24Z / channel=email / recipient=info@bigbang.agency / status=SENT / company=BigBang / type=followup
+2026-03-25T14:26:27Z / channel=email / recipient=contact@arzion.com / status=SENT / company=Arzion / type=followup
+2026-03-25T14:26:30Z / channel=email / recipient=info@communardo.de / status=SENT / company=Communardo / type=followup
+2026-03-25T14:26:36Z / channel=email / recipient=info@go2group.com / status=SENT / company=Go2Group / type=followup

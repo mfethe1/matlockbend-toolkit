@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-03-23T13:02:25.276248+00:00",
+  "generated_at": "2026-03-25T13:10:35.581792+00:00",
   "log_files_used": [
     "outreach/send_log_2026-02-16.txt",
     "outreach/send_log_2026-02-27.txt",
@@ -20,32 +20,32 @@
     "3-7d": 14
   },
   "severe_overdue": 14,
-  "seven_day_breached": 0,
-  "seven_day_breach_within_24h": 14,
-  "hours_until_next_7d_breach": 2.48,
-  "median_overdue_days": 3.52,
+  "seven_day_breached": 14,
+  "seven_day_breach_within_24h": 0,
+  "hours_until_next_7d_breach": 0.0,
+  "median_overdue_days": 5.53,
   "oldest_due_at": "2026-03-19T15:31:15+00:00",
-  "oldest_overdue_days": 3.9,
-  "overdue_load_days": 51.55,
+  "oldest_overdue_days": 5.9,
+  "overdue_load_days": 79.63,
   "last_sent_at": "2026-03-17T00:31:04+00:00",
-  "send_recency_hours": 156.52,
-  "send_drought_days": 6.52,
-  "send_stall_risk_tier": "high",
+  "send_recency_hours": 204.66,
+  "send_drought_days": 8.53,
+  "send_stall_risk_tier": "critical",
   "email_send_health": "stale",
   "health": "critical",
   "followup_sla_breach_rate": 1.0,
   "required_followups_per_hour_24h_clear": 0.58,
-  "required_followups_per_hour_weighted_24h_clear": 2.73,
-  "required_followups_per_hour_weighted_48h_clear": 1.37,
+  "required_followups_per_hour_weighted_24h_clear": 3.9,
+  "required_followups_per_hour_weighted_48h_clear": 1.95,
   "sends_last_6h": 0,
   "sends_last_12h": 0,
   "sends_last_24h": 0,
   "sends_prev_24h": 0,
   "send_velocity_delta_24h": 0,
   "send_velocity_ratio_24h": 0.0,
-  "send_cadence_gap_max_hours_7d": 156.52,
-  "sends_last_7d": 14,
-  "avg_sends_per_day_7d": 2.0,
+  "send_cadence_gap_max_hours_7d": 168,
+  "sends_last_7d": 0,
+  "avg_sends_per_day_7d": 0.0,
   "required_sends_per_day_7d_clear": 2.0,
   "required_sends_per_day_48h_clear": 7.0,
   "required_sends_next_24h_48h_clear": 7,
@@ -54,13 +54,13 @@
   "capacity_gap_sends_next_24h": 7,
   "capacity_gap_sends_next_12h": 4,
   "capacity_gap_sends_next_6h": 2,
-  "capacity_gap_sends_per_day": 0.0,
-  "capacity_gap_sends_per_day_48h": 5.0,
-  "clearance_feasibility_48h": 0.286,
+  "capacity_gap_sends_per_day": 2.0,
+  "capacity_gap_sends_per_day_48h": 7.0,
+  "clearance_feasibility_48h": 0.0,
   "recovery_pace_ratio_24h": 0.0,
   "recovery_mode": "stalled",
-  "urgency_index": 78.3,
-  "projected_days_to_clear_at_current_rate": 7.0,
+  "urgency_index": 82.6,
+  "projected_days_to_clear_at_current_rate": null,
   "clearance_scenarios_days": {
     "2_per_day": 7.0,
     "5_per_day": 2.8,
@@ -73,98 +73,98 @@
       "recipient": "hello@avenga.com",
       "company": "Avenga",
       "due_at": "2026-03-19T15:31:15+00:00",
-      "overdue_days": 3.9,
+      "overdue_days": 5.9,
       "priority": "P1"
     },
     {
       "recipient": "hello@contegix.com",
       "company": "Contegix",
       "due_at": "2026-03-19T15:31:18+00:00",
-      "overdue_days": 3.9,
+      "overdue_days": 5.9,
       "priority": "P1"
     },
     {
       "recipient": "info@rightstar.com",
       "company": "RightStar",
       "due_at": "2026-03-19T15:31:22+00:00",
-      "overdue_days": 3.9,
+      "overdue_days": 5.9,
       "priority": "P1"
     },
     {
       "recipient": "hello@expium.com",
       "company": "Expium",
       "due_at": "2026-03-19T15:31:25+00:00",
-      "overdue_days": 3.9,
+      "overdue_days": 5.9,
       "priority": "P1"
     },
     {
       "recipient": "info@moduscreate.com",
       "company": "Modus Create",
       "due_at": "2026-03-19T15:31:28+00:00",
-      "overdue_days": 3.9,
+      "overdue_days": 5.9,
       "priority": "P1"
     },
     {
       "recipient": "info@servicerocket.com",
       "company": "ServiceRocket",
       "due_at": "2026-03-19T15:31:30+00:00",
-      "overdue_days": 3.9,
+      "overdue_days": 5.9,
       "priority": "P1"
     },
     {
       "recipient": "hello@trundl.com",
       "company": "Trundl, Inc.",
       "due_at": "2026-03-20T00:30:46+00:00",
-      "overdue_days": 3.52,
+      "overdue_days": 5.53,
       "priority": "P1"
     },
     {
       "recipient": "info@cprime.com",
       "company": "Cprime",
       "due_at": "2026-03-20T00:30:50+00:00",
-      "overdue_days": 3.52,
+      "overdue_days": 5.53,
       "priority": "P1"
     },
     {
       "recipient": "info@k15t.com",
       "company": "K15t",
       "due_at": "2026-03-20T00:30:53+00:00",
-      "overdue_days": 3.52,
+      "overdue_days": 5.53,
       "priority": "P1"
     },
     {
       "recipient": "info@clearvision-cm.com",
       "company": "Clearvision",
       "due_at": "2026-03-20T00:30:55+00:00",
-      "overdue_days": 3.52,
+      "overdue_days": 5.53,
       "priority": "P1"
     },
     {
       "recipient": "info@bigbang.agency",
       "company": "BigBang",
       "due_at": "2026-03-20T00:30:57+00:00",
-      "overdue_days": 3.52,
+      "overdue_days": 5.53,
       "priority": "P1"
     },
     {
       "recipient": "contact@arzion.com",
       "company": "Arzion",
       "due_at": "2026-03-20T00:30:59+00:00",
-      "overdue_days": 3.52,
+      "overdue_days": 5.53,
       "priority": "P1"
     },
     {
       "recipient": "info@communardo.de",
       "company": "Communardo",
       "due_at": "2026-03-20T00:31:01+00:00",
-      "overdue_days": 3.52,
+      "overdue_days": 5.53,
       "priority": "P1"
     },
     {
       "recipient": "info@go2group.com",
       "company": "Go2Group",
       "due_at": "2026-03-20T00:31:04+00:00",
-      "overdue_days": 3.52,
+      "overdue_days": 5.53,
       "priority": "P1"
     }
   ]
