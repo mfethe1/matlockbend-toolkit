@@ -261,7 +261,7 @@ def _process_meeting(c: sqlite3.Connection, meeting: dict[str, Any]) -> dict[str
     return {"meeting_id": mid, "contacts_matched": len([m for m in matches if m["matched"]]), "action_items_queued": queued}
 
 
-def poll_mode() -> dict[str, Any]:
+def poll_mode(max_meetings: int | None = None) -> dict[str, Any]:
     c = _conn()
     st = _load_state()
 
@@ -279,6 +279,8 @@ def poll_mode() -> dict[str, Any]:
     processed = []
     max_end = st.get("last_handled_meeting_end")
     for r in rows:
+        if max_meetings is not None and len(processed) >= max_meetings:
+            break
         if r.get("meeting_id") not in eligible_ids:
             continue
         if c.execute("SELECT 1 FROM meetings WHERE meeting_id=?", (r["meeting_id"],)).fetchone():
@@ -359,7 +361,8 @@ def main() -> int:
     ap = argparse.ArgumentParser(description="Meeting recording integration")
     sub = ap.add_subparsers(dest="cmd", required=True)
 
-    sub.add_parser("poll")
+    poll_parser = sub.add_parser("poll")
+    poll_parser.add_argument("--max-meetings", type=int)
     bf = sub.add_parser("backfill")
     bf.add_argument("--days", type=int, default=90)
 
@@ -372,7 +375,7 @@ def main() -> int:
     args = ap.parse_args()
 
     if args.cmd == "poll":
-        out = poll_mode()
+        out = poll_mode(args.max_meetings)
     elif args.cmd == "backfill":
         out = backfill_mode(args.days)
     elif args.cmd == "approve-action":

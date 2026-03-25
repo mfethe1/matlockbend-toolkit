@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-03-25T13:34:18.082883+00:00",
+  "generated_at": "2026-03-25T16:34:12.595569+00:00",
   "log_files_used": [
     "/Users/mfethe/openclaw-shared/workspace/outreach/send_log_2026-02-16.txt",
     "/Users/mfethe/openclaw-shared/workspace/outreach/send_log_2026-02-27.txt",
@@ -10,19 +10,20 @@
     "/Users/mfethe/openclaw-shared/workspace/outreach/send_log_2026-03-12.txt",
     "/Users/mfethe/openclaw-shared/workspace/outreach/send_log_2026-03-13.txt",
     "/Users/mfethe/openclaw-shared/workspace/outreach/send_log_2026-03-15.txt",
-    "/Users/mfethe/openclaw-shared/workspace/outreach/send_log_2026-03-16.txt"
+    "/Users/mfethe/openclaw-shared/workspace/outreach/send_log_2026-03-16.txt",
+    "/Users/mfethe/openclaw-shared/workspace/outreach/send_log_2026-03-25.txt"
   ],
-  "total_sent": 188,
-  "last_sent_at": "2026-03-17T00:31:04+00:00",
-  "hours_since_last_send": 205.05,
-  "activity_status": "STALE_OVER_3_DAYS",
+  "total_sent": 202,
+  "last_sent_at": "2026-03-25T14:26:36+00:00",
+  "hours_since_last_send": 2.13,
+  "activity_status": "ACTIVE",
   "status_counts": {
-    "SENT": 167,
+    "SENT": 181,
     "ERROR": 21
   },
-  "sent_rate": 0.8882978723404256,
-  "sent_rate_7d": 0.0,
-  "recent_messages_7d": 0,
+  "sent_rate": 0.8960396039603961,
+  "sent_rate_7d": 1.0,
+  "recent_messages_7d": 14,
   "followups_due": 0,
   "max_overdue_days": 0,
   "risk_level": "LOW",

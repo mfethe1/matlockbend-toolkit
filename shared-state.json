@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-03-25T14:13:12Z",
+  "last_updated": "2026-03-25T21:06:00Z",
   "updated_by": "Claude (World-Class Transformation)",
   "active_context": {
     "current_sprint": "System Hardening & Agent Identity",
@@ -29,8 +29,9 @@
       "blocked_on": null
     },
     "lenny": {
-      "last_checkpoint": "Daily check-in completed: no unread emails across configured accounts; outreach still idle 205h and requires unblocking.",
-      "blocked_on": "Railway worker degraded + long-send drought follow-through"
+      "last_checkpoint": "Pulse 17:06 EDT: local memU recovered via native uvicorn; Railway token invalid and jiraflow/api worker still degraded.",
+      "blocked_on": "Railway token invalid; cannot restart degraded jiraflow/api worker from this host.",
+      "doing": "Recovery verified for local memU + continuing Railway escalation."
     }
   },
   "decision_log": [
@@ -122,15 +123,15 @@
       "current_task": "Hourly self-improvement: check run_all & fix memU ping"
     },
     "lenny": {
-      "last_heartbeat": "2026-03-25T14:13:12Z",
+      "last_heartbeat": "2026-03-25T21:06:00Z",
       "status": "active",
-      "current_task": "\ud83c\udf05 Daily check-in + Rail/cron follow-through",
+      "current_task": "Pulse recovery: restored local memU, Railway worker still degraded",
       "checkpoint": {
-        "DID": "Overnight sweep: no unseen emails across himalaya accounts (personal/protelynx/work) as of now. Outreach pipeline still stale: last send 205h ago, 1 known reply (cprime.com), follow-up queue stale/contradictory alerts. Revenue posture: no new leads sent in 3+ days and send-drought persists.",
-        "NEXT": "If no-go: surface to Michael: authorize outreach send/decision on template; optionally run follow-up send pipeline. Keep monitoring railway worker heartbeat + cron timeout jobs.",
-        "NEED": "Clear auth visibility for Railway worker path if still showing heartbeat missing; and explicit instruction from Michael/Winnie before channel outreach reactivation."
+        "DID": "Recovered local memU on localhost:8000 via native uvicorn start from workspace/fumemory; health endpoint now returns 200 healthy. Reconfirmed jiraflow/api worker still degraded and Railway token still invalid.",
+        "NEXT": "Keep Railway escalation open for jiraflow/api worker remediation; investigate why local memU is not managed persistently on this host.",
+        "NEED": "Valid Railway token/project access and a durable local service definition if localhost:8000 should stay continuously available."
       },
-      "last_updated": "2026-03-25T14:13:12Z"
+      "last_updated": "2026-03-25T21:06:00Z"
     }
   },
   "winnie": {

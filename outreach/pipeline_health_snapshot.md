@@ -1,12 +1,12 @@
 # Outreach Pipeline Health Snapshot
-- Generated: 2026-03-25T13:34:18.082883+00:00
-- Total sent: 188
-- Last sent at: 2026-03-17T00:31:04+00:00
-- Hours since last send: 205.05
-- Activity status: STALE_OVER_3_DAYS
-- Sent rate: 88.83%
-- Sent rate 7d: 0.00% (0 msgs)
-- Status counts: SENT=167, ERROR=21
+- Generated: 2026-03-25T16:34:12.595569+00:00
+- Total sent: 202
+- Last sent at: 2026-03-25T14:26:36+00:00
+- Hours since last send: 2.13
+- Activity status: ACTIVE
+- Sent rate: 89.60%
+- Sent rate 7d: 100.00% (14 msgs)
+- Status counts: SENT=181, ERROR=21
 - Follow-ups due: 0
 - Max overdue days: 0
 - Risk level: LOW

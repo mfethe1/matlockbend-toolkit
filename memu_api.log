@@ -1,1 +1,2 @@
-zsh:4: command not found: uvicorn
+error: Failed to spawn: `uvicorn`
+  Caused by: No such file or directory (os error 2)

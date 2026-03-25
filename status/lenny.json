@@ -1,17 +1,17 @@
 {
   "agent": "lenny",
-  "last_updated": "2026-03-24T15:04:20Z",
+  "last_updated": "2026-03-25T21:06:00Z",
   "status": "active",
-  "did": "Pulse 11:02 AM: verified Railway production endpoints healthy (memU production and IssueFlow /health both green) and gateway reachable.",
-  "next": "Keep QA pressure on BuildBid security blockers and monitor stale lane checkpoints.",
-  "need": "No human action required for production; Railway CLI local auth remains unauthorized for direct CLI inspection.",
+  "did": "Pulse 17:06 ET: restored local memU on localhost:8000 via native uvicorn start from workspace/fumemory; production memU still healthy; jiraflow/api worker still degraded.",
+  "next": "Keep Railway escalation open and determine how localhost:8000 should be managed persistently on this host.",
+  "need": "Valid Railway token/project access for jiraflow/api remediation; optional durable local memU service owner.",
   "findings": [
-    "memU production health returned ok with db/schema/vector healthy.",
-    "IssueFlow production /health returned healthy.",
-    "OpenClaw gateway is running and reachable.",
-    "Macklemore, Winnie, and Rosie status files are all ~21.7h stale.",
-    "Railway CLI still reports unauthorized locally, so direct CLI project inspection is unavailable from this shell."
+    "Local memU recovered: http://localhost:8000/health returned 200 healthy after native uvicorn start.",
+    "Production memU health remains green.",
+    "`jiraflow/api` remains degraded: worker heartbeat missing / background jobs not processing.",
+    "Railway CLI still rejects the token from the local secrets file.",
+    "Neither com.openclaw.memory-learning nor com.memu.dashboard is the localhost:8000 owner."
   ],
   "updated_at": "2026-03-24T15:04:20Z",
-  "current_task": "Pulse — status freshness + Railway health review"
+  "current_task": "Pulse \u2014 status freshness + Railway health review"
 }
