@@ -36,6 +36,7 @@ def analyze(log_path="/Users/mfethe/.openclaw/logs/gateway.err.log", json_output
     # Model specific error tracking
     anthropic_overloads = []
     anthropic_500s = []
+    anthropic_rate_limits = []
     google_timeouts = []
     cascading_failovers = []
     
@@ -52,6 +53,8 @@ def analyze(log_path="/Users/mfethe/.openclaw/logs/gateway.err.log", json_output
                         anthropic_overloads.append(ts_str)
                     elif "Internal server error" in line or "500" in line:
                         anthropic_500s.append(ts_str)
+                    elif "rate limit" in line.lower() or "429" in line:
+                        anthropic_rate_limits.append(ts_str)
                 
                 # Check for Google timeouts
                 if "FailoverError: LLM request timed out" in line and ("provider=google" in line or "gemini" in line):
@@ -87,16 +90,18 @@ def analyze(log_path="/Users/mfethe/.openclaw/logs/gateway.err.log", json_output
         now = datetime.now(timezone.utc)
         recent_overloads = count_recent(anthropic_overloads, now)
         recent_500s = count_recent(anthropic_500s, now)
+        recent_rate_limits = count_recent(anthropic_rate_limits, now)
         recent_google_timeouts = count_recent(google_timeouts, now)
         recent_failovers = count_recent(cascading_failovers, now)
         
-        needs_switch = recent_overloads > 2 or recent_500s > 2 or recent_google_timeouts > 2
+        needs_switch = recent_overloads > 2 or recent_500s > 2 or recent_google_timeouts > 2 or recent_rate_limits > 5
                 
         if json_output:
             out = {
                 "errors": [{"error": k, "count": v, "last_seen": last_seen.get(k, "unknown")} for k, v in errors.most_common(15)],
                 "anthropic_overloads_last_15m": recent_overloads,
                 "anthropic_500s_last_15m": recent_500s,
+                "anthropic_429s_last_15m": recent_rate_limits,
                 "google_timeouts_last_15m": recent_google_timeouts,
                 "cascading_failovers_last_15m": recent_failovers,
                 "recommendation": "SWITCH_MODEL" if needs_switch else "OK"
@@ -112,10 +117,11 @@ def analyze(log_path="/Users/mfethe/.openclaw/logs/gateway.err.log", json_output
             print("\n--- Model Health ---")
             print(f"Anthropic Overload (529) in last 15m: {recent_overloads}")
             print(f"Anthropic Server Error (500) in last 15m: {recent_500s}")
+            print(f"Anthropic Rate Limits (429) in last 15m: {recent_rate_limits}")
             print(f"Google Timeout in last 15m: {recent_google_timeouts}")
             print(f"Cascading Failovers in last 15m: {recent_failovers}")
             if needs_switch:
-                print("⚠️ ACTION: API is struggling (Timeouts/500s)! Switch default model to an alternative openrouter model or local Nemotron.")
+                print("⚠️ ACTION: API is struggling (Timeouts/500s/429s)! Switch default model to an alternative openrouter model or local Nemotron.")
             else:
                 print("✅ Model health nominal.")
                 
