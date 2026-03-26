@@ -39,6 +39,7 @@ def analyze(log_path="/Users/mfethe/.openclaw/logs/gateway.err.log", json_output
     anthropic_rate_limits = []
     google_timeouts = []
     cascading_failovers = []
+    gateway_crashes = []
     
     try:
         with open(log_path, "r") as f:
@@ -63,6 +64,12 @@ def analyze(log_path="/Users/mfethe/.openclaw/logs/gateway.err.log", json_output
                 # Check for failover cascades
                 if "model fallback decision: decision=candidate_failed" in line:
                     cascading_failovers.append(ts_str)
+
+                # Check for Gateway WS connection death
+                if "Max reconnect attempts" in line and "reached after code 1005" in line:
+                    gateway_crashes.append(ts_str)
+                elif "Uncaught exception" in line:
+                    gateway_crashes.append(ts_str)
                 
                 if "isError=true" in line:
                     match = re.search(r"error=(.*?)(?:$|\n)", line)
@@ -93,8 +100,10 @@ def analyze(log_path="/Users/mfethe/.openclaw/logs/gateway.err.log", json_output
         recent_rate_limits = count_recent(anthropic_rate_limits, now)
         recent_google_timeouts = count_recent(google_timeouts, now)
         recent_failovers = count_recent(cascading_failovers, now)
+        recent_crashes = count_recent(gateway_crashes, now)
         
         needs_switch = recent_overloads > 2 or recent_500s > 2 or recent_google_timeouts > 2 or recent_rate_limits > 5
+        needs_restart = recent_crashes > 0
                 
         if json_output:
             out = {
@@ -104,7 +113,8 @@ def analyze(log_path="/Users/mfethe/.openclaw/logs/gateway.err.log", json_output
                 "anthropic_429s_last_15m": recent_rate_limits,
                 "google_timeouts_last_15m": recent_google_timeouts,
                 "cascading_failovers_last_15m": recent_failovers,
-                "recommendation": "SWITCH_MODEL" if needs_switch else "OK"
+                "gateway_crashes_last_15m": recent_crashes,
+                "recommendation": "RESTART_GATEWAY" if needs_restart else ("SWITCH_MODEL" if needs_switch else "OK")
             }
             print(json.dumps(out, indent=2))
         else:
@@ -114,16 +124,20 @@ def analyze(log_path="/Users/mfethe/.openclaw/logs/gateway.err.log", json_output
             for err, count in errors.most_common(15):
                 print(f"{count:4d}x: {err[:80]:<80} | Last: {last_seen.get(err, 'unknown')}")
             
-            print("\n--- Model Health ---")
+            print("\n--- System Health ---")
             print(f"Anthropic Overload (529) in last 15m: {recent_overloads}")
             print(f"Anthropic Server Error (500) in last 15m: {recent_500s}")
             print(f"Anthropic Rate Limits (429) in last 15m: {recent_rate_limits}")
             print(f"Google Timeout in last 15m: {recent_google_timeouts}")
             print(f"Cascading Failovers in last 15m: {recent_failovers}")
-            if needs_switch:
+            print(f"Gateway Crashes/WS Drops in last 15m: {recent_crashes}")
+            
+            if needs_restart:
+                print("🚨 CRITICAL: Gateway crashed or disconnected recently. Consider 'openclaw gateway restart'.")
+            elif needs_switch:
                 print("⚠️ ACTION: API is struggling (Timeouts/500s/429s)! Switch default model to an alternative openrouter model or local Nemotron.")
             else:
-                print("✅ Model health nominal.")
+                print("✅ System health nominal.")
                 
     except Exception as e:
         if json_output:
