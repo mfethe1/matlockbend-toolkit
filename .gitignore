@@ -23,3 +23,6 @@ update_*.js
 *_output.txt
 *_update.txt
 artifacts/logging_infra/logs.db
+circuit_status.log
+circuit_status_logs/
+metrics/
