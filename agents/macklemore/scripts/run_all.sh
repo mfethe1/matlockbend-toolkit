@@ -189,3 +189,4 @@ python3 /Users/mfethe/openclaw-shared/workspace/agents/macklemore/scripts/check_
 echo -e "\n${YELLOW}[12] Auto-Retrying Failed Network Crons...\${NC}"
 python3 /Users/mfethe/openclaw-shared/workspace/agents/macklemore/scripts/retry_failed_crons.py
 
+python3 /Users/mfethe/openclaw-shared/workspace/agents/macklemore/scripts/wake_stale_agents.py
