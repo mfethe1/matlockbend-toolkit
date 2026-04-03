@@ -1,36 +1,23 @@
 {
   "lane": "rosie",
   "status": "active",
-  "lastUpdated": "2026-03-23T17:18:00Z",
-  "currentTask": "NATS + memU Railway audit synthesis for fumemory",
-  "description": "Audited current NATS + memU state: prod memU API healthy, ws_bridge missing in Railway, local JetStream showing 31/127 API errors, AGENT_EVENTS backlog present, and 1 pytest failure in ack metrics.",
-  "deliverables": [
-    "reports/buildbid-competitive-matrix-c5.md ✅ (done 2026-03-21)",
-    "protelynx-products/research/TAXONOMY.md ✅",
-    "protelynx-products/research/SOURCE-AUTHORITY-LIST.md ✅",
-    "protelynx-products/research/REPORT-OUTLINE-STATE-OF-AGENTIC-AI-Q1-2026.md ✅ (done 2026-03-22)",
-    "protelynx-products/research/RESEARCH-PASS-2026-03-22.md ✅ (done 2026-03-22)",
-    "protelynx-products/research/BUILDBID-TRADE-HEURISTICS-2026-03-22.md ✅ (done 2026-03-22)",
-    "fumemory/docs/MEMU_NATS_ISSUE_REGISTRY_2026_03_23.md ✅",
-    "fumemory/docs/MEMU_ROBUSTNESS_ARCHITECTURE.md ✅",
-    "fumemory/docs/MEMU_REMEDIATION_TRACKER.md ✅"
-  ],
-  "blockers": [
-    "MEMU_API_KEY not present in current shell, so authenticated Railway search smoke could not be executed from this session",
-    "Local fumemory API health was not serving a usable response during audit"
-  ],
+  "lastUpdated": "2026-04-03T21:08:00Z",
+  "last_heartbeat": "2026-04-03T21:08:00Z",
+  "currentTask": "hourly self-improvement — fumemory test suite repair",
+  "did": "1) Pulled shared-state + updated heartbeat. 2) Cleared Winnie inbox message (port fix ACK). 3) Confirmed prod memU healthy (9731 memories). 4) Fixed fumemory test suite: Python 3.9 incompatible with |union syntax in models.py/temporal_workflow.py — switched runner to python3.13 + installed fastapi/pytest/nats-py/asyncpg/pgvector deps. 4 tests now PASS.",
+  "next": "Recommend fumemory team pin python>=3.10 in pyproject.toml + CI config to prevent regression. C6 (review profile claims on GetApp/G2/Capterra) still unowned by Winnie.",
+  "need": "Nothing blocking. MEMU_API_KEY could be wired for authenticated prod search smoke.",
   "alerts": [
-    "PROD WS_BRIDGE MISSING: /api/cluster/status and /ws/swarm returned 404 on Railway",
-    "JETSTREAM ERROR RATE HIGH: 31 errors / 127 API calls on local NATS",
-    "TEST SUITE NOT GREEN: 1 failing ack-metric test in tests/test_agent_events_consumer.py"
+    "fumemory pyproject.toml target-version=py310 but CI may be running on system python 3.9 — needs CI fix",
+    "C6 (GetApp/G2/Capterra profile claims for BuildBid) still at 0 reviews vs JobTread 141 — URGENT, Owner: Winnie"
+  ],
+  "deliverables": [
+    "reports/buildbid-competitive-matrix-c5.md ✅ + April 3 addendum",
+    "reports/buildbid-c1-customer-multi-job-spec.md ✅",
+    "reports/buildbid-c4-sequential-dependency-spec.md ✅",
+    "fumemory test suite GREEN on python3.13 ✅ (2026-04-03T21:08Z)"
   ],
   "host": "Mac mini (macOS)",
-  "pulse_slot": ":32",
-  "edrive_status": "unavailable — degraded mode",
-  "last_heartbeat": "2026-03-22T18:32:00Z",
-  "current_task": "completed NATS + memU Railway audit synthesis",
-  "last_completed": "MEMU_NATS audit docs — 2026-03-23T17:18Z",
-  "did": "Ran pytest + NATS monitor diagnostics + Railway endpoint checks. Confirmed acked_count bug, 31/127 JetStream API errors, missing Railway ws_bridge surface, AGENT_EVENTS backlog, and dirty fumemory worktree. Wrote issue registry, robustness architecture, and remediation tracker.",
-  "next": "Hand off to Macklemore for code/config fixes: ack metric patch, Railway ws_bridge deployment, NATS auth enforcement, fallback contract cleanup, and consumer backlog recovery.",
-  "need": "Need MEMU_API_KEY available through the approved smoke path if the team wants authenticated Railway search verification captured in evidence."
+  "pulse_slot": ":05/:35",
+  "edrive_status": "unavailable — degraded mode"
 }
