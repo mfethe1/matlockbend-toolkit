@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-03-23T17:05:26Z",
+  "timestamp": "2026-04-03T21:26:48Z",
   "disk_percent": 8,
   "memory_free_pages": 259118,
   "gateway_running": true,
@@ -23,55 +23,87 @@
   "gateway_recent_errors": {
   "errors": [
     {
-      "error": "Security Audit: role-upgrade",
-      "count": 2080,
-      "last_seen": "2026-03-21T11:06:00.391-04:00"
+      "error": "isError: 400 registry.ollama.ai/library/nemotron-cascade-2:latest does not support tools rawError=400 registry.ollama.ai/library/nemotron-cascade-2:latest does not support tools",
+      "count": 12,
+      "last_seen": "2026-03-27T06:36:02.489-04:00"
     },
     {
-      "error": "WS Drop: pairing required",
-      "count": 1262,
-      "last_seen": "2026-03-21T11:06:00.406-04:00"
+      "error": "isError: 400 {\"error\":\"registry.ollama.ai/library/nemotron-cascade-2:latest does not support tools\"} rawError=400 {\"error\":\"registry.ollama.ai/library/nemotron-cascade-2:latest does not support tools\"}",
+      "count": 12,
+      "last_seen": "2026-04-03T16:27:31.191-04:00"
     },
     {
-      "error": "WS Drop: connect failed",
-      "count": 818,
-      "last_seen": "2026-03-21T11:05:57.002-04:00"
+      "error": "isError: LLM request failed: network connection error. rawError=Connection error.",
+      "count": 3,
+      "last_seen": "2026-03-26T21:05:24.661-04:00"
     },
     {
-      "error": "isError: The AI service is temporarily overloaded. Please try again in a moment.",
-      "count": 9,
-      "last_seen": "2026-03-22T22:32:36.968-04:00"
-    },
-    {
-      "error": "isError: An unknown error occurred",
-      "count": 4,
-      "last_seen": "2026-03-22T11:08:07.173-04:00"
-    },
-    {
-      "error": "isError: The AI service is temporarily overloaded. Please try again in a moment. rawError={\"error\":{\"message\":\"{\\n \\\"error\\\": {\\n \\\"code\\\": 503,\\n \\\"message\\\": \\\"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\\\",\\n \\\"status\\\u2026",
-      "count": 4,
-      "last_seen": "2026-03-23T10:30:51.511-04:00"
-    },
-    {
-      "error": "isError: LLM request timed out.",
+      "error": "isError: \u26a0\ufe0f API rate limit reached. Please try again later. rawError=429 {\"type\":\"error\",\"error\":{\"type\":\"rate_limit_error\",\"message\":\"This request would exceed your account's rate limit. Please try again later.\"},\"request_id\":\"sha256:484512f6f1c6\"}",
       "count": 1,
-      "last_seen": "2026-03-21T20:17:30.335-04:00"
+      "last_seen": "2026-03-26T02:43:00.947-04:00"
     },
     {
-      "error": "isError: LLM error api_error: Internal server error (request_id: sha256:683424f0846b)",
+      "error": "isError: \u26a0\ufe0f API rate limit reached. Please try again later. rawError=429 {\"type\":\"error\",\"error\":{\"type\":\"rate_limit_error\",\"message\":\"This request would exceed your account's rate limit. Please try again later.\"},\"request_id\":\"sha256:392ed818e7ff\"}",
       "count": 1,
-      "last_seen": "2026-03-22T12:40:07.452-04:00"
+      "last_seen": "2026-03-26T02:51:17.333-04:00"
     },
     {
-      "error": "isError: LLM error api_error: Internal server error (request_id: sha256:0abf30ac9bd2)",
+      "error": "isError: \u26a0\ufe0f API rate limit reached. Please try again later. rawError=429 {\"type\":\"error\",\"error\":{\"type\":\"rate_limit_error\",\"message\":\"This request would exceed your account's rate limit. Please try again later.\"},\"request_id\":\"sha256:36f0230147e2\"}",
       "count": 1,
-      "last_seen": "2026-03-22T13:45:06.243-04:00"
+      "last_seen": "2026-03-26T02:51:23.030-04:00"
+    },
+    {
+      "error": "isError: \u26a0\ufe0f API rate limit reached. Please try again later. rawError=429 {\"type\":\"error\",\"error\":{\"type\":\"rate_limit_error\",\"message\":\"This request would exceed your account's rate limit. Please try again later.\"},\"request_id\":\"sha256:ae913548e740\"}",
+      "count": 1,
+      "last_seen": "2026-03-26T02:51:31.264-04:00"
+    },
+    {
+      "error": "isError: \u26a0\ufe0f API rate limit reached. Please try again later. rawError=429 {\"type\":\"error\",\"error\":{\"type\":\"rate_limit_error\",\"message\":\"This request would exceed your account's rate limit. Please try again later.\"},\"request_id\":\"sha256:4a88f65795a0\"}",
+      "count": 1,
+      "last_seen": "2026-03-26T02:51:43.471-04:00"
+    },
+    {
+      "error": "isError: \u26a0\ufe0f API rate limit reached. Please try again later. rawError=429 {\"type\":\"error\",\"error\":{\"type\":\"rate_limit_error\",\"message\":\"This request would exceed your account's rate limit. Please try again later.\"},\"request_id\":\"sha256:d0bab899779a\"}",
+      "count": 1,
+      "last_seen": "2026-03-26T02:51:47.824-04:00"
+    },
+    {
+      "error": "isError: \u26a0\ufe0f API rate limit reached. Please try again later. rawError=429 {\"type\":\"error\",\"error\":{\"type\":\"rate_limit_error\",\"message\":\"This request would exceed your account's rate limit. Please try again later.\"},\"request_id\":\"sha256:2de73e12e307\"}",
+      "count": 1,
+      "last_seen": "2026-03-26T02:51:53.367-04:00"
+    },
+    {
+      "error": "isError: \u26a0\ufe0f API rate limit reached. Please try again later. rawError=429 {\"type\":\"error\",\"error\":{\"type\":\"rate_limit_error\",\"message\":\"This request would exceed your account's rate limit. Please try again later.\"},\"request_id\":\"sha256:a2a3cb5b4a3c\"}",
+      "count": 1,
+      "last_seen": "2026-03-26T02:52:02.205-04:00"
+    },
+    {
+      "error": "isError: \u26a0\ufe0f API rate limit reached. Please try again later. rawError=429 {\"type\":\"error\",\"error\":{\"type\":\"rate_limit_error\",\"message\":\"This request would exceed your account's rate limit. Please try again later.\"},\"request_id\":\"sha256:0397ec880b23\"}",
+      "count": 1,
+      "last_seen": "2026-03-26T02:52:14.960-04:00"
+    },
+    {
+      "error": "isError: \u26a0\ufe0f API rate limit reached. Please try again later. rawError=429 {\"type\":\"error\",\"error\":{\"type\":\"rate_limit_error\",\"message\":\"This request would exceed your account's rate limit. Please try again later.\"},\"request_id\":\"sha256:0680d5001308\"}",
+      "count": 1,
+      "last_seen": "2026-03-26T02:52:19.341-04:00"
+    },
+    {
+      "error": "isError: \u26a0\ufe0f API rate limit reached. Please try again later. rawError=429 {\"type\":\"error\",\"error\":{\"type\":\"rate_limit_error\",\"message\":\"This request would exceed your account's rate limit. Please try again later.\"},\"request_id\":\"sha256:2e5bfdc9fb31\"}",
+      "count": 1,
+      "last_seen": "2026-03-26T02:52:25.408-04:00"
+    },
+    {
+      "error": "isError: \u26a0\ufe0f API rate limit reached. Please try again later. rawError=429 {\"type\":\"error\",\"error\":{\"type\":\"rate_limit_error\",\"message\":\"This request would exceed your account's rate limit. Please try again later.\"},\"request_id\":\"sha256:93c8266ad274\"}",
+      "count": 1,
+      "last_seen": "2026-03-26T02:52:33.092-04:00"
     }
   ],
   "anthropic_overloads_last_15m": 0,
   "anthropic_500s_last_15m": 0,
+  "anthropic_429s_last_15m": 0,
   "google_timeouts_last_15m": 0,
-  "cascading_failovers_last_15m": 0,
+  "cascading_failovers_last_15m": 1,
+  "gateway_crashes_last_15m": 0,
   "recommendation": "OK"
 }
 }
