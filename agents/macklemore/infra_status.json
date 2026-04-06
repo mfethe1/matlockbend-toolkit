@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-04-06T16:04:27Z",
+  "timestamp": "2026-04-06T16:18:59Z",
   "disk_percent": 8,
   "memory_free_pages": 259118,
   "gateway_running": true,
@@ -58,51 +58,51 @@
       "last_seen": "2026-04-06T06:34:49.958-04:00"
     },
     {
-      "error": "isError: \u26a0\ufe0f API rate limit reached. Please try again later. rawError=429 {\"type\":\"error\",\"error\":{\"type\":\"rate_limit_error\",\"message\":\"This request would exceed your account's rate limit. Please try again later.\"},\"request_id\":\"sha256:9043f2e70b13\"}",
-      "count": 1,
-      "last_seen": "2026-03-26T05:40:03.572-04:00"
+      "error": "WS Drop: n/a",
+      "count": 2,
+      "last_seen": "2026-04-06T12:05:44.524-04:00"
     },
     {
-      "error": "isError: \u26a0\ufe0f API rate limit reached. Please try again later. rawError=429 {\"type\":\"error\",\"error\":{\"type\":\"rate_limit_error\",\"message\":\"This request would exceed your account's rate limit. Please try again later.\"},\"request_id\":\"sha256:3c786c437995\"}",
-      "count": 1,
-      "last_seen": "2026-03-26T05:40:08.164-04:00"
+      "error": "isError: \u26a0\ufe0f You have hit your ChatGPT usage limit (pro plan). Try again in ~2381 min. rawError=You have hit your ChatGPT usage limit (pro plan). Try again in ~2381 min.",
+      "count": 2,
+      "last_seen": "2026-04-06T12:06:38.824-04:00"
     },
     {
-      "error": "isError: \u26a0\ufe0f API rate limit reached. Please try again later. rawError=429 {\"type\":\"error\",\"error\":{\"type\":\"rate_limit_error\",\"message\":\"This request would exceed your account's rate limit. Please try again later.\"},\"request_id\":\"sha256:ddb52d8d6463\"}",
+      "error": "isError: \u26a0\ufe0f API rate limit reached. Please try again later. rawError=429 {\"type\":\"error\",\"error\":{\"type\":\"rate_limit_error\",\"message\":\"This request would exceed your account's rate limit. Please try again later.\"},\"request_id\":\"sha256:dea49e633b7f\"}",
       "count": 1,
-      "last_seen": "2026-03-26T05:40:14.715-04:00"
+      "last_seen": "2026-03-26T06:01:00.445-04:00"
     },
     {
-      "error": "isError: \u26a0\ufe0f API rate limit reached. Please try again later. rawError=429 {\"type\":\"error\",\"error\":{\"type\":\"rate_limit_error\",\"message\":\"This request would exceed your account's rate limit. Please try again later.\"},\"request_id\":\"sha256:b3dc1dde94e6\"}",
+      "error": "isError: \u26a0\ufe0f API rate limit reached. Please try again later. rawError=429 {\"type\":\"error\",\"error\":{\"type\":\"rate_limit_error\",\"message\":\"This request would exceed your account's rate limit. Please try again later.\"},\"request_id\":\"sha256:5ea52a85ea4d\"}",
       "count": 1,
-      "last_seen": "2026-03-26T05:40:26.588-04:00"
+      "last_seen": "2026-03-26T06:01:06.375-04:00"
     },
     {
-      "error": "isError: \u26a0\ufe0f API rate limit reached. Please try again later. rawError=429 {\"type\":\"error\",\"error\":{\"type\":\"rate_limit_error\",\"message\":\"This request would exceed your account's rate limit. Please try again later.\"},\"request_id\":\"sha256:4d78e37c1863\"}",
+      "error": "isError: \u26a0\ufe0f API rate limit reached. Please try again later. rawError=429 {\"type\":\"error\",\"error\":{\"type\":\"rate_limit_error\",\"message\":\"This request would exceed your account's rate limit. Please try again later.\"},\"request_id\":\"sha256:02f8e163566e\"}",
       "count": 1,
-      "last_seen": "2026-03-26T05:40:29.287-04:00"
+      "last_seen": "2026-03-26T06:01:15.440-04:00"
     },
     {
-      "error": "isError: \u26a0\ufe0f API rate limit reached. Please try again later. rawError=429 {\"type\":\"error\",\"error\":{\"type\":\"rate_limit_error\",\"message\":\"This request would exceed your account's rate limit. Please try again later.\"},\"request_id\":\"sha256:08a49104de6c\"}",
+      "error": "isError: \u26a0\ufe0f API rate limit reached. Please try again later. rawError=429 {\"type\":\"error\",\"error\":{\"type\":\"rate_limit_error\",\"message\":\"This request would exceed your account's rate limit. Please try again later.\"},\"request_id\":\"sha256:3da14a879a05\"}",
       "count": 1,
-      "last_seen": "2026-03-26T05:40:34.384-04:00"
+      "last_seen": "2026-03-26T06:01:29.959-04:00"
     },
     {
-      "error": "isError: \u26a0\ufe0f API rate limit reached. Please try again later. rawError=429 {\"type\":\"error\",\"error\":{\"type\":\"rate_limit_error\",\"message\":\"This request would exceed your account's rate limit. Please try again later.\"},\"request_id\":\"sha256:c6224772b355\"}",
+      "error": "isError: \u26a0\ufe0f API rate limit reached. Please try again later. rawError=429 {\"type\":\"error\",\"error\":{\"type\":\"rate_limit_error\",\"message\":\"This request would exceed your account's rate limit. Please try again later.\"},\"request_id\":\"sha256:878e24420037\"}",
       "count": 1,
-      "last_seen": "2026-03-26T05:40:41.069-04:00"
+      "last_seen": "2026-03-26T06:01:33.816-04:00"
     },
     {
-      "error": "isError: \u26a0\ufe0f API rate limit reached. Please try again later. rawError=429 {\"type\":\"error\",\"error\":{\"type\":\"rate_limit_error\",\"message\":\"This request would exceed your account's rate limit. Please try again later.\"},\"request_id\":\"sha256:99fe4ecaed7c\"}",
+      "error": "isError: \u26a0\ufe0f API rate limit reached. Please try again later. rawError=429 {\"type\":\"error\",\"error\":{\"type\":\"rate_limit_error\",\"message\":\"This request would exceed your account's rate limit. Please try again later.\"},\"request_id\":\"sha256:5578e74aa820\"}",
       "count": 1,
-      "last_seen": "2026-03-26T05:40:51.871-04:00"
+      "last_seen": "2026-03-26T06:01:39.934-04:00"
     }
   ],
   "anthropic_overloads_last_15m": 0,
   "anthropic_500s_last_15m": 0,
   "anthropic_429s_last_15m": 0,
   "google_timeouts_last_15m": 0,
-  "cascading_failovers_last_15m": 3,
+  "cascading_failovers_last_15m": 12,
   "gateway_crashes_last_15m": 0,
   "recommendation": "OK"
 }
