@@ -94,3 +94,6 @@ Every heartbeat cycle MUST result in either continuing current work or picking u
 ---
 
 This file supersedes `HEARTBEAT_STRICT_POLICY_ALL_AGENTS.md` (which now redirects here).
+
+## Cron Recovery Check
+Check for cron jobs with lastStatus: "error". If the error matches network patterns (connection error, sendMessage failed, fetch failed, ETIMEDOUT, ECONNREFUSED), retry the job using cron tool with action: "run" and the job ID. Report what was recovered.
