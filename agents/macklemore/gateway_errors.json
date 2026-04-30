@@ -26,14 +26,14 @@
       "last_seen": "2026-04-03T16:27:31.191-04:00"
     },
     {
+      "error": "isError: LLM request failed: network connection error. rawError=Connection error.",
+      "count": 3,
+      "last_seen": "2026-04-30T19:03:25.299-04:00"
+    },
+    {
       "error": "isError: \u26a0\ufe0f You have hit your ChatGPT usage limit (pro plan). Try again in ~2744 min. rawError=You have hit your ChatGPT usage limit (pro plan). Try again in ~2744 min.",
       "count": 3,
       "last_seen": "2026-04-06T06:03:36.221-04:00"
-    },
-    {
-      "error": "isError: LLM request failed: network connection error. rawError=Connection error.",
-      "count": 2,
-      "last_seen": "2026-03-26T21:05:24.661-04:00"
     },
     {
       "error": "isError: \u26a0\ufe0f You have hit your ChatGPT usage limit (pro plan). Try again in ~2718 min. rawError=You have hit your ChatGPT usage limit (pro plan). Try again in ~2718 min.",
@@ -61,26 +61,26 @@
       "last_seen": "2026-04-06T12:31:18.910-04:00"
     },
     {
-      "error": "isError: \u26a0\ufe0f API rate limit reached. Please try again later. rawError=429 {\"type\":\"error\",\"error\":{\"type\":\"rate_limit_error\",\"message\":\"This request would exceed your account's rate limit. Please try again later.\"},\"request_id\":\"sha256:b17f06b717c9\"}",
+      "error": "isError: \u26a0\ufe0f API rate limit reached. Please try again later. rawError=429 {\"type\":\"error\",\"error\":{\"type\":\"rate_limit_error\",\"message\":\"This request would exceed your account's rate limit. Please try again later.\"},\"request_id\":\"sha256:401aed46407a\"}",
       "count": 1,
-      "last_seen": "2026-03-26T07:51:40.369-04:00"
+      "last_seen": "2026-03-26T09:23:25.326-04:00"
     },
     {
-      "error": "isError: \u26a0\ufe0f API rate limit reached. Please try again later. rawError=429 {\"type\":\"error\",\"error\":{\"type\":\"rate_limit_error\",\"message\":\"This request would exceed your account's rate limit. Please try again later.\"},\"request_id\":\"sha256:8240f4da5845\"}",
+      "error": "isError: \u26a0\ufe0f API rate limit reached. Please try again later. rawError=429 {\"type\":\"error\",\"error\":{\"type\":\"rate_limit_error\",\"message\":\"This request would exceed your account's rate limit. Please try again later.\"},\"request_id\":\"sha256:dff62fc0aec9\"}",
       "count": 1,
-      "last_seen": "2026-03-26T07:51:56.397-04:00"
+      "last_seen": "2026-03-26T09:23:25.658-04:00"
     },
     {
-      "error": "isError: \u26a0\ufe0f API rate limit reached. Please try again later. rawError=429 {\"type\":\"error\",\"error\":{\"type\":\"rate_limit_error\",\"message\":\"This request would exceed your account's rate limit. Please try again later.\"},\"request_id\":\"sha256:d388b4b80938\"}",
+      "error": "isError: \u26a0\ufe0f API rate limit reached. Please try again later. rawError=429 {\"type\":\"error\",\"error\":{\"type\":\"rate_limit_error\",\"message\":\"This request would exceed your account's rate limit. Please try again later.\"},\"request_id\":\"sha256:3cdc47d529d0\"}",
       "count": 1,
-      "last_seen": "2026-03-26T07:52:01.148-04:00"
+      "last_seen": "2026-03-26T09:23:29.657-04:00"
     }
   ],
   "anthropic_overloads_last_15m": 0,
   "anthropic_500s_last_15m": 0,
   "anthropic_429s_last_15m": 0,
   "google_timeouts_last_15m": 0,
-  "cascading_failovers_last_15m": 0,
+  "cascading_failovers_last_15m": 9,
   "gateway_crashes_last_15m": 0,
   "recommendation": "OK"
 }
