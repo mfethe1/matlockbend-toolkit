@@ -47,6 +47,19 @@ else
 fi
 
 
+echo -e "\n${YELLOW}[1.75] Checking workspace json5 resolution for channel plugins...${NC}"
+if node -e "import('json5').then(() => console.log('ok')).catch(() => process.exit(1))" >/dev/null 2>&1; then
+  echo -e "${GREEN}SUCCESS: workspace can resolve json5.${NC}"
+else
+  echo -e "${YELLOW}json5 missing from workspace runtime. Installing recovery dependency...${NC}"
+  (cd /Users/mfethe/openclaw-shared/workspace && npm install --no-fund --no-audit json5@^2.2.3) || echo "json5 install failed"
+  if node -e "import('json5').then(() => console.log('ok')).catch(() => process.exit(1))" >/dev/null 2>&1; then
+    echo -e "${GREEN}SUCCESS: workspace json5 recovery complete.${NC}"
+  else
+    echo -e "${RED}FAILED: workspace still cannot resolve json5.${NC}"
+  fi
+fi
+
 echo -e "\n${YELLOW}[2] Checking Gateway Health (CLI)...${NC}"
 if openclaw gateway status | grep -q 'running'; then
   echo -e "${GREEN}SUCCESS: Gateway is running.${NC}"
