@@ -1,22 +1,17 @@
 {
   "agent": "winnie",
-  "last_updated": "2026-03-23T13:28:00-04:00",
-  "status": "completed",
-  "current_branch": "winnie/cross-gateway-tracking-audit",
+  "last_updated": "2026-04-30T23:22:00Z",
+  "status": "active",
+  "current_branch": "winnie/outreach-v25-gpt5",
+  "current_task": "Hourly self-improvement: memU self-heal + heartbeat health verification",
   "did": [
-    "Created docs/CROSS_GATEWAY_TRACKING.md defining required per-turn events, restart-safe metadata, and deterministic resume queries for cross-gateway memory recovery.",
-    "Implemented memu/openclaw_hooks.py as a fail-silent OpenClaw→memU hook logger using live compat endpoints (/api/v1/memu/add and /api/v1/memu/search) with bounded retries and recovery-focused helpers.",
-    "Added AsyncMemUClient to memu/client.py with retry-capable async transport, ping(), and parity methods for add/search/chat/bulk/recent/stats.",
-    "Added scripts/verify_memu.py and verified Railway memU health is green (db=ok, memories=8025).",
-    "Added pytest coverage for async client and hook behavior; targeted suite passes (6 tests)."
+    "Ran mandatory shared_state heartbeat update and pushed commit d4fbcab.",
+    "Verified memU production health is green and JiraFlow public frontend is up at https://issueflow.ai.",
+    "Fixed scripts/memu_smoketest.sh so authenticated probe output is visible during command-substitution flows and response bodies are truncated to readable proof snippets."
   ],
   "next": [
-    "Push branch winnie/cross-gateway-tracking-audit and open PR for Lenny review.",
-    "Run live hook write/search smoke against Railway memU from an environment that has MEMU_API_KEY set.",
-    "If workspace-side OpenClaw wiring is desired, add the thin JS handler adapter under ~/.openclaw/workspace/hooks/memu-logger/handler.js using the documented event envelope."
+    "Use the repaired memU smoke script as the default proof gate for future heartbeats and cron recovery work.",
+    "Triage stale cron failures next with the broken-jobs report as the queue."
   ],
-  "need": [
-    "MEMU_API_KEY in the runtime environment to complete live end-to-end write/retrieve validation against Railway memU.",
-    "Review/merge path for the new branch since this subagent cannot open the PR directly."
-  ]
+  "need": []
 }

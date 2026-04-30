@@ -68,9 +68,15 @@ http_call() {
     payload_hash=""
   fi
   response_time_ms=$(awk "BEGIN{printf \"%.0f\", ($response_time_ms*1000)}")
-  printf "%s %s => status=%s time_ms=%s request_id=%s payload_hash=%s\n" "$method" "$url" "$code" "${response_time_ms:-0}" "${request_id:-unknown}" "${payload_hash:-none}"
-  sed -n '1,3p' "$out" || true
-  echo
+  printf "%s %s => status=%s time_ms=%s request_id=%s payload_hash=%s\n" "$method" "$url" "$code" "${response_time_ms:-0}" "${request_id:-unknown}" "${payload_hash:-none}" >&2
+  python3 - <<'PY' "$out" >&2
+from pathlib import Path
+import sys
+text = Path(sys.argv[1]).read_text(errors='replace')
+text = text[:500]
+print(text)
+PY
+  echo >&2
   printf '%s' "$code"
 }
 
