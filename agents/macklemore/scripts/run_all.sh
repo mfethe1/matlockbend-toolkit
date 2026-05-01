@@ -47,8 +47,8 @@ else
 fi
 
 
-echo -e "\n${YELLOW}[1.6] Verifying memU retrieval path (/search/recall)...${NC}"
-python3 /Users/mfethe/openclaw-shared/workspace/agents/macklemore/scripts/memu_recall_smoke.py || echo -e "${RED}FAILED: memU recall smoke test did not find a working endpoint.${NC}"
+echo -e "\n${YELLOW}[1.6] Verifying memU retrieval path (/search + /search-text with auth fallback)...${NC}"
+python3 /Users/mfethe/openclaw-shared/workspace/agents/macklemore/scripts/memu_recall_smoke.py || echo -e "${RED}FAILED: memU retrieval smoke test did not find a working endpoint.${NC}"
 
 echo -e "\n${YELLOW}[1.75] Checking json5 resolution for channel plugins...${NC}"
 if node -e "import('json5').then(() => console.log('ok')).catch(() => process.exit(1))" >/dev/null 2>&1; then
@@ -70,6 +70,15 @@ repair_json5_permissions() {
   find "$base_dir" -type f -exec chmod a+r {} + 2>/dev/null || true
 }
 
+link_json5_into_dist() {
+  local runtime_dir="$1"
+  [ -d "$runtime_dir/dist" ] || return 0
+  mkdir -p "$runtime_dir/dist/node_modules"
+  if [ ! -e "$runtime_dir/dist/node_modules/json5" ]; then
+    ln -s ../../node_modules/json5 "$runtime_dir/dist/node_modules/json5" 2>/dev/null || true
+  fi
+}
+
 OPENCLAW_JSON5_DIR="/opt/homebrew/lib/node_modules/openclaw/node_modules/json5"
 if [ -d "$OPENCLAW_JSON5_DIR" ]; then
   repair_json5_permissions "$OPENCLAW_JSON5_DIR"
@@ -87,6 +96,8 @@ if [ -d "$PLUGIN_DEPS_DIR" ]; then
       (cd "$runtime_dir" && npm install --no-fund --no-audit json5@^2.2.3) || echo "json5 plugin-runtime install failed for $runtime_dir"
     fi
     repair_json5_permissions "$runtime_dir/node_modules/json5"
+    link_json5_into_dist "$runtime_dir"
+    repair_json5_permissions "$runtime_dir/dist/node_modules/json5"
     if [ -f "$runtime_dir/node_modules/json5/lib/index.js" ]; then
       echo -e "${GREEN}SUCCESS: plugin runtime $(basename "$runtime_dir") can resolve json5 and has traversable permissions.${NC}"
     else
@@ -109,7 +120,7 @@ fi
 
 echo -e "\n${YELLOW}[3] Checking Gateway Logs for Recent Errors...${NC}"
 PAIRING_FAILS=$(tail -n 50 ~/.openclaw/logs/gateway.err.log 2>/dev/null | grep -c "reason=pairing required" || true)
-REAL_ERRORS=$(tail -n 50 ~/.openclaw/logs/gateway.err.log 2>/dev/null | grep -i "error" | grep -v "pairing required" || true)
+REAL_ERRORS=$(tail -n 120 ~/.openclaw/logs/gateway.err.log 2>/dev/null | grep -Ei "error|channel exited|Cannot find package|timed out" | grep -v "pairing required" || true)
 
 if [ "$PAIRING_FAILS" -gt 0 ]; then
   echo -e "${YELLOW}Notice: Found $PAIRING_FAILS 'pairing required' connection attempts in the last 50 lines (likely normal background noise/probe).${NC}"
@@ -139,13 +150,19 @@ fi
 echo -e "\n${YELLOW}[5] Checking for uncommitted agent-owned files...${NC}"
 cd /Users/mfethe/openclaw-shared/workspace
 UNCOMMITTED=$(git status --porcelain agents/macklemore/ || true)
+CURRENT_BRANCH=$(git rev-parse --abbrev-ref HEAD 2>/dev/null || echo unknown)
 if [ -n "$UNCOMMITTED" ]; then
-  echo -e "${RED}Found uncommitted agent-owned files. Auto-committing...${NC}"
+  echo -e "${RED}Found uncommitted agent-owned files.${NC}"
   echo "$UNCOMMITTED"
-  git add agents/macklemore/
-  git commit -m "[macklemore] chore: auto-commit state files during self-heal" || true
-  git push origin main || true
-  echo -e "${GREEN}Auto-commit complete.${NC}"
+  if [[ "$CURRENT_BRANCH" =~ ^(macklemore/|agent/macklemore|mack-) ]]; then
+    echo -e "${YELLOW}Safe branch detected ($CURRENT_BRANCH). Auto-committing agent-owned files...${NC}"
+    git add agents/macklemore/
+    git commit -m "[macklemore] chore: auto-commit state files during self-heal" || true
+    git push origin "$CURRENT_BRANCH" || true
+    echo -e "${GREEN}Auto-commit complete on $CURRENT_BRANCH.${NC}"
+  else
+    echo -e "${YELLOW}Skipping auto-commit on branch '$CURRENT_BRANCH' to avoid cross-branch/main pushes. Commit manually in the owning worktree.${NC}"
+  fi
 else
   echo -e "${GREEN}All agent-owned files are committed.${NC}"
 fi
@@ -240,7 +257,7 @@ echo -e "${YELLOW}[11] Running Gateway Log Rotation...${NC}"
 echo -e "\n${YELLOW}[11.5] Checking Cron Health...${NC}"
 python3 /Users/mfethe/openclaw-shared/workspace/agents/macklemore/scripts/check_stale_crons.py || true
 
-echo -e "\n${YELLOW}[12] Auto-Retrying Failed Network Crons...\${NC}"
+echo -e "\n${YELLOW}[12] Auto-Retrying Failed Network Crons...${NC}"
 python3 /Users/mfethe/openclaw-shared/workspace/agents/macklemore/scripts/retry_failed_crons.py
 
 python3 /Users/mfethe/openclaw-shared/workspace/agents/macklemore/scripts/wake_stale_agents.py
