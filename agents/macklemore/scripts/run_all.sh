@@ -63,6 +63,18 @@ else
   fi
 fi
 
+repair_json5_permissions() {
+  local base_dir="$1"
+  [ -d "$base_dir" ] || return 0
+  find "$base_dir" -type d -exec chmod a+rx {} + 2>/dev/null || true
+  find "$base_dir" -type f -exec chmod a+r {} + 2>/dev/null || true
+}
+
+OPENCLAW_JSON5_DIR="/opt/homebrew/lib/node_modules/openclaw/node_modules/json5"
+if [ -d "$OPENCLAW_JSON5_DIR" ]; then
+  repair_json5_permissions "$OPENCLAW_JSON5_DIR"
+fi
+
 PLUGIN_DEPS_DIR="/Users/mfethe/.openclaw/plugin-runtime-deps"
 if [ -d "$PLUGIN_DEPS_DIR" ]; then
   MISSING_JSON5=0
@@ -73,11 +85,12 @@ if [ -d "$PLUGIN_DEPS_DIR" ]; then
       echo -e "${YELLOW}json5 missing in $(basename "$runtime_dir"); healing plugin runtime deps...${NC}"
       mkdir -p "$runtime_dir/node_modules"
       (cd "$runtime_dir" && npm install --no-fund --no-audit json5@^2.2.3) || echo "json5 plugin-runtime install failed for $runtime_dir"
-      if [ -f "$runtime_dir/node_modules/json5/lib/index.js" ]; then
-        echo -e "${GREEN}SUCCESS: plugin runtime $(basename "$runtime_dir") can now resolve json5.${NC}"
-      else
-        echo -e "${RED}FAILED: plugin runtime $(basename "$runtime_dir") still missing json5.${NC}"
-      fi
+    fi
+    repair_json5_permissions "$runtime_dir/node_modules/json5"
+    if [ -f "$runtime_dir/node_modules/json5/lib/index.js" ]; then
+      echo -e "${GREEN}SUCCESS: plugin runtime $(basename "$runtime_dir") can resolve json5 and has traversable permissions.${NC}"
+    else
+      echo -e "${RED}FAILED: plugin runtime $(basename "$runtime_dir") still missing json5.${NC}"
     fi
   done
   if [ "$MISSING_JSON5" -eq 0 ]; then
