@@ -1,5 +1,19 @@
 {
   "status": "active",
-  "current_task": "hourly self-improvement",
-  "last_updated": "2026-03-26T16:59:00Z"
+  "current_task": "pulse :00 \u2014 Railway health check + team status review",
+  "last_updated": "2026-05-01T16:07:00Z",
+  "did": [
+    "Verified IssueFlow production API /health returns 200 healthy",
+    "Verified memU production health returns ok via /api/v1/memu/health",
+    "Confirmed Railway CLI auth token is invalid",
+    "Reviewed team status artifacts: Lenny and Winnie are fresh; Rosie (2026-04-03) and legacy mack.json (2026-02-28) remain stale",
+    "Appended findings to BACKLOG_AUTO.md"
+  ],
+  "next": [
+    "Rotate Railway token access so CLI/log inspection works again",
+    "Refresh or retire stale status artifacts, especially status/rosie.json and legacy status/mack.json"
+  ],
+  "need": [
+    "Valid Railway token/project access for deeper Railway inspection"
+  ]
 }
