@@ -47,6 +47,9 @@ else
 fi
 
 
+echo -e "\n${YELLOW}[1.6] Verifying memU retrieval path (/search/recall)...${NC}"
+python3 /Users/mfethe/openclaw-shared/workspace/agents/macklemore/scripts/memu_recall_smoke.py || echo -e "${RED}FAILED: memU recall smoke test did not find a working endpoint.${NC}"
+
 echo -e "\n${YELLOW}[1.75] Checking json5 resolution for channel plugins...${NC}"
 if node -e "import('json5').then(() => console.log('ok')).catch(() => process.exit(1))" >/dev/null 2>&1; then
   echo -e "${GREEN}SUCCESS: workspace can resolve json5.${NC}"
