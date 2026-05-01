@@ -1,8 +1,8 @@
 {
-  "last_add_verify_ok_epoch": 1774445566,
-  "last_add_verify_ok_iso": "2026-03-25T13:32:46.622481+00:00",
-  "last_payload_state": "auth_error",
-  "last_run_epoch": 1774578890,
-  "last_run_iso": "2026-03-27T02:34:50.076284+00:00",
-  "last_status": "auth_error"
+  "last_add_verify_ok_epoch": 1777656061,
+  "last_add_verify_ok_iso": "2026-05-01T17:21:01.161571+00:00",
+  "last_payload_state": "ok",
+  "last_run_epoch": 1777656169,
+  "last_run_iso": "2026-05-01T17:22:49.780571+00:00",
+  "last_status": "ok"
 }

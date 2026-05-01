@@ -13,6 +13,7 @@ import urllib.error
 import urllib.request
 
 BASE = os.getenv("MEMU_BASE_URL", "https://api-production-86f5.up.railway.app").rstrip("/") + "/api/v1/memu"
+LOCAL_BASE = os.getenv("MEMU_LOCAL_BASE_URL", "http://localhost:8000").rstrip("/")
 ENDPOINTS = ["search", "search-text", "add"]
 # Prefer canonical auth header to avoid doubling probe traffic and triggering rate limits.
 HEADERS = ["X-MemU-Key"]
@@ -71,6 +72,12 @@ def _load_key() -> tuple[str, str]:
             return rail_key, "railway:variables:api"
     except Exception:
         pass
+
+    key_file = Path.home() / ".openclaw" / "secrets" / "memu_api_key"
+    if key_file.exists():
+        file_key = key_file.read_text(errors="ignore").strip()
+        if file_key:
+            return file_key, str(key_file)
 
     secrets = Path(__file__).resolve().parents[1] / "SECRETS.md"
     if secrets.exists():
@@ -218,6 +225,32 @@ def _compatibility_probe(key: str) -> dict:
     }
 
 
+def _local_probe(key: str) -> dict:
+    health_code, health_snippet = _request(f"{LOCAL_BASE}/health")
+    result = {
+        "base": LOCAL_BASE,
+        "health": {"code": health_code, "snippet": health_snippet},
+        "search": {"code": 0, "header": None, "ok": False, "snippet": ""},
+        "ok": False,
+    }
+    if not (200 <= health_code < 300):
+        return result
+
+    for header in ("X-API-Key", "X-MemU-Key"):
+        code, snippet = _request(
+            f"{LOCAL_BASE}/search",
+            method="POST",
+            body={"query": "health", "limit": 1},
+            headers={header: key},
+            max_chars=600,
+        )
+        result["search"] = {"code": code, "header": header, "ok": 200 <= code < 300, "snippet": snippet}
+        if 200 <= code < 300:
+            result["ok"] = True
+            return result
+    return result
+
+
 def main() -> int:
     key, key_source = _load_key()
     rows = []
@@ -321,8 +354,11 @@ def main() -> int:
             else ("auth_error" if auth_error else ("ok" if auth_ok else "error"))
         )
     )
+    local_probe = _local_probe(key)
+
     payload = {
         "base": BASE,
+        "local_probe": local_probe,
         "key_source": key_source,
         "key_preview": f"{key[:4]}...{key[-4:]}" if key else "missing",
         "add_verify_interval_seconds": ADD_VERIFY_MIN_INTERVAL_SECONDS,
@@ -360,7 +396,11 @@ def main() -> int:
                         else (
                             "Primary auth header passed but compatibility probe failed; alert and investigate X-API-Key backward-compat drift"
                             if compatibility_drift
-                            else "Auth accepted by at least one endpoint/header permutation"
+                            else (
+                                "Production auth is healthy but local memU search is failing; check local auth contract or restart local memU stack"
+                                if local_probe.get("health", {}).get("code") == 200 and not local_probe.get("ok")
+                                else "Auth accepted by at least one endpoint/header permutation"
+                            )
                         )
                     )
                 )
