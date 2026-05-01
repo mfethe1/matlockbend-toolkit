@@ -47,22 +47,35 @@ else
 fi
 
 
-echo -e "\n${YELLOW}[1.75] Checking workspace json5 resolution for channel plugins...${NC}"
-if node -e "import('json5').then(() => console.log('ok')).catch(() => process.exit(1))" >/dev/null 2>&1; then
-  echo -e "${GREEN}SUCCESS: workspace can resolve json5.${NC}"
+PLUGIN_RUNTIME_REPAIRED=0
+
+echo -e "\n${YELLOW}[1.75] Checking plugin runtime json5 resolution for channel plugins...${NC}"
+PLUGIN_DIR=$(ls -dt /Users/mfethe/.openclaw/plugin-runtime-deps/openclaw-* 2>/dev/null | head -n 1 || true)
+if [ -z "$PLUGIN_DIR" ]; then
+  echo -e "${YELLOW}No plugin runtime directory found; skipping channel dependency repair.${NC}"
+elif [ -f "$PLUGIN_DIR/node_modules/json5/lib/index.js" ] \
+  && node -e "import(process.argv[1] + '/dist/frontmatter-Cc-V8aI2.js').then(() => console.log('ok')).catch(() => process.exit(1))" "$PLUGIN_DIR" >/dev/null 2>&1; then
+  echo -e "${GREEN}SUCCESS: plugin runtime can resolve json5 and import frontmatter.${NC}"
 else
-  echo -e "${YELLOW}json5 missing from workspace runtime. Installing recovery dependency...${NC}"
-  (cd /Users/mfethe/openclaw-shared/workspace && npm install --no-fund --no-audit json5@^2.2.3) || echo "json5 install failed"
-  if node -e "import('json5').then(() => console.log('ok')).catch(() => process.exit(1))" >/dev/null 2>&1; then
-    echo -e "${GREEN}SUCCESS: workspace json5 recovery complete.${NC}"
+  echo -e "${YELLOW}Plugin runtime json5/frontmatter broken. Repairing in $PLUGIN_DIR ...${NC}"
+  (cd "$PLUGIN_DIR" && npm install --no-save --no-fund --no-audit json5@^2.2.3) || echo "plugin runtime json5 install failed"
+  if [ -f "$PLUGIN_DIR/node_modules/json5/lib/index.js" ] \
+    && node -e "import(process.argv[1] + '/dist/frontmatter-Cc-V8aI2.js').then(() => console.log('ok')).catch(() => process.exit(1))" "$PLUGIN_DIR" >/dev/null 2>&1; then
+    echo -e "${GREEN}SUCCESS: plugin runtime json5 recovery complete.${NC}"
+    PLUGIN_RUNTIME_REPAIRED=1
   else
-    echo -e "${RED}FAILED: workspace still cannot resolve json5.${NC}"
+    echo -e "${RED}FAILED: plugin runtime still cannot import frontmatter.${NC}"
   fi
 fi
 
 echo -e "\n${YELLOW}[2] Checking Gateway Health (CLI)...${NC}"
 if openclaw gateway status | grep -q 'running'; then
   echo -e "${GREEN}SUCCESS: Gateway is running.${NC}"
+  if [ "$PLUGIN_RUNTIME_REPAIRED" -eq 1 ]; then
+    echo -e "${YELLOW}Restarting gateway to reload repaired channel plugin dependencies...${NC}"
+    openclaw gateway restart || echo "Failed to restart gateway after plugin dependency repair"
+    sleep 5
+  fi
 else
   echo -e "${RED}FAILED: Gateway not running or accessible.${NC}"
 fi
