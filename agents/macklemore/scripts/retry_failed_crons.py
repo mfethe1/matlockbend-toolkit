@@ -24,9 +24,11 @@ def main():
             r"ETIMEDOUT",
             r"ENOTFOUND",
             r"sendMessage.*failed",
+            r"Message failed",
             r"fetch failed",
             r"socket hang up",
-            r"timeout"
+            r"timeout",
+            r"FailoverError.*timed out"
         ]
         
         recovered = 0
