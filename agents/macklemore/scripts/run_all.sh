@@ -47,7 +47,7 @@ else
 fi
 
 
-echo -e "\n${YELLOW}[1.75] Checking workspace json5 resolution for channel plugins...${NC}"
+echo -e "\n${YELLOW}[1.75] Checking json5 resolution for channel plugins...${NC}"
 if node -e "import('json5').then(() => console.log('ok')).catch(() => process.exit(1))" >/dev/null 2>&1; then
   echo -e "${GREEN}SUCCESS: workspace can resolve json5.${NC}"
 else
@@ -58,6 +58,30 @@ else
   else
     echo -e "${RED}FAILED: workspace still cannot resolve json5.${NC}"
   fi
+fi
+
+PLUGIN_DEPS_DIR="/Users/mfethe/.openclaw/plugin-runtime-deps"
+if [ -d "$PLUGIN_DEPS_DIR" ]; then
+  MISSING_JSON5=0
+  for runtime_dir in "$PLUGIN_DEPS_DIR"/openclaw-*; do
+    [ -d "$runtime_dir" ] || continue
+    if [ ! -f "$runtime_dir/node_modules/json5/lib/index.js" ]; then
+      MISSING_JSON5=$((MISSING_JSON5 + 1))
+      echo -e "${YELLOW}json5 missing in $(basename "$runtime_dir"); healing plugin runtime deps...${NC}"
+      mkdir -p "$runtime_dir/node_modules"
+      (cd "$runtime_dir" && npm install --no-fund --no-audit json5@^2.2.3) || echo "json5 plugin-runtime install failed for $runtime_dir"
+      if [ -f "$runtime_dir/node_modules/json5/lib/index.js" ]; then
+        echo -e "${GREEN}SUCCESS: plugin runtime $(basename "$runtime_dir") can now resolve json5.${NC}"
+      else
+        echo -e "${RED}FAILED: plugin runtime $(basename "$runtime_dir") still missing json5.${NC}"
+      fi
+    fi
+  done
+  if [ "$MISSING_JSON5" -eq 0 ]; then
+    echo -e "${GREEN}SUCCESS: all plugin runtime dependency snapshots can resolve json5.${NC}"
+  fi
+else
+  echo -e "${YELLOW}Plugin runtime dependency directory not found, skipping plugin json5 verification.${NC}"
 fi
 
 echo -e "\n${YELLOW}[2] Checking Gateway Health (CLI)...${NC}"
