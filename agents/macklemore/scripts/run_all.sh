@@ -231,7 +231,7 @@ echo -e "${YELLOW}[11] Running Gateway Log Rotation...${NC}"
 echo -e "\n${YELLOW}[11.5] Checking Cron Health...${NC}"
 python3 /Users/mfethe/openclaw-shared/workspace/agents/macklemore/scripts/check_stale_crons.py || true
 
-echo -e "\n${YELLOW}[12] Auto-Retrying Failed Network Crons...\${NC}"
+echo -e "\n${YELLOW}[12] Auto-Retrying Failed Network Crons...${NC}"
 python3 /Users/mfethe/openclaw-shared/workspace/agents/macklemore/scripts/retry_failed_crons.py
 
 python3 /Users/mfethe/openclaw-shared/workspace/agents/macklemore/scripts/wake_stale_agents.py
