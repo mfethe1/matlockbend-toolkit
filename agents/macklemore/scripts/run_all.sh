@@ -6,10 +6,11 @@ GREEN='\033[0;32m'
 YELLOW='\033[1;33m'
 NC='\033[0m' # No Color
 
-WORKSPACE_DIR="/Users/mfethe/openclaw-shared/workspace"
+SCRIPT_DIR="$(cd -- "$(dirname -- "$0")" && pwd)"
+REPO_DIR="$(git -C "$SCRIPT_DIR" rev-parse --show-toplevel 2>/dev/null || echo /Users/mfethe/openclaw-shared/workspace)"
 
 current_branch() {
-  git -C "$WORKSPACE_DIR" rev-parse --abbrev-ref HEAD 2>/dev/null || echo "unknown"
+  git -C "$REPO_DIR" rev-parse --abbrev-ref HEAD 2>/dev/null || echo "unknown"
 }
 
 safe_agent_branch() {
@@ -122,7 +123,7 @@ else
 fi
 
 echo -e "\n${YELLOW}[5] Checking for uncommitted agent-owned files...${NC}"
-cd "$WORKSPACE_DIR"
+cd "$REPO_DIR"
 UNCOMMITTED=$(git status --porcelain agents/macklemore/ || true)
 if [ -n "$UNCOMMITTED" ]; then
   if safe_agent_branch; then
