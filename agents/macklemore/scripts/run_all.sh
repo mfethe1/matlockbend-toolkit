@@ -6,6 +6,18 @@ GREEN='\033[0;32m'
 YELLOW='\033[1;33m'
 NC='\033[0m' # No Color
 
+WORKSPACE_DIR="/Users/mfethe/openclaw-shared/workspace"
+
+current_branch() {
+  git -C "$WORKSPACE_DIR" rev-parse --abbrev-ref HEAD 2>/dev/null || echo "unknown"
+}
+
+safe_agent_branch() {
+  local branch
+  branch="$(current_branch)"
+  [[ "$branch" == "main" || "$branch" == macklemore/* ]]
+}
+
 echo -e "${GREEN}=== Macklemore Hourly Self-Heal ===${NC}"
 
 echo -e "\n${YELLOW}[1] Checking Railway memU health...${NC}"
@@ -110,15 +122,20 @@ else
 fi
 
 echo -e "\n${YELLOW}[5] Checking for uncommitted agent-owned files...${NC}"
-cd /Users/mfethe/openclaw-shared/workspace
+cd "$WORKSPACE_DIR"
 UNCOMMITTED=$(git status --porcelain agents/macklemore/ || true)
 if [ -n "$UNCOMMITTED" ]; then
-  echo -e "${RED}Found uncommitted agent-owned files. Auto-committing...${NC}"
-  echo "$UNCOMMITTED"
-  git add agents/macklemore/
-  git commit -m "[macklemore] chore: auto-commit state files during self-heal" || true
-  git push origin main || true
-  echo -e "${GREEN}Auto-commit complete.${NC}"
+  if safe_agent_branch; then
+    BRANCH_NAME="$(current_branch)"
+    echo -e "${RED}Found uncommitted agent-owned files. Auto-committing on ${BRANCH_NAME}...${NC}"
+    echo "$UNCOMMITTED"
+    git add agents/macklemore/
+    git commit -m "[macklemore] chore: auto-commit state files during self-heal" || true
+    git push origin "$BRANCH_NAME" || true
+    echo -e "${GREEN}Auto-commit complete.${NC}"
+  else
+    echo -e "${YELLOW}Skipping auto-commit: current branch $(current_branch) is not owned by Macklemore.${NC}"
+  fi
 else
   echo -e "${GREEN}All agent-owned files are committed.${NC}"
 fi
