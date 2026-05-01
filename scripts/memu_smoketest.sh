@@ -114,6 +114,23 @@ probe_authed() {
       code=$(http_call "$method" "$BASE_URL$path" "$body" -H "$fallback_header")
     fi
   fi
+
+  printf '%s' "$code"
+}
+
+probe_recall_routes() {
+  local query="smoke test"
+  local encoded_query="smoke%20test"
+  local root_get_code api_get_code api_post_code
+
+  echo "[2b] retrieval (/search/recall)"
+  root_get_code=$(probe_authed "/search/recall?query=${encoded_query}&limit=1" "GET" "")
+  api_get_code=$(probe_authed "/api/v1/memu/search/recall?query=${encoded_query}&limit=1" "GET" "")
+  api_post_code=$(probe_authed "/api/v1/memu/search/recall" "POST" "{\"query\":\"${query}\",\"limit\":1}")
+
+  if [ "$root_get_code" = "404" ] && [ "$api_get_code" = "404" ] && [ "$api_post_code" = "404" ]; then
+    echo "ALERT: all recall routes returned 404. Retrieval regression is real; fallback search-text may still work, but heartbeat recall verification is failing."
+  fi
 }
 
 echo "== memU smoke test =="
@@ -138,6 +155,7 @@ probe_authed "/api/v1/memu/recent" "GET" ""
 
 # Text-based search (preferred for smoke tests)
 probe_authed "/api/v1/memu/search-text" "POST" '{"query":"smoke test","k":5}'
+probe_recall_routes
 
 # Legacy route removed (was 404)
 # probe_authed "/api/v1/memu/store/search" "POST" '{"query":"smoke test","k":5}'
