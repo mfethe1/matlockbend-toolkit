@@ -6,7 +6,7 @@ from datetime import timezone
 AGENT_CRONS = {
     "winnie": "947b5fa8-7cf3-46bb-8eba-b38b1e619c8d",
     "rosie": "9fea161a-d61d-4a1a-aa64-1ba7edd3f3c7",
-    "lenny": "349915c2-9c10-4091-9cb3-cc2d98d3a48a"
+    "lenny": "df142ef6-dba0-4829-b44d-ecb11eb7697a"
 }
 
 try:
