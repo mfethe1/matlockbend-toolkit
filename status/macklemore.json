@@ -1,5 +1,19 @@
 {
   "status": "active",
-  "current_task": "hourly self-improvement",
-  "last_updated": "2026-03-26T16:59:00Z"
+  "current_task": "hardened Mack self-heal script: plugin-runtime dependency validation + branch-safe auto-commit in owned worktrees",
+  "last_updated": "2026-05-01T01:59:46Z",
+  "did": [
+    "Ran full Mack self-heal: memU production and local health checks passed; memU recall smoke test returned HTTP 200.",
+    "Verified recent gateway channel failures traced to plugin-runtime json5/frontmatter resolution, not a memU outage.",
+    "Patched agents/macklemore/scripts/run_all.sh to validate the actual plugin-runtime dependency tree and repair json5 there when needed.",
+    "Patched run_all.sh auto-commit logic to detect the active repo/worktree branch and skip commits on non-Mack branches."
+  ],
+  "next": [
+    "Open or merge the Mack branch carrying the self-heal hardening so the main heartbeat path inherits the fix.",
+    "Investigate stale Lenny heartbeat separately if it remains stale on the next pulse.",
+    "Repair Railway CLI auth so infrastructure checks can include direct service/log inspection again."
+  ],
+  "need": [
+    "Valid Railway CLI token or restored Railway project access."
+  ]
 }
