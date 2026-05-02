@@ -4,6 +4,7 @@ set -euo pipefail
 BASE_URL="https://api-production-86f5.up.railway.app"
 WORKSPACE="/Users/mfethe/openclaw-shared/workspace"
 SECRETS_FILE="$WORKSPACE/SECRETS.md"
+LOCAL_MEMU_KEY_FILE="$HOME/.openclaw/secrets/memu_api_key"
 
 get_railway_memu_key() {
   if ! command -v railway >/dev/null 2>&1; then
@@ -33,6 +34,14 @@ get_memu_key() {
     fi
   fi
 
+  if [[ -f "$LOCAL_MEMU_KEY_FILE" ]]; then
+    key=$(tr -d '\r\n' < "$LOCAL_MEMU_KEY_FILE" || true)
+    if [[ -n "$key" ]] && key_is_valid "$key"; then
+      echo "$key"
+      return 0
+    fi
+  fi
+
   if [[ -f "$SECRETS_FILE" ]]; then
     key=$(grep -E '^- \*\*memU API Key:\*\*' "$SECRETS_FILE" | sed -E 's/.*`([^`]+)`.*/\1/' || true)
     if [[ -n "$key" ]] && key_is_valid "$key"; then
@@ -57,7 +66,7 @@ if [[ -z "$MEMU_KEY" ]]; then
 fi
 
 echo "== cron anomalies =="
-CRON_JSON_RAW=$(cron list --json)
+CRON_JSON_RAW=$(openclaw cron list --json)
 CRON_JSON=$(printf '%s\n' "$CRON_JSON_RAW" | sed -n '/^{/,$p')
 printf '%s\n' "$CRON_JSON" | jq -r '
   [.jobs[]
