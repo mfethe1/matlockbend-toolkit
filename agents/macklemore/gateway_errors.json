@@ -2,85 +2,75 @@
   "errors": [
     {
       "error": "WS Drop: n/a",
-      "count": 59,
-      "last_seen": "2026-05-01T12:04:07.324-04:00"
+      "count": 33,
+      "last_seen": "2026-05-02T06:03:56.723-04:00"
+    },
+    {
+      "error": "isError: LLM request failed: network connection error. rawError=fetch failed",
+      "count": 5,
+      "last_seen": "2026-05-01T21:47:14.448-04:00"
     },
     {
       "error": "WS Drop: gateway starting",
-      "count": 5,
-      "last_seen": "2026-05-01T12:03:18.990-04:00"
+      "count": 4,
+      "last_seen": "2026-05-02T06:03:02.873-04:00"
     },
     {
-      "error": "isError: LLM request rejected: You're out of extra usage. Add more at claude.ai/settings/usage and keep going. rawError=400 {\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"You're out of extra usage. Add more at claude.ai/settings/usage and keep going.\"},\"request_id\":\"sha256:3685d3390ed2\"}",
+      "error": "isError: Unsupported value: 'minimal' is not supported with the 'gpt-5.4' model. Supported values are: 'none', 'low', 'medium', 'high', and 'xhigh'. rawError=Unsupported value: 'minimal' is not supported with the 'gpt-5.4' model. Supported values are: 'none', 'low', 'medium', 'high', and 'xhigh'.",
       "count": 1,
-      "last_seen": "2026-04-30T19:47:50.474-04:00"
+      "last_seen": "2026-05-01T18:27:34.845-04:00"
     },
     {
-      "error": "isError: LLM request rejected: You're out of extra usage. Add more at claude.ai/settings/usage and keep going. rawError=400 {\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"You're out of extra usage. Add more at claude.ai/settings/usage and keep going.\"},\"request_id\":\"sha256:adf2696663af\"}",
+      "error": "isError: LLM request rejected: You're out of extra usage. Add more at claude.ai/settings/usage and keep going. rawError=400 {\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"You're out of extra usage. Add more at claude.ai/settings/usage and keep going.\"},\"request_id\":\"sha256:4e898bb140a6\"}",
       "count": 1,
-      "last_seen": "2026-04-30T19:48:15.573-04:00"
+      "last_seen": "2026-05-01T18:40:36.452-04:00"
     },
     {
-      "error": "isError: LLM request rejected: You're out of extra usage. Add more at claude.ai/settings/usage and keep going. rawError=400 {\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"You're out of extra usage. Add more at claude.ai/settings/usage and keep going.\"},\"request_id\":\"sha256:fad4d3dc9992\"}",
+      "error": "isError: LLM request rejected: You're out of extra usage. Add more at claude.ai/settings/usage and keep going. rawError=400 {\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"You're out of extra usage. Add more at claude.ai/settings/usage and keep going.\"},\"request_id\":\"sha256:d101f55c8d3a\"}",
       "count": 1,
-      "last_seen": "2026-04-30T19:49:36.486-04:00"
+      "last_seen": "2026-05-01T19:05:42.631-04:00"
     },
     {
-      "error": "isError: LLM request rejected: You're out of extra usage. Add more at claude.ai/settings/usage and keep going. rawError=400 {\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"You're out of extra usage. Add more at claude.ai/settings/usage and keep going.\"},\"request_id\":\"sha256:7f37cf4a6ab6\"}",
+      "error": "isError: LLM request rejected: You're out of extra usage. Add more at claude.ai/settings/usage and keep going. rawError=400 {\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"You're out of extra usage. Add more at claude.ai/settings/usage and keep going.\"},\"request_id\":\"sha256:ce8c2cea8222\"}",
       "count": 1,
-      "last_seen": "2026-04-30T19:50:01.988-04:00"
+      "last_seen": "2026-05-01T19:33:05.872-04:00"
     },
     {
-      "error": "isError: LLM request rejected: You're out of extra usage. Add more at claude.ai/settings/usage and keep going. rawError=400 {\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"You're out of extra usage. Add more at claude.ai/settings/usage and keep going.\"},\"request_id\":\"sha256:7e713535de40\"}",
+      "error": "isError: LLM request rejected: You're out of extra usage. Add more at claude.ai/settings/usage and keep going. rawError=400 {\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"You're out of extra usage. Add more at claude.ai/settings/usage and keep going.\"},\"request_id\":\"sha256:6a0421a35591\"}",
       "count": 1,
-      "last_seen": "2026-04-30T22:09:52.824-04:00"
+      "last_seen": "2026-05-02T00:18:27.351-04:00"
     },
     {
-      "error": "isError: LLM request rejected: You're out of extra usage. Add more at claude.ai/settings/usage and keep going. rawError=400 {\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"You're out of extra usage. Add more at claude.ai/settings/usage and keep going.\"},\"request_id\":\"sha256:f7ef9003793c\"}",
+      "error": "isError: LLM request rejected: You're out of extra usage. Add more at claude.ai/settings/usage and keep going. rawError=400 {\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"You're out of extra usage. Add more at claude.ai/settings/usage and keep going.\"},\"request_id\":\"sha256:8251ab30c1b2\"}",
       "count": 1,
-      "last_seen": "2026-04-30T22:10:22.454-04:00"
+      "last_seen": "2026-05-02T00:40:27.557-04:00"
     },
     {
-      "error": "isError: LLM request rejected: You're out of extra usage. Add more at claude.ai/settings/usage and keep going. rawError=400 {\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"You're out of extra usage. Add more at claude.ai/settings/usage and keep going.\"},\"request_id\":\"sha256:b89bc7adadf0\"}",
+      "error": "isError: LLM request rejected: You're out of extra usage. Add more at claude.ai/settings/usage and keep going. rawError=400 {\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"You're out of extra usage. Add more at claude.ai/settings/usage and keep going.\"},\"request_id\":\"sha256:78b2535c2e4a\"}",
       "count": 1,
-      "last_seen": "2026-05-01T03:40:26.467-04:00"
+      "last_seen": "2026-05-02T05:24:53.806-04:00"
     },
     {
-      "error": "isError: LLM request rejected: You're out of extra usage. Add more at claude.ai/settings/usage and keep going. rawError=400 {\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"You're out of extra usage. Add more at claude.ai/settings/usage and keep going.\"},\"request_id\":\"sha256:b4c734eba2d7\"}",
+      "error": "isError: LLM request rejected: You're out of extra usage. Add more at claude.ai/settings/usage and keep going. rawError=400 {\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"You're out of extra usage. Add more at claude.ai/settings/usage and keep going.\"},\"request_id\":\"sha256:175b1d52f848\"}",
       "count": 1,
-      "last_seen": "2026-05-01T03:40:51.195-04:00"
+      "last_seen": "2026-05-02T05:40:30.700-04:00"
     },
     {
-      "error": "isError: LLM request rejected: You're out of extra usage. Add more at claude.ai/settings/usage and keep going. rawError=400 {\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"You're out of extra usage. Add more at claude.ai/settings/usage and keep going.\"},\"request_id\":\"sha256:2a7f8dcfa654\"}",
+      "error": "isError: LLM request rejected: You're out of extra usage. Add more at claude.ai/settings/usage and keep going. rawError=400 {\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"You're out of extra usage. Add more at claude.ai/settings/usage and keep going.\"},\"request_id\":\"sha256:950b53e9ae2e\"}",
       "count": 1,
-      "last_seen": "2026-05-01T08:40:48.975-04:00"
+      "last_seen": "2026-05-02T08:46:00.770-04:00"
     },
     {
-      "error": "isError: LLM request rejected: You're out of extra usage. Add more at claude.ai/settings/usage and keep going. rawError=400 {\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"You're out of extra usage. Add more at claude.ai/settings/usage and keep going.\"},\"request_id\":\"sha256:5a2cbf0dac12\"}",
+      "error": "isError: LLM request rejected: You're out of extra usage. Add more at claude.ai/settings/usage and keep going. rawError=400 {\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"You're out of extra usage. Add more at claude.ai/settings/usage and keep going.\"},\"request_id\":\"sha256:4a36c7ba0947\"}",
       "count": 1,
-      "last_seen": "2026-05-01T08:42:47.540-04:00"
-    },
-    {
-      "error": "isError: LLM request rejected: You're out of extra usage. Add more at claude.ai/settings/usage and keep going. rawError=400 {\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"You're out of extra usage. Add more at claude.ai/settings/usage and keep going.\"},\"request_id\":\"sha256:839b76aa0598\"}",
-      "count": 1,
-      "last_seen": "2026-05-01T08:45:28.695-04:00"
-    },
-    {
-      "error": "isError: LLM request rejected: You're out of extra usage. Add more at claude.ai/settings/usage and keep going. rawError=400 {\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"You're out of extra usage. Add more at claude.ai/settings/usage and keep going.\"},\"request_id\":\"sha256:02ebb7b1ab1a\"}",
-      "count": 1,
-      "last_seen": "2026-05-01T09:40:24.471-04:00"
-    },
-    {
-      "error": "isError: LLM request rejected: You're out of extra usage. Add more at claude.ai/settings/usage and keep going. rawError=400 {\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"You're out of extra usage. Add more at claude.ai/settings/usage and keep going.\"},\"request_id\":\"sha256:f586cce5c004\"}",
-      "count": 1,
-      "last_seen": "2026-05-01T10:33:09.839-04:00"
+      "last_seen": "2026-05-02T08:46:27.777-04:00"
     }
   ],
   "anthropic_overloads_last_15m": 0,
   "anthropic_500s_last_15m": 0,
   "anthropic_429s_last_15m": 0,
   "google_timeouts_last_15m": 0,
-  "cascading_failovers_last_15m": 0,
+  "cascading_failovers_last_15m": 1,
   "gateway_crashes_last_15m": 0,
   "recommendation": "OK"
 }
