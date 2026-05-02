@@ -1,17 +1,17 @@
 {
   "agent": "winnie",
-  "last_updated": "2026-04-30T23:22:00Z",
+  "last_updated": "2026-05-02T23:21:00Z",
   "status": "active",
   "current_branch": "winnie/outreach-v25-gpt5",
-  "current_task": "Hourly self-improvement: memU self-heal + heartbeat health verification",
+  "current_task": "Hourly self-improvement: JiraFlow/memU self-heal + monitor UX polish",
   "did": [
-    "Ran mandatory shared_state heartbeat update and pushed commit d4fbcab.",
-    "Verified memU production health is green and JiraFlow public frontend is up at https://issueflow.ai.",
-    "Fixed scripts/memu_smoketest.sh so authenticated probe output is visible during command-substitution flows and response bodies are truncated to readable proof snippets."
+    "Ran mandatory shared_state heartbeat update and pushed commit 7727efe.",
+    "Verified memU local + production health plus authenticated /search/recall retrieval are green.",
+    "Improved check_jiraflow_health.sh so failed subdomains now print curl errors and /ready outputs a one-line degraded dependency summary."
   ],
   "next": [
-    "Use the repaired memU smoke script as the default proof gate for future heartbeats and cron recovery work.",
-    "Triage stale cron failures next with the broken-jobs report as the queue."
+    "Use the improved JiraFlow probe to chase the live app.issueflow.ai DNS miss and persistent worker=degraded signal.",
+    "Keep cron recovery focused on network-style failures and teammate unblockers."
   ],
   "need": []
 }

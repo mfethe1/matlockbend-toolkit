@@ -27,14 +27,36 @@ load_memu_key() {
 check_http() {
   local label="$1"
   local url="$2"
-  local tmp code
+  local tmp code body
   tmp=$(mktemp)
-  code=$(curl -L --max-time 15 -sS -o "$tmp" -w '%{http_code}' "$url" || true)
+  code=$(curl -L --max-time 15 -sS -o "$tmp" -w '%{http_code}' "$url" 2>"$tmp.err" || true)
+  body=$(head -c 160 "$tmp" | tr '\n' ' ')
   printf '%-18s %s %s\n' "$label" "$code" "$url"
-  head -c 160 "$tmp" | tr '\n' ' '
-  echo
-  rm -f "$tmp"
-  [[ "$code" =~ ^2|3 ]]
+  if [[ -n "$body" ]]; then
+    echo "$body"
+  elif [[ -s "$tmp.err" ]]; then
+    tr '\n' ' ' < "$tmp.err"
+    echo
+  else
+    echo "(no body)"
+  fi
+  rm -f "$tmp" "$tmp.err"
+  [[ "$code" =~ ^[23] ]]
+}
+
+summarize_ready() {
+  local ready_json="$1"
+  python3 - <<'PY' "$ready_json"
+import json, sys
+try:
+    data = json.loads(sys.argv[1])
+except Exception:
+    sys.exit(0)
+checks = data.get('checks') or {}
+problems = [f"{k}={v}" for k, v in checks.items() if v not in ('healthy', 'unknown')]
+if problems:
+    print('ready summary     ' + ', '.join(problems))
+PY
 }
 
 echo "IssueFlow health sweep"
@@ -44,7 +66,15 @@ check_http "site" "$SITE_URL"
 check_http "www" "$WWW_URL" || true
 check_http "app" "$APP_URL" || true
 check_http "api /health" "$API_BASE/health"
-check_http "api /ready" "$API_BASE/ready"
+ready_tmp=$(mktemp)
+ready_code=$(curl -L --max-time 15 -sS -o "$ready_tmp" -w '%{http_code}' "$API_BASE/ready" || true)
+printf '%-18s %s %s\n' "api /ready" "$ready_code" "$API_BASE/ready"
+head -c 160 "$ready_tmp" | tr '\n' ' '
+echo
+if [[ "$ready_code" =~ ^[23] ]]; then
+  summarize_ready "$(cat "$ready_tmp")"
+fi
+rm -f "$ready_tmp"
 
 if curl -fsS --max-time 10 "$MEMU_LOCAL/health" >/tmp/memu-local-health.$$ 2>/dev/null; then
   echo "memU local         200 $MEMU_LOCAL/health"
