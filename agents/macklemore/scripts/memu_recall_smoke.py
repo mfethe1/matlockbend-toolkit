@@ -22,7 +22,7 @@ def load_key() -> str:
 KEY = load_key()
 PROBES = [
     ("local-search", "http://127.0.0.1:8000/search", bool(KEY)),
-    ("local-search-text", "http://127.0.0.1:8000/search-text", bool(KEY)),
+    ("local-search-text", "http://127.0.0.1:8000/search-text?query=health+probe", bool(KEY)),
     ("production-search", "https://api-production-86f5.up.railway.app/api/v1/memu/search", bool(KEY)),
     ("production-search-text", "https://api-production-86f5.up.railway.app/api/v1/memu/search-text", bool(KEY)),
 ]
@@ -31,8 +31,11 @@ PROBES = [
 def probe(label: str, url: str, use_auth: bool):
     headers = {"Content-Type": "application/json"}
     if use_auth and KEY:
-        headers["X-MemU-Key"] = KEY
-        headers["X-API-Key"] = KEY
+        if "127.0.0.1" in url or "localhost" in url:
+            headers["X-API-Key"] = "memu-dev-key"
+        else:
+            headers["X-MemU-Key"] = KEY
+            headers["X-API-Key"] = KEY
     req = urllib.request.Request(
         url,
         data=json.dumps(PAYLOAD).encode("utf-8"),
