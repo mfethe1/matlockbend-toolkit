@@ -68,12 +68,33 @@ fi
 echo "== cron anomalies =="
 CRON_JSON_RAW=$(openclaw cron list --json)
 CRON_JSON=$(printf '%s\n' "$CRON_JSON_RAW" | sed -n '/^{/,$p')
-printf '%s\n' "$CRON_JSON" | jq -r '
-  [.jobs[]
-   | {name, status:(.state.lastStatus // "unknown"), consecutiveErrors:(.state.consecutiveErrors // 0)}
-   | select((.consecutiveErrors > 0) or (.status == "error") or (.status == "degraded"))
-   | "- \(.name) status=\(.status) consecutiveErrors=\(.consecutiveErrors)"]
-  | if length==0 then "none" else .[] end'
+CRON_ISSUES=$(printf '%s\n' "$CRON_JSON" | jq -c '.jobs[] | select(((.state.consecutiveErrors // 0) > 0) or ((.state.lastStatus // "unknown") == "error") or ((.state.lastStatus // "unknown") == "degraded")) | {id,name,status:(.state.lastStatus // "unknown"),consecutiveErrors:(.state.consecutiveErrors // 0),lastRunAtMs:(.state.lastRunAtMs // 0)}')
+if [[ -z "$CRON_ISSUES" ]]; then
+  echo "none"
+else
+  while IFS= read -r issue; do
+    [[ -n "$issue" ]] || continue
+    id=$(printf '%s' "$issue" | jq -r '.id')
+    name=$(printf '%s' "$issue" | jq -r '.name')
+    status=$(printf '%s' "$issue" | jq -r '.status')
+    consecutive=$(printf '%s' "$issue" | jq -r '.consecutiveErrors')
+    last_run_ms=$(printf '%s' "$issue" | jq -r '.lastRunAtMs')
+
+    runs_raw=$(openclaw cron runs --id "$id" 2>/dev/null || true)
+    runs_json=$(printf '%s\n' "$runs_raw" | sed -n '/^{/,$p')
+    latest_finished=$(printf '%s\n' "$runs_json" | jq -c '[.runs[]? | select(.action == "finished")] | sort_by(.runAtMs // .ts // 0) | last // empty' 2>/dev/null || true)
+    if [[ -n "$latest_finished" ]]; then
+      latest_status=$(printf '%s' "$latest_finished" | jq -r '.status // "unknown"')
+      latest_run_ms=$(printf '%s' "$latest_finished" | jq -r '(.runAtMs // .ts // 0)')
+      if [[ "$latest_status" == "ok" && "$latest_run_ms" -ge "$last_run_ms" ]]; then
+        continue
+      fi
+      echo "- $name status=$status consecutiveErrors=$consecutive latestFinished=$latest_status"
+    else
+      echo "- $name status=$status consecutiveErrors=$consecutive"
+    fi
+  done <<< "$CRON_ISSUES"
+fi
 
 echo "== backend ready =="
 READY_JSON=$(curl -fsS "$BASE_URL/ready")
