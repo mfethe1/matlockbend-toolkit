@@ -36,3 +36,4 @@ rotate_and_compress() {
 
 rotate_and_compress "$LOG_DIR/gateway.err.log"
 rotate_and_compress "$LOG_DIR/gateway.out.log"
+rotate_and_compress "$LOG_DIR/cache-trace.jsonl"
