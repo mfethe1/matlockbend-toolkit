@@ -24,15 +24,25 @@ def load_memu_key() -> str:
     env_key = (os.getenv("MEMU_API_KEY") or os.getenv("MEMU_SHARED_SECRET") or "").strip()
     if env_key:
         return env_key
-    for candidate in (WORKDIR / "secrets" / "memu.env", Path.home() / ".config" / "memu.env"):
+    for candidate in (
+        Path.home() / ".openclaw" / "secrets" / "memu_api_key",
+        WORKDIR / "secrets" / "memu.env",
+        Path.home() / ".config" / "memu.env",
+    ):
         try:
-            if candidate.exists():
-                for line in candidate.read_text().splitlines():
-                    if line.startswith("MEMU_API_KEY=") or line.startswith("MEMU_SHARED_SECRET="):
-                        _, value = line.split("=", 1)
-                        value = value.strip().strip('"').strip("'")
-                        if value:
-                            return value
+            if not candidate.exists():
+                continue
+            if candidate.name == "memu_api_key":
+                value = candidate.read_text().strip()
+                if value:
+                    return value
+                continue
+            for line in candidate.read_text().splitlines():
+                if line.startswith("MEMU_API_KEY=") or line.startswith("MEMU_SHARED_SECRET="):
+                    _, value = line.split("=", 1)
+                    value = value.strip().strip('"').strip("'")
+                    if value:
+                        return value
         except Exception:
             pass
     try:
@@ -129,6 +139,16 @@ def _field_min_step(field: str, base: int) -> int | None:
         return None
 
 
+TRANSIENT_ERROR_MARKERS = (
+    "cron: job interrupted by gateway restart",
+    "connection error",
+    "sendMessage failed",
+    "fetch failed",
+    "ETIMEDOUT",
+    "ECONNREFUSED",
+)
+
+
 def schedule_interval_seconds(schedule: dict) -> int | None:
     schedule = schedule or {}
     if schedule.get("kind") == "every":
@@ -185,7 +205,7 @@ def split_ready_health(findings: list[dict]) -> tuple[list[dict], list[dict]]:
 def main() -> int:
     now_ms = int(time.time() * 1000)
 
-    cron_raw = sh(["cron", "list", "--json"])
+    cron_raw = sh(["openclaw", "cron", "list", "--json"])
     start = cron_raw.find("{")
     jobs = json.loads(cron_raw[start:])["jobs"]
     unhealthy = []
@@ -194,17 +214,24 @@ def main() -> int:
     for j in jobs:
         st = j.get("state", {})
         running_at = st.get("runningAtMs")
-        if st.get("consecutiveErrors", 0) > 0:
-            rec = {"name": j.get("name"), "errors": st.get("consecutiveErrors")}
-            if running_at:
-                transient.append({**rec, "reason": "job currently running; waiting for recovery"})
-            else:
-                unhealthy.append(rec)
         last = st.get("lastRunAtMs")
         iv = schedule_interval_seconds(j.get("schedule", {}))
         next_run = st.get("nextRunAtMs")
         if isinstance(last, int) and isinstance(next_run, int) and next_run > last:
             iv = max(60, int((next_run - last) / 1000))
+
+        if st.get("consecutiveErrors", 0) > 0:
+            rec = {"name": j.get("name"), "errors": st.get("consecutiveErrors")}
+            last_error = (st.get("lastError") or st.get("lastDeliveryError") or "").strip()
+            is_transient_marker = any(marker in last_error for marker in TRANSIENT_ERROR_MARKERS)
+            future_scheduled = isinstance(next_run, int) and next_run > now_ms
+            if running_at:
+                transient.append({**rec, "reason": "job currently running; waiting for recovery"})
+            elif is_transient_marker and future_scheduled:
+                transient.append({**rec, "reason": last_error})
+            else:
+                unhealthy.append(rec)
+
         if running_at:
             continue
         if last and iv and now_ms - last > int(iv * 1000 * STALE_FACTOR):
