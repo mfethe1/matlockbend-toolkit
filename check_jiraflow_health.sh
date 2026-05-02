@@ -6,6 +6,23 @@ SITE_URL="${ISSUEFLOW_SITE_URL:-https://issueflow.ai}"
 WWW_URL="${ISSUEFLOW_WWW_URL:-https://www.issueflow.ai}"
 APP_URL="${ISSUEFLOW_APP_URL:-https://app.issueflow.ai}"
 MEMU_LOCAL="${MEMU_LOCAL_URL:-http://localhost:8000}"
+MEMU_KEY_FILE="${MEMU_KEY_FILE:-$HOME/.openclaw/secrets/memu_api_key}"
+
+load_memu_key() {
+  if [[ -n "${MEMU_API_KEY:-}" ]]; then
+    printf '%s' "$MEMU_API_KEY"
+    return 0
+  fi
+  if [[ -n "${MEMU_SHARED_SECRET:-}" ]]; then
+    printf '%s' "$MEMU_SHARED_SECRET"
+    return 0
+  fi
+  if [[ -f "$MEMU_KEY_FILE" ]]; then
+    tr -d '\r\n' < "$MEMU_KEY_FILE"
+    return 0
+  fi
+  return 1
+}
 
 check_http() {
   local label="$1"
@@ -33,14 +50,32 @@ if curl -fsS --max-time 10 "$MEMU_LOCAL/health" >/tmp/memu-local-health.$$ 2>/de
   echo "memU local         200 $MEMU_LOCAL/health"
   cat /tmp/memu-local-health.$$
   echo
-  if curl -fsS --max-time 10 -X POST "$MEMU_LOCAL/search/recall" -H 'Content-Type: application/json' -d '{"query":"heartbeat test","limit":1}' >/tmp/memu-recall.$$ 2>/dev/null; then
-    echo "memU recall        200 $MEMU_LOCAL/search/recall"
-    cat /tmp/memu-recall.$$
-    echo
+  if MEMU_KEY="$(load_memu_key 2>/dev/null)"; then
+    recall_code=$(curl -sS --max-time 10 -o /tmp/memu-recall.$$ -w '%{http_code}' -X POST "$MEMU_LOCAL/search/recall" \
+      -H 'Content-Type: application/json' \
+      -H "X-API-Key: $MEMU_KEY" \
+      -H "X-MemU-Key: $MEMU_KEY" \
+      -d '{"query":"heartbeat test","limit":1}' || true)
+    if [[ "$recall_code" =~ ^2 ]]; then
+      echo "memU recall        $recall_code $MEMU_LOCAL/search/recall"
+      cat /tmp/memu-recall.$$
+      echo
+    else
+      echo "memU recall        $recall_code $MEMU_LOCAL/search/recall"
+      head -c 200 /tmp/memu-recall.$$ | tr '\n' ' '
+      echo
+      search_code=$(curl -sS --max-time 10 -o /tmp/memu-search.$$ -w '%{http_code}' -X POST "$MEMU_LOCAL/search" \
+        -H 'Content-Type: application/json' \
+        -H "X-API-Key: $MEMU_KEY" \
+        -d '{"query":"heartbeat test","limit":1}' || true)
+      echo "memU search        $search_code $MEMU_LOCAL/search"
+      head -c 200 /tmp/memu-search.$$ | tr '\n' ' '
+      echo
+    fi
   else
-    echo "memU recall        FAIL $MEMU_LOCAL/search/recall"
+    echo "memU recall        SKIP missing MEMU_API_KEY"
   fi
 else
   echo "memU local         FAIL $MEMU_LOCAL/health"
 fi
-rm -f /tmp/memu-local-health.$$ /tmp/memu-recall.$$
+rm -f /tmp/memu-local-health.$$ /tmp/memu-recall.$$ /tmp/memu-search.$$
