@@ -1,0 +1,70 @@
+{
+  "date": "2026-05-03",
+  "version": 1,
+  "assignments": [
+    {
+      "owner": "chief-of-staff",
+      "goal": "Maintain executive org cadence and daily assignment integrity.",
+      "next_action": "Review company memory tree and keep daily exec notes current.",
+      "due": "2026-05-04",
+      "evidence": "Updated daily executive note or assignment file.",
+      "status": "active"
+    },
+    {
+      "owner": "coo",
+      "goal": "Prevent unowned or stale work across company priorities.",
+      "next_action": "Review assignments and identify missing owners or dates.",
+      "due": "2026-05-04",
+      "evidence": "Operating note or assignment update.",
+      "status": "active"
+    },
+    {
+      "owner": "cto",
+      "goal": "Verify executive agent memory and OpenClaw health.",
+      "next_action": "Run memory indexing/status checks and update agent health metrics.",
+      "due": "2026-05-04",
+      "evidence": "Command output summarized in metrics/agent-health.md.",
+      "status": "active"
+    },
+    {
+      "owner": "cpo",
+      "goal": "Define product scope for JiraFlow, BuildBid, and IssueFlow priorities.",
+      "next_action": "Draft smallest customer-facing promise for each priority.",
+      "due": "2026-05-06",
+      "evidence": "Updated project context files.",
+      "status": "active"
+    },
+    {
+      "owner": "cro",
+      "goal": "Turn company goals into measurable customer pipeline.",
+      "next_action": "Seed pipeline from verified outreach or customer records.",
+      "due": "2026-05-06",
+      "evidence": "Updated customers/pipeline.md with next actions.",
+      "status": "active"
+    },
+    {
+      "owner": "cfo",
+      "goal": "Create first finance baseline for spend, pricing, and revenue assumptions.",
+      "next_action": "Fill weekly finance review with known numbers and assumptions.",
+      "due": "2026-05-07",
+      "evidence": "Updated finance/weekly-review.md.",
+      "status": "active"
+    },
+    {
+      "owner": "ciso",
+      "goal": "Review agent/plugin trust boundaries.",
+      "next_action": "Assess stale plugin warnings and active-memory scope.",
+      "due": "2026-05-07",
+      "evidence": "Updated risk register or security note.",
+      "status": "active"
+    },
+    {
+      "owner": "head-of-intel",
+      "goal": "Produce decision-ready market/customer signals.",
+      "next_action": "Draft first opportunity memo for the highest-confidence customer wedge.",
+      "due": "2026-05-06",
+      "evidence": "Updated project context or linked memo with sources.",
+      "status": "active"
+    }
+  ]
+}
