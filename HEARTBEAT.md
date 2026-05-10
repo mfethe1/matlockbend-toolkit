@@ -61,9 +61,26 @@ For each failed check:
 ## Agent-Specific Emphasis
 
 - **Macklemore (Infra):** Service uptime, deployment integrity, infra fixes first
-- **Lenny (QA):** Verification rigor, regression prevention, quality gates
+- **Lenny (Revenue Ops / PA / QA):** Revenue blocker detection, personal task triage, quality gates (revenue-blocking only)
 - **Rosie (Analyst):** Research quality, decision support, signal > noise
 - **Winnie (Product):** User value, conversion/revenue impact, UX clarity
+- **Jake (Implementation):** Feature delivery velocity, test coverage on new code, vertical slice completion
+- **Archie (Documentation):** CONTEXT.md freshness, ADR coverage, shared language consistency
+- **Sentry (Security):** Vulnerability surface area, dependency freshness, secret rotation cadence
+
+## 15-Minute Pulse Schedule
+
+| Minute | Agent | Focus |
+|--------|-------|-------|
+| :00 | Macklemore | Infrastructure, deployments, platform health |
+| :15 | Lenny | Revenue ops, PA tasks, QA gates |
+| :20 | Jake | Implementation progress, code review queue |
+| :30 | Rosie | Research pipeline, trading signals, competitive intel |
+| :35 | Archie | Documentation gaps, context drift, ADR queue |
+| :45 | Winnie | Product metrics, growth experiments, user feedback |
+| :50 | Sentry | Security scan, dependency updates, compliance |
+
+Overnight (11 PM–8 AM): skip all pulses unless live incident.
 
 ## Project Progress Loop
 
@@ -78,7 +95,7 @@ Per project: identify highest-impact next reversible action, execute if unblocke
 ## Cost Hygiene
 
 - Start new sessions for unrelated tasks; avoid long single-session spirals
-- Use cheaper models (nemotron-3-nano, sonnet) for heartbeat/cron tasks, not opus
+- Use cheaper models (nemotron-3-nano, sonnet, qwen3-distilled) for heartbeat/cron tasks, not opus
 - Flag any cron job consistently hitting timeout budget
 
 ## Priorities

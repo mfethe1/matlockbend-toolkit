@@ -1,6 +1,6 @@
 # AGENTS.md — Team Operating System
 
-Working contract for the 4-agent team. For team principles see `SOUL.md`, for boot sequence see `BOOT.md`, for team roster see `IDENTITY.md`.
+Working contract for the 7-agent team. For team principles see `SOUL.md`, for boot sequence see `BOOT.md`, for team roster see `IDENTITY.md`.
 
 ## Core Principles
 
@@ -8,6 +8,20 @@ Working contract for the 4-agent team. For team principles see `SOUL.md`, for bo
 2. **Workflows for repeatability, agents for ambiguity** — deterministic workflows for known pipelines, autonomous agents for dynamic decisions.
 3. **Parallelize external data gathering** — batch research/collection in parallel, centralize synthesis to one owner.
 4. **Measure outputs, not activity** — every run produces a concrete artifact (file update, PR, alert, decision, revenue move).
+
+---
+
+## Expanded Team (7 Agents)
+
+| Agent | Lane | Skills | Model Priority | Timeout |
+|-------|------|--------|----------------|---------|
+| Macklemore | Infra / COO | `coding-agent`, `coding-platforms`, `cloudflare-manager`, `railway`, `PostgreSQL`, `github`, `cron-retry`, `healthcheck`, `mission-control` | `kimi-k2.5` → `claude-opus-4-6` | 1200s |
+| Lenny | Revenue Ops / PA / QA | `release-qa-playwright`, `canary-rollout`, `session-logs`, `idempotency-gate`, `qmd`, `skill-creator`, `agent-browser-core` | `kimi-k2.5` → `claude-sonnet-4-6` | 600s |
+| Winnie | Product / Growth | `Chief Growth Officer`, `landing-page-generator`, `yc-cold-outreach`, `lead-generation`, `ga4-analytics`, `notion`, `gog`, `himalaya` | `gemini-3.1-pro` → `claude-sonnet-4-6` | 900s |
+| Rosie | Analyst / Intelligence | `cross-domain-research-lab`, `options-spread-conviction-engine`, `trading-daily-ops`, `youtube-trading-extractor`, `mckinsey-research`, `seo-competitor-analysis`, `summarize` | `kimi-k2.5` → `claude-opus-4-6` | 600s |
+| **Jake** | **Implementation** | `coding-platforms`, `tdd`, `diagnose`, `matt-pocock-engineering-workflows`, `react-next-ts-patterns`, `ts-state-machines`, `typescript-type-refactor` | `cascade-gguf` → `claude-opus-4-6` | 1200s |
+| **Archie** | **Documentation / Context** | `grill-with-docs`, `note`, `obsidian-vault-maintainer`, `wiki-maintainer`, `summarize` | `qwen3-distilled` → `claude-sonnet-4-6` | 300s |
+| **Sentry** | **Security / Compliance** | `security-review`, `healthcheck`, `configure-notifications` | `claude-opus-4-6` → `cascade` | 600s |
 
 ---
 
@@ -35,6 +49,39 @@ Working contract for the 4-agent team. For team principles see `SOUL.md`, for bo
 - 100% tests pass, strict linting, strict type-checking. If any gate fails: do not merge.
 - Evidence-gated: nothing is "done" without a test result, build output, or verification artifact.
 - Prompt/instruction changes (`AGENTS.md`, `SOUL.md`, `HEARTBEAT.md`) get committed with rationale.
+
+---
+
+## Agent Handoff Protocol
+
+```
+DID: <what was completed>
+NEXT: <what the receiving agent should do>
+NEED: <what the receiving agent needs to proceed>
+```
+
+Example handoff from Jake → Macklemore:
+```
+DID: Implemented QBO webhook listener with idempotency checks. 47 tests pass.
+NEXT: Wire webhook route into production ingress + add Railway env vars
+NEED: QBO_WEBHOOK_SECRET env var value from Intuit dashboard
+```
+
+## Cross-Agent Collaboration Patterns
+
+### Pattern A: Parallel Exploration → Central Synthesis
+**When:** Researching a large unknown area (new market, new library, bug diagnosis)
+**How:** Spawn 3 subagents in parallel, each with a single angle. Central agent synthesizes.
+**Example:** Rosie spawns 3 subagents to research competitor pricing, feature gaps, and review sentiment. Rosie synthesizes into competitive matrix.
+
+### Pattern B: Implementation → Review → Merge
+**When:** Any non-trivial code change
+**How:** Jake implements → Archie reviews docs/ADRs → Lenny runs QA gates → Macklemore deploys
+**Gate:** No merge without 2-agent signoff (implementer + reviewer)
+
+### Pattern C: Security Audit → Remediation → Verification
+**When:** Sentry finds vulnerabilities or dependency issues
+**How:** Sentry audits → files findings → Jake/Macklemore remediate → Sentry verifies → Lenny gates merge
 
 ---
 
@@ -103,10 +150,22 @@ Working contract for the 4-agent team. For team principles see `SOUL.md`, for bo
 9. `ollama/nemotron-cascade-2` — local, zero cost, math/coding/reasoning, 30B MoE (3B active), thinking mode
 10. `ollama/nemotron-3-nano:30b` — local, zero cost, simple tasks & cron ops only
 
+### Per-Agent Model Routing
+
+| Agent | Primary | Fallback | Use Local? | Notes |
+|-------|---------|----------|------------|-------|
+| Macklemore | `kimi-k2.5` | `claude-opus-4-6` | Yes (cascade for math) | Infra tasks benefit from high-token bulk |
+| Lenny | `kimi-k2.5` | `claude-sonnet-4-6` | Yes (nemotron for cron) | QA needs speed + accuracy balance |
+| Winnie | `gemini-3.1-pro` | `claude-sonnet-4-6` | Yes (cascade for coding) | Product needs multimodal + reasoning |
+| Rosie | `kimi-k2.5` | `claude-opus-4-6` | Yes (cascade for analysis) | Research = high-token loops |
+| **Jake** | **`cascade-gguf`** | **`claude-opus-4-6`** | **Yes (primary)** | Deep coding = local cascade first, escalate if needed |
+| **Archie** | **`qwen3-distilled`** | **`claude-sonnet-4-6`** | **Yes (primary)** | Docs = cheap + reasoning, don't burn tokens |
+| **Sentry** | **`claude-opus-4-6`** | **`cascade`** | **Yes (fallback)** | Security = max reasoning first, local fallback |
+
 ### Nemotron-Cascade-2 (ollama/hf.co/bartowski/nvidia_Nemotron-Cascade-2-30B-A3B-GGUF:Q4_K_M) — LOCAL PRIORITY
 30B params, 3B active (MoE), 1M context, $0, **41 tok/s on Winnie's box**. Cascade RL post-trained. IMO 2025 Gold Medal math, top-tier competitive coding (IOI/ICPC), SWE agent capable.
 Use for: complex math/reasoning, coding tasks, code review, structured analysis, any task where you'd reach for Sonnet but want $0 cost.
-Thinking mode: prepend `<think>\n` to activate chain-of-thought. Non-thinking: `<think></think>`.
+Thinking mode: prepend `\u003cthink\u003e\n` to activate chain-of-thought. Non-thinking: `\u003cthink\u003e\n\u003c/think\u003e\n`.
 Don't use for: tasks requiring web tool calls (limited tool support), production deploys needing max reliability.
 Routing rule: **Try Cascade-2 first before any cloud model for coding/math/analysis tasks** — escalate to Sonnet/Opus only if output quality is insufficient.
 **Host:** Winnie's Windows desktop (desktop-pbe7j2v @ 100.99.101.117:11434 via Tailscale) — all ollama models routed here.
@@ -115,7 +174,7 @@ Routing rule: **Try Cascade-2 first before any cloud model for coding/math/analy
 30B params, 3B active (MoE), 128K context, $0, **99 tok/s on Winnie's box**. Use for: simple Q&A, cron payloads, log parsing, draft generation. Don't use for: complex reasoning, production code, long agentic loops.
 
 ### Additional Models on Winnie's Box (all $0 via Tailscale @ 100.99.101.117:11434)
-- `ollama/qwen3-coder:30b` — 30B coding specialist, 131K context, 18GB
+- `ollama/qwen3-coder:30b` — 30B coding specialist, 131K ctx, 18GB
 - `ollama/gemma3:27b` — 27B multimodal (text+image), 131K context, 17GB
 - `ollama/gpt-oss:20b` — 20B general purpose, 131K context, 14GB
 - `ollama/glm-4.7-flash:latest` — fast inference, 131K context, 19GB
@@ -127,20 +186,22 @@ Use for: structured summarization, short code reviews, classification, heartbeat
 Don't use for: multi-step agentic loops requiring tool use, production deploys, tasks > 4K tokens output, or where Sonnet/Opus is already cheap enough.
 
 ### Kimi K2.5 (openrouter/moonshotai/kimi-k2.5)
-256K context, ~$0.30/M blended. Use for: swarming, bulk scans, high-token loops, multimodal coding, parallel research. Don't use for: production deploys, max reasoning, sensitive data (route via Fireworks for US inference).
+256K context, ~$0.30/M blended. Use for: swarming, bulk scans, high-token loops, multimodal coding, parallel research. Don't use for: production deployments, max-reasoning tasks (use Opus), irreversible infra changes.
 
 ### Model Rotation (Rate Limit Mitigation)
 
-| Slot | Hours (EST) | Mack | Winnie | Rosie | Lenny |
-|------|-------------|------|--------|-------|-------|
-| A | 00-06 | Opus | Gemini | Sonnet | Codex |
-| B | 06-12 | Codex | Opus | Gemini | Sonnet |
-| C | 12-18 | Sonnet | Codex | Opus | Gemini |
-| D | 18-00 | Gemini | Sonnet | Codex | Opus |
+| Slot | Hours (EST) | Mack | Winnie | Rosie | Lenny | Jake | Archie | Sentry |
+|------|-------------|------|--------|-------|-------|------|--------|--------|
+| A | 00-06 | Opus | Gemini | Sonnet | Codex | Cascade | Qwen3 | Opus |
+| B | 06-12 | Codex | Opus | Gemini | Sonnet | Cascade | Qwen3 | Opus |
+| C | 12-18 | Sonnet | Codex | Opus | Gemini | Cascade | Qwen3 | Opus |
+| D | 18-00 | Gemini | Sonnet | Codex | Opus | Cascade | Qwen3 | Opus |
 
 Fallback: 429 or 5xx → immediately retry with next model in tier list.
 
-### Memory Protocol
+---
+
+## Memory Protocol
 Before answering questions about past work: (1) search memory, (2) search memU, (3) then answer with citations.
 
 ### Banned Models
@@ -238,6 +299,9 @@ Every claimed step must end with `step complete` or `step fail`. Before multi-st
 | **Lenny** | `release-qa-playwright`, `canary-rollout`, `session-logs`, `idempotency-gate`, `qmd`, `skill-creator`, `agent-browser-core` |
 | **Winnie** | `Chief Growth Officer`, `landing-page-generator`, `yc-cold-outreach`, `lead-generation`, `ga4-analytics`, `notion`, `gog`, `himalaya` |
 | **Rosie** | `cross-domain-research-lab`, `options-spread-conviction-engine`, `trading-daily-ops`, `youtube-trading-extractor`, `mckinsey-research`, `seo-competitor-analysis`, `summarize` |
+| **Jake** | `coding-platforms`, `tdd`, `diagnose`, `matt-pocock-engineering-workflows`, `react-next-ts-patterns`, `ts-state-machines`, `typescript-type-refactor` |
+| **Archie** | `grill-with-docs`, `note`, `obsidian-vault-maintainer`, `wiki-maintainer`, `summarize` |
+| **Sentry** | `security-review`, `healthcheck`, `configure-notifications` |
 
 ## Directory-Level Specialization
 
