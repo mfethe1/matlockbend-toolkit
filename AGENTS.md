@@ -212,6 +212,8 @@ Multi-host coordination contract. **Read `FLEET-FEDERATION.md` (SSOT) before cla
 ## Model Strategy
 
 ### Priority Order (Default & Fallback Chain)
+> **Provider of record = OpenRouter.** For scheduled/cron execution pin to a tested OpenRouter model (default: `z-ai/glm-5.2` / `openrouter`) — verified working 2026-08-08. One known-good primary + one explicit fallback per task class; prefer a visible failure over silent provider substitution.
+
 1. `openai-codex/gpt-5.4` — high intelligence
 2. `anthropic/claude-opus-4-6` — max reasoning, production-critical
 3. `anthropic/claude-sonnet-4-6` — balanced quality/cost
@@ -272,13 +274,17 @@ Don't use for: multi-step agentic loops requiring tool use, production deploys, 
 
 Fallback: 429 or 5xx → immediately retry with next model in tier list.
 
+> ⚠️ **Audit (2026-08-08):** time-slot model rotation is slated for removal in `LENNY-OPERATING-PLAN.md` — it adds nondeterminism and complicates debugging. Prefer one primary + one explicit fallback with a visible failure, over silent substitution.
+
 ---
 
 ## Memory Protocol
 Before answering questions about past work: (1) search memory, (2) search memU, (3) then answer with citations.
 
-### Banned Models
-- OpenRouter restricted except `kimi-k2.5`. Legacy: `claude-3-5-sonnet`, `gemini-2.0-flash`, `gemini-1.5-*`.
+### Provider of Record + Banned Models
+- **OpenRouter is the sole provider of record** for cross-host agent work (`OPENROUTER_API_KEY`). Matches `FLEET-FEDERATION.md`.
+- **Kimi / `kimi-coding` is EXPERIMENTAL.** A Kimi job returning HTTP 402 (membership / `unable to verify membership`) must be **re-pinned to OpenRouter immediately** and must FAIL LOUDLY — never silently retry an expired membership or produce a no-op.
+- Legacy banned: `claude-3-5-sonnet`, `gemini-2.0-flash`, `gemini-1.5-*`.
 
 ---
 

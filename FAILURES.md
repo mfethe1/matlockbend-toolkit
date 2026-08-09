@@ -111,3 +111,31 @@ _Add new failures above this line. Format: Date, Agent, What/Root cause/Fix/Prev
 - name: Trading Tool Pressure Test (2hr rotation)
 - lastError: cron announce delivery failed
 - [Fri Feb 27 18:46:55 EST 2026] ⚠️ CRITICAL: 86+ rate limit errors detected. Consider switching default model.
+
+### 2026-06-19 → 2026-08-08 — Silent 40-day Cron Failure (lenny-daily-audit)
+**Agent:** Lenny
+**What happened:** The daily-audit cron failed 48 consecutive runs (HTTP 402 "unable to verify your membership") starting 2026-06-19. It was discovered only 08-08 during a manual check-in — weeks of QA/health coverage silently lost under a 2.2KB identical error stub.
+**Root cause:** Pinned to `kimi-coding`/`kimi-k2.6` whose membership expired; the runtime recorded the error but nothing alerted, and identical error stubs were treated as "output exists" instead of "output failed."
+**Fix:** Pinned the job to OpenRouter/`z-ai/glm-5.2` (verified 08-08); manual run + scheduled run now succeed and produce a real report.
+**Prevention:** Provider preflight (fail loudly on 401/402/429 before scheduled work, never silent no-op) + cron freshness/SLA check comparing last-success age to cadence. Log in LENNY-OPERATING-PLAN.md Tier 0.
+
+### 2026-05-13 → 2026-08-08 — 3-Month-Stale Billing Monitor hid live revenue
+**Agent:** Lenny
+**What happened:** `billing-monitor/latest.json` last written 2026-05-13; dashboards/alerts read it and reported $0 revenue / 0 subs for ~3 months — while Stripe actually showed a live $79/mo recurring subscription with Jun 28 + Jul 28 renewals.
+**Root cause:** The monitor cron stopped running (or its writer); consumers trusted file *existence* as current, ignoring age.
+**Fix:** Re-ran `monitor-billing-conversion.ts`, pulled live Stripe data, surfaced real $79/mo recurring revenue.
+**Prevention:** Monitor-freshness check — `latest.json` older than declared cadence must show `STALE`/`stale_critical`, never pass as current; block revenue conclusions on stale data.
+
+### 2026-08-08 — Live-LLM Gateway Pairing Failure (weekly test, OPEN)
+**Agent:** Macklemore
+**What happened:** Weekly live-LLM test fails at `gateway pairing required` (`client.ts:397`); gateway client is not paired on this host.
+**Root cause:** Missing local gateway pairing state for the live test profile.
+**Fix:** Pending — restore/pair the test gateway, or add a pairing precheck so the weekly cron fails only on product regressions, not missing local state.
+**Prevention:** Verification precheck in weekly live test; treat as reliability incident (BACKLOG release-risk queue).
+
+### 2026-08-08 — Winnie Ollama Endpoint Unreachable (OPEN)
+**Agent:** Macklemore
+**What happened:** Weekly live-LLM test reports Tailscale `100.99.101.117:11434` unreachable; local-model routing (Cascade-2, Qwen3) may be unavailable.
+**Root cause:** Pending investigation — cold-start >30s timeout or endpoint down.
+**Fix:** Pending — verify host up, pre-warm model, or raise test timeout.
+**Prevention:** Add Ollama reachability to Hub health probe (60s mesh health); flag before routing bulk work to local models.
