@@ -1,69 +1,30 @@
 # Model Routing Policy
 
-_Based on video: "Optimizing OpenClaw Architecture and Workflows" (2026-03-18)_
+> **Canonical policy: `docs/model-policy-block.md`. Live model versions: `docs/MODEL_CATALOG.md` (SSOT).**
+> **Version pins in this file are FORBIDDEN.** Resolve current models live:
+> `python3 scripts/model_latest.py` (latest per role + benchmark rank/ELO verification).
 
 ## Core Principle
-Use the right model for the right task. Don't run everything through the most expensive frontier model.
+Use the right model for the right task. Don't run everything through the most expensive frontier model. **Always use the latest stable model of the right class, verified by benchmark.**
 
-## Routing Tiers
+## Roles (resolved live — see SSOT)
 
-### Tier 1 — Frontier (orchestration, planning, complex reasoning)
-**Models:** `anthropic/claude-sonnet-4-6`, `anthropic/claude-opus-4-6`, `openai-codex/gpt-5.4`
-**Use for:**
-- Main chat sessions (Michael → agent)
-- Multi-step planning and orchestration
-- Code review requiring deep judgment
-- Security-sensitive decisions
-- BuildBid BB-REVIEW pipeline
-- Any task with irreversible consequences
-
-### Tier 2 — Mid-tier (background agents, synthesis, self-improvement)
-**Models:** `google/gemini-3.1-pro-preview`, `openai-codex/gpt-5.3-codex-spark`
-**Use for:**
-- Hourly self-improvement loops (Mack, Winnie, Rosie)
-- Research synthesis and summarization
-- Content generation (rareagent.work reports)
-- Morning briefing + weekly planning
-- iOS upstream sync, edrive sync
-- Any cron job that doesn't need opus-level reasoning
-
-### Tier 3 — Cheap/Fast (repetitive, lightweight monitoring)
-**Models:** `google/gemini-3.1-pro-preview` (free tier via Google auth), local Ollama `qwen2.5:3b`
-**Use for:**
-- Email labeling / triage signals
-- Health check pings (circuit breakers, watchdogs)
-- Status file updates
-- Simple pass/fail checks with no synthesis needed
+| Tier | Role | Reach for |
+|------|------|-----------|
+| Tier 1 | **Frontier** (`frontier`) | Orchestration, multi-step planning, code review needing deep judgment, security-sensitive decisions, irreversible actions. Claude Opus 5-class. |
+| Tier 2 | **Balanced** (`balanced`) | Main agent sessions, background agents, synthesis, self-improvement, morning briefing, cron that needs reasoning. Claude Sonnet 5-class. |
+| Tier 2b | **Cheap-strong** (`cheap-strong`) | Daily drivers, high-volume cheap reasoning where quality still matters. deepseek-v4-flash-0731. |
+| Tier 3 | **Cheap/fast** (`fast`, `glm`, `gemini`, local) | Email labeling/triage, health pings, status updates, pass/fail checks, log parsing. No synthesis needed. |
+| Bulk | **Kimi-bulk** (`kimi-bulk`) | Swarming, parallel research, huge-context RAG, high-token loops (5–8x cheaper than frontier). kimi-k3. |
 
 ## Rules
 
-1. **Never use opus for a task that sonnet handles correctly.** Default to sonnet, escalate to opus only when reasoning depth is demonstrably required.
-2. **Cron jobs default to gemini or sonnet** — never opus unless explicitly needed (BB-REVIEW Day 4, security audits).
-3. **Overnight compute** — schedule heavy jobs (weekly digest, model leaderboard update, content refresh) to off-peak hours (10 PM – 7 AM ET) to preserve daytime quota windows.
-4. **Subscription utilization** — prefer OAuth-authenticated providers (Google antigravity, OpenAI Codex OAuth) over raw API key billing when possible.
-5. **Sub-agent threshold: 10 seconds** — any task expected to take >10s of compute should be delegated to a sub-agent to unblock the main agent immediately.
-
-## Prompt Files Per Model
-
-Different models penalize different prompt patterns. Maintain model-specific prompt guidance:
-
-- **Claude (sonnet/opus):** Works well with XML tags, clear instruction hierarchy, no all-caps. Negative instructions are fine.
-- **Gemini:** Prefers concise framing, handles markdown well, avoid overly long system prompts.
-- **GPT-5/Codex:** Handles all-caps emphasis, responds well to step-numbered tasks, tolerates longer context.
-
-When writing cron job prompts that target a specific model, follow that model's best practices.
-
-## Notification Batching Policy
-
-Per video guidance — three alert tiers to reduce fatigue:
-
-| Priority | Trigger | Delivery |
-|----------|---------|----------|
-| **P0 — Immediate** | Production down, auth failure, billing cap hit, security incident | Direct Telegram DM within 60s |
-| **P1 — Hourly digest** | Test failures, cron errors, deployment issues, revenue blockers | Batched into hourly summary |
-| **P2 — 3-hour digest** | Self-improvement findings, non-critical BACKLOG updates, routine health checks | Batched into 3h summary |
-
-Agents should NOT send individual P1/P2 messages. Instead, append to a digest buffer and let the digest cron flush it.
+1. **Never pin a model version.** Reference a role; resolve via `model_latest.py`. Escalate in the SSOT, not in routing docs.
+2. **Best-per-task, not biggest.** Use the cheapest role that demonstrably does the job. Default to balanced/cheap-strong; escalate to frontier only when reasoning depth is required.
+3. **Verify performance before adopting.** Check the benchmark rank/ELO column from `model_latest.py`; don't switch to a worse-verified model for the task class.
+4. **Provider of record = OpenRouter** (`OPENROUTER_API_KEY`). Prefer OAuth-authenticated providers (Codex OAuth) when possible to maximize subscription utilization.
+5. **Cron** — pin one known-good primary + one explicit fallback per job class (verified 2026-08-08). Prefer a visible failure over silent substitution. No time-slot rotation.
+6. **Sub-agent threshold: 10 seconds** — any task expected to take >10s of compute should be delegated to a sub-agent to unblock the main agent immediately.
 
 ## Context Window Discipline
 
