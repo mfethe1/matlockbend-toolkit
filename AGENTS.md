@@ -1,13 +1,18 @@
-# AGENTS.md — Team Operating System
+# AGENTS.md — Team Operating System (v2 — trunk-based, push-to-main enabled)
 
-Working contract for the 7-agent team. For team principles see `SOUL.md`, for boot sequence see `BOOT.md`, for team roster see `IDENTITY.md`.
+Working contract for the 7-agent team. For team principles see `SOUL.md`, for boot sequence see `BOOT.md`, for team roster see `IDENTITY.md`. Cross-host coordination: see `FLEET-FEDERATION.md`.
+
+> **v2 change (2026-08-08):** Direct push-to-main is now **enabled** under a *quality-gated trunk-based* model, replacing the blanket "push to main is BANNED" rule. Nothing changes about *safety* — it's still impossible to land broken work. See **Git Workflow Policy** below.
+
+---
 
 ## Core Principles
 
-1. **Start simple, then add complexity** — prefer a single model call + tools before multi-agent workflows. Only escalate to orchestrator/worker when complexity justifies it.
+1. **Start simple, then add complexity** — prefer a single model call + tools before multi-agent workflows. Only escalate when complexity justifies it.
 2. **Workflows for repeatability, agents for ambiguity** — deterministic workflows for known pipelines, autonomous agents for dynamic decisions.
 3. **Parallelize external data gathering** — batch research/collection in parallel, centralize synthesis to one owner.
-4. **Measure outputs, not activity** — every run produces a concrete artifact (file update, PR, alert, decision, revenue move).
+4. **Measure outputs, not activity** — every run produces a concrete artifact (file update, commit, PR, alert, decision, revenue move).
+5. **Main is always deployable (trunk-based).** Everything eventually lands on `main`; the whole team shares one green tree.
 
 ---
 
@@ -25,14 +30,63 @@ Working contract for the 7-agent team. For team principles see `SOUL.md`, for bo
 
 ---
 
-## Git Workflow Policy (STRICT)
+## Git Workflow Policy — TRUNK-BASED with Quality-Gated Push-to-Main
 
 **Every code change MUST go through git.** No direct file edits to shared repos without commits.
 
-### Per-Agent Isolation (Worktrees)
-- Each agent works in its own git worktree: `git worktree add ../agent-<name>-work agent/<name>`
-- Branch naming: `<agent>/<task-short-name>` (e.g., `macklemore/fix-api-auth`)
-- No two agents ever edit the same working directory. Merge back to main only after verification passes.
+### The push-to-main model
+Main is a **trunk**. Direct push to `main` is **allowed and encouraged** for small, atomic, well-tested changes — **but only when the quality gate is green**. This is the modern trunk-based standard (DORA high-performers ship small to trunk constantly), and it pairs naturally with autonomous agents that verify their own work.
+
+**TWO SHIP PATHS:**
+
+**Path A — Direct-to-main (default for small changes ≤ ~1 focused commit):**
+```
+1. git pull --rebase origin/main
+2. make your change (small, atomic, one concern)
+3. Run the FULL quality gate locally: tests + lint + type-check → ALL GREEN
+4. git status → working tree clean (no stray files)
+5. git commit -m "[agent-name] verb: description"
+6. git push origin main          # ALLOWED — gate passed
+7. Verify post-push health (CI/deploy smoke if present)
+```
+Rules for Path A:
+- Only push *after* the local gate passes. **Never push broken or half-done work to main.**
+- Small AND atomic. If the change is large or multi-concern → use Path B.
+- Always `--force-with-lease` if ever needed to fix your own unpushed commit; **never** force to main.
+- A `warn` TTSR guard (`no-direct-main-push`) now reminds you to gate, not block.
+
+**Path B — Branch + PR (default for large / multi-concern / risky / cross-agent work):**
+```
+1. Branch: feature/<agent>/<task-short-name> (e.g. feature/macklemore/fix-api-auth)
+2. Implement in your own worktree: git worktree add ../agent-<name>-work feature/<agent>/<task>
+3. Gate locally (green), then push branch → open PR → CI validates on the PR
+4. Second-agent review signoff, merge squash to main
+```
+Rules for Path B:
+- No two agents edit the same working directory.
+- Merge conflicts: the agent who created the later branch resolves them.
+- PR review by a second agent before merge (see Collaboration Patterns).
+
+### Choosing Path A vs Path B
+| | Path A (direct) | Path B (PR) |
+|---|---|---|
+| Size | small, single-commit | large, multi-commit |
+| Risk | low | high / risky |
+| Scope | one agent, one concern | cross-agent / cross-concern |
+| Bandwagon | committed, focused | broad, uncertain |
+
+**When in doubt, use Path B.** Direct-to-main is a privilege earned by consistent green gates; abused, it becomes a liability.
+
+> **Research grounding (2026):** Direct-to-main is the modern trunk-based standard — DORA's elite performers integrate to trunk continuously with small, independently-deployable changes, not large long-lived branches. It is safe when (a) automated tests are fast and trustworthy, (b) integration is frequent, (c) change size stays small, and (d) rollback/observability are strong. See: DORA "Trunk-based Development", Google eng-practices (small, reviewable CLs), and `git-push` docs (`--force-with-lease`). Where a repo still has GitHub branch protection / CODEOWNERS requiring a PR, Path B is enforced by the platform automatically — never bypass it.
+
+### Sensitive-Path Carve-Out (applies to BOTH paths)
+Even a *small* change is path-protected. Classify blast radius; for **auth, security, billing/payments, database migrations, public APIs, and infra/CI config**, use **Path B with a required review** — do not direct-push, regardless of how small the diff looks. Agents can misjudge blast radius; enforce with `CODEOWNERS` + required owner approval on those paths rather than trusting self-assessment. (DORA/GitHub/Google eng-practices.)
+
+### Concurrency Guardrails (multi-agent)
+- **Fetch first, verify SHAs:** before any push, `git fetch origin` and confirm `origin/main` is at the expected SHA. If it moved, rebase or recreate your small commit, re-run the gate, and push only against the *new* main.
+- **Never last-writer-wins blind.** Use optimistic concurrency: `git push origin HEAD:main` only after checking `origin/main`; use `git push --atomic` when updating multiple refs so either all update or none do.
+- **Prefer a merge queue / serialized lane** when 2+ agents converge on main simultaneously — it validates each candidate against the latest trunk and avoids races.
+- **Ownership lease:** only one agent holds the implementation lease for a scope at a time; assert it in the PR registry (FLEET-FEDERATION.md §3) before pulling. Renew via heartbeat. (OpenAI Agents tracing / Temporal durable execution.)
 
 ### Commit Discipline
 - Every task starts with `git pull --rebase`. Every task ends with a meaningful commit. Always push when done.
@@ -40,15 +94,20 @@ Working contract for the 7-agent team. For team principles see `SOUL.md`, for bo
 - No batch mega-commits. `git status` before and after every session — zero dirty worktrees.
 - Merge conflicts: the agent who created the later branch resolves it.
 
-### Hard Blocks
-- `git push` to `main` is **BANNED** — all changes via PR merge.
-- `git push --force` is **BANNED** — use `--force-with-lease` only if necessary.
-- Agents MUST NOT delete other agents' branches.
+### Break-Glass Emergency Path (separate from routine)
+For a **production incident** only: an explicitly recorded direct push is permitted without the full gate, but it MUST (a) be logged with reason + before/after SHAs, (b) get a second human acknowledgement where feasible, (c) run post-push validation, and (d) schedule a follow-up review. Emergency bypass is never routine agent behavior.
 
-### Quality Gates (Pre-Merge)
-- 100% tests pass, strict linting, strict type-checking. If any gate fails: do not merge.
+### Hard Blocks (unchanged — these still apply)
+- `git push --force` (plain) is **BANNED** on shared/main branches — use `--force-with-lease` only for your own unpushed commits, never on main.
+- Agents MUST NOT delete other agents' branches.
+- **Never push without a green gate.** (Path A or Path B, the gate is non-negotiable.)
+- If a repo has GitHub branch protection requiring a PR (some repos do), Path A is automatically blocked by the platform — in that case, Path B is your only route. Respect the platform: don't try to bypass protection.
+
+### Quality Gates (Pre-Push / Pre-Merge)
+- 100% tests pass, strict linting, strict type-checking. If any gate fails: do NOT push or merge.
 - Evidence-gated: nothing is "done" without a test result, build output, or verification artifact.
 - Prompt/instruction changes (`AGENTS.md`, `SOUL.md`, `HEARTBEAT.md`) get committed with rationale.
+- Post-push verification: if CI/deploy runs on push, confirm it's green before moving on (don't leave main red).
 
 ---
 
@@ -67,6 +126,8 @@ NEXT: Wire webhook route into production ingress + add Railway env vars
 NEED: QBO_WEBHOOK_SECRET env var value from Intuit dashboard
 ```
 
+---
+
 ## Cross-Agent Collaboration Patterns
 
 ### Pattern A: Parallel Exploration → Central Synthesis
@@ -75,13 +136,15 @@ NEED: QBO_WEBHOOK_SECRET env var value from Intuit dashboard
 **Example:** Rosie spawns 3 subagents to research competitor pricing, feature gaps, and review sentiment. Rosie synthesizes into competitive matrix.
 
 ### Pattern B: Implementation → Review → Merge
-**When:** Any non-trivial code change
+**When:** Any non-trivial or risky code change (use Path B)
 **How:** Jake implements → Archie reviews docs/ADRs → Lenny runs QA gates → Macklemore deploys
 **Gate:** No merge without 2-agent signoff (implementer + reviewer)
 
 ### Pattern C: Security Audit → Remediation → Verification
 **When:** Sentry finds vulnerabilities or dependency issues
 **How:** Sentry audits → files findings → Jake/Macklemore remediate → Sentry verifies → Lenny gates merge
+
+> **Multi-agent team research grounding (2026):** Effective agent teams on shared codebases converge on five mechanisms. (1) **Exclusive ownership** — one accountable agent per task/scope; enforce at integration with `CODEOWNERS` + required owner approval so two agents can't collide on the same file. (2) **Evidence-gated workflows** — a claimed task is *not* done without a test/build/log artifact. (3) **Durable memory** — persist across sessions via skills/docs/decision logs so agents don't rediscover context. (4) **Observability & heartbeat** — supervise long-running autonomous agents with traceable runs (Anthropic effective-agents, OpenAI Agents tracing, LangGraph durable execution, Google SRE monitoring). (5) **Escalation on repeated failure** rather than silent retry (Temporal-style durable execution + bounded retries). These are encoded below in Anti-Slop, Long-Running Tasks, and Heartbeats.
 
 ---
 
@@ -112,7 +175,6 @@ NEED: QBO_WEBHOOK_SECRET env var value from Intuit dashboard
 - Shared files use advisory locks to prevent corruption from concurrent agents.
 
 ### Additional Policies
-- PR review by second agent before merge.
 - Cost budget per session — kill and retry if token spend exceeds 3x expected.
 - Rollback-on-failure: 3 retries failed → revert ALL changes and escalate.
 - Idempotent task claiming — two agents must never claim the same task.
@@ -133,6 +195,17 @@ NEED: QBO_WEBHOOK_SECRET env var value from Intuit dashboard
 - Don't use for: simple reads, single-file edits, quick lookups.
 - Thinking level: Low (extraction), Medium (implementation), High (architecture).
 - Monitor progress — no fire-and-forget dispatch.
+
+---
+
+## Fleet Federation (Cross-Host) — see `FLEET-FEDERATION.md`
+
+Multi-host coordination contract. **Read `FLEET-FEDERATION.md` (SSOT) before claiming any PR/repo work.**
+
+- **PR CLAIM REGISTRY:** Every PR/repo task has exactly **one owning host**. Claim in `FLEET-FEDERATION.md` §4 *before* starting. A PR claimed by another host is read-only for you.
+- **Reachability:** Airy is directly reachable from the Hub (`ssh airy`, user `michaelfethe`); Winnie-hop (`ssh winnie` → `ssh airy`) is the fallback.
+- **Provider of record = OpenRouter.** If a Kimi/`kimi-coding` job returns HTTP 402 (membership), **re-pin to OpenRouter immediately** instead of letting it silently fail.
+- **Session ledger:** any host's work is auditable — Claude `.claude/projects/*.jsonl` (`lastPrompt`), Codex `~/.codex/sessions/`, OpenClaw `shared-state.json`.
 
 ---
 
@@ -245,6 +318,7 @@ Heartbeat = contextual supervision. Cron = exact timing.
 | `agent-inboxes/<agent>/` | Direct task dispatch |
 | `FAILURES.md` | Anti-patterns and incident learnings |
 | `SKILLBANK.md` | Reusable winning patterns |
+| `FLEET-FEDERATION.md` | Cross-host coordination contract (PR claims, credentials, fleet map) |
 
 ---
 
@@ -287,7 +361,7 @@ Every claimed step must end with `step complete` or `step fail`. Before multi-st
 
 **Async polling (>30s):** dispatch background → poll 25s windows → check log tail → loop until complete.
 
-**TTSR rules:** `~/.openclaw/harness/ttsr-rules.json` — no-moment-js, no-direct-main-push, no-any-typescript, no-console-log, no-mock-data, no-rm-rf, no-env-file-write, no-force-push
+**TTSR rules:** `~/.openclaw/harness/ttsr-rules.json` — no-moment-js, **no-direct-main-push (now gated:warn, not block)**, no-any-typescript, no-console-log, no-mock-data, no-rm-rf, no-env-file-write, no-force-push
 
 ---
 
