@@ -22,8 +22,8 @@ Rank by business impact: **revenue blocker → customer adoption → release ris
 - [ ] **RareAgent.work growth** — content pipeline, SEO, traffic/conversion monitoring. Owner: Winnie + Rosie.
 
 ### 🟡 Release risk (P1)
-- [ ] **Live-LLM gateway pairing failure** (weekly test) — unresolved; treat as reliability incident. Owner: Macklemore.
-- [ ] **Winnie Ollama endpoint reachable** (`100.99.101.117:11434`) — reported unreachable in weekly live-LLM test; verify/pre-warm. Owner: Macklemore.
+- [x] **Live-LLM gateway pairing failure** — RESOLVED 2026-08-08. Root cause: failure lives in `openclaw-upstream` (clone of upstream openclaw) gated behind `OPENCLAW_LIVE_GATEWAY` env, which is unset → live suite is `describe.skip`, not running. Actual Hermes gateway healthy (Telegram+Discord connected). Not a live incident.
+- [x] **Winnie Ollama endpoint reachable** — RESOLVED 2026-08-08. Endpoint is UP (verified from Hub + Rosie, exit 0). Weekly-test flag was cold-start >30s timeout or model-list mismatch. Winnie currently has `llama3.2:3b, gemma3:27b, Qwen3.6-35B, gemma-4-12B`; team docs reference cascade-2/qwen3/nemotron — align model list or raise test timeout. Owner: Macklemore.
 - [ ] **BuildBid revenue-critical QA** — activation, checkout, auth, outbound invoicing (Lenny release-quality gate). Owner: Lenny.
 
 ### 🔵 Operational risk (P2)

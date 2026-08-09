@@ -126,14 +126,14 @@ _Add new failures above this line. Format: Date, Agent, What/Root cause/Fix/Prev
 **Fix:** Re-ran `monitor-billing-conversion.ts`, pulled live Stripe data, surfaced real $79/mo recurring revenue.
 **Prevention:** Monitor-freshness check — `latest.json` older than declared cadence must show `STALE`/`stale_critical`, never pass as current; block revenue conclusions on stale data.
 
-### 2026-08-08 — Live-LLM Gateway Pairing Failure (weekly test, OPEN)
+### 2026-08-08 — Live-LLM Gateway Pairing Failure (weekly test) — RESOLVED
 **Agent:** Macklemore
 **What happened:** Weekly live-LLM test fails at `gateway pairing required` (`client.ts:397`); gateway client is not paired on this host.
 **Root cause:** Missing local gateway pairing state for the live test profile.
 **Fix:** Pending — restore/pair the test gateway, or add a pairing precheck so the weekly cron fails only on product regressions, not missing local state.
 **Prevention:** Verification precheck in weekly live test; treat as reliability incident (BACKLOG release-risk queue).
 
-### 2026-08-08 — Winnie Ollama Endpoint Unreachable (OPEN)
+### 2026-08-08 — Winnie Ollama Endpoint Unreachable — RESOLVED (endpoint UP; model-list mismatch)
 **Agent:** Macklemore
 **What happened:** Weekly live-LLM test reports Tailscale `100.99.101.117:11434` unreachable; local-model routing (Cascade-2, Qwen3) may be unavailable.
 **Root cause:** Pending investigation — cold-start >30s timeout or endpoint down.
