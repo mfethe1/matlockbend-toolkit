@@ -27,6 +27,8 @@ Rank by business impact: **revenue blocker → customer adoption → release ris
 - [ ] **BuildBid revenue-critical QA** — activation, checkout, auth, outbound invoicing (Lenny release-quality gate). Owner: Lenny.
 
 ### 🔵 Operational risk (P2)
+- [ ] **Fix pre-existing TS build error** — `bidcraft src/app/api/estimate/[id]/marketing-render/route.ts:26` `Expected 3 arguments, but got 2` (fails pre-commit tsc; unrelated to recent docs commit c30e5020). Owner: Jake. Blocks clean commits via hook.
+### 🔵 Operational risk (P2)
 - [ ] **Persisted subagent completion ledger** — durable completion record before announce; evidence-gated. Owner: Lenny.
 - [ ] **Provider preflight + monitor freshness checks** (fail loudly on 402/401/stale). Owner: Lenny.
 - [ ] **OpenRouter/Kimi credential audit across all 4 hosts** + create scoped tokens. Owner: Macklemore.
