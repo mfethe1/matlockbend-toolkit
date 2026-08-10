@@ -24,6 +24,35 @@ utility; import is the parse mirror). Put #210 in #208's "foundation" note. If #
 isn't merged yet, slate #208 to sit on top of it in the stack (or rebase onto it once
 merged). **Do not build a second xlsx path.**
 
+---
+
+## ⚠️ CORRECTION (2026-08-10, checked against network truth on Airy+Winnie)
+The equipment slice is FAR more mature than the #210/#208 view alone. **Headless codex
+has already built most of the parity-gap #6 surface — as un-PR'd branches.** These were
+missed by my initial harvest (which only checked OPEN PRs); verify against these, do
+NOT rebuild:
+
+| Branch (origin) | Content (vs main) | PR status |
+|---|---|---|
+| `codex/issue-90-equipment-inspections` | **3,370 insertions** — versioned inspections, **atomic failed-item work orders**, role-aware write gate, 869-line migration (`20260803060000_equipment_inspections.sql`), `modules/equipment/src/services/inspections.ts` (231+) | **NO open PR** (branch-only) |
+| `feat/equipment-repair-resale-surface` | **4,956 insertions** — decision-desk service (542 lines), repair/resale surface, 418-line `0038_equipment_decision_desk.sql` migration | **NO open PR** |
+| `codex/equipment-warranty-compliance` | security: close role-blind write path | **#124 OPEN** |
+| `integrate/equipment-loop` (#210) | export + xlsx writer | #210 OPEN (verify-blocked) |
+| `worktree-equipment-loop` | source for #210 | merged-in intent |
+
+**Consequence for #208:** its "inspections → auto work orders" and "equipment
+registry/repair surface" sub-items are likely ALREADY BUILT by these branches. #208
+should become a **coordination/manifest slice** that (a) lands the un-PR'd codex work
+as proper stacked PRs, (b) adds only the genuinely-missing import pipeline + the
+customer-Excel ingestion evidence. Do not re-spec what `issue-90` and
+`repair-resale-surface` already deliver.
+
+**Winnie Excel files (the management-task data, confirmed present):**
+`Eqpt - LOCATION - List.xlsx` · `Equipment List by ID- Yasmine.xlsx` ·
+`Equipment Maintenance Due...8.6.2026.xls` (**legacy .xls**) · `Service Truck List....xlsx` ·
+`Service Truck Weekly Mileage History Log.xlsx` · `Truck Service Maint Due.xlsx` · plus `notes/`.
+Import parser must handle BOTH .xlsx and legacy .xls.
+
 ## 2. Health of the construct-pro open-PR set (19 open)
 - **Orphaned stack — FIX:** **PR #67** `codex/sms-service-request-runtime` has
   base=`codex/competitive-eval-harness-clean` which has **NO open PR** (branch exists
