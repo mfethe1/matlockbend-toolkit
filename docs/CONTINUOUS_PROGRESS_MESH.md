@@ -72,3 +72,16 @@ Extend Rosie's babysitter from **regulate** to **drive**:
 3. Implement "nudge" in `babysitter.py` v3 (advisory mode), keep kill+snapshot as fallback.
 4. Run a bounded bidcraft pilot in advisory mode; capture evidence; report to Michael.
 5. On green light from Michael → graduate to LIVE + add scheduled self-driving loop.
+
+---
+
+## 6. Progress + delivery status (2026-08-10)
+
+- ✅ **`watcher.py` now exists** on rosie (`~/.openclaw/workspace/scripts/babysitter/watcher.py`) and launchd `com.babysitter.watcher` is loaded — Tier-1 trigger restored.
+- ✅ Reconciler logs on a 4h cadence (rosie `logs/babysitter/20*.log`), still **DRY-RUN**.
+- ✅ **Hub-side "Session Allocator" cron delivered** (`session-allocator`, every 2h, event-driven):
+  - `~/.hermes/scripts/session-allocator_monitor.sh` — event trigger; emits a stable `machine|tool|session|state` map from rosie's reconcile log; fires the agent ONLY when a session changes state (e.g. →STALLED = waiting) or a new event appears.
+  - `~/.hermes/scripts/session-allocator_parse.py` — normalizer (drops ages/order).
+  - Job `dc8bf0bc30f5` reports to Michael (Telegram), DRAFTS exact `claude --resume` / `codex resume` continuation commands per stalled session. Advisory only.
+- ⚠ **Gap (next build):** `babysitter.py` has NO nudge/SendMessage primitive yet (only scan/classify/audit/kill-DRY-RUN). Real nudge path exists per tool (`claude --resume <id> --print`, `codex resume <id> --prompt`) but nothing automates it fleet-wide yet. Step 3 above (implement nudge) remains to encode the drafted resume commands.
+- ⚠ **Rosie gotcha:** default `/usr/bin/python3` is 3.9.6 and crashes on babysitter.py (`str | None`). Must run babysitter via **`/opt/homebrew/bin/python3` (3.14.3)**.
