@@ -12,6 +12,7 @@
 Rank by business impact: **revenue blocker → customer adoption → release risk → operational risk → later.**
 
 ### 🔴 Revenue (P0)
+- [ ] **Continuous Progress Mesh (agent-continuity)** — turn Rosie's babysitter from report+kill into nudge+drive so bidcraft/BuildBid/construct-pro/protelynx repos get continuous progress across opencode/openclaw/Hermes/codex/Claude Code sessions. Design: `docs/CONTINUOUS_PROGRESS_MESH.md`. Co-owners: Rosie (owner) + Lenny (Hub). Status: DRAFT, advisory mode only.
 - [ ] **QBO OAuth real app keys** — blocked on `QBO_CLIENT_ID`/`QBO_SECRET` from Intuit dev portal. Owner: Macklemore.
 - [ ] **QuickBooks invoice + bill sync (outbound invoicing)** — BuildBid P1. Owner: Macklemore.
 - [ ] **BuildBid checkout→paid conversion** — ~19 recent checkouts expired/unpaid; recurring $79/mo exists (1 active sub). Diagnostics = check Stripe Checkout config, then UX. Owner: Lenny.
@@ -62,4 +63,5 @@ Rank by business impact: **revenue blocker → customer adoption → release ris
 ---
 
 ## Change log
+- **2026-08-09 (Lenny/Hub):** Added Continuous Progress Mesh design (`docs/CONTINUOUS_PROGRESS_MESH.md`) + queued as P0. Draft for review with Rosie; advisory mode only.
 - **2026-08-08 (Lenny):** v1 → v2. Collapsed 3× duplicated header, archived history, ranked single queue, added provider-of-record + fail-loud policy, added Tier-0 items from LENNY-OPERATING-PLAN.md audit.
