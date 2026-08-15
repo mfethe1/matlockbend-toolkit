@@ -16,7 +16,7 @@ Rank by business impact: **revenue blocker → customer adoption → release ris
 - [ ] **QBO OAuth real app keys** — blocked on `QBO_CLIENT_ID`/`QBO_SECRET` from Intuit dev portal. Owner: Macklemore.
 - [ ] **QuickBooks invoice + bill sync (outbound invoicing)** — BuildBid P1. Owner: Macklemore.
 - [ ] **BuildBid checkout→paid conversion** — ~19 recent checkouts expired/unpaid; recurring $79/mo exists (1 active sub). Diagnostics = check Stripe Checkout config, then UX. Owner: Lenny.
-- [ ] **Rerun billing monitor** (`monitor-billing-conversion.ts`) — dashboard shows stale May 2026 data; real revenue obscured. Owner: Lenny. (Blocking revenue visibility.)
+- [ ] **Billing monitor — STALE copy** — bidcraft monitor is ALIVE (daily cron; latest.json 2026-08-15 08:00Z: $79/mo active sub, 1 expired checkout last30d). Only `buildbid/reports/billing-monitor/` copy is stale (2026-05-13). Verify dashboard reads the fresh bidcraft path, then retire/align the stale buildbid copy. Owner: Lenny.
 
 ### 🟠 Customer adoption / growth (P1)
 - [ ] **Claim G2 / GetApp / Capterra profiles for BuildBid** — zero review presence vs JobTread. Owner: Winnie.
@@ -63,5 +63,6 @@ Rank by business impact: **revenue blocker → customer adoption → release ris
 ---
 
 ## Change log
+- **2026-08-15 (Lenny/Hub):** Corrected billing-monitor item — bidcraft monitor verified ALIVE (daily); only buildbid copy stale. Updated status/lenny.json to current lane + P0 priorities.
 - **2026-08-09 (Lenny/Hub):** Added Continuous Progress Mesh design (`docs/CONTINUOUS_PROGRESS_MESH.md`) + queued as P0. Draft for review with Rosie; advisory mode only.
 - **2026-08-08 (Lenny):** v1 → v2. Collapsed 3× duplicated header, archived history, ranked single queue, added provider-of-record + fail-loud policy, added Tier-0 items from LENNY-OPERATING-PLAN.md audit.
