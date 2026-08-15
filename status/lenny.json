@@ -1,17 +1,37 @@
 {
   "agent": "lenny",
-  "last_updated": "2026-03-25T21:06:00Z",
+  "last_updated": "2026-08-15T19:20:00Z",
   "status": "active",
-  "did": "Pulse 17:06 ET: restored local memU on localhost:8000 via native uvicorn start from workspace/fumemory; production memU still healthy; jiraflow/api worker still degraded.",
-  "next": "Keep Railway escalation open and determine how localhost:8000 should be managed persistently on this host.",
-  "need": "Valid Railway token/project access for jiraflow/api remediation; optional durable local memU service owner.",
-  "findings": [
-    "Local memU recovered: http://localhost:8000/health returned 200 healthy after native uvicorn start.",
-    "Production memU health remains green.",
-    "`jiraflow/api` remains degraded: worker heartbeat missing / background jobs not processing.",
-    "Railway CLI still rejects the token from the local secrets file.",
-    "Neither com.openclaw.memory-learning nor com.memu.dashboard is the localhost:8000 owner."
+  "lane": "Revenue Operations + QA + Contract Enforcement (release-risk gate)",
+  "current_task": "Continuous Progress Mesh (community-toolkit) — nudge+drive over babysitter report+kill",
+  "operating_plan": "LENNY-OPERATING-PLAN.md v2 (2026-08-08) — revenue signal first, fail-closed contracts at failed seams, evidence-gated done",
+  "did_recent": [
+    "Harvested construct-pro (Airy): equipment slice already built by un-PR'd codex branches (issue-90 inspections, repair-resale) — verified on Airy+Winnie; logged correction",
+    "Network focus research: #210 blocked on unleosed dependency-audit PR (top lever for construct-pro)",
+    "Multi-product funnel learning: Protelynx revenue is NOT BuildBid-only — rareagent.work paid-report storefront was historical top-of-funnel (54->~2 checkouts after 2026-03-23)",
+    "Authored LENNY-OPERATING-PLAN.md v2 (provider=OpenRouter, fail-loud cron/monitor, collapse BACKLOG to single ranked queue)",
+    "Collapsed + reranked BACKLOG.md v2 (2026-08-08): single ranked queue, archived 3x-duplicated header"
   ],
-  "updated_at": "2026-03-24T15:04:20Z",
-  "current_task": "Pulse \u2014 status freshness + Railway health review"
+  "next": [
+    "Drive Continuous Progress Mesh draft (docs/CONTINUOUS_PROGRESS_MESH.md) to advisory prototype with Rosie as co-owner",
+    "Rerun billing monitor (monitor-billing-conversion.ts) — stale May-2026 revenue data obscures real visibility",
+    "Diagnose BuildBid checkout->paid conversion (~19 checkouts expired/unpaid; 1 active $79/mo sub): Stripe config then UX",
+    "Persisted subagent completion ledger (evidence-gated 'done' before announce)",
+    "Federation enforcement probe for Rosie/Winnie/Airy + provider preflight + monitor-freshness"
+  ],
+  "blockers": [
+    "QBO_CLIENT_ID/QBO_SECRET (Intuit) — blocks QBO invoice+outbound sync; owner Macklemore",
+    "bidcraft src/app/api/estimate/[id]/marketing-render/route.ts:26 TS error blocks clean commits; owner Jake",
+    "OpenRouter/Kimi credential audit + scoped tokens across 4 hosts; owner Macklemore"
+  ],
+  "priorities": [
+    "P0 revenue: Continuous Progress Mesh, BuildBid checkout->paid, billing-monitor rerun, QBO invoicing",
+    "P1 release-risk: BuildBid activation/checkout/auth QA gate",
+    "P2 ops: provider-preflight + monitor-freshness (fail loudly)"
+  ],
+  "deliverables_tracked": [
+    "docs/CONTINUOUS_PROGRESS_MESH.md",
+    "reports/analytics-audit-2026-05-05.md",
+    "reports/security-vulnerability-status-2026-05-05.md"
+  ]
 }
