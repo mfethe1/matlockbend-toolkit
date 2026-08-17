@@ -8,11 +8,9 @@
 
 ## 🔴 P0 — Revenue-critical, finish first
 
-### R1. bidcraft PR #2850 scale-remediation — let the Airy codex fleet finish
-- **Owner/session:** Airy · codex Desktop (S7) — currently LIVE, 315/315 clean, mid production-path review.
-- **Best system:** **codex** (already drives it; don't disturb — just monitor + nudge).
-- **Next step:** let it finish production-path + standards audit; ensure commits pushed and branch `codex/pr2850-unit-cost-scale-remediation-20260809` updated on the PR.
-- **Verify:** PR #2850 head moves / CI green. Kill→flag only if stalled >30 min with no write.
+### R1. bidcraft PR #2850 scale-remediation — ✅ **MERGED 2026-08-10 15:50Z**
+- **State:** **MERGED** (head `ff87f2ba83d4`, all checks SUCCESS, `mergeStateStatus: CLEAN`). This entry is **done — removed from queue.**
+- **Remaining (not part of #2850):** Railway Production deploy + live accuracy/benchmark smoke were SKIPPED (deploy-gated) in CI — track as a follow-up deploy task, not a code-review/merge task.
 
 ### R2. bidcraft — unblock Mack's morning autopilot (spend limit)
 - **Owner/session:** Mack · claude (S8) — BLOCKED on "org monthly spend limit".

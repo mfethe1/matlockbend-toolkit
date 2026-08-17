@@ -16,10 +16,9 @@
 
 ## 🔴 Truly OPEN / in-flight (the real steering targets)
 
-### S-A. bidcraft **PR #2850** firm cost-library backend — let the Airy codex fleet finish
-- State: PR OPEN, `headRefOid ff87f2ba83d4` (= the codex fleet's current HEAD — it IS pushing), `mergeStateStatus: CLEAN`, not draft. Commits moving today (bound import lifecycle, harden import admission/auth, fence uncertain admission cleanup).
-- **Best approach:** **DO NOTHING — leave it running.** It's the sole active revenue-path work and it's healthy. Monitor only; nudge only if it goes silent >30 min with uncommitted work.
-- Verify: PR merges or at least stays CLEAN.
+### S-A. bidcraft **PR #2850** firm cost-library backend — ✅ **MERGED**
+- **State: MERGED 2026-08-10 15:50Z** (`state: MERGED`, head `ff87f2ba83d4`, branch `codex/firm-cost-library-backend-20260727`). All checks SUCCESS, `mergeStateStatus: CLEAN`.
+- **Best approach:** **DONE — nothing to do.** Remove from active steering. (Note: the 2026-08-09 babysitter view and earlier steering frames treated it as "let the Airy fleet finish"; it actually merged ~28 min after the last WAIT check.) Remaining deploy step (Railway prod deploy + live accuracy benchmarks) is gated on merge and was SKIPPED in CI — route to the deploy owner separately.
 
 ### S-B. bidcraft **PR #3041** — file the 9 pre-merge review findings
 - Root cause findings from Rosie's review were merged unaddressed; they're now just unfiled follow-ups.
@@ -41,7 +40,7 @@
 
 ## ⚠️ Needs a decision (can't auto-steer)
 - **protelynx**: winnie `loop3` branch = **46 dirty files** competitive-scan changes + entity/ELN PR trails (#1243/1248/1259/1262/1270/1279/1292, several "partial"). **Await Michael's business-priority call** — commit/PR or prune. Do NOT touch until told.
-- **R2 (Mack autopilot spend-cap)**: `mack` alias = this Hub mini; autopilot-main is **2 ahead / 291 behind** — re-running it is low-value until the cost-library (PR #2850) lands. Deprioritize until then.
+- **R2 (Mack autopilot spend-cap)**: `mack` alias = this Hub mini; autopilot-main is **2 ahead / 291 behind** — the dependency (cost-library PR #2850) is now **MERGED**, so re-basing/running the autopilot is no longer blocked on it; reassess fresh against current main.
 
 ---
 
@@ -57,7 +56,7 @@
 ## Recommended first three steering actions (once peer-sessions live)
 1. **S-B**: 9 findings → GitHub issues (fast, mechanical, claude).
 2. **S-C** #205: peer-message construct-pro session to rebase + get 2nd-agent review to merge.
-3. **S-A**: nothing — just set a monitor watch on PR #2850 (nudge only if silent >30 min).
+3. ~~**S-A** (was: monitor PR #2850)~~ — **obsolete: #2850 is MERGED.** Drop from steering.
 
 ## Evidence discipline
 - Every "stalled" item from the babysitter inventory was re-checked live. **Trust live git/gh state, not the report.**
