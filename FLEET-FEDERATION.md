@@ -54,6 +54,15 @@ These cross-host shared files are the coordination contract. **Every agent on ev
 | openrouter api-key config (2 PRs) | construct-pro | **Winnie** | — | claude-code |
 | service-principal-actor | construct-pro | **Airy** | `feat/service-principal-actor` | claude-desktop |
 | local ownership audit | BuildBid (`~/Documents/BuildBid`) | **Airy** | — | codex-desktop ("Confucius the 2nd") |
+
+**NEW RESOLUTION DRIVE (2026-08-20, claimed by Hub/Lenny, dispatched to Claude CLI on Airy):**
+- CLAIM #147 construct-pro Airy `feat/service-principal-actor` lenny 2026-08-20 → rebase+gate+merge
+- CLAIM #68  construct-pro Airy `codex/product-entitlements-foundation` lenny 2026-08-20
+- CLAIM #65  construct-pro Airy `codex/reenable-estimating-writes` lenny 2026-08-20
+- CLAIM eval  construct-pro Airy (CI eval:competitive wiring branch) lenny 2026-08-20
+- CLAIM demo  construct-pro Airy (WF-02/03/04 + truthful seed) lenny 2026-08-20
+- CLAIM rot   construct-pro Airy (UI_BUILD_GOAL + BLD-02 #288 + loop reconcile) lenny 2026-08-20
+- CLAIM triage construct-pro Airy (dirty-PR sweep #67/124/146/181/259/260/290/294/304/305) lenny 2026-08-20
 | email-CRM sync (background) | bidcraft | **Rosie** | — | openclaw |
 
 *Update this table on every claim/complete. It is the heartbeat of fleet coordination.*
