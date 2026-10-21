@@ -26,3 +26,6 @@ artifacts/logging_infra/logs.db
 circuit_status.log
 circuit_status_logs/
 metrics/
+
+# Claude Code context
+.claude_context_tree
